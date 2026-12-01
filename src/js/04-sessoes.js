@@ -169,9 +169,21 @@ function iniciarSessao(cfg) {
   let gemeos = null;
   if (cfg.modo === 'revisao' || (cfg.modo === 'treino' && (!cfg.ids || cfg.gemeos))) ({ itens, gemeos } = trocarPorGemeos(itens));
   if (cfg.modo !== 'relampago') itens = emBlocosDeTexto(itens, !cfg.ids && !cfg.prova && !cfg.cotas && !cfg.intercalado && cfg.modo !== 'revisao', cfg.blocos && cfg.blocos.length && !cfg.prova && !cfg.cotas && !cfg.intercalado ? new Set(cfg.blocos) : null);
+  // Simulado de prova na ordem do caderno (pedido de 01/12/2026): básicas primeiro, começando por português e inglês,
+  // depois as outras básicas e por fim as específicas. A ordenação é estável: itens do mesmo texto continuam juntos.
+  if (cfg.modo === 'simulado' && (cfg.prova || cfg.cotas)) itens = ordemCaderno(itens);
   sessao = novaSessao(cfg, itens.map((q) => q.id));
   if (gemeos && Object.keys(gemeos).length) sessao.gemeos = gemeos;
   abrirSessao();
+}
+function ordemCaderno(itens) {
+  const ordemD = DISC.map((d) => d.id);
+  const chave = (q) => {
+    const b = parteProva(q) === 'b' ? 0 : 1, d = (BI.get(q.b) || {}).disciplina;
+    const lingua = q.b === 'portugues' || /^pt/.test(q.b) ? 0 : d === 'linguas' ? 1 : 2;
+    return b * 1e4 + (b ? 0 : lingua * 1e3) + Math.max(0, ordemD.indexOf(d)) * 10;
+  };
+  return itens.map((q, i) => [q, i]).sort((x, y) => chave(x[0]) - chave(y[0]) || x[1] - y[1]).map((x) => x[0]);
 }
 // Erros e brancos da sessão, fora a interpretação de texto (refazer logo o mesmo texto só treina a memória do gabarito)
 function idsParaRefazer() {
