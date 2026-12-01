@@ -32,7 +32,7 @@ if (hoje < '2027-02-01') {
     conferir('cartão do plano B', /Plano B: prova em 21\/03\/2027/.test(t), t.match(/Plano B[^.]{0,120}/)?.[0]);
     const n = Number(t.match(/tira (\d+) semanas? de revisão/)?.[1]);
     conferir('quatro semanas saem', n === 4, String(n));
-    conferir('o cartão diz que um simulado sai junto e qual semana o tinha', /1 simulado sai junto/.test(t) && /\(05\/04 a 11\/04\), com simulado/.test(t) && !/mantém os simulados/.test(t), t.match(/tira[^:]{0,160}/)?.[0]);
+    conferir('o cartão diz quantos simulados saem junto (um por semana desde 01/12/2026)', /4 simulados saem junto/.test(t) && !/mantém os simulados/.test(t), t.match(/tira[^:]{0,160}/)?.[0]);
     await p.click('details[data-det="plano-b"] summary');
     await p.click('[data-acao="plano-b"]');
     const e = (await perfil()).encaixe;
