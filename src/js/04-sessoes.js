@@ -157,7 +157,9 @@ function iniciarSessao(cfg) {
   }
   if (cfg.modo === 'revisao') {
     // Só o que venceu hoje: quem já foi revisto volta no intervalo programado, e não na próxima revisão do mesmo dia
-    itens = embaralhar(listaVencida().concat(manutencaoHoje()).slice(0, cfg.n || 30));
+    // Errados e respondidos com dúvida primeiro (12/2026): com a fila maior que a sessão, são eles que mais rendem
+    const todos = listaVencida().concat(manutencaoHoje()).slice(0, cfg.n || 30);
+    itens = embaralhar(todos.filter(prioritario)).concat(embaralhar(todos.filter((q) => !prioritario(q))));
     if (!itens.length) { avisar('LC', 'Nada vencido para revisar', 'O que você já revisou volta no intervalo programado. Siga com questões novas.'); return; }
   } else if (cfg.ids) itens = cfg.ids.map((id) => QI.get(id)).filter(Boolean);
   else if (cfg.intercalado) itens = selecionarIntercaladas(cfg.n || 30);
@@ -324,6 +326,7 @@ function responder(resp) {
   if (sessao.gemeos && sessao.gemeos[id]) creditarPorGemeo(sessao.gemeos[id], ok, !!sessao.duv[id]);
   sessao.golpe = golpeRecente;
   sessao.cansaco = sessao.modo === 'relampago' ? null : avaliarCansaco();
+  if (sessao.modo !== 'relampago') notarCansacoSessao(id, ok);
   sessao.resp[id] = resp;
   let x = 0;
   if (ok) {

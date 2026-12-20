@@ -17,7 +17,7 @@ const CAMPOS_UI = ['modo', 'n', 'filtro', 'prova', 'blocos', 'blocosCards', 'cam
 function prefsUI() { const o = {}; for (const k of CAMPOS_UI) if (UI[k] !== undefined) o[k] = UI[k]; return o; }
 function salvarUI() {
   const p = prefsUI();
-  gravarLS(CHAVE_UI, Object.assign({ vista: UI.vista }, p));
+  gravarLS(CHAVE_UI, Object.assign({ vista: UI.vista, maisDia: UI.maisDia }, p));
   if (JSON.stringify(p) !== JSON.stringify(S.perfil.ui || null)) { S.perfil.ui = p; Store.salvar('perfil'); }
 }
 // Preferências vindas da conta (outro aparelho, navegador limpo ou versão nova do painel)
@@ -29,7 +29,7 @@ function aplicarPrefs() {
   UI.blocosCards = (UI.blocosCards || []).filter((b) => BI.has(b));
   if (!LEIS[UI.lei]) UI.lei = 'lgpd';
   if (!TEMAS.some(([v]) => v === UI.tema)) UI.tema = 'auto';
-  gravarLS(CHAVE_UI, Object.assign({ vista: UI.vista }, prefsUI()));
+  gravarLS(CHAVE_UI, Object.assign({ vista: UI.vista, maisDia: UI.maisDia }, prefsUI()));
   aplicarTema();
 }
 // Tema: 'auto' segue o aparelho e o claude.ai; 'horario' fica escuro das 19h às 6h. A escolha acompanha a conta.
@@ -166,6 +166,11 @@ function mesclarDoc(n, nuvem, local, localNovo) {
   p.lidos = mesclarMapa(nuvem.lidos, local.lidos, (a, b) => (b < a ? b : a));
   p.trilha = mesclarMapa(nuvem.trilha, local.trilha, (a, b) => (b < a ? b : a));
   p.recordes = mesclarMapa(nuvem.recordes, local.recordes, (a, b) => Math.max(num(a), num(b)));
+  // Padrão detectado: marcas de erro e acerto por ponto e de leitura, a mais recente de cada lado; a anistia feita em
+  // qualquer aparelho não se repete no outro
+  p.pontoMarcas = mesclarMapa(nuvem.pontoMarcas, local.pontoMarcas, (a, b) => (a && b ? [Math.max(num(a[0]), num(b[0])), Math.max(num(a[1]), num(b[1]))] : a || b));
+  p.leitura = mesclarMapa(nuvem.leitura, local.leitura, (a, b) => Math.max(num(a), num(b)));
+  p.anistia = [nuvem.anistia, local.anistia].filter(Boolean).sort()[0];
   p.criado = [nuvem.criado, local.criado].filter(Boolean).sort()[0] || hojeISO();
   if (!p.ui && velho.ui) p.ui = velho.ui;
   p.rpg = mesclarRPG(velho.rpg, novo.rpg);
@@ -332,6 +337,7 @@ const Store = {
     if (sujos.length) this.salvar(...sujos);
     // Primeira abertura com preferências na conta: leva as deste navegador
     if (!S.perfil.ui) salvarUI();
+    try { migrarAnistia(); } catch (e) { registrarErro('reagendar a revisão (anistia)', e); }
     renderTudo();
   },
   salvar(...nomes) {
