@@ -136,12 +136,26 @@ function cartaoProntidao() {
   html += '<p class="pequeno mudo">Conta só a primeira resposta de cada item certo/errado, no peso da nota (cada item vale ' + valorDosItens() + '). ' + pl(livres, 'item real ainda inédito', 'itens reais ainda inéditos') + ' no banco. Nos simulados de prova completa, pelo menos metade de cada disciplina vem deles enquanto houver inéditos.</p></div>';
   return html;
 }
+// Resumo das causas de erro marcadas depois de cada erro (07-sessao-tela.js): de onde vêm os erros e o que fazer com a
+// causa mais frequente. Sem marca nenhuma, o cartão só explica onde marcar
+function cartaoCausasErro() {
+  const n = contagemCausas(), tot = Object.values(n).reduce((a, b) => a + b, 0);
+  let errados = 0;
+  for (const r of Object.values(S.itens)) if ((r[3] || 0) > 0) errados++;
+  const cab = '<div class="secao-cab"><h2>Causas dos seus erros</h2><span class="mono pequeno mudo">' + (tot ? pl(tot, 'erro classificado', 'erros classificados') : 'nenhum classificado') + '</span></div>';
+  if (!tot) return '<div class="cartao causas-erro">' + cab + '<p class="pequeno mudo">Depois de errar um item, toque no motivo (não sabia, esqueci prazo ou número, confundi normas, li rápido, chutei). Com as marcas, este cartão mostra de onde vêm os erros e o que fazer com a causa mais frequente.</p></div>';
+  const ord = CAUSAS_ERRO.map((c) => Object.assign({ n: n[c.id] || 0 }, c)).filter((c) => c.n).sort((a, b) => b.n - a.n), top = ord[0];
+  return '<div class="cartao causas-erro">' + cab +
+    '<div class="dominio">' + ord.map((c) => '<div class="dom-linha"><span class="nome">' + esc(c.rot) + ' <span class="mudo">(' + c.n + ')</span></span>' + barra(c.n / tot) + '<span class="val">' + Math.round((c.n / tot) * 100) + '%</span></div>').join('') + '</div>' +
+    '<p class="pequeno"><b>' + esc(top.rot) + ' é a causa mais frequente:</b> ' + esc(top.remedio) + '</p>' +
+    (errados > tot ? '<p class="pequeno mudo">' + pl(errados, 'item já errado', 'itens já errados') + ' no histórico; ' + pl(tot, 'tem', 'têm') + ' causa marcada. Quanto mais marcas, mais fiel o retrato.</p>' : '') + '</div>';
+}
 function renderProgresso() {
   const t = totais(), seq = sequencia();
   // Nível e XP ficam na Jornada (Hoje) e na ficha do personagem
   let html = '<div class="estat"><div><b>' + fmtNum(t.r) + '</b><span>itens respondidos</span></div><div><b>' + pct(t.c, t.r) + '%</b><span>de acerto</span></div><div><b>' + fmtNum(t.c - t.e) + '</b><span>nota líquida acumulada</span></div>' +
     '<div><b>' + fmtNum(t.k) + '</b><span>cards revisados</span></div><div><b>' + seq + '</b><span>dias seguidos</span></div><div><b>' + (S.perfil.melhorSeq || 0) + '</b><span>melhor sequência</span></div></div>';
-  html += cartaoProntidao() + cartaoMistura();
+  html += cartaoProntidao() + cartaoCausasErro() + cartaoMistura();
   html += cartaoTempoHistorico();
   html += '<div class="cartao"><div class="secao-cab"><h2>Constância</h2><span class="mudo pequeno">Últimas 16 semanas</span></div>' + mapaCalor() + '</div>';
   // Os blocos já praticados vêm do mais fraco ao mais forte; os outros ficam recolhidos. Tocar num bloco abre um treino dele.

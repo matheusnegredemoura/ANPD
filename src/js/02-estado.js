@@ -157,6 +157,8 @@ function mesclarDoc(n, nuvem, local, localNovo) {
   // quando a mais nova não tem nenhuma
   p.dispensados = Object.assign({}, velho.dispensados, novo.dispensados);
   p.recuperados = Object.assign({}, velho.recuperados, novo.recuperados);
+  // Causa do erro marcada em qualquer aparelho; no mesmo item, vale a da cópia mais nova (inclusive a desmarcação, '')
+  p.causaErro = Object.assign({}, velho.causaErro, novo.causaErro);
   // Sessões pausadas: cada uma fica com o registro mais recente dos dois aparelhos (um simulado pela metade num deles
   // não some porque o outro gravou depois); a marca de encerrada, mais nova, vence a pausa antiga
   p.pausas = mesclarMapa(velho.pausas, novo.pausas, (a, b) => (num(b && b.ts) >= num(a && a.ts) ? b : a));

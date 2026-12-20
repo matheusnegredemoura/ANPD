@@ -241,6 +241,7 @@ async function executar(a, alvo) {
       break;
     }
     case 'contestar': folhaContestar(alvo.dataset.q); break;
+    case 'causa-erro': marcarCausa(alvo.dataset.q, alvo.dataset.c); break;
     case 'subtema':
       if (alvo.dataset.de) marcarEstudado(alvo.dataset.de);
       if (sessao) fecharSessao(true);

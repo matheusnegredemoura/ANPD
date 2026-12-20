@@ -1,5 +1,6 @@
 // Correção do item no treino: relógio do item no topo, palavras de polaridade grifadas só depois da resposta, a
-// correção sem formulário de causa do erro (errando ou acertando) e, no fim, o tempo médio por item. Na discursiva, a lista de
+// correção sem formulário de causa do erro (errando ou acertando; no erro, só a barra opcional de um toque, que não
+// trava o próximo item) e, no fim, o tempo médio por item. Na discursiva, a lista de
 // autoverificação aparece antes de corrigir.
 import { APP, abrirNavegador, diaDeEstudo, placar, vigiarErros } from './comum.mjs';
 import { montarDados } from '../build.mjs';
@@ -40,7 +41,9 @@ await passo('relógio do item, grifo de polaridade depois da resposta e correç�
   await p.waitForSelector('.veredito.no');
   conferir('grifo de polaridade depois da resposta', (await p.locator('.enunciado .g-alerta').count()) >= 1);
   const semCausa = async () => !(await p.locator('.cad-box, .causa-agora, [data-acao$="causa-erro"], [data-acao="causa-agora"]').count());
-  conferir('erro sem formulário de causa', await semCausa());
+  // No erro, a causa é uma barra opcional de botões (um toque, sem campo de texto); sem marcar nada, o próximo segue
+  const semFormulario = !(await p.locator('.cad-box, .causa-agora, [data-acao="causa-agora"], #sessao textarea, #sessao .autopsia-bar input').count());
+  conferir('erro sem formulário de causa (só a barra opcional)', semFormulario && (await p.locator('#sessao .autopsia-bar').count()) === 1);
   for (let k = 0; k < 2; k++) {
     await p.click('[data-acao="proximo"]');
     const i2 = await atual();

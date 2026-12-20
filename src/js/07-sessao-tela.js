@@ -275,6 +275,7 @@ function renderItem(q) {
     html += '<div class="veredito ' + (br ? 'defesa' : ok ? 'ok' : 'no') + '"><span>' + (br ? 'Em branco: defesa, sem perder coração. O gabarito é ' + gab + '.' : ok ? 'Você marcou ' + nomeResp(q, r) + ' e acertou.' : 'Você marcou ' + nomeResp(q, r) + '. O gabarito é ' + gab + '.') + '</span>' +
       (sessao.ultimoGanho ? '<span class="ganho ganho-voa">+' + sessao.ultimoGanho + ' XP' + (br ? '' : sessao.virada === 'plena' ? ' <small>virada</small>' : caiuEmProva(q) && sessao.modo !== 'relampago' ? ' <small>crítico</small>' : '') + '</span>' : '<span class="pequeno">' + (SEM_REPETICAO.has(id) ? 'Este texto não volta: vêm outros' : 'Foi para a lista curta') + '</span>') + '</div>';
     if (sessao.cansaco) html += avisoCansaco(sessao.cansaco);
+    if (!ok) html += barraCausa(q, r);
     html += extrasResposta(q);
     html += renderExplicacao(q);
     html += '<button class="btn primario largo" data-acao="proximo">' + (sessao.i < sessao.ids.length - 1 ? 'Próximo item' : 'Ver resultado') + '</button><p class="atalhos">Enter = próximo</p>';
@@ -295,6 +296,34 @@ function trechoEmContexto(q, t, pos) {
   if (depois.length > 200) depois = depois.slice(0, 180).replace(/\s\S*$/, '') + '…';
   if (!antes.trim() && !depois.trim()) return esc(t);
   return esc(antes) + '<mark>' + esc(t) + '</mark>' + esc(depois);
+}
+// Causa do erro: depois de errar (ou deixar em branco), a pessoa marca por que, com um toque. A marca fica no perfil
+// (S.perfil.causaErro: id do item → causa; '' quando desmarcada, para a desmarcação também chegar ao outro aparelho)
+// e o resumo, com o remédio da causa mais frequente, fica em Mais → Progresso. É opcional e não mexe na revisão do item.
+const CAUSAS_ERRO = [
+  { id: 'lacuna', rot: 'Não sabia', remedio: 'leia o artigo citado na Lei seca (ou a aula do subtema) antes de fazer mais itens do mesmo tema: questão não ensina o que nunca foi lido.' },
+  { id: 'memoria', rot: 'Esqueci prazo ou número', remedio: 'prazos, quóruns e percentuais se fixam com cards de lacuna digitada; faça os cards do artigo errado no mesmo dia.' },
+  { id: 'confusao', rot: 'Confundi normas', remedio: 'abra os dois dispositivos lado a lado (LGPD × resolução da ANPD, LGPD × GDPR, regra × exceção) e anote numa linha a diferença.' },
+  { id: 'leitura', rot: 'Li rápido', remedio: 'você sabia a regra: leia o item até o fim e grife a palavra que decide (sempre, apenas, exceto, pode × deve, prazo, sujeito).' },
+  { id: 'chute', rot: 'Chutei', remedio: 'no Cebraspe uma errada anula uma certa: sem base para decidir, deixe em branco. Veja em Mais → Progresso se o seu chute compensa.' }
+];
+function barraCausa(q, resp) {
+  const sel = (S.perfil.causaErro || {})[q.id] || '';
+  return '<div class="autopsia-bar" role="group" aria-label="Causa do erro (opcional)"><span class="autopsia-lbl">' + (resp === BRANCO ? 'Por que ficou em branco?' : 'Por que errei?') + '</span>' +
+    CAUSAS_ERRO.map((c) => '<button class="autopsia-pill" data-acao="causa-erro" data-q="' + esc(q.id) + '" data-c="' + c.id + '" aria-pressed="' + (sel === c.id) + '">' + esc(c.rot) + '</button>').join('') + '</div>';
+}
+// Tocar de novo na causa marcada desmarca. Atualiza só os botões, sem redesenhar a tela (a rolagem fica onde estava)
+function marcarCausa(qid, c) {
+  if (!qid || !CAUSAS_ERRO.some((x) => x.id === c)) return;
+  const mapa = (S.perfil.causaErro ||= {});
+  mapa[qid] = mapa[qid] === c ? '' : c;
+  Store.salvar('perfil');
+  document.querySelectorAll('.autopsia-pill[data-q="' + CSS.escape(qid) + '"]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === mapa[qid])));
+}
+function contagemCausas() {
+  const n = {};
+  for (const c of Object.values(S.perfil.causaErro || {})) if (c) n[c] = (n[c] || 0) + 1;
+  return n;
 }
 function renderExplicacao(q) {
   let html = '<div class="explica"><span class="gab">Gabarito' + (q.o ? (/preliminar/.test(q.pv) ? ' preliminar da banca' : gabConferido(q) ? (/na lei/.test(q.pv) ? ' conferido na lei' : ' conferido no texto') : ' oficial') : '') + ': ' + nomeGab(q) + ' · armadilha: ' + esc(D.armadilhas[q.a] || q.a) + '</span>';
@@ -538,6 +567,7 @@ function folhaItem(id, resp) {
   const q = QI.get(id);
   let html = cabFolha(nomeBloco(q.b), q.id) + renderApoio(q, false) + renderComando(q) + '<p class="enunciado">' + marcarTermos(q.e, 3) + '</p>' + renderAlternativas(q, resp, true);
   if (resp) html += '<div class="veredito ' + (resp === BRANCO ? 'defesa' : resp === q.g ? 'ok' : 'no') + '"><span>' + (resp === BRANCO ? (sessao.modo === 'simulado' ? 'Em branco.' : 'Em branco: defesa, sem perder coração.') : 'Você marcou ' + nomeResp(q, resp) + '.') + ' Gabarito: ' + nomeGab(q).toUpperCase() + '.</span></div>';
+  if (resp && resp !== q.g) html += barraCausa(q, resp);
   abrirFolha(html + renderExplicacao(q), 'Item ' + q.id);
 }
 // Artigo aberto na própria tela, logo abaixo do botão: sem folha por cima e sem trocar de aba, para funcionar igual em
