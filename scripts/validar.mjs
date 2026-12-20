@@ -180,6 +180,17 @@ export function validar({ silencioso = false } = {}) {
     if (t.tipo && t.tipo !== 'juridiques') erros.push(`glossário: tipo desconhecido em ${t.termo}: ${t.tipo}`);
   }
 
+  // Carta do mentor (topo de Hoje) e chave do ciclo noturno
+  for (const [arq, conferir] of [
+    ['carta.json', (c) => (!/^\d{4}-\d{2}-\d{2}$/.test(c.data || '') ? 'data fora do formato AAAA-MM-DD' : !Array.isArray(c.linhas) || !c.linhas.length || c.linhas.some((l) => typeof l !== 'string' || !l.trim()) ? 'linhas precisa ser uma lista de frases não vazias' : null)],
+    ['ciclo-noturno.json', (c) => (typeof c.ativo !== 'boolean' ? '"ativo" precisa ser true ou false' : null)],
+  ]) {
+    let c = null;
+    try { c = JSON.parse(readFileSync(join(RAIZ, 'dados', arq), 'utf8')); } catch (e) { erros.push(`dados/${arq}: ${e.message}`); continue; }
+    const msg = conferir(c);
+    if (msg) erros.push(`dados/${arq}: ${msg}`);
+  }
+
   if (!silencioso) {
     console.log(`Questões: ${questoes.length} · cards cloze: ${notas.length} notas / ${notas.reduce((s, n) => s + new Set(lacunas(n.texto).map((l) => l.n)).size, 0)} cards · glossário: ${glossario.length} termos`);
     for (const b of blocos) {
