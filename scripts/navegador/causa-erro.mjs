@@ -89,6 +89,20 @@ await passo('nas três últimas semanas, a estratégia entra sozinha', async () 
   await c2.close();
 });
 
+await passo('na reta final, a estratégia aparece com Mais do dia recolhido (celular)', async () => {
+  const c3 = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await c3.clock.install({ time: new Date('2027-04-05T09:00:00') });
+  await c3.addInitScript(() => { if (!sessionStorage.getItem('ui')) { sessionStorage.setItem('ui', '1'); localStorage.setItem('painel-anpd-ui', JSON.stringify({ vista: 'hoje', maisDia: false })); } });
+  const q = await c3.newPage();
+  vigiarErros(q, erros);
+  await q.goto(APP);
+  await q.waitForSelector('#vista-hoje [data-acao="mais-do-dia"][aria-expanded="false"]');
+  conferir('cartão de estratégia visível com Mais do dia fechado', (await q.locator('#vista-hoje .estrategia-box').count()) === 1);
+  await q.click('#vista-hoje [data-acao="mais-do-dia"]');
+  conferir('abrir Mais do dia não duplica o cartão', (await q.locator('#vista-hoje .estrategia-box').count()) === 1);
+  await c3.close();
+});
+
 conferir('sem erro de página', !erros.length, erros.join(' | '));
 await browser.close();
 fim(erros);

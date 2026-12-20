@@ -535,8 +535,11 @@ function renderHoje() {
   const pausas = cartaoPausas(fora), nPausas = (pausas.match(/class="pausa-linha/g) || []).length, aberto = maisDoDiaAberto();
   const resumo = ['roteiro ' + feitos + ' de ' + rt.passos.length].concat(nPausas ? [pl(nPausas, 'sessão guardada', 'sessões guardadas')] : []).join(' · ');
   const cabMais = '<div class="secao-cab mais-do-dia"><button class="mais-dia-btn" data-acao="mais-do-dia" aria-expanded="' + aberto + '"><span><b>Mais do dia</b><span class="pequeno mudo">' + esc(resumo) + '</span></span><span class="chevron" aria-hidden="true">' + (aberto ? '⌃' : '⌄') + '</span></button></div>';
-  const mais = aberto ? topo + cartaoEstrategiaProva(faltaPr) + pausas + roteiro + cartaoSemana() + cartaoPendencias() + cartaoJornada() + cartaoTempo() + cartaoTaticoMentorando() + modos + edital : '';
-  document.getElementById('vista-hoje').innerHTML = heroi + (localTopo ? local : '') + cartaMentor() + cartaoPadrao() + cabMais + mais + (localTopo ? '' : local) + '<p class="sync" id="sync"></p>';
+  // Na reta final o cartão de estratégia fica fora de "Mais do dia", que no celular vem recolhido; a prévia, aberta
+  // pelo botão do cartão do edital, continua lá dentro
+  const reta = faltaPr >= 0 && faltaPr <= RETA_FINAL_DIAS, estrategia = cartaoEstrategiaProva(faltaPr);
+  const mais = aberto ? topo + (reta ? '' : estrategia) + pausas + roteiro + cartaoSemana() + cartaoPendencias() + cartaoJornada() + cartaoTempo() + cartaoTaticoMentorando() + modos + edital : '';
+  document.getElementById('vista-hoje').innerHTML = heroi + (localTopo ? local : '') + cartaMentor() + cartaoPadrao() + (reta ? estrategia : '') + cabMais + mais + (localTopo ? '' : local) + '<p class="sync" id="sync"></p>';
   atualizarRodapeSync();
 }
 // Quando a conta não está disponível, o aviso não fica escondido no rodapé: sobe para o topo se o último backup tiver

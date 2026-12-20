@@ -316,6 +316,12 @@ function areaDose() {
       '<span class="dose-sub">Sobrou energia? O roteiro do plano está em Mais do dia.</span></div>';
   }
   const pDose = pausaDe(chaveDose()), pMin = pausaDe(chaveDoseMin());
+  // Noite de um dia que já rendeu sem a dose (o simulado do sábado, uma sessão do plano): nada de "Cansado? Cinco
+  // itens bastam" depois de 120 itens; a dose mínima fica como opção
+  if (hora >= HORA_NOITE && !pDose && !pMin && (d.r || 0) >= DOSE_N) {
+    return '<div class="dose rendeu"><span class="rotulo">Noite</span><b class="dose-tit">O dia já rendeu.</b><span class="dose-sub">' + resumo + '</span>' +
+      '<span class="dose-sub">Descanse: amanhã cedo, a dose inteira.</span><button class="linkish dose-alt" data-acao="dose-minima">Ainda assim, 5 dos que você errou</button></div>';
+  }
   if (hora >= HORA_NOITE && !pDose) {
     return '<div class="dose noite"><span class="rotulo">Noite</span><b class="dose-tit">Cansado? Cinco itens bastam.</b><span class="dose-sub">Só os que você errou. Amanhã cedo, a dose inteira.</span>' +
       '<button class="btn primario dose-btn" data-acao="dose-minima">' + esc(pMin ? 'Continuar · ' + resumoPausa(pMin) : 'Dose mínima · 5 itens') + '</button>' +

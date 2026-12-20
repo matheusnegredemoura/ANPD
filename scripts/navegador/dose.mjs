@@ -91,6 +91,17 @@ await passo('à noite, sem a dose: a dose mínima traz 5 erradas', async () => {
   await ctx.close();
 });
 
+await passo('à noite, sem a dose mas depois do simulado: o dia já rendeu e o anel diz meta batida', async () => {
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 20, itens, perfilExtra: { dias: { hoje: { r: 120, c: 90, e: 30, b: 0, xp: 0, k: 0, nc: 0, a: [], t: {} } } } });
+  const hero = (await p.textContent('#vista-hoje .cartao.hero')).replace(/\s+/g, ' ');
+  conferir('o dia já rendeu, com o resumo', /O dia já rendeu/.test(hero) && /120 itens hoje · 75% de acerto/.test(hero) && !/Cansado/.test(hero), hero.slice(0, 200));
+  conferir('a dose mínima fica como opção', (await p.locator('.cartao.hero [data-acao="dose-minima"]').count()) === 1);
+  const anel = (await p.textContent('#vista-hoje .anel .meio')).replace(/\s+/g, ' ').trim();
+  conferir('anel: 120 e meta batida, sem "120 de 20"', /^120\s*meta batida$/.test(anel), anel);
+  todosErros.push(...erros);
+  await ctx.close();
+});
+
 conferir('sem erro de página', !todosErros.length, todosErros.join(' | '));
 await browser.close();
 fim(todosErros);
