@@ -1,6 +1,7 @@
 // Dose da manhã: Hoje enxuto (destaque com a dose, "Mais do dia" recolhido), um toque abre o artigo do erro mais
-// recente e depois 15 questões (até 7 erradas ou com dúvida, no máximo 2 de LGPD, pelo menos 4 de línguas). Feita e
-// depois das 17h, "Hoje já valeu" com 5 minutos de cards; à noite sem ela, a dose mínima de 5 erradas.
+// recente e depois 15 questões (2 de português e 2 de inglês, 2 ou 3 dominados vencidos, até 5 erradas ou com dúvida, e
+// o resto pelo peso do edital corrigido pela prática dos últimos 14 dias). Feita e depois das 17h, "Hoje já valeu" com
+// 5 minutos de cards; à noite sem ela, a dose mínima de 5 erradas. No dia da prova, nada de dose.
 import { abrirNavegador, placar } from './comum.mjs';
 import { abrirSemeado, banco, itensDistintos, responderItem } from './semente.mjs';
 
@@ -47,13 +48,15 @@ await passo('de manhã, Hoje mostra a dose e recolhe o resto', async () => {
     await p.click('#sessao [data-acao="proximo"]');
   }
   const ds = ids.map((id) => disc(QI.get(id)));
-  conferir('no máximo 2 de LGPD', ds.filter((d) => d === 'lgpd').length <= 2, ds.join(','));
-  conferir('pelo menos 4 de línguas', ds.filter((d) => d === 'linguas').length >= 4, ds.join(','));
+  // Sem prática recente que conte (menos de 20 itens), vale o peso do edital: LGPD tem uns 35% da prova fora línguas
+  const nL = ds.filter((d) => d === 'lgpd').length;
+  conferir('LGPD no peso do edital (3 a 5 das 11 fora línguas)', nL >= 3 && nL <= 5, ds.join(','));
+  const blocos = ids.map((id) => QI.get(id).b);
+  conferir('2 de português e 2 de inglês', blocos.filter((b) => b === 'portugues').length >= 2 && blocos.filter((b) => b === 'ingles').length >= 2, blocos.join(','));
   const its = await p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).itens);
   const hoje = Math.max(...Object.values(its).map((r) => r[4]));
   const vistos = [...semeados].filter((id) => its[id][4] === hoje);
-  conferir('até 7 erradas ou com dúvida (todas as que cabem no teto de LGPD)', vistos.length === 7, vistos.length + ': ' + vistos.join(','));
-  conferir('das erradas de LGPD, só 2', vistos.filter((id) => disc(QI.get(id)) === 'lgpd').length === 2);
+  conferir('de 3 a 5 erradas ou com dúvida', vistos.length >= 3 && vistos.length <= 5, vistos.length + ': ' + vistos.join(','));
   await p.waitForSelector('#sessao [data-acao="fechar-sessao"]');
   await p.click('#sessao [data-acao="fechar-sessao"]');
   await p.waitForTimeout(200);
@@ -100,6 +103,48 @@ await passo('à noite, sem a dose mas depois do simulado: o dia já rendeu e o a
   conferir('anel: 120 e meta batida, sem "120 de 20"', /^120\s*meta batida$/.test(anel), anel);
   todosErros.push(...erros);
   await ctx.close();
+});
+
+await passo('com LGPD praticada demais e a fila de dominados cheia: a dose corrige a mistura e traz 3 dominados', async () => {
+  const u = new Set(semeados);
+  // 40 de LGPD respondidos nos últimos dias (nível 3, sem vencer) e 15 dominados vencidos de outras disciplinas
+  const muitos = itensDistintos((q) => disc(q) === 'lgpd', 40, u), dom = itensDistintos((q) => disc(q) && !['lgpd', 'linguas'].includes(disc(q)), 15, u);
+  const its0 = {};
+  muitos.forEach((q, i) => { its0[q.id] = [3, 5, 1, 0, -1 - (i % 5), 0, 0, 1]; });
+  for (const q of dom) its0[q.id] = [4, -3, 3, 0, -25, 0, 0, 1];
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, itens: its0 });
+  await p.click('[data-acao="dose"]');
+  if (await p.locator('#folha:not([hidden]) [data-acao="dose-comecar"]').count()) await p.click('[data-acao="dose-comecar"]');
+  await p.waitForSelector('#sessao:not([hidden]) .item-num');
+  const { QI } = banco(), ids = [];
+  for (let i = 0; i < 15; i++) { ids.push(await responderItem(p, true)); await p.click('#sessao [data-acao="proximo"]'); }
+  const ds = ids.map((id) => disc(QI.get(id)));
+  conferir('15 questões', ids.length === 15);
+  conferir('nenhuma de LGPD (passou do dobro do peso)', !ds.includes('lgpd'), ds.join(','));
+  const its = await p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).itens);
+  const hoje = Math.max(...Object.values(its).map((r) => r[4]));
+  const feitos = dom.filter((q) => its[q.id][4] === hoje);
+  conferir('3 dominados vencidos dentro da dose', feitos.length === 3, String(feitos.length));
+  todosErros.push(...erros);
+  await ctx.close();
+});
+
+await passo('no dia da prova: sem dose, sem "dia livre", uma mensagem calma; no dia seguinte, nada quebra', async () => {
+  const d = new Date(), iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, itens, perfilExtra: { edital: { prova: iso } }, maisDia: true });
+  const hero = (await p.textContent('#vista-hoje .cartao.hero')).replace(/\s+/g, ' ');
+  conferir('mensagem de dia de prova', /Dia da prova/.test(hero) && /Boa prova/.test(hero), hero.slice(0, 200));
+  conferir('sem botão de dose nem de dose mínima', (await p.locator('#vista-hoje [data-acao="dose"], #vista-hoje [data-acao="dose-minima"]').count()) === 0);
+  const tela = (await p.textContent('#vista-hoje')).replace(/\s+/g, ' ');
+  conferir('o dia não aparece como livre', !/Dia livre/.test(tela) && /nada a estudar hoje/.test(tela), tela.slice(0, 300));
+  todosErros.push(...erros);
+  await ctx.close();
+  const ontem = new Date(d.getTime() - 864e5), isoOntem = ontem.getFullYear() + '-' + String(ontem.getMonth() + 1).padStart(2, '0') + '-' + String(ontem.getDate()).padStart(2, '0');
+  const depois = await abrirSemeado(browser, { hora: 7, itens, perfilExtra: { edital: { prova: isoOntem } }, maisDia: true });
+  const t2 = (await depois.p.textContent('#vista-hoje')).replace(/\s+/g, ' ');
+  conferir('depois da prova: a dose volta e a contagem diz que a data passou', (await depois.p.locator('#vista-hoje [data-acao="dose"]').count()) === 1 && /passou/.test(t2) && !/NaN|undefined/.test(t2), t2.slice(0, 200));
+  todosErros.push(...depois.erros);
+  await depois.ctx.close();
 });
 
 conferir('sem erro de página', !todosErros.length, todosErros.join(' | '));

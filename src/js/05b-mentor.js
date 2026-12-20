@@ -12,17 +12,28 @@ function agoraT() { const n = new Date(); return HOJE() * DIA_MS + (((n.getHours
 
 /* ---------- Anistia da revisão ---------- */
 // Uma vez só (marca em S.perfil.anistia): os dominados nunca errados e sem dúvida que venceram ganham uma nova data,
-// espalhada por igual nos 42 dias seguintes (ou até a véspera da prova, se vier antes), na ordem em que venceram. A
-// fila de mais de mil itens deixava de lado os 300 erros, que são o que mais rende rever. Com menos de ANISTIA_MIN
-// elegíveis a fila não está travada e nada muda (a marca fica do mesmo jeito: a migração não volta).
-const ANISTIA_DIAS = 42, ANISTIA_MIN = 50;
+// espalhada por igual nos dias seguintes, na ordem em que venceram. A fila de mais de mil itens deixava de lado os
+// 300 erros, que são o que mais rende rever. Com menos de ANISTIA_MIN elegíveis a fila não está travada e nada muda (a
+// marca fica do mesmo jeito: a migração não volta).
+// Versão 2 (auditoria de 4 meses simulados, 12/2026): a primeira anistia espalhava em 42 dias, uns 25 itens por dia,
+// mas o teto de manutenção é de uns 10: os dominados vencidos foram de 207 a 2.737. Agora os dias são os que cabem no
+// teto (itens ÷ teto, no mínimo 42), até 3 dias antes da prova. Quem já passou pela primeira (anistiaV menor que 2)
+// tem os dominados nunca errados dos próximos 42 dias reespalhados, só se passarem do teto diário.
+const ANISTIA_DIAS = 42, ANISTIA_MIN = 50, ANISTIA_VERSAO = 2;
+function diasParaEspalhar(n, teto) {
+  const falta = diaNum(dataProva()) - HOJE() - 3, precisa = Math.max(ANISTIA_DIAS, Math.ceil(n / Math.max(1, teto)));
+  return Math.max(1, falta >= 7 ? Math.min(precisa, falta) : precisa);
+}
 function migrarAnistia() {
-  if (S.perfil.anistia) return 0;
-  const hoje = HOJE();
-  const el = Object.entries(S.itens).filter(([id, r]) => r && r[0] >= 3 && !(r[3] > 0) && !(r[5] > 0) && !(r[6] > 0) && r[1] <= hoje && QI.has(id) && !SEM_REPETICAO.has(id));
-  S.perfil.anistia = hojeISO();
-  if (el.length >= ANISTIA_MIN) {
-    const falta = diaNum(dataProva()) - hoje - 3, dias = Math.max(1, falta >= 7 ? Math.min(ANISTIA_DIAS, falta) : ANISTIA_DIAS);
+  if (S.perfil.anistia && (S.perfil.anistiaV || 0) >= ANISTIA_VERSAO) return 0;
+  const hoje = HOJE(), teto = tetoManutencao(), primeira = !S.perfil.anistia;
+  const dominado = ([id, r]) => r && r[0] >= 3 && !(r[3] > 0) && !(r[5] > 0) && !(r[6] > 0) && QI.has(id) && !SEM_REPETICAO.has(id);
+  const el = Object.entries(S.itens).filter((x) => dominado(x) && x[1][1] <= hoje + (primeira ? 0 : ANISTIA_DIAS));
+  if (primeira) S.perfil.anistia = hojeISO();
+  S.perfil.anistiaV = ANISTIA_VERSAO;
+  const espalha = primeira ? el.length >= ANISTIA_MIN : el.length > teto * ANISTIA_DIAS;
+  if (espalha) {
+    const dias = diasParaEspalhar(el.length, teto);
     el.sort((a, b) => a[1][1] - b[1][1]);
     el.forEach(([id, r], i) => {
       const x = r.slice();
@@ -33,17 +44,46 @@ function migrarAnistia() {
     Store.salvar('itens');
   }
   Store.salvar('perfil');
-  return el.length >= ANISTIA_MIN ? el.length : 0;
+  return espalha ? el.length : 0;
+}
+// Fila de manutenção sem acúmulo: a cada abertura, os dominados vencidos que passam de FILA_DIAS dias de teto ganham
+// uma nova data, espalhada a partir de uma semana, no ritmo do teto (e até 2 dias antes da prova). Foram acertados três
+// vezes ou mais: esperar mais uns dias custa pouco, e uma fila de milhares escondia os erros. Ficam na fila os que já
+// foram errados ou respondidos com dúvida e, entre os outros, os que venceram há menos tempo (os mais frescos rendem
+// mais por revisão). Devolve quantos foram reagendados.
+const FILA_DIAS = 3, FILA_FOLGA = 7;
+function aliviarFila() {
+  const teto = tetoManutencao(), cabe = teto * FILA_DIAS, hoje = HOJE();
+  const fila = Q.filter((q) => dominadoVencido(q.id));
+  if (fila.length <= cabe) return 0;
+  fila.sort((a, b) => prioritario(b) - prioritario(a) || rec(b.id)[1] - rec(a.id)[1]);
+  const sai = fila.slice(cabe), lim = diaNum(dataProva()) - hoje - 2;
+  let dias = Math.max(14, Math.ceil(sai.length / teto));
+  if (lim > FILA_FOLGA) dias = Math.min(dias, lim - FILA_FOLGA + 1);
+  // perto da prova (ou depois dela), a folga é a de sempre
+  sai.sort((a, b) => rec(a.id)[1] - rec(b.id)[1]).forEach((q, i) => {
+    const x = rec(q.id).slice();
+    x[1] = hoje + FILA_FOLGA + Math.floor((i * dias) / sai.length);
+    if (lim >= 1 && lim <= FILA_FOLGA) x[1] = hoje + lim;
+    S.itens[q.id] = x;
+    Store.itensSujos.add(parteItem(q.id));
+  });
+  Store.salvar('itens');
+  return sai.length;
 }
 // Errado ou respondido com dúvida: na revisão do dia, vem antes dos outros
 function prioritario(q) { const r = rec(q.id); return !!r && (r[3] > 0 || r[5] > 0 || r[6] > 0); }
 
 /* ---------- Padrão detectado ---------- */
 // Ponto: o artigo do item (ou, sem artigo, a aula do subtema). Ponto crônico: tem item errado três vezes ou mais, ou
-// dois itens diferentes errados. Estado: "ler" (o último erro veio depois da última leitura), "refazer" (leu depois do
-// erro e ainda não acertou nada dele) e "resolvido" (acertou depois de ler). Item crônico de ponto em "ler" sai da
-// revisão até a leitura: repetir o item que você erra três vezes treina a lembrança da frase, e não a regra.
-const CRONICO = 3;
+// dois itens diferentes errados. Estado: "ler" (errou e ainda não leu), "refazer" (leu e ainda não respondeu o
+// bastante) e "resolvido". Item crônico de ponto em "ler" sai da revisão até a leitura: repetir o item que você erra
+// três vezes treina a lembrança da frase, e não a regra.
+// Depois de uma leitura contam só as respostas dadas desde ela (12/2026: na simulação de 4 meses, um ponto voltava a
+// "ler" a cada nova errada e só se resolvia acertando todos os itens; houve ponto lido 13 vezes, com "70 erros em 15
+// itens" no título): PONTO_ACERTO de acerto em pelo menos PONTO_MIN respostas resolve; PONTO_RELER erros pedem nova
+// leitura. Leitura sem contagem (marcas antigas) segue a regra anterior: errou depois de ler, ler de novo.
+const CRONICO = 3, PONTO_MIN = 4, PONTO_ACERTO = 0.8, PONTO_RELER = 3;
 function pontoDe(q) {
   if (!q || SEM_REPETICAO.has(q.id)) return null;
   if (q.art && LEIS[q.l] && ARTI.get(chave(q.l, q.art))) return chave(q.l, q.art);
@@ -55,13 +95,29 @@ function tituloPonto(k) {
   const a = ARTI.get(k);
   return rotuloArt(k) + (a ? (a.lei === 'lgpd' ? ' da LGPD' : ' · ' + LEIS[a.lei].curto) : '');
 }
-// Marcas com hora: erro e acerto por ponto (registrar), leitura por ponto (marcarLido, aula aberta)
+// Momento da última leitura do ponto: a marca com hora (marcarLido, aula aberta) ou, nos registros só com o dia (a lista
+// do dia, a primeira leitura, a trilha), o fim do dia: no mesmo dia do erro, vale como lida depois
+function momentoLeitura(k) {
+  let t = (S.perfil.leitura || {})[k] || 0, dl = -Infinity;
+  const marca = (iso) => { const d = diaNum(iso); if (d > dl) dl = d; };
+  const lidos = S.perfil.lidos || {};
+  if (lidos[k]) marca(lidos[k]);
+  for (const [iso, d] of Object.entries(S.perfil.dias || {})) if (d && Array.isArray(d.a) && d.a.includes(k)) marca(iso);
+  if (k.startsWith('tm:') && (S.perfil.trilha || {})[k.slice(3)]) marca(S.perfil.trilha[k.slice(3)]);
+  if (Number.isFinite(dl) && dl > Math.floor(t / DIA_MS)) t = Math.max(t, (dl + 1) * DIA_MS - 1);
+  return t;
+}
+// Marcas com hora por ponto: [último erro, último acerto, respostas e erros desde a leitura, leitura de referência]
 function notarPonto(q, ok) {
   const k = pontoDe(q);
   if (!k || ok == null) return;
   const m = S.perfil.pontoMarcas || {}, x = m[k] ? m[k].slice() : [0, 0];
   // Acerto só importa em ponto com erro (marcado aqui ou nos registros dos itens): o mapa não cresce com todo artigo
   if (ok) { if (!x[0] && !pontos().has(k)) return; x[1] = agoraT(); } else x[0] = agoraT();
+  const lt = momentoLeitura(k);
+  if (!(x[4] >= lt)) { x[2] = 0; x[3] = 0; x[4] = lt; }
+  x[2] = (x[2] || 0) + 1;
+  x[3] = (x[3] || 0) + (ok ? 0 : 1);
   S.perfil.pontoMarcas = Object.assign({}, m, { [k]: x });
   pontosCache = null;
 }
@@ -76,7 +132,7 @@ function podarMarcas() {
   for (const campo of ['pontoMarcas', 'leitura']) {
     const m = S.perfil[campo];
     if (!m) continue;
-    const vivo = Object.entries(m).filter(([, v]) => Math.max(...[].concat(v)) >= limite);
+    const vivo = Object.entries(m).filter(([, v]) => Math.max(...[].concat(v).slice(0, 2)) >= limite);
     if (vivo.length < Object.keys(m).length) S.perfil[campo] = Object.fromEntries(vivo);
   }
 }
@@ -89,12 +145,7 @@ function pontos() {
     const q = QI.get(id), k = q && pontoDe(q);
     if (k) (por.get(k) || por.set(k, []).get(k)).push([q, r]);
   }
-  // Último dia de leitura de cada artigo pelos registros sem hora: a lista do dia (14 dias) e a primeira leitura
-  const diaLido = new Map(), marca = (k, d) => { if (!(diaLido.get(k) >= d)) diaLido.set(k, d); };
-  for (const [k, iso] of Object.entries(S.perfil.lidos || {})) marca(k, diaNum(iso));
-  for (const [iso, d] of Object.entries(S.perfil.dias || {})) for (const k of (d && d.a) || []) marca(k, diaNum(iso));
-  for (const [st, iso] of Object.entries(S.perfil.trilha || {})) marca('tm:' + st, diaNum(iso));
-  const out = new Map(), marcas = S.perfil.pontoMarcas || {}, leit = S.perfil.leitura || {};
+  const out = new Map(), marcas = S.perfil.pontoMarcas || {};
   for (const [k, xs] of por) {
     const cron = xs.filter(([, r]) => r[3] >= CRONICO).length;
     if (!cron && xs.length < 2) continue;
@@ -105,13 +156,17 @@ function pontos() {
       erroT = Math.max(erroT, (r[0] === 0 ? r[4] : r[4] - 1) * DIA_MS);
       if (r[0] >= 1) acertoT = Math.max(acertoT, r[4] * DIA_MS + 1);
     }
-    // Leitura só com o dia conta como do fim dele: no mesmo dia do erro, vale como lida depois
-    let lerT = leit[k] || 0;
-    const dl = diaLido.get(k);
-    if (dl != null && dl > Math.floor(lerT / DIA_MS)) lerT = Math.max(lerT, (dl + 1) * DIA_MS - 1);
-    const estado = erroT > lerT ? 'ler' : acertoT > lerT ? 'resolvido' : 'refazer';
+    const lerT = momentoLeitura(k);
+    // Contagem desde a leitura: vale se nenhuma leitura veio depois da que ela tomou como referência
+    const desde = lerT > 0 && m[4] >= lerT ? { n: m[2] || 0, e: m[3] || 0 } : lerT > 0 && erroT <= lerT ? { n: 0, e: 0 } : null;
+    let estado;
+    if (!lerT) estado = 'ler';
+    else if (desde) estado = desde.n >= PONTO_MIN && (desde.n - desde.e) / desde.n >= PONTO_ACERTO ? 'resolvido' : desde.e >= PONTO_RELER ? 'ler' : 'refazer';
+    else estado = erroT > lerT ? 'ler' : acertoT > lerT ? 'resolvido' : 'refazer';
+    // marca antiga de acerto depois da leitura, sem contagem: continua resolvido
+    if (desde && !desde.n && acertoT > lerT && erroT <= lerT && !(m[4] >= lerT)) estado = 'resolvido';
     xs.sort((a, b) => b[1][3] - a[1][3]);
-    out.set(k, { k, estado, erros: xs.reduce((s, [, r]) => s + r[3], 0), n: xs.length, cron, itens: xs.map(([q]) => q.id), erroT, titulo: tituloPonto(k) });
+    out.set(k, { k, estado, erros: xs.reduce((s, [, r]) => s + r[3], 0), n: xs.length, cron, itens: xs.map(([q]) => q.id), erroT, lerT, desde, titulo: tituloPonto(k) });
   }
   pontosCache = out;
   if (typeof queueMicrotask === 'function') queueMicrotask(() => { pontosCache = null; }); else setTimeout(() => { pontosCache = null; }, 0);
@@ -125,20 +180,30 @@ function foraAteLer(id) {
   return !!p && p.estado === 'ler';
 }
 const ORDEM_ESTADO = { ler: 0, refazer: 1, resolvido: 2 };
-function pontosOrdenados() { return [...pontos().values()].sort((a, b) => b.erros - a.erros || b.erroT - a.erroT); }
+// Erros que contam agora: desde a última leitura, quando houve uma; senão, todos
+function errosRecentes(p) { return p.desde ? p.desde.e : p.erros; }
+function pontosOrdenados() { return [...pontos().values()].sort((a, b) => errosRecentes(b) - errosRecentes(a) || b.erros - a.erros || b.erroT - a.erroT); }
 function pontoUrgente() {
-  return [...pontos().values()].filter((p) => p.estado !== 'resolvido').sort((a, b) => ORDEM_ESTADO[a.estado] - ORDEM_ESTADO[b.estado] || b.cron - a.cron || b.erros - a.erros || b.erroT - a.erroT)[0] || null;
+  return [...pontos().values()].filter((p) => p.estado !== 'resolvido').sort((a, b) => ORDEM_ESTADO[a.estado] - ORDEM_ESTADO[b.estado] || b.cron - a.cron || errosRecentes(b) - errosRecentes(a) || b.erroT - a.erroT)[0] || null;
 }
 const ROTULO_ESTADO = { ler: 'Ler', refazer: 'Refazer', resolvido: 'Resolvido' };
-function frasePonto(p) { return p.titulo + ': ' + pl(p.erros, 'erro', 'erros') + ' em ' + pl(p.n, 'item', 'itens'); }
+// Resumo do ponto: antes da leitura, os erros nos itens; depois dela, só as respostas dadas desde então
+function resumoPonto(p) {
+  if (!p.desde) return pl(p.erros, 'erro', 'erros') + ' em ' + pl(p.n, 'item', 'itens');
+  const { n, e } = p.desde;
+  if (!n) return 'lido, falta refazer';
+  return (e ? pl(e, 'erro', 'erros') + ' em ' + pl(n, 'resposta', 'respostas') : n === 1 ? '1 certa' : n + ' de ' + n + ' certas') + ' desde a leitura';
+}
+function frasePonto(p) { return p.titulo + ': ' + resumoPonto(p); }
 function cartaoPadrao() {
-  const p = pontoUrgente();
+  const p = diaDaProva() ? null : pontoUrgente();
   if (!p) return '';
   const abertos = [...pontos().values()].filter((x) => x.estado !== 'resolvido').length, total = pontos().size;
-  const ler = p.estado === 'ler';
+  const ler = p.estado === 'ler', releitura = ler && p.desde;
   return '<div class="cartao padrao" data-ponto="' + esc(p.k) + '"><span class="rotulo">Padrão detectado</span>' +
     '<h2>' + esc(frasePonto(p)) + '</h2>' +
-    '<p>' + (ler ? 'Repetir não está resolvendo. Leia o ' + (p.k.startsWith('tm:') ? 'resumo da aula' : 'artigo') + ' (2 min) e depois refaça.' : 'Você já leu. Agora refaça ' + (p.n === 1 ? 'o item' : 'os ' + p.n + ' itens') + ', em questões novas quando houver.') + '</p>' +
+    '<p>' + (ler ? (releitura ? 'Os erros voltaram depois da leitura.' : 'Repetir não está resolvendo.') + ' Leia o ' + (p.k.startsWith('tm:') ? 'resumo da aula' : 'artigo') + ' (2 min) e depois refaça.'
+      : 'Você já leu. Agora refaça ' + (p.n === 1 ? 'o item' : 'os ' + p.n + ' itens') + ', em questões novas quando houver: ' + Math.round(PONTO_ACERTO * 100) + '% de acerto em ' + PONTO_MIN + ' respostas ou mais resolve o ponto.') + '</p>' +
     '<div class="linha-btns">' + (ler
       ? '<button class="btn primario" data-acao="ponto-ler" data-k="' + esc(p.k) + '">' + (p.k.startsWith('tm:') ? 'Ler a aula' : 'Ler o artigo') + '</button>'
       : '<button class="btn primario" data-acao="ponto-refazer" data-k="' + esc(p.k) + '">' + esc(rotuloPausa('ponto:' + p.k, 'Refazer agora · ' + pl(p.n, 'item', 'itens'))) + '</button>') +
@@ -149,10 +214,10 @@ function folhaPontos() {
   const ps = pontosOrdenados();
   const n = (e) => ps.filter((p) => p.estado === e).length;
   let html = cabFolha('Padrão detectado', pl(ps.length, 'ponto', 'pontos') + ' onde o erro se repete') +
-    '<p class="mudo">Ordenados pelo número de erros. Item errado ' + CRONICO + ' vezes ou mais sai da revisão até você ler o ponto; depois da leitura ele volta, e o acerto resolve o ponto.</p>' +
+    '<p class="mudo">Ordenados pelos erros recentes. Item errado ' + CRONICO + ' vezes ou mais sai da revisão até você ler o ponto; depois da leitura ele volta. Dali em diante contam só as respostas novas: ' + Math.round(PONTO_ACERTO * 100) + '% de acerto em pelo menos ' + PONTO_MIN + ' resolve o ponto, e ' + PONTO_RELER + ' erros pedem outra leitura.</p>' +
     '<p class="pequeno">' + n('ler') + ' para ler · ' + n('refazer') + ' para refazer · ' + n('resolvido') + ' ' + (n('resolvido') === 1 ? 'resolvido' : 'resolvidos') + '</p><ol class="lista-pontos">';
   for (const p of ps) {
-    html += '<li class="ponto-' + p.estado + '"><div><b>' + esc(p.titulo) + '</b><span class="pequeno mudo">' + pl(p.erros, 'erro', 'erros') + ' em ' + pl(p.n, 'item', 'itens') + (p.cron ? ' · ' + pl(p.cron, 'crônico', 'crônicos') : '') + '</span></div>' +
+    html += '<li class="ponto-' + p.estado + '"><div><b>' + esc(p.titulo) + '</b><span class="pequeno mudo">' + esc(resumoPonto(p)) + (p.cron ? ' · ' + pl(p.cron, 'crônico', 'crônicos') : '') + '</span></div>' +
       '<span class="estado-ponto">' + ROTULO_ESTADO[p.estado] + '</span>' +
       (p.estado === 'resolvido' ? '' : '<button class="btn pequeno' + (p.estado === 'ler' ? '' : ' primario') + '" data-acao="' + (p.estado === 'ler' ? 'ponto-ler' : 'ponto-refazer') + '" data-k="' + esc(p.k) + '">' + (p.estado === 'ler' ? 'Ler' : 'Refazer') + '</button>') + '</li>';
   }
@@ -195,22 +260,26 @@ function notaPadrao(q) {
 }
 
 /* ---------- Dose da manhã ---------- */
-// Um toque: o artigo do ponto mais urgente (ou do erro mais recente) e 15 questões. Até 7 erradas ou com dúvida já
-// vencidas; o resto, inéditas, repartidas pelo peso da disciplina na prova vezes o quanto dela ainda não foi visto,
-// com pelo menos 4 de línguas (dois itens de um texto de português e dois de um de inglês) e no máximo 2 de LGPD, que
-// já tem 62% das respostas. Itens reais primeiro. À noite, sem a dose feita, a versão mínima: 5 erradas.
-const DOSE_N = 15, DOSE_ERROS = 7, DOSE_LINGUAS = 4, DOSE_LGPD = 2, DOSE_MIN = 5, HORA_NOITE = 17;
+// Um toque: o artigo do ponto mais urgente (ou do erro mais recente) e 15 questões. Quatro de línguas (dois itens de um
+// texto de português e dois de um de inglês), DOSE_MANUT dominados vencidos (um a mais com a fila acima do teto do
+// dia) e o resto repartido entre as outras disciplinas pelo peso delas no edital, corrigido pelo desvio da prática dos
+// últimos 14 dias: a que está abaixo do peso ganha mais, a que passou do dobro não ganha nada. Em cada disciplina, até
+// DOSE_ERROS erradas ou com dúvida já vencidas no total da dose e, no resto, inéditas, com itens reais primeiro. À
+// noite, sem a dose feita, a versão mínima: 5 erradas.
+// Antes (até 12/2026) a dose tinha um teto fixo de 2 de LGPD e nenhum dominado: na simulação de 4 meses, LGPD ficou
+// com 20% das respostas para 32% da prova, e línguas e direito com 21% e 23% para 11% cada.
+const DOSE_N = 15, DOSE_ERROS = 5, DOSE_MANUT = 2, DOSE_LINGUAS = 4, DOSE_MIN = 5, HORA_NOITE = 17;
 function chaveDose(h) { return 'dose:' + (h || hojeISO()); }
 function chaveDoseMin(h) { return 'dose-min:' + (h || hojeISO()); }
 function doseFeita() { return !!(S.perfil.feitos[chaveDose()] || S.perfil.feitos[chaveDoseMin()]); }
 function discDe(q) { return (BI.get(q.b) || {}).disciplina; }
 function livreParaDose(q) { const r = rec(q.id); return (!r || r[0] < 0) && !RESERVA_MEDIDA.has(q.id) && !q.al; }
-function errosParaDose(n, usados, soVencidos) {
+function errosParaDose(n, usados, soVencidos, d) {
   const hoje = HOJE();
   return Q.filter((q) => {
     const r = rec(q.id);
     if (!r || usados.has(q.id) || SEM_REPETICAO.has(q.id) || !(r[3] > 0 || r[5] > 0 || r[6] > 0) || foraAteLer(q.id)) return false;
-    return !soVencidos || r[1] <= hoje;
+    return (!d || discDe(q) === d) && (!soVencidos || r[1] <= hoje);
   }).sort((a, b) => rec(b.id)[3] - rec(a.id)[3] || rec(b.id)[4] - rec(a.id)[4]).slice(0, n);
 }
 // Dois itens de um mesmo texto do bloco (preferindo texto de prova real e ainda não lido)
@@ -223,44 +292,44 @@ function textoDaDose(bloco, k, usados) {
   out.forEach((q) => usados.add(q.id));
   return out;
 }
+// Peso de cada disciplina (fora línguas) na dose: o do edital, corrigido pelo desvio da prática recente. Com p = parte
+// do edital e x = parte praticada nos últimos 14 dias (as duas sem línguas), o peso é max(0, 2p − x): igual a p quando
+// a prática bate com o edital, maior quando falta, zero quando passou do dobro
+function pesosDose() {
+  const m = misturaPraticada(), ls = m.linhas.filter((l) => l.d !== 'linguas' && l.peso > 0), est = estatDisciplinas();
+  const somaP = ls.reduce((a, l) => a + l.peso, 0), tot = ls.reduce((a, l) => a + ((est[l.d] || {}).rec || 0), 0);
+  return ls.map((l) => { const p = l.peso / somaP, x = tot >= 20 ? ((est[l.d] || {}).rec || 0) / tot : p; return [l.d, Math.max(0, 2 * p - x)]; }).filter(([, w]) => w > 0);
+}
 function selecionarDose() {
-  const usados = new Set(), out = [];
-  const erros = errosParaDose(DOSE_ERROS * 3, usados, true);
-  let lgpd = 0;
-  for (const q of erros) {
-    if (out.length >= DOSE_ERROS) break;
-    if (discDe(q) === 'lgpd') { if (lgpd >= DOSE_LGPD) continue; lgpd++; }
-    out.push(q); usados.add(q.id);
-  }
+  const usados = new Set(), erros = [], ineditos = [];
   const linguas = textoDaDose('portugues', DOSE_LINGUAS / 2, usados).concat(textoDaDose('ingles', DOSE_LINGUAS / 2, usados));
-  const resto = DOSE_N - out.length - linguas.length;
-  // Prioridade de cada disciplina: peso na prova × (1 − parte do banco dela já vista)
-  const vistos = {}, total = {};
-  for (const q of Q) { const d = discDe(q); if (!d || d === 'linguas' || q.al) continue; total[d] = (total[d] || 0) + 1; const r = rec(q.id); if (r && r[0] >= 0) vistos[d] = (vistos[d] || 0) + 1; }
-  const pesos = Object.keys(total).filter((d) => d !== 'lgpd' || lgpd < DOSE_LGPD).map((d) => [d, ((PONTOS_DISC[d] || 0) / (PONTOS_PROVA || 1)) * (1 - (vistos[d] || 0) / total[d])]).filter(([, w]) => w > 0);
-  const cotas = repartir(resto, pesos);
-  if (cotas.lgpd > DOSE_LGPD - lgpd) {
-    const sobra = cotas.lgpd - (DOSE_LGPD - lgpd), alvo = pesos.filter(([d]) => d !== 'lgpd').sort((a, b) => b[1] - a[1])[0];
-    cotas.lgpd = DOSE_LGPD - lgpd;
-    if (alvo) cotas[alvo[0]] = (cotas[alvo[0]] || 0) + sobra;
-  }
-  const estudados = blocosEstudados(), ineditos = [];
+  const fila = manutencaoHoje(), nManut = fila.length >= tetoManutencao() ? DOSE_MANUT + 1 : DOSE_MANUT;
+  const manut = fila.filter((q) => !usados.has(q.id)).slice(0, nManut);
+  manut.forEach((q) => usados.add(q.id));
+  const pesos = pesosDose(), cotas = repartir(DOSE_N - linguas.length - manut.length, pesos);
+  const estudados = blocosEstudados();
   const daDisc = (d) => { const de = (b) => (BI.get(b) || {}).disciplina === d, bs = estudados.concat(BLOCOS_BASICOS).filter(de); return [...new Set(bs.length ? bs : BLOCOS.map((b) => b.id).filter(de))].flatMap((b) => POR_BLOCO.get(b) || []); };
-  for (const [d, k] of Object.entries(cotas)) {
-    if (k <= 0) continue;
+  const ineditosDe = (d, k) => {
     let pool = daDisc(d).filter((q) => livreParaDose(q) && !usados.has(q.id));
     if (pool.length < k) pool = pool.concat(Q.filter((q) => discDe(q) === d && livreParaDose(q) && !usados.has(q.id) && !pool.includes(q)));
-    embaralhar(pool).sort((a, b) => !!b.o - !!a.o).slice(0, k).forEach((q) => { usados.add(q.id); ineditos.push(q); });
+    const out = embaralhar(pool).sort((a, b) => !!b.o - !!a.o).slice(0, k);
+    out.forEach((q) => { usados.add(q.id); ineditos.push(q); });
+    return out.length;
+  };
+  // Cada disciplina enche a cota com as erradas vencidas dela (até DOSE_ERROS na dose toda) e depois com inéditas
+  for (const [d, k] of Object.entries(cotas).sort((a, b) => b[1] - a[1])) {
+    if (k <= 0) continue;
+    const e = errosParaDose(Math.min(k, DOSE_ERROS - erros.length), usados, true, d);
+    e.forEach((q) => { usados.add(q.id); erros.push(q); });
+    ineditosDe(d, k - e.length);
   }
-  // Faltou inédito (banco visto): completa com mais erros, sem passar do teto de LGPD
-  let falta = DOSE_N - out.length - linguas.length - ineditos.length;
-  if (falta > 0) for (const q of errosParaDose(falta * 3, usados, false)) {
-    if (falta <= 0) break;
-    if (discDe(q) === 'lgpd' && lgpd >= DOSE_LGPD) continue;
-    if (discDe(q) === 'lgpd') lgpd++;
-    out.push(q); usados.add(q.id); falta--;
-  }
-  return embaralhar(out).concat(embaralhar(ineditos), linguas);
+  // Faltou (banco visto numa disciplina): completa pela ordem dos pesos, com erradas e depois inéditas de outra
+  let falta = DOSE_N - linguas.length - manut.length - erros.length - ineditos.length;
+  const ordem = pesos.slice().sort((a, b) => b[1] - a[1]).map(([d]) => d);
+  for (const q of errosParaDose(Math.max(0, Math.min(falta, DOSE_ERROS - erros.length)), usados, true)) { usados.add(q.id); erros.push(q); falta--; }
+  for (const d of ordem) if (falta > 0) falta -= ineditosDe(d, falta);
+  if (falta > 0) for (const q of errosParaDose(falta, usados, false)) { usados.add(q.id); erros.push(q); }
+  return embaralhar(erros.concat(manut)).concat(embaralhar(ineditos), linguas);
 }
 // Artigo da dose: o do ponto mais urgente com artigo; senão, o do erro mais recente
 function artigoDaDose() {
@@ -304,7 +373,15 @@ function cards5min() {
 }
 // Área da dose no topo de Hoje: de manhã e à tarde, o botão grande; feita e depois das 17h, "Hoje já valeu"; à noite
 // sem ela, a versão mínima
+// Dia da prova: nada de dose nem de "dia livre"; uma mensagem calma no lugar (a auditoria de 12/2026 achou a dose da
+// manhã oferecida na manhã da prova)
+function diaDaProva() { return diaNum(dataProva()) === HOJE(); }
 function areaDose() {
+  if (diaDaProva()) {
+    return '<div class="dose feita prova"><span class="rotulo">Dia da prova</span><b class="dose-tit">Hoje é a prova. O estudo está feito.</b>' +
+      '<span class="dose-sub">Nada de questão hoje: o que você sabe já está aí. Coma bem, saia com folga e leve o documento com foto e a caneta.</span>' +
+      '<span class="dose-sub">Na prova, as básicas primeiro e, sem base nenhuma, branco. Boa prova.</span></div>';
+  }
   const hora = new Date().getHours(), feita = doseFeita(), d = S.perfil.dias[hojeISO()] || {};
   const resumo = (d.r || 0) ? pl(d.r, 'item', 'itens') + ' hoje · ' + pct(d.c || 0, d.r) + '% de acerto' : '';
   if (feita && hora >= HORA_NOITE) {

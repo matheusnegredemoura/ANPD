@@ -55,13 +55,21 @@ function cartaoConquistas() {
 // o banco, que tendem a ser mais fáceis. A nota estimada usa, por disciplina, o acerto nos reais quando há 10 ou mais
 // respondidos; senão, o acerto nos do banco multiplicado pela razão geral reais ÷ banco (medida a partir de 30 reais).
 // Conta só certo/errado e supõe todos os itens marcados: cada item vale 2p − 1 do seu peso.
+// Cobertura (12/2026): o acerto de primeira sozinho não separava quem estudou 40% do plano de quem fez tudo (na
+// simulação de 4 meses, 112 contra 108). Disciplina pouco vista (menos de PRONT_COBRE do banco ou de PRONT_RESP
+// respostas) tem o acerto puxado para PRONT_BASE, um acerto-base conservador, na proporção do que falta ver, e a faixa
+// alarga junto; disciplina sem resposta nenhuma entra com o acerto-base, em vez de ficar fora da conta.
+const PRONT_COBRE = 0.25, PRONT_RESP = 30, PRONT_BASE = 0.6, PRONT_BASE_DP = 0.15;
 function prontidao() {
   const z = () => ({ c: 0, n: 0 });
-  const real = z(), banco = z(), porD = {};
+  const real = z(), banco = z(), porD = {}, total = {}, vistos = {};
   for (const q of Q) {
     if (q.al) continue;
     const r = rec(q.id), d = (BI.get(q.b) || {}).disciplina;
-    if (!r || r[7] == null || !PONTOS_DISC[d]) continue;
+    if (!PONTOS_DISC[d]) continue;
+    total[d] = (total[d] || 0) + 1;
+    if (r && r[0] >= 0) vistos[d] = (vistos[d] || 0) + 1;
+    if (!r || r[7] == null) continue;
     const x = (porD[d] ||= { r: z(), b: z() });
     for (const t of q.o ? [real, x.r] : [banco, x.b]) { t.n++; t.c += r[7]; }
   }
@@ -69,7 +77,7 @@ function prontidao() {
   // Var(ln p̂) ≈ (1 − p)/(n·p): incerteza relativa de uma taxa de acerto, para levar a do fator à nota
   const vrel = (t) => { const q = (t.c + 1) / (t.n + 2); return (1 - q) / (q * t.n); };
   const vFator = fator === 1 ? 0 : vrel(real) + vrel(banco);
-  let soma = 0, peso = 0, vSoma = 0;
+  let soma = 0, peso = 0, vSoma = 0, medido = 0;
   const linhas = Object.keys(PONTOS_DISC).sort((a, b) => PONTOS_DISC[b] - PONTOS_DISC[a]).map((d) => {
     const x = porD[d] || { r: z(), b: z() }, w = PONTOS_DISC[d];
     let p = null, fonte = 'sem dados', vp = 0;
@@ -80,16 +88,32 @@ function prontidao() {
       p = Math.min(1, (x.b.c / x.b.n) * fd); fonte = fd === 1 ? 'banco' : 'banco corrigido';
       const q = (x.b.c + 1) / (x.b.n + 2); vp = ((q * (1 - q)) / x.b.n) * fd * fd + p * p * vFator;
     }
-    if (p != null) { soma += w * (2 * p - 1); peso += w; vSoma += w * w * 4 * vp; }
-    return { d, x, p, fonte };
+    // Confiança na medida: cobertura do banco e número de respostas, cada uma até o seu mínimo
+    const cobre = total[d] ? (vistos[d] || 0) / total[d] : 0, resp = x.r.n + x.b.n;
+    const conf = p == null ? 0 : Math.min(1, cobre / PRONT_COBRE, resp / PRONT_RESP);
+    const pu = p == null ? PRONT_BASE : conf * p + (1 - conf) * PRONT_BASE;
+    const vu = conf * conf * vp + (1 - conf) * (1 - conf) * PRONT_BASE_DP * PRONT_BASE_DP;
+    if (p != null) medido += w;
+    soma += w * (2 * pu - 1); peso += w; vSoma += w * w * 4 * vu;
+    // Pontos que a disciplina deixa de render: do peso inteiro, o que o acerto estimado não alcança
+    return { d, x, p, fonte, cobre, conf, pu, perde: w * 2 * (1 - pu) };
   });
   // Faixa de 95%: a nota é a soma ponderada do acerto líquido (2p − 1) de cada disciplina, e a incerteza de cada uma
-  // entra com o próprio número de itens (Σ w²·4·Var(p) ÷ (Σ w)²); as medidas pelo banco somam a incerteza do fator
-  const nota = peso ? (soma / peso) * PONTOS_PROVA : null;
-  const meia = peso && real.n ? (1.96 * Math.sqrt(vSoma) / peso) * PONTOS_PROVA : null;
+  // entra com o próprio número de itens (Σ w²·4·Var(p) ÷ (Σ w)²); as medidas pelo banco somam a incerteza do fator, e
+  // as pouco vistas, a do acerto-base
+  const nota = medido ? (soma / peso) * PONTOS_PROVA : null;
+  const meia = nota != null && real.n ? (1.96 * Math.sqrt(vSoma) / peso) * PONTOS_PROVA : null;
   const faixa = nota != null && meia != null ? [Math.max(-PONTOS_PROVA, Math.round(nota - meia)), Math.min(PONTOS_PROVA, Math.round(nota + meia))] : null;
   const semReais = linhas.filter((l) => l.p != null && l.fonte !== 'reais').length, semDados = linhas.filter((l) => l.p == null).length;
-  return { real, banco, fator, linhas, nota, faixa, semReais, semDados, cobre: peso / PONTOS_PROVA };
+  const pior = linhas.slice().sort((a, b) => b.perde - a.perde)[0] || null;
+  return { real, banco, fator, linhas, nota, faixa, semReais, semDados, cobre: medido / PONTOS_PROVA, pior };
+}
+// Uma linha: a disciplina que mais tira pontos da estimativa, em números redondos
+function frasePior(pr) {
+  const l = pr.pior;
+  if (!l || pr.nota == null || l.perde < 1) return '';
+  const pouco = l.p == null ? ', ainda sem respostas' : l.conf < 1 ? ', pouco vista (' + Math.round(l.cobre * 100) + '% do banco)' : '';
+  return 'Mais tira pontos: ' + (DI.get(l.d) || { nome: l.d }).nome + ', cerca de ' + Math.round(l.perde) + ' dos ' + PONTOS_DISC[l.d] + pouco;
 }
 // Mistura praticada nos últimos 14 dias × peso de cada disciplina na prova: as intercaladas cobrem o que falta
 function cartaoMistura() {
@@ -113,8 +137,10 @@ function cartaoProntidao() {
     '<div class="dom-linha"><span class="nome">Itens reais de prova · ' + pl(real.n, 'primeira resposta', 'primeiras respostas') + '</span>' + barra(real.n ? real.c / real.n : 0) + '<span class="val">' + taxa(real) + '</span></div>' +
     '<div class="dom-linha"><span class="nome">Itens escritos para o banco · ' + pl(banco.n, 'primeira resposta', 'primeiras respostas') + '</span>' + barra(banco.n ? banco.c / banco.n : 0) + '<span class="val">' + taxa(banco) + '</span></div></div>';
   if (pr.nota != null && pr.cobre >= 0.5) {
-    html += '<div class="nota-final"><span class="grande">' + Math.round(pr.nota) + '</span><span class="mudo">de ' + PONTOS_PROVA + ' pontos líquidos, se marcasse a prova inteira hoje' + (pr.faixa ? '; com 95% de confiança, entre ' + pr.faixa[0] + ' e ' + pr.faixa[1] + '. A faixa estreita conforme você responde itens reais' : '') + (pr.cobre < 0.99 ? '. A estimativa cobre ' + Math.round(pr.cobre * 100) + '% da nota; o resto ainda não tem respostas' : '') + (pr.semReais ? '. ' + pl(pr.semReais, 'disciplina é estimada', 'disciplinas são estimadas') + ' pelo banco, por ter menos de 10 itens reais respondidos' : '') + '.</span></div>';
+    html += '<div class="nota-final"><span class="grande">' + Math.round(pr.nota) + '</span><span class="mudo">de ' + PONTOS_PROVA + ' pontos líquidos, se marcasse a prova inteira hoje' + (pr.faixa ? '; com 95% de confiança, entre ' + pr.faixa[0] + ' e ' + pr.faixa[1] + '. A faixa estreita conforme você responde itens reais' : '') + (pr.cobre < 0.99 ? '. Só ' + Math.round(pr.cobre * 100) + '% da nota tem medida própria; o resto entra com um acerto-base de ' + Math.round(PRONT_BASE * 100) + '%' : '') + (pr.linhas.some((l) => l.p != null && l.conf < 1) ? '. Disciplina pouco vista (menos de ' + Math.round(PRONT_COBRE * 100) + '% do banco ou de ' + PRONT_RESP + ' respostas) conta com um acerto mais perto desse acerto-base, e a faixa alarga' : '') + (pr.semReais ? '. ' + pl(pr.semReais, 'disciplina é estimada', 'disciplinas são estimadas') + ' pelo banco, por ter menos de 10 itens reais respondidos' : '') + '.</span></div>';
   }
+  const pior = pr.cobre >= 0.5 ? frasePior(pr) : '';
+  if (pior) html += '<p class="pront-pior">' + esc(pior) + '.</p>';
   let leitura;
   if (real.n < 30) leitura = 'Com ' + pl(real.n, 'item real respondido', 'itens reais respondidos') + ', ainda não dá para comparar. A medida fica confiável perto de 100 itens reais: faltam ' + Math.max(0, 100 - real.n) + '. Até lá, a estimativa usa os itens do banco, que tendem a ser mais fáceis que os da banca.';
   else {
@@ -128,7 +154,7 @@ function cartaoProntidao() {
   const comDados = pr.linhas.filter((l) => l.x.r.n + l.x.b.n);
   if (comDados.length) {
     html += '<details class="det-lista" data-det="prontidao"' + (UI.det.prontidao ? ' open' : '') + '><summary>Por disciplina</summary><div class="tabela-env"><table class="tabela"><thead><tr><th>Disciplina</th><th>Na nota</th><th>Reais</th><th>Banco</th><th>Usado</th></tr></thead><tbody>' +
-      comDados.map((l) => '<tr><td>' + esc((DI.get(l.d) || { nome: l.d }).nome) + '</td><td class="num">' + PONTOS_DISC[l.d] + '</td><td class="num">' + (l.x.r.n ? pct(l.x.r.c, l.x.r.n) + '% de ' + l.x.r.n : '—') + '</td><td class="num">' + (l.x.b.n ? pct(l.x.b.c, l.x.b.n) + '% de ' + l.x.b.n : '—') + '</td><td>' + (l.p == null ? 'menos de 10 respostas' : Math.round(l.p * 100) + '% (' + l.fonte + ')') + '</td></tr>').join('') +
+      comDados.map((l) => '<tr><td>' + esc((DI.get(l.d) || { nome: l.d }).nome) + '</td><td class="num">' + PONTOS_DISC[l.d] + '</td><td class="num">' + (l.x.r.n ? pct(l.x.r.c, l.x.r.n) + '% de ' + l.x.r.n : '—') + '</td><td class="num">' + (l.x.b.n ? pct(l.x.b.c, l.x.b.n) + '% de ' + l.x.b.n : '—') + '</td><td>' + (l.p == null ? 'menos de 10 respostas' : Math.round(l.p * 100) + '% (' + l.fonte + ')' + (l.conf < 1 ? '; conta ' + Math.round(l.pu * 100) + '%, ' + Math.round(l.cobre * 100) + '% do banco visto' : '')) + '</td></tr>').join('') +
       '</tbody></table></div>' +
       '<p class="pequeno">Itens reais ainda inéditos, da disciplina mais perto do fim para a mais folgada: ' + Object.entries(ined).filter(([d]) => DI.has(d)).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).map(([d, x]) => esc(DI.get(d).nome) + ' ' + x[0] + ' de ' + x[1]).join('; ') + '. Quando acabam numa disciplina, o treino dela fica só com itens escritos para o banco e a prontidão para de acompanhar o seu progresso ali; a reposição vem de itens reais de outros bancos, com o gabarito conferido na lei.</p></details>';
   }

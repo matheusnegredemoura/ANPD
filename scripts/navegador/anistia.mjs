@@ -1,5 +1,7 @@
 // Anistia da fila: na primeira abertura depois da mudança, os dominados vencidos sem erro nem dúvida se espalham
 // pelas próximas semanas (uma vez só, marcada no perfil); os errados e os com dúvida não mudam e vêm primeiro na revisão.
+// Versão 2: espalha no ritmo do teto de manutenção (10 por dia sem ritmo medido), reespalha a primeira anistia só se
+// ela passou do teto, e a cada abertura o excedente de dominados vencidos (acima de 3 dias de teto) ganha nova data.
 import { abrirNavegador, placar } from './comum.mjs';
 import { abrirSemeado, banco, responderItem } from './semente.mjs';
 
@@ -70,7 +72,51 @@ await passo('na revisão, os errados e os com dúvida vêm primeiro', async () =
   await p.click('#sessao [data-acao="fechar-sessao"]');
 });
 
-conferir('sem erro de página', !erros.length, erros.join(' | '));
 await ctx.close();
+
+// Datas relativas a hoje, no fuso do navegador (o mesmo da semente)
+const isoMais = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const porDia = (ds) => Object.values(ds.reduce((m, d) => ((m[d] = (m[d] || 0) + 1), m), {}));
+const mais = (n) => { const out = []; for (const q of livres) { if (out.length >= n) break; if (!usados.has(q.id)) { usados.add(q.id); out.push(q.id); } } return out; };
+const semear = async (its, perfilExtra) => {
+  const r = await abrirSemeado(browser, { hora: 7, itens: its, perfilExtra });
+  erros.push(...r.erros);
+  const s = await r.p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')));
+  await r.ctx.close();
+  return s;
+};
+
+await passo('primeira anistia já feita e acima do teto: reespalha no ritmo de 10 por dia', async () => {
+  const ids = mais(600), its = {};
+  ids.forEach((id, i) => { its[id] = [4, 1 + (i % 42), 3, 0, -20, 0, 0, 1]; });
+  const s = await semear(its, { anistia: isoMais(-10), edital: { prova: isoMais(200) } });
+  const prox = ids.map((id) => s.itens[id][1] - hojeN);
+  conferir('no máximo 10 por dia', Math.max(...porDia(prox)) <= 10, String(Math.max(...porDia(prox))));
+  conferir('entre amanhã e 60 dias', Math.min(...prox) >= 1 && Math.max(...prox) <= 60, Math.min(...prox) + '..' + Math.max(...prox));
+  conferir('marca da versão 2, a data da primeira fica', s.perfil.anistiaV === 2 && s.perfil.anistia === isoMais(-10), JSON.stringify([s.perfil.anistiaV, s.perfil.anistia]));
+});
+
+await passo('primeira anistia já feita e dentro do teto: nada muda', async () => {
+  const ids = mais(100), its = {};
+  ids.forEach((id, i) => { its[id] = [4, 1 + (i % 42), 3, 0, -20, 0, 0, 1]; });
+  const s = await semear(its, { anistia: isoMais(-10), edital: { prova: isoMais(200) } });
+  conferir('datas iguais', ids.every((id) => s.itens[id][1] === hojeN + its[id][1]));
+  conferir('marca da versão 2', s.perfil.anistiaV === 2);
+});
+
+await passo('fila de dominados vencidos acima de 3 dias de teto: o excedente ganha nova data com folga', async () => {
+  const ids = mais(80), err = mais(5), its = {};
+  ids.forEach((id, i) => { its[id] = [4, -1 - i, 3, 0, -30 - i, 0, 0, 1]; });
+  for (const id of err) its[id] = [3, -40, 3, 1, -50, 0, 0, 1];
+  const s = await semear(its, { anistia: isoMais(-60), anistiaV: 2, edital: { prova: isoMais(200) } });
+  const venc = ids.concat(err).filter((id) => s.itens[id][1] <= hojeN);
+  conferir('ficam 30 vencidos (3 dias de teto)', venc.length === 30, String(venc.length));
+  conferir('os já errados ficam na fila', err.every((id) => s.itens[id][1] <= hojeN));
+  conferir('dos outros, ficam os que venceram há menos tempo', ids.slice(0, 25).every((id) => s.itens[id][1] <= hojeN));
+  const prox = ids.slice(25).map((id) => s.itens[id][1] - hojeN);
+  conferir('os reagendados voltam de 7 dias em diante, até 10 por dia', Math.min(...prox) >= 7 && Math.max(...porDia(prox)) <= 10, prox.join(','));
+});
+
+conferir('sem erro de página', !erros.length, erros.join(' | '));
 await browser.close();
 fim(erros);

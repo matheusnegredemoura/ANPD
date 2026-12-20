@@ -168,9 +168,15 @@ function mesclarDoc(n, nuvem, local, localNovo) {
   p.recordes = mesclarMapa(nuvem.recordes, local.recordes, (a, b) => Math.max(num(a), num(b)));
   // Padrão detectado: marcas de erro e acerto por ponto e de leitura, a mais recente de cada lado; a anistia feita em
   // qualquer aparelho não se repete no outro
-  p.pontoMarcas = mesclarMapa(nuvem.pontoMarcas, local.pontoMarcas, (a, b) => (a && b ? [Math.max(num(a[0]), num(b[0])), Math.max(num(a[1]), num(b[1]))] : a || b));
+  // As contagens desde a leitura (posições 2 a 4) vêm do lado com a leitura mais recente; na mesma, do que contou mais
+  p.pontoMarcas = mesclarMapa(nuvem.pontoMarcas, local.pontoMarcas, (a, b) => {
+    if (!a || !b) return a || b;
+    const c = num(a[4]) !== num(b[4]) ? (num(a[4]) > num(b[4]) ? a : b) : num(a[2]) >= num(b[2]) ? a : b;
+    return [Math.max(num(a[0]), num(b[0])), Math.max(num(a[1]), num(b[1]))].concat(c.length > 2 ? [num(c[2]), num(c[3]), num(c[4])] : []);
+  });
   p.leitura = mesclarMapa(nuvem.leitura, local.leitura, (a, b) => Math.max(num(a), num(b)));
   p.anistia = [nuvem.anistia, local.anistia].filter(Boolean).sort()[0];
+  if (nuvem.anistiaV || local.anistiaV) p.anistiaV = Math.max(num(nuvem.anistiaV), num(local.anistiaV));
   p.criado = [nuvem.criado, local.criado].filter(Boolean).sort()[0] || hojeISO();
   if (!p.ui && velho.ui) p.ui = velho.ui;
   p.rpg = mesclarRPG(velho.rpg, novo.rpg);
@@ -337,7 +343,7 @@ const Store = {
     if (sujos.length) this.salvar(...sujos);
     // Primeira abertura com preferências na conta: leva as deste navegador
     if (!S.perfil.ui) salvarUI();
-    try { migrarAnistia(); } catch (e) { registrarErro('reagendar a revisão (anistia)', e); }
+    try { migrarAnistia(); aliviarFila(); } catch (e) { registrarErro('reagendar a revisão (anistia)', e); }
     renderTudo();
   },
   salvar(...nomes) {
