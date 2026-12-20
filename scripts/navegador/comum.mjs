@@ -28,7 +28,26 @@ export async function abrirNavegador() {
     console.error('Falta o pacote playwright. Rode: npm install --no-save playwright');
     process.exit(2);
   }
-  return chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+  const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+  // "Mais do dia" (o roteiro, a semana, a Jornada e o resto de Hoje) fica recolhido no celular. Os testes que clicam
+  // nesses cartões abrem com ele aberto, como quem já o abriu uma vez; os testes da tela de Hoje enxuta (dose.mjs,
+  // padrao.mjs) gravam maisDia: false, e o que o teste grava prevalece. A leitura é que leva o padrão, sem gravar
+  // nada: no file://, script de início que grava no armazenamento faz o Chromium às vezes abrir o documento seguinte
+  // com o armazenamento vazio (ver fria.mjs), e os testes que recarregam a página perdiam o estado
+  const novoContexto = browser.newContext.bind(browser);
+  browser.newContext = async (...args) => {
+    const ctx = await novoContexto(...args);
+    await ctx.addInitScript(() => {
+      const ler = Storage.prototype.getItem;
+      Storage.prototype.getItem = function (k) {
+        const v = ler.call(this, k);
+        if (k !== 'painel-anpd-ui' || this !== window.localStorage) return v;
+        try { const u = JSON.parse(v || '{}') || {}; if (u.maisDia === undefined) u.maisDia = true; return JSON.stringify(u); } catch (e) { return v; }
+      };
+    });
+    return ctx;
+  };
+  return browser;
 }
 
 // Só os dias de questões do plano têm sessão de blocos e leitura do dia: domingo é livre, e dia de revisão ou de
