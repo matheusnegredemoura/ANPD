@@ -242,6 +242,7 @@ async function executar(a, alvo) {
     }
     case 'contestar': folhaContestar(alvo.dataset.q); break;
     case 'causa-erro': marcarCausa(alvo.dataset.q, alvo.dataset.c); break;
+    case 'toggle-tapering': UI.tapering = !UI.tapering; renderHoje(); break;
     case 'subtema':
       if (alvo.dataset.de) marcarEstudado(alvo.dataset.de);
       if (sessao) fecharSessao(true);

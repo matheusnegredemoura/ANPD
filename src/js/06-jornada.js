@@ -449,6 +449,32 @@ function linhaProntidao() {
     : 'Prontidão: ' + (n ? pct(pr.real.c, n) + '% nos ' + pl(n, 'item real respondido', 'itens reais respondidos') + '; ' : '') + 'a estimativa fica confiável perto de 100 itens reais (o simulado da semana ajuda)';
   return '<p class="pront-topo">' + txt + ' <button class="linkish pequeno" data-acao="mais" data-sub="progresso">detalhes</button></p>';
 }
+// Estratégia de prova e reta final. Nas RETA_FINAL_DIAS antes da data da prova (dataProva: a do edital, a do plano
+// encaixado ou a estimada), o cartão entra sozinho em Hoje, logo abaixo do destaque; antes disso, só como prévia, pelo
+// botão do cartão do edital (UI.tapering, que não é guardado: some ao recarregar)
+const RETA_FINAL_DIAS = 21, MIN_PROVA = 270;
+function cartaoEstrategiaProva(faltaPr) {
+  const auto = faltaPr >= 0 && faltaPr <= RETA_FINAL_DIAS;
+  if (!auto && !UI.tapering) return '';
+  let dc = 0, de = 0;
+  for (const r of Object.values(S.itens)) { dc += r[5] || 0; de += r[6] || 0; }
+  const folga = MIN_PROVA - minutosProva(), taxa = pct(dc, dc + de);
+  const chute = dc + de >= 5
+    ? 'Nos itens em que marcou dúvida, você acerta ' + taxa + '% (' + dc + ' de ' + (dc + de) + '): ' + (taxa > 50 ? 'entre duas leituras possíveis, arriscar tende a somar; sem base nenhuma, branco.' : 'na dúvida, deixe em branco.')
+    : 'Marque “Estou em dúvida” nos treinos: com 5 marcações dá para saber se o seu chute compensa.';
+  const n = contagemCausas(), top = CAUSAS_ERRO.map((c) => Object.assign({ n: n[c.id] || 0 }, c)).sort((a, b) => b.n - a.n)[0];
+  const quando = faltaPr > 1 ? 'faltam ' + faltaPr + ' dias' : faltaPr === 1 ? 'falta 1 dia' : 'é hoje';
+  return '<div class="cartao estrategia-box"><div class="secao-cab"><h2>Estratégia de prova</h2>' +
+    (auto ? '<span class="mono pequeno mudo">Reta final · ' + quando + '</span>' : '<span class="previa">Prévia</span>') + '</div>' +
+    '<p class="pequeno">' + (auto ? 'Reta final: precisão, não volume. Nada de matéria nova; revise a lista curta, os erros recentes e os artigos que mais caem, e durma no horário de sempre.' : 'Prévia do cartão que entra sozinho em Hoje nas ' + (RETA_FINAL_DIAS / 7) + ' últimas semanas antes da prova (' + esc(fmtData(dataProva(), { day: '2-digit', month: '2-digit', year: 'numeric' })) + ').') + '</p>' +
+    '<ol class="pequeno">' +
+    '<li><b>' + TOTAL_PROVA + ' itens de certo ou errado em 4h30.</b> No ritmo de treino, os ' + TOTAL_PROVA + ' levam ' + duracaoProva() + (folga > 0 ? '; sobram cerca de ' + folga + ' min para voltar aos itens marcados e passar a limpo a folha de respostas.' : '.') + '</li>' +
+    '<li><b>Básicas primeiro.</b> Feche os conhecimentos básicos com a cabeça fresca e garanta o mínimo dessa parte; depois as específicas, na ordem do caderno.</li>' +
+    '<li><b>Uma errada anula uma certa.</b> ' + esc(chute) + '</li>' +
+    (top.n ? '<li><b>Seu erro mais comum: ' + esc(top.rot.toLowerCase()) + '.</b> Na prova, ' + esc(top.remedio) + '</li>' : '') +
+    '<li><b>Pausa curta a cada 40 itens:</b> um minuto olhando longe, para a leitura não cair no fim.</li></ol>' +
+    (auto ? '' : '<div class="linha-btns"><button class="btn pequeno" data-acao="toggle-tapering">Fechar a prévia</button></div>') + '</div>';
+}
 function renderHoje() {
   const ctx = contextoHoje();
   const d = diaLog();
@@ -490,9 +516,10 @@ function renderHoje() {
   const cr = D.cronograma, faltaEd = diaNum(cr.edital) - HOJE(), prova = dataProva(), oficial = !!(S.perfil.edital && S.perfil.edital.prova), faltaPr = diaNum(prova) - HOJE();
   const dataCurta = (iso) => fmtData(iso, { day: '2-digit', month: '2-digit', year: 'numeric' });
   const contagem = (n, txt) => '<div class="contagem">' + (n > 0 ? '<span class="grande">' + n + '</span>' : '') + '<span>' + txt + '</span></div>';
+  const previa = faltaPr > RETA_FINAL_DIAS ? '<div class="linha-btns"><button class="linkish pequeno" data-acao="toggle-tapering" aria-pressed="' + !!UI.tapering + '">' + (UI.tapering ? 'Fechar a prévia da reta final' : 'Prévia da reta final') + '</button></div>' : '';
   const edital = '<div class="cartao">' +
     contagem(faltaEd, faltaEd > 0 ? 'dias até ' + dataCurta(cr.edital) + ', prazo legal máximo para o edital.' : faltaEd === 0 ? 'Hoje vence o prazo legal máximo para o edital (' + dataCurta(cr.edital) + ').' : 'O prazo legal do edital (' + dataCurta(cr.edital) + ') passou: acompanhe as notícias.') +
-    contagem(faltaPr, faltaPr > 0 ? (oficial ? 'dias até a prova, ' + dataCurta(prova) + '.' : encaixeValido(S.perfil.encaixe) ? 'dias até a prova do plano encaixado, ' + dataCurta(prova) + ' (troque pela data oficial em Ajustes → Edital e prova quando o edital sair).' : 'dias até a prova provável, domingo ' + dataCurta(prova) + ' (três meses depois do edital; troque pela data oficial em Ajustes → Edital e prova).') : faltaPr === 0 ? 'Hoje é o dia da prova. Boa prova!' : 'A data ' + (oficial ? '' : 'estimada ') + 'da prova (' + dataCurta(prova) + ') passou.') + '</div>';
+    contagem(faltaPr, faltaPr > 0 ? (oficial ? 'dias até a prova, ' + dataCurta(prova) + '.' : encaixeValido(S.perfil.encaixe) ? 'dias até a prova do plano encaixado, ' + dataCurta(prova) + ' (troque pela data oficial em Ajustes → Edital e prova quando o edital sair).' : 'dias até a prova provável, domingo ' + dataCurta(prova) + ' (três meses depois do edital; troque pela data oficial em Ajustes → Edital e prova).') : faltaPr === 0 ? 'Hoje é o dia da prova. Boa prova!' : 'A data ' + (oficial ? '' : 'estimada ') + 'da prova (' + dataCurta(prova) + ') passou.') + previa + '</div>';
   // Sessões guardadas que não têm botão próprio no roteiro (o dia, as intercaladas e a trilha de hoje já mostram Continuar)
   const fora = new Set(['i:' + h]);
   if (ctx.tipo === 'dia') fora.add(ctx.dia.data);
@@ -501,7 +528,7 @@ function renderHoje() {
   if (stH) fora.add('t:' + stH.id + ':' + (diaSt || estadoSubtema(stH.id).novos ? 'pre' : 'pratica')).add('t:' + stH.id + ':pratica:5');
   verificarRPG();
   const local = cartaoSoNoAparelho(), localTopo = local && backupAtrasado();
-  document.getElementById('vista-hoje').innerHTML = topo + (localTopo ? local : '') + cartaoPausas(fora) + roteiro + cartaoSemana() + cartaoPendencias() + cartaoJornada() + cartaoTempo() + cartaoTaticoMentorando() + modos + edital + (localTopo ? '' : local) + '<p class="sync" id="sync"></p>';
+  document.getElementById('vista-hoje').innerHTML = topo + cartaoEstrategiaProva(faltaPr) + (localTopo ? local : '') + cartaoPausas(fora) + roteiro + cartaoSemana() + cartaoPendencias() + cartaoJornada() + cartaoTempo() + cartaoTaticoMentorando() + modos + edital + (localTopo ? '' : local) + '<p class="sync" id="sync"></p>';
   atualizarRodapeSync();
 }
 // Quando a conta não está disponível, o aviso não fica escondido no rodapé: sobe para o topo se o último backup tiver
