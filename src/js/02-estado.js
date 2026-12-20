@@ -49,12 +49,19 @@ function temaEscuroAtivo() {
   if (raiz.dataset.theme) return raiz.dataset.theme === 'dark';
   return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
 }
+// Tonalidade pela hora do dia (data-atmo): manhã das 5h às 12h, tarde até as 18h, noite no resto. Muda só o fundo e o
+// degradê do topo de Hoje, nos dois temas; o contraste do texto é o mesmo nas três
+function aplicarAtmosfera() {
+  const h = new Date().getHours();
+  document.documentElement.dataset.atmo = h >= 5 && h < 12 ? 'manha' : h >= 12 && h < 18 ? 'tarde' : 'noite';
+}
 if (!TEMAS.some(([v]) => v === UI.tema)) UI.tema = 'auto';
 aplicarTema();
+aplicarAtmosfera();
 // Em Automático, o ícone do topo acompanha a troca de tema do aparelho
 try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => renderTopo()); } catch (e) { /* navegador antigo */ }
-// No modo pelo horário, confere a hora a cada minuto
-setInterval(() => { if (UI.tema === 'horario') { const antes = document.documentElement.dataset.tema; aplicarTema(); if (antes !== document.documentElement.dataset.tema) renderTopo(); } }, 60000);
+// A cada minuto, confere a hora: tonalidade do fundo e, no modo pelo horário, o tema
+setInterval(() => { aplicarAtmosfera(); if (UI.tema === 'horario') { const antes = document.documentElement.dataset.tema; aplicarTema(); if (antes !== document.documentElement.dataset.tema) renderTopo(); } }, 60000);
 
 /* ================= Persistência ================= */
 // Junção de duas cópias do mesmo documento (a da conta e a deste navegador).

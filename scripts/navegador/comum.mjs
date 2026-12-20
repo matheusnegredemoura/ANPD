@@ -45,8 +45,8 @@ export async function diaDeEstudo(ctx) {
   await ctx.clock.install({ time: d });
 }
 
-// Erros de página e de console do próprio app. Falha ao baixar recurso externo (as fontes do Google, sem rede)
-// não conta: o app funciona sem elas.
+// Erros de página e de console do próprio app. Falha ao baixar recurso externo (sem rede) não conta: o app usa a fonte
+// do sistema e funciona sem nada de fora.
 export function vigiarErros(p, erros) {
   p.on('pageerror', (e) => erros.push('pageerror: ' + e.message));
   p.on('console', (m) => {
