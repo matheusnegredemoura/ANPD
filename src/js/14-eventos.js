@@ -124,6 +124,22 @@ async function executar(a, alvo) {
     }
     case 'sair-descartar': { const k = chavePausa(sessao); fecharSessao(false); if (k) descartarPausa(k); renderTudo(); break; }
     case 'fechar-sessao': fecharSessao(); break;
+    // Mentor (05b-mentor.js): dose da manhã, padrão detectado e cansaço na sessão
+    case 'mais-do-dia': {
+      // Escolha deste aparelho: vai só para o armazenamento local, sem gravar o perfil da conta
+      UI.maisDia = !maisDoDiaAberto(); gravarLS(CHAVE_UI, Object.assign({}, lerLS(CHAVE_UI) || {}, { vista: UI.vista, maisDia: UI.maisDia })); renderHoje();
+      const b = document.querySelector('[data-acao="mais-do-dia"]'); if (b) b.focus({ preventScroll: true });
+      break;
+    }
+    case 'dose': abrirDose(); break;
+    case 'dose-comecar': comecarDose(); break;
+    case 'dose-minima': comecarDoseMinima(); break;
+    case 'cards-5min': cards5min(); break;
+    case 'ponto-ler': lerPonto(alvo.dataset.k); break;
+    case 'ponto-refazer': refazerPonto(alvo.dataset.k); break;
+    case 'pontos-folha': folhaPontos(); break;
+    case 'cansaco-encerrar': encerrarPorCansaco(); break;
+    case 'cansaco-continuar': if (sessao) { sessao.cansouFechado = true; renderSessao(); } break;
     case 'refazer-erros': {
       const ids = idsParaRefazer();
       trocarSessao({ modo: 'treino', ids: embaralhar(ids), titulo: 'Refazer erros', gemeos: true });

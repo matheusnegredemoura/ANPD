@@ -482,13 +482,17 @@ function renderHoje() {
   const rt = roteiroHoje();
   const feitos = rt.passos.filter((p) => p.feito).length;
   const prox = rt.passos.find((p) => !p.feito) || cotaSemana().find((p) => !p.feito);
-  let topo = '<div class="cartao destaque hero"><div class="heroi">' +
+  // Hoje com três coisas (12/2026): o topo tem só o dia, o anel e a dose; a carta do mentor e o padrão detectado vêm
+  // logo abaixo, e todo o resto (o próximo passo do plano, o roteiro, a semana, a Jornada...) fica em "Mais do dia",
+  // recolhido no celular. Nada saiu: só deixou de disputar a primeira tela.
+  const heroi = '<div class="cartao destaque hero"><div class="heroi">' +
     '<div><div class="dia">' + esc(fmtData(h, { weekday: 'long' })) + '</div><div class="data">' + esc(fmtData(h, { day: '2-digit', month: 'long', year: 'numeric' })) +
-    (ctx.tipo === 'dia' ? ' · ' + esc(ctx.dia.duracao) : '') + '</div></div>' + anel(d.r, metaDia()) + linhaProntidao() +
+    (ctx.tipo === 'dia' ? ' · ' + esc(ctx.dia.duracao) : '') + '</div></div>' + anel(d.r, metaDia()) + areaDose() + '</div></div>';
+  let topo = '<div class="cartao proximo-passo">' + linhaProntidao() +
     '<p class="atividade">' + (ctx.tipo === 'dia' ? esc(ctx.dia.atividade) : ctx.tipo === 'folga' ? '<span class="mudo">Dia livre por padrão. Próxima sessão, ' + esc(fmtData(ctx.prox.data, { weekday: 'short', day: '2-digit', month: '2-digit' })) + ':</span> ' + esc(ctx.prox.atividade) : 'Cronograma concluído: recomece pelos blocos mais fracos e pelo conteúdo do edital.') + '</p>' +
     // O que fazer agora fica na primeira tela: o primeiro passo do roteiro ainda não feito, com o botão dele
     (prox ? '<div class="proximo"><span class="rotulo">' + (rt.passos.includes(prox) ? 'Próximo passo · ' + (rt.passos.indexOf(prox) + 1) + ' de ' + rt.passos.length : 'Roteiro de hoje feito · falta na semana') + '</span><b>' + esc(prox.titulo) + '</b><div class="linha-btns">' + prox.botoes + '</div></div>'
-      : '<div class="proximo feito"><b>Roteiro de hoje completo.</b><span class="pequeno mudo">Se sobrar tempo, veja o Atraso do plano e a Jornada, mais abaixo.</span></div>') + '</div></div>';
+      : '<div class="proximo feito"><b>Roteiro de hoje completo.</b><span class="pequeno mudo">Se sobrar tempo, veja o Atraso do plano e a Jornada, mais abaixo.</span></div>') + '</div>';
   const aguard = ctx.tipo === 'dia' ? (ctx.dia.blocos || []).filter((b) => BI.get(b) && BI.get(b).aguardando && !(POR_BLOCO.get(b) || []).length) : [];
   if (aguard.length) topo += '<p class="nota-aguardando">' + esc(aguard.map(nomeBloco).join('; ')) + ': ainda sem questões. A sessão usa os blocos ligados ao tema. Cole o texto na conversa com o Claude para ganhar questões próprias.</p>';
   // Dia curto: num dia apertado, 20 min (revisão vencida e 10 itens do tema) para o dia não zerar
@@ -521,14 +525,18 @@ function renderHoje() {
     contagem(faltaEd, faltaEd > 0 ? 'dias até ' + dataCurta(cr.edital) + ', prazo legal máximo para o edital.' : faltaEd === 0 ? 'Hoje vence o prazo legal máximo para o edital (' + dataCurta(cr.edital) + ').' : 'O prazo legal do edital (' + dataCurta(cr.edital) + ') passou: acompanhe as notícias.') +
     contagem(faltaPr, faltaPr > 0 ? (oficial ? 'dias até a prova, ' + dataCurta(prova) + '.' : encaixeValido(S.perfil.encaixe) ? 'dias até a prova do plano encaixado, ' + dataCurta(prova) + ' (troque pela data oficial em Ajustes → Edital e prova quando o edital sair).' : 'dias até a prova provável, domingo ' + dataCurta(prova) + ' (três meses depois do edital; troque pela data oficial em Ajustes → Edital e prova).') : faltaPr === 0 ? 'Hoje é o dia da prova. Boa prova!' : 'A data ' + (oficial ? '' : 'estimada ') + 'da prova (' + dataCurta(prova) + ') passou.') + previa + '</div>';
   // Sessões guardadas que não têm botão próprio no roteiro (o dia, as intercaladas e a trilha de hoje já mostram Continuar)
-  const fora = new Set(['i:' + h]);
+  const fora = new Set(['i:' + h, chaveDose(h), chaveDoseMin(h)]);
   if (ctx.tipo === 'dia') fora.add(ctx.dia.data);
   // num dia de subtema, o roteiro tem botão só para o pré-teste; a prática guardada continua na lista
   const stH = subtemaDoDia(), diaSt = ctx.tipo === 'dia' && ctx.dia.modo === 'treino' && stDoDia(ctx.dia);
   if (stH) fora.add('t:' + stH.id + ':' + (diaSt || estadoSubtema(stH.id).novos ? 'pre' : 'pratica')).add('t:' + stH.id + ':pratica:5');
   verificarRPG();
   const local = cartaoSoNoAparelho(), localTopo = local && backupAtrasado();
-  document.getElementById('vista-hoje').innerHTML = topo + cartaoEstrategiaProva(faltaPr) + (localTopo ? local : '') + cartaoPausas(fora) + roteiro + cartaoSemana() + cartaoPendencias() + cartaoJornada() + cartaoTempo() + cartaoTaticoMentorando() + modos + edital + (localTopo ? '' : local) + '<p class="sync" id="sync"></p>';
+  const pausas = cartaoPausas(fora), nPausas = (pausas.match(/class="pausa-linha/g) || []).length, aberto = maisDoDiaAberto();
+  const resumo = ['roteiro ' + feitos + ' de ' + rt.passos.length].concat(nPausas ? [pl(nPausas, 'sessão guardada', 'sessões guardadas')] : []).join(' · ');
+  const cabMais = '<div class="secao-cab mais-do-dia"><button class="mais-dia-btn" data-acao="mais-do-dia" aria-expanded="' + aberto + '"><span><b>Mais do dia</b><span class="pequeno mudo">' + esc(resumo) + '</span></span><span class="chevron" aria-hidden="true">' + (aberto ? '⌃' : '⌄') + '</span></button></div>';
+  const mais = aberto ? topo + cartaoEstrategiaProva(faltaPr) + pausas + roteiro + cartaoSemana() + cartaoPendencias() + cartaoJornada() + cartaoTempo() + cartaoTaticoMentorando() + modos + edital : '';
+  document.getElementById('vista-hoje').innerHTML = heroi + (localTopo ? local : '') + cartaMentor() + cartaoPadrao() + cabMais + mais + (localTopo ? '' : local) + '<p class="sync" id="sync"></p>';
   atualizarRodapeSync();
 }
 // Quando a conta não está disponível, o aviso não fica escondido no rodapé: sobe para o topo se o último backup tiver
