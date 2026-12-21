@@ -1566,6 +1566,13 @@ details.doc>.doc-corpo{padding-bottom:14px;display:flex;flex-direction:column;ga
 .legenda-fixa{display:flex;flex-wrap:nowrap;gap:14px;line-height:1.4;white-space:nowrap;overflow:hidden}
 .legenda-fixa>span{flex:none}
 
+/* ===== iOS: sem ampliação automática de texto (12/2026) =====
+   No app do iPhone, só os blocos longos justificados (enunciado, lei, aula) apareciam com o dobro do tamanho, com
+   acessibilidade desligada: é o "text autosizing" do WebKit, que ignora o ajuste herdado do html dentro do quadro do
+   artifact. Repetir o ajuste em cada elemento e dar max-height aos blocos de leitura (que o autosizing não amplia) trava o tamanho no que o CSS manda. */
+body,body *{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+:is(.enunciado,.comando,.apoio,.explica,.texto-lei,.texto-lei p,.texto-aula p,.prosa p,.prosa li,.cartao.aula p,.inferencia,.citacao q){max-height:1000000px}
+
 </style>
 
 <div class="app" id="app">
