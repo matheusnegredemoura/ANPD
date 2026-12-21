@@ -277,9 +277,9 @@ function cartaoTempoHistorico() {
     '<div><b class="mono">' + (tq30 >= 600 ? Math.round(tq30 / r30) + ' s' : '—') + '</b><span>por item (30 dias)</span></div>' +
     '<div><b class="mono">' + (melhor ? fmtDur(melhor[1]) : '—') + '</b><span>' + (melhor ? 'melhor dia (' + esc(fmtData(melhor[0], { day: '2-digit', month: '2-digit' })) + ')' : 'melhor dia') + '</span></div></div>' +
     '<div class="dominio">' + ATIV.map(([k, nome]) => '<div class="dom-linha"><span class="nome">' + nome + '</span>' + barra(tot[k] / maxAt, '', '--accent:var(--at-' + k + ')') + '<span class="val">' + pct(tot[k], seg30) + '%</span></div>').join('') + '</div>' +
-    '<div class="tabela-env"><table class="tabela"><thead><tr><th>Dia</th><th>Tempo</th><th>Itens</th><th>Acerto</th><th>Cards</th></tr></thead><tbody>' +
+    '<details class="det-lista" data-det="tempo7"' + (UI.det && UI.det.tempo7 ? ' open' : '') + '><summary>Os últimos 7 dias, dia a dia</summary><div class="tabela-env"><table class="tabela"><thead><tr><th>Dia</th><th>Tempo</th><th>Itens</th><th>Acerto</th><th>Cards</th></tr></thead><tbody>' +
     diasAte(7).reverse().map(([iso, d]) => '<tr><td>' + esc(fmtData(iso, { weekday: 'short', day: '2-digit', month: '2-digit' })) + '</td><td class="mono">' + fmtDur(segundosEstudo(d)) + (metaMin(iso) ? ' / ' + fmtDur(metaMin(iso) * 60) : '') + '</td><td class="mono">' + ((d && d.r) || 0) + '</td><td class="mono">' + (d && d.r ? pct(d.c, d.r) + '%' : '—') + '</td><td class="mono">' + ((d && d.k) || 0) + '</td></tr>').join('') +
-    '</tbody></table></div>' +
+    '</tbody></table></div></details>' +
     '<p class="pequeno mudo">' + (S.perfil.tempoDesde ? 'O relógio conta desde ' + esc(fmtData(S.perfil.tempoDesde, { day: '2-digit', month: '2-digit', year: 'numeric' })) + '. ' : '') + 'Itens por hora e tempo por item medem só o tempo em sessões de questões. Painel, plano e ajustes não entram no total.</p></div>';
   return html;
 }

@@ -2,6 +2,7 @@
 // Grupos de blocos de Questões e de baralhos de Cards: o aberto/fechado fica guardado neste aparelho, para sobreviver ao redesenho da lista
 document.addEventListener('toggle', (ev) => {
   const g = ev.target;
+  if (g && g.matches && g.matches('details.doc')) { (UI.docAbertos ||= {})[g.dataset.doc] = g.open; return; }
   if (!g || !g.matches || !g.matches('details[data-grupos]')) return;
   // Capítulos da lei seca: por norma, e a primeira mexida grava o estado de todos (o padrão vem dos capítulos com erro)
   if (g.dataset.grupos === 'lCaps') {
@@ -337,7 +338,7 @@ async function executar(a, alvo) {
       folhaContestar(rec.q);
       break;
     }
-    case 'rolar': { const el = document.getElementById(alvo.dataset.alvo); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); break; }
+    case 'rolar': { const el = document.getElementById(alvo.dataset.alvo); if (el) { const d = el.querySelector(':scope > details.doc'); if (d) d.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } break; }
     case 'reais': {
       const ids = REAIS.map((q) => q.id);
       iniciarSessao({ modo: alvo.dataset.modo, ids: alvo.dataset.modo === 'simulado' ? ids.sort((a, b) => ordemProva(QI.get(a)) - ordemProva(QI.get(b))) : embaralhar(ids), titulo: alvo.dataset.modo === 'simulado' ? 'Itens reais como prova' : 'Itens reais de prova', chave: 'reais-' + alvo.dataset.modo });

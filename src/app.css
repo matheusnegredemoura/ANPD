@@ -1499,3 +1499,21 @@ details.arm-anpd>p{margin:0 0 6px}
 .subtemas-prog details.det-lista{border-top:1px solid var(--line);padding-top:4px}
 .cards-acoes{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .cards-acoes .btn.primario{align-self:stretch}
+/* Ciclo 3 (12/2026): seções de leitura longa recolhidas no título */
+.cartao.com-doc{padding-top:4px;padding-bottom:4px}
+details.doc>summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 28px 10px 0;cursor:pointer;list-style:none;position:relative}
+details.doc>summary::-webkit-details-marker{display:none}
+details.doc>summary::after{content:"⌄";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--ink-2)}
+details.doc[open]>summary::after{content:"⌃"}
+details.doc>summary>h2,details.doc>summary>.secao-cab{margin:0;flex:1;min-width:0}
+details.doc>summary>.secao-cab{margin-bottom:0}
+details.doc>.doc-corpo{padding-bottom:14px;display:flex;flex-direction:column;gap:10px}
+/* Constância da semana no destaque de Hoje */
+.semana-pontos{grid-column:1 / -1;display:flex;align-items:flex-end;gap:10px;margin-top:4px;color:rgba(255,255,255,.78);font-size:.72rem;font-weight:600}
+.semana-pontos .sp{display:flex;flex-direction:column;align-items:center;gap:4px;width:18px}
+.semana-pontos .sp i{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55)}
+.semana-pontos .sp.ok i{background:#FFFFFF;border-color:#FFFFFF}
+.semana-pontos .sp.hoje{color:#FFFFFF}
+.semana-pontos .sp.hoje i{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.semana-pontos .sp.futuro{opacity:.45}
+.semana-pontos .sp-txt{margin-left:auto;font-size:.8rem;color:rgba(255,255,255,.88)}

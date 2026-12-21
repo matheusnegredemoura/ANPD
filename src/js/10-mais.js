@@ -109,6 +109,25 @@ function renderMais() {
   else if (sub === 'personagem') html = voltarMais() + titulo('Personagem') + renderPersonagem();
   else html = menuMais();
   el.innerHTML = comNumeros(html);
+  if (DOC_SUBS.has(sub)) recolherSecoes(el, sub);
+}
+// Telas de leitura longa (ciclo 3, 12/2026): Método, Edital, Raio-X e Como o Cebraspe cobra passavam de 10 mil px no
+// celular. Cada seção com título vira um índice: o título à vista, o conteúdo num toque. Ficam abertas as seções que
+// têm campo de digitar (pesos do edital) e o cartão "Daqui para o estudo"; os atalhos do topo abrem a seção antes de
+// rolar até ela. O aberto/fechado dura enquanto o app está aberto
+const DOC_SUBS = new Set(['metodo', 'edital', 'raiox', 'cebraspe']);
+function recolherSecoes(el, sub) {
+  const abertos = (UI.docAbertos ||= {});
+  [...el.querySelectorAll(':scope > .cartao')].forEach((c, i) => {
+    if (c.matches('.daqui-para') || c.querySelector('input, select, textarea, details.doc')) return;
+    const h = c.querySelector(':scope > h2, :scope > .secao-cab');
+    if (!h || !h.textContent.trim()) return;
+    const k = sub + ':' + (c.id || i), d = document.createElement('details'), sm = document.createElement('summary'), corpo = document.createElement('div');
+    d.className = 'doc'; d.dataset.doc = k; d.open = !!abertos[k]; corpo.className = 'doc-corpo';
+    sm.appendChild(h);
+    while (c.firstChild) corpo.appendChild(c.firstChild);
+    d.append(sm, corpo); c.appendChild(d); c.classList.add('com-doc');
+  });
 }
 // Conquistas: as quatro mais recentes à mostra (fecham duas linhas no celular) e os cinco grupos recolhidos, cada um com a contagem
 function cartaoConquistas() {

@@ -128,9 +128,14 @@ await passo('como o Cebraspe cobra', async () => {
   await p.waitForSelector('.cb-disc');
   if (!(await p.locator('.chip.item-real').count())) throw new Error('sem itens citados');
   await p.click('[data-acao="rolar"][data-alvo="cb-discursiva"]');
+  // As seções vêm recolhidas no título (ciclo 3): o atalho abre a da discursiva; a do primeiro item citado abre no toque
+  conferir('o atalho abre a seção da discursiva', await p.locator('#cb-discursiva details.doc').evaluate((d) => d.open));
+  const secItem = p.locator('#vista-mais .cartao.com-doc', { has: p.locator('.chip.item-real') }).first();
+  if (!(await secItem.locator('details.doc').evaluate((d) => d.open))) await secItem.locator('details.doc > summary').click();
   await p.locator('.chip.item-real').first().click();
   await p.waitForSelector('#folha:not([hidden])');
   await p.click('[data-acao="fechar-folha"]');
+  await p.locator('[data-acao="reais-disc"][data-d="linguas"]').evaluate((b) => { const d = b.closest('details.doc'); if (d) d.open = true; });
   await p.click('[data-acao="reais-disc"][data-d="linguas"]');
   await p.waitForSelector('#sessao:not([hidden])');
   await sairDaSessao(p);

@@ -1,6 +1,7 @@
 // Ciclo 2 (12/2026): as telas longas de Mais encolhem no celular sem perder nada. Em Progresso, os subtemas num cartão
 // só; em Plano, o status dos blocos recolhido com o placar no resumo; em Como o Cebraspe cobra, cada armadilha
-// recolhida no título; tabelas de números curtos continuam tabela (não viram cartões)
+// recolhida no título; tabelas de números curtos continuam tabela (não viram cartões). Ciclo 3: as telas de leitura
+// longa viram índice de seções, e o destaque de Hoje mostra a constância da semana
 import { APP, abrirNavegador, diaDeEstudo, placar, vigiarErros } from './comum.mjs';
 
 const b = await abrirNavegador();
@@ -36,11 +37,33 @@ await passo('Plano: status dos blocos recolhido, com o placar no resumo', async 
 
 await passo('Cebraspe: armadilhas recolhidas no título, com o treino dentro', async () => {
   await abrir('cebraspe');
+  // A seção das armadilhas também vem recolhida (ciclo 3): abre pelo título
+  await p.locator('#cb-armadilhas-anpd details.doc > summary').click();
   const arm = p.locator('#vista-mais details.arm-anpd');
   const n = await arm.count();
   conferir('todas recolhidas', n >= 10 && (await p.locator('#vista-mais details.arm-anpd[open]').count()) === 0, String(n));
   await arm.first().locator('summary').click();
   conferir('aberta, o treino aparece', await arm.first().locator('[data-acao="treinar-bloco"]').isVisible());
+});
+
+await passo('Método, Edital, Raio-X e Cebraspe: seções recolhidas no título; o atalho abre e rola', async () => {
+  for (const sub of ['metodo', 'edital', 'raiox', 'cebraspe']) {
+    await abrir(sub);
+    const n = await p.locator('#vista-mais details.doc').count(), abertas = await p.locator('#vista-mais details.doc[open]').count();
+    // No Cebraspe, a seção das armadilhas foi aberta no passo anterior e continua aberta (a escolha dura a visita)
+    conferir(sub + ': seções recolhidas', n >= 3 && abertas === (sub === 'cebraspe' ? 1 : 0), n + ' seções, ' + abertas + ' abertas');
+    conferir(sub + ': ação de estudo à vista', await p.locator('#vista-mais .daqui-para .btn').first().isVisible());
+  }
+  const antes = await p.locator('#vista-mais details.doc[open]').count();
+  await p.locator('#vista-mais .cb-nav [data-acao="rolar"]').first().click();
+  await p.waitForTimeout(300);
+  conferir('o atalho abre a seção', (await p.locator('#vista-mais details.doc[open]').count()) === antes + 1);
+});
+
+await passo('Hoje: a constância da semana no destaque', async () => {
+  await p.click('.aba[data-vista="hoje"]');
+  conferir('sete dias, hoje marcado', (await p.locator('.cartao.hero .semana-pontos .sp').count()) === 7 && (await p.locator('.cartao.hero .semana-pontos .sp.hoje').count()) === 1);
+  conferir('o texto diz quantos dias', /\d+ de \d+ dias?/.test(await p.textContent('.cartao.hero .semana-pontos .sp-txt')));
 });
 
 await ctx.close();

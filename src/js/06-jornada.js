@@ -589,6 +589,20 @@ function blocoMais15(at) {
   if (!opc.length) return '';
   return '<div class="mais15"><span class="rotulo">Se tiver mais 15 min</span>' + opc.join('') + '</div>';
 }
+// Constância da semana no destaque (ciclo 3, 12/2026): os dados de uso mostram 20 min em 7 dias e um dia só com 10 min
+// ou mais. O que pesa agora é estudar todo dia um pouco, e o destaque mostra isso: sete pontos, de segunda a domingo,
+// cheios nos dias com 10 min ou 10 itens. É só a medida, sem prêmio nem placar
+function semanaHero() {
+  const ini = diaNum(semanaAtual()), h = HOJE(), letras = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
+  let feitos = 0;
+  const pts = letras.map((l, i) => {
+    const n = ini + i, d = S.perfil.dias[isoDeNum(n)], ok = !!d && (segundosEstudo(d) >= 600 || (d.r || 0) >= 10);
+    if (ok) feitos++;
+    return '<span class="sp' + (ok ? ' ok' : '') + (n === h ? ' hoje' : '') + (n > h ? ' futuro' : '') + '" aria-hidden="true"><i></i>' + l + '</span>';
+  }).join('');
+  const passados = h - ini + 1;
+  return '<div class="semana-pontos" role="img" aria-label="Estudou em ' + feitos + ' de ' + passados + ' dias desta semana">' + pts + '<span class="sp-txt">' + feitos + ' de ' + passados + (passados === 1 ? ' dia' : ' dias') + '</span></div>';
+}
 function renderHoje() {
   const ctx = contextoHoje();
   const d = diaLog();
@@ -605,7 +619,7 @@ function renderHoje() {
   const retorno = !prova && doseFeita() && at ? blocoMais15(at) : '';
   const heroi = '<div class="cartao destaque hero"><div class="heroi">' +
     '<div><div class="dia saudacao">' + esc(prova ? 'Dia da prova' : saudacao()) + '</div><div class="data">' + esc(inicial(fmtData(h, { weekday: 'long', day: '2-digit', month: 'long' }))) +
-    (prova ? '' : ctx.tipo === 'dia' ? ' · meta ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (prova ? '' : anel(d.r, metaDia())) + areaDose(at) +
+    (prova ? '' : ctx.tipo === 'dia' ? ' · meta ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (prova ? '' : anel(d.r, metaDia())) + areaDose(at) + (prova ? '' : semanaHero()) +
     (retorno || botaoRoteiro ? '<div class="hero-rodape">' + retorno + botaoRoteiro + '</div>' : '') + '</div></div>';
   const topo = '<div class="cartao proximo-passo">' + linhaProntidao() +
     '<p class="atividade">' + (prova ? 'Dia da prova: nada a estudar hoje.' : ctx.tipo === 'dia' ? esc(ctx.dia.atividade) : ctx.tipo === 'folga' ? '<span class="mudo">Dia livre por padrão. Próxima sessão, ' + esc(fmtData(ctx.prox.data, { weekday: 'short', day: '2-digit', month: '2-digit' })) + ':</span> ' + esc(ctx.prox.atividade) : 'Cronograma concluído: recomece pelos blocos mais fracos e pelo conteúdo do edital.') + '</p></div>';
