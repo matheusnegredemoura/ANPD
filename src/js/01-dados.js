@@ -158,6 +158,8 @@ const ISO_RE = /^\d{4}-\d{2}-\d{2}$/;
 // Recomeços feitos até a data em que o cronograma foi refeito (replanejado) já estão nas datas novas e não se aplicam de novo
 function recomecosValidos() { const r = D.cronograma.replanejado || ''; return (S.perfil.recomecos || []).filter((x) => x && ISO_RE.test(x.de) && ISO_RE.test(x.para) && x.para > x.de && !(r && x.em && x.em <= r)); }
 function recomecarFases(fases, rc) {
+  // Recomeço que só dispensou dias antigos (nada recente para andar): o plano fica onde está
+  if (rc.so) return fases;
   const pular = new Set(rc.pular || []), dm = (iso) => fmtData(iso, { day: '2-digit', month: '2-digit' });
   const fs = fases.map((f) => Object.assign({}, f, { semanas: f.semanas.map((s) => Object.assign({}, s, { dias: s.dias.map((d) => Object.assign({}, d)) })) }));
   const mov = fs.flatMap((f) => f.semanas.flatMap((s) => s.dias)).filter((d) => d.data >= rc.de && !pular.has(d.data)).sort((a, b) => (a.data < b.data ? -1 : 1));

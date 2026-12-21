@@ -287,7 +287,7 @@ function comTempoItem() { return sessao && !['simulado', 'relampago', 'cards'].i
 function segItem() { const id = sessao.ids[sessao.i], t = (sessao.tempos || {})[id]; return t != null ? t : Math.round((Date.now() - (sessao.itemIni || Date.now())) / 1000); }
 function htmlTempoItem() {
   const s = segItem();
-  return '<span class="t-item mono' + (s > RITMO_PROVA_S ? ' lento' : '') + '" id="t-item" title="Tempo neste item; ritmo de prova: até ' + fmtTempo(RITMO_PROVA_S) + '">' + fmtTempo(s) + '</span>';
+  return '<span class="relogio t-item mono' + (s > RITMO_PROVA_S ? ' lento' : '') + '" id="t-item" title="Tempo neste item; ritmo de prova: até ' + fmtTempo(RITMO_PROVA_S) + '">' + fmtTempo(s) + '</span>';
 }
 function tique() {
   if (!sessao || sessao.fim) return;

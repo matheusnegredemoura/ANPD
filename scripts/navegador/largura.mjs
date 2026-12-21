@@ -1,6 +1,6 @@
 // Tela larga (ultrawide 2560×1080): abas num trilho à esquerda, cartões em colunas, sem rolagem lateral; na sessão, o
 // item fica à esquerda e o gabarito comentado à direita; na lei seca, o texto à esquerda e o português claro ao lado.
-import { APP, abrirNavegador, placar, responder, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, placar, responder, vigiarErros, abrirRoteiro } from './comum.mjs';
 
 const browser = await abrirNavegador();
 const { conferir, passo, fim } = placar();
@@ -11,7 +11,7 @@ const p = await ctx.newPage();
 p.setDefaultTimeout(8000);
 vigiarErros(p, erros);
 await p.goto(APP);
-await p.waitForSelector('#vista-hoje .roteiro');
+await p.waitForSelector('#vista-hoje .cartao.hero');
 const caixa = (sel) => p.locator(sel).first().boundingBox();
 const semRolagem = () => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
@@ -37,6 +37,7 @@ await passo('Hoje: trilho lateral e cartões em colunas', async () => {
 });
 
 await passo('sessão: item à esquerda, gabarito à direita', async () => {
+  await abrirRoteiro(p);
   await p.click('[data-acao="iniciar-dia"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   await responder(p);

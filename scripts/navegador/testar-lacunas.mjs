@@ -1,7 +1,7 @@
 // Modo Testar da lei seca: além de prazos e deve × pode, esconde as lacunas dos cards do artigo, no próprio texto
 // (os cards soltos saíram do roteiro do dia). Art. 2º da LGPD: o card da autodeterminação informativa vira tarja,
 // some só com o modo ligado e abre no toque.
-import { APP, abrirNavegador, placar, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, placar, vigiarErros, abrirRoteiro } from './comum.mjs';
 
 const browser = await abrirNavegador();
 const { passo, fim } = placar();
@@ -11,9 +11,10 @@ const p = await ctx.newPage();
 p.setDefaultTimeout(8000);
 vigiarErros(p, erros);
 await p.goto(APP);
-await p.waitForSelector('#vista-hoje .roteiro');
+await p.waitForSelector('#vista-hoje .cartao.hero');
 
 await passo('o roteiro do dia não tem passo de cards', async () => {
+  await abrirRoteiro(p);
   const t = (await p.locator('.roteiro .passo b').allTextContents()).join(' | ');
   if (/Cards/i.test(t)) throw new Error(t);
 });

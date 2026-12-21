@@ -3,7 +3,7 @@
 // abrir a aula do subtema 1 e seguir para o 2, quem sai do app e volta encontra "Onde você parou" no 2, e a lista
 // mostra o 1 como estudado e o botão Continuar no 2.
 import { readFileSync } from 'node:fs';
-import { APP, abrirNavegador, foto, placar, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, foto, placar, vigiarErros, abrirRoteiro } from './comum.mjs';
 
 const plano = JSON.parse(readFileSync(new URL('../../dados/cronograma.json', import.meta.url), 'utf8'));
 const dias = plano.fases.flatMap((f) => f.semanas.flatMap((s) => s.dias));
@@ -21,6 +21,7 @@ async function passoDaTrilha(data) {
   vigiarErros(p, erros);
   await p.goto(APP);
   await p.waitForTimeout(500);
+  await abrirRoteiro(p);
   const passo = ((await p.locator('.roteiro .passo', { hasText: 'do zero' }).first().textContent().catch(() => '')) || '').replace(/\s+/g, ' ');
   return { ctx, p, passo };
 }

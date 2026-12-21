@@ -1,6 +1,6 @@
 // Sincronização entre a conta (banco simulado em window.claude) e a cópia do navegador: nenhum cenário pode perder
 // progresso nem preferências. Foi escrito para a perda de dados da versão 18 e falha nela.
-import { APP, abrirNavegador, diaDeEstudo, placar } from './comum.mjs';
+import { APP, abrirNavegador, diaDeEstudo, placar, abrirRoteiro } from './comum.mjs';
 
 const browser = await abrirNavegador();
 const { conferir, fim } = placar();
@@ -86,6 +86,7 @@ await cenario('Navegador limpo + responde questão antes de carregar a conta', {
     await p.waitForTimeout(300);
     // Navegador limpo no celular: o roteiro fica em "Mais do dia", recolhido (abrir não grava nada na conta)
     if (await p.locator('[data-acao="mais-do-dia"][aria-expanded="false"]').count()) await p.click('[data-acao="mais-do-dia"]');
+    await abrirRoteiro(p);
     await p.click('[data-acao="iniciar-dia"]');
     await p.waitForSelector('#sessao:not([hidden])');
     if (await p.locator('button.alt').count()) await p.locator('button.alt').first().click(); else await p.click('.bolha.c');

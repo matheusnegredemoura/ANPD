@@ -9,7 +9,7 @@
 // - o cartão do dia não herda o estilo do herói; dia de várias matérias só dá baixa com cada uma estudada, e a
 //   recuperação traz o que falta; batalha retomada mantém os corações;
 // - a sequência de dias não zera com uma folga por semana (de segunda a sábado), e domingo não quebra.
-import { APP, abrirNavegador, placar, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, placar, vigiarErros, abrirRoteiro } from './comum.mjs';
 // A Jornada começa recolhida na tela Hoje: abre o resumo antes de clicar dentro dela
 const abrirJornada = async (p) => { if (!(await p.locator('details[data-det="jornada"][open]').count())) await p.click('.jornada-resumo'); };
 import { lerTodas } from '../lib/questoes.mjs';
@@ -186,6 +186,7 @@ await passo('estudar a matéria por outro caminho dá baixa no dia perdido, e o 
   await p.locator('.cartao.pendencias details.det-lista > summary').click();
   const dias = await p.locator('.cartao.pendencias .pend [data-acao="iniciar-dia"]').count();
   if (dias !== 1) throw new Error('dias com sessão pendente: ' + dias + ' (esperado 1: a segunda foi compensada)');
+  await abrirRoteiro(p);
   const passo = p.locator('.roteiro .passo', { hasText: 'Recuperar o atraso' });
   if (!(await passo.count())) throw new Error('roteiro sem o passo de recuperação');
   await passo.locator('[data-acao="recuperar"]').click();
@@ -213,6 +214,7 @@ await passo('começo do zero numa sexta de revisão: sem atraso, e a sessão do 
   // sem atraso, o cartão só aparece vazio, com o aviso dos dias do plano anteriores ao perfil e o botão de incluí-los
   if (await p.locator('.cartao.pendencias:not(.vazio)').count()) throw new Error('atraso no primeiro dia');
   if (!(await p.locator('.cartao.pendencias.vazio [data-acao="atraso-desde-inicio"]').count())) throw new Error('sem o aviso dos dias anteriores ao perfil');
+  await abrirRoteiro(p);
   await p.locator('.roteiro [data-acao="iniciar-dia"]').first().click();
   await p.waitForSelector('#sessao:not([hidden])');
   const semana = new Set(['lgpd-55', 'lgpd-33-36', 'res-4-2023', 'lgpd-52-54', 'lei-9784', 'lgpd-23-32', 'lei-13460']);
@@ -252,6 +254,7 @@ await passo('dia com várias matérias só dá baixa quando cada uma é estudada
   vigiarErros(p, erros);
   await p.goto(APP);
   await p.waitForTimeout(600);
+  await abrirRoteiro(p);
   const passo = p.locator('.roteiro .passo', { hasText: 'Recuperar o atraso' });
   if (!(await passo.count())) throw new Error('sábado deu baixa só com português');
   const rot = (await passo.locator('[data-acao="recuperar"]').textContent()).trim();

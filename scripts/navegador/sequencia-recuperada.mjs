@@ -1,7 +1,7 @@
 // Sequência de volta quando o atraso zera: dois dias do plano perdidos na mesma semana quebram a sequência; recuperados
 // os dois (o atraso some), eles voltam a contar e a marca fica gravada; dispensados, o atraso some mas a sequência
 // continua quebrada.
-import { APP, abrirNavegador, placar, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, placar, vigiarErros, abrirRoteiro } from './comum.mjs';
 import { montarDados } from '../build.mjs';
 
 const dados = montarDados();
@@ -43,7 +43,7 @@ async function abrir(est) {
   const p = await ctx.newPage();
   vigiarErros(p, erros);
   await p.goto(APP);
-  await p.waitForSelector('#vista-hoje .roteiro');
+  await p.waitForSelector('#vista-hoje .cartao.hero');
   return p;
 }
 const fogo = async (p) => Number((await p.textContent('.pilula.fogo')).trim());
@@ -62,7 +62,7 @@ conferir('aviso de sequência de volta', /Sequência de volta/.test(t) && /2 dia
 const rec = await recuperados(p);
 conferir('os dois dias ficam gravados como recuperados', rec[m1] === 1 && rec[m2] === 1 && Object.keys(rec).length === 2, JSON.stringify(rec));
 await p.reload();
-await p.waitForSelector('#vista-hoje .roteiro');
+await p.waitForSelector('#vista-hoje .cartao.hero');
 {
   // Com o detalhe, uma falha diz o que mudou: a contagem, o aviso ou a marca gravada
   const f = await fogo(p), av = (await p.textContent('#avisos')).replace(/\s+/g, ' ').trim();

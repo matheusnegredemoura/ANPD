@@ -1,0 +1,91 @@
+// Hoje com o roteiro numa folha (12/2026): o destaque traz "Ver roteiro (feitos/total)", que abre o roteiro inteiro por
+// cima da tela; um botão do roteiro fecha a folha e segue para a ação (sem sair do app pelo histórico). Feita a dose, a
+// linha "Maior retorno agora" abre questões da disciplina que mais tira pontos; com a dose e o roteiro feitos, o destaque
+// diz "Dia completo. Descanse." sem oferecer outra tarefa. A saudação segue a hora.
+import { abrirNavegador, placar, sairDaSessao } from './comum.mjs';
+import { abrirSemeado } from './semente.mjs';
+
+const browser = await abrirNavegador();
+const { conferir, passo, fim } = placar();
+const todos = [];
+const iso = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const diaHoje = { r: 15, c: 12, e: 3, b: 0, xp: 0, k: 0, nc: 0, a: [], t: {} };
+const hero = async (p) => ((await p.textContent('#vista-hoje .cartao.hero')) || '').replace(/\s+/g, ' ');
+
+await passo('antes da dose: saudação, dose no destaque e "Ver roteiro", sem a linha do maior retorno', async () => {
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 8, perfilExtra: { criado: iso(-1) } });
+  const t = await hero(p);
+  conferir('saudação da manhã', /^Bom dia/.test(t.trim()), t.slice(0, 60));
+  conferir('dose no destaque', (await p.locator('.cartao.hero [data-acao="dose"]').count()) === 1);
+  conferir('sem maior retorno antes da dose', (await p.locator('.cartao.hero .maior-retorno').count()) === 0);
+  const btn = ((await p.textContent('.cartao.hero [data-acao="abrir-roteiro-hoje"]')) || '').trim();
+  const m = /^Ver roteiro \((\d+)\/(\d+)\)$/.exec(btn);
+  conferir('botão Ver roteiro com feitos/total', !!m, btn);
+  conferir('o roteiro não fica na tela', (await p.locator('#vista-hoje [data-roteiro], #vista-hoje .passo.atual').count()) === 0);
+  await p.click('.cartao.hero [data-acao="abrir-roteiro-hoje"]');
+  await p.waitForSelector('#folha:not([hidden]) [data-roteiro]');
+  const n = await p.locator('#folha [data-roteiro] > .roteiro > .passo').count(), nf = await p.locator('#folha [data-roteiro] > .roteiro > .passo.feito').count();
+  conferir('a folha traz todos os passos', m && n === Number(m[2]) && nf === Number(m[1]), n + ' passos, ' + nf + ' feitos; botão ' + btn);
+  conferir('título da folha', /Roteiro de hoje/.test(await p.textContent('#folha .folha-cab h2')));
+  conferir('um só botão em destaque', (await p.locator('#folha .roteiro .btn.primario').count()) <= 1);
+  await p.click('#folha [data-acao="fechar-folha"]');
+  conferir('Fechar fecha a folha', await p.locator('#folha').isHidden());
+  // Um botão do roteiro: a folha some e a sessão abre; ao sair, o app continua na mesma página
+  await p.click('.cartao.hero [data-acao="abrir-roteiro-hoje"]');
+  await p.waitForSelector('#folha:not([hidden]) [data-roteiro]');
+  const iniciar = p.locator('#folha .roteiro [data-acao="iniciar-dia"], #folha .roteiro [data-acao="treino-rapido"], #folha .roteiro [data-acao="intercaladas"]').first();
+  await iniciar.click();
+  await p.waitForSelector('#sessao:not([hidden]) .item-num');
+  conferir('a folha fecha ao começar a sessão', await p.locator('#folha').isHidden());
+  await sairDaSessao(p);
+  await p.waitForTimeout(400);
+  conferir('saindo da sessão, o app continua aberto em Hoje', (await p.locator('#vista-hoje .cartao.hero').count()) === 1 && /index\.html/.test(p.url()), p.url());
+  todos.push(...erros);
+  await ctx.close();
+});
+
+await passo('dose feita: próximo passo opcional, maior retorno e Ver roteiro', async () => {
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 8, perfilExtra: { criado: iso(-1), feitos: { 'dose:{hoje}': 1 }, dias: { hoje: diaHoje } } });
+  const t = await hero(p);
+  conferir('dose feita e passo opcional', /O essencial de hoje está feito/.test(t) && /opcional/i.test(t), t.slice(0, 200));
+  const linha = ((await p.textContent('.cartao.hero .maior-retorno').catch(() => '')) || '').replace(/\s+/g, ' ');
+  conferir('linha do maior retorno, sem pontos prometidos', /^Maior retorno agora: .+\./.test(linha.trim()) && !/\d+[,.]?\d*\s*(pts|pontos)/.test(linha), linha);
+  const nome = ((await p.textContent('.cartao.hero .maior-retorno b')) || '').trim();
+  await p.click('.cartao.hero .maior-retorno');
+  await p.waitForSelector('#sessao:not([hidden]) .item-num');
+  const tit = ((await p.textContent('.sessao-topo .tit b')) || '').trim();
+  conferir('o toque abre questões da disciplina', tit === 'Treino · ' + nome, tit + ' / ' + nome);
+  await sairDaSessao(p);
+  todos.push(...erros);
+  await ctx.close();
+});
+
+await passo('dose e roteiro feitos: "Dia completo. Descanse." sem outra tarefa', async () => {
+  const feitos = { 'dose:{hoje}': 1, '{hoje}': 1, 'r:{hoje}': 1, 'aula:{hoje}': 1, 't:{hoje}': 1, 'i:{hoje}': 1, 'rec:{hoje}': 1 };
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 8, perfilExtra: { criado: iso(-1), feitos, dias: { hoje: Object.assign({}, diaHoje, { a: ['x:1', 'x:2', 'x:3'], t: { d: 400 } }) } } });
+  await p.click('.cartao.hero [data-acao="abrir-roteiro-hoje"]');
+  await p.waitForSelector('#folha:not([hidden]) [data-roteiro]');
+  const falta = await p.locator('#folha [data-roteiro] > .roteiro > .passo:not(.feito)').count();
+  await p.click('#folha [data-acao="fechar-folha"]');
+  const t = await hero(p);
+  if (!falta) {
+    conferir('Dia completo. Descanse.', /Dia completo\. Descanse\./.test(t), t.slice(0, 200));
+    const outros = await p.locator('.cartao.hero button:not([data-acao="abrir-roteiro-hoje"])').count();
+    conferir('nenhuma tarefa oferecida no destaque', outros === 0, String(outros));
+  } else {
+    // Numa data com leitura de artigos no roteiro, a semente não fecha o dia: então o destaque não pode dizer que fechou
+    conferir('com passo por fazer, o destaque não diz dia completo', !/Dia completo/.test(t), falta + ' passo(s) por fazer');
+  }
+  todos.push(...erros);
+  await ctx.close();
+});
+
+await passo('à tarde, a saudação muda', async () => {
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 15, perfilExtra: { criado: iso(-1) } });
+  conferir('Boa tarde', /^Boa tarde/.test((await hero(p)).trim()));
+  todos.push(...erros);
+  await ctx.close();
+});
+
+await browser.close();
+fim(todos);

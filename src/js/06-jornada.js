@@ -476,55 +476,81 @@ function cartaoEstrategiaProva(faltaPr) {
     '<li><b>Pausa curta a cada 40 itens:</b> um minuto olhando longe, para a leitura não cair no fim.</li></ol>' +
     (auto ? '' : '<div class="linha-btns"><button class="btn pequeno" data-acao="toggle-tapering">Fechar a prévia</button></div>') + '</div>';
 }
-function renderHoje() {
-  const ctx = contextoHoje();
-  const d = diaLog();
-  const h = hojeISO();
-  const rt = roteiroHoje();
-  const feitos = rt.passos.filter((p) => p.feito).length;
-  const prox = rt.passos.find((p) => !p.feito) || cotaSemana().find((p) => !p.feito);
-  // Hoje com três coisas (12/2026): o topo tem só o dia, o anel e a dose; a carta do mentor e o padrão detectado vêm
-  // logo abaixo, e todo o resto (o próximo passo do plano, o roteiro, a semana, a Jornada...) fica em "Mais do dia",
-  // recolhido no celular. Nada saiu: só deixou de disputar a primeira tela.
-  const heroi = '<div class="cartao destaque hero"><div class="heroi">' +
-    '<div><div class="dia">' + esc(fmtData(h, { weekday: 'long' })) + '</div><div class="data">' + esc(fmtData(h, { day: '2-digit', month: 'long', year: 'numeric' })) +
-    (diaDaProva() ? '' : ctx.tipo === 'dia' ? ' · ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (diaDaProva() ? '' : anel(d.r, metaDia())) + areaDose(rt.passos.find((p) => !p.feito), rt.passos.length - feitos) + '</div></div>';
-  let topo = '<div class="cartao proximo-passo">' + linhaProntidao() +
-    '<p class="atividade">' + (diaDaProva() ? 'Dia da prova: nada a estudar hoje.' : ctx.tipo === 'dia' ? esc(ctx.dia.atividade) : ctx.tipo === 'folga' ? '<span class="mudo">Dia livre por padrão. Próxima sessão, ' + esc(fmtData(ctx.prox.data, { weekday: 'short', day: '2-digit', month: '2-digit' })) + ':</span> ' + esc(ctx.prox.atividade) : 'Cronograma concluído: recomece pelos blocos mais fracos e pelo conteúdo do edital.') + '</p>' +
-    // O que fazer agora fica na primeira tela: o primeiro passo do roteiro ainda não feito, com o botão dele
-    (prox ? '<div class="proximo"><span class="rotulo">' + (rt.passos.includes(prox) ? 'Próximo passo · ' + (rt.passos.indexOf(prox) + 1) + ' de ' + rt.passos.length : 'Roteiro de hoje feito · falta na semana') + '</span><b>' + esc(prox.titulo) + '</b><div class="linha-btns">' + prox.botoes + '</div></div>'
-      : '<div class="proximo feito"><b>Roteiro de hoje completo.</b><span class="pequeno mudo">Se sobrar tempo, veja o Atraso do plano e a Jornada, mais abaixo.</span></div>') + '</div>';
-  const aguard = ctx.tipo === 'dia' ? (ctx.dia.blocos || []).filter((b) => BI.get(b) && BI.get(b).aguardando && !(POR_BLOCO.get(b) || []).length) : [];
-  if (aguard.length) topo += '<p class="nota-aguardando">' + esc(aguard.map(nomeBloco).join('; ')) + ': ainda sem questões. A sessão usa os blocos ligados ao tema. Cole o texto na conversa com o Claude para ganhar questões próprias.</p>';
+// Roteiro completo de hoje: sai da tela e abre numa folha por cima (botão "Ver roteiro" no destaque). Só o próximo passo
+// traz a explicação aberta; nos outros ela fica recolhida em "detalhes". Um só botão em destaque, o do passo atual: cada
+// passo destacava o seu quando o anterior estava feito, e a tela chegava a ter quatro botões cheios, sem dizer por onde
+// começar
+function htmlRoteiroHoje() {
+  const h = hojeISO(), rt = roteiroHoje(), feitos = rt.passos.filter((p) => p.feito).length;
   // Dia curto: num dia apertado, 20 min (revisão vencida e 10 itens do tema) para o dia não zerar
   const curtoFeito = !!S.perfil.feitos['curto:' + h], diaHoje = S.perfil.dias[h] || {};
   const curto = feitos === rt.passos.length ? ''
     : curtoFeito ? '<p class="dia-curto pequeno"><b>Dia curto feito:</b> o dia contou. Se sobrar tempo, siga o roteiro; o que ficar para trás vai para o Atraso do plano.</p>'
     : (diaHoje.r || 0) < 20 ? '<p class="dia-curto pequeno">Sem tempo hoje? <button class="linkish" data-acao="dia-curto">Dia curto (até 20 min)</button>: até 10 revisões vencidas e 10 itens do tema, para o dia não zerar.</p>' : '';
-  let roteiro = '<div class="cartao"><div class="secao-cab"><h2>Roteiro de hoje</h2><span class="mono pequeno mudo">' + feitos + ' de ' + rt.passos.length + '</span></div>' + curto + '<div class="roteiro">';
-  // Só o próximo passo traz a explicação aberta; nos outros ela fica recolhida em "detalhes" (a tela Hoje passava de
-  // cinco telas de celular, e o roteiro sozinho era um terço dela)
   const atual = rt.passos.find((p) => !p.feito);
-  // Um só botão em destaque, o do passo atual: cada passo destacava o seu quando o anterior estava feito, e com a revisão,
-  // as questões, o atraso e a aula pendentes a tela chegava a ter quatro botões cheios, sem dizer por onde começar
   const sóAtual = (p) => (p === atual ? p.botoes : p.botoes.replace(/ primario(?=")/g, ''));
-  rt.passos.forEach((p, i) => {
-    roteiro += '<div class="passo' + (p.feito ? ' feito' : '') + (p === atual ? ' atual' : '') + '"><div class="marca-passo">' + (p.feito ? '✓' : (/^(\d+)\./.exec(p.titulo) || [, '•'])[1]) + '</div><div class="corpo-passo"><b>' + esc(p.titulo) + '</b>' + (p.feito || !p.texto ? '' : p === atual ? '<p>' + esc(p.texto) + '</p>' : '<details class="passo-mais"><summary>detalhes</summary><p>' + esc(p.texto) + '</p></details>') + '<div class="linha-btns">' + sóAtual(p) + (p.extra || '') + '</div></div></div>';
+  let html = '<div class="roteiro">';
+  rt.passos.forEach((p) => {
+    html += '<div class="passo' + (p.feito ? ' feito' : '') + (p === atual ? ' atual' : '') + '"><div class="marca-passo">' + (p.feito ? '✓' : (/^(\d+)\./.exec(p.titulo) || [, '•'])[1]) + '</div><div class="corpo-passo"><b>' + esc(p.titulo) + '</b>' + (p.feito || !p.texto ? '' : p === atual ? '<p>' + esc(p.texto) + '</p>' : '<details class="passo-mais"><summary>detalhes</summary><p>' + esc(p.texto) + '</p></details>') + '<div class="linha-btns">' + sóAtual(p) + (p.extra || '') + '</div></div></div>';
   });
-  roteiro += '</div><p class="pequeno mudo">' + (stDoDia(rt.dia) ? 'Matéria nova: revisão do que venceu, pré-teste, lei, aula e questões do mesmo tema, nessa ordem; depois as intercaladas e as lacunas.' : 'A ordem é o método: revisão primeiro, depois questão, depois a lei onde você errou, depois a memorização com lacunas.') + ' <button class="linkish" data-acao="mais" data-sub="metodo">Entenda o método</button></p></div>';
+  html += '</div><p class="pequeno mudo">' + (stDoDia(rt.dia) ? 'Matéria nova: revisão do que venceu, pré-teste, lei, aula e questões do mesmo tema, nessa ordem; depois as intercaladas e as lacunas.' : 'A ordem é o método: revisão primeiro, depois questão, depois a lei onde você errou, depois a memorização com lacunas.') + ' <button class="linkish" data-acao="mais" data-sub="metodo">Entenda o método</button></p>';
+  return '<div class="folha-cab"><div><span class="rotulo">Hoje · ' + feitos + ' de ' + rt.passos.length + '</span><h2>Roteiro de hoje</h2></div><button class="btn pequeno" data-acao="fechar-folha">Fechar</button></div>' +
+    '<div class="roteiro-folha" data-roteiro="1">' + curto + html + '</div>';
+}
+function abrirRoteiroHoje() { abrirFolha(htmlRoteiroHoje(), 'Roteiro de hoje'); }
+// A folha do roteiro acompanha o estado: se algo muda com ela aberta, ela é redesenhada no lugar
+function atualizarFolhaRoteiro() {
+  const f = document.getElementById('folha'), r = f && !f.hidden && f.querySelector('[data-roteiro]');
+  if (!r) return;
+  const topo = f.scrollTop;
+  f.querySelector('.folha-painel').innerHTML = htmlRoteiroHoje();
+  f.scrollTop = topo;
+}
+// Saudação pela hora, a mesma divisão da tonalidade do fundo (aplicarAtmosfera)
+function saudacao() { const h = new Date().getHours(); return h >= 5 && h < 12 ? 'Bom dia' : h >= 12 && h < 18 ? 'Boa tarde' : 'Boa noite'; }
+// Maior retorno agora (12/2026): a disciplina que mais tira pontos da prontidão, com um toque que abre questões dela.
+// Sem número de ganho: a estimativa por disciplina é larga demais para prometer pontos
+function linhaMaiorRetorno() {
+  const pr = prontidao(), l = pr.pior;
+  if (!l || !PONTOS_DISC[l.d]) return '';
+  const nome = (DI.get(l.d) || { nome: l.d }).nome;
+  const motivo = pr.nota == null ? 'a de maior peso na prova' : l.p == null || l.conf < 1 ? 'pesa muito e foi pouco vista' : 'é a que mais tira pontos da sua estimativa';
+  return '<button class="maior-retorno" data-acao="treinar-disciplina" data-d="' + esc(l.d) + '"><span>Maior retorno agora: <b>' + esc(nome) + '</b>, ' + esc(motivo) + '.</span><span aria-hidden="true">›</span></button>';
+}
+function renderHoje() {
+  const ctx = contextoHoje();
+  const d = diaLog();
+  const h = hojeISO();
+  const rt = roteiroHoje();
+  const feitos = rt.passos.filter((p) => p.feito).length, proxRot = rt.passos.find((p) => !p.feito);
+  const prova = diaDaProva(), completo = doseFeita() && !proxRot;
+  // Hoje (12/2026, organização do painel irmão): o destaque tem o dia, o anel e a dose; feita a dose, o próximo passo do
+  // roteiro (opcional) e a linha do maior retorno; o roteiro inteiro abre numa folha por cima ("Ver roteiro"). Na tela,
+  // abaixo do destaque, só o que pede ação: sessões guardadas, o recomeço depois de muitos dias fora, a carta e o padrão
+  // detectado. O secundário (semana, atraso curto, tempo, Jornada, modos, edital) fica em "Explorar", recolhido no celular.
+  const botaoRoteiro = prova || !rt.passos.length ? '' : '<button class="btn pequeno ver-roteiro" data-acao="abrir-roteiro-hoje">Ver roteiro (' + feitos + '/' + rt.passos.length + ')</button>';
+  const retorno = !prova && doseFeita() && proxRot ? linhaMaiorRetorno() : '';
+  const heroi = '<div class="cartao destaque hero"><div class="heroi">' +
+    '<div><div class="dia saudacao">' + esc(prova ? 'Dia da prova' : saudacao()) + '</div><div class="data">' + esc(inicial(fmtData(h, { weekday: 'long', day: '2-digit', month: 'long' }))) +
+    (prova ? '' : ctx.tipo === 'dia' ? ' · ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (prova ? '' : anel(d.r, metaDia())) + areaDose(proxRot, rt.passos.length - feitos) +
+    (retorno || (botaoRoteiro && !completo) ? '<div class="hero-rodape">' + retorno + (completo ? '' : botaoRoteiro) + '</div>' : completo ? '<div class="hero-rodape">' + botaoRoteiro + '</div>' : '') + '</div></div>';
+  const topo = '<div class="cartao proximo-passo">' + linhaProntidao() +
+    '<p class="atividade">' + (prova ? 'Dia da prova: nada a estudar hoje.' : ctx.tipo === 'dia' ? esc(ctx.dia.atividade) : ctx.tipo === 'folga' ? '<span class="mudo">Dia livre por padrão. Próxima sessão, ' + esc(fmtData(ctx.prox.data, { weekday: 'short', day: '2-digit', month: '2-digit' })) + ':</span> ' + esc(ctx.prox.atividade) : 'Cronograma concluído: recomece pelos blocos mais fracos e pelo conteúdo do edital.') + '</p></div>';
+  const aguard = ctx.tipo === 'dia' ? (ctx.dia.blocos || []).filter((b) => BI.get(b) && BI.get(b).aguardando && !(POR_BLOCO.get(b) || []).length) : [];
+  const notaAguard = aguard.length ? '<p class="nota-aguardando">' + esc(aguard.map(nomeBloco).join('; ')) + ': ainda sem questões. A sessão usa os blocos ligados ao tema. Cole o texto na conversa com o Claude para ganhar questões próprias.</p>' : '';
   const modos = '<div class="secao"><div class="secao-cab"><h2>Modos de jogo</h2></div><div class="grade-modos">' +
     '<button class="modo" data-acao="abrir-modo" data-modo="simulado"><b>Simulado Cebraspe</b><span>Uma errada anula uma certa. Prova inteira ou só os seus blocos.</span><span class="num">' + pl(S.simulados.length, 'simulado feito', 'simulados feitos') + '</span></button>' +
     '<button class="modo" data-acao="relampago" data-blocos="' + P1.join(',') + '"><b>Relâmpago 90 s</b><span>Prioridade 1 contra o relógio.</span><span class="num">Recorde: ' + (S.perfil.recordes.relampago || 0) + '</span></button>' +
     '<button class="modo" data-acao="mais" data-sub="discursiva"><b>Discursiva</b><span>Limite de linhas e correção por quesitos.</span><span class="num">' + pl(TEMAS_DISC.length, 'tema', 'temas') + '</span></button>' +
     '<button class="modo" data-acao="abrir-modo" data-modo="treino"><b>Treino livre</b><span>Escolha os blocos; gabarito comentado a cada item.</span><span class="num">' + Q.length + ' questões</span></button></div></div>';
   // Duas contagens: o prazo legal do edital e a prova estimada (domingo cerca de três meses depois)
-  const cr = D.cronograma, faltaEd = diaNum(cr.edital) - HOJE(), prova = dataProva(), oficial = !!(S.perfil.edital && S.perfil.edital.prova), faltaPr = diaNum(prova) - HOJE();
+  const cr = D.cronograma, faltaEd = diaNum(cr.edital) - HOJE(), dProva = dataProva(), oficial = !!(S.perfil.edital && S.perfil.edital.prova), faltaPr = diaNum(dProva) - HOJE();
   const dataCurta = (iso) => fmtData(iso, { day: '2-digit', month: '2-digit', year: 'numeric' });
   const contagem = (n, txt) => '<div class="contagem">' + (n > 0 ? '<span class="grande">' + n + '</span>' : '') + '<span>' + txt + '</span></div>';
   const previa = faltaPr > RETA_FINAL_DIAS ? '<div class="linha-btns"><button class="linkish pequeno" data-acao="toggle-tapering" aria-pressed="' + !!UI.tapering + '">' + (UI.tapering ? 'Fechar a prévia da reta final' : 'Prévia da reta final') + '</button></div>' : '';
   const edital = '<div class="cartao">' +
     contagem(faltaEd, faltaEd > 0 ? 'dias até ' + dataCurta(cr.edital) + ', prazo legal máximo para o edital.' : faltaEd === 0 ? 'Hoje vence o prazo legal máximo para o edital (' + dataCurta(cr.edital) + ').' : 'O prazo legal do edital (' + dataCurta(cr.edital) + ') passou: acompanhe as notícias.') +
-    contagem(faltaPr, faltaPr > 0 ? (oficial ? 'dias até a prova, ' + dataCurta(prova) + '.' : encaixeValido(S.perfil.encaixe) ? 'dias até a prova do plano encaixado, ' + dataCurta(prova) + ' (troque pela data oficial em Ajustes → Edital e prova quando o edital sair).' : 'dias até a prova provável, domingo ' + dataCurta(prova) + ' (três meses depois do edital; troque pela data oficial em Ajustes → Edital e prova).') : faltaPr === 0 ? 'Hoje é o dia da prova. Boa prova!' : 'A data ' + (oficial ? '' : 'estimada ') + 'da prova (' + dataCurta(prova) + ') passou.') + previa + '</div>';
+    contagem(faltaPr, faltaPr > 0 ? (oficial ? 'dias até a prova, ' + dataCurta(dProva) + '.' : encaixeValido(S.perfil.encaixe) ? 'dias até a prova do plano encaixado, ' + dataCurta(dProva) + ' (troque pela data oficial em Ajustes → Edital e prova quando o edital sair).' : 'dias até a prova provável, domingo ' + dataCurta(dProva) + ' (três meses depois do edital; troque pela data oficial em Ajustes → Edital e prova).') : faltaPr === 0 ? 'Hoje é o dia da prova. Boa prova!' : 'A data ' + (oficial ? '' : 'estimada ') + 'da prova (' + dataCurta(dProva) + ') passou.') + previa + '</div>';
   // Sessões guardadas que não têm botão próprio no roteiro (o dia, as intercaladas e a trilha de hoje já mostram Continuar)
   const fora = new Set(['i:' + h, chaveDose(h), chaveDoseMin(h)]);
   if (ctx.tipo === 'dia') fora.add(ctx.dia.data);
@@ -533,15 +559,19 @@ function renderHoje() {
   if (stH) fora.add('t:' + stH.id + ':' + (diaSt || estadoSubtema(stH.id).novos ? 'pre' : 'pratica')).add('t:' + stH.id + ':pratica:5');
   verificarRPG();
   const local = cartaoSoNoAparelho(), localTopo = local && backupAtrasado();
-  const pausas = cartaoPausas(fora), nPausas = (pausas.match(/class="pausa-linha/g) || []).length, aberto = maisDoDiaAberto();
-  const resumo = [(doseFeita() ? 'Opcional' : 'Opcional, depois da dose') + ' · roteiro do plano ' + feitos + ' de ' + rt.passos.length].concat(nPausas ? [pl(nPausas, 'sessão guardada', 'sessões guardadas')] : []).join(' · ');
-  const cabMais = '<div class="secao-cab mais-do-dia"><button class="mais-dia-btn" data-acao="mais-do-dia" aria-expanded="' + aberto + '"><span><b>Mais do dia</b><span class="pequeno mudo">' + esc(resumo) + '</span></span><span class="chevron" aria-hidden="true">' + (aberto ? '⌃' : '⌄') + '</span></button></div>';
-  // Na reta final o cartão de estratégia fica fora de "Mais do dia", que no celular vem recolhido; a prévia, aberta
-  // pelo botão do cartão do edital, continua lá dentro
+  const pausas = cartaoPausas(fora), aberto = maisDoDiaAberto();
+  // Atraso: com muitos dias fora, uma linha de recomeço logo abaixo do destaque; com poucos, a lista curta em Explorar.
+  // O recomeço feito hoje (com o Desfazer) também fica à vista
+  const atraso = cartaoPendencias(), atrasoNaTela = /recomeco-grande|recomeco-hoje/.test(atraso);
+  const resumo = 'Semana, ' + (atraso && !atrasoNaTela ? 'atraso do plano, ' : '') + 'tempo, Jornada, modos e edital';
+  const cabMais = '<div class="secao-cab mais-do-dia"><button class="mais-dia-btn" data-acao="mais-do-dia" aria-expanded="' + aberto + '"><span><b>Explorar</b><span class="pequeno mudo">' + esc(resumo) + '</span></span><span class="chevron" aria-hidden="true">' + (aberto ? '⌃' : '⌄') + '</span></button></div>';
+  // Na reta final o cartão de estratégia fica fora de Explorar, que no celular vem recolhido; a prévia, aberta pelo botão
+  // do cartão do edital, continua lá dentro
   const reta = faltaPr >= 0 && faltaPr <= RETA_FINAL_DIAS, estrategia = cartaoEstrategiaProva(faltaPr);
-  const mais = aberto ? topo + (reta ? '' : estrategia) + pausas + roteiro + cartaoSemana() + cartaoPendencias() + cartaoJornada() + cartaoTempo() + cartaoTaticoMentorando() + modos + edital : '';
-  document.getElementById('vista-hoje').innerHTML = heroi + (localTopo ? local : '') + cartaMentor() + cartaoPadrao() + (reta ? estrategia : '') + cabMais + mais + (localTopo ? '' : local) + '<p class="sync" id="sync"></p>';
+  const mais = aberto ? topo + notaAguard + (reta ? '' : estrategia) + cartaoSemana() + (atrasoNaTela ? '' : atraso) + cartaoJornada() + cartaoTempo() + cartaoTaticoMentorando() + modos + edital : '';
+  document.getElementById('vista-hoje').innerHTML = heroi + (localTopo ? local : '') + (atrasoNaTela ? atraso : '') + pausas + cartaMentor() + cartaoPadrao() + (reta ? estrategia : '') + cabMais + mais + (localTopo ? '' : local) + '<p class="sync" id="sync"></p>';
   atualizarRodapeSync();
+  atualizarFolhaRoteiro();
 }
 // Quando a conta não está disponível, o aviso não fica escondido no rodapé: sobe para o topo se o último backup tiver
 // três dias ou mais (ou se nunca houve), com o motivo que o diagnóstico encontrou e os botões de backup

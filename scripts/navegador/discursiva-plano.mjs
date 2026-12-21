@@ -1,7 +1,7 @@
 // Discursiva no plano: o dia com discursiva vira passo do roteiro, salvar a correção dá baixa sozinha, e a discursiva
 // de um dia que passou sem ela fica no atraso do plano até a próxima correção salva.
 import { readFileSync } from 'node:fs';
-import { APP, abrirNavegador, foto, placar, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, foto, placar, vigiarErros, abrirRoteiro, fecharRoteiro } from './comum.mjs';
 
 const plano = JSON.parse(readFileSync(new URL('../../dados/cronograma.json', import.meta.url), 'utf8'));
 const temas = JSON.parse(readFileSync(new URL('../../dados/discursivas.json', import.meta.url), 'utf8')).temas;
@@ -22,6 +22,7 @@ await p.goto(APP);
 await p.waitForTimeout(500);
 
 const passoDisc = () => p.locator('.roteiro .passo', { hasText: 'Discursiva do dia' });
+await abrirRoteiro(p);
 conferir('roteiro de ' + d1.data + ' tem a discursiva do dia', (await passoDisc().count()) === 1);
 conferir('o passo cita o tema do dia', ((await passoDisc().textContent()) || '').includes(titulo(d1)), titulo(d1));
 
@@ -35,6 +36,7 @@ async function escreverESalvar() {
   await p.waitForTimeout(300);
 }
 
+await abrirRoteiro(p);
 await passoDisc().locator('[data-acao="disc-dia"]').click();
 await p.waitForTimeout(300);
 conferir('o botão abre o tema do dia', ((await p.textContent('#vista-mais')) || '').includes(titulo(d1)));
@@ -43,15 +45,21 @@ const aviso = ((await p.textContent('#avisos').catch(() => '')) || '') + ((await
 conferir('o aviso diz que o plano do dia ficou em dia', aviso.includes('em dia'));
 await p.click('.aba[data-vista="hoje"]');
 await p.waitForTimeout(300);
+await abrirRoteiro(p);
 conferir('o passo da discursiva fica feito', (await p.locator('.roteiro .passo.feito', { hasText: 'Discursiva do dia' }).count()) === 1);
 
 // Pula para o terceiro dia de discursiva: a do segundo não foi feita
+// Os outros dias entre o primeiro e o terceiro ficam feitos: com sete ou mais dias pendentes, o atraso vira uma linha de
+// recomeço (recomeco-grande.mjs), e aqui o que se confere é a discursiva atrasada na lista curta
+const todosDias = plano.fases.flatMap((f) => f.semanas.flatMap((s) => s.dias));
+await p.evaluate(([dias]) => { const s = JSON.parse(localStorage.getItem('painel-anpd-v3')); for (const x of dias) s.perfil.feitos[x] = 1; localStorage.setItem('painel-anpd-v3', JSON.stringify(s)); }, [todosDias.filter((x) => x.data > d1.data && x.data < d3.data).map((x) => x.data)]);
 await ctx.clock.setSystemTime(new Date(d3.data + 'T10:00:00'));
 await p.reload();
 await p.waitForTimeout(600);
 const atraso = p.locator('.cartao.pendencias');
 const txt = ((await atraso.textContent().catch(() => '')) || '').replace(/\s+/g, ' ');
 conferir('a discursiva de ' + d2.data + ' aparece no atraso', /1 discursiva atrasada/.test(txt) && txt.includes(titulo(d2)), txt.slice(0, 200));
+await abrirRoteiro(p);
 const passo = ((await passoDisc().textContent()) || '').replace(/\s+/g, ' ');
 conferir('o passo de hoje avisa do atraso', /1 discursiva atrasada/.test(passo), passo.slice(0, 200));
 await p.screenshot({ path: foto('discursiva-plano.png'), fullPage: true });
@@ -61,8 +69,10 @@ await passoDisc().locator('[data-acao="disc-dia"]').click();
 await escreverESalvar();
 await p.click('.aba[data-vista="hoje"]');
 await p.waitForTimeout(300);
+await abrirRoteiro(p);
 conferir('a primeira correção dá baixa na de hoje', (await p.locator('.roteiro .passo.feito', { hasText: 'Discursiva do dia' }).count()) === 1);
 conferir('a atrasada continua no atraso', /1 discursiva atrasada/.test(((await atraso.textContent().catch(() => '')) || '')));
+await fecharRoteiro(p);
 await atraso.locator('[data-acao="disc-dia"]').first().click();
 await escreverESalvar();
 await p.click('.aba[data-vista="hoje"]');
@@ -90,6 +100,7 @@ p = await ctx2.newPage();
 vigiarErros(p, erros);
 await p.goto(APP);
 await p.waitForTimeout(500);
+await abrirRoteiro(p);
 await passoDisc().locator('[data-acao="disc-dia"]').click();
 await escreverESalvar();
 await p.click('[data-acao="disc-editar"]');

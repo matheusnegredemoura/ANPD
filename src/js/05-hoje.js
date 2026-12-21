@@ -302,15 +302,32 @@ function pendencias() {
 // O atraso conta a partir da criação do perfil (quem começa no meio do plano não herda semanas de atraso), ou do
 // início do plano, se a pessoa pedir para incluir os dias anteriores (S.perfil.atrasoDesde)
 function inicioAtraso() { return S.perfil.atrasoDesde || S.perfil.criado || hojeISO(); }
+// Dias dispensados: os marcados um a um e os que um recomeço depois de muitos dias fora deixou para a revisão (ficam no
+// próprio recomeço, e desfazer o recomeço os traz de volta)
+function dispensadosTodos() {
+  const d = Object.assign({}, S.perfil.dispensados || {});
+  for (const rc of recomecosValidos()) for (const x of rc.dispensa || []) if (ISO_RE.test(x)) d[x] = d[x] || rc.em || 1;
+  return d;
+}
+// Atraso grande: a partir de ATRASO_GRANDE dias do plano pendentes, a lista some e fica uma linha de recomeço
+const ATRASO_GRANDE = 7;
+// Dias corridos sem estudo até ontem (desde o último dia com resposta, card ou leitura); sem estudo nenhum, desde o
+// início do atraso
+function diasFora() {
+  const h = hojeISO();
+  let ult = null;
+  for (const [k, d] of Object.entries(S.perfil.dias || {})) if (k < h && d && ((Number(d.r) || 0) + (Number(d.k) || 0) + (Number(d.b) || 0) > 0 || (d.a || []).length || Object.keys(d.t || {}).length) && (!ult || k > ult)) ult = k;
+  return ult ? HOJE() - diaNum(ult) - 1 : HOJE() - diaNum(inicioAtraso());
+}
 // Dias do plano antes do início do atraso, já passados e não dispensados (revisão sem discursiva não conta, como no
 // atraso): ficam de fora até a pessoa incluí-los
 function diasAntesDoAtraso() {
-  const ini = inicioAtraso(), disp = S.perfil.dispensados || {};
+  const ini = inicioAtraso(), disp = dispensadosTodos();
   return DIAS.filter((d) => d.data < ini && d.data < hojeISO() && !disp[d.data] && (d.modo !== 'revisao' || d.disc));
 }
 function calcularPendencias() {
   const h = hojeISO(), ini = inicioAtraso();
-  const disp = S.perfil.dispensados || {}, lidos = S.perfil.lidos || {};
+  const disp = dispensadosTodos(), lidos = S.perfil.lidos || {};
   const out = [];
   for (const dia of DIAS) {
     if (dia.data >= h || dia.data < ini || disp[dia.data]) continue;
@@ -378,8 +395,16 @@ function cartaoPendencias() {
   const p = pendencias();
   if (!p.length) {
     const rcs = recomecosValidos(), ult = rcs[rcs.length - 1];
-    const nota = notaForaDoAtraso() + (ult ? '<p class="pequeno mudo">Plano recomeçado em ' + esc(fmtData(ult.para, { day: '2-digit', month: '2-digit' })) + ' (o que estava parado desde ' + esc(fmtData(ult.de, { day: '2-digit', month: '2-digit' })) + ' andou para a frente). <button class="btn pequeno" data-acao="recomeco-desfazer">Desfazer</button></p>' : '');
+    const nota = notaForaDoAtraso() + (ult ? '<p class="pequeno mudo">Plano recomeçado em ' + esc(fmtData(ult.para, { day: '2-digit', month: '2-digit' })) + ' (' + (ult.so ? 'o que ficou para trás volta pela revisão e pelas cotas do edital' : 'o que estava parado desde ' + esc(fmtData(ult.de, { day: '2-digit', month: '2-digit' })) + ' andou para a frente' + ((ult.dispensa || []).length ? '; o mais antigo volta pela revisão e pelas cotas do edital' : '')) + '). <button class="btn pequeno" data-acao="recomeco-desfazer">Desfazer</button></p>' : '');
+    // O recomeço feito hoje sobe para a tela de Hoje, numa linha com o Desfazer à vista; depois, fica em Explorar
+    if (ult && ult.em === hojeISO()) return '<div class="cartao pendencias vazio recomeco-hoje"><div class="secao-cab"><h2>Atraso do plano</h2><span class="mono pequeno mudo">0</span></div>' + nota.slice(notaForaDoAtraso().length) + '</div>';
     return nota ? '<div class="cartao pendencias vazio"><div class="secao-cab"><h2>Atraso do plano</h2><span class="mono pequeno mudo">0</span></div><p class="pequeno mudo">Nada ficou para trás desde ' + esc(fmtData(inicioAtraso(), { day: '2-digit', month: '2-digit' })) + '.</p>' + nota + '</div>' : '';
+  }
+  // Muitos dias fora: uma lista de 30 dias atrasados não serve para nada. Uma linha só, com o recomeço
+  if (p.length >= ATRASO_GRANDE) {
+    const n = diasFora(), quando = diaDoRecomeco() === hojeISO() ? 'hoje' : 'amanhã';
+    return '<div class="cartao pendencias recomeco-grande"><p><b>' + (n >= ATRASO_GRANDE ? 'Você ficou ' + pl(n, 'dia', 'dias') + ' fora.' : 'O plano acumulou ' + pl(p.length, 'dia', 'dias') + ' de atraso.') + '</b> O plano recomeça ' + quando + '; o que ficou para trás volta pela revisão e pelas cotas do edital.</p>' +
+      '<div class="linha-btns"><button class="btn pequeno primario" data-acao="recomecar">Recomeçar ' + quando + '</button></div></div>';
   }
   const bs = blocosAtrasados(p), ler = leituraAtrasada(p), sims = p.filter((x) => x.sessao && x.dia.modo === 'simulado');
   const dias = p.filter((x) => x.sessao).length;

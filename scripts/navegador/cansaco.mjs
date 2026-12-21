@@ -1,7 +1,7 @@
 // Avaliador de cansaço: com 45 itens já respondidos hoje e acerto habitual de 80% (retenção de 90% na revisão), errar
 // em sequência itens que você já sabia acende o aviso quando os lapsos chegam a 30% dos itens sabidos entre os 20
 // últimos (o sexto erro), e não antes; o item do aviso fica guardado no dia.
-import { APP, abrirNavegador, diaDeEstudo, placar, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, diaDeEstudo, placar, vigiarErros, abrirRoteiro } from './comum.mjs';
 import { montarDados } from '../build.mjs';
 
 const browser = await abrirNavegador();
@@ -35,6 +35,7 @@ await p.waitForSelector('.aba');
 await p.waitForTimeout(500);
 
 await passo('errar o que já sabia acende o aviso de cansaço no sexto lapso', async () => {
+  await abrirRoteiro(p);
   await p.click('[data-acao="iniciar-revisao"]');
   await p.waitForSelector('#sessao:not([hidden])');
   const avisos = [];

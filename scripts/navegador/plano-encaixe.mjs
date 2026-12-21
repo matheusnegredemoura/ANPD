@@ -1,7 +1,7 @@
 // Plano encaixado numa prova antes do fim do cronograma: o plano B (prova em fevereiro) sai com um clique e volta ao
 // original; com a data do edital antes do fim do plano, o cartão oferece o encaixe, as semanas cortadas ficam gravadas
 // e a reta final termina no dia da prova.
-import { APP, abrirNavegador, placar, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, placar, vigiarErros, abrirRoteiro } from './comum.mjs';
 
 const browser = await abrirNavegador();
 const { conferir, passo, fim } = placar();
@@ -13,7 +13,7 @@ const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
 const p = await ctx.newPage();
 vigiarErros(p, erros);
 await p.goto(APP);
-await p.waitForSelector('#vista-hoje .roteiro');
+await p.waitForSelector('#vista-hoje .cartao.hero');
 const perfil = () => p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).perfil);
 const abrirPlano = async () => {
   await p.click('.aba[data-vista="mais"]');

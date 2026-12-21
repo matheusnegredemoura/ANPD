@@ -291,7 +291,7 @@ function sequencia() {
 // perfil, para um atraso novo depois não desfazer a recuperação.
 function marcarRecuperados() {
   if (pendencias().length) return;
-  const h = hojeISO(), ini = inicioAtraso(), disp = S.perfil.dispensados || {}, rec = S.perfil.recuperados || {};
+  const h = hojeISO(), ini = inicioAtraso(), disp = dispensadosTodos(), rec = S.perfil.recuperados || {};
   const novos = DIAS.filter((d) => d.data >= ini && d.data < h && !disp[d.data] && (d.modo !== 'revisao' || d.disc) && !ativo(d.data) && !rec[d.data]);
   if (!novos.length) return;
   S.perfil.recuperados = Object.assign({}, rec, Object.fromEntries(novos.map((d) => [d.data, 1])));

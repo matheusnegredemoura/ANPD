@@ -2,7 +2,7 @@
 // matérias, lgpd-5-11 e lgpd-1-4-14. Na terça, a sessão de recuperação traz o que falta de cada uma, e respondê-la
 // inteira dá baixa no dia (antes, os itens do subtema que caíam em outra matéria ocupavam as vagas e o dia ficava
 // pendente depois da recuperação feita).
-import { APP, abrirNavegador, placar, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, placar, vigiarErros, abrirRoteiro } from './comum.mjs';
 
 const browser = await abrirNavegador();
 const { passo, fim } = placar();
@@ -21,7 +21,8 @@ await passo('recuperação de dia com subtema dá baixa no dia quando respondida
   p.setDefaultTimeout(8000);
   vigiarErros(p, erros);
   await p.goto(APP);
-  await p.waitForSelector('#vista-hoje .roteiro');
+  await abrirRoteiro(p);
+  await abrirRoteiro(p);
   const botao = p.locator('.roteiro [data-acao="recuperar"]');
   if (!(await botao.count())) throw new Error('sem passo de recuperação');
   const rot = (await botao.textContent()).trim();
@@ -35,7 +36,8 @@ await passo('recuperação de dia com subtema dá baixa no dia quando respondida
     if (await p.locator('[data-acao="fechar-sessao"]').count()) break;
   }
   await p.click('[data-acao="fechar-sessao"]');
-  await p.waitForSelector('#vista-hoje .roteiro');
+  await abrirRoteiro(p);
+  await abrirRoteiro(p);
   const depois = p.locator('.roteiro [data-acao="recuperar"]');
   const resto = (await depois.count()) ? (await depois.textContent()).trim() : '';
   if (/26\/10/.test(resto)) throw new Error('o dia continuou pendente depois da recuperação: ' + resto);

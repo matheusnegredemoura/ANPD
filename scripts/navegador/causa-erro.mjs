@@ -2,7 +2,7 @@
 // com as causas; tocar marca (aria-pressed), tocar de novo desmarca, e a marca fica em S.perfil.causaErro, sobrevive
 // à recarga e entra no cartão "Causas dos seus erros" do Progresso. Longe da prova, o cartão de estratégia só abre
 // como prévia, pelo cartão do edital; nas três últimas semanas, entra sozinho em Hoje.
-import { APP, abrirNavegador, diaDeEstudo, placar, sairDaSessao, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, diaDeEstudo, placar, sairDaSessao, vigiarErros, abrirRoteiro } from './comum.mjs';
 import { montarDados } from '../build.mjs';
 
 const browser = await abrirNavegador();
@@ -17,10 +17,11 @@ const p = await ctx.newPage();
 p.setDefaultTimeout(8000);
 vigiarErros(p, erros);
 await p.goto(APP);
-await p.waitForSelector('#vista-hoje .roteiro');
+await p.waitForSelector('#vista-hoje .cartao.hero');
 
 let id = '';
 await passo('errar um item mostra a barra de causas', async () => {
+  await abrirRoteiro(p);
   await p.click('[data-acao="iniciar-dia"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   // Múltipla escolha passa adiante: a barra é testada num item de certo ou errado respondido ao contrário
@@ -54,7 +55,7 @@ await passo('tocar marca, tocar de novo desmarca', async () => {
 
 await passo('a marca sobrevive à recarga e entra no Progresso', async () => {
   await p.reload();
-  await p.waitForSelector('#vista-hoje .roteiro');
+  await p.waitForSelector('#vista-hoje .cartao.hero');
   conferir('marca guardada depois de recarregar', (await guardado(p))[id] === 'memoria');
   await p.click('.aba[data-vista="mais"]');
   await p.click('.menu-mais [data-sub="progresso"]');

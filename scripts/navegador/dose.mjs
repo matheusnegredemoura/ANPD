@@ -26,11 +26,11 @@ await passo('de manhã, Hoje mostra a dose e recolhe o resto', async () => {
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, itens });
   const btn = (await p.textContent('#vista-hoje .cartao.hero [data-acao="dose"]')).trim();
   conferir('botão da dose da manhã no destaque', /^Dose da manhã · 20 min$/.test(btn), btn);
-  conferir('roteiro recolhido em Mais do dia', (await p.locator('#vista-hoje .roteiro').count()) === 0 && (await p.locator('[data-acao="mais-do-dia"][aria-expanded="false"]').count()) === 1);
+  conferir('roteiro fora da tela e Explorar recolhido', (await p.locator('#vista-hoje [data-roteiro], #vista-hoje .passo.atual').count()) === 0 && (await p.locator('[data-acao="mais-do-dia"][aria-expanded="false"]').count()) === 1);
   conferir('sem padrão detectado (cada erro num artigo)', (await p.locator('.cartao.padrao').count()) === 0);
-  await p.click('[data-acao="mais-do-dia"]');
-  conferir('Mais do dia abre o roteiro', (await p.locator('#vista-hoje .roteiro').count()) >= 1);
-  await p.click('[data-acao="mais-do-dia"]');
+  await p.click('.cartao.hero [data-acao="abrir-roteiro-hoje"]');
+  conferir('Ver roteiro abre o roteiro na folha', (await p.locator('#folha:not([hidden]) [data-roteiro] .passo').count()) >= 1);
+  await p.click('#folha [data-acao="fechar-folha"]');
 
   await p.click('[data-acao="dose"]');
   await p.waitForSelector('#folha:not([hidden]) [data-acao="dose-comecar"]');

@@ -1,7 +1,7 @@
 // Edital e prova em Ajustes: data, itens por disciplina, pesos e cortes trocam a projeção; a contagem, o simulado da
 // prova inteira e a régua seguem o edital informado. Perto da prova, nenhuma revisão vence depois dela. O ciclo semanal
 // do mentor vai para as horas reais de estudo.
-import { APP, abrirNavegador, placar, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, placar, vigiarErros, abrirRoteiro } from './comum.mjs';
 import { montarDados } from '../build.mjs';
 
 const browser = await abrirNavegador();
@@ -25,7 +25,7 @@ await ctx.addInitScript(() => {
 const p = await ctx.newPage();
 vigiarErros(p, erros);
 await p.goto(APP);
-await p.waitForSelector('#vista-hoje .roteiro');
+await p.waitForSelector('#vista-hoje .cartao.hero');
 
 await passo('sem edital: projeção', async () => {
   const t = (await p.textContent('#vista-hoje')).replace(/\s+/g, ' ');

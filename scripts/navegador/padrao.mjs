@@ -2,7 +2,7 @@
 // ponto (artigo) com mais erros; o item crônico sai da revisão até a leitura e volta depois dela; errar pela terceira
 // vez avisa na própria resposta; a folha lista todos os pontos com o estado de cada um. Depois da leitura contam só as
 // respostas novas: 80% de acerto em 4 ou mais resolve, 3 erros pedem outra leitura, e o título mostra esses números.
-import { abrirNavegador, placar } from './comum.mjs';
+import { abrirNavegador, placar, abrirRoteiro } from './comum.mjs';
 import { abrirSemeado, responderItem } from './semente.mjs';
 
 const browser = await abrirNavegador();
@@ -27,6 +27,7 @@ const folhaPontos = async () => {
 };
 // Revisão do dia: responde tudo (F errado, o resto certo) e devolve os itens que apareceram e as notas de padrão
 async function revisar(errar) {
+  await abrirRoteiro(p);
   await p.click('[data-acao="iniciar-revisao"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   const n = Number(/de (\d+)/.exec(await p.textContent('#sessao .sessao-topo .tit span'))[1]), vistos = [], notas = {};

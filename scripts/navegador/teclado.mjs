@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { APP, abrirNavegador, diaDeEstudo, placar, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, diaDeEstudo, placar, vigiarErros, abrirRoteiro } from './comum.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const browser = await abrirNavegador();
@@ -22,6 +22,7 @@ await p.goto(APP);
 await p.waitForTimeout(300);
 
 await passo('sessão aberta: fundo inerte e foco dentro do diálogo', async () => {
+  await abrirRoteiro(p);
   await p.click('[data-acao="iniciar-dia"]');
   await p.waitForSelector('#sessao:not([hidden])');
   const i = await inertes(p);
@@ -64,6 +65,7 @@ vigiarErros(p2, erros);
 await p2.goto(APP);
 await p2.waitForTimeout(300);
 await passo('simulado do plano com ' + sim.n + ' itens (' + sim.data + ')', async () => {
+  await abrirRoteiro(p2);
   await p2.click('[data-acao="iniciar-dia"]');
   await p2.waitForSelector('#sessao:not([hidden])');
   const t = await p2.textContent('#sessao .tit span');

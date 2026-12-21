@@ -1,6 +1,6 @@
 // Roteiro do dia útil (1 h): núcleo sem caderno de erros, sem cards (as lacunas ficam no modo Testar da lei seca), dia curto para não zerar,
 // intercaladas com português e inglês no peso da prova e reforço na disciplina de pior acerto, e XP por ler.
-import { APP, abrirNavegador, placar, responder, sairDaSessao, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, placar, responder, sairDaSessao, vigiarErros, abrirRoteiro } from './comum.mjs';
 import { montarDados } from '../build.mjs';
 
 const browser = await abrirNavegador();
@@ -30,10 +30,11 @@ const p = await ctx.newPage();
 p.setDefaultTimeout(8000);
 vigiarErros(p, erros);
 await p.goto(APP);
-await p.waitForSelector('#vista-hoje .roteiro');
+await abrirRoteiro(p);
 const salvo = () => p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')));
 
 await passo('roteiro do dia útil: núcleo de 1 h, sem caderno de erros', async () => {
+  await abrirRoteiro(p);
   const t = (await p.locator('.roteiro .passo b').allTextContents()).map((x) => x.trim());
   conferir('sem o passo do caderno de erros', !t.some((x) => /Caderno de erros/.test(x)), t.join(' | '));
   conferir('sem passo de cards (as lacunas ficam no modo Testar da lei seca)', !t.some((x) => /Cards/i.test(x)), t.join(' | '));
@@ -45,8 +46,10 @@ await passo('roteiro do dia útil: núcleo de 1 h, sem caderno de erros', async 
 });
 
 await passo('intercaladas: 10 itens, línguas no peso da prova e reforço em Regulação', async () => {
+  await abrirRoteiro(p);
   const txt = await p.locator('.roteiro .passo', { hasText: 'Treino intercalado' }).textContent().catch(() => '');
   conferir('o passo anuncia o reforço em Regulação', /reforço em Regulação[^)]*\(60% de acerto/.test(txt), txt.replace(/\s+/g, ' ').slice(0, 220));
+  await abrirRoteiro(p);
   await p.click('[data-acao="intercaladas"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   const ids = [];
@@ -79,6 +82,7 @@ await passo('ler um artigo rende XP', async () => {
 
 await passo('dia curto: até 20 itens, e o dia conta', async () => {
   await p.click('.aba[data-vista="hoje"]');
+  await abrirRoteiro(p);
   await p.click('[data-acao="dia-curto"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   conferir('sessão Dia curto', /Dia curto/.test(await p.textContent('.sessao-topo .tit b')));
@@ -95,7 +99,9 @@ await passo('dia curto: até 20 itens, e o dia conta', async () => {
   await p.click('.aba[data-vista="hoje"]');
   const s = await salvo(), h = Object.keys(s.perfil.feitos).find((k) => k.startsWith('curto:'));
   conferir('feito registrado', !!h, JSON.stringify(s.perfil.feitos));
-  conferir('o roteiro avisa que o dia contou', /Dia curto feito/.test(await p.textContent('#vista-hoje')));
+  await abrirRoteiro(p);
+  conferir('o roteiro avisa que o dia contou', /Dia curto feito/.test(await p.textContent('#folha .roteiro-folha')));
+  await p.click('#folha [data-acao="fechar-folha"]');
 });
 
 // Sábado de matéria sem lei seca (segurança da informação do zero, 05/12): o roteiro não pede leitura de artigos
@@ -109,9 +115,13 @@ await passo('dia curto: até 20 itens, e o dia conta', async () => {
   await passo('matéria sem lei seca: sem passo de leitura, aula à mão', async () => {
     const t = ((await p2.textContent('main')) || '').replace(/\s+/g, ' ');
     conferir('é o dia de segurança da informação', /segurança da informação/i.test(t), t.slice(0, 160));
+    await abrirRoteiro(p2);
     conferir('sem "Ler os artigos" nem passo de lei seca', !(await p2.locator('[data-acao="st-lei"]').count()) && !/Lei seca com grifos/.test(t));
+    await abrirRoteiro(p2);
     conferir('botão da aula presente', (await p2.locator('[data-acao="st-aula"]').count()) > 0);
+    await abrirRoteiro(p2);
     conferir('um só botão em destaque no roteiro (o do passo atual)', (await p2.locator('.roteiro .btn.primario').count()) <= 1, String(await p2.locator('.roteiro .btn.primario').count()));
+    await abrirRoteiro(p2);
     conferir('a aula não fica em destaque antes das questões do tema', !(await p2.locator('.roteiro [data-acao="st-aula"].primario').count()));
   });
   await c2.close();

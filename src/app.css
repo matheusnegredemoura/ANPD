@@ -1182,3 +1182,86 @@ h1,h2,h3{letter-spacing:-.015em}
 
 /* Texto corrido justificado, com hifenização em português para não abrir buracos na tela estreita */
 :is(.enunciado,.comando,.apoio,.explica,.citacao q,.texto-lei p,.texto-aula p,.prosa p,.prosa li,.cartao.aula p,.cartao.carta li,.cb-disc p,.lista-cb li,.lista-chave li,.gloss-item p,.inferencia){text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+
+/* Sessão de questões (12/2026, organização do painel irmão): um relógio só, cabeçalho do item discreto, botões de
+   resposta leves e, embaixo deles, a dúvida e os atalhos numa linha */
+.sessao-topo .icone-btn{width:38px;height:38px;border-radius:var(--r-pill);background:var(--surface-glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line)}
+.sessao-topo .tit b{font-size:1rem;letter-spacing:-.01em}
+.sessao-topo .relogio{padding:6px 12px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
+.sessao-topo .relogio.t-item.lento{color:var(--errado);background:var(--errado-bg);border-color:transparent}
+.sessao .item-cab{flex-wrap:nowrap;align-items:flex-start;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.item-bloco{font-size:13px;font-weight:500;color:var(--ink-3);line-height:1.4;min-width:0}
+.item-meta-dir{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.sessao .item-num{font-size:11px;color:var(--ink-3);opacity:.8}
+.zona-resp{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.sessao .respostas{display:grid;grid-template-columns:1fr 1fr auto;gap:10px}
+.sessao .respostas:has(>.bolha:only-child){display:flex}
+.sessao .bolha{min-height:54px;padding:10px 18px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);font-size:15.5px;font-weight:600;letter-spacing:-.01em;transition:transform .16s var(--ease-spring),background .16s ease,border-color .16s ease,color .16s ease}
+.sessao .bolha .oval{border-width:1.5px;color:var(--ink-3);font-weight:700}
+.sessao .bolha.c.marcada,.sessao .bolha.e.marcada{border-width:1.5px}
+.sessao .bolha.c.marcada .oval,.sessao .bolha.e.marcada .oval{color:inherit}
+.sessao .bolha.b{border-style:solid;border-color:var(--line-strong);background:transparent;color:var(--ink-2);font-weight:500;padding-inline:20px}
+.sessao .bolha.b.marcada{border-color:var(--ink-2);color:var(--ink)}
+@media (hover:hover){
+  .sessao .bolha.c:hover{background:var(--certo-bg);border-color:var(--certo);color:var(--certo)}
+  .sessao .bolha.e:hover{background:var(--errado-bg);border-color:var(--errado);color:var(--errado)}
+  .sessao .bolha:is(.c,.e):hover .oval{color:inherit}
+  .sessao .bolha.b:hover{background:var(--surface-2);color:var(--ink);transform:translateY(-1px)}
+}
+@media (max-width:480px){.sessao .respostas{grid-template-columns:1fr 1fr}.sessao .respostas .bolha.b{grid-column:1 / -1;min-height:46px}}
+.resp-rodape{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.sessao .duvida{display:inline-flex;align-items:center;gap:8px;width:fit-content;margin:0;padding:7px 13px;border-radius:var(--r-pill);background:var(--surface-2);font-size:13px;font-weight:500;color:var(--ink-2)}
+.sessao .duvida input{width:16px;height:16px;margin:0}
+.sessao .atalhos{margin:0;font-family:var(--f-mono);font-size:12px;color:var(--ink-3);opacity:.8}
+.sessao .item-cab{flex-wrap:wrap}
+.item-bloco{flex:1 1 220px}
+
+/* Cabeçalho grande das abas (Mais, Questões) e de Hoje: um olho de linha pequena e o título grande, como no iOS */
+:root{--indigo:#4B49AC;--indigo-bg:rgba(88,86,214,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-tema="claro"]){--indigo:#A5A3FF;--indigo-bg:rgba(125,122,255,.18)}}
+:root[data-theme="dark"],:root[data-tema="escuro"]{--indigo:#A5A3FF;--indigo-bg:rgba(125,122,255,.18)}
+:root[data-tema="claro"]{--indigo:#4B49AC;--indigo-bg:rgba(88,86,214,.12)}
+.cab-grande{display:flex;flex-direction:column;gap:2px;margin:4px 0 2px}
+.cab-grande h1{margin:0;font-family:var(--f-titulo);font-size:clamp(1.9rem,6vw,2.3rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.olho-cab{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.ponto-atmo{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.rotulo-secao{margin:10px 2px -2px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.busca.busca-mais{border-radius:var(--r-pill);padding-inline:18px;min-height:48px}
+
+/* Mais: painéis vivos (o número de cada um à vista) e a lista de ferramentas com ícone */
+.menu-mais .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.menu-mais .ic.tint-accent{background:var(--accent-2);color:var(--accent)}
+.menu-mais .ic.tint-gold{background:var(--gold-bg);color:var(--gold)}
+.menu-mais .ic.tint-indigo{background:var(--indigo-bg);color:var(--indigo)}
+.menu-mais .ic.tint-red{background:var(--errado-bg);color:var(--errado)}
+.menu-mais .ic.tint-green{background:var(--certo-bg);color:var(--certo)}
+.menu-mais.paineis{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:620px){.menu-mais.paineis{grid-template-columns:1fr 1fr}}
+.menu-mais.paineis button{flex-direction:column;align-items:stretch;gap:8px;padding:16px 18px}
+.painel-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.painel-olho{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.painel-dado{font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--accent);white-space:nowrap}
+.menu-mais.paineis b.painel-num{font-family:var(--f-corpo);font-size:1.7rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.painel-num small{font-size:.9rem;font-weight:500;letter-spacing:0;color:var(--ink-3)}
+.menu-mais.paineis b.painel-nome{font-size:1.25rem}
+.painel-trilho{display:block;height:5px;border-radius:var(--r-pill);background:var(--surface-2);overflow:hidden}
+.painel-trilho>span{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.painel-discs{display:flex;flex-direction:column;gap:8px}
+.painel-disc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:13px;font-weight:600;color:var(--ink)}
+.painel-disc .mono{font-size:12px;color:var(--accent)}
+.painel-disc .painel-trilho{grid-column:1 / -1;height:4px}
+.busca-q .busca{border-radius:var(--r-pill);padding-inline:18px;min-height:48px}
+
+/* Hoje (12/2026): saudação pela hora, "Ver roteiro" e o maior retorno no pé do destaque, recomeço numa linha */
+.cartao.hero .dia.saudacao{text-transform:none}
+.hero-rodape{grid-column:1 / -1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:2px}
+.cartao.hero .btn.ver-roteiro{background:rgba(255,255,255,.16);color:#FFFFFF;border-color:transparent}
+.maior-retorno{appearance:none;font:inherit;align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;cursor:pointer;color:#FFFFFF;background:transparent;border:0;border-top:1px solid rgba(255,255,255,.22);padding:10px 0 0;font-size:.9rem;line-height:1.45;opacity:.95}
+.maior-retorno b{font-weight:700}
+.maior-retorno:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+@media (hover:hover){.maior-retorno:hover{opacity:1;text-decoration:underline}}
+.dose.completo .dose-tit{font-size:1.35rem}
+.cartao.recomeco-grande{border-left:4px solid var(--accent);gap:10px}
+.cartao.recomeco-grande p{margin:0;line-height:1.5}
+.cartao.recomeco-hoje{border-left:4px solid var(--accent)}
+.roteiro-folha{display:flex;flex-direction:column;gap:12px}

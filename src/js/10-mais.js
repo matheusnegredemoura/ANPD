@@ -1,4 +1,62 @@
 /* ================= Mais ================= */
+// Ícones da lista de ferramentas (traço simples, herdam a cor do quadrado)
+const ICONES_MAIS = {
+  trilha: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+  metodo: '<svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+  edital: '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+  vespera: '<svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  cebraspe: '<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  discursiva: '<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  pesquisar: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  glossario: '<svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  contestacoes: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+  ajustes: '<svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>'
+};
+// Página inicial de Mais (12/2026, organização do painel irmão): título grande, um filtro, os quatro painéis que mudam com
+// o estudo (progresso, plano, raio-X e personagem) com o número de cada um à vista, e depois as ferramentas, cada uma
+// com ícone e uma linha. Nada saiu: são as mesmas 14 entradas, em dois grupos.
+function menuMais() {
+  const pend = Object.values(S.pesquisa).filter((p) => !p.s).length;
+  const t = totais(), pr = prontidao(), nv = nivelDe(S.perfil.xp), faltaPr = diaNum(dataProva()) - HOJE();
+  const feitosPlano = DIAS.filter((d) => S.perfil.feitos[d.data]).length, pctPlano = pct(feitosPlano, DIAS.length);
+  const fil = semAcento((UI.maisFiltro || '').trim()), bate = (...txt) => !fil || txt.some((x) => semAcento(x).includes(fil));
+  const xpPct = Math.min(100, Math.max(0, pct(S.perfil.xp - nv.base, Math.max(1, nv.prox - nv.base))));
+  const trilho = (f) => '<span class="painel-trilho" aria-hidden="true"><span style="width:' + Math.max(0, Math.min(100, f)) + '%"></span></span>';
+  const painel = (sub, olho, dado, metrica, desc, extra) => '<button data-acao="mais" data-sub="' + sub + '"><span class="painel-cab"><span class="painel-olho">' + olho + '</span><span class="painel-dado">' + dado + '</span></span>' + metrica + '<span class="s">' + desc + '</span>' + (extra || '') + '</button>';
+  const top = DISC.filter((d) => PONTOS_DISC[d.id]).sort((a, b) => PONTOS_DISC[b.id] - PONTOS_DISC[a.id]).slice(0, 3);
+  const paineis = [
+    bate('Progresso e prontidão', 'domínio constância conquistas') && painel('progresso', 'Progresso e prontidão', faltaPr > 0 ? pl(faltaPr, 'dia', 'dias') + ' até a prova' : 'Reta final',
+      '<b class="painel-num">' + (pr.nota != null && pr.cobre >= 0.5 ? Math.round(pr.nota) + ' <small>de ' + PONTOS_PROVA + ' pontos</small>' : t.r ? pct(t.c, t.r) + '% <small>de acerto</small>' : '0 <small>itens respondidos</small>') + '</b>',
+      (t.r ? fmtNum(t.r) + ' itens respondidos · ' : '') + 'domínio por bloco, onde você cai, conquistas', trilho(pct(t.c, t.r))),
+    bate('Plano e cronograma', 'semana atraso fases blocos') && painel('plano', 'Plano e cronograma', pctPlano + '% feito',
+      '<b class="painel-num">' + feitosPlano + ' <small>de ' + pl(DIAS.length, 'dia', 'dias') + '</small></b>',
+      'Seis fases até a prova (' + fmtData(dataProva(), { day: '2-digit', month: '2-digit', year: 'numeric' }) + '), status dos blocos, textos que faltam', trilho(pctPlano)),
+    bate('Raio-X do concurso ANPD', 'carreira banca cebraspe tcu') && painel('raiox', 'Raio-X do concurso ANPD', 'Maior peso', '',
+      'Diagnóstico da carreira, banca Cebraspe e sinergia com TCU',
+      '<span class="painel-discs">' + top.map((d) => { const v = Math.round(dominioDisciplina(d.id) * 100); return '<span class="painel-disc"><span>' + esc(d.nome) + '</span><span class="mono">' + v + '%</span>' + trilho(v) + '</span>'; }).join('') + '</span>'),
+    bate('Personagem', 'nível atributos equipamento inventário chefões') && painel('personagem', 'Personagem', 'Nível ' + nv.n,
+      '<b class="painel-num painel-nome">' + esc(nv.nome) + '</b>', fmtNum(S.perfil.xp) + ' de ' + fmtNum(nv.prox) + ' XP · atributos, equipamento, inventário e chefões', trilho(xpPct))
+  ].filter(Boolean);
+  const ferr = [
+    ['trilha', 'tint-accent', 'Trilhas do zero', TRILHAS.length + ' matérias por subtema, para quem começa: pré-teste, aula, prática e domínio'],
+    ['metodo', 'tint-accent', 'Método do Mentor (6 Degraus)', 'Ciclo semanal, degraus de foco, métricas semanais e checklist'],
+    ['edital', 'tint-accent', 'Edital Projetado e Verticalizado', '10 disciplinas, 38 tópicos com prioridades A/B/C e treino direto'],
+    ['!vespera', 'tint-gold', 'Folha de véspera', 'Os itens que você errou e ainda não acertou depois, por disciplina, para reler antes da prova'],
+    ['cebraspe', 'tint-indigo', 'Como o Cebraspe cobra', 'A prova, o padrão por disciplina, itens reais e discursiva'],
+    ['discursiva', 'tint-indigo', 'Treino de discursiva', TEMAS_DISC.length + ' temas com quesitos no padrão Cebraspe, contador de linhas e nota estimada'],
+    ['pesquisar', 'tint-gold', 'Para pesquisar', pend ? pl(pend, 'tema pendente', 'temas pendentes') + ' na sua lista' : 'Temas e termos para entender melhor'],
+    ['glossario', 'tint-indigo', 'Glossário', GLOSS.length + ' termos com definição e busca sugerida'],
+    ['contestacoes', 'tint-red', 'Minhas contestações', CONTEST.length ? pl(CONTEST.length, 'contestação', 'contestações') + ', ' + CONTEST.filter((c) => c.status === 'aberta' || c.status === 'pendente').length + ' em aberto' : 'Itens que você apontou como errados e a resposta'],
+    ['ajustes', 'tint-green', 'Ajustes, backup e diagnóstico', 'Metas, salvar progresso em arquivo, conferir a gravação']
+  ].filter(([, , tt, d]) => bate(tt, d));
+  const ferrBtn = ([sub, tint, tt, d]) => '<button ' + (sub[0] === '!' ? 'data-acao="imprimir-folha-vespera"' : 'data-acao="mais" data-sub="' + sub + '"') + '><span class="ic ' + tint + '" aria-hidden="true">' + ICONES_MAIS[sub.replace('!', '')] + '</span><span class="tx"><b>' + tt + '</b><span class="s">' + d + '</span></span><span class="mudo" aria-hidden="true">›</span></button>';
+  const n = paineis.length + ferr.length;
+  return '<div class="cab-grande"><span class="olho-cab"><span class="ponto-atmo" aria-hidden="true"></span>' + (fil ? pl(n, 'ferramenta encontrada', 'ferramentas encontradas') : 'Todas as 14 ferramentas do painel') + '</span><h1>Mais</h1></div>' +
+    '<input class="busca busca-mais" id="busca-mais" type="search" autocomplete="off" placeholder="Filtrar ferramentas" aria-label="Filtrar ferramentas de Mais" value="' + esc(UI.maisFiltro || '') + '">' +
+    (paineis.length ? '<p class="rotulo-secao">Painéis vivos</p><div class="menu-mais paineis">' + paineis.join('') + '</div>' : '') +
+    (ferr.length ? '<p class="rotulo-secao">Ferramentas</p><div class="menu-mais">' + ferr.map(ferrBtn).join('') + '</div>' : '') +
+    (n ? '' : '<p class="mudo">Nenhuma ferramenta com esse nome. <button class="linkish" data-acao="limpar-busca-mais">Limpar o filtro</button></p>');
+}
 function renderMais() {
   const el = document.getElementById('vista-mais');
   const sub = UI.mais;
@@ -18,25 +76,7 @@ function renderMais() {
   else if (sub === 'trilha') html = (UI.subtema ? '' : voltarMais()) + renderTrilhas();
   else if (sub === 'ajustes') html = voltarMais() + renderAjustes();
   else if (sub === 'personagem') html = voltarMais() + renderPersonagem();
-  else {
-    const pend = Object.values(S.pesquisa).filter((p) => !p.s).length;
-    const item = (s, ic, t, d) => '<button data-acao="mais" data-sub="' + s + '"><span class="ic">' + ic + '</span><span class="tx"><b>' + t + '</b><span class="s">' + d + '</span></span><span class="mudo">›</span></button>';
-    html = '<div class="secao-cab"><h2>Mais</h2></div><div class="menu-mais">' +
-      item('trilha', '§', 'Trilhas do zero', TRILHAS.length + ' matérias por subtema, para quem começa: pré-teste, aula, prática e domínio') +
-      item('metodo', '1·2', 'Método do Mentor (6 Degraus)', 'Ciclo semanal, degraus de foco, métricas semanais e checklist') +
-      item('edital', '≡', 'Edital Projetado e Verticalizado', '10 disciplinas, 38 tópicos com prioridades A/B/C e treino direto') +
-      item('raiox', '◎', 'Raio-X do Concurso ANPD', 'Diagnóstico da carreira, banca Cebraspe e sinergia com TCU') +
-      '<button data-acao="imprimir-folha-vespera"><span class="ic">✗</span><span class="tx"><b>Folha de véspera</b><span class="s">Os itens que você errou e ainda não acertou depois, por disciplina, para reler antes da prova</span></span><span class="mudo">›</span></button>' +
-      item('cebraspe', 'C/E', 'Como o Cebraspe cobra', 'A prova, o padrão por disciplina, itens reais e discursiva') +
-      item('discursiva', '✎', 'Treino de discursiva', TEMAS_DISC.length + ' temas com quesitos no padrão Cebraspe, contador de linhas e nota estimada') +
-      item('personagem', '♛', 'Personagem', 'Nível, atributos, equipamento, inventário e chefões derrotados') +
-      item('progresso', '▥', 'Progresso', 'Domínio por bloco, constância, onde você cai, conquistas') +
-      item('plano', '▦', 'Plano e cronograma', 'Seis fases até a prova (' + fmtData(dataProva(), { day: '2-digit', month: '2-digit', year: 'numeric' }) + '), status dos blocos, textos que faltam') +
-      item('pesquisar', '?', 'Para pesquisar', pend ? pl(pend, 'tema pendente', 'temas pendentes') + ' na sua lista' : 'Temas e termos para entender melhor') +
-      item('glossario', 'Aa', 'Glossário', GLOSS.length + ' termos com definição e busca sugerida') +
-      item('contestacoes', '!', 'Minhas contestações', CONTEST.length ? pl(CONTEST.length, 'contestação', 'contestações') + ', ' + CONTEST.filter((c) => c.status === 'aberta' || c.status === 'pendente').length + ' em aberto' : 'Itens que você apontou como errados e a resposta') +
-      item('ajustes', '⚙', 'Ajustes, backup e diagnóstico', 'Metas, salvar progresso em arquivo, conferir a gravação') + '</div>';
-  }
+  else html = menuMais();
   el.innerHTML = comNumeros(html);
 }
 // Conquistas: as quatro mais recentes à mostra (fecham duas linhas no celular) e os cinco grupos recolhidos, cada um com a contagem

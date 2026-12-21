@@ -3,7 +3,7 @@
 // nada além disso. Confere também o nível 30 (Especialista em Regulação) e a lista agrupada em Progresso.
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { APP, abrirNavegador, diaDeEstudo, placar, responder, sairDaSessao, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, diaDeEstudo, placar, responder, sairDaSessao, vigiarErros, abrirRoteiro } from './comum.mjs';
 import { montarDados } from '../build.mjs';
 import { jsDoApp } from '../lib/fonte.mjs';
 
@@ -68,6 +68,7 @@ await passo('nível 30 na Jornada', async () => {
 });
 
 await passo('um item respondido destrava o que os números permitem', async () => {
+  await abrirRoteiro(p);
   await p.click('[data-acao="iniciar-dia"]');
   await p.waitForSelector('#sessao:not([hidden])');
   const t0 = Date.now();

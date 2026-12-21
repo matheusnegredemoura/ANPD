@@ -13,6 +13,15 @@ document.addEventListener('click', async (ev) => {
   if (!alvo) { if (ev.target.id === 'folha') fecharFolha(); return; }
   const a = alvo.dataset.acao;
   if (alvo.tagName === 'INPUT' || alvo.tagName === 'SELECT') return;
+  // Botão do roteiro (na folha por cima de Hoje): a folha fecha antes, e a ação segue (sessão, lei seca, aula...). O
+  // histórico só é acertado depois da ação: acertado antes, o "voltar" da folha fechada desfaria a sessão que abre
+  if (a !== 'fechar-folha' && alvo.closest('#folha [data-roteiro]')) {
+    const f = document.getElementById('folha');
+    f.hidden = true; f.innerHTML = ''; UI.folhaAula = null;
+    try { await executar(a, alvo); } catch (e) { registrarErro('botão ' + a, e); }
+    trancarFundo(); sincronizarHistorico();
+    return;
+  }
   try { await executar(a, alvo); } catch (e) { registrarErro('botão ' + a, e); }
 });
 async function executar(a, alvo) {
@@ -87,6 +96,15 @@ async function executar(a, alvo) {
       break;
     }
     case 'limpar-busca-q': UI.buscaQ = ''; renderQuestoes(); break;
+    case 'limpar-busca-mais': UI.maisFiltro = ''; renderMais(); break;
+    case 'abrir-roteiro-hoje': abrirRoteiroHoje(); break;
+    case 'treinar-disciplina': {
+      const dd = alvo.dataset.d, bs = BLOCOS.filter((b) => b.disciplina === dd && (POR_BLOCO.get(b.id) || []).length).map((b) => b.id);
+      if (!bs.length) break;
+      if (retomarPausa('disc:' + dd)) break;
+      iniciarSessao({ modo: 'treino', n: 20, blocos: bs, filtro: 'mistas', titulo: 'Treino · ' + (DI.get(dd) || { nome: dd }).nome, chave: 'disc:' + dd });
+      break;
+    }
     case 'simulado-semana': iniciarSessao({ modo: 'simulado', n: SIM_SEMANA_N, prova: true, minutos: Math.round(SIM_SEMANA_N * RITMO_PROVA_S / 60), titulo: 'Simulado da semana', chave: 'sim:' + semanaAtual() }); break;
     case 'simulado-oficial-120': iniciarSessao({ modo: 'simulado', n: TOTAL_PROVA, prova: true, minutos: minutosProva(), titulo: 'Simulado · prova inteira (' + TOTAL_PROVA + ' itens)', chave: 'sim:prova' }); break;
     case 'simulado-prova': {
@@ -335,17 +353,26 @@ async function executar(a, alvo) {
     // Recomeço: o primeiro dia de questões ou simulado não feito nas últimas três semanas (até hoje, e não antes do
     // início do atraso) e tudo o que vem depois dele e não foi feito recomeçam hoje, se ainda não houve estudo hoje, ou
     // amanhã (segunda, se cair no domingo)
+    // Com muitos dias fora (ATRASO_GRANDE ou mais pendentes), os dias pendentes de antes das três semanas não andam: ficam
+    // dispensados no próprio recomeço (o conteúdo deles volta pela revisão e pelas cotas do edital) e desfazer os traz de volta
     case 'recomecar': {
-      const h = hojeISO(), para = diaDoRecomeco(), disp = S.perfil.dispensados || {};
+      const h = hojeISO(), para = diaDoRecomeco(), disp = dispensadosTodos();
       const feito = (d) => !!(S.perfil.feitos[d.data] || disp[d.data] || (d.modo === 'treino' && diaCompensado(d)));
       const lim = [isoDeNum(diaNum(h) - 21), inicioAtraso()].sort()[1], ini = DIAS.find((d) => d.data >= lim && d.data <= h && d.modo !== 'revisao' && !feito(d));
-      if (!ini || ini.data >= para) { avisar('✓', 'Nada a recomeçar', 'Os dias recentes do plano estão em dia.'); break; }
-      (S.perfil.recomecos ||= []).push({ de: ini.data, para, em: h, pular: DIAS.filter((d) => d.data >= ini.data && d.data <= h && feito(d)).map((d) => d.data) });
-      Store.salvar('perfil'); aplicarPlano(); renderTudo();
-      avisar('✓', 'O plano recomeça ' + fmtData(para, { weekday: 'short', day: '2-digit', month: '2-digit' }), 'O que estava parado desde ' + fmtData(ini.data, { day: '2-digit', month: '2-digit' }) + ' andou para a frente, na mesma ordem. Dá para desfazer no cartão do atraso.');
+      const pend = pendencias(), velhos = pend.length >= ATRASO_GRANDE ? pend.filter((x) => x.dia.data < lim).map((x) => x.dia.data) : [];
+      if ((!ini || ini.data >= para) && !velhos.length) { avisar('✓', 'Nada a recomeçar', 'Os dias recentes do plano estão em dia.'); break; }
+      if (!ini || ini.data >= para) {
+        (S.perfil.recomecos ||= []).push({ de: velhos[0], para, em: h, pular: [], dispensa: velhos, so: 1 });
+        Store.salvar('perfil'); aplicarPlano(); pendCache = null; renderTudo();
+        avisar('✓', 'O plano recomeça ' + fmtData(para, { weekday: 'short', day: '2-digit', month: '2-digit' }), 'O que ficou para trás volta pela revisão e pelas cotas do edital. Dá para desfazer no cartão do atraso.');
+        break;
+      }
+      (S.perfil.recomecos ||= []).push(Object.assign({ de: ini.data, para, em: h, pular: DIAS.filter((d) => d.data >= ini.data && d.data <= h && feito(d)).map((d) => d.data) }, velhos.length ? { dispensa: velhos } : {}));
+      Store.salvar('perfil'); aplicarPlano(); pendCache = null; renderTudo();
+      avisar('✓', 'O plano recomeça ' + fmtData(para, { weekday: 'short', day: '2-digit', month: '2-digit' }), 'O que estava parado desde ' + fmtData(ini.data, { day: '2-digit', month: '2-digit' }) + ' andou para a frente, na mesma ordem' + (velhos.length ? '; o mais antigo volta pela revisão e pelas cotas do edital' : '') + '. Dá para desfazer no cartão do atraso.');
       break;
     }
-    case 'recomeco-desfazer': (S.perfil.recomecos || []).pop(); Store.salvar('perfil'); aplicarPlano(); renderTudo(); avisar('✓', 'Recomeço desfeito', 'O plano voltou às datas anteriores.'); break;
+    case 'recomeco-desfazer': (S.perfil.recomecos || []).pop(); Store.salvar('perfil'); aplicarPlano(); pendCache = null; renderTudo(); avisar('✓', 'Recomeço desfeito', 'O plano voltou às datas anteriores.'); break;
     case 'plano-original': S.perfil.encaixe = null; Store.salvar('perfil'); renderTudo(); avisar('✓', 'Plano original', 'O cronograma voltou a ser o da projeção.'); break;
     case 'backup-baixar': {
       const r = await salvarArquivo('painel-anpd-backup-' + hojeISO() + '.json', backupTexto());
@@ -528,11 +555,12 @@ document.addEventListener('input', (ev) => {
     timerDisc = setTimeout(() => Store.salvar('discursivas'), 1000);
     return;
   }
-  if (id !== 'busca-lei' && id !== 'busca-gloss' && id !== 'busca-edital' && id !== 'busca-questoes') return;
+  if (id !== 'busca-lei' && id !== 'busca-gloss' && id !== 'busca-edital' && id !== 'busca-questoes' && id !== 'busca-mais') return;
   const pos = ev.target.selectionStart;
   if (id === 'busca-lei') { UI.busca = ev.target.value; renderLei(); }
   else if (id === 'busca-questoes') { UI.buscaQ = ev.target.value; renderQuestoes(); }
   else if (id === 'busca-edital') { UI.edBusca = ev.target.value; renderMais(); }
+  else if (id === 'busca-mais') { UI.maisFiltro = ev.target.value; renderMais(); }
   else { UI.buscaGloss = ev.target.value; renderMais(); }
   const novo = document.getElementById(id);
   if (novo) { novo.focus(); try { novo.setSelectionRange(pos, pos); } catch (e) { /* ignore */ } }

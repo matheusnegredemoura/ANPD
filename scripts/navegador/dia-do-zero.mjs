@@ -3,7 +3,7 @@
 // subtema em palavras simples;
 // a aula dá baixa no passo; as questões do dia são do subtema; a citação de artigo dentro da aula abre o texto ali.
 import { readFileSync } from 'node:fs';
-import { APP, abrirNavegador, placar, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, placar, vigiarErros, abrirRoteiro } from './comum.mjs';
 import { montarDados } from '../build.mjs';
 
 const plano = JSON.parse(readFileSync(new URL('../../dados/cronograma.json', import.meta.url), 'utf8'));
@@ -21,7 +21,7 @@ vigiarErros(p, erros);
 await p.goto(APP);
 await p.waitForTimeout(600);
 
-const titulos = async () => (await p.locator('.roteiro .passo b').allTextContents()).map((t) => t.trim());
+const titulos = async () => { await abrirRoteiro(p); return (await p.locator('.roteiro .passo b').allTextContents()).map((t) => t.trim()); };
 
 await passo('o roteiro de ' + dia.data + ' traz questões, lei e aula do mesmo subtema, nessa ordem', async () => {
   const t = await titulos();
@@ -32,6 +32,7 @@ await passo('o roteiro de ' + dia.data + ' traz questões, lei e aula do mesmo s
 });
 
 await passo('"Ler os artigos" abre o art. 6º na página do subtema, com as palavras do subtema', async () => {
+  await abrirRoteiro(p);
   await p.locator('.roteiro [data-acao="st-lei"]').first().tap();
   await p.waitForTimeout(300);
   if (!(await p.locator('#vista-mais').isVisible())) throw new Error('não abriu a página do subtema');
@@ -44,16 +45,20 @@ await passo('"Ler os artigos" abre o art. 6º na página do subtema, com as pala
 
 await passo('a aula dá baixa no passo do roteiro', async () => {
   await p.click('.aba[data-vista="hoje"]');
+  await abrirRoteiro(p);
   await p.locator('.roteiro [data-acao="st-aula"]').first().tap();
   await p.waitForTimeout(200);
   await p.click('.aba[data-vista="hoje"]');
+  await abrirRoteiro(p);
   const feito = await p.locator('.roteiro .passo.feito', { hasText: '4. Aula' }).count();
   if (!feito) throw new Error('passo da aula sem baixa');
+  await abrirRoteiro(p);
   const lei = await p.locator('.roteiro .passo.feito', { hasText: '3. Lei seca' }).count();
   conferir('a lei do dia também ficou feita (art. 6º lido)', lei === 1);
 });
 
 await passo('as questões do dia são do subtema', async () => {
+  await abrirRoteiro(p);
   await p.locator('.roteiro [data-acao="iniciar-dia"]').first().tap();
   await p.waitForSelector('#sessao:not([hidden])');
   const id = ((await p.textContent('.item-num')) || '').trim();

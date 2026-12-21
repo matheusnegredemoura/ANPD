@@ -1,5 +1,5 @@
 // Sair da sessão do dia no meio e voltar: deve continuar de onde parou, inclusive depois de recarregar a página.
-import { APP, abrirNavegador, diaDeEstudo, foto, placar, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, diaDeEstudo, foto, placar, vigiarErros, abrirRoteiro } from './comum.mjs';
 
 const browser = await abrirNavegador();
 const { conferir, fim } = placar();
@@ -11,6 +11,7 @@ vigiarErros(p, erros);
 await p.goto(APP);
 await p.waitForTimeout(500);
 
+await abrirRoteiro(p);
 const botaoDia = p.locator('[data-acao="iniciar-dia"]').first();
 await botaoDia.click();
 await p.waitForSelector('#sessao:not([hidden])');
@@ -30,6 +31,7 @@ const msg = (await p.textContent('#sessao .cartao.destaque')).trim();
 conferir('confirmação explica que os itens que faltam ficam guardados', /ficam guardados/.test(msg), msg.slice(0, 140));
 await p.click('[data-acao="confirmar-saida"]');
 await p.waitForTimeout(300);
+await abrirRoteiro(p);
 const rotulo1 = (await p.locator('[data-acao="iniciar-dia"]').first().textContent()).trim();
 conferir('botão do dia passa a Continuar', rotulo1 === 'Continuar · faltam ' + (total - 3) + ' de ' + total, rotulo1);
 conferir('há opção de recomeçar do zero', (await p.locator('[data-acao="descartar-pausa"]').count()) === 1);
@@ -37,8 +39,10 @@ conferir('há opção de recomeçar do zero', (await p.locator('[data-acao="desc
 // Recarrega a página: a pausa tem de sobreviver
 await p.reload();
 await p.waitForTimeout(600);
+await abrirRoteiro(p);
 const rotulo2 = (await p.locator('[data-acao="iniciar-dia"]').first().textContent()).trim();
 conferir('pausa sobrevive a recarregar a página', rotulo2 === rotulo1, rotulo2);
+await abrirRoteiro(p);
 await p.locator('[data-acao="iniciar-dia"]').first().click();
 await p.waitForSelector('#sessao:not([hidden])');
 conferir('continua no item 4 de ' + total, (await cab()).startsWith('Item 4 de ' + total), await cab());
@@ -53,12 +57,14 @@ await p.click('[data-acao="proximo"]');
 await p.click('[data-acao="sair-sessao"]');
 await p.click('[data-acao="confirmar-saida"]');
 await p.waitForTimeout(300);
+await abrirRoteiro(p);
 const rotulo3 = (await p.locator('[data-acao="iniciar-dia"]').first().textContent()).trim();
 conferir('contagem atualizada depois de mais uma resposta', rotulo3 === 'Continuar · faltam ' + (total - 4) + ' de ' + total, rotulo3);
 
 // Recomeçar do zero descarta a pausa
 await p.click('[data-acao="descartar-pausa"]');
 await p.waitForTimeout(200);
+await abrirRoteiro(p);
 const rotulo4 = (await p.locator('[data-acao="iniciar-dia"]').first().textContent()).trim();
 conferir('recomeçar volta ao botão normal', !/Continuar/.test(rotulo4), rotulo4);
 

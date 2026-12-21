@@ -29,7 +29,7 @@ export async function abrirNavegador() {
     process.exit(2);
   }
   const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
-  // "Mais do dia" (o roteiro, a semana, a Jornada e o resto de Hoje) fica recolhido no celular. Os testes que clicam
+  // "Explorar" (a semana, o atraso, a Jornada e o resto de Hoje; antes "Mais do dia") fica recolhido no celular. Os testes que clicam
   // nesses cartões abrem com ele aberto, como quem já o abriu uma vez; os testes da tela de Hoje enxuta (dose.mjs,
   // padrao.mjs) gravam maisDia: false, e o que o teste grava prevalece. A leitura é que leva o padrão, sem gravar
   // nada: no file://, script de início que grava no armazenamento faz o Chromium às vezes abrir o documento seguinte
@@ -45,9 +45,31 @@ export async function abrirNavegador() {
         try { const u = JSON.parse(v || '{}') || {}; if (u.maisDia === undefined) u.maisDia = true; return JSON.stringify(u); } catch (e) { return v; }
       };
     });
+    // A folha do roteiro (aberta por abrirRoteiro) é modal: um clique fora dela, numa aba ou num cartão de Hoje, primeiro
+    // a fecha, como a pessoa faria. Cliques no próprio roteiro seguem direto
+    const novaPagina = ctx.newPage.bind(ctx);
+    ctx.newPage = async (...a) => { const p = await novaPagina(...a); soltarRoteiroAoClicar(p); return p; };
     return ctx;
   };
   return browser;
+}
+const NO_ROTEIRO = /roteiro|descartar-pausa|#folha|fechar-folha|\.passo|iniciar-dia|iniciar-revisao|intercaladas|st-lei|st-aula|recuperar|ler-dia|dia-curto|disc-dia|aula-folha|trilha-sessao|metodo/;
+async function soltarRoteiro(page, sel) {
+  if (NO_ROTEIRO.test(String(sel || ''))) return;
+  if (await page.locator('#folha:not([hidden]) .roteiro').count()) await page.locator('#folha [data-acao="fechar-folha"]').click();
+}
+function soltarRoteiroAoClicar(p) {
+  for (const m of ['click', 'tap']) {
+    const orig = p[m].bind(p);
+    p[m] = async (sel, ...r) => { await soltarRoteiro(p, sel); return orig(sel, ...r); };
+  }
+  const L = Object.getPrototypeOf(p.locator('body'));
+  if (L.__soltaRoteiro) return;
+  L.__soltaRoteiro = true;
+  for (const m of ['click', 'tap']) {
+    const orig = L[m];
+    L[m] = async function (...r) { await soltarRoteiro(this.page(), this._selector); return orig.apply(this, r); };
+  }
 }
 
 // Só os dias de questões do plano têm sessão de blocos e leitura do dia: domingo é livre, e dia de revisão ou de
@@ -113,4 +135,16 @@ export async function sairDaSessao(p) {
   if (await p.locator('#sessao [data-acao="fechar-sessao"]').count()) return p.click('#sessao [data-acao="fechar-sessao"]');
   await p.click('[data-acao="sair-sessao"]');
   if (await p.locator('[data-acao="confirmar-saida"]').count()) await p.click('[data-acao="confirmar-saida"]');
+}
+
+// O roteiro de hoje abre numa folha por cima de Hoje ("Ver roteiro" no destaque). Abre a folha, se ainda não estiver
+// aberta, e espera o roteiro nela. Um botão do roteiro fecha a folha antes da ação: para olhar o roteiro de novo,
+// chame de novo.
+export async function abrirRoteiro(p) {
+  if (await p.locator('#folha:not([hidden]) .roteiro').count()) return;
+  await p.click('#vista-hoje [data-acao="abrir-roteiro-hoje"]');
+  await p.waitForSelector('#folha:not([hidden]) .roteiro');
+}
+export async function fecharRoteiro(p) {
+  if (await p.locator('#folha:not([hidden]) .roteiro').count()) await p.click('#folha [data-acao="fechar-folha"]');
 }

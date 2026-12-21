@@ -386,16 +386,20 @@ function areaDose(prox, falta) {
   }
   const hora = new Date().getHours(), feita = doseFeita(), d = S.perfil.dias[hojeISO()] || {};
   const resumo = (d.r || 0) ? pl(d.r, 'item', 'itens') + ' hoje · ' + pct(d.c || 0, d.r) + '% de acerto' : '';
+  // Dose e roteiro feitos: o dia está completo, e o destaque não oferece mais nada
+  if (feita && !prox) {
+    return '<div class="dose feita completo"><span class="rotulo">Dia completo</span><b class="dose-tit">Dia completo. Descanse.</b>' + (resumo ? '<span class="dose-sub">' + resumo + '</span>' : '') +
+      '<span class="dose-sub">A dose e o roteiro de hoje estão feitos. Amanhã o plano continua daqui.</span></div>';
+  }
   if (feita && hora >= HORA_NOITE) {
     return '<div class="dose feita"><span class="rotulo">Hoje já valeu</span><b class="dose-tit">Dose feita.</b>' + (resumo ? '<span class="dose-sub">' + resumo + '</span>' : '') +
       '<span class="dose-sub">Descanse: amanhã cedo rende mais que agora.</span><div class="linha-btns"><button class="btn" data-acao="cards-5min">5 minutos de cards</button></div></div>';
   }
   if (feita) {
     return '<div class="dose feita"><span class="rotulo">Dose feita</span><b class="dose-tit">O essencial de hoje está feito.</b>' + (resumo ? '<span class="dose-sub">' + resumo + '</span>' : '') +
-      (prox ? '<div class="dose-extra"><span class="rotulo">Se sobrar energia · opcional</span><b>' + esc(prox.titulo) + '</b>' +
-        (falta > 1 ? '<span class="dose-sub">Depois dele, mais ' + pl(falta - 1, 'passo', 'passos') + ' do plano em Mais do dia. Nada disso é obrigatório hoje.</span>' : '<span class="dose-sub">É o último passo do plano de hoje.</span>') +
-        '<div class="linha-btns">' + prox.botoes + '</div></div>'
-        : '<span class="dose-sub">O plano de hoje também está completo. Descanse.</span>') + '</div>';
+      '<div class="dose-extra"><span class="rotulo">Se sobrar energia · opcional</span><b>' + esc(prox.titulo) + '</b>' +
+        (falta > 1 ? '<span class="dose-sub">Depois dele, mais ' + pl(falta - 1, 'passo', 'passos') + ' no roteiro. Nada disso é obrigatório hoje.</span>' : '<span class="dose-sub">É o último passo do roteiro de hoje.</span>') +
+        '<div class="linha-btns">' + prox.botoes + '</div></div></div>';
   }
   const pDose = pausaDe(chaveDose()), pMin = pausaDe(chaveDoseMin());
   // Noite de um dia que já rendeu sem a dose (o simulado do sábado, uma sessão do plano): nada de "Cansado? Cinco

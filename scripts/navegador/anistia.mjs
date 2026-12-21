@@ -2,7 +2,7 @@
 // pelas próximas semanas (uma vez só, marcada no perfil); os errados e os com dúvida não mudam e vêm primeiro na revisão.
 // Versão 2: espalha no ritmo do teto de manutenção (10 por dia sem ritmo medido), reespalha a primeira anistia só se
 // ela passou do teto, e a cada abertura o excedente de dominados vencidos (acima de 3 dias de teto) ganha nova data.
-import { abrirNavegador, placar } from './comum.mjs';
+import { abrirNavegador, placar, abrirRoteiro } from './comum.mjs';
 import { abrirSemeado, banco, responderItem } from './semente.mjs';
 
 const browser = await abrirNavegador();
@@ -58,6 +58,7 @@ await passo('recarregar não espalha de novo', async () => {
 });
 
 await passo('na revisão, os errados e os com dúvida vêm primeiro', async () => {
+  await abrirRoteiro(p);
   await p.click('[data-acao="iniciar-revisao"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   const n = Number(/de (\d+)/.exec(await p.textContent('#sessao .sessao-topo .tit span'))[1]);

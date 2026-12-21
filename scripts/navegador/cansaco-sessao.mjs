@@ -1,6 +1,6 @@
 // Cansaço na sessão: com 15 respostas ou mais e acerto de 50% ou menos nas últimas 10, a sessão avisa uma vez que
 // parar rende mais que continuar. Continuar esconde o aviso de vez; Encerrar fecha a sessão com o que foi respondido.
-import { abrirNavegador, placar } from './comum.mjs';
+import { abrirNavegador, placar, abrirRoteiro } from './comum.mjs';
 import { abrirSemeado, responderItem } from './semente.mjs';
 
 const browser = await abrirNavegador();
@@ -12,6 +12,7 @@ const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, maisDia: true, 
 const aviso = () => p.locator('#sessao .cartao.cansaco-sessao').count();
 
 async function abrirIntercaladas() {
+  await abrirRoteiro(p);
   await p.click('[data-acao="intercaladas"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   return Number(/de (\d+)/.exec(await p.textContent('#sessao .sessao-topo .tit span'))[1]);

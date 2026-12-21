@@ -1,7 +1,7 @@
 // Simulado do plano (dia de simulado com blocos, como o simulado longo nº 1): escolhe como o simulado da prova, dentro
 // dos blocos do dia. Com muitos itens da lista curta vencidos, eles não podem tomar o simulado (antes vinham 60 de 70);
 // a sessão tem o número de itens do cronograma, só certo/errado, mais de uma disciplina e só blocos do dia.
-import { APP, abrirNavegador, placar, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, placar, vigiarErros, abrirRoteiro } from './comum.mjs';
 import { montarDados } from '../build.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -32,6 +32,7 @@ await p.goto(APP);
 await p.waitForSelector('.aba');
 
 await passo('simulado do dia: tamanho do cronograma, sem a lista curta, matérias do dia', async () => {
+  await abrirRoteiro(p);
   await p.locator('[data-acao="iniciar-dia"]').first().click();
   await p.waitForSelector('#sessao:not([hidden])');
   const tit = ((await p.textContent('#sessao .tit')) || '').replace(/\s+/g, ' ');

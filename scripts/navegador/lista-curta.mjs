@@ -2,7 +2,7 @@
 // - a revisão traz só o que venceu hoje; o que já foi revisto hoje (ou vence depois) não volta na revisão seguinte;
 // - item de interpretação de texto (português e inglês) errado não entra na lista curta;
 // - o relógio do dia conta o tempo em uso por atividade e pausa quando o app fica parado.
-import { APP, abrirNavegador, placar, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, placar, vigiarErros, abrirRoteiro } from './comum.mjs';
 import { montarDados } from '../build.mjs';
 // Gabarito de cada item: o item errado pode voltar trocado pelo gêmeo (mesmo dispositivo, gabarito oposto)
 const GAB = new Map(montarDados().questoes.map((q) => [q.id, q.g]));
@@ -45,6 +45,7 @@ const salvo = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('painel-an
 await passo('revisão traz só o vencido e não repete o que já foi revisto hoje', async () => {
   // A venceu hoje; B foi revisto hoje e volta amanhã; C volta em 2 dias
   const { ctx, p } = await abrir({ 'lgpd-17-01': [0, 0, 0, 1, -1], 'lgpd-21-01': [1, 1, 1, 1, 0], 'lgpd-22-01': [2, 2, 2, 1, -1] });
+  await abrirRoteiro(p);
   const botao = p.locator('.roteiro [data-acao="iniciar-revisao"]');
   if ((await botao.textContent()).trim() !== 'Revisar questões (1)') throw new Error('botão: ' + (await botao.textContent()));
   await botao.click();
@@ -56,6 +57,7 @@ await passo('revisão traz só o vencido e não repete o que já foi revisto hoj
   await p.click('[data-acao="proximo"]');
   if (await p.locator('[data-acao="fechar-sessao"]').count()) await p.click('[data-acao="fechar-sessao"]');
   await p.click('.aba[data-vista="hoje"]');
+  await abrirRoteiro(p);
   if (await p.locator('[data-acao="iniciar-revisao"]').count()) throw new Error('revisão ainda oferecida depois de rever o único item vencido');
   // O item vencido respondido conta como revisão do dia (rv)
   const dias = (await salvo(p)).perfil.dias, hoje = Object.keys(dias).sort().pop();
@@ -65,6 +67,7 @@ await passo('revisão traz só o vencido e não repete o que já foi revisto hoj
 
 await passo('erro em interpretação de texto não entra na lista curta', async () => {
   const { ctx, p } = await abrir({ 'pt9-01': [0, 0, 0, 1, 0], 'lgpd-17-01': [0, 0, 0, 1, 0] });
+  await abrirRoteiro(p);
   const t = (await p.locator('.roteiro [data-acao="iniciar-revisao"]').textContent()).trim();
   if (t !== 'Revisar questões (1)') throw new Error('botão: ' + t + ' (o item de texto não deveria contar)');
   await ctx.close();
@@ -99,6 +102,7 @@ await passo('fila maior que uma sessão: o botão diz quantos vêm agora e quant
   const ids = fs.readdirSync(dir).filter((f) => /^lgpd-\d/.test(f)).sort().flatMap((f) => fs.readFileSync(new URL(f, dir), 'utf8').match(/^=== (\S+)$/gm) || []).map((l) => l.slice(4)).slice(0, 35);
   const itens = Object.fromEntries(ids.map((id, i) => [id, [0, -1 - i, 0, 1, -2 - i]]));
   const { ctx, p } = await abrir(itens);
+  await abrirRoteiro(p);
   const botao = p.locator('.roteiro [data-acao="iniciar-revisao"]');
   const t = (await botao.textContent()).trim();
   conferir('botão com o tamanho da sessão e da fila', t === 'Revisar 30 de 35', t);
@@ -116,6 +120,7 @@ await passo('fila maior que a sessão: entram primeiro os mais frescos em relaç
   const frescos = ids.slice(30);
   const itens = Object.fromEntries(ids.map((id, i) => [id, i < 30 ? [0, -11 - i, 0, 1, -12 - i] : [2, -1, 2, 1, -4]]));
   const { ctx, p } = await abrir(itens);
+  await abrirRoteiro(p);
   await p.locator('.roteiro [data-acao="iniciar-revisao"]').click();
   await p.waitForSelector('#sessao:not([hidden])');
   const vistos = [];
@@ -136,9 +141,11 @@ await passo('com uma sessão de revisão feita hoje, o passo conta como feito me
   const ids = fs.readdirSync(dir).filter((f) => /^lgpd-\d/.test(f)).sort().flatMap((f) => fs.readFileSync(new URL(f, dir), 'utf8').match(/^=== (\S+)$/gm) || []).map((l) => l.slice(4)).slice(0, 35);
   const itens = Object.fromEntries(ids.map((id, i) => [id, [0, -1 - i, 0, 1, -2 - i]]));
   const { ctx, p } = await abrir(itens, false, { r: 30, c: 20, e: 10, rv: 30, ni: 0 });
+  await abrirRoteiro(p);
   const passo1 = p.locator('.roteiro .passo').filter({ hasText: 'Revisão espaçada' }).first();
   const cls = await passo1.getAttribute('class'), txt = (await passo1.textContent()).replace(/\s+/g, ' ');
   conferir('passo de revisão marcado como feito', /\bfeito\b/.test(cls), cls + ' · ' + txt.slice(0, 160));
+  await abrirRoteiro(p);
   conferir('o botão continua para uma sessão extra', (await p.locator('.roteiro [data-acao="iniciar-revisao"]').count()) > 0);
   await ctx.close();
 });
