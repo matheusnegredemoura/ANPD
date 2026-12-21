@@ -1519,3 +1519,12 @@ details.doc>.doc-corpo{padding-bottom:14px;display:flex;flex-direction:column;ga
 .semana-pontos .sp-txt{margin-left:auto;font-size:.8rem;color:rgba(255,255,255,.88)}
 /* Ciclo 4: atalhos de teclado só onde há teclado (no toque eram ruído embaixo do item) */
 @media (hover:none) and (pointer:coarse){.resp-rodape .atalhos{display:none}}
+/* Progresso: títulos de grupo soltos entre os cartões; simulados em linhas */
+#vista-mais>.grupo-tit,#vista-mais>.colunas+.grupo-tit{margin:14px 0 -2px}
+.sim-lista{list-style:none;margin:4px 0 8px;padding:0}
+.sim-lista li{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+.sim-lista li:first-child{border-top:0}
+.sim-data{font-weight:700;font-variant-numeric:tabular-nums}
+.sim-meio{color:var(--ink-3);font-size:.86rem;grid-column:1/-1;grid-row:2}
+.sim-pts{font-variant-numeric:tabular-nums;text-align:right}
+.sim-pts b{font-size:1.05rem}

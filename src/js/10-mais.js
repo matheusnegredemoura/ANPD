@@ -212,11 +212,15 @@ function frasePior(pr) {
 function cartaoMistura() {
   const m = misturaPraticada();
   if (m.tot < 20) return '';
-  const linhas = m.linhas.slice().sort((a, b) => b.peso - a.peso);
-  return '<div class="cartao"><div class="secao-cab"><h2>Mistura do estudo</h2><span class="mudo pequeno">' + pl(m.tot, 'item', 'itens') + ' nos últimos 14 dias</span></div>' +
-    '<div class="tabela-env"><table class="tabela"><thead><tr><th>Disciplina</th><th>Na prova</th><th>Praticado</th><th>Diferença</th></tr></thead><tbody>' +
-    linhas.map((l) => { const dif = Math.round((l.parte - l.peso) * 100); return '<tr><td>' + esc((DI.get(l.d) || { nome: l.d }).nome) + '</td><td class="num">' + Math.round(l.peso * 100) + '%</td><td class="num">' + Math.round(l.parte * 100) + '%</td><td class="num' + (dif <= -3 ? ' falta' : '') + '">' + (dif > 0 ? '+' : '') + dif + '</td></tr>'; }).join('') +
-    '</tbody></table></div><p class="pequeno mudo">Os dias do plano são de uma matéria só; o treino intercalado do roteiro reparte os itens pelo que falta a cada disciplina para chegar ao peso dela na prova.</p></div>';
+  // Uma linha por disciplina: a barra cheia é praticar no peso da prova. As que estão abaixo vêm primeiro; as que já
+  // estão no peso (ou acima) ficam recolhidas
+  const linha = (l) => '<div class="dom-linha"><span class="nome">' + esc(nomeFoco(l.d)) + ' · ' + Math.round(l.peso * 100) + '% da prova</span>' + barra(Math.min(1, l.peso ? l.parte / l.peso : 1), '', l.parte - l.peso <= -0.03 ? '--accent:var(--gold)' : '') + '<span class="val">' + Math.round(l.parte * 100) + '%</span></div>';
+  const abaixo = m.linhas.filter((l) => l.parte - l.peso <= -0.03).sort((a, b) => (a.parte - a.peso) - (b.parte - b.peso)), resto = m.linhas.filter((l) => l.parte - l.peso > -0.03).sort((a, b) => b.peso - a.peso);
+  return '<div class="cartao"><div class="secao-cab"><h2>Mistura do estudo</h2><span class="mudo pequeno">' + pl(m.tot, 'item', 'itens') + ' em 14 dias</span></div>' +
+    (abaixo.length ? '<p class="pequeno">Abaixo do peso na prova: ' + pl(abaixo.length, 'disciplina', 'disciplinas') + '.</p><div class="dominio">' + abaixo.map(linha).join('') + '</div>' : '<p class="pequeno">Todas as disciplinas estão perto do peso que têm na prova.</p>') +
+    (resto.length ? '<details class="det-lista" data-det="mistura"' + (UI.det.mistura ? ' open' : '') + '><summary>No peso ou acima (' + resto.length + ')</summary><div class="dominio">' + resto.map(linha).join('') + '</div></details>' : '') +
+    (abaixo.length ? '<div class="linha-btns"><button class="btn pequeno" data-acao="treinar-disciplina" data-d="' + esc(abaixo[0].d) + '">' + esc(rotuloPausa('disc:' + abaixo[0].d, 'Treinar ' + nomeFoco(abaixo[0].d) + ' · 20 itens')) + '</button></div>' : '') +
+    '<p class="pequeno mudo">O número é a parte dos seus itens dos últimos 14 dias; a barra cheia é praticar no peso da prova. Os dias do plano são de uma matéria só; o treino intercalado do roteiro reparte os itens pelo que falta a cada disciplina.</p></div>';
 }
 function cartaoProntidao() {
   const pr = prontidao(), { real, banco } = pr;
@@ -226,14 +230,17 @@ function cartaoProntidao() {
   const livres = Object.values(ined).reduce((a, x) => a + x[0], 0);
   const taxa = (t) => (t.n ? pct(t.c, t.n) + '%' : '—');
   let html = '<div class="cartao"><div class="secao-cab"><h2>Prontidão para a prova</h2><span class="mudo pequeno">' + pl(real.n, 'item real respondido', 'itens reais respondidos') + '</span></div>';
+  // O número e a disciplina que mais pesa vêm primeiro; as ressalvas da conta ficam a um toque
+  let ressalvas = '';
+  if (pr.nota != null && pr.cobre >= 0.5) {
+    html += '<div class="nota-final"><span class="grande">' + Math.round(pr.nota) + '</span><span class="mudo">de ' + PONTOS_PROVA + ' pontos, se marcasse a prova inteira hoje' + (pr.faixa ? '; provavelmente entre ' + pr.faixa[0] + ' e ' + pr.faixa[1] : '') + '.</span></div>';
+    ressalvas = (pr.faixa ? 'A faixa tem 95% de confiança e estreita conforme você responde itens reais. ' : '') + (pr.cobre < 0.99 ? 'Só ' + Math.round(pr.cobre * 100) + '% da nota tem medida própria; o resto entra com um acerto-base de ' + Math.round(PRONT_BASE * 100) + '%. ' : '') + (pr.linhas.some((l) => l.p != null && l.conf < 1) ? 'Disciplina pouco vista (menos de ' + Math.round(PRONT_COBRE * 100) + '% do banco ou de ' + PRONT_RESP + ' respostas) conta com um acerto mais perto desse acerto-base, e a faixa alarga. ' : '') + (pr.semReais ? pl(pr.semReais, 'disciplina é estimada', 'disciplinas são estimadas') + ' pelo banco, por ter menos de 10 itens reais respondidos. ' : '');
+  }
+  const pior0 = pr.cobre >= 0.5 ? frasePior(pr) : '';
+  if (pior0) html += '<p class="pront-pior">' + esc(pior0) + '.' + (pr.pior && pr.pior.d ? ' <button class="linkish" data-acao="treinar-disciplina" data-d="' + esc(pr.pior.d) + '">Treinar ' + esc(nomeFoco(pr.pior.d)) + '</button>' : '') + '</p>';
   html += '<div class="dominio">' +
     '<div class="dom-linha"><span class="nome">Itens reais de prova · ' + pl(real.n, 'primeira resposta', 'primeiras respostas') + '</span>' + barra(real.n ? real.c / real.n : 0) + '<span class="val">' + taxa(real) + '</span></div>' +
     '<div class="dom-linha"><span class="nome">Itens escritos para o banco · ' + pl(banco.n, 'primeira resposta', 'primeiras respostas') + '</span>' + barra(banco.n ? banco.c / banco.n : 0) + '<span class="val">' + taxa(banco) + '</span></div></div>';
-  if (pr.nota != null && pr.cobre >= 0.5) {
-    html += '<div class="nota-final"><span class="grande">' + Math.round(pr.nota) + '</span><span class="mudo">de ' + PONTOS_PROVA + ' pontos, se marcasse a prova inteira hoje' + (pr.faixa ? '; com 95% de confiança, entre ' + pr.faixa[0] + ' e ' + pr.faixa[1] + '. A faixa estreita conforme você responde itens reais' : '') + (pr.cobre < 0.99 ? '. Só ' + Math.round(pr.cobre * 100) + '% da nota tem medida própria; o resto entra com um acerto-base de ' + Math.round(PRONT_BASE * 100) + '%' : '') + (pr.linhas.some((l) => l.p != null && l.conf < 1) ? '. Disciplina pouco vista (menos de ' + Math.round(PRONT_COBRE * 100) + '% do banco ou de ' + PRONT_RESP + ' respostas) conta com um acerto mais perto desse acerto-base, e a faixa alarga' : '') + (pr.semReais ? '. ' + pl(pr.semReais, 'disciplina é estimada', 'disciplinas são estimadas') + ' pelo banco, por ter menos de 10 itens reais respondidos' : '') + '.</span></div>';
-  }
-  const pior = pr.cobre >= 0.5 ? frasePior(pr) : '';
-  if (pior) html += '<p class="pront-pior">' + esc(pior) + '.</p>';
   let leitura;
   if (real.n < 30) leitura = 'Com ' + pl(real.n, 'item real respondido', 'itens reais respondidos') + ', ainda não dá para comparar. A medida fica confiável perto de 100 itens reais: faltam ' + Math.max(0, 100 - real.n) + '. Até lá, a estimativa usa os itens do banco, que tendem a ser mais fáceis que os da banca.';
   else {
@@ -246,7 +253,7 @@ function cartaoProntidao() {
   html += '<p>' + leitura + '</p>';
   const comDados = pr.linhas.filter((l) => l.x.r.n + l.x.b.n);
   if (comDados.length) {
-    html += '<details class="det-lista" data-det="prontidao"' + (UI.det.prontidao ? ' open' : '') + '><summary>Por disciplina</summary><div class="tabela-env"><table class="tabela"><thead><tr><th>Disciplina</th><th>Na nota</th><th>Reais</th><th>Banco</th><th>Usado</th></tr></thead><tbody>' +
+    html += '<details class="det-lista" data-det="prontidao"' + (UI.det.prontidao ? ' open' : '') + '><summary>Por disciplina e como a conta é feita</summary>' + (ressalvas ? '<p class="pequeno">' + ressalvas.trim() + '</p>' : '') + '<div class="tabela-env"><table class="tabela"><thead><tr><th>Disciplina</th><th>Na nota</th><th>Reais</th><th>Banco</th><th>Usado</th></tr></thead><tbody>' +
       comDados.map((l) => '<tr><td>' + esc((DI.get(l.d) || { nome: l.d }).nome) + '</td><td class="num">' + PONTOS_DISC[l.d] + '</td><td class="num">' + (l.x.r.n ? pct(l.x.r.c, l.x.r.n) + '% de ' + l.x.r.n : '—') + '</td><td class="num">' + (l.x.b.n ? pct(l.x.b.c, l.x.b.n) + '% de ' + l.x.b.n : '—') + '</td><td>' + (l.p == null ? 'menos de 10 respostas' : Math.round(l.p * 100) + '% (' + l.fonte + ')' + (l.conf < 1 ? '; conta ' + Math.round(l.pu * 100) + '%, ' + Math.round(l.cobre * 100) + '% do banco visto' : '')) + '</td></tr>').join('') +
       '</tbody></table></div>' +
       '<p class="pequeno">Itens reais ainda inéditos, da disciplina mais perto do fim para a mais folgada: ' + Object.entries(ined).filter(([d]) => DI.has(d)).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).map(([d, x]) => esc(DI.get(d).nome) + ' ' + x[0] + ' de ' + x[1]).join('; ') + '. Quando acabam numa disciplina, o treino dela fica só com itens escritos para o banco e a prontidão para de acompanhar o seu progresso ali; a reposição vem de itens reais de outros bancos, com o gabarito conferido na lei.</p></details>';
@@ -274,43 +281,45 @@ function renderProgresso() {
   // Nível e XP ficam na Jornada (Hoje) e na ficha do personagem
   let html = '<div class="estat"><div><b>' + fmtNum(t.r) + '</b><span>itens respondidos</span></div><div><b>' + pct(t.c, t.r) + '%</b><span>de acerto</span></div><div><b>' + fmtNum(t.c - t.e) + '</b><span>nota Cebraspe acumulada</span></div>' +
     '<div><b>' + fmtNum(t.k) + '</b><span>cards revisados</span></div><div><b>' + seq + '</b><span>dias seguidos</span></div><div><b>' + (S.perfil.melhorSeq || 0) + '</b><span>melhor sequência</span></div></div>';
-  html += cartaoProntidao() + cartaoCausasErro() + cartaoMistura();
-  html += cartaoTempoHistorico();
-  html += '<div class="cartao"><div class="secao-cab"><h2>Constância</h2><span class="mudo pequeno">Últimas 16 semanas</span></div>' + mapaCalor() + '</div>';
+  // Quatro grupos, do que decide o próximo estudo ao histórico: a nota, onde ela perde pontos, como você estuda e as conquistas
+  const g = { nota: cartaoProntidao(), perde: '', estudo: cartaoTempoHistorico(), hist: '' };
+  g.estudo += '<div class="cartao"><div class="secao-cab"><h2>Constância</h2><span class="mudo pequeno">Últimas 16 semanas</span></div>' + mapaCalor() + '</div>' + cartaoMistura();
   // Os blocos já praticados vêm do mais fraco ao mais forte; os outros ficam recolhidos. Tocar num bloco abre um treino dele.
   const doms = BLOCOS.filter((b) => (POR_BLOCO.get(b.id) || []).length).map((b) => ({ b, d: dominioBloco(b.id) || 0, resp: POR_BLOCO.get(b.id).filter((q) => { const r = rec(q.id); return r && r[0] >= 0; }).length }));
   const prat = doms.filter((x) => x.resp).sort((a, b) => a.d - b.d), nprat = doms.filter((x) => !x.resp).sort((a, b) => a.b.prioridade - b.b.prioridade);
   const linhaDom = (x) => '<button class="dom-linha" data-acao="treinar-bloco" data-bloco="' + esc(x.b.id) + '"><span class="nome">' + esc(x.b.nome) + (x.resp ? ' · ' + x.resp + ' respondidas' : '') + '</span>' + barra(x.d) + '<span class="val">' + Math.round(x.d * 100) + '%</span></button>';
-  html += '<div class="cartao"><div class="secao-cab"><h2>Domínio por bloco</h2><span class="mudo pequeno">' + pl(prat.length, 'bloco praticado', 'blocos praticados') + '</span></div>' +
+  let dominios = '<div class="cartao"><div class="secao-cab"><h2>Domínio por bloco</h2><span class="mudo pequeno">' + pl(prat.length, 'bloco praticado', 'blocos praticados') + '</span></div>' +
     // Os 8 mais fracos à vista (onde treinar); o resto dos praticados a um toque (a lista inteira passava de 3.000 px)
     (prat.length ? '<div class="dominio">' + prat.slice(0, 8).map(linhaDom).join('') + '</div>' + (prat.length > 8 ? '<details class="det-lista" data-det="prat"' + (UI.det.prat ? ' open' : '') + '><summary>Os outros praticados (' + (prat.length - 8) + ')</summary><div class="dominio">' + prat.slice(8).map(linhaDom).join('') + '</div></details>' : '') : '<p class="mudo">Nenhum bloco praticado ainda.</p>') +
     (nprat.length ? '<details class="det-lista" data-det="nprat"' + (UI.det.nprat ? ' open' : '') + '><summary>Ainda não praticados (' + nprat.length + ')</summary><div class="dominio">' + nprat.map(linhaDom).join('') + '</div></details>' : '') +
     '<p class="pequeno mudo">Do mais fraco ao mais forte; toque num bloco para treinar 20 itens dele. Acerto de primeira vale 80%; o item chega a 100% quando você confirma o acerto na revisão seguinte. Erro zera.</p></div>';
   // Subtemas das trilhas num cartão só, uma linha recolhível por trilha
-  html += '<div class="cartao subtemas-prog"><div class="secao-cab"><h2>Domínio por subtema</h2><span class="mudo pequeno">' + pl(TRILHAS.length, 'trilha', 'trilhas') + '</span></div>';
+  dominios += '<div class="cartao subtemas-prog"><div class="secao-cab"><h2>Domínio por subtema</h2><span class="mudo pequeno">' + pl(TRILHAS.length, 'trilha', 'trilhas') + '</span></div>';
   for (const t of TRILHAS) {
     const dom = t.subtemas.filter((st) => estadoSubtema(st.id).status === 'dominado').length;
-    html += '<details class="det-lista" data-det="st-' + esc(t.id) + '"' + (UI.det['st-' + t.id] ? ' open' : '') + '><summary><b>' + esc(t.nome.replace(/ do zero$/, '')) + '</b> <span class="mudo pequeno">' + dom + ' de ' + t.subtemas.length + ' dominados</span></summary><div class="dominio">' +
+    dominios += '<details class="det-lista" data-det="st-' + esc(t.id) + '"' + (UI.det['st-' + t.id] ? ' open' : '') + '><summary><b>' + esc(t.nome.replace(/ do zero$/, '')) + '</b> <span class="mudo pequeno">' + dom + ' de ' + t.subtemas.length + ' dominados</span></summary><div class="dominio">' +
       t.subtemas.map((st) => { const e = estadoSubtema(st.id); return '<button class="dom-linha" data-acao="subtema" data-st="' + esc(st.id) + '"><span class="nome">' + esc(st.nome) + '</span>' + barra(e.acerto * (e.n ? e.resp / e.n : 0)) + '<span class="val">' + (e.status === 'dominado' ? '✓' : e.resp + '/' + e.n) + '</span></button>'; }).join('') +
       '</div><p class="pequeno mudo">A barra combina quanto do subtema você já respondeu e quanto acerta hoje. ✓ = dominado.</p></details>';
   }
-  html += '</div>';
+  dominios += '</div>';
   const porDisc = {};
   for (const q of Q) { const r = rec(q.id); if (!r || r[0] < 0) continue; const dd = (BI.get(q.b) || {}).disciplina; const x = (porDisc[dd] ||= { c: 0, e: 0 }); x.c += r[2]; x.e += r[3]; }
   const discs = Object.entries(porDisc).filter(([, v]) => v.c + v.e >= 3);
-  if (discs.length) html += '<div class="cartao"><div class="secao-cab"><h2>Acerto por disciplina</h2></div><div class="dominio">' + discs.map(([dd, v]) => '<div class="dom-linha"><span class="nome">' + esc((DI.get(dd) || { nome: dd }).nome) + ' · ' + (v.c + v.e) + ' respostas</span>' + barra(v.c / (v.c + v.e)) + '<span class="val">' + pct(v.c, v.c + v.e) + '%</span></div>').join('') + '</div></div>';
+  // (as linhas de disciplina saem junto com a primeira resposta, logo abaixo)
   // Acerto na primeira resposta: mede o nível sem o efeito de rever o mesmo item (registrado desde a versão 22)
   const prim = {};
   for (const q of Q) { const r = rec(q.id); if (!r || r[7] == null) continue; const dd = (BI.get(q.b) || {}).disciplina; const x = (prim[dd] ||= { c: 0, n: 0 }); x.n++; x.c += r[7]; }
   const pl1 = Object.entries(prim).filter(([, v]) => v.n >= 10);
   const tot1 = Object.values(prim).reduce((a, v) => ({ c: a.c + v.c, n: a.n + v.n }), { c: 0, n: 0 });
   const rm = retencaoMedida(), fp = fatorPessoa();
-  html += '<div class="cartao"><div class="secao-cab"><h2>Revisão adaptativa</h2><span class="mudo pequeno">' + (rm.m ? pct(rm.mc, rm.m) + '% de ' + pl(rm.m, 'revisão', 'revisões') + ' no prazo em 30 dias' : 'sem revisões no prazo ainda') + '</span></div>' +
+  g.estudo += '<div class="cartao"><div class="secao-cab"><h2>Revisão adaptativa</h2><span class="mudo pequeno">' + (rm.m ? pct(rm.mc, rm.m) + '% de ' + pl(rm.m, 'revisão', 'revisões') + ' no prazo em 30 dias' : 'sem revisões no prazo ainda') + '</span></div>' +
     '<p>' + (rm.calibra ? 'Você lembrou, com segurança, ' + pct(rm.mc, rm.m) + '% dos acertos antigos que voltaram. A meta é 90%: os intervalos de revisão estão ' + (fp > 1.02 ? 'alongados em ' + Math.round((fp - 1) * 100) + '%, porque você está esquecendo menos do que o previsto.' : fp < 0.98 ? 'encurtados em ' + Math.round((1 - fp) * 100) + '%, para os itens voltarem antes de serem esquecidos.' : 'no ponto certo.') : 'A calibração começa com 20 revisões de acertos antigos feitas no prazo (faltam ' + (20 - rm.m) + '). Até lá, os intervalos seguem o padrão.') + '</p>' +
     '<p class="pequeno mudo">Cada item também tem o seu ritmo: o que você já errou ou acertou com dúvida volta antes; o que acerta com segurança repetidas vezes espaça mais.</p></div>';
-  html += '<div class="cartao"><div class="secao-cab"><h2>Acerto em itens inéditos</h2><span class="mudo pequeno">' + (tot1.n ? pct(tot1.c, tot1.n) + '% em ' + tot1.n + ' primeiras respostas' : 'primeira resposta de cada item') + '</span></div>' +
-    (pl1.length ? '<div class="dominio">' + pl1.map(([dd, v]) => '<div class="dom-linha"><span class="nome">' + esc((DI.get(dd) || { nome: dd }).nome) + ' · ' + pl(v.n, 'item', 'itens') + '</span>' + barra(v.c / v.n) + '<span class="val">' + pct(v.c, v.n) + '%</span></div>').join('') + '</div>' : '<p class="mudo">Aparece por disciplina a partir de 10 itens respondidos pela primeira vez.</p>') +
-    '<p class="pequeno mudo">O acerto geral sobe quando o mesmo item volta na revisão e você o reconhece. Aqui conta só a primeira resposta de cada item: é o número que se parece com a prova.</p></div>';
+  // Acerto geral e na primeira resposta numa linha por disciplina: o segundo é o que se parece com a prova
+  let acerto = '';
+  if (discs.length) acerto = '<div class="cartao"><div class="secao-cab"><h2>Acerto por disciplina</h2><span class="mudo pequeno">' + (tot1.n ? pct(tot1.c, tot1.n) + '% na primeira resposta' : 'geral e na primeira resposta') + '</span></div><div class="dominio">' +
+    discs.sort((x, y) => (x[1].c + x[1].e < 30) - (y[1].c + y[1].e < 30) || x[1].c / (x[1].c + x[1].e) - y[1].c / (y[1].c + y[1].e)).map(([dd, v]) => { const p1 = prim[dd] && prim[dd].n >= 10 ? prim[dd] : null; return '<div class="dom-linha"><span class="nome">' + esc(nomeFoco(dd)) + ' · ' + (v.c + v.e) + ' respostas' + (p1 ? ' · <b>' + pct(p1.c, p1.n) + '%</b> na primeira' : '') + '</span>' + barra(v.c / (v.c + v.e)) + '<span class="val">' + pct(v.c, v.c + v.e) + '%</span></div>'; }).join('') + '</div>' +
+    '<p class="pequeno mudo">A barra é o acerto geral, que sobe quando o mesmo item volta na revisão e você o reconhece. “Na primeira” conta só a primeira resposta de cada item, a partir de 10: é o número que se parece com a prova. Da mais fraca para a mais forte; as com menos de 30 respostas vão para o fim.</p></div>';
   // Viés de certo/errado na primeira resposta: quem aceita a frase erra mais os itens errados; quem desconfia, os certos
   function linhaVies() {
     const t = { C: [0, 0], E: [0, 0] };
@@ -322,17 +331,31 @@ function renderProgresso() {
   const arm = {};
   for (const q of Q) { const r = rec(q.id); if (!r || r[0] < 0) continue; const x = (arm[q.a] ||= { c: 0, e: 0 }); x.c += r[2]; x.e += r[3]; }
   const armLista = Object.entries(arm).filter(([, v]) => v.c + v.e >= 3).map(([k, v]) => ({ k, taxa: v.e / (v.c + v.e) })).sort((a, b) => b.taxa - a.taxa);
-  html += '<div class="cartao"><div class="secao-cab"><h2>Onde você cai</h2><span class="mudo pequeno">Taxa de erro por tipo de armadilha</span></div>' +
-    (armLista.length ? '<div class="dominio">' + armLista.map((x) => '<div class="dom-linha"><span class="nome">' + esc(D.armadilhas[x.k] || x.k) + '</span>' + barra(x.taxa, '', '--accent:var(--errado)') + '<span class="val">' + Math.round(x.taxa * 100) + '%</span></div>').join('') + '</div>' +
+  const linhaArm = (x) => '<div class="dom-linha"><span class="nome">' + esc(D.armadilhas[x.k] || x.k) + '</span>' + barra(x.taxa, '', '--accent:var(--errado)') + '<span class="val">' + Math.round(x.taxa * 100) + '%</span></div>';
+  g.perde += '<div class="cartao"><div class="secao-cab"><h2>Onde você cai</h2><span class="mudo pequeno">Taxa de erro por tipo de armadilha</span></div>' +
+    (armLista.length ? '<div class="dominio">' + armLista.slice(0, 5).map(linhaArm).join('') + '</div>' + (armLista.length > 5 ? '<details class="det-lista" data-det="arm"' + (UI.det.arm ? ' open' : '') + '><summary>As outras armadilhas (' + (armLista.length - 5) + ')</summary><div class="dominio">' + armLista.slice(5).map(linhaArm).join('') + '</div></details>' : '') +
       (armLista[0].taxa > 0 ? '<p class="pequeno mudo">Treine de propósito a pegadinha que mais te derruba: 20 itens só desse tipo, dos blocos mais cobrados.</p><div class="linha-btns">' + armLista.filter((x) => x.taxa > 0).slice(0, 3).map((x, i) => '<button class="btn pequeno' + (i ? '' : ' primario') + '" data-acao="treinar-arm" data-a="' + esc(x.k) + '">' + esc(rotuloPausa('arm:' + x.k, D.armadilhas[x.k] || x.k)) + '</button>').join('') + '</div>' : '') : '<p class="mudo">Responda algumas dezenas de itens para ver em que tipo de pegadinha você mais erra.</p>') + linhaVies() + '</div>';
   let dc = 0, de = 0;
   for (const r of Object.values(S.itens)) { dc += r[5] || 0; de += r[6] || 0; }
-  html += '<div class="cartao"><h2>Calibragem do chute</h2>' + (dc + de >= 5 ? '<p>Quando marca dúvida, você acerta <b>' + pct(dc, dc + de) + '%</b> (' + dc + ' de ' + (dc + de) + '). ' + (pct(dc, dc + de) > 50 ? 'Acima de 50%: na prova, chutar tende a somar pontos.' : 'Até 50%: na prova, deixar em branco tende a ser melhor.') + '</p>' : '<p class="mudo">Marque “Estou em dúvida” antes de responder. Com 5 marcações já dá para saber se o seu chute compensa.</p>') + '</div>';
-  if (S.simulados.length) html += '<div class="cartao"><h2>Simulados</h2><div class="tabela-env"><table class="tabela"><thead><tr><th>Data</th><th>Itens</th><th>C</th><th>E</th><th>Nota</th><th>Pontos</th><th>Reais</th></tr></thead><tbody>' + S.simulados.slice(0, 12).map((s) => { const n = (k) => Number(s[k]) || 0; return '<tr><td>' + esc(fmtData(s.data, { day: '2-digit', month: '2-digit' })) + '</td><td class="num">' + n('n') + '</td><td class="num">' + n('c') + '</td><td class="num">' + n('e') + '</td><td class="num">' + n('liq') + ' (' + pct(n('liq'), n('n')) + '%)</td><td class="num">' + (n('ptMax') ? n('pt') + ' de ' + n('ptMax') : '—') + '</td><td class="num">' + (n('nr') ? pct(n('cr'), n('nr')) + '% de ' + n('nr') : '—') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
-    '<p class="pequeno mudo">Pontos: nota com os pesos da prova (cada item vale ' + valorDosItens() + '). Reais: acerto nos itens reais de prova do simulado.</p></div>';
-  html += cartaoConquistas();
-  html += cartaoTrofeus();
-  return html;
+  g.nota += '<div class="cartao"><div class="secao-cab"><h2>Calibragem do chute</h2></div>' + (dc + de >= 5 ? '<p>Quando marca dúvida, você acerta <b>' + pct(dc, dc + de) + '%</b> (' + dc + ' de ' + (dc + de) + '). ' + (pct(dc, dc + de) > 50 ? 'Acima de 50%: na prova, chutar tende a somar pontos.' : 'Até 50%: na prova, deixar em branco tende a ser melhor.') + '</p>' : '<p class="mudo">Marque “Estou em dúvida” antes de responder. Com 5 marcações já dá para saber se o seu chute compensa.</p>') + '</div>';
+  g.nota += cartaoSimulados();
+  g.perde += cartaoCausasErro() + acerto + dominios;
+  g.hist = cartaoConquistas() + cartaoTrofeus();
+  const tit = (t) => '<h2 class="grupo-tit">' + t + '</h2>';
+  return html + tit('A sua nota') + g.nota + tit('Onde você perde pontos') + g.perde + tit('Como você estuda') + g.estudo + g.hist;
+}
+// Simulados feitos: uma linha por simulado (data, pontos, reais) e a tendência entre os dois últimos; os antigos recolhidos
+function cartaoSimulados() {
+  if (!S.simulados.length) return '';
+  const n = (s, k) => Number(s[k]) || 0, frac = (s) => (n(s, 'ptMax') ? n(s, 'pt') / n(s, 'ptMax') : n(s, 'n') ? n(s, 'liq') / n(s, 'n') : 0);
+  const linha = (s) => '<li><span class="sim-data">' + esc(fmtData(s.data, { day: '2-digit', month: '2-digit' })) + '</span><span class="sim-meio">' + pl(n(s, 'n'), 'item', 'itens') + ' · ' + n(s, 'c') + ' C · ' + n(s, 'e') + ' E' + (n(s, 'nr') ? ' · reais ' + pct(n(s, 'cr'), n(s, 'nr')) + '% de ' + n(s, 'nr') : '') + '</span><span class="sim-pts"><b>' + (n(s, 'ptMax') ? n(s, 'pt') + '</b> de ' + n(s, 'ptMax') : n(s, 'liq') + '</b> líq.') + ' <span class="mudo">(' + Math.round(frac(s) * 100) + '%)</span></span></li>';
+  const l = S.simulados.slice(0, 12), [a, b] = l;
+  const tend = b ? Math.round((frac(a) - frac(b)) * 100) : null;
+  return '<div class="cartao"><div class="secao-cab"><h2>Simulados</h2><span class="mudo pequeno">' + (tend == null ? '1 feito' : tend > 0 ? '+' + tend + ' pontos % no último' : tend < 0 ? tend + ' pontos % no último' : 'estável no último') + '</span></div>' +
+    '<ul class="sim-lista">' + l.slice(0, 4).map(linha).join('') + '</ul>' +
+    (l.length > 4 ? '<details class="det-lista" data-det="sims"' + (UI.det.sims ? ' open' : '') + '><summary>Os anteriores (' + (l.length - 4) + ')</summary><ul class="sim-lista">' + l.slice(4).map(linha).join('') + '</ul></details>' : '') +
+    '<p class="pequeno mudo">Pontos: nota com os pesos da prova (cada item vale ' + valorDosItens() + '; errado desconta). Reais: acerto nos itens reais de prova do simulado.</p>' +
+    '<div class="linha-btns"><button class="btn pequeno" data-acao="simulado-semana">Fazer o simulado da semana (' + SIM_SEMANA_N + ' itens)</button></div></div>';
 }
 function mapaCalor() {
   const hoje = HOJE(), ini = hoje - diaSemana(isoDeNum(hoje)) - 15 * 7;

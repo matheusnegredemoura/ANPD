@@ -23,6 +23,11 @@ const abrir = async (sub) => {
 await passo('Progresso: subtemas num cartão só', async () => {
   await abrir('progresso');
   conferir('um cartão com as trilhas recolhidas', (await p.locator('#vista-mais .subtemas-prog').count()) === 1 && (await p.locator('#vista-mais .subtemas-prog details.det-lista').count()) >= 5);
+  // Ciclo 5: três grupos na ordem do que decide o estudo; a prontidão abre o primeiro, os domínios ficam no segundo
+  const ordem = await p.evaluate(() => [...document.querySelectorAll('#vista-mais .grupo-tit, #vista-mais .cartao > .secao-cab h2, #vista-mais .cartao > h2')].map((h) => h.textContent.trim()));
+  const pos = (t) => ordem.indexOf(t);
+  conferir('grupos na ordem', pos('A sua nota') >= 0 && pos('A sua nota') < pos('Onde você perde pontos') && pos('Onde você perde pontos') < pos('Como você estuda'), ordem.join(' | '));
+  conferir('prontidão no primeiro grupo, domínio no segundo, tempo no terceiro', pos('A sua nota') < pos('Prontidão para a prova') && pos('Prontidão para a prova') < pos('Onde você perde pontos') && pos('Onde você perde pontos') < pos('Domínio por bloco') && pos('Domínio por bloco') < pos('Como você estuda') && pos('Como você estuda') < pos('Tempo de estudo'), ordem.join(' | '));
 });
 
 await passo('Plano: status dos blocos recolhido, com o placar no resumo', async () => {
