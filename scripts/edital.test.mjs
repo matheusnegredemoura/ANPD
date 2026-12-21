@@ -52,3 +52,14 @@ test('a cópia de itemNoEdital é a do app', () => {
   assert.ok(app.includes("/^mp-/.test(q.tm || '')") && itemNoEdital({ b: 'economia', tm: 'mp-pesquisa', r: '' }), 'temas mp-* (metodologia de pesquisa) fora do edital');
   assert.ok(app.includes("new Set(" + JSON.stringify(BLOCOS_FORA).replace(/"/g, "'").replace(/,/g, ', ') + ")"), 'blocos fora do edital diferentes dos de src/js/01-dados.js');
 });
+
+test('disciplina do edital (q.ed): toda questão do cargo 3 tem uma, na parte da prova do bloco, e a oferta cobre a cota', () => {
+  const P1 = new Set(['LP', 'EP', 'RA', 'DA', 'PD']);
+  const BLOCO_P1 = /^(portugues|etica-improbidade|regulacao-teoria|lei-13848|lei-9784|administrativo|lai|eca-digital|marco-civil|lgpd-.*|res-.*)$/;
+  const qs = d.questoes.filter(itemNoEdital);
+  assert.deepEqual(qs.filter((q) => !q.ed).map((q) => q.id), [], 'questão do edital sem disciplina');
+  assert.deepEqual(qs.filter((q) => P1.has(q.ed) !== BLOCO_P1.test(q.b)).map((q) => q.id + ' ' + q.b + ' ' + q.ed), [], 'disciplina em outra parte da prova');
+  // Cada disciplina tem itens certo/errado para pelo menos uma prova inteira (a cota da estimativa)
+  const COTAS = { LP: 11, EP: 6, RA: 9, DA: 10, PD: 14, GR: 13, MP: 18, PP: 11, GP: 20, DC: 8 };
+  for (const [s, k] of Object.entries(COTAS)) assert.ok(qs.filter((q) => q.ed === s && !q.al).length >= k, s);
+});

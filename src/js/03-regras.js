@@ -29,6 +29,73 @@ function itemNoEdital(q) {
 }
 // No simulado, o bloco economia preenche a cota da Metodologia (P2): as falhas de mercado, que são da P1, ficam de fora
 function itemNoSimulado(q) { return itemNoEdital(q) && (q.b !== 'economia' || metodologiaEco(q)); }
+
+// Reserva de simulado (dados/calibragem-simulados.md): o simulado da prova inteira de cada domingo até a prova tira
+// as cotas da estimativa (ESTIMATIVA_ITENS) por disciplina do edital (q.ed, gravada no build), sempre de itens
+// inéditos. Para isso, cada disciplina guarda inéditos para "cota × domingos que faltam", numa ordem fixa (sorteio pelo
+// id; os itens do mesmo texto juntos; itens reais e autorais alternados, o que dá cerca de metade de reais). Os itens
+// da reserva ficam fora do estudo diário, como a reserva de medida. Enquanto o banco não tem itens para tudo, a reserva
+// fica com no máximo metade dos inéditos da disciplina, para o estudo diário não ficar sem item novo; o que falta está
+// na tabela de déficit. Recalculada a cada interação (a reserva anda conforme os simulados gastam os itens dela).
+function cotasEdital(n) { return repartir(n, ESTIMATIVA_ITENS.map((e) => [e.sigla, e.n])); }
+let ORDEM_RESERVA = null, RESERVA_SIM = null;
+function ordemReserva() {
+  if (ORDEM_RESERVA) return ORDEM_RESERVA;
+  const grupos = new Map();
+  for (const q of Q) {
+    if (!q.ed || q.al || !itemNoSimulado(q)) continue;
+    const k = (q.ap != null ? 'ap:' + q.ap : q.id) + '|' + q.ed;
+    if (!grupos.has(k)) grupos.set(k, { k, ed: q.ed, real: !!q.o, h: hashTxt('simulado:' + k), qs: [] });
+    grupos.get(k).qs.push(q);
+  }
+  ORDEM_RESERVA = {};
+  for (const { sigla } of ESTIMATIVA_ITENS) {
+    const gs = [...grupos.values()].filter((g) => g.ed === sigla).sort((a, b) => a.h - b.h);
+    const reais = gs.filter((g) => g.real), aut = gs.filter((g) => !g.real), lista = [];
+    while (reais.length || aut.length) { if (reais.length) lista.push(...reais.shift().qs); if (aut.length) lista.push(...aut.shift().qs); }
+    ORDEM_RESERVA[sigla] = lista;
+  }
+  return ORDEM_RESERVA;
+}
+// Domingos de hoje até a véspera da prova; o de hoje sai da conta se a prova inteira de hoje já foi feita
+function domingosAteProva() {
+  const h = HOJE(), fim = diaNum(dataProva());
+  let n = 0;
+  for (let d = h; d < fim; d++) if (diaSemana(isoDeNum(d)) === 0) n++;
+  if (diaSemana(hojeISO()) === 0 && n && (S.simulados || []).some((s) => s.data === hojeISO() && s.n >= TOTAL_PROVA)) n--;
+  return n;
+}
+function reservaSimulado() {
+  if (RESERVA_SIM) return RESERVA_SIM;
+  const sem = domingosAteProva(), ordem = ordemReserva(), ids = new Set(), por = {};
+  for (const { sigla, n } of ESTIMATIVA_ITENS) {
+    const ined = ordem[sigla].filter(inedito), alvo = n * sem, k = Math.min(alvo, Math.floor(ined.length / 2));
+    const lista = ined.slice(0, k);
+    for (const q of lista) ids.add(q.id);
+    por[sigla] = { lista, cota: n, alvo, ineditos: ined.length, semanas: Math.floor(lista.length / n) };
+  }
+  RESERVA_SIM = { ids, por, sem };
+  setTimeout(() => { RESERVA_SIM = null; }, 0);
+  return RESERVA_SIM;
+}
+// Fora do estudo diário: reserva de medida (itens reais) e reserva de simulado
+function naReserva(id) { return RESERVA_MEDIDA.has(id) || reservaSimulado().ids.has(id); }
+// Prova inteira (ou uma fração dela) nas cotas da estimativa por disciplina do edital, na ordem do caderno (P1 com
+// Português primeiro, depois P2): primeiro os itens da reserva, depois outros inéditos, por fim os já vistos. Só a
+// prova inteira (a do domingo do plano e a de Mais) gasta a reserva; o simulado curto da semana fica com o resto
+function selecionarProvaEdital(n) {
+  const res = reservaSimulado(), ordem = ordemReserva(), out = [], inteira = n >= TOTAL_PROVA;
+  for (const [sigla, k] of Object.entries(cotasEdital(n))) {
+    if (!k) continue;
+    const ja = new Set(), fatia = [];
+    const pega = (qs) => { for (const q of qs) { if (fatia.length >= k) break; if (!ja.has(q.id)) { ja.add(q.id); fatia.push(q); } } };
+    if (inteira) pega(res.por[sigla].lista);
+    if (fatia.length < k) pega(ordem[sigla].filter((q) => inedito(q) && (inteira || !res.ids.has(q.id))));
+    if (fatia.length < k) pega(selecionar(ordem[sigla].filter((q) => !ja.has(q.id)), k - fatia.length));
+    out.push(...fatia);
+  }
+  return out;
+}
 // Nome da disciplina sem os blocos já dominados: "Português e inglês" vira "Português" quando inglês está dominado
 function nomeFoco(d) {
   const nome = (DI.get(d) || { nome: d }).nome, bs = BLOCOS.filter((b) => b.disciplina === d && (POR_BLOCO.get(b.id) || []).length);
@@ -762,7 +829,7 @@ for (const q of Q) if (q.l && q.r && !q.al && q.ap == null && !SEM_REPETICAO.has
 function gemeoDe(q, usados) {
   const r = rec(q.id);
   if (!r || !(r[3] > 0) || !q.l || !q.r) return null;
-  const c = (POR_REF.get(q.l + '|' + q.r) || []).filter((x) => x.id !== q.id && !usados.has(x.id) && !RESERVA_MEDIDA.has(x.id) && !(rec(x.id) && rec(x.id)[0] >= 0));
+  const c = (POR_REF.get(q.l + '|' + q.r) || []).filter((x) => x.id !== q.id && !usados.has(x.id) && !naReserva(x.id) && !(rec(x.id) && rec(x.id)[0] >= 0));
   return c.find((x) => x.g !== q.g) || c[0] || null;
 }
 function trocarPorGemeos(itens) {
@@ -796,7 +863,7 @@ function selecionar(pool, n, filtro) {
   const venc = [], novas = [], lista = [], domV = [], resto = [];
   for (const q of pool) {
     const r = rec(q.id);
-    if (!r || r[0] < 0) { if (!RESERVA_MEDIDA.has(q.id)) novas.push(q); }
+    if (!r || r[0] < 0) { if (!naReserva(q.id)) novas.push(q); }
     else if (SEM_REPETICAO.has(q.id) || foraAteLer(q.id)) resto.push(q);
     else if (r[0] < 3 && r[1] <= hoje) venc.push(q);
     else if (r[0] < 3) lista.push(q);
@@ -828,6 +895,8 @@ function selecionar(pool, n, filtro) {
 }
 // blocos (opcional): o simulado do plano, que cobre só a matéria já estudada, segue as mesmas regras dentro desses blocos
 function selecionarProva(n, blocos) {
+  // Prova inteira sem números próprios em Ajustes: cotas por disciplina do edital, com a reserva de simulado
+  if (!(blocos && blocos.length) && !editalProprio()) return selecionarProvaEdital(n);
   const escolhidos = [];
   const usados = new Set();
   const so = blocos && blocos.length ? new Set(blocos) : null;
@@ -926,7 +995,7 @@ function selecionarIntercaladas(n) {
     if (k <= 0) return;
     const q = selecionar((POR_BLOCO.get(bloco) || []).filter((x) => !usados.has(x.id)), 1, 'mistas')[0];
     if (!q) return;
-    const irmaos = q.ap == null ? [] : (POR_APOIO.get(q.ap) || []).filter((x) => x.id !== q.id && !usados.has(x.id) && !RESERVA_MEDIDA.has(x.id) && !x.al).sort((a, b) => !!rec(a.id) - !!rec(b.id));
+    const irmaos = q.ap == null ? [] : (POR_APOIO.get(q.ap) || []).filter((x) => x.id !== q.id && !usados.has(x.id) && !naReserva(x.id) && !x.al).sort((a, b) => !!rec(a.id) - !!rec(b.id));
     [q].concat(irmaos).slice(0, k).forEach((x) => { usados.add(x.id); escolhidos.push(x); });
     if (escolhidos.filter((x) => x.b === bloco).length < k) pega(POR_BLOCO.get(bloco) || [], k - escolhidos.filter((x) => x.b === bloco).length);
   };

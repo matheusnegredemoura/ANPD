@@ -87,3 +87,30 @@ export function itemNoEdital(q) {
   if (q.b === 'gdpr') return !/^Conven[çc][ãa]o 108/i.test(q.r || '');
   return true;
 }
+
+// ---------- Disciplina do edital de cada questão (simulado com as cotas da estimativa) ----------
+// Cada bloco cai numa parte da prova (P1 ou P2, como em src/js/01-dados.js) e tem uma disciplina do edital padrão. A
+// questão fica com a disciplina padrão quando algum item dela a casa (ou quando nenhum item a casa); se só itens de
+// outra disciplina da mesma parte a casam, fica com a que mais itens casam (empate: a primeira na ordem do edital).
+// Nunca muda de parte, para a nota da P1 e da P2 continuar a mesma do painel.
+export const BLOCO_ED = {
+  portugues: 'LP', 'etica-improbidade': 'EP', 'regulacao-teoria': 'RA', 'lei-13848': 'RA', 'lei-9784': 'RA',
+  administrativo: 'DA', lai: 'DA', 'eca-digital': 'PD', 'marco-civil': 'PD',
+  riscos: 'GR', economia: 'MP', ia: 'PP', gdpr: 'PP', 'gestao-publica': 'GP', 'dados-bi': 'GP', constitucional: 'DC',
+};
+export function edPadrao(b) { return BLOCO_ED[b] || (/^(lgpd|res)-/.test(b) ? 'PD' : null); }
+const PARTE_ED = Object.fromEntries(DISCIPLINAS_EDITAL.map((d) => [d.id, d.parte]));
+export function disciplinasEdital(questoes, itens) {
+  const res = itens.map((it) => (it.termos || []).map((t) => new RegExp(t, 'i')));
+  const ordem = DISCIPLINAS_EDITAL.map((d) => d.id), out = new Map();
+  for (const q of questoes) {
+    if (!itemNoEdital(q)) continue;
+    const pad = edPadrao(q.b);
+    if (!pad) continue;
+    const conta = {};
+    itens.forEach((it, i) => { if (PARTE_ED[it.disc] === PARTE_ED[pad] && questaoDoItem(it, q, res[i])) conta[it.disc] = (conta[it.disc] || 0) + 1; });
+    const ks = Object.keys(conta);
+    out.set(q.id, !ks.length || conta[pad] ? pad : ks.sort((a, b) => conta[b] - conta[a] || ordem.indexOf(a) - ordem.indexOf(b))[0]);
+  }
+  return out;
+}

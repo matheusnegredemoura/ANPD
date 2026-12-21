@@ -9,7 +9,7 @@ const ORDEM_Q = new Map(Q.map((q, i) => [q.id, i]));
 function emBlocosDeTexto(itens, puxar, soBlocos) {
   const usados = new Set(itens.map((q) => q.id));
   const irmaos = (ap, k) => {
-    const extra = (POR_APOIO.get(ap) || []).filter((x) => !usados.has(x.id) && !rec(x.id) && !RESERVA_MEDIDA.has(x.id) && (!soBlocos || soBlocos.has(x.b))).slice(0, Math.max(0, k));
+    const extra = (POR_APOIO.get(ap) || []).filter((x) => !usados.has(x.id) && !rec(x.id) && !naReserva(x.id) && (!soBlocos || soBlocos.has(x.b))).slice(0, Math.max(0, k));
     extra.forEach((x) => usados.add(x.id));
     return extra;
   };
@@ -179,6 +179,9 @@ function iniciarSessao(cfg) {
   abrirSessao();
 }
 function ordemCaderno(itens) {
+  // Com a disciplina do edital em todos os itens: a ordem do edital (P1 de Português a Proteção de dados, depois a P2)
+  const siglas = ESTIMATIVA_ITENS.map((e) => e.sigla);
+  if (itens.length && itens.every((q) => q.ed)) return itens.map((q, i) => [q, i]).sort((x, y) => siglas.indexOf(x[0].ed) - siglas.indexOf(y[0].ed) || x[1] - y[1]).map((x) => x[0]);
   const ordemD = DISC.map((d) => d.id);
   const chave = (q) => {
     const b = parteProva(q) === 'b' ? 0 : 1, d = (BI.get(q.b) || {}).disciplina;

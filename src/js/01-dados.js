@@ -281,18 +281,19 @@ const VERSAO_EDITAL = 2;
 const DISCURSIVA_EDITAL = { pontos: 40, corte: 20, fator: 3, linhas: 20 };
 // Discursivas corrigidas no cargo 3, ampla concorrência (item 8.11.5): os demais ficam eliminados
 const DISCURSIVA_CORRIGIDAS = 50;
-// Estimativa de itens por disciplina do edital (dados/estimativa-itens.md): adotado e faixa (mín.–máx.)
+// Estimativa de itens por disciplina do edital (dados/estimativa-itens.md): adotado e faixa (mín.–máx.), na ordem do
+// edital (a sigla é a de dados/edital-vertical.json e de q.ed)
 const ESTIMATIVA_ITENS = [
-  { parte: 'P1', nome: 'Língua Portuguesa', n: 11, min: 9, max: 15, base: 'Anatel 2024 deu 15; extensão do programa dá 9 a 11' },
-  { parte: 'P1', nome: 'Ética pública e responsabilidade profissional', n: 6, min: 2, max: 10, base: 'programa curto (4 unidades); ANAC 2024 deu 4 a 8' },
-  { parte: 'P1', nome: 'Noções de regulação e agências reguladoras', n: 9, min: 6, max: 10, base: 'Anatel 2024 deu 6 a 10' },
-  { parte: 'P1', nome: 'Noções de direito administrativo', n: 10, min: 9, max: 12, base: 'Anatel 2024 deu 9' },
-  { parte: 'P1', nome: 'Proteção de dados, crianças e plataformas', n: 14, min: 10, max: 18, base: 'maior programa dos básicos; sem precedente' },
-  { parte: 'P2', nome: 'Gestão de riscos, governança e conformidade', n: 13, min: 11, max: 14, base: 'só a extensão do programa' },
-  { parte: 'P2', nome: 'Metodologia de pesquisa e produção de conhecimento', n: 18, min: 14, max: 25, base: 'só a extensão do programa' },
-  { parte: 'P2', nome: 'Políticas públicas digitais', n: 11, min: 6, max: 14, base: 'só a extensão do programa' },
-  { parte: 'P2', nome: 'Gestão pública', n: 20, min: 14, max: 28, base: 'maior programa; Anatel 2024 deu ~31 a gestão' },
-  { parte: 'P2', nome: 'Direito constitucional e administrativo', n: 8, min: 4, max: 14, base: 'programa curto; sem precedente' },
+  { parte: 'P1', sigla: 'LP', nome: 'Língua Portuguesa', n: 11, min: 9, max: 15, base: 'Anatel 2024 deu 15; extensão do programa dá 9 a 11' },
+  { parte: 'P1', sigla: 'EP', nome: 'Ética pública e responsabilidade profissional', n: 6, min: 2, max: 10, base: 'programa curto (4 unidades); ANAC 2024 deu 4 a 8' },
+  { parte: 'P1', sigla: 'RA', nome: 'Noções de regulação e agências reguladoras', n: 9, min: 6, max: 10, base: 'Anatel 2024 deu 6 a 10' },
+  { parte: 'P1', sigla: 'DA', nome: 'Noções de direito administrativo', n: 10, min: 9, max: 12, base: 'Anatel 2024 deu 9' },
+  { parte: 'P1', sigla: 'PD', nome: 'Proteção de dados, crianças e plataformas', n: 14, min: 10, max: 18, base: 'maior programa dos básicos; sem precedente' },
+  { parte: 'P2', sigla: 'GR', nome: 'Gestão de riscos, governança e conformidade', n: 13, min: 11, max: 14, base: 'só a extensão do programa' },
+  { parte: 'P2', sigla: 'MP', nome: 'Metodologia de pesquisa e produção de conhecimento', n: 18, min: 14, max: 25, base: 'só a extensão do programa' },
+  { parte: 'P2', sigla: 'PP', nome: 'Políticas públicas digitais', n: 11, min: 6, max: 14, base: 'só a extensão do programa' },
+  { parte: 'P2', sigla: 'GP', nome: 'Gestão pública', n: 20, min: 14, max: 28, base: 'maior programa; Anatel 2024 deu ~31 a gestão' },
+  { parte: 'P2', sigla: 'DC', nome: 'Direito constitucional e administrativo', n: 8, min: 4, max: 14, base: 'programa curto; sem precedente' },
 ];
 // Blocos que vão para a P1 quando a disciplina do painel aparece nas duas partes: direito (administrativo, ética e
 // LAI na P1, constitucional na P2), eca (ECA Digital e Marco Civil na P1, IA na P2) e regulação

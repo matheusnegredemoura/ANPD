@@ -10,6 +10,7 @@ import { GRUPOS_LEIS, LEIS } from './lib/leis.mjs';
 import { validar } from './validar.mjs';
 import { lacunas, refsResumo } from './lib/cloze.mjs';
 import { jsDoApp } from './lib/fonte.mjs';
+import { disciplinasEdital } from './lib/edital.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ler = (...p) => readFileSync(join(RAIZ, ...p), 'utf8');
@@ -289,6 +290,11 @@ export function montarDados() {
   for (const [id, { lei: l }] of Object.entries(leis)) {
     lei[id] = { nome: l.nome, curto: l.curto, url: l.url, artigos: l.artigos, ...(l.aviso ? { aviso: l.aviso } : {}) };
   }
+  // Disciplina do edital (LP, EP... DC) de cada questão do cargo 3: o simulado da prova usa as cotas da estimativa por
+  // disciplina do edital e a reserva de simulado se conta por ela (scripts/lib/edital.mjs)
+  const editalVertical = JSON.parse(ler('dados', 'edital-vertical.json'));
+  const eds = disciplinasEdital(lista, editalVertical.itens);
+  for (const q of lista) if (eds.has(q.id)) q.ed = eds.get(q.id);
   const grupos = GRUPOS_LEIS.map(([nome, ids]) => ({ nome, ids: ids.filter((id) => lei[id]) })).filter((g) => g.ids.length);
   return {
     versao: 'ANPD 2026/2027 · ' + new Date().toISOString().slice(0, 10),
@@ -312,7 +318,7 @@ export function montarDados() {
     glossario: gloss,
     respostasContest,
     claro,
-    editalVertical: JSON.parse(ler('dados', 'edital-vertical.json')),
+    editalVertical,
   };
 }
 
@@ -325,7 +331,7 @@ function regexTermo(padroes) {
 // e nos cards (rótulo da referência, bloco, norma, prova, armadilha, tema e comando) viram índice numa tabela, o trecho
 // da lei vira [início, tamanho] dentro do texto do artigo, a estrutura do artigo só vai quando muda em relação ao
 // anterior, o rótulo "Art. N" fica implícito e campos vazios são omitidos
-const TABELADOS = ['r', 'b', 'l', 'pv', 'a', 'tm', 'cm'];
+const TABELADOS = ['r', 'b', 'l', 'pv', 'a', 'tm', 'cm', 'ed'];
 export function empacotar(d) {
   const lei = {}, textoArt = new Map();
   for (const [id, l] of Object.entries(d.lei)) {

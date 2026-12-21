@@ -281,7 +281,7 @@ function chaveDose(h) { return 'dose:' + (h || hojeISO()); }
 function chaveDoseMin(h) { return 'dose-min:' + (h || hojeISO()); }
 function doseFeita() { return !!(S.perfil.feitos[chaveDose()] || S.perfil.feitos[chaveDoseMin()]); }
 function discDe(q) { return (BI.get(q.b) || {}).disciplina; }
-function livreParaDose(q) { const r = rec(q.id); return (!r || r[0] < 0) && !RESERVA_MEDIDA.has(q.id) && !q.al && itemNoEdital(q); }
+function livreParaDose(q) { const r = rec(q.id); return (!r || r[0] < 0) && !naReserva(q.id) && !q.al && itemNoEdital(q); }
 function errosParaDose(n, usados, soVencidos, d) {
   const hoje = HOJE();
   return Q.filter((q) => {

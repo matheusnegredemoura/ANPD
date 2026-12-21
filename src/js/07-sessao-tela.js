@@ -51,6 +51,13 @@ function escolhasProntas() {
     '<button class="linkish pequeno escolha-descartar" data-acao="simulado-oficial-120">Ou a prova inteira: ' + TOTAL_PROVA + ' itens · ' + esc(duracaoProva()) + '</button></div>';
   return '<div class="escolhas" role="group" aria-label="Escolhas prontas">' + html + '</div>';
 }
+// Quantas provas inteiras inéditas a reserva garante em cada disciplina do edital, contra os domingos que faltam
+function linhaReservaSimulado() {
+  if (editalProprio()) return '';
+  const r = reservaSimulado(), curtas = ESTIMATIVA_ITENS.filter((e) => r.por[e.sigla].semanas < r.sem);
+  return '<p class="pequeno reserva-sim"><b>Reserva de simulado: ' + pl(r.sem, 'semana garantida', 'semanas garantidas') + ' por disciplina</b>' + (curtas.length ? ', exceto ' + curtas.map((e) => e.sigla + ' (' + r.por[e.sigla].semanas + ')').join(', ') : '') +
+    '. Cada domingo até a prova, a prova inteira sai com itens inéditos guardados só para ela, nas cotas da estimativa e na ordem do caderno.</p>';
+}
 function renderQuestoes() {
   const modo = UI.modo;
   const ns = modo === 'simulado' ? [30, 60, 120] : [10, 20, 30, 50];
@@ -80,6 +87,7 @@ function renderQuestoes() {
       html += '<div class="cartao anpd-sim-banner">' +
         '<div class="secao-cab"><h2>Simulado no formato do edital</h2><span class="selo">' + TOTAL_PROVA + ' itens · ' + duracaoProva() + '</span></div>' +
         '<p class="pequeno"><b>' + somaItens(PROVA_BASICA) + ' itens de conhecimentos básicos</b> e <b>' + somaItens(PROVA_ESPECIFICA) + ' de específicos</b>' + (editalProprio() ? ', com os números que você informou em Ajustes' : ', como no edital do cargo 3 (item 8); a divisão por disciplina é estimativa') + '. No fim, a régua de eliminação do item 8.11.4 (nota mínima de ' + CORTES.p1 + ' nos básicos, ' + CORTES.p2 + ' nos específicos e ' + CORTES.total + ' no conjunto).</p>' +
+        linhaReservaSimulado() +
         '<div class="linha-btns"><button class="btn" data-acao="simulado-oficial-120">' + esc(rotuloPausa('sim:prova', 'Fazer a prova inteira (' + TOTAL_PROVA + ' itens · ' + duracaoProva() + ')')) + '</button></div>' +
         '</div>' +
         '<div class="cartao">' +
