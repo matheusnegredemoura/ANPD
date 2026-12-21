@@ -138,6 +138,8 @@ function roteiroHoje() {
   passos.push({
     titulo: 'Questões do tema (~15 min)',
     feito: qTemaFeita,
+    // O assunto concreto à vista nos passos fechados (antes, só o "O que é" recolhido dizia de que tema eram as questões)
+    sub: dia ? (dia.modo === 'simulado' ? 'Simulado do dia' : (dia.blocos || []).map(nomeBloco).join(' · ')) : 'Blocos centrais',
     go: qTemaGo, min: qTemaMin,
     texto: qTemaTxt,
     botoes: qTemaBtns,
@@ -161,6 +163,7 @@ function roteiroHoje() {
   if (!semLei) passos.push({
     titulo: 'Lei seca com grifos (~' + (longo ? 15 : 10) + ' min)',
     feito: leiFeita,
+    sub: arts.length ? arts.slice(0, Math.min(3, metaLeitura)).map(nomeArt).join(' · ') + (metaLeitura > 3 ? ' e mais ' + (metaLeitura - 3) : '') : stPlano ? stPlano.nome : '',
     go: stPlano ? { acao: 'st-lei', dados: { st: stPlano.id } } : arts.length ? { acao: 'ler-dia' } : { acao: 'ir', dados: { vista: 'lei' } },
     min: arts.length ? Math.max(2, 2 * (metaLeitura - lidosHoje)) : 10,
     texto: arts.length
@@ -177,6 +180,7 @@ function roteiroHoje() {
   if (stPlano || (longo && stH)) passos.push({
     titulo: 'Aula da trilha & jurisprudência (~10 min)',
     feito: aulaFeita,
+    sub: stH.nome,
     go: stPlano ? { acao: 'st-aula', dados: { st: stPlano.id } } : { acao: 'aula-folha', dados: { st: stH.id, marca: '1' } }, min: 10,
     texto: (nomeTrilha(stH.trilha) || 'Trilha do zero') + ': ' + stH.nome + '. Mapa mental, exemplos e as armadilhas da banca.',
     botoes: stPlano ? '<button class="btn pequeno' + ((semLei ? qTemaFeita : leiFeita) && !aulaFeita ? ' primario' : '') + '" data-acao="st-aula" data-st="' + esc(stPlano.id) + '">Abrir a aula</button>'

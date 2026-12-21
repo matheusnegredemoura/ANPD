@@ -378,9 +378,10 @@ function renderItem(q) {
     const cansouAqui = avisoCansacoSessao(id);
     html += cansouAqui || (sessao.cansaco ? avisoCansaco(sessao.cansaco) : '');
     if (!ok && !br) html += notaPadrao(q);
-    if (!ok) html += barraCausa(q, r);
     html += extrasResposta(q);
     html += renderExplicacao(q);
+    // A causa vem depois da explicação: lido o comentário, dá para saber se faltou a regra ou se foi a leitura
+    if (!ok) html += barraCausa(q, r);
     html += '<button class="btn primario largo" data-acao="proximo">' + (sessao.i < sessao.ids.length - 1 ? 'Próximo item' : 'Ver resultado') + '</button><p class="atalhos">Enter = próximo</p>';
   }
   return dupla ? '<article class="item dupla"><div class="item-esq">' + esq + '</div><div class="item-dir">' + html + '</div></article>' : '<article class="item">' + esq + html + '</article>';
@@ -658,9 +659,12 @@ function renderResultado() {
       '</p><p class="mudo pequeno">No Cebraspe, chutar só compensa quando a chance de acerto passa de 50%.</p></div>';
   }
   const lista = ids.map((id) => { const q = QI.get(id), r = sessao.resp[id] || BRANCO; return { q, cls: r === BRANCO ? 'B' : r === q.g ? 'C' : 'E' }; });
-  const ordenada = lista.filter((x) => x.cls !== 'C').concat(lista.filter((x) => x.cls === 'C'));
-  html += '<div class="secao"><div class="secao-cab"><h2>Revisar itens</h2><span class="mudo pequeno">Erros e brancos primeiro</span></div><div class="lista-rev">' +
-    ordenada.map((x) => '<button data-acao="revisar-item" data-q="' + esc(x.q.id) + '" data-r="' + esc(sessao.resp[x.q.id] || BRANCO) + '"><span class="marca-res ' + x.cls + '">' + ({ C: '✓', E: '✗', B: '–' }[x.cls]) + '</span><span class="txt">' + esc(x.q.e) + '</span></button>').join('') + '</div></div>';
+  // Erros e brancos à vista; as certas a um toque (numa sessão boa, a lista inteira empurrava o fim da tela)
+  const linhaRev = (x) => '<button data-acao="revisar-item" data-q="' + esc(x.q.id) + '" data-r="' + esc(sessao.resp[x.q.id] || BRANCO) + '"><span class="marca-res ' + x.cls + '">' + ({ C: '✓', E: '✗', B: '–' }[x.cls]) + '</span><span class="txt">' + esc(x.q.e) + '</span></button>';
+  const falhas = lista.filter((x) => x.cls !== 'C'), certas = lista.filter((x) => x.cls === 'C');
+  html += '<div class="secao"><div class="secao-cab"><h2>Revisar itens</h2><span class="mudo pequeno">' + (falhas.length ? pl(falhas.length, 'erro ou branco', 'erros e brancos') : 'nenhum erro') + '</span></div>' +
+    (falhas.length ? '<div class="lista-rev">' + falhas.map(linhaRev).join('') + '</div>' : '') +
+    (certas.length ? (falhas.length ? '<details class="det-lista det-certas"><summary>' + pl(certas.length, 'certa', 'certas') + '</summary><div class="lista-rev">' + certas.map(linhaRev).join('') + '</div></details>' : '<div class="lista-rev">' + certas.map(linhaRev).join('') + '</div>') : '') + '</div>';
   if (sessao.xp) rodape += '<p class="pequeno mudo">+' + fmtNum(sessao.xp) + ' XP nesta sessão.</p>';
   if (rodape) html += '<div class="rodape-resultado">' + rodape + '</div>';
   return html;
@@ -695,8 +699,7 @@ function folhaItem(id, resp) {
   const q = QI.get(id);
   let html = cabFolha(nomeBloco(q.b), q.id) + renderApoio(q, false) + renderComando(q) + '<p class="enunciado">' + marcarTermos(q.e, 3) + '</p>' + renderAlternativas(q, resp, true);
   if (resp) html += '<div class="veredito ' + (resp === BRANCO ? 'defesa' : resp === q.g ? 'ok' : 'no') + '"><span>' + (resp === BRANCO ? (sessao.modo === 'simulado' ? 'Em branco.' : 'Em branco: defesa, sem perder coração.') : 'Você marcou ' + nomeResp(q, resp) + '.') + ' Gabarito: ' + nomeGab(q).toUpperCase() + '.</span></div>';
-  if (resp && resp !== q.g) html += barraCausa(q, resp);
-  abrirFolha(html + renderExplicacao(q), 'Item ' + q.id);
+  abrirFolha(html + renderExplicacao(q) + (resp && resp !== q.g ? barraCausa(q, resp) : ''), 'Item ' + q.id);
 }
 // Artigo aberto na própria tela, logo abaixo do botão: sem folha por cima e sem trocar de aba, para funcionar igual em
 // qualquer aparelho. O mesmo botão fecha. Com "lista" (os artigos de um subtema), a caixa ganha anterior e próximo.

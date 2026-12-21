@@ -286,13 +286,16 @@ function renderProgresso() {
   g.estudo += '<div class="cartao"><div class="secao-cab"><h2>Constância</h2><span class="mudo pequeno">Últimas 16 semanas</span></div>' + mapaCalor() + '</div>' + cartaoMistura();
   // Os blocos já praticados vêm do mais fraco ao mais forte; os outros ficam recolhidos. Tocar num bloco abre um treino dele.
   const doms = BLOCOS.filter((b) => (POR_BLOCO.get(b.id) || []).length).map((b) => ({ b, d: dominioBloco(b.id) || 0, resp: POR_BLOCO.get(b.id).filter((q) => { const r = rec(q.id); return r && r[0] >= 0; }).length }));
-  const prat = doms.filter((x) => x.resp).sort((a, b) => a.d - b.d), nprat = doms.filter((x) => !x.resp).sort((a, b) => a.b.prioridade - b.b.prioridade);
-  const linhaDom = (x) => '<button class="dom-linha" data-acao="treinar-bloco" data-bloco="' + esc(x.b.id) + '"><span class="nome">' + esc(x.b.nome) + (x.resp ? ' · ' + x.resp + ' respondidas' : '') + '</span>' + barra(x.d) + '<span class="val">' + Math.round(x.d * 100) + '%</span></button>';
+  // Os praticados vêm pelo que mais rende treinar: o que falta de domínio, pesado pela prioridade do bloco (1 = cai mais).
+  // Bloco dominado (inglês) vai para o fim, sem empurrão
+  const ganho = (x) => blocoDominado(x.b.id) ? -1 : (1 - x.d) * (4 - (x.b.prioridade || 3));
+  const prat = doms.filter((x) => x.resp).sort((a, b) => ganho(b) - ganho(a) || a.d - b.d), nprat = doms.filter((x) => !x.resp).sort((a, b) => a.b.prioridade - b.b.prioridade);
+  const linhaDom = (x) => '<button class="dom-linha" data-acao="treinar-bloco" data-bloco="' + esc(x.b.id) + '"><span class="nome">' + esc(x.b.nome) + (x.resp ? ' · ' + pl(x.resp, 'respondida', 'respondidas') : '') + '</span>' + barra(x.d) + '<span class="val">' + Math.round(x.d * 100) + '%</span></button>';
   let dominios = '<div class="cartao"><div class="secao-cab"><h2>Domínio por bloco</h2><span class="mudo pequeno">' + pl(prat.length, 'bloco praticado', 'blocos praticados') + '</span></div>' +
     // Os 8 mais fracos à vista (onde treinar); o resto dos praticados a um toque (a lista inteira passava de 3.000 px)
     (prat.length ? '<div class="dominio">' + prat.slice(0, 8).map(linhaDom).join('') + '</div>' + (prat.length > 8 ? '<details class="det-lista" data-det="prat"' + (UI.det.prat ? ' open' : '') + '><summary>Os outros praticados (' + (prat.length - 8) + ')</summary><div class="dominio">' + prat.slice(8).map(linhaDom).join('') + '</div></details>' : '') : '<p class="mudo">Nenhum bloco praticado ainda.</p>') +
     (nprat.length ? '<details class="det-lista" data-det="nprat"' + (UI.det.nprat ? ' open' : '') + '><summary>Ainda não praticados (' + nprat.length + ')</summary><div class="dominio">' + nprat.map(linhaDom).join('') + '</div></details>' : '') +
-    '<p class="pequeno mudo">Do mais fraco ao mais forte; toque num bloco para treinar 20 itens dele. Acerto de primeira vale 80%; o item chega a 100% quando você confirma o acerto na revisão seguinte. Erro zera.</p></div>';
+    '<p class="pequeno mudo">Primeiro o que mais rende: o que falta de domínio, pesado por quanto o bloco cai na prova. Toque num bloco para treinar 20 itens dele. O domínio conta o bloco inteiro do banco: item não visto vale 0; acerto de primeira vale 80%; o item chega a 100% quando você confirma o acerto na revisão seguinte. Erro zera.</p></div>';
   // Subtemas das trilhas num cartão só, uma linha recolhível por trilha
   dominios += '<div class="cartao subtemas-prog"><div class="secao-cab"><h2>Domínio por subtema</h2><span class="mudo pequeno">' + pl(TRILHAS.length, 'trilha', 'trilhas') + '</span></div>';
   for (const t of TRILHAS) {

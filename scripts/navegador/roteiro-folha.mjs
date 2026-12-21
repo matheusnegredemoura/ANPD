@@ -28,6 +28,10 @@ await passo('antes da dose: saudação, dose no destaque e "Ver roteiro", sem a 
   conferir('a folha traz todos os passos', m && n === Number(m[2]) && nf === Number(m[1]), n + ' passos, ' + nf + ' feitos; botão ' + btn);
   conferir('título da folha', /Roteiro de hoje/.test(await p.textContent('#folha .folha-cab h2')));
   conferir('um só botão em destaque', (await p.locator('#folha .roteiro .btn.primario').count()) <= 1);
+  // Ciclo 6: o passo fechado diz o assunto (o tema das questões, os artigos) sem abrir "O que é"
+  const subs = await p.locator('#folha .roteiro .passo:not(.atual):not(.feito) .passo-sub').allTextContents();
+  conferir('passos fechados com o assunto à vista', subs.length >= 1 && subs.every((t) => t.trim().length > 3), subs.join(' | '));
+  conferir('o passo atual não repete o assunto', (await p.locator('#folha .roteiro .passo.atual .passo-sub').count()) === 0);
   await p.click('#folha [data-acao="fechar-folha"]');
   conferir('Fechar fecha a folha', await p.locator('#folha').isHidden());
   // Um botão do roteiro: a folha some e a sessão abre; ao sair, o app continua na mesma página

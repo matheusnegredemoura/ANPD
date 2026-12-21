@@ -33,6 +33,10 @@ await passo('simulado de 30 itens: "Passaria hoje?" no topo, nota, onde errou e 
   conferir('"Passaria hoje?" antes da nota', ordem.passaria >= 0 && ordem.passaria < ordem.nota, JSON.stringify(ordem));
   conferir('Seguir antes da lista de itens', ordem.seguir > ordem.nota && ordem.seguir < ordem.revisar, JSON.stringify(ordem));
   conferir('rodapé depois da lista', ordem.rodape < 0 || ordem.rodape > ordem.revisar, JSON.stringify(ordem));
+  // Ciclo 6: erros e brancos à vista; as certas recolhidas
+  const falhas = await p.locator('#sessao .secao > .lista-rev .marca-res:not(.C)').count(), certasVis = await p.locator('#sessao .secao > .lista-rev .marca-res.C').count();
+  const det = p.locator('#sessao details.det-certas');
+  conferir('certas recolhidas quando há erro', falhas === 0 || (certasVis === 0 && ((await det.count()) === 0 || !(await det.evaluate((d) => d.open)))), falhas + ' falhas, ' + certasVis + ' certas à vista');
   const txt = (await p.textContent('#sessao .passaria')).replace(/\s+/g, ' ');
   conferir('veredito e projeção para a prova inteira', /Passaria hoje\?/.test(txt) && /(Sim|Por pouco|Quase|Ainda não)/.test(txt) && /cerca de -?\d+ de \d+ pontos/.test(txt), txt);
   conferir('XP fora do placar', (await p.locator('#sessao .placar .L').count()) === 0);
