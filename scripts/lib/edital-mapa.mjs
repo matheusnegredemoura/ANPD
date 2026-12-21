@@ -98,7 +98,7 @@ export const MAPA = {
   'DA 9': { n: ['lei9784:11..17'] },
   'DA 9.1': { n: ['lei9784:11', 'lei9784:16..17'], s: ['adm-atos', 'adm-processo'], t: ['compet[êe]ncia (?:é|e) irrenunci|irrenunci|exerc[íi]cio da compet|[óo]rg[ãa]o competente|compet[êe]ncia administrativa'] },
   'DA 9.2': { n: ['lei9784:12..15'], b: ['administrativo', 'lei-9784'], t: ['delega|avoca'] },
-  'DA 10': { n: ['lai', 'dec7724'], s: ['adm-lai'], obs: 'O Decreto nº 7.845/2012 (informação classificada) ainda não está na Lei seca; a LAI e o Decreto nº 7.724/2012 estão.' },
+  'DA 10': { n: ['lai', 'dec7724', 'dec7845'], s: ['adm-lai'] },
   'DA 11': { n: ['lei9986'], s: ['reg-carreiras'], t: ['9\\.986|dirigente|diretor|conselho diretor|mandato|quarentena'] },
   'DA 11.1': { n: ['lei9986:4..10'], s: ['reg-agencias', 'rg-agencias'], t: ['mandato|quarentena|dirigente|diretor|conselho diretor|perda do mandato|n[ãa]o coincid'] },
 

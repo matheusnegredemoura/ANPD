@@ -247,6 +247,12 @@ export const LEIS = {
     curto: 'Dec. 7.724',
     url: 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/decreto/d7724.htm',
   },
+  dec7845: {
+    arquivo: 'dec7845.txt',
+    nome: 'Decreto nº 7.845/2012 — Credenciamento de segurança e informação classificada',
+    curto: 'Dec. 7.845',
+    url: 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/decreto/d7845.htm',
+  },
   lei13460: {
     arquivo: 'lei13460.txt',
     nome: 'Lei nº 13.460/2017 — Defesa do usuário do serviço público',
@@ -404,7 +410,7 @@ export const GRUPOS_LEIS = [
   ['Regulação, agências e carreira', ['lei13848', 'lei9986', 'lei10871', 'dec10411', 'lei13874', 'lc182', 'lei9873']],
   ['Governança e gestão pública', ['dec9203', 'inmpcgu1', 'dec10046']],
   ['Constituição', ['cf88']],
-  ['Direito administrativo', ['lei9784', 'lindb', 'dec9830', 'lai', 'dec7724', 'lei8429', 'lei12846', 'lei12813', 'lei8112', 'dec1171', 'lei9507', 'dl200', 'lei14133', 'lei8987', 'lei14129']],
+  ['Direito administrativo', ['lei9784', 'lindb', 'dec9830', 'lai', 'dec7724', 'dec7845', 'lei8429', 'lei12846', 'lei12813', 'lei8112', 'dec1171', 'lei9507', 'dl200', 'lei14133', 'lei8987', 'lei14129']],
   ['Direito comparado (Europa)', ['gdpr']],
   ['Jurisprudência (STF, STJ e TJUE)', ['stfsum']],
   // Normas que o cargo 3 não cobra (edital de 18/12/2026): ficam para consulta, no fim do seletor
