@@ -249,7 +249,7 @@ function renderAjustes() {
 
 // Matérias que a pessoa já domina: continuam no simulado e no treino escolhido, mas o painel não as empurra
 function cartaoDominados() {
-  const bs = ['ingles', 'portugues'].filter((b) => BI.get(b) && (POR_BLOCO.get(b) || []).length);
+  const bs = ['ingles', 'portugues'].filter((b) => !foraDoEdital(b) && BI.get(b) && (POR_BLOCO.get(b) || []).length);
   if (!bs.length) return '';
   return '<div class="cartao"><div class="campo"><span class="rot">Matérias que você já domina</span><div class="chips">' +
     bs.map((b) => '<button class="chip" data-acao="dominado" data-bloco="' + b + '" aria-pressed="' + blocoDominado(b) + '">' + esc(nomeBloco(b)) + '</button>').join('') + '</div>' +
