@@ -337,7 +337,7 @@ button.alt{cursor:pointer;transition:border-color .15s}
 .citacao q+q{border-top:1px dashed var(--line);padding-top:8px}
 .citacao .fonte{font-family:var(--f-mono);font-size:.76rem;color:var(--ink-2)}
 
-.placar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.placar{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:8px}
 .placar>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center}
 .placar b{display:block;font-family:var(--f-mono);font-size:1.35rem;font-variant-numeric:tabular-nums}
 .placar span{font-size:12px;color:var(--ink-2)}
@@ -1462,3 +1462,11 @@ details.grupo-q .g-dom span{white-space:nowrap}
 /* ===== Lei seca: nome curto no seletor, nome completo logo abaixo ===== */
 .lei-nome{margin:0;font-weight:600;font-size:1rem;line-height:1.35}
 .lei-topo .lei-nome+.lei-info{margin-top:-6px}
+
+/* Resultado (12/2026): "Passaria hoje?" no topo do simulado; tempo e XP no rodapé */
+.cartao.passaria{display:flex;flex-direction:column;gap:6px;border-left:4px solid var(--accent)}
+.cartao.passaria.nao{border-left-color:var(--gold)}
+.passaria-tit{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.cartao.passaria p{margin:0}
+.rodape-resultado{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink-2)}
+.rodape-resultado p{margin:4px 0}

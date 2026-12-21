@@ -543,6 +543,20 @@ function cartaoArmadilhasSessao(ids) {
     '<ul class="lista-arm-sessao">' + lista.slice(0, 4).map(([k, n]) => '<li><span>' + esc(D.armadilhas[k] || k) + '</span><b class="mono">' + n + '</b></li>').join('') + '</ul>' +
     '<div class="linha-btns"><button class="btn pequeno" data-acao="treinar-arm" data-a="' + esc(lista[0][0]) + '">Treinar ' + esc((D.armadilhas[lista[0][0]] || lista[0][0]).toLowerCase()) + ' (20 itens)</button></div></div>';
 }
+// Simulado (12/2026): o resultado abre com a pergunta que importa, "Passaria hoje?". Na prova inteira, pela régua; num
+// simulado menor no formato da prova, pela projeção da nota com pesos para a prova inteira, contra o corte do conjunto.
+// Embaixo, as duas disciplinas que mais derrubaram a nota e um toque para treinar a pior (sem as matérias já dominadas)
+function passariaHoje(ids, porDisc, pt, ptMax) {
+  if (sessao.modo !== 'simulado' || !sessao.prova || ids.length < 20 || !ptMax) return '';
+  const proj = (pt / ptMax) * PONTOS_PROVA, sim = proj >= CORTES.total, perto = Math.abs(proj - CORTES.total) <= 0.1 * PONTOS_PROVA;
+  const piores = Object.entries(porDisc).map(([d, v]) => ({ d, perde: v.ptMax - v.pt })).filter((x) => x.perde > 0 && PONTOS_DISC[x.d]).sort((a, b) => b.perde - a.perde).slice(0, 2);
+  const pior = piores[0];
+  const veredito = sim ? (perto ? 'Por pouco' : 'Sim') : perto ? 'Quase' : 'Ainda não';
+  return '<div class="cartao passaria ' + (sim ? 'sim' : 'nao') + '"><span class="rotulo">Passaria hoje?</span><b class="passaria-tit">' + veredito + '</b>' +
+    '<p class="pequeno">' + (ids.length >= TOTAL_PROVA ? 'Na prova inteira' : 'Projetando estes ' + ids.length + ' itens para a prova inteira') + ', cerca de <b>' + Math.round(proj) + ' de ' + PONTOS_PROVA + ' pontos</b>; o corte do conjunto é ' + CORTES.total + (S.perfil.edital && S.perfil.edital.cortes ? '' : ' (projeção da Anatel 2024)') + '.</p>' +
+    (piores.length ? '<p class="pequeno">Mais derrubaram: ' + piores.map((x) => '<b>' + esc(nomeFoco(x.d)) + '</b>').join(' e ') + '.</p>' : '') +
+    (pior ? '<div class="linha-btns"><button class="btn pequeno" data-acao="treinar-disciplina" data-d="' + esc(pior.d) + '">Treinar ' + esc(nomeFoco(pior.d)) + ' (20 itens)</button></div>' : '') + '</div>';
+}
 function renderResultado() {
   const ids = sessao.modo === 'relampago' ? sessao.ids.filter((id) => sessao.resp[id]) : sessao.ids;
   // No Cebraspe, erro em item certo/errado anula um acerto; erro em múltipla escolha não desconta
@@ -558,15 +572,18 @@ function renderResultado() {
   });
   const liq = c - (e - eMc), n = ids.length;
   let html = '<div class="sessao-topo"><div class="tit"><b>' + esc(sessao.titulo) + '</b><span>Resultado · ' + fmtTempo(sessao.dur) + '</span></div><button class="btn" data-acao="fechar-sessao">Concluir</button></div>';
+  // Resultado (12/2026): a nota, onde errou e o Seguir primeiro; o tempo por item e o XP descem para o rodapé
   const tempos = Object.values(sessao.tempos || {});
-  if (tempos.length >= 3) {
+  let rodape = '';
+  if (tempos.length >= 3 && tempos.some((x) => x > 0)) {
     const lentos = tempos.filter((x) => x > RITMO_PROVA_S).length, media = Math.round(tempos.reduce((a, b) => a + b, 0) / tempos.length);
-    html += '<p class="pequeno ritmo-sessao">Tempo por item: média de ' + fmtTempo(media) + (lentos ? '; ' + pl(lentos, 'item passou', 'itens passaram') + ' de ' + fmtTempo(RITMO_PROVA_S) + ', o ritmo de prova.' : '; todos dentro do ritmo de prova (' + fmtTempo(RITMO_PROVA_S) + ').') + '</p>';
+    rodape += '<p class="pequeno ritmo-sessao">Tempo por item: média de ' + fmtTempo(media) + (lentos ? '; ' + pl(lentos, 'item passou', 'itens passaram') + ' de ' + fmtTempo(RITMO_PROVA_S) + ', o ritmo de prova.' : '; todos dentro do ritmo de prova (' + fmtTempo(RITMO_PROVA_S) + ').') + '</p>';
   }
   html += cartaoBatalha();
+  html += passariaHoje(ids, porDisc, pt, ptMax);
   const soMe = ids.length && ids.every((id) => QI.get(id).al);
   html += '<div class="cartao destaque"><span class="rotulo">' + (soMe ? 'Acertos (na múltipla escolha, o erro não desconta)' : 'Nota no critério Cebraspe: cada erro anula um acerto') + '</span><div class="nota-final"><span class="grande">' + liq + '</span><span class="mudo">de ' + n + ' possíveis · ' + (n ? Math.round((liq / n) * 100) : 0) + '%</span></div>' +
-    '<div class="placar"><div class="C"><b>' + c + '</b><span>certas</span></div><div class="E"><b>' + e + '</b><span>erradas</span></div><div><b>' + b + '</b><span>em branco</span></div><div class="L"><b>+' + sessao.xp + '</b><span>XP</span></div></div>';
+    '<div class="placar"><div class="C"><b>' + c + '</b><span>certas</span></div><div class="E"><b>' + e + '</b><span>erradas</span></div><div><b>' + b + '</b><span>em branco</span></div></div>';
   // Régua de eliminação (a do edital informado ou, como projeção, a da Anatel 2024): só faz sentido na prova inteira
   if (sessao.modo === 'simulado' && sessao.prova && ids.length >= TOTAL_PROVA) {
     // Nota líquida com os pesos, como a do edital: o erro desconta o peso do item (na múltipla escolha, não desconta)
@@ -594,9 +611,9 @@ function renderResultado() {
   if (sessao.modo === 'relampago') html += '<p>' + (sessao.recorde ? '<b>Novo recorde!</b> ' : '') + 'Recorde pessoal: ' + (S.perfil.recordes.relampago || 0) + '.</p>';
   if (eMc) html += '<p class="mudo pequeno">' + pl(eMc, 'erro', 'erros') + ' em múltipla escolha não ' + (eMc > 1 ? 'descontaram' : 'descontou') + ' ponto, como no Cebraspe.</p>';
   if (sessao.modo === 'simulado' && ptMax !== n) html += '<p class="pequeno">Nota com os pesos da prova (cada item vale ' + valorDosItens() + '): <b>' + String(Math.round(pt * 100) / 100).replace('.', ',') + '</b> de ' + String(ptMax).replace('.', ',') + ' pontos · <b>' + pct(pt, ptMax) + '%</b>.</p>';
-  if (sessao.viradas) html += '<p class="pequeno">' + pl(sessao.viradas, 'virada', 'viradas') + ': ' + pl(sessao.viradas, 'item que você tinha errado em outro dia agora certo', 'itens que você tinha errado em outro dia agora certos') + ', com XP em dobro.</p>';
+  if (sessao.viradas) rodape += '<p class="pequeno">' + pl(sessao.viradas, 'virada', 'viradas') + ': ' + pl(sessao.viradas, 'item que você tinha errado em outro dia agora certo', 'itens que você tinha errado em outro dia agora certos') + ', com XP em dobro.</p>';
   if (sessao.ineditos && sessao.ineditos.n >= 5) html += '<p class="pequeno">Nos ' + sessao.ineditos.n + ' itens que você via pela primeira vez, acerto de <b>' + pct(sessao.ineditos.c, sessao.ineditos.n) + '%</b>. É a medida mais fiel do seu nível: item repetido se reconhece.</p>';
-  if (sessao.comboMax >= 3) html += '<p class="mudo">Maior sequência de acertos: ' + sessao.comboMax + '.</p>';
+  if (sessao.comboMax >= 3) rodape += '<p class="pequeno mudo">Maior sequência de acertos: ' + sessao.comboMax + '.</p>';
   html += '</div>';
   let proximoAcaoBtn = '';
   if (sessao.st && sessao.tipoSubtema === 'pre') {
@@ -613,8 +630,9 @@ function renderResultado() {
   const acoesFim = proximoAcaoBtn ? '<div class="linha-btns">' + proximoAcaoBtn + refazer + '<button class="btn" data-acao="fechar-sessao">Concluir</button></div>'
     : fimDeEtapa(null, '<button class="btn" data-acao="fechar-sessao">Parar por hoje</button>', refazer);
   // A próxima ação fica logo abaixo da nota e do que a sessão rendeu, antes dos detalhes (onde errou, revisar itens)
-  html += cartaoGanhos();
+  html += cartaoArmadilhasSessao(ids);
   html += acoesFim;
+  html += cartaoGanhos();
   if (sessao.modo === 'simulado' && Object.keys(porDisc).length > 1) {
     html += '<div class="cartao"><h2>Por disciplina</h2><div class="tabela-env"><table class="tabela"><thead><tr><th>Disciplina</th><th>C</th><th>E</th><th>B</th><th>Líquida</th><th>Pontos</th></tr></thead><tbody>' +
       Object.entries(porDisc).sort((a, b) => b[1].ptMax - a[1].ptMax).map(([dd, v]) => { const t = v.c + v.e + v.b; return '<tr><td>' + esc((DI.get(dd) || { nome: dd }).nome) + '</td><td class="num">' + v.c + '</td><td class="num">' + v.e + '</td><td class="num">' + v.b + '</td><td class="num">' + (v.c - v.e + v.eMc) + ' (' + pct(v.c - v.e + v.eMc, t) + '%)</td><td class="num">' + v.pt + ' de ' + v.ptMax + '</td></tr>'; }).join('') + '</tbody></table></div>' +
@@ -629,10 +647,10 @@ function renderResultado() {
   }
   const lista = ids.map((id) => { const q = QI.get(id), r = sessao.resp[id] || BRANCO; return { q, cls: r === BRANCO ? 'B' : r === q.g ? 'C' : 'E' }; });
   const ordenada = lista.filter((x) => x.cls !== 'C').concat(lista.filter((x) => x.cls === 'C'));
-  html += cartaoArmadilhasSessao(ids);
   html += '<div class="secao"><div class="secao-cab"><h2>Revisar itens</h2><span class="mudo pequeno">Erros e brancos primeiro</span></div><div class="lista-rev">' +
     ordenada.map((x) => '<button data-acao="revisar-item" data-q="' + esc(x.q.id) + '" data-r="' + esc(sessao.resp[x.q.id] || BRANCO) + '"><span class="marca-res ' + x.cls + '">' + ({ C: '✓', E: '✗', B: '–' }[x.cls]) + '</span><span class="txt">' + esc(x.q.e) + '</span></button>').join('') + '</div></div>';
-
+  if (sessao.xp) rodape += '<p class="pequeno mudo">+' + fmtNum(sessao.xp) + ' XP nesta sessão.</p>';
+  if (rodape) html += '<div class="rodape-resultado">' + rodape + '</div>';
   return html;
 }
 
