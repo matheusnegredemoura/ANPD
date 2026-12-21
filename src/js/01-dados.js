@@ -475,7 +475,7 @@ function inicial(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 function fmtData(iso, op) { return inicial(new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', op)); }
 function embaralhar(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function semAcento(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
-function pl(n, s, p) { return n + ' ' + (n === 1 ? s : p); }
+function pl(n, s, p) { return (typeof n === 'number' && Math.abs(n) >= 1000 ? fmtNum(n) : n) + ' ' + (n === 1 ? s : p); }
 function pct(a, b) { return b ? Math.round((a / b) * 100) : 0; }
 function fmtNum(n) { return Number(n).toLocaleString('pt-BR'); }
 function fmtTempo(seg) { seg = Math.max(0, Math.round(seg)); return String(Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0'); }

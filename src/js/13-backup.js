@@ -73,7 +73,7 @@ function renderTudo() {
 // sincronização ocupam a largura toda. Toda tela é redesenhada por inteiro (innerHTML), e o observador remonta.
 const TELA_LARGA = window.matchMedia('(min-width:1200px)');
 const COLUNA_MIN = { hoje: 460, questoes: 460, cards: 460, mais: 540, lei: 540 };
-const largaToda = (c) => c.matches('.secao-cab,.voltar,.menu-mais,.sync');
+const largaToda = (c) => c.matches('.secao-cab,.voltar,.menu-mais,.sync,.cab-grande,.busca-q,.escolhas');
 function alvenaria(v) {
   const el = document.getElementById('vista-' + v);
   if (!el || el.hidden) return;

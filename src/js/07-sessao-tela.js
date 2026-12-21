@@ -20,7 +20,7 @@ function rotuloComecar(usarProva) {
 }
 // Um cartão de escolha pronta: título, o que é e, à direita, quantos itens
 function escolha(attrs, tit, sub, num, cls) {
-  return '<button class="escolha' + (cls ? ' ' + cls : '') + '" ' + attrs + '><span class="escolha-txt"><b>' + esc(tit) + '</b><span>' + esc(sub) + '</span></span>' + (num != null ? '<span class="escolha-num">' + esc(String(num)) + '</span>' : '') + '<span class="escolha-seta" aria-hidden="true">›</span></button>';
+  return '<button class="escolha' + (cls ? ' ' + cls : '') + '" ' + attrs + '><span class="escolha-txt"><b>' + esc(tit) + '</b><span>' + esc(sub) + '</span></span>' + (num != null ? '<span class="escolha-num">' + esc(typeof num === 'number' ? fmtNum(num) : String(num)) + '</span>' : '') + '<span class="escolha-seta" aria-hidden="true">›</span></button>';
 }
 function escolhasProntas() {
   const h = hojeISO(), nErr = Q.filter((q) => { const r = rec(q.id); return r && r[3] > 0 && !SEM_REPETICAO.has(q.id); }).length;
@@ -83,7 +83,7 @@ function renderQuestoes() {
     }
     if (modo !== 'relampago') html += '<div class="campo"><span class="rot">Quantidade de itens</span><div class="chips">' + ns.map((n) => '<button class="chip" data-acao="set-n" data-n="' + n + '" aria-pressed="' + (UI.n === n) + '">' + n + '</button>').join('') + '</div></div>';
     if (modo !== 'relampago') html += '<div class="campo"><span class="rot">Banca e formato</span><div class="chips">' +
-      [['todas', 'Todos (' + Q.length + ')'], ['cebraspe', 'Só certo ou errado'], ['reais', 'Só itens de prova'], ['ineditas', 'Só itens do painel'], ['multipla', 'Só múltipla escolha']].map(([v, t]) => '<button class="chip" data-acao="set-banca" data-banca="' + v + '" aria-pressed="' + ((UI.filtroBanca || 'todas') === v) + '">' + t + '</button>').join('') + '</div></div>';
+      [['todas', 'Todos (' + fmtNum(Q.length) + ')'], ['cebraspe', 'Só certo ou errado'], ['reais', 'Só itens de prova'], ['ineditas', 'Só itens do painel'], ['multipla', 'Só múltipla escolha']].map(([v, t]) => '<button class="chip" data-acao="set-banca" data-banca="' + v + '" aria-pressed="' + ((UI.filtroBanca || 'todas') === v) + '">' + t + '</button>').join('') + '</div></div>';
     if (modo === 'treino') html += '<div class="campo"><span class="rot">Quais itens</span><div class="chips">' + [['mistas', 'Vencidas + inéditas'], ['novas', 'Só inéditas'], ['erradas', 'Só as que já errei']].map(([v, t]) => '<button class="chip" data-acao="set-filtro" data-filtro="' + v + '" aria-pressed="' + (UI.filtro === v) + '">' + t + '</button>').join('') + '</div></div>';
     if (!usarProva) {
       html += '<div class="campo blocos-q"><div class="secao-cab"><span class="rot">Blocos</span><span class="mudo pequeno">' + (UI.blocos.length ? pl(pool.length, 'item disponível', 'itens disponíveis') : 'nenhum marcado: vale o banco inteiro') + '</span></div>' +
@@ -96,7 +96,7 @@ function renderQuestoes() {
   html += '</div>';
   const conferidos = REAIS.filter(gabConferido).length, prelim = REAIS.filter((q) => /preliminar/.test(q.pv)).length;
   const nIades = REAIS.filter((q) => bancaDe(q) === 'IADES').length;
-  if (REAIS.length) html += '<div class="cartao reais compacto"><div class="secao-cab"><h2>Itens reais de prova</h2><span class="mudo pequeno">' + REAIS.length + ' itens · 2021 a 2026</span></div>' +
+  if (REAIS.length) html += '<div class="cartao reais compacto"><div class="secao-cab"><h2>Itens reais de prova</h2><span class="mudo pequeno">' + fmtNum(REAIS.length) + ' itens · 2021 a 2026</span></div>' +
     '<details class="det-lista"><summary>De onde vêm e como o gabarito foi conferido</summary><p class="mudo pequeno">' + (REAIS.length - conferidos - prelim) + ' com gabarito oficial definitivo, ' + conferidos + ' avulsos, com o gabarito conferido na lei ou no texto da prova' + (prelim ? ', e ' + prelim + ' com o gabarito preliminar da banca, conferido na lei e a revisar quando sair o definitivo' : '') + '. ' + (nIades ? nIades + ' são da seleção da própria ANPD (IADES, 2025).' : '') + '</p></details>' +
     '<div class="linha-btns"><button class="btn pequeno" data-acao="reais" data-modo="treino">Treinar com comentário</button><button class="btn pequeno" data-acao="reais" data-modo="simulado">Fazer como prova</button><button class="linkish pequeno" data-acao="mais" data-sub="cebraspe">Como o Cebraspe cobra</button></div></div>';
   // Com o Personalizar aberto, o fim da página guarda o espaço do botão fixo: nada fica por baixo dele
@@ -152,7 +152,7 @@ function listaBlocos(sel, acao, itensDe, dominioDe, opts) {
     // Questões (12/2026): cada disciplina é um grupo recolhível com quantos blocos estão marcados e o domínio do grupo
     const domG = domPeso ? domSoma / domPeso : 0;
     html += '<details class="grupo-blocos grupo-q" data-disc="' + esc(disc.id) + '"' + (abertos.has(disc.id) ? ' open' : '') + '><summary><span class="g-txt"><b>' + esc(disc.nome) + '</b><span class="pequeno mudo">' + esc(parteProvaTxt) + ' · ' + (marc ? marc + ' de ' + nB + ' marcados' : pl(nB, 'bloco', 'blocos')) + '</span></span>' +
-      '<span class="g-dom">' + (domG > 0 ? barra(domG) + '<span>' + Math.round(domG * 100) + '%</span>' : '<span title="Ainda sem respostas">—</span>') + '</span></summary><div class="g-lista">' + parte + '</div></details>';
+      '<span class="g-dom">' + (domG > 0 ? barra(domG) + '<span>domínio ' + Math.round(domG * 100) + '%</span>' : '<span title="Ainda sem respostas">—</span>') + '</span></summary><div class="g-lista">' + parte + '</div></details>';
   }
   return html;
 }

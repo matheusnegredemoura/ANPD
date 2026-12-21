@@ -1364,3 +1364,22 @@ details.como-funciona p{margin:0 0 8px}
 .passo-mais[open] summary::after{transform:rotate(90deg)}
 @media (prefers-reduced-motion:reduce){.passo-mais summary::after{transition:none}}
 .pront-topo .pront-faixa{flex-basis:100%}
+
+/* ===== Página 2 · Questões ===== */
+.escolha-txt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+details.grupo-q .g-dom{width:84px}
+details.grupo-q .g-dom span{white-space:nowrap}
+@media (min-width:1200px){
+  .escolhas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #vista-questoes>.busca-q{max-width:720px}
+}
+
+/* ===== Página 2 · Questões ===== */
+.escolha-txt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+details.grupo-q .g-dom{width:84px}
+details.grupo-q .g-dom span{white-space:nowrap}
+@media (min-width:1200px){
+  .escolhas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #vista-questoes>.busca-q{max-width:720px}
+}
+.campo .secao-cab>.rot{font-weight:700;font-size:.9rem}
