@@ -44,7 +44,9 @@
   --at-q:#2a78d6; --at-c:#eb6834; --at-l:#1baf7a; --at-d:#eda100;
   --f-titulo:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Segoe UI",Roboto,sans-serif;
   --f-corpo:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,sans-serif;
-  --f-mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  /* Números e rótulos usam a fonte do corpo com algarismos tabulares (HIG); monoespaçada só para código. */
+  --f-mono:var(--f-corpo);
+  --f-codigo:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
   --r:16px;
   --r-xl:22px;
   --r-lg:16px;
@@ -145,7 +147,7 @@ p{margin:0}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .mudo{color:var(--ink-2)}
 .pequeno{font-size:.86rem}
-.rotulo{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.rotulo{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums;text-transform:uppercase;color:var(--ink-3)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 .app{max-width:760px;margin:0 auto;padding-inline:16px;padding-bottom:calc(var(--abas-h) + 28px + env(safe-area-inset-bottom,0px))}
@@ -557,7 +559,7 @@ button.alt{cursor:pointer;transition:border-color .15s}
 .prosa{display:flex;flex-direction:column;gap:12px;font-size:.98rem;line-height:1.6;max-width:68ch}
 .prosa h3{font-size:1.1rem;margin-top:6px}
 .prosa ol,.prosa ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
-.area-texto{width:100%;min-height:140px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px;font-family:var(--f-mono);font-size:.78rem}
+.area-texto{width:100%;min-height:140px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px;font-family:var(--f-codigo);font-size:.78rem}
 .diag td:first-child{color:var(--ink-2)}
 .diag td.ok{color:var(--certo);font-weight:700}
 .diag td.no{color:var(--errado);font-weight:700}
@@ -695,8 +697,6 @@ details.det-lista[open]>summary{margin-bottom:10px}
 /* Atividade de dia anterior em Para encaixar: no máximo duas linhas */
 /* Atalhos de teclado só fazem sentido com teclado */
 .grade-modos>.modo:last-child:nth-child(odd){grid-column:1 / -1}
-/* O botão de começar acompanha a lista de blocos, para não exigir rolar até o fim */
-.comecar-fixo{position:sticky;bottom:calc(var(--abas-h) + 12px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:var(--sombra)}
 /* Diversão com o estudo: resultado da sessão, linhas extras da resposta e botão de som */
 .cartao.ganhos{border-color:var(--gold);display:flex;flex-direction:column;gap:10px}
 .ganho-dom{display:flex;flex-direction:column;gap:5px}
@@ -975,14 +975,13 @@ body.kb-aberto :is(.abas,.cronometro,.comecar-fixo){display:none}
 /* Item depois da resposta: no celular, os dois lados seguem empilhados como antes */
 .item-esq,.item-dir{display:contents}
 
-/* Tela larga (monitor, ultrawide): abas numa coluna à esquerda, cartões em colunas, sessão com o item à esquerda e o
-   gabarito comentado à direita. A altura útil de uma ultrawide é curta, então a barra de baixo vira trilho lateral. */
+/* Tela larga (monitor, ultrawide): cartões em colunas, sessão com o item à esquerda e o gabarito comentado à direita.
+   A barra de abas continua a pílula flutuante do celular, centrada embaixo (preferência de 12/2026: antes virava um
+   trilho à esquerda); o fim da página guarda o espaço dela */
 @media (min-width:1200px){
-  :root{--trilho:96px;--abas-h:0px}
-  .app{max-width:none;margin:0;padding-left:calc(var(--trilho) + 32px);padding-right:32px;padding-bottom:32px}
+  :root{--trilho:0px}
+  .app{max-width:none;margin:0;padding-left:32px;padding-right:32px;padding-bottom:calc(var(--abas-h) + 28px + env(safe-area-inset-bottom,0px))}
   .topo{margin-inline:-32px;padding-inline:32px}
-  .abas{top:0;bottom:0;right:auto;width:var(--trilho);flex-direction:column;justify-content:center;gap:6px;border-top:0;border-right:1px solid var(--line);padding:16px 8px}
-  .abas>.aba{flex:0 0 auto;max-width:none;width:100%;padding:12px 4px;font-size:.78rem}
   /* Colunas montadas pelo app (alvenaria, em 13-backup.js): o bloco fica na coluna em que entrou, e um bloco longo
      não deixa vazio embaixo dos curtos */
   .vista>*{min-width:0;margin:0 0 18px}
@@ -1135,12 +1134,6 @@ h1,h2,h3{letter-spacing:-.015em}
 .estrategia-box ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;line-height:1.5}
 .estrategia-box .previa{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);background:var(--gold-bg);border-radius:var(--r-pill);padding:3px 10px}
 
-/* Monitor largo: o trilho lateral do layout acima, agora em vidro */
-@media (min-width:1200px){
-  .abas{left:0;right:auto;top:0;bottom:0;transform:none;width:var(--trilho);max-width:none;border-radius:0;border:0;border-right:1px solid var(--line);box-shadow:none;flex-direction:column;justify-content:center;gap:6px;padding:16px 8px}
-  .abas>.aba{flex-direction:column;gap:3px;width:100%;padding:12px 4px;font-size:12px;border-radius:var(--r-md);min-width:0}
-  .topo{margin-inline:-32px;padding-inline:32px}
-}
 
 /* Mentor (12/2026): dose da manhã no destaque, carta, padrão detectado, "Mais do dia" e aviso de cansaço na sessão */
 .dose{grid-column:1 / -1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22)}
@@ -1294,6 +1287,66 @@ details.cartao.carta ul{margin-top:8px}
 .fim-etapa .btn.seguir{flex:1 1 260px;min-height:50px;font-size:1rem;justify-content:center;text-align:center}
 .dia-completo-nota{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--surface-2);line-height:1.45}
 .fila-leitura .btn.primario{margin-left:auto}
+
+/* ================= Questões (12/2026): escolhas prontas, Personalizar e blocos por disciplina ================= */
+.escolhas{display:grid;grid-template-columns:1fr;gap:10px;margin-block:4px 8px}
+@media (min-width:620px){.escolhas{grid-template-columns:1fr 1fr}.escolhas .escolha-par{grid-column:1 / -1}}
+.escolha-par{display:flex;flex-direction:column;gap:2px}
+.escolha{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:14px 16px;border-radius:var(--r-lg,18px);border:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;box-shadow:var(--sombra);font:inherit;transition:transform .15s ease,border-color .15s ease}
+.escolha:hover{border-color:var(--line-strong)}
+.escolha:active{transform:scale(.99)}
+.escolha-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.escolha-txt b{font-size:1rem;font-weight:650;letter-spacing:-.01em;line-height:1.3}
+.escolha-txt span{font-size:.86rem;color:var(--ink-2);line-height:1.4}
+.escolha-num{font-size:1.15rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;flex-shrink:0}
+.escolha-seta{font-size:1.4rem;color:var(--ink-2);flex-shrink:0;line-height:1}
+.escolha.continuar{border-color:var(--accent)}
+.escolha.continuar .escolha-txt b{color:var(--accent)}
+.escolha-descartar{align-self:flex-end;min-height:32px;padding:4px 8px}
+.secao.personalizar{border:1px solid var(--line);border-radius:var(--r-lg,18px);background:var(--surface);padding:4px 16px;box-shadow:var(--sombra)}
+.secao.personalizar.aberto{padding-bottom:16px}
+.pers-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:10px 0;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.pers-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pers-txt b{font-size:1.02rem}
+.pers-cab .chevron{font-size:1.1rem;color:var(--ink-2)}
+.secao.personalizar .campo{margin-top:14px}
+.secao.personalizar .cartao{margin-top:12px;box-shadow:none}
+.blocos-q .secao-cab{margin-bottom:6px}
+.blocos-q .chips{margin-bottom:10px}
+details.grupo-q{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-top:8px;padding:0 12px}
+details.grupo-q>summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;cursor:pointer;list-style:none}
+details.grupo-q>summary::-webkit-details-marker{display:none}
+details.grupo-q>summary::after{content:"⌄";color:var(--ink-2);font-size:1rem;margin-left:2px}
+details.grupo-q[open]>summary::after{content:"⌃"}
+details.grupo-q .g-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+details.grupo-q .g-txt b{font-size:.95rem;line-height:1.3}
+details.grupo-q .g-dom{width:64px;flex-shrink:0;display:flex;flex-direction:column;gap:3px;align-items:flex-end}
+details.grupo-q .g-dom span{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+details.grupo-q .g-lista{display:flex;flex-direction:column;gap:8px;padding-bottom:12px}
+/* Começar: fixo acima da barra de abas, só com o Personalizar aberto; o espaço no fim impede que cubra algo */
+.comecar-fixo{position:fixed;left:50%;transform:translateX(-50%);width:min(728px,calc(100vw - 32px));bottom:calc(var(--abas-h) + 10px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:var(--sombra-dock,var(--sombra));min-height:52px}
+.espaco-comecar{height:76px}
+.cartao.reais.compacto{gap:8px}
+.cartao.reais.compacto .linha-btns{align-items:center}
+@media (prefers-reduced-motion:reduce){.escolha{transition:none}.escolha:active{transform:none}}
+.btn.largo.comecar-fixo{width:min(728px,calc(100vw - 32px))}
+/* Dentro do grupo, os blocos são linhas de uma lista (sem caixa dentro de caixa) */
+details.grupo-q{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:0;margin-top:0}
+details.grupo-q:last-child{border-bottom:1px solid var(--line)}
+details.grupo-q .g-lista{gap:0;padding-bottom:6px}
+details.grupo-q .bloco-op{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:12px 0 12px 2px;min-height:56px}
+details.grupo-q .bloco-op .dom span{font-family:var(--f-corpo);font-variant-numeric:tabular-nums}
+.cartao.reais.compacto{border:1px solid var(--line);border-style:solid;background:var(--surface)}
+.cartao.reais.compacto h2{color:var(--ink)}
+
+/* ===== Passada de qualidade (HIG) ===== */
+details.como-funciona{margin:-4px 0 4px}
+details.como-funciona summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--accent);font-size:.92rem;list-style:none}
+details.como-funciona summary::-webkit-details-marker{display:none}
+details.como-funciona summary::after{content:"›";margin-left:6px;transition:transform .15s}
+details.como-funciona[open] summary::after{transform:rotate(90deg)}
+details.como-funciona p{margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){details.como-funciona summary::after{transition:none}}
 
 </style>
 
@@ -1855,10 +1908,14 @@ let sessao = null;
 // ou o app do Claude limpam o armazenamento local. A aba aberta (vista) fica só neste aparelho.
 // stUltimo: o último subtema aberto, para a página de trilhas oferecer a volta a ele depois de sair do app
 const CAMPOS_UI = ['modo', 'n', 'filtro', 'prova', 'blocos', 'blocosCards', 'camadas', 'lei', 'tema', 'som', 'foco', 'stUltimo'];
+// Escolhas só deste aparelho (não vão para a conta): a aba aberta, "Explorar" aberto, "Personalizar" de Questões aberto e
+// os grupos de blocos abertos nele
+function locaisUI() { return { vista: UI.vista, maisDia: UI.maisDia, qPers: UI.qPers, qGrupos: UI.qGrupos }; }
+function gravarLocais() { gravarLS(CHAVE_UI, Object.assign({}, lerLS(CHAVE_UI) || {}, locaisUI())); }
 function prefsUI() { const o = {}; for (const k of CAMPOS_UI) if (UI[k] !== undefined) o[k] = UI[k]; return o; }
 function salvarUI() {
   const p = prefsUI();
-  gravarLS(CHAVE_UI, Object.assign({ vista: UI.vista, maisDia: UI.maisDia }, p));
+  gravarLS(CHAVE_UI, Object.assign(locaisUI(), p));
   if (JSON.stringify(p) !== JSON.stringify(S.perfil.ui || null)) { S.perfil.ui = p; Store.salvar('perfil'); }
 }
 // Preferências vindas da conta (outro aparelho, navegador limpo ou versão nova do painel)
@@ -1870,7 +1927,7 @@ function aplicarPrefs() {
   UI.blocosCards = (UI.blocosCards || []).filter((b) => BI.has(b));
   if (!LEIS[UI.lei]) UI.lei = 'lgpd';
   if (!TEMAS.some(([v]) => v === UI.tema)) UI.tema = 'auto';
-  gravarLS(CHAVE_UI, Object.assign({ vista: UI.vista, maisDia: UI.maisDia }, prefsUI()));
+  gravarLS(CHAVE_UI, Object.assign(locaisUI(), prefsUI()));
   aplicarTema();
 }
 // Tema: 'auto' segue o aparelho e o claude.ai; 'horario' fica escuro das 19h às 6h. A escolha acompanha a conta.
@@ -2459,10 +2516,10 @@ function cartaoTempo() {
   const semDias = sem.filter(([, x]) => segundosEstudo(x) >= 600).length;
   const semMetas = sem.filter(([iso]) => metaMin(iso)), semOk = semMetas.filter(([iso, x]) => segundosEstudo(x) >= metaMin(iso) * 60).length;
   const met = (v, rot) => '<div><b class="mono">' + v + '</b><span>' + rot + '</span></div>';
-  return '<div class="cartao"><div class="secao-cab"><h2>Tempo de estudo</h2><span class="mono pequeno mudo">' + (meta ? 'meta do plano ' + fmtDur(meta * 60) + (metaComum(h) && meta > metaComum(h) ? ' (dia longo; nos outros, ' + fmtDur(metaComum(h) * 60) + ')' : '') : 'dia sem meta no plano') + '</span></div>' +
+  return '<div class="cartao"><div class="secao-cab"><h2>Tempo de estudo</h2><span class="pequeno mudo">' + (meta ? 'meta ' + fmtDur(meta * 60) + (metaComum(h) && meta > metaComum(h) ? ' (dia longo; nos outros, ' + fmtDur(metaComum(h) * 60) + ')' : '') : 'dia sem meta no plano') + '</span></div>' +
     '<div class="tempo-topo"><span class="tempo-grande mono" id="tempo-hoje">' + fmtDur(seg) + '</span><span class="mudo">' + (meta ? (seg >= meta * 60 ? 'meta cumprida' : 'faltam ' + fmtDur(meta * 60 - seg)) : 'hoje') + '</span></div>' +
     (meta ? '<div class="barra" id="tempo-barra"><i style="width:' + Math.min(100, Math.round((seg / 60 / meta) * 100)) + '%"></i></div>' : '') +
-    '<p class="pequeno mudo">Últimos 7 dias: <b>' + fmtDur(semSeg) + '</b> em ' + pl(semDias, 'dia', 'dias') + (semMetas.length ? ' · meta cumprida em ' + semOk + ' de ' + semMetas.length : '') + '.</p>' +
+    '<p class="pequeno mudo">' + (semSeg < 60 ? 'Nenhum estudo registrado nos últimos 7 dias.' : 'Últimos 7 dias: <b>' + fmtDur(semSeg) + '</b>' + (semDias ? ' · ' + pl(semDias, 'dia', 'dias') + ' com 10 min ou mais' : ', nenhum dia passou de 10 min') + (semMetas.length && semOk ? ' · meta cumprida em ' + semOk + ' de ' + semMetas.length : '') + '.') + '</p>' +
     '<details class="det-tempo" data-det="tempo"' + (UI.det.tempo ? ' open' : '') + '><summary>Detalhes de hoje e da semana</summary>' +
     (seg ? '<div class="tempo-pilha" role="img" aria-label="' + esc('Hoje por atividade: ' + ATIV.map(([k, nome]) => nome + ' ' + fmtDur(t[k] || 0)).join(', ')) + '">' + ATIV.filter(([k]) => (t[k] || 0) >= 30).map(([k, nome]) => '<i style="flex-grow:' + t[k] + ';background:var(--at-' + k + ')" data-dica="' + esc(nome + ': ' + fmtDur(t[k])) + '"></i>').join('') + '</div>' : '') +
     legendaTempo(t) +
@@ -5212,11 +5269,15 @@ function atualizarFolhaRoteiro() {
 function saudacao() { const h = new Date().getHours(); return h >= 5 && h < 12 ? 'Bom dia' : h >= 12 && h < 18 ? 'Boa tarde' : 'Boa noite'; }
 // Maior retorno agora (12/2026): a disciplina que mais tira pontos da prontidão, com um toque que abre questões dela.
 // Sem número de ganho: a estimativa por disciplina é larga demais para prometer pontos
-function linhaMaiorRetorno() {
+function maiorRetorno() {
   const pr = prontidao(), l = pr.pior;
-  if (!l || !PONTOS_DISC[l.d]) return '';
-  const nome = (DI.get(l.d) || { nome: l.d }).nome;
-  const motivo = pr.nota == null ? 'a de maior peso na prova' : l.p == null || l.conf < 1 ? 'pesa muito e foi pouco vista' : 'é a que mais tira pontos da sua estimativa';
+  if (!l || !PONTOS_DISC[l.d]) return null;
+  return { d: l.d, nome: (DI.get(l.d) || { nome: l.d }).nome, motivo: pr.nota == null ? 'a de maior peso na prova' : l.p == null || l.conf < 1 ? 'pesa muito e foi pouco vista' : 'é a que mais tira pontos da sua estimativa' };
+}
+function linhaMaiorRetorno() {
+  const m = maiorRetorno();
+  if (!m) return '';
+  const l = m, nome = m.nome, motivo = m.motivo;
   return '<button class="maior-retorno" data-acao="treinar-disciplina" data-d="' + esc(l.d) + '"><span>Maior retorno agora: <b>' + esc(nome) + '</b>, ' + esc(motivo) + '.</span><span aria-hidden="true">›</span></button>';
 }
 function renderHoje() {
@@ -5243,7 +5304,7 @@ function renderHoje() {
   const notaAguard = aguard.length ? '<p class="nota-aguardando">' + esc(aguard.map(nomeBloco).join('; ')) + ': ainda sem questões. A sessão usa os blocos ligados ao tema. Cole o texto na conversa com o Claude para ganhar questões próprias.</p>' : '';
   const modos = '<div class="secao"><div class="secao-cab"><h2>Modos de jogo</h2></div><div class="grade-modos">' +
     '<button class="modo" data-acao="abrir-modo" data-modo="simulado"><b>Simulado Cebraspe</b><span>Uma errada anula uma certa. Prova inteira ou só os seus blocos.</span><span class="num">' + pl(S.simulados.length, 'simulado feito', 'simulados feitos') + '</span></button>' +
-    '<button class="modo" data-acao="relampago" data-blocos="' + P1.join(',') + '"><b>Relâmpago 90 s</b><span>Prioridade 1 contra o relógio.</span><span class="num">Recorde: ' + (S.perfil.recordes.relampago || 0) + '</span></button>' +
+    '<button class="modo" data-acao="relampago" data-blocos="' + P1.join(',') + '"><b>Relâmpago 90 s</b><span>Os temas que mais caem, contra o relógio.</span><span class="num">Recorde: ' + (S.perfil.recordes.relampago || 0) + '</span></button>' +
     '<button class="modo" data-acao="mais" data-sub="discursiva"><b>Discursiva</b><span>Limite de linhas e correção por quesitos.</span><span class="num">' + pl(TEMAS_DISC.length, 'tema', 'temas') + '</span></button>' +
     '<button class="modo" data-acao="abrir-modo" data-modo="treino"><b>Treino livre</b><span>Escolha os blocos; gabarito comentado a cada item.</span><span class="num">' + Q.length + ' questões</span></button></div></div>';
   // Duas contagens: o prazo legal do edital e a prova estimada (domingo cerca de três meses depois)
@@ -5334,7 +5395,52 @@ function nItensDoDia(dia) {
   return nPreTeste();
 }
 
-/* ================= Questões (montar sessão) ================= */
+/* ================= Questões ================= */
+// Redesenho de 12/2026: no topo, escolhas prontas em cartões grandes (um toque, com o que é e quantos itens; as vazias
+// somem); abaixo, "Personalizar", recolhido, com uma linha do que está escolhido e, dentro, modo, quantidade, formato,
+// quais itens e os blocos agrupados por disciplina (cada grupo recolhível, com o domínio dele). O botão de começar só
+// existe com o Personalizar aberto, fixo acima da barra de abas, e diz o que vai começar. Itens reais e o guia da banca
+// ficam no fim, compactos.
+const NOME_MODO = { treino: 'Treino comentado', simulado: 'Simulado Cebraspe', relampago: 'Relâmpago 90 s' };
+const NOME_BANCA = { todas: 'todos os formatos', cebraspe: 'só certo ou errado', reais: 'só itens de prova', ineditas: 'só itens do painel', multipla: 'só múltipla escolha' };
+const NOME_FILTRO = { mistas: 'vencidas e inéditas', novas: 'só inéditas', erradas: 'só as que já errei' };
+function personalizarAberto() { return !!UI.qPers; }
+function resumoPersonalizar(usarProva) {
+  const m = UI.modo, partes = [{ treino: 'Treino', simulado: 'Simulado', relampago: 'Relâmpago' }[m]];
+  if (m === 'relampago') partes.push('90 s'); else partes.push(UI.n + ' itens', NOME_BANCA[UI.filtroBanca || 'todas']);
+  if (m === 'treino') partes.push(NOME_FILTRO[UI.filtro] || '');
+  partes.push(usarProva ? 'prova completa' : UI.blocos.length ? pl(UI.blocos.length, 'bloco', 'blocos') : 'banco inteiro');
+  return partes.filter(Boolean).join(' · ');
+}
+function rotuloComecar(usarProva) {
+  return UI.modo === 'relampago' ? 'Começar · relâmpago de 90 s' : UI.modo === 'simulado' ? 'Começar · simulado de ' + UI.n + ' itens' + (usarProva ? ' (prova completa)' : '') : 'Começar · ' + UI.n + ' itens de treino';
+}
+// Um cartão de escolha pronta: título, o que é e, à direita, quantos itens
+function escolha(attrs, tit, sub, num, cls) {
+  return '<button class="escolha' + (cls ? ' ' + cls : '') + '" ' + attrs + '><span class="escolha-txt"><b>' + esc(tit) + '</b><span>' + esc(sub) + '</span></span>' + (num != null ? '<span class="escolha-num">' + esc(String(num)) + '</span>' : '') + '<span class="escolha-seta" aria-hidden="true">›</span></button>';
+}
+function escolhasProntas() {
+  const h = hojeISO(), nErr = Q.filter((q) => { const r = rec(q.id); return r && r[3] > 0 && !SEM_REPETICAO.has(q.id); }).length;
+  const nReais = REAIS.filter((q) => !q.al && inedito(q)).length;
+  const ctx = contextoHoje(), doDia = ctx.tipo === 'dia' && blocosDoDia(ctx.dia).length > 0;
+  const bsTema = ctx.tipo === 'dia' ? (doDia ? blocosDoDia(ctx.dia) : blocosDaSemana(ctx.dia)) : P1.slice();
+  const mr = maiorRetorno();
+  // As sessões guardadas viram "Continuar de onde parei"; as que já têm cartão próprio abaixo aparecem nele, como Continuar
+  const proprias = new Set(['erradas', 'reais:ineditos', 'tema:' + h, 'sim:prova'].concat(mr ? ['disc:' + mr.d] : []));
+  const guardadas = pausasVivas().filter(([k]) => !proprias.has(k));
+  let html = '';
+  for (const [k, p] of guardadas.slice(0, 3)) {
+    html += '<div class="escolha-par">' + escolha('data-acao="retomar-pausa" data-k="' + esc(k) + '"', 'Continuar de onde parei', p.titulo + ' · ' + resumoPausa(p) + (p.data !== h ? ' · guardada em ' + fmtData(p.data, { day: '2-digit', month: '2-digit' }) : ''), null, 'continuar') +
+      '<button class="linkish pequeno escolha-descartar" data-acao="descartar-pausa" data-k="' + esc(k) + '">Descartar esta sessão</button></div>';
+  }
+  const pSim = pausaDe('sim:prova');
+  html += escolha('data-acao="simulado-oficial-120"', pSim ? 'Continuar o simulado da prova' : 'Simulado da prova', pSim ? resumoPausa(pSim) : 'A prova inteira no formato ' + (S.perfil.edital ? 'do edital' : 'projetado da ANPD') + ', com tempo (' + duracaoProva() + ') e régua de corte', TOTAL_PROVA);
+  if (nErr) { const pe = pausaDe('erradas'); html += escolha('data-acao="treinar-erradas"', pe ? 'Continuar · minhas erradas' : 'Minhas erradas', pe ? resumoPausa(pe) : 'Os itens que você já errou, 20 por vez', nErr); }
+  if (nReais) { const pr = pausaDe('reais:ineditos'); html += escolha('data-acao="treinar-reais"', pr ? 'Continuar · itens de prova' : 'Itens de prova inéditos', pr ? resumoPausa(pr) : 'Questões de provas reais que você ainda não viu', nReais); }
+  if (bsTema.length) { const pt = pausaDe('tema:' + h), nome = doDia ? 'Tema de hoje' : 'Temas da semana'; html += escolha('data-acao="treinar-tema"', pt ? 'Continuar · ' + nome.toLowerCase() : nome, pt ? resumoPausa(pt) : bsTema.slice(0, 3).map(nomeBloco).join(', ') + (bsTema.length > 3 ? ' e mais ' + (bsTema.length - 3) : ''), 20); }
+  if (mr) { const pd = pausaDe('disc:' + mr.d); html += escolha('data-acao="treinar-disciplina" data-d="' + esc(mr.d) + '"', pd ? 'Continuar · ' + mr.nome : 'A matéria que mais tira pontos', pd ? resumoPausa(pd) : mr.nome + ', ' + mr.motivo, 20); }
+  return '<div class="escolhas" role="group" aria-label="Escolhas prontas">' + html + '</div>';
+}
 function renderQuestoes() {
   const modo = UI.modo;
   const ns = modo === 'simulado' ? [30, 60, 120] : [10, 20, 30, 50];
@@ -5342,62 +5448,57 @@ function renderQuestoes() {
   const sel = new Set(UI.blocos);
   const pool = poolDe(UI.blocos, UI.filtroBanca);
   const usarProva = modo === 'simulado' && UI.prova === 'prova';
+  const aberto = personalizarAberto();
   // Cabeçalho grande, como em Mais; a contagem do banco sobe para a linha de cima do título
   let html = '<div class="cab-grande"><span class="olho-cab"><span class="ponto-atmo" aria-hidden="true"></span>Banca Cebraspe · ' + fmtNum(Q.length) + ' questões no banco</span><h1>Questões</h1></div>' +
-    cartaoPausas() + cartaoBuscaQuestoes() + cartaoInicioRapido() +
-    '<div class="secao"><div class="secao-cab"><h2>Montar sessão</h2></div>' +
-    '<div class="chips" role="group" aria-label="Modo">' +
-    ['treino', 'simulado', 'relampago'].map((m) => '<button class="chip" data-acao="set-modo" data-modo="' + m + '" aria-pressed="' + (modo === m) + '">' + esc({ treino: 'Treino comentado', simulado: 'Simulado Cebraspe', relampago: 'Relâmpago 90 s' }[m]) + '</button>').join('') + '</div>' +
-    '<p class="mudo pequeno">' + esc({
-      treino: 'Gabarito, comentário, trecho da lei e termos para pesquisar logo após cada item. Primeiro vêm os itens da lista curta que vencem hoje, depois os inéditos.',
-      simulado: 'Sem gabarito até entregar. Cada errada anula uma certa; em branco não pontua. No fim, você vê o resultado por disciplina e se valeu a pena chutar.',
-      relampago: 'Um minuto e meio. Acerto soma, erro subtrai. Vale o recorde.',
-    }[modo]) + '</p></div>';
-  if (modo === 'simulado') {
-    html += '<div class="cartao destaque anpd-sim-banner">' +
-      '<div class="secao-cab"><h2>Simulado no formato ' + (S.perfil.edital ? 'do edital' : 'projetado da ANPD') + '</h2><span class="selo mono">' + TOTAL_PROVA + ' itens · ' + duracaoProva() + '</span></div>' +
-      '<p class="pequeno"><b>' + somaItens(PROVA_BASICA) + ' itens de conhecimentos básicos (P1)</b> e <b>' + somaItens(PROVA_ESPECIFICA) + ' de específicos (P2)</b>' + (S.perfil.edital ? ', como no edital informado em Ajustes' : ', como na Anatel 2024') + '. No fim, a régua de eliminação (nota mínima de ' + CORTES.p1 + ' na P1, ' + CORTES.p2 + ' na P2 e ' + CORTES.total + ' no conjunto).' + (S.perfil.edital ? '' : ' O edital da ANPD ainda não saiu: estrutura e cortes são projeção; troque em Ajustes → Edital e prova quando sair.') + '</p>' +
-      '<div class="linha-btns"><button class="btn primario" data-acao="simulado-oficial-120">' + esc(rotuloPausa('sim:prova', 'Começar (' + TOTAL_PROVA + ' itens · ' + duracaoProva() + ')')) + '</button></div>' +
-      '</div>' +
-      '<div class="cartao">' +
-      '<div class="secao-cab"><h2>Provas recentes do Cebraspe</h2><span class="selo mono">Gabarito oficial</span></div>' +
-      '<p class="pequeno mudo">Os itens destas provas que estão no banco, com o tempo proporcional ao da prova. Ficaram de fora os que dependem de texto da prova que não veio junto. A AGEPAR 2026 é de múltipla escolha e ainda está com o gabarito preliminar.</p>' +
-      '<div class="linha-btns">' +
-      PROVAS_RECENTES.map(([pref, nome, min]) => '<button class="btn pequeno" data-acao="simulado-prova" data-pref="' + pref + '" data-nome="' + esc(nome) + '" data-min="' + min + '">' + esc(rotuloPausa('prova:' + pref, nome + ' · ' + pl(Q.filter((q) => q.id.startsWith(pref)).length, 'item', 'itens'))) + '</button>').join('') +
-      '</div></div>';
-    html += '<div class="campo"><span class="rot">Composição</span><div class="chips">' +
-      '<button class="chip" data-acao="set-prova" data-prova="prova" aria-pressed="' + usarProva + '">Prova completa (básicos + específicos)</button>' +
-      '<button class="chip" data-acao="set-prova" data-prova="blocos" aria-pressed="' + !usarProva + '">Só os blocos marcados</button></div>' +
-      (usarProva ? '<p class="pequeno mudo">Numa prova de ' + TOTAL_PROVA + ' itens e ' + PONTOS_PROVA + ' pontos. Básica: ' + Object.entries(PROVA_BASICA).map(([d, k]) => esc(DI.get(d).nome) + ' ' + k).join(' · ') + '. Específica: ' + Object.entries(PROVA_ESPECIFICA).map(([d, k]) => esc(DI.get(d).nome) + ' ' + k).join(' · ') + '. ' + (S.perfil.edital ? 'Conforme o edital informado em Ajustes.' : 'Estimativa para Especialista em Regulação, sobre as provas da Anatel e da ANAC de 2024; muda quando sair o edital.') + '</p>' : '') + '</div>';
+    cartaoBuscaQuestoes() + escolhasProntas() +
+    '<div class="secao personalizar' + (aberto ? ' aberto' : '') + '"><button class="pers-cab" data-acao="personalizar" aria-expanded="' + aberto + '"><span class="pers-txt"><b>Personalizar</b><span class="pequeno mudo pers-resumo">' + esc(resumoPersonalizar(usarProva)) + '</span></span><span class="chevron" aria-hidden="true">' + (aberto ? '⌃' : '⌄') + '</span></button>';
+  if (aberto) {
+    html += '<div class="campo"><span class="rot">Modo</span><div class="chips" role="group" aria-label="Modo">' +
+      ['treino', 'simulado', 'relampago'].map((m) => '<button class="chip" data-acao="set-modo" data-modo="' + m + '" aria-pressed="' + (modo === m) + '">' + esc(NOME_MODO[m]) + '</button>').join('') + '</div>' +
+      '<p class="mudo pequeno">' + esc({
+        treino: 'Gabarito, comentário, trecho da lei e termos para pesquisar logo após cada item. Primeiro vêm os itens da lista curta que vencem hoje, depois os inéditos.',
+        simulado: 'Sem gabarito até entregar. Cada errada anula uma certa; em branco não pontua. No fim, você vê o resultado por disciplina e se valeu a pena chutar.',
+        relampago: 'Um minuto e meio. Acerto soma, erro subtrai. Vale o recorde.',
+      }[modo]) + '</p></div>';
+    if (modo === 'simulado') {
+      html += '<div class="cartao anpd-sim-banner">' +
+        '<div class="secao-cab"><h2>Simulado no formato ' + (S.perfil.edital ? 'do edital' : 'projetado da ANPD') + '</h2><span class="selo">' + TOTAL_PROVA + ' itens · ' + duracaoProva() + '</span></div>' +
+        '<p class="pequeno"><b>' + somaItens(PROVA_BASICA) + ' itens de conhecimentos básicos</b> e <b>' + somaItens(PROVA_ESPECIFICA) + ' de específicos</b>' + (S.perfil.edital ? ', como no edital informado em Ajustes' : ', como na Anatel 2024') + '. No fim, a régua de eliminação (nota mínima de ' + CORTES.p1 + ' nos básicos, ' + CORTES.p2 + ' nos específicos e ' + CORTES.total + ' no conjunto).' + (S.perfil.edital ? '' : ' O edital da ANPD ainda não saiu: estrutura e cortes são projeção; troque em Ajustes → Edital e prova quando sair.') + '</p>' +
+        '<div class="linha-btns"><button class="btn" data-acao="simulado-oficial-120">' + esc(rotuloPausa('sim:prova', 'Fazer a prova inteira (' + TOTAL_PROVA + ' itens · ' + duracaoProva() + ')')) + '</button></div>' +
+        '</div>' +
+        '<div class="cartao">' +
+        '<div class="secao-cab"><h2>Provas recentes do Cebraspe</h2><span class="selo">Gabarito oficial</span></div>' +
+        '<p class="pequeno mudo">Os itens destas provas que estão no banco, com o tempo proporcional ao da prova. Ficaram de fora os que dependem de texto da prova que não veio junto. A AGEPAR 2026 é de múltipla escolha e ainda está com o gabarito preliminar.</p>' +
+        '<div class="linha-btns">' +
+        PROVAS_RECENTES.map(([pref, nome, min]) => '<button class="btn pequeno" data-acao="simulado-prova" data-pref="' + pref + '" data-nome="' + esc(nome) + '" data-min="' + min + '">' + esc(rotuloPausa('prova:' + pref, nome + ' · ' + pl(Q.filter((q) => q.id.startsWith(pref)).length, 'item', 'itens'))) + '</button>').join('') +
+        '</div></div>';
+      html += '<div class="campo"><span class="rot">Composição</span><div class="chips">' +
+        '<button class="chip" data-acao="set-prova" data-prova="prova" aria-pressed="' + usarProva + '">Prova completa (básicos + específicos)</button>' +
+        '<button class="chip" data-acao="set-prova" data-prova="blocos" aria-pressed="' + !usarProva + '">Só os blocos marcados</button></div>' +
+        (usarProva ? '<p class="pequeno mudo">Numa prova de ' + TOTAL_PROVA + ' itens e ' + PONTOS_PROVA + ' pontos. Básica: ' + Object.entries(PROVA_BASICA).map(([d, k]) => esc(DI.get(d).nome) + ' ' + k).join(' · ') + '. Específica: ' + Object.entries(PROVA_ESPECIFICA).map(([d, k]) => esc(DI.get(d).nome) + ' ' + k).join(' · ') + '. ' + (S.perfil.edital ? 'Conforme o edital informado em Ajustes.' : 'Estimativa para Especialista em Regulação, sobre as provas da Anatel e da ANAC de 2024; muda quando sair o edital.') + '</p>' : '') + '</div>';
+    }
+    if (modo !== 'relampago') html += '<div class="campo"><span class="rot">Quantidade de itens</span><div class="chips">' + ns.map((n) => '<button class="chip" data-acao="set-n" data-n="' + n + '" aria-pressed="' + (UI.n === n) + '">' + n + '</button>').join('') + '</div></div>';
+    if (modo !== 'relampago') html += '<div class="campo"><span class="rot">Banca e formato</span><div class="chips">' +
+      [['todas', 'Todos (' + Q.length + ')'], ['cebraspe', 'Só certo ou errado'], ['reais', 'Só itens de prova'], ['ineditas', 'Só itens do painel'], ['multipla', 'Só múltipla escolha']].map(([v, t]) => '<button class="chip" data-acao="set-banca" data-banca="' + v + '" aria-pressed="' + ((UI.filtroBanca || 'todas') === v) + '">' + t + '</button>').join('') + '</div></div>';
+    if (modo === 'treino') html += '<div class="campo"><span class="rot">Quais itens</span><div class="chips">' + [['mistas', 'Vencidas + inéditas'], ['novas', 'Só inéditas'], ['erradas', 'Só as que já errei']].map(([v, t]) => '<button class="chip" data-acao="set-filtro" data-filtro="' + v + '" aria-pressed="' + (UI.filtro === v) + '">' + t + '</button>').join('') + '</div></div>';
+    if (!usarProva) {
+      html += '<div class="campo blocos-q"><div class="secao-cab"><span class="rot">Blocos</span><span class="mudo pequeno">' + (UI.blocos.length ? pl(pool.length, 'item disponível', 'itens disponíveis') : 'nenhum marcado: vale o banco inteiro') + '</span></div>' +
+        '<div class="chips"><button class="chip" data-acao="preset" data-preset="p1" title="Os blocos de prioridade 1: os que mais caem e mais pesam">Os que mais caem</button><button class="chip" data-acao="preset" data-preset="lgpd">LGPD inteira</button><button class="chip" data-acao="preset" data-preset="tudo">Tudo</button><button class="chip" data-acao="preset" data-preset="nada">Limpar</button></div>';
+      html += listaBlocos(sel, 'toggle-bloco', (b) => POR_BLOCO.get(b.id) || [], (b) => dominioBloco(b.id), { recolher: true }) + '</div>';
+    }
+    // O botão fica fixo acima da barra de abas; o espaço no fim da seção garante que nada fique por baixo dele
+    html += '<button class="btn primario largo comecar-fixo" data-acao="comecar"' + (pool.length || usarProva ? '' : ' disabled') + '>' + esc(rotuloComecar(usarProva)) + '</button>';
   }
-  if (modo !== 'relampago') html += '<div class="campo"><span class="rot">Quantidade de itens</span><div class="chips">' + ns.map((n) => '<button class="chip" data-acao="set-n" data-n="' + n + '" aria-pressed="' + (UI.n === n) + '">' + n + '</button>').join('') + '</div></div>';
-  if (modo !== 'relampago') html += '<div class="campo"><span class="rot">Banca e formato</span><div class="chips">' +
-    [['todas', 'Todos (' + Q.length + ')'], ['cebraspe', 'Só certo ou errado'], ['reais', 'Só itens de prova'], ['ineditas', 'Só itens do painel'], ['multipla', 'Só múltipla escolha']].map(([v, t]) => '<button class="chip" data-acao="set-banca" data-banca="' + v + '" aria-pressed="' + ((UI.filtroBanca || 'todas') === v) + '">' + t + '</button>').join('') + '</div></div>';
-
-  if (modo === 'treino') html += '<div class="campo"><span class="rot">Quais itens</span><div class="chips">' + [['mistas', 'Vencidas + inéditas'], ['novas', 'Só inéditas'], ['erradas', 'Só as que já errei']].map(([v, t]) => '<button class="chip" data-acao="set-filtro" data-filtro="' + v + '" aria-pressed="' + (UI.filtro === v) + '">' + t + '</button>').join('') + '</div></div>';
-  if (!usarProva) {
-    html += '<div class="secao"><div class="secao-cab"><h2>Blocos</h2><span class="mudo pequeno mono">' + pool.length + ' itens disponíveis</span></div>' +
-      '<div class="chips"><button class="chip" data-acao="preset" data-preset="p1">Prioridade 1</button><button class="chip" data-acao="preset" data-preset="lgpd">LGPD inteira</button><button class="chip" data-acao="preset" data-preset="tudo">Tudo</button><button class="chip" data-acao="preset" data-preset="nada">Limpar</button></div>';
-    html += listaBlocos(sel, 'toggle-bloco', (b) => POR_BLOCO.get(b.id) || [], (b) => dominioBloco(b.id)) + '</div>';
-  }
-  html += '<button class="btn primario largo comecar-fixo" data-acao="comecar"' + (pool.length || usarProva ? '' : ' disabled') + '>Começar ' + esc({ treino: 'treino', simulado: 'simulado', relampago: 'relâmpago' }[modo]) + '</button>';
+  html += '</div>';
   const conferidos = REAIS.filter(gabConferido).length, prelim = REAIS.filter((q) => /preliminar/.test(q.pv)).length;
   const nIades = REAIS.filter((q) => bancaDe(q) === 'IADES').length;
-  if (REAIS.length) html += '<div class="cartao reais"><h2>Itens reais de prova</h2><p class="mudo pequeno">' + REAIS.length + ' itens de provas de 2021 a 2026, com comentário: ' + (REAIS.length - conferidos - prelim) + ' com gabarito oficial definitivo, ' + conferidos + ' avulsos, com o gabarito conferido na lei ou no texto da prova' + (prelim ? ', e ' + prelim + ' com o gabarito preliminar da banca, conferido na lei e a revisar quando sair o definitivo' : '') + '. ' + (nIades ? nIades + ' são da seleção da própria ANPD (IADES, 2025). ' : '') + '</p><div class="linha-btns"><button class="btn" data-acao="reais" data-modo="treino">Treinar com comentário</button><button class="btn" data-acao="reais" data-modo="simulado">Fazer como prova</button><button class="btn" data-acao="mais" data-sub="cebraspe">Como o Cebraspe cobra</button></div></div>';
-  if (!usarProva && !UI.blocos.length) html += '<p class="mudo pequeno">Nenhum bloco marcado: a sessão usa o banco inteiro.</p>';
+  if (REAIS.length) html += '<div class="cartao reais compacto"><div class="secao-cab"><h2>Itens reais de prova</h2><span class="mudo pequeno">' + REAIS.length + ' itens · 2021 a 2026</span></div>' +
+    '<details class="det-lista"><summary>De onde vêm e como o gabarito foi conferido</summary><p class="mudo pequeno">' + (REAIS.length - conferidos - prelim) + ' com gabarito oficial definitivo, ' + conferidos + ' avulsos, com o gabarito conferido na lei ou no texto da prova' + (prelim ? ', e ' + prelim + ' com o gabarito preliminar da banca, conferido na lei e a revisar quando sair o definitivo' : '') + '. ' + (nIades ? nIades + ' são da seleção da própria ANPD (IADES, 2025).' : '') + '</p></details>' +
+    '<div class="linha-btns"><button class="btn pequeno" data-acao="reais" data-modo="treino">Treinar com comentário</button><button class="btn pequeno" data-acao="reais" data-modo="simulado">Fazer como prova</button><button class="linkish pequeno" data-acao="mais" data-sub="cebraspe">Como o Cebraspe cobra</button></div></div>';
+  // Com o Personalizar aberto, o fim da página guarda o espaço do botão fixo: nada fica por baixo dele
+  if (aberto) html += '<div class="espaco-comecar" aria-hidden="true"></div>';
   document.getElementById('vista-questoes').innerHTML = html;
-}
-// Início rápido: as três sessões mais pedidas, num toque, sem montar filtro (o mesmo que os chips abaixo fazem em
-// três passos). A sessão guardada de cada uma aparece como Continuar.
-function cartaoInicioRapido() {
-  const nErr = Q.filter((q) => { const r = rec(q.id); return r && r[3] > 0 && !SEM_REPETICAO.has(q.id); }).length;
-  const nReais = REAIS.filter((q) => !q.al && inedito(q)).length;
-  const ctx = contextoHoje(), doDia = ctx.tipo === 'dia' && blocosDoDia(ctx.dia).length > 0;
-  const b = (acao, chave, txt, n) => '<button class="btn pequeno" data-acao="' + acao + '"' + (n === 0 ? ' disabled' : '') + '>' + esc(rotuloPausa(chave === 'tema' ? 'tema:' + hojeISO() : chave, txt)) + '</button>';
-  return '<div class="secao inicio-rapido"><div class="secao-cab"><h2>Início rápido</h2><span class="mudo pequeno">um toque, 20 itens</span></div><div class="linha-btns">' +
-    b('treinar-erradas', 'erradas', 'Minhas erradas · ' + nErr, nErr) +
-    b('treinar-reais', 'reais:ineditos', 'Itens de prova inéditos · ' + nReais, nReais) +
-    b('treinar-tema', 'tema', doDia ? 'Tema de hoje' : 'Temas da semana') + '</div></div>';
 }
 // Busca por código ou palavra do enunciado. A lista não mostra o gabarito, para o treino que vem depois valer;
 // tocar num item abre o comentário, para quem quer só consultar.
@@ -5422,11 +5523,12 @@ function cartaoBuscaQuestoes() {
   }
   return html + '</div>';
 }
-function listaBlocos(sel, acao, itensDe, dominioDe) {
+function listaBlocos(sel, acao, itensDe, dominioDe, opts) {
   let html = '';
+  const recolher = !!(opts && opts.recolher), abertos = new Set(UI.qGrupos || []);
   for (const disc of DISC) {
     const bs = BLOCOS.filter((b) => b.disciplina === disc.id);
-    let parte = '';
+    let parte = '', marc = 0, nB = 0, domSoma = 0, domPeso = 0;
     for (const b of bs) {
       const qs = itensDe(b);
       if (!qs.length) {
@@ -5434,12 +5536,20 @@ function listaBlocos(sel, acao, itensDe, dominioDe) {
         continue;
       }
       const dom = dominioDe(b) || 0;
+      nB++; if (sel.has(b.id)) marc++; domSoma += dom * qs.length; domPeso += qs.length;
       const prov = qs.every((q) => q.v === 0);
       parte += '<label class="bloco-op"><input type="checkbox" data-acao="' + acao + '" data-bloco="' + b.id + '"' + (sel.has(b.id) ? ' checked' : '') + '>' +
         '<div class="txt"><b>' + esc(b.nome) + '</b><small>' + esc(b.dispositivos) + ' · ' + qs.length + ' itens' + (prov ? ' · provisórias, conferir na fonte' : '') + '</small></div>' +
-        '<div class="dom">' + barra(dom) + '<span>' + Math.round(dom * 100) + '%</span></div></label>';
+        // Sem resposta ainda, um traço: "0%" leria como desempenho ruim
+        '<div class="dom">' + (dom > 0 ? barra(dom) + '<span>' + Math.round(dom * 100) + '%</span>' : '<span title="Ainda sem respostas">—</span>') + '</div></label>';
     }
-    if (parte) html += '<div class="grupo-blocos"><span class="rotulo">' + esc(disc.nome) + ' · peso ' + esc(disc.peso) + '</span>' + parte + '</div>';
+    if (!parte) continue;
+    const parteProvaTxt = PONTOS_PROVA && PONTOS_DISC[disc.id] ? Math.round((PONTOS_DISC[disc.id] / PONTOS_PROVA) * 100) + '% da prova' : 'peso ' + String(disc.peso).toLowerCase();
+    if (!recolher) { html += '<div class="grupo-blocos"><span class="rotulo">' + esc(disc.nome) + ' · ' + esc(parteProvaTxt) + '</span>' + parte + '</div>'; continue; }
+    // Questões (12/2026): cada disciplina é um grupo recolhível com quantos blocos estão marcados e o domínio do grupo
+    const domG = domPeso ? domSoma / domPeso : 0;
+    html += '<details class="grupo-blocos grupo-q" data-disc="' + esc(disc.id) + '"' + (abertos.has(disc.id) ? ' open' : '') + '><summary><span class="g-txt"><b>' + esc(disc.nome) + '</b><span class="pequeno mudo">' + esc(parteProvaTxt) + ' · ' + (marc ? marc + ' de ' + nB + ' marcados' : pl(nB, 'bloco', 'blocos')) + '</span></span>' +
+      '<span class="g-dom">' + (domG > 0 ? barra(domG) + '<span>' + Math.round(domG * 100) + '%</span>' : '<span title="Ainda sem respostas">—</span>') + '</span></summary><div class="g-lista">' + parte + '</div></details>';
   }
   return html;
 }
@@ -5462,13 +5572,13 @@ function renderCards() {
   const novos = cardsNovos(blocos).length;
   const lote = Math.min(S.perfil.novosCards || 20, novos), hoje = diaLog().nc || 0;
   const vistos = TODOS_CARDS.filter((c) => S.cards[c.id]).length;
-  let html = '<div class="secao"><div class="secao-cab"><h2>Cards cloze</h2><span class="mudo pequeno mono">' + CARDS.length + ' cards · ' + NOTAS.length + ' notas</span></div>' +
-    '<p class="mudo pequeno">Cada card esconde um dado-chave dentro de uma frase com contexto: a norma, o artigo e a regra em volta. Os marcados “Doutrina” cobrem conceitos de gestão, riscos, dados, IA e economia, que não têm lei de referência. O texto literal dos artigos fica na lei seca, no modo Testar. Responda de cabeça, revele e diga como foi: Errei, Difícil, Bom ou Fácil. O intervalo até a próxima revisão cresce a cada acerto, como no Anki.</p></div>';
+  let html = '<div class="cab-grande"><span class="olho-cab"><span class="ponto-atmo" aria-hidden="true"></span>' + fmtNum(CARDS.length) + ' cards cloze · ' + fmtNum(NOTAS.length) + ' notas</span><h1>Cards</h1></div>' +
+    '<details class="como-funciona"><summary>Como funcionam os cards</summary><p class="mudo pequeno">Cada card esconde um dado-chave dentro de uma frase com contexto: a norma, o artigo e a regra em volta. Os marcados “Doutrina” cobrem conceitos de gestão, riscos, dados, IA e economia, que não têm lei de referência. O texto literal dos artigos fica na lei seca, no modo Testar. Responda de cabeça, revele e diga como foi: Errei, Difícil, Bom ou Fácil. O intervalo até a próxima revisão cresce a cada acerto, como no Anki.</p></details>';
   html += '<div class="contadores"><div class="rev"><b>' + venc + '</b><span>para revisar hoje</span></div><div class="nov"><b>' + novos + '</b><span>novos a estudar</span></div><div><b>' + vistos + '</b><span>já estudados</span></div></div>';
   html += '<div class="linha-btns"><button class="btn primario" data-acao="cards-iniciar"' + (venc || lote ? '' : ' disabled') + '>Estudar (' + (venc + lote) + ')</button>' +
     '<button class="btn" data-acao="cards-so-revisao"' + (venc ? '' : ' disabled') + '>Só revisões (' + venc + ')</button></div>';
-  html += '<p class="pequeno mudo">Cada sessão traz até ' + (S.perfil.novosCards || 20) + ' cards novos (Mais → Ajustes); estude quantas sessões quiser.' + (hoje >= (S.perfil.novosCards || 20) ? ' Hoje você já começou ' + hoje + ' novos: cada um volta nos próximos dias, então a fila de revisão cresce junto.' : '') + '</p>';
-  html += '<div class="secao"><div class="secao-cab"><h2>Baralhos</h2><span class="mudo pequeno">Nenhum marcado = todos</span></div>' +
+  html += '<p class="pequeno mudo">' + (venc + lote ? (venc ? pl(venc, 'revisão vence', 'revisões vencem') + ' hoje' : 'Nada vence hoje') + (lote ? ' e entram até ' + pl(lote, 'card novo', 'cards novos') + ' por sessão' : '') + '.' : 'Nada para hoje: revisões em dia e nenhum card novo nos baralhos marcados.') + (hoje >= (S.perfil.novosCards || 20) ? ' Hoje você já começou ' + hoje + ' novos: cada um volta nos próximos dias, então a fila de revisão cresce junto.' : '') + '</p>';
+  html += '<div class="secao"><div class="secao-cab"><h2>Baralhos</h2><span class="mudo pequeno">' + (sel.size ? pl(sel.size, 'marcado', 'marcados') : 'todos entram; marque para escolher') + '</span></div>' +
     listaBlocos(sel, 'toggle-bloco-card', (b) => CARDS_POR_BLOCO.get(b.id) || [], (b) => dominioCardsBloco(b.id)) + '</div>';
   document.getElementById('vista-cards').innerHTML = html;
 }
@@ -5837,11 +5947,11 @@ function renderResultado() {
     const faixaCorte = !aprovado ? 'Eliminado pela régua de nota mínima' : (liqTot >= alta ? 'Nota alta (60% ou mais da prova)' : liqTot >= media ? 'Nota intermediária (45% a 59%)' : 'Nota baixa (menos de 45%)');
     const badgeCls = !aprovado ? 'eliminado' : (liqTot >= alta ? 'aprovado' : 'alerta');
     html += '<div class="cartao" style="border-left:4px solid var(--accent);margin-top:10px">' +
-      '<div class="secao-cab"><h2>Régua de eliminação (' + (S.perfil.edital && S.perfil.edital.cortes ? 'do edital' : 'Anatel 2024, como projeção') + ')</h2><span class="corte-badge ' + badgeCls + '">' + (aprovado ? 'HABILITADO' : 'ELIMINADO') + '</span></div>' +
+      '<div class="secao-cab"><h2>Régua de eliminação (' + (S.perfil.edital && S.perfil.edital.cortes ? 'do edital' : 'Anatel 2024, como projeção') + ')</h2><span class="corte-badge ' + badgeCls + '">' + (aprovado ? 'Passaria do corte' : 'Abaixo do corte') + '</span></div>' +
       '<div class="corte-grid">' +
-        '<div class="corte-kpi"><b>P1 · Básicos (' + ids.filter((x) => parteProva(QI.get(x)) === 'b').length + ' itens)</b><span>Líquida: <b>' + fmtPt(liq1) + '</b> pts (' + c1 + 'C / ' + e1 + 'E / ' + b1 + 'B)</span><span class="corte-badge ' + (okP1 ? 'aprovado' : 'eliminado') + '" style="margin-top:4px">' + (okP1 ? 'Mínimo atingido (≥ ' + CORTES.p1 + ')' : 'Abaixo do mínimo (< ' + CORTES.p1 + ')') + '</span></div>' +
-        '<div class="corte-kpi"><b>P2 · Específicos (' + ids.filter((x) => parteProva(QI.get(x)) !== 'b').length + ' itens)</b><span>Líquida: <b>' + fmtPt(liq2) + '</b> pts (' + c2 + 'C / ' + e2 + 'E / ' + b2 + 'B)</span><span class="corte-badge ' + (okP2 ? 'aprovado' : 'eliminado') + '" style="margin-top:4px">' + (okP2 ? 'Mínimo atingido (≥ ' + CORTES.p2 + ')' : 'Abaixo do mínimo (< ' + CORTES.p2 + ')') + '</span></div>' +
-        '<div class="corte-kpi"><b>Conjunto Objetivas (P1+P2)</b><span>Líquida: <b>' + fmtPt(liqTot) + '</b> pts</span><span class="corte-badge ' + (okTot ? 'aprovado' : 'eliminado') + '" style="margin-top:4px">' + (okTot ? 'Habilitado para Discursiva (≥ ' + CORTES.total + ')' : 'Eliminado do concurso (< ' + CORTES.total + ')') + '</span></div>' +
+        '<div class="corte-kpi"><b>Básicos (' + ids.filter((x) => parteProva(QI.get(x)) === 'b').length + ' itens)</b><span>Nota <b>' + fmtPt(liq1) + '</b> · ' + c1 + ' certos, ' + e1 + ' errados, ' + b1 + ' em branco</span><span class="corte-badge ' + (okP1 ? 'aprovado' : 'eliminado') + '" style="margin-top:4px">' + (okP1 ? 'Mínimo atingido (≥ ' + CORTES.p1 + ')' : 'Abaixo do mínimo (< ' + CORTES.p1 + ')') + '</span></div>' +
+        '<div class="corte-kpi"><b>Específicos (' + ids.filter((x) => parteProva(QI.get(x)) !== 'b').length + ' itens)</b><span>Nota <b>' + fmtPt(liq2) + '</b> · ' + c2 + ' certos, ' + e2 + ' errados, ' + b2 + ' em branco</span><span class="corte-badge ' + (okP2 ? 'aprovado' : 'eliminado') + '" style="margin-top:4px">' + (okP2 ? 'Mínimo atingido (≥ ' + CORTES.p2 + ')' : 'Abaixo do mínimo (< ' + CORTES.p2 + ')') + '</span></div>' +
+        '<div class="corte-kpi"><b>As duas partes juntas</b><span>Nota <b>' + fmtPt(liqTot) + '</b> pts</span><span class="corte-badge ' + (okTot ? 'aprovado' : 'eliminado') + '" style="margin-top:4px">' + (okTot ? 'Corrigiria a discursiva (≥ ' + CORTES.total + ')' : 'Eliminaria (< ' + CORTES.total + ')') + '</span></div>' +
       '</div>' +
       '<p class="pequeno"><b>Faixa:</b> <span class="corte-badge ' + badgeCls + '">' + faixaCorte + '</span> <span class="mudo">Nenhuma nota de corte da ANPD existe ainda; as faixas são só referência.</span></p>' +
       '</div>';
@@ -6456,13 +6566,15 @@ function renderLei() {
   const L = LEIS[UI.lei];
   const arts = L.artigos;
   const lidos = arts.filter((a) => S.perfil.lidos && S.perfil.lidos[a.k]).length;
-  let html = '<div class="secao"><div class="sel-lei-caixa">' + seletorLei() + '</div>' +
+  const nLidos = Object.keys(S.perfil.lidos || {}).length;
+  let html = '<div class="cab-grande"><span class="olho-cab"><span class="ponto-atmo" aria-hidden="true"></span>' + pl(Object.keys(LEIS).length, 'norma', 'normas') + ' · ' + pl(nLidos, 'artigo lido', 'artigos lidos') + '</span><h1>Lei seca</h1></div>' +
+    '<div class="secao"><div class="sel-lei-caixa">' + seletorLei() + '</div>' +
     '<div class="secao-cab"><h2>' + esc(L.nome) + '</h2><a class="pequeno" href="' + esc(L.url) + '" target="_blank" rel="noopener">Fonte oficial ↗</a></div>' +
     (L.aviso ? '<p class="aviso-conferir">' + esc(L.aviso) + '</p>' : '') +
     '<p class="pequeno mudo">' + pl(arts.length, 'unidade', 'unidades') + ' · ' + lidos + ' lida' + (lidos === 1 ? '' : 's') + ' · ' + pl((arts.reduce((n, a) => n + (POR_ART.get(a.k) || []).length, 0)), 'questão ligada', 'questões ligadas') + '</p>' +
     '<input class="busca" aria-keyshortcuts="/" id="busca-lei" type="search" placeholder="Buscar em todas as normas" title="Ex.: quinze dias, encarregado, Senado" value="' + esc(UI.busca) + '" aria-label="Buscar em todas as normas">' +
-    '<div class="chips"><button class="chip" data-acao="ranking" aria-pressed="' + (UI.ranking && !UI.termometro) + '">Mais importantes primeiro</button><button class="chip" data-acao="ler-tudo">Ler do início</button><button class="chip" data-acao="toggle-termometro" aria-pressed="' + !!UI.termometro + '">Termômetro de Vulnerabilidades</button></div>' +
-    '<p class="pequeno mudo">Estrelas: quanto o artigo pesa no banco, comparado com os outros desta norma. Pontos: acertos e erros. Borda termossensível: Crítico, Atenção, Dominado.</p></div>';
+    '<div class="chips"><button class="chip" data-acao="ranking" aria-pressed="' + (UI.ranking && !UI.termometro) + '">Mais importantes primeiro</button><button class="chip" data-acao="ler-tudo">Ler do início</button></div>' +
+    '<p class="pequeno mudo">Estrelas: quanto o artigo cai, comparado com os outros desta norma. Pontos: seus acertos e erros. Cor da borda: vermelho, você erra; amarelo, atenção; verde, domina.</p></div>';
   // Um diagnóstico por artigo, reaproveitado no termômetro, no ranking de vulnerabilidades e na grade de artigos
   const diag = new Map(arts.map((a) => [a.k, diagnosticoArtigo(a.k)]));
   const diagArts = [...diag.values()];
@@ -6473,18 +6585,17 @@ function renderLei() {
   const totQuestoesVerm = Math.min(VULN_MAX, idsVulneraveis(diagArts).length);
 
   html += '<div class="cartao destaque termometro-card">' +
-    '<div class="secao-cab"><h2>Termômetro de Vulnerabilidade · ' + esc(L.curto || L.nome) + '</h2>' +
-    '<span class="selo mono">' + vermArts.length + ' Críticos · ' + amarArts.length + ' Atenção · ' + verdArts.length + ' Dominados</span></div>' +
-    '<p class="pequeno">Diagnóstico do seu desempenho cruzando as questões com os artigos da norma. Identifica onde a banca Cebraspe pode te derrubar.</p>' +
+    '<div class="secao-cab"><h2>Onde você erra na ' + esc(L.curto || L.nome) + '</h2></div>' +
+    '<p class="pequeno">' + (vermArts.length + amarArts.length + verdArts.length ? '<b>' + pl(vermArts.length, 'artigo', 'artigos') + '</b> em que você erra, ' + amarArts.length + ' pedindo atenção e ' + verdArts.length + ' dominados. ' : 'Ainda sem respostas nesta norma: responda itens dela e o mapa aparece aqui. ') + 'O resto ainda não foi cobrado nas suas sessões.</p>' +
     '<div class="termo-barra-container"><div class="termo-barra">' +
-      '<div class="termo-seg verm" style="width:' + pct(vermArts.length, arts.length) + '%" title="' + vermArts.length + ' Artigos Críticos"></div>' +
-      '<div class="termo-seg amar" style="width:' + pct(amarArts.length, arts.length) + '%" title="' + amarArts.length + ' Artigos em Atenção"></div>' +
-      '<div class="termo-seg verd" style="width:' + pct(verdArts.length, arts.length) + '%" title="' + verdArts.length + ' Artigos Dominados"></div>' +
-      '<div class="termo-seg neut" style="width:' + pct(neutArts.length, arts.length) + '%" title="' + neutArts.length + ' Não Testados"></div>' +
+      '<div class="termo-seg verm" style="width:' + pct(vermArts.length, arts.length) + '%" title="' + vermArts.length + ' artigos em que você erra"></div>' +
+      '<div class="termo-seg amar" style="width:' + pct(amarArts.length, arts.length) + '%" title="' + amarArts.length + ' artigos em atenção"></div>' +
+      '<div class="termo-seg verd" style="width:' + pct(verdArts.length, arts.length) + '%" title="' + verdArts.length + ' artigos dominados"></div>' +
+      '<div class="termo-seg neut" style="width:' + pct(neutArts.length, arts.length) + '%" title="' + neutArts.length + ' ainda sem respostas"></div>' +
     '</div></div>' +
     '<div class="linha-btns" style="margin-top:10px">' +
-      (vermArts.length ? '<button class="btn primario" data-acao="neutralizar-vulnerabilidades">' + esc(rotuloPausa('vuln:' + (UI.lei || 'lgpd'), 'Neutralizar Vulnerabilidades (' + pl(totQuestoesVerm, 'item crítico', 'itens críticos') + ')')) + '</button>' : amarArts.length ? '<button class="btn primario" data-acao="neutralizar-vulnerabilidades">Treinar Artigos em Atenção (' + amarArts.length + ')</button>' : '') +
-      '<button class="chip" data-acao="toggle-termometro" aria-pressed="' + !!UI.termometro + '">' + (UI.termometro ? 'Ver estrutura da lei' : 'Ver ranking de vulnerabilidades') + '</button>' +
+      (vermArts.length ? '<button class="btn primario" data-acao="neutralizar-vulnerabilidades">' + esc(rotuloPausa('vuln:' + (UI.lei || 'lgpd'), 'Refazer onde erro · ' + pl(totQuestoesVerm, 'item', 'itens'))) + '</button>' : amarArts.length ? '<button class="btn primario" data-acao="neutralizar-vulnerabilidades">Treinar os ' + amarArts.length + ' artigos em atenção</button>' : '') +
+      '<button class="chip" data-acao="toggle-termometro" aria-pressed="' + !!UI.termometro + '">' + (UI.termometro ? 'Ver a lei por capítulos' : 'Ver do pior para o melhor') + '</button>' +
     '</div></div>';
   if (UI.busca.trim().length >= 3) html += '<div class="resultado-busca">' + buscarLei(UI.busca) + '</div>';
   else if (UI.termometro) {
@@ -6502,7 +6613,7 @@ function renderLei() {
       for (const { a, d } of diagList) {
         const estStr = d.est ? '★'.repeat(d.est) : '';
         const nivelLabel = d.nivel === 'vermelho' ? 'Crítico' : d.nivel === 'amarelo' ? 'Atenção' : d.nivel === 'verde' ? 'Dominado' : 'Não testado';
-        const taxaStr = d.taxa != null ? d.taxa + '% acerto (' + d.c + 'C / ' + d.e + 'E)' : d.tot + ' questões no banco';
+        const taxaStr = d.taxa != null ? d.taxa + '% de acerto · ' + d.c + ' certos, ' + d.e + ' errados' : d.tot + ' questões no banco';
         html += '<div class="ranking-vuln-item ' + (d.nivel === 'vermelho' ? 'verm' : d.nivel === 'amarelo' ? 'amar' : d.nivel === 'verde' ? 'verd' : '') + '">' +
           '<div style="flex:1;min-width:200px">' +
             '<div style="display:flex;align-items:center;gap:6px">' +
@@ -6645,13 +6756,13 @@ function renderArtigo(k) {
   let avisoVuln = '';
   if (dArt.tot > 0) {
     if (dArt.nivel === 'vermelho') {
-      avisoVuln = '<div class="aviso-vulnerabilidade verm"><div><b>Ponto Crítico Cebraspe:</b> ' + (dArt.taxa != null ? dArt.taxa + '% de acerto (' + dArt.c + 'C / ' + dArt.e + 'E)' : 'Sem acertos consolidados') + (dArt.pendentes ? ' · ' + pl(dArt.pendentes, 'questão', 'questões') + ' com erro pendente' : '') + '.</div>' +
+      avisoVuln = '<div class="aviso-vulnerabilidade verm"><div><b>Você erra aqui:</b> ' + (dArt.taxa != null ? dArt.taxa + '% de acerto (' + pl(dArt.c, 'acerto', 'acertos') + ', ' + pl(dArt.e, 'erro', 'erros') + ')' : 'Sem acertos consolidados') + (dArt.pendentes ? ' · ' + pl(dArt.pendentes, 'questão', 'questões') + ' com erro pendente' : '') + '.</div>' +
         (qs.length ? '<button class="btn pequeno primario" data-acao="treinar-art" data-art="' + esc(k) + '">Treinar questões (' + qs.length + ')</button>' : '') + '</div>';
     } else if (dArt.nivel === 'amarelo') {
-      avisoVuln = '<div class="aviso-vulnerabilidade amar"><div><b>Artigo em Atenção:</b> ' + (dArt.taxa != null ? dArt.taxa + '% de acerto (' + dArt.c + 'C / ' + dArt.e + 'E)' : 'Artigo relevante (' + '★'.repeat(dArt.est) + ') ainda não testado') + '.</div>' +
+      avisoVuln = '<div class="aviso-vulnerabilidade amar"><div><b>Pede atenção:</b> ' + (dArt.taxa != null ? dArt.taxa + '% de acerto (' + pl(dArt.c, 'acerto', 'acertos') + ', ' + pl(dArt.e, 'erro', 'erros') + ')' : 'Artigo relevante (' + '★'.repeat(dArt.est) + ') ainda não testado') + '.</div>' +
         (qs.length ? '<button class="btn pequeno" data-acao="treinar-art" data-art="' + esc(k) + '">Treinar questões (' + qs.length + ')</button>' : '') + '</div>';
     } else if (dArt.nivel === 'verde') {
-      avisoVuln = '<div class="aviso-vulnerabilidade verd"><div><b>Artigo Dominado:</b> ' + dArt.taxa + '% de acerto consolidado nas questões resolvidas (' + dArt.c + 'C / ' + dArt.e + 'E).</div></div>';
+      avisoVuln = '<div class="aviso-vulnerabilidade verd"><div><b>Dominado:</b> ' + dArt.taxa + '% de acerto nas questões resolvidas (' + pl(dArt.c, 'acerto', 'acertos') + ', ' + pl(dArt.e, 'erro', 'erros') + ').</div></div>';
     }
   }
   const fria = leituraFria(k);
@@ -8103,6 +8214,14 @@ function abrirArtigo(art, fila) {
 }
 
 /* ================= Eventos ================= */
+// Grupos de blocos de Questões: o aberto/fechado fica guardado neste aparelho, para sobreviver ao redesenho da lista
+document.addEventListener('toggle', (ev) => {
+  const g = ev.target;
+  if (!g || !g.matches || !g.matches('details.grupo-q')) return;
+  const set = new Set(UI.qGrupos || []);
+  if (g.open) set.add(g.dataset.disc); else set.delete(g.dataset.disc);
+  UI.qGrupos = [...set]; gravarLocais();
+}, true);
 document.addEventListener('click', async (ev) => {
   // Modo Testar da lei seca e das aulas: a tarja some no toque e volta no segundo. Um prazo cortado por outro grifo
   // (o que cai começando no meio dele) vira pedaços colados: todos abrem juntos. Na leitura fria não há tarja
@@ -8201,6 +8320,8 @@ async function executar(a, alvo) {
       salvarUI(); renderQuestoes(); break;
     }
     case 'comecar': comecarConfigurado(); break;
+    // Personalizar de Questões aberto ou recolhido: escolha deste aparelho, como o Explorar de Hoje
+    case 'personalizar': UI.qPers = !personalizarAberto(); gravarLocais(); renderQuestoes(); { const b = document.querySelector('[data-acao="personalizar"]'); if (b) b.focus({ preventScroll: true }); } break;
     case 'treinar-busca-q': {
       const ids = embaralhar(buscarQuestoes(UI.buscaQ).map((q) => q.id)).slice(0, BUSCA_Q_MAX);
       if (ids.length) iniciarSessao({ modo: 'treino', ids, titulo: 'Busca: ' + UI.buscaQ.trim() });
@@ -8254,7 +8375,7 @@ async function executar(a, alvo) {
     // Mentor (05b-mentor.js): dose da manhã, padrão detectado e cansaço na sessão
     case 'mais-do-dia': {
       // Escolha deste aparelho: vai só para o armazenamento local, sem gravar o perfil da conta
-      UI.maisDia = !maisDoDiaAberto(); gravarLS(CHAVE_UI, Object.assign({}, lerLS(CHAVE_UI) || {}, { vista: UI.vista, maisDia: UI.maisDia })); renderHoje();
+      UI.maisDia = !maisDoDiaAberto(); gravarLS(CHAVE_UI, Object.assign({}, lerLS(CHAVE_UI) || {}, locaisUI())); renderHoje();
       const b = document.querySelector('[data-acao="mais-do-dia"]'); if (b) b.focus({ preventScroll: true });
       break;
     }
@@ -8302,8 +8423,8 @@ async function executar(a, alvo) {
     case 'toggle-termometro': UI.termometro = !UI.termometro; if (UI.termometro) UI.ranking = false; renderLei(); break;
     case 'neutralizar-vulnerabilidades': {
       const L = LEIS[UI.lei || 'lgpd'], ids = idsVulneraveis(L.artigos.map((x) => diagnosticoArtigo(x.k)));
-      if (!ids.length) { avisar('✓', 'Nenhuma vulnerabilidade crítica', 'Parabéns! Você não tem artigos com desempenho crítico nesta norma.'); break; }
-      iniciarSessao({ modo: 'treino', ids: embaralhar(ids).slice(0, VULN_MAX), gemeos: true, titulo: 'Neutralizar Vulnerabilidades · ' + (L.curto || L.nome), chave: 'vuln:' + (UI.lei || 'lgpd') });
+      if (!ids.length) { avisar('✓', 'Nada em vermelho', 'Nesta norma, nenhum artigo em que você erre mais do que acerta.'); break; }
+      iniciarSessao({ modo: 'treino', ids: embaralhar(ids).slice(0, VULN_MAX), gemeos: true, titulo: 'Onde erro · ' + (L.curto || L.nome), chave: 'vuln:' + (UI.lei || 'lgpd') });
       break;
     }
     case 'camada':
