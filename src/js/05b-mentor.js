@@ -376,7 +376,9 @@ function cards5min() {
 // Dia da prova: nada de dose nem de "dia livre"; uma mensagem calma no lugar (a auditoria de 12/2026 achou a dose da
 // manhã oferecida na manhã da prova)
 function diaDaProva() { return diaNum(dataProva()) === HOJE(); }
-function areaDose() {
+// prox: o próximo passo do roteiro do plano (opcional), mostrado com a dose feita para o dia não parecer encerrado
+// nem esconder o que ainda dá para fazer
+function areaDose(prox, falta) {
   if (diaDaProva()) {
     return '<div class="dose feita prova"><span class="rotulo">Dia da prova</span><b class="dose-tit">Hoje é a prova. O estudo está feito.</b>' +
       '<span class="dose-sub">Nada de questão hoje: o que você sabe já está aí. Coma bem, saia com folga e leve o documento com foto e a caneta.</span>' +
@@ -390,7 +392,10 @@ function areaDose() {
   }
   if (feita) {
     return '<div class="dose feita"><span class="rotulo">Dose feita</span><b class="dose-tit">O essencial de hoje está feito.</b>' + (resumo ? '<span class="dose-sub">' + resumo + '</span>' : '') +
-      '<span class="dose-sub">Sobrou energia? O roteiro do plano está em Mais do dia.</span></div>';
+      (prox ? '<div class="dose-extra"><span class="rotulo">Se sobrar energia · opcional</span><b>' + esc(prox.titulo) + '</b>' +
+        (falta > 1 ? '<span class="dose-sub">Depois dele, mais ' + pl(falta - 1, 'passo', 'passos') + ' do plano em Mais do dia. Nada disso é obrigatório hoje.</span>' : '<span class="dose-sub">É o último passo do plano de hoje.</span>') +
+        '<div class="linha-btns">' + prox.botoes + '</div></div>'
+        : '<span class="dose-sub">O plano de hoje também está completo. Descanse.</span>') + '</div>';
   }
   const pDose = pausaDe(chaveDose()), pMin = pausaDe(chaveDoseMin());
   // Noite de um dia que já rendeu sem a dose (o simulado do sábado, uma sessão do plano): nada de "Cansado? Cinco

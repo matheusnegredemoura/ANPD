@@ -488,7 +488,7 @@ function renderHoje() {
   // recolhido no celular. Nada saiu: só deixou de disputar a primeira tela.
   const heroi = '<div class="cartao destaque hero"><div class="heroi">' +
     '<div><div class="dia">' + esc(fmtData(h, { weekday: 'long' })) + '</div><div class="data">' + esc(fmtData(h, { day: '2-digit', month: 'long', year: 'numeric' })) +
-    (diaDaProva() ? '' : ctx.tipo === 'dia' ? ' · ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (diaDaProva() ? '' : anel(d.r, metaDia())) + areaDose() + '</div></div>';
+    (diaDaProva() ? '' : ctx.tipo === 'dia' ? ' · ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (diaDaProva() ? '' : anel(d.r, metaDia())) + areaDose(rt.passos.find((p) => !p.feito), rt.passos.length - feitos) + '</div></div>';
   let topo = '<div class="cartao proximo-passo">' + linhaProntidao() +
     '<p class="atividade">' + (diaDaProva() ? 'Dia da prova: nada a estudar hoje.' : ctx.tipo === 'dia' ? esc(ctx.dia.atividade) : ctx.tipo === 'folga' ? '<span class="mudo">Dia livre por padrão. Próxima sessão, ' + esc(fmtData(ctx.prox.data, { weekday: 'short', day: '2-digit', month: '2-digit' })) + ':</span> ' + esc(ctx.prox.atividade) : 'Cronograma concluído: recomece pelos blocos mais fracos e pelo conteúdo do edital.') + '</p>' +
     // O que fazer agora fica na primeira tela: o primeiro passo do roteiro ainda não feito, com o botão dele
@@ -534,7 +534,7 @@ function renderHoje() {
   verificarRPG();
   const local = cartaoSoNoAparelho(), localTopo = local && backupAtrasado();
   const pausas = cartaoPausas(fora), nPausas = (pausas.match(/class="pausa-linha/g) || []).length, aberto = maisDoDiaAberto();
-  const resumo = ['roteiro ' + feitos + ' de ' + rt.passos.length].concat(nPausas ? [pl(nPausas, 'sessão guardada', 'sessões guardadas')] : []).join(' · ');
+  const resumo = [(doseFeita() ? 'Opcional' : 'Opcional, depois da dose') + ' · roteiro do plano ' + feitos + ' de ' + rt.passos.length].concat(nPausas ? [pl(nPausas, 'sessão guardada', 'sessões guardadas')] : []).join(' · ');
   const cabMais = '<div class="secao-cab mais-do-dia"><button class="mais-dia-btn" data-acao="mais-do-dia" aria-expanded="' + aberto + '"><span><b>Mais do dia</b><span class="pequeno mudo">' + esc(resumo) + '</span></span><span class="chevron" aria-hidden="true">' + (aberto ? '⌃' : '⌄') + '</span></button></div>';
   // Na reta final o cartão de estratégia fica fora de "Mais do dia", que no celular vem recolhido; a prévia, aberta
   // pelo botão do cartão do edital, continua lá dentro

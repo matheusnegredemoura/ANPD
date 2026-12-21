@@ -298,7 +298,7 @@ details.apoio-det[open] summary{margin-bottom:8px}
 /* No celular, "Em branco" desce para uma linha própria: ao lado de CERTO e ERRADO a linha passava da tela */
 @media (max-width:480px){.respostas .bolha.b{flex:1 1 100%;min-height:44px}}
 .bolha{flex:1;appearance:none;border:2px solid var(--ink-2);background:var(--surface);border-radius:999px;min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;font-weight:700;font-size:.98rem;letter-spacing:.03em;color:var(--ink);transition:background .15s,border-color .15s,transform .1s}
-.bolha .oval{width:26px;height:18px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-family:var(--f-mono);font-size:12px}
+.bolha .oval{width:22px;height:22px;flex-shrink:0;line-height:1;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-family:var(--f-mono);font-size:12px}
 .bolha.c.marcada{border-color:var(--certo);color:var(--certo)}
 .bolha.e.marcada{border-color:var(--errado);color:var(--errado)}
 .bolha.b{flex:0 0 auto;padding-inline:16px;border-style:dashed;color:var(--ink-2);border-color:var(--ink-3)}
@@ -307,7 +307,7 @@ details.apoio-det[open] summary{margin-bottom:8px}
 .alternativas{display:flex;flex-direction:column;gap:8px}
 .alt{appearance:none;display:flex;align-items:flex-start;gap:12px;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;font-family:var(--f-titulo);font-size:1rem;line-height:1.5;color:var(--ink)}
 button.alt{cursor:pointer;transition:border-color .15s}
-.alt .oval{flex:0 0 auto;width:26px;height:18px;margin-top:3px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-family:var(--f-mono);font-size:12px;font-weight:700}
+.alt .oval{flex:0 0 auto;width:22px;height:22px;margin-top:2px;line-height:1;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-family:var(--f-mono);font-size:12px;font-weight:700}
 .alt.marcada{border-color:var(--accent)}
 .alt.marcada .oval{background:var(--accent);border-color:var(--accent)}
 .alt.marcada .oval span{color:var(--surface)}
@@ -1147,6 +1147,9 @@ h1,h2,h3{letter-spacing:-.015em}
 .dose .dose-sub{font-size:.92rem;color:rgba(255,255,255,.9);line-height:1.45}
 .dose .dose-alt{font-size:.9rem;opacity:.95}
 .dose .linha-btns{margin-top:2px}
+.dose .dose-extra{align-self:stretch;display:flex;flex-direction:column;gap:6px;margin-top:6px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.14)}
+.dose .dose-extra .rotulo{color:rgba(255,255,255,.85)}
+.dose .dose-extra b{font-size:1rem;line-height:1.35}
 .cartao.carta{background:var(--gold-bg);border-color:transparent;gap:8px}
 .cartao.carta .rotulo{color:var(--gold);font-family:var(--f-corpo);font-weight:700}
 .cartao.carta ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;line-height:1.5}

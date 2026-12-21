@@ -235,7 +235,8 @@ const MANUTENCAO_DIA = 10;
 const LEITURA_MAX = 25;
 // Intercalação: matérias básicas, treinadas todo dia, e blocos já estudados no cronograma, misturados na mesma sessão
 const BLOCOS_BASICOS = ['portugues', 'ingles', 'constitucional', 'administrativo', 'lai', 'etica-improbidade', 'lei-9784'];
-const MIN_DIA_ATIVO = 10;
+// Dia que conta para a sequência: 5 itens (o mínimo da noite do mentor), com card valendo meio item
+const MIN_DIA_ATIVO = 5;
 // O histórico das questões vai em quatro documentos (itens0 a itens3): cada documento da conta aceita até 256 KiB, e um
 // documento só estouraria por volta de 7 mil questões respondidas. No resto do app, "itens" continua sendo um nome só.
 const PARTES_ITENS = ['itens0', 'itens1', 'itens2', 'itens3'];

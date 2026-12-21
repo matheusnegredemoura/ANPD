@@ -182,7 +182,7 @@ function anunciarVeredito(v) {
 }
 function renderTira() {
   const atual = sessao.ids[sessao.i];
-  return '<div class="tira" role="group" aria-label="Folha de respostas">' + sessao.ids.map((id, k) => {
+  return '<div class="tira' + (sessao.ids.length > 30 ? ' muitos' : '') + '" role="group" aria-label="Folha de respostas">' + sessao.ids.map((id, k) => {
     const r = sessao.resp[id];
     let cls = '';
     if (sessao.modo === 'simulado') cls = r ? (r === BRANCO ? 'B' : 'R') : '';
@@ -370,12 +370,16 @@ function textoCard(nota, n, revelado) {
 const NUM_PAL = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, quatorze: 14, catorze: 14, quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19, vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, sessenta: 60, setenta: 70, oitenta: 80, noventa: 90, cem: 100, cento: 100, duzentos: 200, trezentos: 300, quatrocentos: 400, quinhentos: 500, mil: 1000 };
 const RE_DADO_CARD = /\d|\b(dois|duas|tr[eê]s|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|quatorze|catorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|duzentos|trezentos|quinhentos|mil|metade|dobro|triplo|ter[cç]os?)\b/i;
 function numerosDe(t) {
-  const out = new Set(), w = semAcento(t).replace(/(\d)\.(\d{3})/g, '$1$2').match(/\d+(?:,\d+)?|[a-z]+/g) || [];
+  // Tira todos os pontos de milhar (50.000.000 vira 50000000; uma passada só deixava 50000.000)
+  let limpo = semAcento(t), ant;
+  do { ant = limpo; limpo = limpo.replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2'); } while (limpo !== ant);
+  const out = new Set(), w = limpo.match(/\d+(?:,\d+)?|[a-z]+/g) || [];
   let acc = null;
   const fecha = () => { if (acc != null) { out.add(acc); acc = null; } };
   for (const x of w) {
     if (/^\d/.test(x)) { fecha(); out.add(Number(x.replace(',', '.'))); }
     else if (x === 'e' && acc != null) continue;
+    else if (x === 'milhao' || x === 'milhoes') { if (acc == null) { const ult = [...out].pop(); if (ult != null) { out.delete(ult); out.add(ult * 1e6); } } else { out.add(acc * 1e6); acc = null; } }
     else if (x in NUM_PAL) acc = NUM_PAL[x] === 1000 ? (acc || 1) * 1000 : (acc || 0) + NUM_PAL[x];
     else fecha();
   }
