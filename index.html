@@ -4109,7 +4109,7 @@ function roteiroHoje() {
   // Questões do tema / pré-teste (~15 min)
   let qTemaFeita = false;
   let qTemaBtns = '';
-  let qTemaTxt = '', qTemaGo = null, qTemaMin = 15;
+  let qTemaTxt = '', qTemaGo = null, qTemaMin = 15, qTemaSub = '';
   if (dia) {
     qTemaFeita = !!S.perfil.feitos[dia.data];
     const nDia = nItensDoDia(dia);
@@ -4123,16 +4123,21 @@ function roteiroHoje() {
   } else {
     qTemaFeita = !!S.perfil.feitos['r:' + hojeISO()];
     const n = nPreTeste();
-    qTemaTxt = 'Sem sessão programada hoje: ' + n + ' questões para medir o nível nos blocos centrais.';
-    qTemaGo = { acao: 'treino-rapido', dados: { n: String(n), pre: '1' } };
+    // Dia sem sessão do plano (o domingo): quem já tem histórico treina a disciplina que mais tira pontos da nota; o
+    // pré-teste geral fica para quem ainda não tem medida
+    const pr = prontidao(), lw = pr.linhas.filter((l) => l.p != null && l.perde >= 1).sort((a, b) => b.perde - a.perde)[0], pd = lw ? lw.d : null;
+    qTemaTxt = pd ? 'Sem sessão do plano hoje: ' + n + ' questões de ' + nomeFoco(pd) + ', a disciplina que mais tira pontos da sua nota (cerca de ' + Math.round(lw.perde) + ' dos ' + PONTOS_DISC[pd] + ').'
+      : 'Sem sessão programada hoje: ' + n + ' questões para medir o nível nos blocos centrais.';
+    qTemaSub = pd ? nomeFoco(pd) + ' · a que mais tira pontos' : 'Blocos centrais';
+    qTemaGo = { acao: 'treino-rapido', dados: Object.assign({ n: String(n), pre: '1' }, pd ? { d: pd } : {}) };
     qTemaMin = minItens(n);
-    qTemaBtns = '<button class="btn pequeno primario" data-acao="treino-rapido" data-n="' + n + '" data-pre="1">Treino rápido (' + n + ' itens)</button>';
+    qTemaBtns = '<button class="btn pequeno primario" data-acao="treino-rapido" data-n="' + n + '" data-pre="1"' + (pd ? ' data-d="' + esc(pd) + '"' : '') + '>' + (pd ? esc(nomeFoco(pd)) + ' · ' + n + ' itens' : 'Treino rápido (' + n + ' itens)') + '</button>';
   }
   passos.push({
     titulo: 'Questões do tema (~15 min)',
     feito: qTemaFeita,
     // O assunto concreto à vista nos passos fechados (antes, só o "O que é" recolhido dizia de que tema eram as questões)
-    sub: dia ? (dia.modo === 'simulado' ? 'Simulado do dia' : (dia.blocos || []).map(nomeBloco).join(' · ')) : 'Blocos centrais',
+    sub: dia ? (dia.modo === 'simulado' ? 'Simulado do dia' : (dia.blocos || []).map(nomeBloco).join(' · ')) : qTemaSub,
     go: qTemaGo, min: qTemaMin,
     texto: qTemaTxt,
     botoes: qTemaBtns,
@@ -4203,6 +4208,7 @@ function roteiroHoje() {
     titulo: 'Treino intercalado (~' + Math.round(nInt) + ' min)',
     feito: intFeita,
     go: { acao: 'intercaladas' }, min: minItens(nInt),
+    sub: maiores.join(' · '),
     texto: nInt + ' itens para a sua prática chegar ao peso de cada matéria na prova' + (maiores.length ? ': ' + maiores.join(', ') : '') + (rf ? '; reforço em ' + DI.get(rf.d).nome + ' (' + Math.round(rf.ac * 100) + '% de acerto, a mais baixa entre as matérias pesadas)' : '') + '.',
     botoes: '<button class="btn pequeno' + (qTemaFeita && leiFeita && !intFeita ? ' primario' : '') + '" data-acao="intercaladas">' + esc(rotuloPausa(chaveInt, 'Treinar itens intercalados')) + '</button>',
     extra: botaoRecomecar(chaveInt)
@@ -8750,7 +8756,12 @@ async function executar(a, alvo) {
     case 'equipar': { const it = IR.get(alvo.dataset.item); if (it && rpg().inv[it.id]) { rpg().eq[it.slot] = it.id; Store.salvar('perfil'); renderMais(); } break; }
     case 'iniciar-revisao': iniciarSessao({ modo: 'revisao', n: REV_SESSAO, chave: 'rev' }); break;
     case 'intercaladas': if (retomarPausa('i:' + hojeISO())) break; iniciarSessao({ modo: 'treino', intercalado: true, n: nIntercaladas(), titulo: 'Questões intercaladas', dia: 'i:' + hojeISO() }); break;
-    case 'treino-rapido': iniciarSessao({ modo: 'treino', n: Number(alvo.dataset.n) || 20, blocos: [], filtro: 'mistas', chave: 'rapido', dia: alvo.dataset.pre ? 'r:' + hojeISO() : undefined }); break;
+    case 'treino-rapido': {
+      // Com data-d (o dia sem plano de quem já tem histórico), só os blocos da disciplina, sem os dominados
+      const dd = alvo.dataset.d, bs = dd ? BLOCOS.filter((b) => b.disciplina === dd && !blocoDominado(b.id) && (POR_BLOCO.get(b.id) || []).length).map((b) => b.id) : [];
+      iniciarSessao({ modo: 'treino', n: Number(alvo.dataset.n) || 20, blocos: bs, filtro: 'mistas', titulo: dd && bs.length ? 'Treino · ' + nomeFoco(dd) : undefined, chave: dd ? 'rapido:' + dd : 'rapido', dia: alvo.dataset.pre ? 'r:' + hojeISO() : undefined });
+      break;
+    }
     case 'abrir-modo': UI.modo = alvo.dataset.modo; if (UI.modo === 'simulado') UI.prova = 'prova'; ir('questoes'); break;
     case 'relampago': iniciarSessao({ modo: 'relampago', blocos: (alvo.dataset.blocos || '').split(',').filter(Boolean) }); break;
     case 'set-modo': UI.modo = alvo.dataset.modo; salvarUI(); renderQuestoes(); break;
