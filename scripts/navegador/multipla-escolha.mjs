@@ -36,7 +36,7 @@ await passo('simulado de itens reais: nota não desconta erro de letra', async (
   await p.click('.aba[data-vista="questoes"]');
   await p.click('[data-acao="reais"][data-modo="simulado"]');
   await p.waitForSelector('#sessao:not([hidden])');
-  const total = await p.locator('.tira button').count();
+  const total = await p.locator('.tira i').count();
   for (let i = 0; i < total; i++) {
     await p.keyboard.press((await p.locator('button.alt').count()) ? 'e' : 'c');
     await p.waitForTimeout(5);
@@ -59,7 +59,7 @@ await passo('AGEPAR 2026: caderno próprio no simulado e gabarito preliminar avi
   if (!(n >= 50)) throw new Error('botão da AGEPAR sem os itens: ' + rotulo);
   await botao.click();
   await p.waitForSelector('#sessao:not([hidden])');
-  if ((await p.locator('.tira button').count()) !== n) throw new Error('sessão não tem os ' + n + ' itens');
+  if ((await p.locator('.tira i').count()) !== n) throw new Error('sessão não tem os ' + n + ' itens');
   if ((await p.locator('button.alt').count()) < 5) throw new Error('primeiro item sem as cinco alternativas');
   if (!/AGEPAR 2026/.test(await p.textContent('#sessao'))) throw new Error('título da sessão sem AGEPAR 2026');
   await sairDaSessao(p);

@@ -241,8 +241,25 @@ function renderTira() {
     else if (r) cls = r === QI.get(id).g ? 'C' : 'E';
     if (id === atual) cls += ' atual';
     const i = '<i class="' + cls.trim() + '"></i>';
-    return sessao.modo === 'simulado' ? '<button data-acao="ir-item" data-i="' + k + '" aria-label="Item ' + (k + 1) + ': ' + (r ? (r === BRANCO ? 'em branco' : 'marcado') : 'sem resposta') + '"' + (id === atual ? ' aria-current="step"' : '') + '>' + i + '</button>' : i;
-  }).join('') + '</div>';
+    return i;
+  }).join('') + '</div>' +
+    // Simulado (12/2026): a tira é só a barra de progresso; a navegação vai para a folha com a grade dos itens
+    (sessao.modo === 'simulado' ? '<button class="btn pequeno grade-btn" data-acao="grade-itens">Itens · ' + Object.keys(sessao.resp).length + ' de ' + sessao.ids.length + ' marcados</button>' : '');
+}
+// Folha com a grade numerada do simulado: cada item com o estado (sem resposta, marcado, em branco, com dúvida) e o
+// atual em destaque; tocar leva ao item e fecha a folha
+function folhaGradeItens() {
+  if (!sessao) return;
+  const atual = sessao.i, n = sessao.ids.length, marc = Object.keys(sessao.resp).length;
+  const brancos = sessao.ids.filter((id) => sessao.resp[id] === BRANCO).length;
+  const cel = sessao.ids.map((id, k) => {
+    const r = sessao.resp[id], est = r ? (r === BRANCO ? 'branco' : 'marcado') : 'vazio';
+    const nome = { vazio: 'sem resposta', marcado: 'marcado', branco: 'em branco' }[est] + (sessao.duv[id] ? ', com dúvida' : '');
+    return '<button class="gi ' + est + (k === atual ? ' atual' : '') + (sessao.duv[id] ? ' duv' : '') + '" data-acao="ir-item" data-i="' + k + '" aria-label="Item ' + (k + 1) + ': ' + nome + '"' + (k === atual ? ' aria-current="step"' : '') + '>' + (k + 1) + '</button>';
+  }).join('');
+  abrirFolha(cabFolha('Simulado', pl(marc, 'item marcado', 'itens marcados') + ' de ' + n) +
+    '<p class="pequeno mudo legenda-grade"><span class="gi-leg marcado"></span>marcado · <span class="gi-leg branco"></span>em branco (' + brancos + ') · <span class="gi-leg vazio"></span>sem resposta (' + (n - marc) + ')</p>' +
+    '<div class="grade-itens">' + cel + '</div>', 'Itens do simulado');
 }
 // No simulado, quanto já foi respondido em cada parte da prova (o em branco marcado conta como resposta). Nada de nota:
 // o gabarito só aparece no fim

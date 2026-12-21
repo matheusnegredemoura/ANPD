@@ -139,7 +139,8 @@ async function executar(a, alvo) {
     case 'som': UI.som = !UI.som; salvarUI(); tocar('acerto'); renderSessao(); break;
     case 'foco': UI.foco = !UI.foco; salvarUI(); renderSessao(); break;
     case 'anterior': if (sessao && sessao.i > 0) { sessao.i--; renderSessao(); } break;
-    case 'ir-item': if (sessao) { sessao.i = Number(alvo.dataset.i); renderSessao(); } break;
+    case 'ir-item': if (sessao) { sessao.i = Number(alvo.dataset.i); if (alvo.closest('#folha')) fecharFolha(); renderSessao(); } break;
+    case 'grade-itens': folhaGradeItens(); break;
     case 'entregar': if (sessao) { sessao.confirmar = 'entregar'; renderSessao(); document.getElementById('sessao').scrollTop = 0; } break;
     case 'confirmar-entrega': if (sessao) { sessao.confirmar = null; finalizar(); } break;
     case 'cancelar-conf': if (sessao) { sessao.confirmar = null; renderSessao(); } break;
