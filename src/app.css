@@ -1409,3 +1409,8 @@ details.grupo-q .g-dom span{white-space:nowrap}
 .pesquisar-box{border:0;background:var(--surface-2);border-radius:var(--r-md,12px);padding:12px 14px}
 .chip.termo-chip{border-style:solid;border-color:var(--line);background:var(--surface)}
 .fria-aviso{border:0;background:var(--surface-2);border-radius:var(--r-md,12px);padding:10px 14px}
+
+/* ===== Página 6 · Mais e sub-telas ===== */
+/* Título grande em toda sub-tela: o primeiro título do conteúdo, logo depois do "← Mais", ganha o tamanho do cabeçalho das abas */
+#vista-mais>.voltar+.cab-sub{margin-top:6px}
+#vista-mais>.voltar+.prosa>h2:first-child,#vista-mais>.voltar+.secao>.secao-cab:first-child>h2,#vista-mais>.voltar+h2,#vista-mais>.voltar+.secao-cab>h2{font-size:clamp(1.7rem,5.5vw,2.1rem);font-weight:700;letter-spacing:-.03em;line-height:1.12}

@@ -39,8 +39,8 @@ function menuMais() {
   ].filter(Boolean);
   const ferr = [
     ['trilha', 'tint-accent', 'Trilhas do zero', TRILHAS.length + ' matérias por subtema, para quem começa: pré-teste, aula, prática e domínio'],
-    ['metodo', 'tint-accent', 'Método do Mentor (6 Degraus)', 'Ciclo semanal, degraus de foco, métricas semanais e checklist'],
-    ['edital', 'tint-accent', 'Edital Projetado e Verticalizado', '10 disciplinas, 38 tópicos com prioridades A/B/C e treino direto'],
+    ['metodo', 'tint-accent', 'Método de estudo', 'O ciclo da semana, os seis degraus de prioridade, as métricas e o checklist'],
+    ['edital', 'tint-accent', 'Edital verticalizado', '10 disciplinas e 38 tópicos, com prioridade alta, média ou baixa e treino direto'],
     ['!vespera', 'tint-gold', 'Folha de véspera', 'Os itens que você errou e ainda não acertou depois, por disciplina, para reler antes da prova'],
     ['cebraspe', 'tint-indigo', 'Como o Cebraspe cobra', 'A prova, o padrão por disciplina, itens reais e discursiva'],
     ['discursiva', 'tint-indigo', 'Treino de discursiva', TEMAS_DISC.length + ' temas com quesitos no padrão Cebraspe, contador de linhas e nota estimada'],
@@ -63,8 +63,10 @@ function renderMais() {
   let html;
   // Folha da discursiva aberta: uma coluna só, para a pauta ter a largura da linha da folha da banca
   el.classList.toggle('com-folha', sub === 'discursiva' && !!UI.discTema);
-  if (sub === 'progresso') html = voltarMais() + renderProgresso();
-  else if (sub === 'plano') html = voltarMais() + renderPlano();
+  // Toda sub-tela abre com o título grande (auditoria 12/2026): as que não tinham título ganham um aqui
+  const titulo = (t) => '<div class="cab-grande cab-sub"><h1>' + t + '</h1></div>';
+  if (sub === 'progresso') html = voltarMais() + titulo('Progresso e prontidão') + renderProgresso();
+  else if (sub === 'plano') html = voltarMais() + titulo('Plano e cronograma') + renderPlano();
   else if (sub === 'pesquisar') html = voltarMais() + renderPesquisar();
   else if (sub === 'glossario') html = voltarMais() + renderGlossario();
   else if (sub === 'metodo') html = voltarMais() + renderMetodo();
@@ -75,7 +77,7 @@ function renderMais() {
   else if (sub === 'contestacoes') html = voltarMais() + renderContestacoes();
   else if (sub === 'trilha') html = (UI.subtema ? '' : voltarMais()) + renderTrilhas();
   else if (sub === 'ajustes') html = voltarMais() + renderAjustes();
-  else if (sub === 'personagem') html = voltarMais() + renderPersonagem();
+  else if (sub === 'personagem') html = voltarMais() + titulo('Personagem') + renderPersonagem();
   else html = menuMais();
   el.innerHTML = comNumeros(html);
 }
@@ -177,7 +179,7 @@ function cartaoProntidao() {
     '<div class="dom-linha"><span class="nome">Itens reais de prova · ' + pl(real.n, 'primeira resposta', 'primeiras respostas') + '</span>' + barra(real.n ? real.c / real.n : 0) + '<span class="val">' + taxa(real) + '</span></div>' +
     '<div class="dom-linha"><span class="nome">Itens escritos para o banco · ' + pl(banco.n, 'primeira resposta', 'primeiras respostas') + '</span>' + barra(banco.n ? banco.c / banco.n : 0) + '<span class="val">' + taxa(banco) + '</span></div></div>';
   if (pr.nota != null && pr.cobre >= 0.5) {
-    html += '<div class="nota-final"><span class="grande">' + Math.round(pr.nota) + '</span><span class="mudo">de ' + PONTOS_PROVA + ' pontos líquidos, se marcasse a prova inteira hoje' + (pr.faixa ? '; com 95% de confiança, entre ' + pr.faixa[0] + ' e ' + pr.faixa[1] + '. A faixa estreita conforme você responde itens reais' : '') + (pr.cobre < 0.99 ? '. Só ' + Math.round(pr.cobre * 100) + '% da nota tem medida própria; o resto entra com um acerto-base de ' + Math.round(PRONT_BASE * 100) + '%' : '') + (pr.linhas.some((l) => l.p != null && l.conf < 1) ? '. Disciplina pouco vista (menos de ' + Math.round(PRONT_COBRE * 100) + '% do banco ou de ' + PRONT_RESP + ' respostas) conta com um acerto mais perto desse acerto-base, e a faixa alarga' : '') + (pr.semReais ? '. ' + pl(pr.semReais, 'disciplina é estimada', 'disciplinas são estimadas') + ' pelo banco, por ter menos de 10 itens reais respondidos' : '') + '.</span></div>';
+    html += '<div class="nota-final"><span class="grande">' + Math.round(pr.nota) + '</span><span class="mudo">de ' + PONTOS_PROVA + ' pontos, se marcasse a prova inteira hoje' + (pr.faixa ? '; com 95% de confiança, entre ' + pr.faixa[0] + ' e ' + pr.faixa[1] + '. A faixa estreita conforme você responde itens reais' : '') + (pr.cobre < 0.99 ? '. Só ' + Math.round(pr.cobre * 100) + '% da nota tem medida própria; o resto entra com um acerto-base de ' + Math.round(PRONT_BASE * 100) + '%' : '') + (pr.linhas.some((l) => l.p != null && l.conf < 1) ? '. Disciplina pouco vista (menos de ' + Math.round(PRONT_COBRE * 100) + '% do banco ou de ' + PRONT_RESP + ' respostas) conta com um acerto mais perto desse acerto-base, e a faixa alarga' : '') + (pr.semReais ? '. ' + pl(pr.semReais, 'disciplina é estimada', 'disciplinas são estimadas') + ' pelo banco, por ter menos de 10 itens reais respondidos' : '') + '.</span></div>';
   }
   const pior = pr.cobre >= 0.5 ? frasePior(pr) : '';
   if (pior) html += '<p class="pront-pior">' + esc(pior) + '.</p>';
@@ -219,7 +221,7 @@ function cartaoCausasErro() {
 function renderProgresso() {
   const t = totais(), seq = sequencia();
   // Nível e XP ficam na Jornada (Hoje) e na ficha do personagem
-  let html = '<div class="estat"><div><b>' + fmtNum(t.r) + '</b><span>itens respondidos</span></div><div><b>' + pct(t.c, t.r) + '%</b><span>de acerto</span></div><div><b>' + fmtNum(t.c - t.e) + '</b><span>nota líquida acumulada</span></div>' +
+  let html = '<div class="estat"><div><b>' + fmtNum(t.r) + '</b><span>itens respondidos</span></div><div><b>' + pct(t.c, t.r) + '%</b><span>de acerto</span></div><div><b>' + fmtNum(t.c - t.e) + '</b><span>nota Cebraspe acumulada</span></div>' +
     '<div><b>' + fmtNum(t.k) + '</b><span>cards revisados</span></div><div><b>' + seq + '</b><span>dias seguidos</span></div><div><b>' + (S.perfil.melhorSeq || 0) + '</b><span>melhor sequência</span></div></div>';
   html += cartaoProntidao() + cartaoCausasErro() + cartaoMistura();
   html += cartaoTempoHistorico();
@@ -367,7 +369,7 @@ function renderPesquisar() {
     '<div class="chips"><button class="chip" data-acao="filtro-pesq" data-f="pendentes" aria-pressed="' + (UI.filtroPesq !== 'feitos') + '">Pendentes</button><button class="chip" data-acao="filtro-pesq" data-f="feitos" aria-pressed="' + (UI.filtroPesq === 'feitos') + '">Entendidos</button></div>';
   html += '<div class="lista-pesq">' + (vis.length ? vis.map((x) => {
     const g = glossDe(x.t);
-    return '<div class="pesq-linha' + (x.s ? ' feito' : '') + '"><input type="checkbox" data-acao="pesq-feito" data-k="' + esc(x.k) + '"' + (x.s ? ' checked' : '') + ' aria-label="Marcar como entendido"><div class="tx"><b>' + esc(x.t) + '</b><small>' + esc(x.o || '') + ' · ' + esc(fmtData(x.d, { day: '2-digit', month: '2-digit' })) + '</small>' +
+    return '<div class="pesq-linha' + (x.s ? ' feito' : '') + '"><input type="checkbox" data-acao="pesq-feito" data-k="' + esc(x.k) + '"' + (x.s ? ' checked' : '') + ' aria-label="Marcar como entendido"><div class="tx"><b>' + esc(x.t) + '</b><small>' + esc(/^erro em /.test(x.o || '') ? 'de um item que você errou' : x.o || '') + ' · ' + esc(fmtData(x.d, { day: '2-digit', month: '2-digit' })) + '</small>' +
       (g ? '<button class="linkish pequeno" data-acao="termo" data-t="' + g.i + '">Ver definição</button>' : '') + '</div><button class="btn pequeno" data-acao="investigar" data-t="' + esc(x.t) + '" data-o="' + esc(x.o || '') + '">Investigar</button></div>';
   }).join('') : '<p class="vazio-msg">' + (UI.filtroPesq === 'feitos' ? 'Nada marcado como entendido ainda.' : 'Lista vazia. Os temas sugeridos abaixo e os termos das questões erradas aparecem aqui.') + '</p>') + '</div>' +
     (corta ? '<button class="linkish pequeno" data-acao="pesq-todos">Mostrar os outros ' + (todos.length - PESQ_VISIVEIS) + ' pendentes</button>' : '');
@@ -462,9 +464,9 @@ function cartaoTaticoMentorando(forcar = false) {
 
   let html = '<div class="cartao destaque termometro-card" style="border-left:4px solid var(--accent);margin-bottom:14px">' +
     '<div class="secao-cab"><div style="display:flex;align-items:center;gap:8px">' +
-    '<span class="selo p1" style="font-weight:700">Balanço Semanal do Mentorando</span>' +
+    '<span class="selo" style="font-weight:700">Balanço da semana</span>' +
     '<span class="mono pequeno mudo">' + esc(fmtData(ms.semIni, { day: '2-digit', month: '2-digit' })) + ' a ' + esc(fmtData(hojeISO(), { day: '2-digit', month: '2-digit' })) + '</span>' +
-    '</div><button class="linkish pequeno" data-acao="mais" data-sub="metodo">Método 6 Degraus ›</button></div>' +
+    '</div><button class="linkish pequeno" data-acao="mais" data-sub="metodo">Método de estudo ›</button></div>' +
     '<div class="estat" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0 12px">' +
     '<div style="padding:8px 10px;background:var(--surface);border-radius:var(--r)">' +
       '<b class="mono" style="font-size:1.15rem">' + ms.r + ' <span class="pequeno mudo" style="font-size:.75rem">/ ' + ms.metaQuestoes + '</span></b>' +
@@ -473,7 +475,7 @@ function cartaoTaticoMentorando(forcar = false) {
     '</div>' +
     '<div style="padding:8px 10px;background:var(--surface);border-radius:var(--r)">' +
       '<b class="mono" style="font-size:1.15rem;color:' + liqCor + '">' + liqPct + '</b>' +
-      '<span style="font-size:.76rem">líquido Cebraspe (meta ≥ +60%)</span>' +
+      '<span style="font-size:.76rem">nota Cebraspe (meta: 60%)</span>' +
     '</div>' +
     '<div style="padding:8px 10px;background:var(--surface);border-radius:var(--r)">' +
       '<b class="mono" style="font-size:1.15rem">' + ms.degrauAtual + 'º <span class="pequeno mudo" style="font-size:.75rem">/ 6</span></b>' +
@@ -513,11 +515,11 @@ function metricasDegrau(degNum) {
 function cartaoFaseANPD() {
   const c = cadState();
   const f = c.fase || 'f2';
-  let html = '<div class="cartao anpd-banner-fase"><div class="secao-cab"><h2>Etapa e ciclo do método do mentor</h2>' +
+  let html = '<div class="cartao anpd-banner-fase"><div class="secao-cab"><h2>Em que etapa você está</h2>' +
     '<div class="chips"><button class="linkish pequeno" data-acao="mais" data-sub="raiox">Ver Raio-X</button>' +
-    '<button class="linkish pequeno" data-acao="mais" data-sub="edital">Ver Edital Verticalizado</button></div></div>' +
+    '<button class="linkish pequeno" data-acao="mais" data-sub="edital">Ver o edital verticalizado</button></div></div>' +
     '<div class="chips" role="group" aria-label="Etapa do método">' +
-    [['f1', 'Etapa 1 · Base ANPD + Tronco TCU'], ['f2', 'Etapa 2 · Ciclo e 6 Degraus'], ['f3', 'Etapa 3 · Reta final pós-edital']].map(([id, rot]) => '<button class="chip" data-acao="anpd-set-fase" data-fase="' + id + '" aria-pressed="' + (f === id) + '">' + rot + '</button>').join('') +
+    [['f1', 'Etapa 1 · Base ANPD + Tronco TCU'], ['f2', 'Etapa 2 · Ciclo e degraus'], ['f3', 'Etapa 3 · Reta final pós-edital']].map(([id, rot]) => '<button class="chip" data-acao="anpd-set-fase" data-fase="' + id + '" aria-pressed="' + (f === id) + '">' + rot + '</button>').join('') +
     '</div>';
   if (f === 'f1') {
     html += '<p class="pequeno mudo">Pré-edital, construção de base: o seu plano tem <b>{horasPre} por semana</b> (1 h nos dias úteis e um bloco longo no sábado), e é ele que o roteiro do dia segue; o mentor sugere 18 a 25 h para quem tem esse tempo. As horas se dividem entre o Núcleo Duro da ANPD (LGPD, Resoluções, ECA Digital e Regulação) e o <b>Tronco Comum</b> com o TCU (Constitucional, Administrativo, Gestão, Economia e Português).</p>';
@@ -538,8 +540,8 @@ function renderMetodo() {
   const c = cadState();
   const semKey = semanaAtual();
   const chk = (c.checkSem && c.checkSem[semKey]) || {};
-  let html = '<div class="prosa"><h2>Método do Mentor · Especialista em Regulação ANPD</h2>' +
-    '<p>Roteiro operacional de estudo focado na carreira de regulação da ANPD: 6 métricas semanais quantitativas, subida sequencial pelos 6 Degraus de Prioridade, ciclo de 25 horas e checklist semanal de controle.</p></div>';
+  let html = '<div class="prosa"><h2>Método de estudo</h2>' +
+    '<p>Como o painel organiza a sua semana: seis métricas para acompanhar, seis degraus de prioridade (um de cada vez), um ciclo de 25 horas e um checklist de fim de semana.</p></div>';
   html += cartaoFaseANPD();
   html += cartaoTaticoMentorando(true);
 
@@ -548,7 +550,7 @@ function renderMetodo() {
     mt.metricasSemanais.map((m) => '<tr><td><b>' + esc(m.metrica) + '</b></td><td class="pequeno">' + esc(m.como) + '</td><td><b>' + esc(m.meta) + '</b></td></tr>').join('') +
     '</tbody></table></div></div>';
 
-  html += '<div class="cartao"><div class="secao-cab"><h2>2. Os 6 Degraus de Prioridade (Subida em Sequência)</h2><span class="selo p1">Nota líquida ≥ +0,60</span></div>' +
+  html += '<div class="cartao"><div class="secao-cab"><h2>2. Os seis degraus de prioridade, um de cada vez</h2><span class="selo p1">Avança com nota 0,60 ou mais</span></div>' +
     '<p class="pequeno mudo">Não estude as 10 disciplinas ao mesmo tempo sem critério. Suba um degrau de foco por vez; ao atingir a meta de saída, a disciplina entra em modo de manutenção no ciclo semanal (questões intercaladas + revisão espaçada).</p>' +
     mt.degrausFoco.map((d) => {
       const md = metricasDegrau(d.ordem);
@@ -558,7 +560,7 @@ function renderMetodo() {
       return '<div class="anpd-degrau' + (ativo ? ' ativo' : '') + (md.pronto ? ' ok' : '') + '">' +
         '<div class="secao-cab"><b>' + d.ordem + 'º degrau · ' + esc(d.bloco) + '</b><span class="mono pequeno">' + (md.pronto ? '✓ Meta atingida' : Math.round(md.dom * 100) + '% domínio · ' + md.resp + ' itens vistos') + '</span></div>' +
         '<p class="pequeno" style="margin:4px 0">' + esc(d.motivo) + '</p>' +
-        '<p class="pequeno mudo">Critério para avançar: <b>' + esc(d.saida) + '</b> · Nota líquida atual: <b>' + (md.totalRespostas ? (md.liq >= 0 ? '+' : '') + md.liq.toFixed(2).replace('.', ',') : '—') + '</b></p>' +
+        '<p class="pequeno mudo">Critério para avançar: <b>' + esc(d.saida) + '</b> · Nota atual: <b>' + (md.totalRespostas ? (md.liq >= 0 ? '+' : '') + md.liq.toFixed(2).replace('.', ',') : '—') + '</b></p>' +
         '<div class="linha-btns"><button class="btn pequeno' + (ativo ? ' primario' : '') + '" data-acao="anpd-treino-rapido" data-blocos="' + esc(blocosDeg.join(',')) + '" data-tit="Degrau ' + d.ordem + ' · ' + esc(d.bloco) + '">' + esc(rotuloPausa('deg:' + blocosDeg.join(','), 'Treinar 20 itens deste degrau')) + '</button>' +
         (ativo ? '<span class="selo ok">Degrau ativo no ciclo</span>' : '<button class="btn pequeno" data-acao="anpd-set-degrau" data-deg="' + d.ordem + '">Definir como degrau ativo</button>') +
         '</div></div>';
@@ -671,8 +673,8 @@ function renderEditalANPD() {
   const ed = (D.mentor && D.mentor.edital) || {};
   const fPrio = UI.edPrio || 'todas';
   const busca = semAcento((UI.edBusca || '').trim());
-  let html = '<div class="prosa"><h2>Edital Projetado e Conteúdo Programático — ANPD</h2>' +
-    '<p>Estrutura projetada para Especialista em Regulação com base na Lei 15.352/2026, Decreto 12.881/2026 e no padrão das agências federais no Cebraspe (Anatel, ANAC e BACEN). Clique em <b>Treinar</b> em qualquer tópico para abrir uma bateria direta com questões do bloco.</p></div>';
+  let html = '<div class="prosa"><h2>Edital verticalizado (projeção)</h2>' +
+    '<p>Estrutura projetada para Especialista em Regulação com base na Lei 15.352/2026, Decreto 12.881/2026 e no padrão das agências federais no Cebraspe (Anatel, ANAC e BACEN). Toque em <b>Treinar</b> em qualquer tópico para abrir uma bateria direta com questões do bloco.</p></div>';
 
   if (ed.pesosProjetados && ed.pesosProjetados.length) {
     html += '<div class="cartao"><div class="secao-cab"><h2>Pesos projetados das 10 disciplinas</h2><span class="selo mono">Básicos vs. Específicos</span></div>' +
@@ -683,7 +685,7 @@ function renderEditalANPD() {
 
   const topicos = ed.topicos || [];
   html += '<div class="cartao"><div class="campo"><span class="rot">Filtrar por prioridade</span><div class="chips">' +
-    [['todas', 'Todas (' + topicos.length + ')'], ...['A', 'B', 'C'].map((v) => [v, 'Prioridade ' + v + ' (' + topicos.filter((t) => t.prio === v).length + ')'])].map(([v, t]) => '<button class="chip" data-acao="ed-prio" data-v="' + v + '" aria-pressed="' + (fPrio === v) + '">' + t + '</button>').join('') +
+    [['todas', 'Todas (' + topicos.length + ')'], ...['A', 'B', 'C'].map((v) => [v, ({ A: 'Prioridade alta', B: 'Prioridade média', C: 'Prioridade baixa' })[v] + ' (' + topicos.filter((t) => t.prio === v).length + ')'])].map(([v, t]) => '<button class="chip" data-acao="ed-prio" data-v="' + v + '" aria-pressed="' + (fPrio === v) + '">' + t + '</button>').join('') +
     '</div></div>' +
     '<input class="busca" aria-keyshortcuts="/" id="busca-edital" type="search" placeholder="Filtrar tópico, norma ou conceito" title="Ex.: legítimo interesse, encarregado, AIR, NIST, DPO" value="' + esc(UI.edBusca || '') + '"></div>';
 
@@ -699,7 +701,7 @@ function renderEditalANPD() {
     html += '<div class="cartao"><div class="secao-cab"><h2>' + esc(matNome) + '</h2><span class="selo mono">' + esc(info.grupo) + ' · ' + pl(info.topicos.length, 'tópico', 'tópicos') + '</span></div><div>' +
       info.topicos.map((t) => {
         const nQ = (POR_BLOCO.get(t.bloco) || []).length;
-        return '<div class="anpd-topico-linha"><div><div><span class="selo ' + (t.prio === 'A' ? 'p1' : t.prio === 'B' ? 'p2' : '') + '">Prio ' + esc(t.prio) + '</span> ' +
+        return '<div class="anpd-topico-linha"><div><div><span class="selo ' + (t.prio === 'A' ? 'p1' : t.prio === 'B' ? 'p2' : '') + '">' + ({ A: 'Prioridade alta', B: 'Prioridade média', C: 'Prioridade baixa' })[t.prio] + '</span> ' +
           '<span class="anpd-tag-hist">' + esc(t.hist || 'Core') + '</span> ' +
           '<b>' + esc(t.topico) + '</b></div>' +
           '<p class="pequeno mudo" style="margin:3px 0 0">' + esc(t.estudar) + '</p></div>' +
