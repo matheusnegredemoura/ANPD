@@ -99,6 +99,11 @@ export const BLOCO_ED = {
   riscos: 'GR', economia: 'MP', ia: 'PP', gdpr: 'PP', 'gestao-publica': 'GP', 'dados-bi': 'GP', constitucional: 'DC',
 };
 export function edPadrao(b) { return BLOCO_ED[b] || (/^(lgpd|res)-/.test(b) ? 'PD' : null); }
+// Tema de trilha de uma disciplina do edital (pelo prefixo: gr- riscos, ge- gestão pública, pp- políticas públicas digitais,
+// ep- ética pública) decide a disciplina da questão quando o bloco é da mesma parte da prova: o item de políticas digitais
+// escrito no bloco de gestão pública conta para PP, não para GP
+export const TEMA_ED = { gr: 'GR', ge: 'GP', pp: 'PP', ep: 'EP' };
+export function edDoTema(tm) { return tm ? TEMA_ED[tm.split('-')[0]] || null : null; }
 const PARTE_ED = Object.fromEntries(DISCIPLINAS_EDITAL.map((d) => [d.id, d.parte]));
 export function disciplinasEdital(questoes, itens) {
   const res = itens.map((it) => (it.termos || []).map((t) => new RegExp(t, 'i')));
@@ -107,6 +112,8 @@ export function disciplinasEdital(questoes, itens) {
     if (!itemNoEdital(q)) continue;
     const pad = edPadrao(q.b);
     if (!pad) continue;
+    const porTema = edDoTema(q.tm);
+    if (porTema && PARTE_ED[porTema] === PARTE_ED[pad]) { out.set(q.id, porTema); continue; }
     const conta = {};
     itens.forEach((it, i) => { if (PARTE_ED[it.disc] === PARTE_ED[pad] && questaoDoItem(it, q, res[i])) conta[it.disc] = (conta[it.disc] || 0) + 1; });
     const ks = Object.keys(conta);

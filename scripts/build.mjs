@@ -10,7 +10,7 @@ import { GRUPOS_LEIS, LEIS } from './lib/leis.mjs';
 import { validar } from './validar.mjs';
 import { lacunas, refsResumo } from './lib/cloze.mjs';
 import { jsDoApp } from './lib/fonte.mjs';
-import { disciplinasEdital } from './lib/edital.mjs';
+import { disciplinasEdital, edDoTema } from './lib/edital.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ler = (...p) => readFileSync(join(RAIZ, ...p), 'utf8');
@@ -244,7 +244,8 @@ export function montarDados() {
     for (const b of st.blocos) if (!blocos.some((x) => x.id === b)) errosCb.push(`trilhas.json (${st.id}): bloco inexistente ${b}`);
     const bl = new Set(st.blocos), arts = st.soArtigos ? new Set(st.arts) : null;
     const re = st.termos ? new RegExp(st.termos.join('|'), 'i') : null, fora = st.excluir ? new RegExp(st.excluir.join('|'), 'i') : null;
-    const cand = lista.filter((q) => (!q.tm || !subtemas.has(q.tm)) && !q.al && bl.has(q.b) && (!arts || (q.art && arts.has(q.l === 'lgpd' ? q.art : q.l + ':' + q.art))) &&
+    // Tema de trilha em construção (prefixo de disciplina do edital, edDoTema) também não é puxado por outra trilha
+    const cand = lista.filter((q) => (!q.tm || (!subtemas.has(q.tm) && !edDoTema(q.tm))) && !q.al && bl.has(q.b) && (!arts || (q.art && arts.has(q.l === 'lgpd' ? q.art : q.l + ':' + q.art))) &&
       (!re || re.test(q.e)) && (!fora || !fora.test(q.e)));
     const pos = new Map(), vistos = {};
     for (const q of cand.sort((a, b) => hashId(a.id) - hashId(b.id))) { vistos[q.d] = (vistos[q.d] || 0) + 1; pos.set(q, (vistos[q.d] - 0.5) / (PESO_DIF[q.d] || 0.15)); }
