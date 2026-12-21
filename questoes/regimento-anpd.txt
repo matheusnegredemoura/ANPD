@@ -1,129 +1,82 @@
 bloco: lgpd-55
-// Regimento Interno da ANPD (Portaria nº 1/2021), a partir do texto do DOU colado pelo usuário (fontes/regimento-anpd.txt).
-// O Regimento é de quando a ANPD integrava a Presidência da República. Os itens dizem "Regimento de 2021" e, onde
-// a regra mudou com a Lei 13.848/2019 (aplicável à ANPD desde a inclusão no art. 2º, XII) ou com a Estrutura Regimental
-// do Decreto 12.881/2026, cobram a regra atual. Itens escritos para o banco.
+// Regimento Interno da ANPD: Anexo da Resolução CD/ANPD nº 36/2026, em vigor a partir de 2/1/2027, a partir do texto
+// colado pelo usuário (fontes/regimento-anpd.txt). Substitui o regimento da Portaria nº 1/2021, revogada (fontes/res36.txt).
+// Os itens rint-* vêm do regimento de 2021 e ficaram porque a regra é a mesma no texto novo: referência, trecho,
+// enunciado e comentário foram conferidos, um a um, com o artigo novo. Os itens ri36-* entram no lugar dos que
+// cobravam regra que mudou. Saíram, sem substituto, os de regra que o texto novo não repete (AIR antes do ato
+// normativo e nota técnica na dispensa de AIR, hoje só na Lei 13.848/2019 e no Decreto 10.411/2020).
+// Itens escritos para o banco.
 
-
-=== rint-01
-gab: C
-bloco: lgpd-55
-ref: regimento 26
-trecho: As Reuniões Deliberativas serão realizadas, no mínimo, mensalmente, de forma presencial ou por videoconferência
-armadilha: conceito
-dif: 2
-enunciado: O Regimento Interno da ANPD de 2021 permite que as Reuniões Deliberativas do Conselho Diretor se realizem por videoconferência e exige que ocorram com frequência pelo menos mensal.
-comentario: Certo: art. 26. A Lei 13.848/2019 acrescenta que as reuniões deliberativas do conselho diretor das agências são públicas e gravadas em meio eletrônico (art. 8º).
-
-=== rint-02
-gab: E
-bloco: lgpd-55
-ref: regimento 26, § 1º
-trecho: com antecedência mínima de 6 (seis) dias corridos de sua realização
-armadilha: numero
-dif: 2
-enunciado: De acordo com o Regimento Interno da ANPD aprovado em 2021 (Portaria nº 1/2021), a pauta da Reunião Deliberativa deve ser divulgada na página da ANPD com antecedência mínima de seis dias úteis.
-comentario: Errado. São 6 dias corridos (art. 26, § 1º). Na reunião extraordinária, para matéria relevante e urgente, o prazo cai para no mínimo 24 horas (§ 2º).
 
 === rint-03
 gab: C
 bloco: lgpd-55
-ref: regimento 26, § 2º
-trecho: devendo o prazo previsto no § 1º ser de, no mínimo, 24 (vinte e quatro) horas
+ref: regimento 44
+trecho: o Diretor-Presidente poderá convocar Reunião Deliberativa de caráter extraordinário, obedecendo prazo mínimo de vinte e quatro horas de antecedência
 armadilha: numero
 dif: 2
-enunciado: Pelo Regimento Interno da ANPD aprovado em 2021 (Portaria nº 1/2021), para tratar de matéria relevante e urgente cuja omissão possa causar prejuízos irreversíveis, o Diretor-Presidente pode convocar Reunião Deliberativa extraordinária, com divulgação da pauta com, no mínimo, 24 horas de antecedência.
-comentario: Certo. Regimento Interno da ANPD (Portaria 1/2021), art. 26: a pauta da Reunião Deliberativa sai com antecedência mínima de seis dias corridos (§ 1º), mas, em matéria relevante e urgente cuja omissão possa causar prejuízo irreversível, a reunião extraordinária pode ter pauta divulgada com no mínimo 24 horas (§ 2º). Atenção: o regimento é anterior à Estrutura Regimental de 2026.
+enunciado: Pelo Regimento Interno da ANPD, a Reunião Deliberativa extraordinária, cabível para matéria relevante e urgente cuja omissão possa causar prejuízos irreversíveis, é convocada pelo Diretor-Presidente com antecedência de, no mínimo, 24 horas.
+comentario: Certo: art. 44. Em regra, a pauta da Reunião Deliberativa sai com antecedência mínima de três dias úteis (art. 45), prazo que não se aplica às matérias urgentes e relevantes, a critério do Diretor-Presidente (§ 3º).
 
 === rint-04
 gab: C
 bloco: lgpd-55
-ref: regimento 34
-trecho: qualquer Diretor terá direito a pedido de vista da matéria em deliberação, com prazo máximo de 30 (trinta) dias corridos
+ref: regimento 56
+trecho: qualquer Diretor terá direito a pedido de vista da matéria em deliberação, com prazo máximo de trinta dias, prorrogáveis por igual período
 armadilha: caso
 dif: 2
-enunciado: Situação hipotética: depois do voto do Relator, um Diretor da ANPD pediu vista da matéria. Assertiva: pelo Regimento Interno de 2021, o prazo máximo de vista é de 30 dias corridos, admitida prorrogação justificada.
-comentario: Certo: art. 34. A prorrogação pode ser pedida uma vez, justificadamente, e o Conselho Diretor decide o prazo, podendo conceder vista coletiva (§ 2º).
+enunciado: Situação hipotética: depois do voto do Relator, um Diretor da ANPD pediu vista da matéria. Assertiva: pelo Regimento Interno, o prazo máximo de vista é de trinta dias, contados da data do pedido, admitida prorrogação justificada.
+comentario: Certo: art. 56. Os trinta dias são prorrogáveis por igual período; o Diretor-Revisor requer a prorrogação justificadamente e por uma única vez, e o Conselho Diretor delibera, fixa o prazo e pode conceder vista coletiva (§ 2º). Os prazos do Regimento contam-se em dias corridos, salvo disposição expressa em contrário (art. 89).
 
 === rint-05
 gab: E
 bloco: lgpd-55
-ref: regimento 34, § 1º
-trecho: O pedido de vista suspende a deliberação, mas não impede que os Diretores que se declararem aptos a votar apresentem os seus votos
+ref: regimento 56, § 1º
+trecho: O pedido de vista suspende a deliberação, mas não impede que os Diretores que se declararem aptos a votar apresentem seus votos
 armadilha: excecao
 dif: 2
-enunciado: Segundo o Regimento Interno da ANPD aprovado em 2021 (Portaria nº 1/2021), o pedido de vista suspende a deliberação e impede que os demais Diretores apresentem seus votos até a devolução da matéria.
-comentario: Errado. A vista suspende a deliberação, mas os Diretores que se declararem aptos a votar podem apresentar seus votos (art. 34, § 1º). Escoado o prazo de vista, a matéria entra automaticamente na pauta da reunião seguinte (art. 36).
-
-=== rint-06
-gab: C
-bloco: lgpd-55
-ref: regimento 40
-trecho: Por decisão do Diretor-Presidente ou por solicitação de pelo menos dois Diretores
-armadilha: conceito
-dif: 3
-enunciado: No Regimento Interno da ANPD aprovado em 2021, matéria em análise em Circuito Deliberativo, procedimento de coleta de votos em meio eletrônico, pode ser levada à Reunião Deliberativa por decisão do Diretor-Presidente ou por solicitação de pelo menos dois Diretores.
-comentario: Certo. Portaria 1/2021, art. 40, § 2º: a remessa à Reunião Deliberativa proporciona o debate oral. Vão a Circuito matérias previamente definidas pelo Conselho Diretor, de entendimento já consolidado ou relevantes e urgentes (§ 1º).
+enunciado: Segundo o Regimento Interno da ANPD, o pedido de vista suspende a deliberação e impede que os demais Diretores apresentem seus votos até a devolução da matéria.
+comentario: Errado. A vista suspende a deliberação, mas os Diretores que se declararem aptos a votar podem apresentar seus votos (art. 56, § 1º). Escoados os prazos de vista, a matéria entra automaticamente na pauta da Reunião Deliberativa subsequente (art. 58).
 
 === rint-07
 gab: E
 bloco: lgpd-55
-ref: regimento 41
-trecho: não será inferior a 7 (sete) nem superior a 30 (trinta) dias
+ref: regimento 67
+trecho: não será inferior a sete dias nem superior a trinta dias
 armadilha: numero
 dif: 2
-enunciado: Segundo o Regimento Interno da ANPD aprovado em 2021 (Portaria nº 1/2021), o prazo para deliberação de matéria submetida a Circuito Deliberativo não pode ser inferior a quinze nem superior a sessenta dias.
-comentario: Errado. O prazo vai de 7 a 30 dias (art. 41). O mínimo pode ser reduzido por decisão da maioria do Conselho Diretor (§ 1º).
-
-=== rint-08
-gab: C
-bloco: lgpd-55
-ref: regimento 40, § 2º
-trecho: Por decisão do Diretor-Presidente ou por solicitação de pelo menos dois Diretores
-armadilha: sujeito
-dif: 3
-enunciado: Pelo Regimento Interno da ANPD aprovado em 2021, matéria em análise em Circuito Deliberativo pode ser levada à Reunião Deliberativa por decisão do Diretor-Presidente ou a pedido de pelo menos dois Diretores, para permitir o debate oral das questões.
-comentario: Certo. Art. 40, § 2º, do Regimento Interno (Portaria 1/2021). O pedido de um único Diretor, isoladamente, não é suficiente.
+enunciado: Segundo o Regimento Interno da ANPD, o prazo para deliberação em Circuito Deliberativo não pode ser inferior a quinze nem superior a sessenta dias.
+comentario: Errado. O prazo vai de sete a trinta dias (art. 67). O mínimo pode ser reduzido por decisão da maioria do Conselho Diretor (§ 1º), e os votos apresentados fora do prazo são desconsiderados (§ 2º).
 
 === rint-09
 gab: E
 bloco: lgpd-55
-ref: regimento 4
-trecho: não lhes sendo permitido abster-se da votação de nenhuma matéria, ressalvados os casos de licença, ausência justificada e os de impedimento e suspeição
+ref: regimento 30
+trecho: não lhes sendo permitido abster-se de se manifestar sobre qualquer matéria
 armadilha: excecao
 dif: 2
-enunciado: De acordo com o Regimento Interno da ANPD aprovado em 2021 (Portaria nº 1/2021), os Diretores podem abster-se da votação de matérias controversas, desde que motivem a abstenção.
-comentario: Errado. O art. 4º veda a abstenção em qualquer matéria, ressalvados licença, ausência justificada, impedimento e suspeição. Motivar não autoriza abster-se.
+enunciado: De acordo com o Regimento Interno da ANPD, os Diretores podem abster-se de se manifestar sobre matérias controversas, desde que motivem a abstenção.
+comentario: Errado. O art. 30 veda a abstenção em qualquer matéria, ressalvados os casos de afastamentos, licenças, férias, declaração de impedimento e suspeição. Motivar não autoriza abster-se.
 
 === rint-10
 gab: C
 bloco: lgpd-55
-ref: regimento 4, § 3º
+ref: regimento 30, § 2º
 trecho: admitida a declaração de concordância com fundamentos de anteriores pareceres, informações, decisões ou propostas
 armadilha: conceito
 dif: 2
-enunciado: Segundo o Regimento Interno da ANPD aprovado em 2021 (Portaria nº 1/2021), os votos dos Diretores devem ser motivados, com ementa, admitida a declaração de concordância com fundamentos de pareceres, informações, decisões ou propostas anteriores, que passam a integrar o voto.
-comentario: Certo: art. 4º, § 3º. É a motivação por remissão (aliunde), a mesma que a Lei 9.784/1999 admite no art. 50, § 1º.
-
-=== rint-11
-gab: C
-bloco: lgpd-55
-ref: regimento 51, II
-trecho: fixa entendimento sobre matérias de competência da ANPD, com efeito vinculativo à Autoridade
-armadilha: conceito
-dif: 2
-enunciado: No Regimento Interno da ANPD aprovado em 2021 (Portaria nº 1/2021), o Enunciado expressa decisão sobre a interpretação da legislação de proteção de dados pessoais e fixa entendimento sobre matérias de competência da ANPD, com efeito vinculativo à própria Autoridade.
-comentario: Certo: art. 51, II. Enunciado vincula a ANPD; Resolução expressa provimento normativo (inciso I); Portaria trata de gestão administrativa e funcionamento das unidades (inciso VI).
+enunciado: Segundo o Regimento Interno da ANPD, os votos dos Diretores devem ser motivados, com ementa, admitida a declaração de concordância com fundamentos de pareceres, informações, decisões ou propostas anteriores, que passam a integrar o voto.
+comentario: Certo: art. 30, § 2º. É a motivação por remissão (aliunde), a mesma que a Lei 9.784/1999 admite no art. 50, § 1º.
 
 === rint-12
 gab: E
 bloco: lgpd-55
-ref: regimento 51, I
-trecho: Resolução: expressa decisão quanto ao provimento normativo de competência da ANPD
+ref: regimento 75, I
+trecho: Resolução: ato normativo editado pelo Conselho Diretor que expressa decisão quanto ao provimento normativo e regulamentar na atividade finalística de competência da ANPD
 armadilha: comparacao
 dif: 2
-enunciado: Segundo o Regimento Interno da ANPD aprovado em 2021 (Portaria nº 1/2021), a Portaria é o instrumento de competência exclusiva do Conselho Diretor destinado a expressar decisão quanto ao provimento normativo da ANPD.
-comentario: Errado. Provimento normativo se expressa por Resolução (art. 51, I). A Portaria trata de gestão administrativa e do funcionamento das unidades (inciso VI). São de competência exclusiva do Conselho Diretor a Resolução, o Enunciado, a Ata de Deliberação e a Consulta Pública de minuta de ato normativo (parágrafo único).
+enunciado: Segundo o Regimento Interno da ANPD, é por Portaria que o Conselho Diretor regulamenta a atividade finalística da Agência, ao passo que a Resolução se destina a providências administrativas e de gestão interna a cargo de autoridades singulares.
+comentario: Errado. Os conceitos estão trocados. Resolução é o ato normativo do Conselho Diretor para o provimento normativo e regulamentar na atividade finalística (art. 75, I). Portaria é ato de uma ou mais autoridades singulares para providências de caráter administrativo, de gestão interna ou de ordem disciplinar (inciso III). As normas de funcionamento e de organização interna editadas pelo Conselho Diretor ou por outro colegiado designado saem por Resolução Administrativa (inciso II).
 
 === rint-13
 gab: E
@@ -132,68 +85,48 @@ ref: lei13848 9, § 2º
 trecho: terá duração mínima de 45 (quarenta e cinco) dias
 armadilha: comparacao
 dif: 3
-enunciado: A consulta pública de minuta de ato normativo da ANPD pode durar dez dias, prazo mínimo previsto no Regimento Interno de 2021, já que a Lei n.º 13.848/2019 não se aplica à ANPD.
-comentario: Errado. A ANPD está no rol de agências reguladoras do art. 2º, XII, da Lei 13.848/2019, e a consulta pública tem duração mínima de 45 dias, salvo caso excepcional de urgência e relevância, motivado, ou prazo diferente em legislação específica, acordo ou tratado internacional (art. 9º, § 2º); nem a LGPD nem a Estrutura Regimental fixam outro prazo. O Regimento de 2021 (art. 62, § 1º) previa prazo não inferior a dez dias, quando a ANPD ainda era órgão da Presidência.
-
-=== rint-14
-gab: C
-bloco: lgpd-55
-ref: regimento 63, § 1º
-trecho: A edição de atos normativos da ANPD será precedida de Análise de Impacto Regulatório
-armadilha: conceito
-dif: 2
-enunciado: Pelo Regimento Interno da ANPD de 2021, a Análise de Impacto Regulatório deve preceder a edição de atos normativos da Agência e conter informações e dados sobre os prováveis efeitos do ato.
-comentario: Certo: art. 63, § 1º. A exigência também está na LGPD (art. 55-J, § 2º) e na Lei 13.848/2019 (art. 6º).
-
-=== rint-15
-gab: E
-bloco: lgpd-55
-ref: regimento 63, § 2º
-trecho: será elaborada nota técnica ou documento equivalente que fundamente a proposta de edição ou de alteração do ato normativo
-armadilha: excecao
-dif: 2
-enunciado: Conforme o Regimento Interno da ANPD aprovado em 2021 (Portaria nº 1/2021), nas hipóteses de dispensa de Análise de Impacto Regulatório, o ato normativo pode ser editado sem documento técnico que fundamente a proposta.
-comentario: Errado. Dispensada a AIR, elabora-se nota técnica ou documento equivalente que fundamente a proposta (art. 63, § 2º). O Decreto 10.411/2020 traz a mesma lógica.
+enunciado: A consulta pública de minuta de ato normativo da ANPD pode durar dez dias em situação ordinária, já que o Regimento Interno da Agência não fixa prazo mínimo e a Lei n.º 13.848/2019 não se aplica à ANPD.
+comentario: Errado. A ANPD está no rol de agências reguladoras do art. 2º, XII, da Lei 13.848/2019, e a consulta pública tem duração mínima de 45 dias, salvo caso excepcional de urgência e relevância, motivado, ou prazo diferente em legislação específica, acordo ou tratado internacional (art. 9º, § 2º). É verdade que o Regimento Interno de 2026 não fixa prazo: lista a consulta pública entre os instrumentos de participação da sociedade (art. 81, III) e remete as normas e os procedimentos a resolução específica (art. 82). O prazo de dez dias era o do regimento de 2021 (art. 62, § 1º), revogado.
 
 === rint-16
 gab: C
 bloco: lgpd-55
-ref: regimento 73
-trecho: A instância máxima de recurso, nas matérias submetidas à alçada da ANPD, é o Conselho Diretor
+ref: regimento 84, parágrafo único
+trecho: A instância máxima de recurso na ANPD é o Conselho Diretor
 armadilha: caso
 dif: 2
-enunciado: Situação hipotética: inconformada com decisão de unidade técnica da ANPD, uma empresa pretende recorrer até a última instância administrativa. Assertiva: pelo Regimento Interno de 2021, essa instância é o Conselho Diretor.
-comentario: Certo: art. 73, parágrafo único. A Estrutura Regimental atual mantém a regra: o Conselho Diretor decide em última instância administrativa (Anexo I do Decreto 12.881/2026, art. 4º, III).
+enunciado: Situação hipotética: inconformada com decisão de unidade técnica da ANPD, uma empresa pretende recorrer até a última instância administrativa. Assertiva: pelo Regimento Interno, essa instância é o Conselho Diretor.
+comentario: Certo: art. 84, parágrafo único. Compete ao Conselho Diretor decidir, em última instância administrativa, sobre recursos e matérias de sua competência (art. 7º, III), regra que também está na Estrutura Regimental (Anexo I do Decreto 12.881/2026, art. 4º, III).
 
 === rint-17
 gab: E
 bloco: lgpd-55
-ref: regimento 74
+ref: regimento 85, parágrafo único
 trecho: a Diretor distinto daquele que proferiu o voto condutor da decisão recorrida
 armadilha: sujeito
 dif: 2
-enunciado: Pelo Regimento Interno da ANPD aprovado em 2021 (Portaria nº 1/2021), das decisões do Conselho Diretor proferidas em instância única cabe pedido de reconsideração, distribuído ao mesmo Diretor que proferiu o voto condutor, para juízo de retratação.
-comentario: Errado. O pedido de reconsideração é distribuído a Diretor distinto daquele que proferiu o voto condutor da decisão recorrida (art. 74, parágrafo único).
+enunciado: Pelo Regimento Interno da ANPD, das decisões do Conselho Diretor proferidas em instância única cabe pedido de reconsideração, distribuído ao mesmo Diretor que proferiu o voto condutor, para juízo de retratação.
+comentario: Errado. O pedido de reconsideração é distribuído a Diretor distinto daquele que proferiu o voto condutor da decisão recorrida (art. 85, parágrafo único), que por isso fica fora desse sorteio (art. 40, VIII). O pedido deve ser fundamentado e respeitar os prazos da Lei 9.784/1999 (art. 85, caput).
 
 === rint-18
 gab: C
 bloco: lgpd-55
-ref: regimento 55, § 1º
+ref: regimento 78, § 3º
 trecho: Até que eventual pedido de concessão de efeito suspensivo seja julgado, todas as decisões previstas na medida preventiva deverão ser cumpridas
 armadilha: caso
 dif: 2
 enunciado: Situação hipotética: a ANPD impôs medida preventiva a um agente, que pediu efeito suspensivo. Assertiva: enquanto o pedido não for julgado, o agente deve cumprir todas as decisões previstas na medida preventiva.
-comentario: Certo: art. 55, § 1º. O pedido de efeito suspensivo tem caráter urgente e prioritário (§ 2º).
+comentario: Certo: art. 78, § 3º, do Regimento Interno. A decisão do pedido de efeito suspensivo tem caráter urgente e prioritário em relação às demais (§ 4º).
 
 === rint-19
 gab: E
 bloco: lgpd-55
-ref: regimento 55, § 3º
-trecho: As medidas preventivas podem ser adotadas no curso do procedimento ou, em caso de risco iminente, antes dele
+ref: regimento 78, § 1º
+trecho: As medidas preventivas podem ser adotadas no curso do processo ou, em caso de risco iminente, antes de sua instauração
 armadilha: extrapolacao
 dif: 2
-enunciado: Situação hipotética: um Diretor da ANPD identificou risco iminente de dano grave a titulares antes de instaurado qualquer procedimento. Assertiva: segundo o Regimento Interno da ANPD aprovado em 2021 (Portaria nº 1/2021), a medida preventiva só poderia ser adotada depois da instauração do processo administrativo.
-comentario: Errado. As medidas preventivas podem ser adotadas no curso do procedimento ou, em caso de risco iminente, antes dele (art. 55, § 3º). Depois, o processo segue para deliberação do Conselho Diretor (§ 4º).
+enunciado: Situação hipotética: um Diretor da ANPD identificou risco iminente de dano grave a titulares antes de instaurado qualquer procedimento. Assertiva: segundo o Regimento Interno da ANPD, a medida preventiva só poderia ser adotada depois da instauração do processo administrativo.
+comentario: Errado. As medidas preventivas podem ser adotadas no curso do processo ou, em caso de risco iminente, antes de sua instauração (art. 78, § 1º). Proferida a medida, o Diretor-Relator a encaminha para deliberação do Conselho Diretor (§ 2º).
 
 === rint-20
 gab: E
@@ -202,8 +135,8 @@ ref: estrutura 10, § 1º
 trecho: O Conselho Diretor da ANPD deliberará por maioria absoluta dos votos de seus membros
 armadilha: comparacao
 dif: 3
-enunciado: Na estrutura atual da ANPD, o Conselho Diretor delibera por maioria simples, desde que presente a maioria absoluta de seus membros, como previa o Regimento Interno de 2021.
-comentario: Errado. A Estrutura Regimental vigente (Anexo I do Decreto 12.881/2026, art. 10, § 1º) e a Lei 13.848/2019 (art. 7º, § 1º) exigem maioria absoluta dos votos dos membros, entre eles o Diretor-Presidente, que também tem voto de qualidade. A regra de maioria simples com presença da maioria absoluta é a do Regimento de 2021 (arts. 3º, § 2º, e 19), superada pela norma superior.
+enunciado: Na ANPD, o Conselho Diretor delibera por maioria simples dos presentes, desde que a reunião tenha sido instalada com a maioria absoluta de seus membros.
+comentario: Errado. A deliberação exige maioria absoluta dos votos dos membros, entre eles o Diretor-Presidente, que também tem voto de qualidade (Anexo I do Decreto 12.881/2026, art. 10, §§ 1º e 2º; Lei 13.848/2019, art. 7º, § 1º). O Regimento Interno de 2026 repete a regra: deliberações por maioria absoluta (art. 33) e voto de qualidade do Diretor-Presidente no empate (art. 34). A maioria absoluta também é o quórum de instalação das Reuniões Deliberativas (art. 46). A maioria simples com presença da maioria absoluta era a regra do regimento de 2021, revogado.
 
 === rint-21
 gab: C
@@ -212,19 +145,19 @@ ref: estrutura 8, § 1º
 trecho: cabe ao Ministro de Estado da Justiça e Segurança Pública instaurar processo administrativo disciplinar
 armadilha: comparacao
 dif: 3
-enunciado: Na Estrutura Regimental vigente da ANPD, cabe ao Ministro de Estado da Justiça e Segurança Pública instaurar o processo administrativo disciplinar que pode levar à perda do mandato de membro do Conselho Diretor; o Regimento Interno de 2021, editado quando a ANPD integrava a Presidência da República, mencionava a Casa Civil.
-comentario: Certo. Anexo I do Decreto 12.881/2026, art. 8º, § 1º; o julgamento cabe ao Presidente da República (§ 2º). O Regimento de 2021 atribuía à Corregedoria encaminhar ao Ministro-Chefe da Casa Civil a proposta de PAD contra membros do Conselho Diretor (art. 13, IV), e a letra do art. 55-E, § 1º, da LGPD continua mencionando a Casa Civil.
+enunciado: Na ANPD, cabe ao Ministro de Estado da Justiça e Segurança Pública instaurar o processo administrativo disciplinar que pode levar à perda do mandato de membro do Conselho Diretor, e a proposta de instauração lhe é encaminhada pela Corregedoria da Agência.
+comentario: Certo. Anexo I do Decreto 12.881/2026, art. 8º, § 1º; o julgamento cabe ao Presidente da República (§ 2º). A Corregedoria encaminha a proposta de instauração ao Ministro (Estrutura Regimental, art. 15, III); o Regimento Interno de 2026 fala em Ministro de Estado da pasta à qual a ANPD está vinculada (art. 14, IX). A letra do art. 55-E, § 1º, da LGPD continua mencionando a Casa Civil, como fazia o regimento de 2021, revogado.
 
 === rint-22
 gab: E
 bloco: lgpd-55
-ref: estrutura 3
-trecho: III - órgãos seccionais:
-trecho: IV - Superintendências.
+ref: regimento 3, VI
+trecho: VI - órgãos específicos singulares:
+trecho: c) Superintendência de Fiscalização - SFI;
 armadilha: comparacao
 dif: 2
 enunciado: Na estrutura organizacional vigente da ANPD, os órgãos específicos singulares são a Coordenação-Geral de Normatização, a Coordenação-Geral de Fiscalização e a Coordenação-Geral de Tecnologia e Pesquisa.
-comentario: Errado. Essas coordenações-gerais são da estrutura de 2021 (Regimento, art. 2º, V). Hoje a estrutura tem Conselho Diretor, Conselho Nacional de Proteção de Dados Pessoais e da Privacidade, órgãos seccionais (Corregedoria, Ouvidoria, Procuradoria Federal Especializada e Auditoria) e Superintendências (Anexo I do Decreto 12.881/2026, art. 3º).
+comentario: Errado. Essas coordenações-gerais eram os órgãos específicos singulares do regimento de 2021, revogado. No Regimento Interno de 2026, os órgãos específicos singulares são seis Superintendências: Executiva, de Gestão Interna, de Fiscalização, de Regulação, de Relações Institucionais e Internacionais e de Inovação Tecnológica (art. 3º, VI). As antigas coordenações-gerais de Fiscalização, de Normatização e de Tecnologia e Pesquisa equivalem, nessa ordem, às Superintendências de Fiscalização, de Regulação e de Inovação Tecnológica (art. 87, parágrafo único). A Estrutura Regimental fala apenas em Superintendências, sem nomeá-las (Anexo I do Decreto 12.881/2026, art. 3º, IV).
 
 === rint-23
 gab: E
@@ -234,54 +167,125 @@ trecho: autarquia de natureza especial vinculada ao Ministério da Justiça e Se
 armadilha: comparacao
 dif: 2
 enunciado: Com a Lei 15.352/2026 e a nova Estrutura Regimental, a ANPD continua a ser órgão integrante da Presidência da República dotado de autonomia técnica e decisória.
-comentario: Errado. Órgão integrante da Presidência da República é a definição do art. 1º do Regimento Interno de 2021, de quando a ANPD ainda era órgão. Hoje ela é autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública, com autonomia funcional, técnica, decisória, administrativa e financeira (Anexo I do Decreto 12.881/2026, art. 1º).
+comentario: Errado. Órgão integrante da Presidência da República era a definição do art. 1º do regimento de 2021, revogado. Hoje a ANPD é autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública, com autonomia funcional, técnica, decisória, administrativa e financeira (Anexo I do Decreto 12.881/2026, art. 1º). O Regimento Interno de 2026 repete a natureza de autarquia especial e as cinco autonomias no art. 1º, sem mencionar o ministério.
 
 === rint-24
 gab: C
 bloco: lgpd-55
-ref: regimento 23
-trecho: A distribuição de matérias para os Diretores será realizada de forma igualitária, por sorteio
+ref: regimento 39
+trecho: A distribuição de matérias para os Diretores será realizada de forma igualitária, por meio de sorteio
 armadilha: conceito
 dif: 2
-enunciado: Pelo Regimento Interno da ANPD de 2021, as matérias são distribuídas aos Diretores por sorteio, de forma igualitária, e não por escolha do Diretor-Presidente, observados a publicidade, a equanimidade e a proporcionalidade.
-comentario: Certo: art. 23. O resultado do sorteio é publicado na página da ANPD (§ 3º), e há sorteio extraordinário para matérias urgentes (§ 4º).
+enunciado: Pelo Regimento Interno da ANPD, as matérias são distribuídas aos Diretores por sorteio, de forma igualitária e na ordem cronológica de recebimento, e não por escolha do Diretor-Presidente, observados a publicidade, a equanimidade e a proporcionalidade.
+comentario: Certo: art. 39. O sorteio não é suspenso no recesso de reuniões do Conselho Diretor (§ 1º), e o resultado é publicado no sítio eletrônico da ANPD (§ 2º).
 
 === rint-25
 gab: E
 bloco: lgpd-55
-ref: regimento 22
-trecho: Excetuando-se o Diretor-Presidente e o Diretor que estiver no exercício do encargo de substituto do Diretor-Presidente
+ref: regimento 40
+trecho: Far-se-á a distribuição de matérias entre todos os Diretores, excetuando-se:
+trecho: I - o Diretor-Presidente;
 armadilha: excecao
 dif: 2
-enunciado: Pelo Regimento Interno da ANPD aprovado em 2021 (Portaria n.º 1/2021), as matérias submetidas ao Conselho Diretor são distribuídas por sorteio, que alcança todos os diretores, inclusive o diretor-presidente.
-comentario: Errado. Ficam fora da distribuição o Diretor-Presidente e o Diretor que estiver substituindo o Diretor-Presidente (art. 22). Entram os afastados em missão no exterior, em férias ou licenciados por até quinze dias.
+enunciado: Pelo Regimento Interno da ANPD, as matérias submetidas ao Conselho Diretor são distribuídas por sorteio, que, em situação ordinária, alcança todos os diretores, inclusive o diretor-presidente.
+comentario: Errado. Ficam fora da distribuição, entre outros, o Diretor-Presidente, o Diretor que o substitui e o que exerce a Presidência interinamente (art. 40, I a III), além dos afastados, licenciados ou em férias por período superior a quinze dias (IV a VI). O Diretor-Presidente só pode participar da distribuição na situação excepcional em que apenas um Diretor esteja qualificado para receber processos (§§ 2º e 3º).
 
 === rint-26
 gab: E
 bloco: lgpd-55
-ref: regimento 29, § 1º
-trecho: Quando a publicidade ampla puder violar sigilo protegido por lei ou a intimidade, privacidade ou dignidade de alguém
+ref: regimento 43, § 1º
+trecho: Quando a publicidade ampla puder violar sigilo protegido por lei
 armadilha: absoluto
 dif: 2
-enunciado: Segundo o Regimento Interno da ANPD aprovado em 2021 (Portaria nº 1/2021), as Reuniões Deliberativas são sempre públicas, sem nenhuma restrição de participação ou de divulgação de seus conteúdos.
-comentario: Errado. São públicas como regra (art. 29), mas, se a publicidade ampla puder violar sigilo legal ou a intimidade, a privacidade ou a dignidade de alguém, a participação e a divulgação ficam restritas às partes e aos procuradores (§ 1º).
+enunciado: Segundo o Regimento Interno da ANPD, as Reuniões Deliberativas são sempre públicas, sem nenhuma restrição de participação ou de divulgação de seus conteúdos.
+comentario: Errado. São públicas como regra (art. 43), mas, se a publicidade ampla puder violar sigilo protegido por lei, a participação e a divulgação dos conteúdos ficam restritas aos interessados devidamente qualificados e a seus procuradores (§ 1º).
 
 === rint-27
 gab: E
 bloco: lgpd-55
-ref: regimento 32, § 5º
+ref: regimento 50, § 4º
 trecho: excetuados os procedimentos normativos
 armadilha: excecao
 dif: 2
-enunciado: Conforme o Regimento Interno da ANPD aprovado em 2021 (Portaria nº 1/2021), os interessados podem pedir manifestação oral em qualquer procedimento deliberado em Reunião Deliberativa, inclusive nos procedimentos normativos.
-comentario: Errado. A manifestação oral, de até quinze minutos por matéria (art. 32), cabe em qualquer procedimento deliberado em Reunião, excetuados os procedimentos normativos (§ 5º).
+enunciado: Conforme o Regimento Interno da ANPD, os interessados podem pedir manifestação oral em qualquer procedimento deliberado em Reunião Deliberativa, inclusive nos procedimentos normativos.
+comentario: Errado. A inscrição para manifestação oral cabe em qualquer procedimento administrativo deliberado em Reunião Deliberativa, excetuados os procedimentos normativos (art. 50, § 4º). A manifestação é permitida uma única vez, pelo tempo máximo de quinze minutos (§ 5º).
 
 === rint-28
 gab: C
 bloco: lgpd-55
-ref: regimento 47
-trecho: prevalecerão sobre o teor da Ata, as gravações, os votos escritos, e outros documentos de suporte, nesta ordem
+ref: regimento 53, § 2º
+trecho: prevalecerão, sobre o teor da ata, as gravações, os votos escritos e outros documentos de suporte, nesta ordem
 armadilha: caso
 dif: 3
-enunciado: Situação hipotética: a ata de Reunião Deliberativa da ANPD registrou voto de forma diversa da que consta da gravação da sessão. Assertiva: pelo Regimento Interno de 2021, prevalece a gravação.
-comentario: Certo: art. 47. A Ata é aprovada até a próxima Reunião Deliberativa e divulgada na página da ANPD em cinco dias da aprovação (art. 46).
+enunciado: Situação hipotética: a ata de Reunião Deliberativa da ANPD registrou voto de forma diversa da que consta da gravação da sessão. Assertiva: pelo Regimento Interno, prevalece a gravação.
+comentario: Certo: art. 53, § 2º. A ata é disponibilizada aos Diretores, que têm até sete dias para sugerir retificações (caput); aprovada, vai ao sítio eletrônico da ANPD em até cinco dias úteis (art. 55, II).
+
+// Itens novos, no lugar dos que cobravam regra do regimento de 2021 que o de 2026 mudou
+// (rint-01 > ri36-01; rint-02 > ri36-02; rint-06 e rint-08 > ri36-03; rint-06-g > ri36-04; rint-11 > ri36-05; rint-25-g > ri36-06)
+
+=== ri36-01
+gab: E
+bloco: lgpd-55
+tema: pd-anpd
+ref: regimento 28
+trecho: O Conselho Diretor reunir-se-á ordinariamente segundo calendário previamente aprovado.
+armadilha: revogado
+dif: 2
+enunciado: O Regimento Interno da ANPD impõe ao Conselho Diretor a realização de Reuniões Deliberativas com periodicidade mínima mensal, admitida a forma presencial ou a videoconferência.
+comentario: Errado. O Regimento Interno de 2026 não fixa periodicidade mínima: o Conselho Diretor reúne-se ordinariamente segundo calendário previamente aprovado (art. 28). A exigência de reuniões ao menos mensais era do regimento de 2021 (art. 26), revogado. A parte final está certa: as Reuniões Deliberativas são realizadas presencialmente ou por videoconferência (art. 43).
+
+=== ri36-02
+gab: E
+bloco: lgpd-55
+tema: pd-anpd
+ref: regimento 45
+trecho: com antecedência mínima de três dias úteis em relação à sua realização
+armadilha: causalidade
+dif: 3
+enunciado: Como os prazos do Regimento Interno da ANPD se contam em dias corridos, a pauta da Reunião Deliberativa do Conselho Diretor deve ser divulgada no sítio eletrônico da Agência com antecedência mínima de três dias corridos.
+comentario: Errado. A contagem em dias corridos é a regra geral do Regimento, salvo disposição expressa em contrário (art. 89), e o art. 45 é uma dessas disposições: a pauta sai com antecedência mínima de três dias úteis, mesmo prazo da Lei 13.848/2019 (art. 8º, § 1º). No regimento de 2021, revogado, o prazo da pauta era contado em dias corridos.
+
+=== ri36-03
+gab: C
+bloco: lgpd-55
+tema: pd-anpd
+ref: regimento 66, § 2º
+trecho: Por decisão do Diretor-Presidente, do Diretor-Relator ou por solicitação de ao menos dois Diretores
+armadilha: sujeito
+dif: 3
+enunciado: No Regimento Interno da ANPD, a matéria submetida a Circuito Deliberativo, reunião eletrônica e assíncrona de coleta de votos, pode seguir para Reunião Deliberativa, onde há debate oral, se assim decidir o Diretor-Presidente ou o Diretor-Relator, ou se pelo menos dois Diretores o solicitarem.
+comentario: Certo: art. 66, § 2º. São três vias: decisão do Diretor-Presidente, decisão do Diretor-Relator ou solicitação de ao menos dois Diretores. O regimento de 2021, revogado, não previa a decisão do Diretor-Relator. O Circuito Deliberativo é reunião em formato eletrônico e assíncrono, com coleta de votos e sem reunião presencial (caput).
+
+=== ri36-04
+gab: E
+bloco: lgpd-55
+tema: pd-anpd
+ref: regimento 66, § 2º
+trecho: Por decisão do Diretor-Presidente, do Diretor-Relator ou por solicitação de ao menos dois Diretores
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: em Circuito Deliberativo do Conselho Diretor da ANPD, o Diretor-Relator, sem o apoio de outro Diretor, decidiu levar a matéria à Reunião Deliberativa para debate oral. Assertiva: pelo Regimento Interno, a decisão é irregular, pois a remessa depende de decisão do Diretor-Presidente ou de solicitação de ao menos dois Diretores.
+comentario: Errado. O Diretor-Relator também pode, por decisão própria, levar a matéria do Circuito à Reunião Deliberativa: as vias são a decisão do Diretor-Presidente, a decisão do Diretor-Relator ou a solicitação de ao menos dois Diretores (art. 66, § 2º). A restrição ao Diretor-Presidente e a dois Diretores era a do regimento de 2021, revogado.
+
+=== ri36-05
+gab: E
+bloco: lgpd-55
+tema: pd-anpd
+ref: regimento 75, V
+trecho: com efeito vinculativo à ANPD e aos agentes regulados na esfera administrativa
+armadilha: fecho
+dif: 3
+enunciado: No Regimento Interno da ANPD, o Enunciado é o ato normativo pelo qual o Conselho Diretor interpreta a legislação em caráter terminativo e fixa entendimento sobre matérias de competência da Agência, com efeito vinculativo restrito à própria ANPD, valendo como orientação, sem força obrigatória, para os agentes regulados.
+comentario: Errado. O Enunciado vincula a ANPD e também os agentes regulados, na esfera administrativa (art. 75, V). No regimento de 2021, revogado, o efeito vinculativo alcançava só a Autoridade. O restante está certo: é ato normativo que expressa decisão do Conselho Diretor quanto à interpretação terminativa da legislação.
+
+=== ri36-06
+gab: C
+bloco: lgpd-55
+tema: pd-anpd
+ref: regimento 40
+trecho: VI - o Diretor em férias por período superior a quinze dias;
+trecho: Não serão distribuídas matérias urgentes, cuja omissão possa causar prejuízos irreversíveis, para Diretores:
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: um Diretor da ANPD, que não exerce nem substitui a Presidência, entrou em férias por quinze dias. Assertiva: pelo Regimento Interno, ele continua a participar do sorteio de matérias nesse período, mas não recebe as urgentes, cuja omissão possa causar prejuízos irreversíveis.
+comentario: Certo. Só fica fora da distribuição o Diretor em férias por período superior a quinze dias (art. 40, VI); com quinze dias exatos, ele segue no sorteio. As matérias urgentes, porém, não são distribuídas a Diretores em férias, afastados, licenciados ou em cumprimento de missão no exterior (§ 4º).

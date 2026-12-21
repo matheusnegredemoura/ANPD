@@ -138,7 +138,7 @@ export const MAPA = {
   'PD 5': { s: ['pd-anpd'], b: ['lgpd-55'] },
   'PD 5.1': { n: ['lgpd:55..55', 'estrutura:1..2', 'lei15352'], s: ['pd-anpd'], t: ['compet[êe]n|atribui|cabe à ANPD|natureza|autarquia'] },
   'PD 5.2': { n: ['res1', 'res30', 'res31', 'dec12622', 'lei15211:34'], s: ['an-fisc-dosimetria', 'an-planejamento', 'an-guias-orientativos'] },
-  'PD 5.3': { n: ['regimento', 'estrutura:3..31', 'dec12881'], obs: 'O edital cita o Regimento Interno da Resolução CD/ANPD nº 36/2026, que ainda não está no banco. O painel tem o Regimento de 2021 (Portaria nº 1/2021) e a Estrutura Regimental do Decreto nº 12.881/2026: use para a estrutura e confira o texto novo.' },
+  'PD 5.3': { n: ['regimento', 'res36', 'estrutura:3..31', 'dec12881'] },
 
   // ---------- Gestão de riscos, governança e conformidade ----------
   'GR 1': { s: ['sg-riscos'], b: ['riscos'], t: ['gest[ãa]o de riscos|ISO 31000|risco'] },

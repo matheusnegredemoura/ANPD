@@ -359,11 +359,17 @@ export const LEIS = {
   },
   regimento: {
     arquivo: 'regimento-anpd.txt',
-    nome: 'Regimento Interno da ANPD (2021) — Portaria nº 1/2021',
-    curto: 'Regimento 2021',
+    nome: 'Regimento Interno da ANPD — Anexo da Resolução CD/ANPD nº 36/2026',
+    curto: 'Regimento ANPD',
     url: 'https://www.gov.br/anpd/pt-br',
     // Mostrado no topo da norma e de cada artigo
-    aviso: 'Texto de 2021, de quando a ANPD integrava a Presidência da República. Onde diverge da Lei 13.848/2019 e da Estrutura Regimental do Decreto 12.881/2026 (unidades, quórum do Conselho Diretor, prazo de consulta pública, PAD de diretor), valem estas. Confira no site da ANPD se já há regimento mais novo.',
+    aviso: 'Aprovado pela Resolução CD/ANPD nº 36/2026; em vigor a partir de 2/1/2027. Substitui o regimento da Portaria nº 1/2021, revogada pela mesma resolução.',
+  },
+  res36: {
+    arquivo: 'res36.txt',
+    nome: 'Resolução CD/ANPD nº 36/2026 — aprova o Regimento Interno',
+    curto: 'Res. 36/2026',
+    url: 'https://www.gov.br/anpd/pt-br',
   },
   dec10046: {
     arquivo: 'dec10046.txt',
@@ -405,7 +411,7 @@ export const LEIS = {
 
 // Grupos do seletor da lei seca, na ordem em que aparecem. Toda norma de LEIS entra em exatamente um grupo.
 export const GRUPOS_LEIS = [
-  ['LGPD e normas da ANPD', ['lgpd', 'lei15352', 'estrutura', 'dec12881', 'regimento', 'guias', 'res1', 'res2', 'res4', 'res4ap', 'res15', 'res18', 'res19r', 'res19', 'res19c', 'res30', 'res31', 'res32', 'enun1']],
+  ['LGPD e normas da ANPD', ['lgpd', 'lei15352', 'estrutura', 'dec12881', 'regimento', 'res36', 'guias', 'res1', 'res2', 'res4', 'res4ap', 'res15', 'res18', 'res19r', 'res19', 'res19c', 'res30', 'res31', 'res32', 'enun1']],
   ['ECA Digital, internet e plataformas', ['lei15211', 'dec12880', 'dec12622', 'eca', 'mci', 'dec8771', 'dec12976', 'lei14852']],
   ['Regulação, agências e carreira', ['lei13848', 'lei9986', 'lei10871', 'dec10411', 'lei13874', 'lc182', 'lei9873']],
   ['Governança e gestão pública', ['dec9203', 'inmpcgu1', 'dec10046']],
