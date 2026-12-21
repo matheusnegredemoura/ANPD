@@ -16,7 +16,9 @@ await p.waitForTimeout(400);
 for (const [bloco, rotulo, comLink] of [['riscos', /^Doutrina · /, false], ['lei-13460', /^Lei 13\.460, art\./, true], ['orcamento', /^(CF\/88|LRF|Lei 4\.320)[^,]*, art\. \d/, true]]) {
   await passo('baralho ' + bloco, async () => {
     await p.click('.aba[data-vista="cards"]');
-    for (const el of await p.locator('#vista-cards input[data-acao="toggle-bloco-card"]:checked').all()) await el.click();
+    for (const el of await p.locator('#vista-cards input[data-acao="toggle-bloco-card"]:checked').all()) { await el.evaluate((e) => { const d = e.closest('details'); if (d) d.open = true; }); await el.click(); }
+    // Baralhos agrupados por disciplina (12/2026): abre o grupo antes de marcar
+    await p.locator('#vista-cards input[data-bloco="' + bloco + '"]').evaluate((e) => { const d = e.closest('details'); if (d) d.open = true; });
     await p.click('#vista-cards input[data-bloco="' + bloco + '"]');
     await p.click('[data-acao="cards-iniciar"]');
     await p.waitForSelector('#sessao:not([hidden]) .card-cloze');

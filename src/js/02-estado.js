@@ -16,7 +16,7 @@ let sessao = null;
 const CAMPOS_UI = ['modo', 'n', 'filtro', 'prova', 'blocos', 'blocosCards', 'camadas', 'lei', 'tema', 'som', 'foco', 'stUltimo'];
 // Escolhas só deste aparelho (não vão para a conta): a aba aberta, "Explorar" aberto, "Personalizar" de Questões aberto e
 // os grupos de blocos abertos nele
-function locaisUI() { return { vista: UI.vista, maisDia: UI.maisDia, qPers: UI.qPers, qGrupos: UI.qGrupos }; }
+function locaisUI() { return { vista: UI.vista, maisDia: UI.maisDia, qPers: UI.qPers, qGrupos: UI.qGrupos, cGrupos: UI.cGrupos }; }
 function gravarLocais() { gravarLS(CHAVE_UI, Object.assign({}, lerLS(CHAVE_UI) || {}, locaisUI())); }
 function prefsUI() { const o = {}; for (const k of CAMPOS_UI) if (UI[k] !== undefined) o[k] = UI[k]; return o; }
 function salvarUI() {

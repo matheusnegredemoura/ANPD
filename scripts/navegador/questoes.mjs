@@ -34,8 +34,8 @@ await passo('Personalizar aberto: opções, grupos por disciplina e Começar fix
   await p.waitForSelector('[data-acao="set-modo"]');
   const btn = (await p.textContent('.comecar-fixo')).trim();
   conferir('Começar diz o que vai começar', btn === 'Começar · 20 itens de treino', btn);
-  const grupos = await p.locator('details.grupo-q').count();
-  conferir('blocos agrupados por disciplina, recolhidos', grupos >= 5 && (await p.locator('details.grupo-q[open]').count()) === 0, String(grupos));
+  const grupos = await p.locator('#vista-questoes details.grupo-q').count();
+  conferir('blocos agrupados por disciplina, recolhidos', grupos >= 5 && (await p.locator('#vista-questoes details.grupo-q[open]').count()) === 0, String(grupos));
   conferir('presets mantidos', (await p.locator('[data-acao="preset"]').count()) === 4);
   const fixo = await p.locator('.comecar-fixo').boundingBox(), abas = await p.locator('#abas').boundingBox();
   conferir('fixo acima da barra de abas', fixo.y + fixo.height <= abas.y, JSON.stringify([fixo, abas]));
@@ -48,17 +48,17 @@ await passo('Personalizar aberto: opções, grupos por disciplina e Começar fix
 });
 
 await passo('um grupo aberto continua aberto ao marcar um bloco e depois de recarregar', async () => {
-  await p.locator('details.grupo-q').first().locator('summary').click();
-  const disc = await p.locator('details.grupo-q').first().getAttribute('data-disc');
-  const cb = p.locator('details.grupo-q[data-disc="' + disc + '"] input[data-acao="toggle-bloco"]').first();
+  await p.locator('#vista-questoes details.grupo-q').first().locator('summary').click();
+  const disc = await p.locator('#vista-questoes details.grupo-q').first().getAttribute('data-disc');
+  const cb = p.locator('#vista-questoes details.grupo-q[data-disc="' + disc + '"] input[data-acao="toggle-bloco"]').first();
   await cb.click();
   await p.waitForTimeout(200);
-  conferir('aberto depois de marcar', (await p.locator('details.grupo-q[data-disc="' + disc + '"][open]').count()) === 1);
-  const info = (await p.textContent('details.grupo-q[data-disc="' + disc + '"] .g-txt')).replace(/\s+/g, ' ');
+  conferir('aberto depois de marcar', (await p.locator('#vista-questoes details.grupo-q[data-disc="' + disc + '"][open]').count()) === 1);
+  const info = (await p.textContent('#vista-questoes details.grupo-q[data-disc="' + disc + '"] .g-txt')).replace(/\s+/g, ' ');
   conferir('o grupo diz quantos estão marcados e quanto pesa na prova', /% da prova|peso/.test(info) && /marcados|blocos?/.test(info), info);
   await p.reload();
   await p.waitForSelector('#vista-questoes .escolhas');
-  conferir('Personalizar e o grupo continuam abertos depois de recarregar', (await p.locator('[data-acao="set-modo"]').count()) === 3 && (await p.locator('details.grupo-q[data-disc="' + disc + '"][open]').count()) === 1);
+  conferir('Personalizar e o grupo continuam abertos depois de recarregar', (await p.locator('[data-acao="set-modo"]').count()) === 3 && (await p.locator('#vista-questoes details.grupo-q[data-disc="' + disc + '"][open]').count()) === 1);
 });
 
 await passo('Começar abre a sessão; recolher esconde o botão', async () => {

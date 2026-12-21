@@ -499,8 +499,8 @@ button.alt{cursor:pointer;transition:border-color .15s}
 .notas-card .n3{border-color:var(--certo);color:var(--certo)}
 .notas-card .n4{border-color:var(--accent);color:var(--accent)}
 .contadores b{font-size:1.4rem}
-.contadores .rev b{color:var(--certo)}
-.contadores .nov b{color:var(--accent)}
+.contadores .rev b{color:var(--ink)}
+.contadores .nov b{color:var(--ink)}
 
 /* Grifos da lei seca */
 .camadas{display:flex;flex-wrap:wrap;gap:6px}
@@ -1391,3 +1391,7 @@ details.grupo-q .g-dom span{white-space:nowrap}
 }
 /* Toque: chips com alvo de 44 px (causa do erro, filtros, presets) */
 @media (pointer:coarse){.chip{min-height:44px}}
+
+/* ===== Página 4 · Cards ===== */
+.cards-topo{display:flex;flex-direction:column;gap:12px}
+.cards-topo details.como-funciona{margin:0}

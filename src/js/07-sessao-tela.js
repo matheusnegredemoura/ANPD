@@ -128,7 +128,7 @@ function cartaoBuscaQuestoes() {
 }
 function listaBlocos(sel, acao, itensDe, dominioDe, opts) {
   let html = '';
-  const recolher = !!(opts && opts.recolher), abertos = new Set(UI.qGrupos || []);
+  const cards = !!(opts && opts.chave === 'cGrupos'), recolher = !!(opts && opts.recolher), chaveG = (opts && opts.chave) || 'qGrupos', abertos = new Set(UI[chaveG] || []);
   for (const disc of DISC) {
     const bs = BLOCOS.filter((b) => b.disciplina === disc.id);
     let parte = '', marc = 0, nB = 0, domSoma = 0, domPeso = 0;
@@ -142,7 +142,7 @@ function listaBlocos(sel, acao, itensDe, dominioDe, opts) {
       nB++; if (sel.has(b.id)) marc++; domSoma += dom * qs.length; domPeso += qs.length;
       const prov = qs.every((q) => q.v === 0);
       parte += '<label class="bloco-op"><input type="checkbox" data-acao="' + acao + '" data-bloco="' + b.id + '"' + (sel.has(b.id) ? ' checked' : '') + '>' +
-        '<div class="txt"><b>' + esc(b.nome) + '</b><small>' + esc(b.dispositivos) + ' · ' + qs.length + ' itens' + (prov ? ' · provisórias, conferir na fonte' : '') + '</small></div>' +
+        '<div class="txt"><b>' + esc(b.nome) + '</b><small>' + esc(b.dispositivos) + ' · ' + (cards ? pl(qs.length, 'card', 'cards') : qs.length + ' itens') + (prov ? ' · provisórias, conferir na fonte' : '') + '</small></div>' +
         // Sem resposta ainda, um traço: "0%" leria como desempenho ruim
         '<div class="dom">' + (dom > 0 ? barra(dom) + '<span>' + Math.round(dom * 100) + '%</span>' : '<span title="Ainda sem respostas">—</span>') + '</div></label>';
     }
@@ -151,8 +151,8 @@ function listaBlocos(sel, acao, itensDe, dominioDe, opts) {
     if (!recolher) { html += '<div class="grupo-blocos"><span class="rotulo">' + esc(disc.nome) + ' · ' + esc(parteProvaTxt) + '</span>' + parte + '</div>'; continue; }
     // Questões (12/2026): cada disciplina é um grupo recolhível com quantos blocos estão marcados e o domínio do grupo
     const domG = domPeso ? domSoma / domPeso : 0;
-    html += '<details class="grupo-blocos grupo-q" data-disc="' + esc(disc.id) + '"' + (abertos.has(disc.id) ? ' open' : '') + '><summary><span class="g-txt"><b>' + esc(disc.nome) + '</b><span class="pequeno mudo">' + esc(parteProvaTxt) + ' · ' + (marc ? marc + ' de ' + nB + ' marcados' : pl(nB, 'bloco', 'blocos')) + '</span></span>' +
-      '<span class="g-dom">' + (domG > 0 ? barra(domG) + '<span>domínio ' + Math.round(domG * 100) + '%</span>' : '<span title="Ainda sem respostas">—</span>') + '</span></summary><div class="g-lista">' + parte + '</div></details>';
+    html += '<details class="grupo-blocos grupo-q" data-grupos="' + chaveG + '" data-disc="' + esc(disc.id) + '"' + (abertos.has(disc.id) ? ' open' : '') + '><summary><span class="g-txt"><b>' + esc(disc.nome) + '</b><span class="pequeno mudo">' + esc(parteProvaTxt) + ' · ' + (marc ? marc + ' de ' + nB + ' marcados' : cards ? pl(nB, 'baralho', 'baralhos') : pl(nB, 'bloco', 'blocos')) + '</span></span>' +
+      '<span class="g-dom">' + (domG > 0 ? barra(domG) + '<span>domínio ' + (domG < 0.005 ? 'menos de 1' : Math.round(domG * 100)) + '%</span>' : '<span title="Ainda sem respostas">—</span>') + '</span></summary><div class="g-lista">' + parte + '</div></details>';
   }
   return html;
 }
@@ -176,13 +176,13 @@ function renderCards() {
   const lote = Math.min(S.perfil.novosCards || 20, novos), hoje = diaLog().nc || 0;
   const vistos = TODOS_CARDS.filter((c) => S.cards[c.id]).length;
   let html = '<div class="cab-grande"><span class="olho-cab"><span class="ponto-atmo" aria-hidden="true"></span>' + fmtNum(CARDS.length) + ' cards cloze · ' + fmtNum(NOTAS.length) + ' notas</span><h1>Cards</h1></div>' +
-    '<details class="como-funciona"><summary>Como funcionam os cards</summary><p class="mudo pequeno">Cada card esconde um dado-chave dentro de uma frase com contexto: a norma, o artigo e a regra em volta. Os marcados “Doutrina” cobrem conceitos de gestão, riscos, dados, IA e economia, que não têm lei de referência. O texto literal dos artigos fica na lei seca, no modo Testar. Responda de cabeça, revele e diga como foi: Errei, Difícil, Bom ou Fácil. O intervalo até a próxima revisão cresce a cada acerto, como no Anki.</p></details>';
+    '<div class="secao cards-topo"><details class="como-funciona"><summary>Como funcionam os cards</summary><p class="mudo pequeno">Cada card esconde um dado-chave dentro de uma frase com contexto: a norma, o artigo e a regra em volta. Os marcados “Doutrina” cobrem conceitos de gestão, riscos, dados, IA e economia, que não têm lei de referência. O texto literal dos artigos fica na lei seca, no modo Testar. Responda de cabeça, revele e diga como foi: Errei, Difícil, Bom ou Fácil. O intervalo até a próxima revisão cresce a cada acerto, como no Anki.</p></details>';
   html += '<div class="contadores"><div class="rev"><b>' + venc + '</b><span>para revisar hoje</span></div><div class="nov"><b>' + novos + '</b><span>novos a estudar</span></div><div><b>' + vistos + '</b><span>já estudados</span></div></div>';
   html += '<div class="linha-btns"><button class="btn primario" data-acao="cards-iniciar"' + (venc || lote ? '' : ' disabled') + '>Estudar (' + (venc + lote) + ')</button>' +
     '<button class="btn" data-acao="cards-so-revisao"' + (venc ? '' : ' disabled') + '>Só revisões (' + venc + ')</button></div>';
-  html += '<p class="pequeno mudo">' + (venc + lote ? (venc ? pl(venc, 'revisão vence', 'revisões vencem') + ' hoje' : 'Nada vence hoje') + (lote ? ' e entram até ' + pl(lote, 'card novo', 'cards novos') + ' por sessão' : '') + '.' : 'Nada para hoje: revisões em dia e nenhum card novo nos baralhos marcados.') + (hoje >= (S.perfil.novosCards || 20) ? ' Hoje você já começou ' + hoje + ' novos: cada um volta nos próximos dias, então a fila de revisão cresce junto.' : '') + '</p>';
-  html += '<div class="secao"><div class="secao-cab"><h2>Baralhos</h2><span class="mudo pequeno">' + (sel.size ? pl(sel.size, 'marcado', 'marcados') : 'todos entram; marque para escolher') + '</span></div>' +
-    listaBlocos(sel, 'toggle-bloco-card', (b) => CARDS_POR_BLOCO.get(b.id) || [], (b) => dominioCardsBloco(b.id)) + '</div>';
+  html += '<p class="pequeno mudo">' + (venc + lote ? (venc ? pl(venc, 'revisão vence', 'revisões vencem') + ' hoje' : 'Nada vence hoje') + (lote ? ' e entram até ' + pl(lote, 'card novo', 'cards novos') + ' por sessão' : '') + '.' : 'Nada para hoje: revisões em dia e nenhum card novo nos baralhos marcados.') + (hoje >= (S.perfil.novosCards || 20) ? ' Hoje você já começou ' + hoje + ' novos: cada um volta nos próximos dias, então a fila de revisão cresce junto.' : '') + '</p></div>';
+  html += '<div class="secao baralhos"><div class="secao-cab"><h2>Baralhos</h2><span class="mudo pequeno">' + (sel.size ? pl(sel.size, 'marcado', 'marcados') : 'todos entram; marque para escolher') + '</span></div>' +
+    listaBlocos(sel, 'toggle-bloco-card', (b) => CARDS_POR_BLOCO.get(b.id) || [], (b) => dominioCardsBloco(b.id), { recolher: true, chave: 'cGrupos' }) + '</div>';
   document.getElementById('vista-cards').innerHTML = html;
 }
 /* ================= Render da sessão ================= */

@@ -66,7 +66,9 @@ await passo('remarcar meta do checklist não paga de novo', async () => {
 
 await passo('card Difícil com 1 dia sobe para 2', async () => {
   await p.click('.aba[data-vista="cards"]');
-  for (const el of await p.locator('#vista-cards input[data-acao="toggle-bloco-card"]:checked').all()) await el.click();
+  for (const el of await p.locator('#vista-cards input[data-acao="toggle-bloco-card"]:checked').all()) { await el.evaluate((e) => { const d = e.closest('details'); if (d) d.open = true; }); await el.click(); }
+  // Baralhos agrupados por disciplina (12/2026): abre o grupo antes de marcar
+  await p.locator('#vista-cards input[data-bloco="' + card.b + '"]').evaluate((e) => { const d = e.closest('details'); if (d) d.open = true; });
   await p.click('#vista-cards input[data-bloco="' + card.b + '"]');
   await p.click('[data-acao="cards-so-revisao"]');
   await p.waitForSelector('#sessao:not([hidden]) .card-cloze');

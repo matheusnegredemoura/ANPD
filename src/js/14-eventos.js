@@ -1,11 +1,11 @@
 /* ================= Eventos ================= */
-// Grupos de blocos de Questões: o aberto/fechado fica guardado neste aparelho, para sobreviver ao redesenho da lista
+// Grupos de blocos de Questões e de baralhos de Cards: o aberto/fechado fica guardado neste aparelho, para sobreviver ao redesenho da lista
 document.addEventListener('toggle', (ev) => {
   const g = ev.target;
   if (!g || !g.matches || !g.matches('details.grupo-q')) return;
-  const set = new Set(UI.qGrupos || []);
+  const k = g.dataset.grupos === 'cGrupos' ? 'cGrupos' : 'qGrupos', set = new Set(UI[k] || []);
   if (g.open) set.add(g.dataset.disc); else set.delete(g.dataset.disc);
-  UI.qGrupos = [...set]; gravarLocais();
+  UI[k] = [...set]; gravarLocais();
 }, true);
 document.addEventListener('click', async (ev) => {
   // Modo Testar da lei seca e das aulas: a tarja some no toque e volta no segundo. Um prazo cortado por outro grifo

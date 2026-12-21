@@ -207,7 +207,7 @@ function novaSessao(cfg, ids) {
   };
 }
 function tituloModo(m) {
-  return { treino: 'Treino', revisao: 'Revisão da lista curta', simulado: 'Simulado Cebraspe', relampago: 'Relâmpago 90 s', cards: 'Cards cloze' }[m] || 'Sessão';
+  return { treino: 'Treino', revisao: 'Revisão da lista curta', simulado: 'Simulado Cebraspe', relampago: 'Relâmpago 90 s', cards: 'Cards' }[m] || 'Sessão';
 }
 // Enquanto um diálogo está aberto, o fundo fica inerte: sem Tab, sem leitor de tela, sem clique.
 // Sem isto o aria-modal="true" de #sessao e #folha é promessa falsa: o Tab saía do diálogo e caía
