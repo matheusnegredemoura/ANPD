@@ -208,8 +208,8 @@ async function executar(a, alvo) {
     case 'toggle-termometro': UI.termometro = !UI.termometro; if (UI.termometro) UI.ranking = false; renderLei(); break;
     case 'neutralizar-vulnerabilidades': {
       const L = LEIS[UI.lei || 'lgpd'], ids = idsVulneraveis(L.artigos.map((x) => diagnosticoArtigo(x.k)));
-      if (!ids.length) { avisar('✓', 'Nenhuma vulnerabilidade crítica', 'Parabéns! Você não tem artigos com desempenho crítico nesta norma.'); break; }
-      iniciarSessao({ modo: 'treino', ids: embaralhar(ids).slice(0, VULN_MAX), gemeos: true, titulo: 'Neutralizar Vulnerabilidades · ' + (L.curto || L.nome), chave: 'vuln:' + (UI.lei || 'lgpd') });
+      if (!ids.length) { avisar('✓', 'Nada em vermelho', 'Nesta norma, nenhum artigo em que você erre mais do que acerta.'); break; }
+      iniciarSessao({ modo: 'treino', ids: embaralhar(ids).slice(0, VULN_MAX), gemeos: true, titulo: 'Onde erro · ' + (L.curto || L.nome), chave: 'vuln:' + (UI.lei || 'lgpd') });
       break;
     }
     case 'camada':

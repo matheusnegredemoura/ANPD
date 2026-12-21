@@ -42,7 +42,9 @@
   --at-q:#2a78d6; --at-c:#eb6834; --at-l:#1baf7a; --at-d:#eda100;
   --f-titulo:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Segoe UI",Roboto,sans-serif;
   --f-corpo:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,sans-serif;
-  --f-mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  /* Números e rótulos usam a fonte do corpo com algarismos tabulares (HIG); monoespaçada só para código. */
+  --f-mono:var(--f-corpo);
+  --f-codigo:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
   --r:16px;
   --r-xl:22px;
   --r-lg:16px;
@@ -143,7 +145,7 @@ p{margin:0}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .mudo{color:var(--ink-2)}
 .pequeno{font-size:.86rem}
-.rotulo{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.rotulo{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums;text-transform:uppercase;color:var(--ink-3)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 .app{max-width:760px;margin:0 auto;padding-inline:16px;padding-bottom:calc(var(--abas-h) + 28px + env(safe-area-inset-bottom,0px))}
@@ -555,7 +557,7 @@ button.alt{cursor:pointer;transition:border-color .15s}
 .prosa{display:flex;flex-direction:column;gap:12px;font-size:.98rem;line-height:1.6;max-width:68ch}
 .prosa h3{font-size:1.1rem;margin-top:6px}
 .prosa ol,.prosa ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
-.area-texto{width:100%;min-height:140px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px;font-family:var(--f-mono);font-size:.78rem}
+.area-texto{width:100%;min-height:140px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px;font-family:var(--f-codigo);font-size:.78rem}
 .diag td:first-child{color:var(--ink-2)}
 .diag td.ok{color:var(--certo);font-weight:700}
 .diag td.no{color:var(--errado);font-weight:700}
@@ -1334,3 +1336,12 @@ details.grupo-q .bloco-op{border:0;border-top:1px solid var(--line);border-radiu
 details.grupo-q .bloco-op .dom span{font-family:var(--f-corpo);font-variant-numeric:tabular-nums}
 .cartao.reais.compacto{border:1px solid var(--line);border-style:solid;background:var(--surface)}
 .cartao.reais.compacto h2{color:var(--ink)}
+
+/* ===== Passada de qualidade (HIG) ===== */
+details.como-funciona{margin:-4px 0 4px}
+details.como-funciona summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--accent);font-size:.92rem;list-style:none}
+details.como-funciona summary::-webkit-details-marker{display:none}
+details.como-funciona summary::after{content:"›";margin-left:6px;transition:transform .15s}
+details.como-funciona[open] summary::after{transform:rotate(90deg)}
+details.como-funciona p{margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){details.como-funciona summary::after{transition:none}}

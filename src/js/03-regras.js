@@ -223,10 +223,10 @@ function cartaoTempo() {
   const semDias = sem.filter(([, x]) => segundosEstudo(x) >= 600).length;
   const semMetas = sem.filter(([iso]) => metaMin(iso)), semOk = semMetas.filter(([iso, x]) => segundosEstudo(x) >= metaMin(iso) * 60).length;
   const met = (v, rot) => '<div><b class="mono">' + v + '</b><span>' + rot + '</span></div>';
-  return '<div class="cartao"><div class="secao-cab"><h2>Tempo de estudo</h2><span class="mono pequeno mudo">' + (meta ? 'meta do plano ' + fmtDur(meta * 60) + (metaComum(h) && meta > metaComum(h) ? ' (dia longo; nos outros, ' + fmtDur(metaComum(h) * 60) + ')' : '') : 'dia sem meta no plano') + '</span></div>' +
+  return '<div class="cartao"><div class="secao-cab"><h2>Tempo de estudo</h2><span class="pequeno mudo">' + (meta ? 'meta ' + fmtDur(meta * 60) + (metaComum(h) && meta > metaComum(h) ? ' (dia longo; nos outros, ' + fmtDur(metaComum(h) * 60) + ')' : '') : 'dia sem meta no plano') + '</span></div>' +
     '<div class="tempo-topo"><span class="tempo-grande mono" id="tempo-hoje">' + fmtDur(seg) + '</span><span class="mudo">' + (meta ? (seg >= meta * 60 ? 'meta cumprida' : 'faltam ' + fmtDur(meta * 60 - seg)) : 'hoje') + '</span></div>' +
     (meta ? '<div class="barra" id="tempo-barra"><i style="width:' + Math.min(100, Math.round((seg / 60 / meta) * 100)) + '%"></i></div>' : '') +
-    '<p class="pequeno mudo">Últimos 7 dias: <b>' + fmtDur(semSeg) + '</b> em ' + pl(semDias, 'dia', 'dias') + (semMetas.length ? ' · meta cumprida em ' + semOk + ' de ' + semMetas.length : '') + '.</p>' +
+    '<p class="pequeno mudo">' + (semSeg < 60 ? 'Nenhum estudo registrado nos últimos 7 dias.' : 'Últimos 7 dias: <b>' + fmtDur(semSeg) + '</b>' + (semDias ? ' · ' + pl(semDias, 'dia', 'dias') + ' com 10 min ou mais' : ', nenhum dia passou de 10 min') + (semMetas.length && semOk ? ' · meta cumprida em ' + semOk + ' de ' + semMetas.length : '') + '.') + '</p>' +
     '<details class="det-tempo" data-det="tempo"' + (UI.det.tempo ? ' open' : '') + '><summary>Detalhes de hoje e da semana</summary>' +
     (seg ? '<div class="tempo-pilha" role="img" aria-label="' + esc('Hoje por atividade: ' + ATIV.map(([k, nome]) => nome + ' ' + fmtDur(t[k] || 0)).join(', ')) + '">' + ATIV.filter(([k]) => (t[k] || 0) >= 30).map(([k, nome]) => '<i style="flex-grow:' + t[k] + ';background:var(--at-' + k + ')" data-dica="' + esc(nome + ': ' + fmtDur(t[k])) + '"></i>').join('') + '</div>' : '') +
     legendaTempo(t) +

@@ -319,13 +319,15 @@ function renderLei() {
   const L = LEIS[UI.lei];
   const arts = L.artigos;
   const lidos = arts.filter((a) => S.perfil.lidos && S.perfil.lidos[a.k]).length;
-  let html = '<div class="secao"><div class="sel-lei-caixa">' + seletorLei() + '</div>' +
+  const nLidos = Object.keys(S.perfil.lidos || {}).length;
+  let html = '<div class="cab-grande"><span class="olho-cab"><span class="ponto-atmo" aria-hidden="true"></span>' + pl(Object.keys(LEIS).length, 'norma', 'normas') + ' · ' + pl(nLidos, 'artigo lido', 'artigos lidos') + '</span><h1>Lei seca</h1></div>' +
+    '<div class="secao"><div class="sel-lei-caixa">' + seletorLei() + '</div>' +
     '<div class="secao-cab"><h2>' + esc(L.nome) + '</h2><a class="pequeno" href="' + esc(L.url) + '" target="_blank" rel="noopener">Fonte oficial ↗</a></div>' +
     (L.aviso ? '<p class="aviso-conferir">' + esc(L.aviso) + '</p>' : '') +
     '<p class="pequeno mudo">' + pl(arts.length, 'unidade', 'unidades') + ' · ' + lidos + ' lida' + (lidos === 1 ? '' : 's') + ' · ' + pl((arts.reduce((n, a) => n + (POR_ART.get(a.k) || []).length, 0)), 'questão ligada', 'questões ligadas') + '</p>' +
     '<input class="busca" aria-keyshortcuts="/" id="busca-lei" type="search" placeholder="Buscar em todas as normas" title="Ex.: quinze dias, encarregado, Senado" value="' + esc(UI.busca) + '" aria-label="Buscar em todas as normas">' +
-    '<div class="chips"><button class="chip" data-acao="ranking" aria-pressed="' + (UI.ranking && !UI.termometro) + '">Mais importantes primeiro</button><button class="chip" data-acao="ler-tudo">Ler do início</button><button class="chip" data-acao="toggle-termometro" aria-pressed="' + !!UI.termometro + '">Termômetro de Vulnerabilidades</button></div>' +
-    '<p class="pequeno mudo">Estrelas: quanto o artigo pesa no banco, comparado com os outros desta norma. Pontos: acertos e erros. Borda termossensível: Crítico, Atenção, Dominado.</p></div>';
+    '<div class="chips"><button class="chip" data-acao="ranking" aria-pressed="' + (UI.ranking && !UI.termometro) + '">Mais importantes primeiro</button><button class="chip" data-acao="ler-tudo">Ler do início</button></div>' +
+    '<p class="pequeno mudo">Estrelas: quanto o artigo cai, comparado com os outros desta norma. Pontos: seus acertos e erros. Cor da borda: vermelho, você erra; amarelo, atenção; verde, domina.</p></div>';
   // Um diagnóstico por artigo, reaproveitado no termômetro, no ranking de vulnerabilidades e na grade de artigos
   const diag = new Map(arts.map((a) => [a.k, diagnosticoArtigo(a.k)]));
   const diagArts = [...diag.values()];
@@ -336,18 +338,17 @@ function renderLei() {
   const totQuestoesVerm = Math.min(VULN_MAX, idsVulneraveis(diagArts).length);
 
   html += '<div class="cartao destaque termometro-card">' +
-    '<div class="secao-cab"><h2>Termômetro de Vulnerabilidade · ' + esc(L.curto || L.nome) + '</h2>' +
-    '<span class="selo mono">' + vermArts.length + ' Críticos · ' + amarArts.length + ' Atenção · ' + verdArts.length + ' Dominados</span></div>' +
-    '<p class="pequeno">Diagnóstico do seu desempenho cruzando as questões com os artigos da norma. Identifica onde a banca Cebraspe pode te derrubar.</p>' +
+    '<div class="secao-cab"><h2>Onde você erra na ' + esc(L.curto || L.nome) + '</h2></div>' +
+    '<p class="pequeno">' + (vermArts.length + amarArts.length + verdArts.length ? '<b>' + pl(vermArts.length, 'artigo', 'artigos') + '</b> em que você erra, ' + amarArts.length + ' pedindo atenção e ' + verdArts.length + ' dominados. ' : 'Ainda sem respostas nesta norma: responda itens dela e o mapa aparece aqui. ') + 'O resto ainda não foi cobrado nas suas sessões.</p>' +
     '<div class="termo-barra-container"><div class="termo-barra">' +
-      '<div class="termo-seg verm" style="width:' + pct(vermArts.length, arts.length) + '%" title="' + vermArts.length + ' Artigos Críticos"></div>' +
-      '<div class="termo-seg amar" style="width:' + pct(amarArts.length, arts.length) + '%" title="' + amarArts.length + ' Artigos em Atenção"></div>' +
-      '<div class="termo-seg verd" style="width:' + pct(verdArts.length, arts.length) + '%" title="' + verdArts.length + ' Artigos Dominados"></div>' +
-      '<div class="termo-seg neut" style="width:' + pct(neutArts.length, arts.length) + '%" title="' + neutArts.length + ' Não Testados"></div>' +
+      '<div class="termo-seg verm" style="width:' + pct(vermArts.length, arts.length) + '%" title="' + vermArts.length + ' artigos em que você erra"></div>' +
+      '<div class="termo-seg amar" style="width:' + pct(amarArts.length, arts.length) + '%" title="' + amarArts.length + ' artigos em atenção"></div>' +
+      '<div class="termo-seg verd" style="width:' + pct(verdArts.length, arts.length) + '%" title="' + verdArts.length + ' artigos dominados"></div>' +
+      '<div class="termo-seg neut" style="width:' + pct(neutArts.length, arts.length) + '%" title="' + neutArts.length + ' ainda sem respostas"></div>' +
     '</div></div>' +
     '<div class="linha-btns" style="margin-top:10px">' +
-      (vermArts.length ? '<button class="btn primario" data-acao="neutralizar-vulnerabilidades">' + esc(rotuloPausa('vuln:' + (UI.lei || 'lgpd'), 'Neutralizar Vulnerabilidades (' + pl(totQuestoesVerm, 'item crítico', 'itens críticos') + ')')) + '</button>' : amarArts.length ? '<button class="btn primario" data-acao="neutralizar-vulnerabilidades">Treinar Artigos em Atenção (' + amarArts.length + ')</button>' : '') +
-      '<button class="chip" data-acao="toggle-termometro" aria-pressed="' + !!UI.termometro + '">' + (UI.termometro ? 'Ver estrutura da lei' : 'Ver ranking de vulnerabilidades') + '</button>' +
+      (vermArts.length ? '<button class="btn primario" data-acao="neutralizar-vulnerabilidades">' + esc(rotuloPausa('vuln:' + (UI.lei || 'lgpd'), 'Refazer onde erro · ' + pl(totQuestoesVerm, 'item', 'itens'))) + '</button>' : amarArts.length ? '<button class="btn primario" data-acao="neutralizar-vulnerabilidades">Treinar os ' + amarArts.length + ' artigos em atenção</button>' : '') +
+      '<button class="chip" data-acao="toggle-termometro" aria-pressed="' + !!UI.termometro + '">' + (UI.termometro ? 'Ver a lei por capítulos' : 'Ver do pior para o melhor') + '</button>' +
     '</div></div>';
   if (UI.busca.trim().length >= 3) html += '<div class="resultado-busca">' + buscarLei(UI.busca) + '</div>';
   else if (UI.termometro) {
@@ -365,7 +366,7 @@ function renderLei() {
       for (const { a, d } of diagList) {
         const estStr = d.est ? '★'.repeat(d.est) : '';
         const nivelLabel = d.nivel === 'vermelho' ? 'Crítico' : d.nivel === 'amarelo' ? 'Atenção' : d.nivel === 'verde' ? 'Dominado' : 'Não testado';
-        const taxaStr = d.taxa != null ? d.taxa + '% acerto (' + d.c + 'C / ' + d.e + 'E)' : d.tot + ' questões no banco';
+        const taxaStr = d.taxa != null ? d.taxa + '% de acerto · ' + d.c + ' certos, ' + d.e + ' errados' : d.tot + ' questões no banco';
         html += '<div class="ranking-vuln-item ' + (d.nivel === 'vermelho' ? 'verm' : d.nivel === 'amarelo' ? 'amar' : d.nivel === 'verde' ? 'verd' : '') + '">' +
           '<div style="flex:1;min-width:200px">' +
             '<div style="display:flex;align-items:center;gap:6px">' +
@@ -508,13 +509,13 @@ function renderArtigo(k) {
   let avisoVuln = '';
   if (dArt.tot > 0) {
     if (dArt.nivel === 'vermelho') {
-      avisoVuln = '<div class="aviso-vulnerabilidade verm"><div><b>Ponto Crítico Cebraspe:</b> ' + (dArt.taxa != null ? dArt.taxa + '% de acerto (' + dArt.c + 'C / ' + dArt.e + 'E)' : 'Sem acertos consolidados') + (dArt.pendentes ? ' · ' + pl(dArt.pendentes, 'questão', 'questões') + ' com erro pendente' : '') + '.</div>' +
+      avisoVuln = '<div class="aviso-vulnerabilidade verm"><div><b>Você erra aqui:</b> ' + (dArt.taxa != null ? dArt.taxa + '% de acerto (' + pl(dArt.c, 'acerto', 'acertos') + ', ' + pl(dArt.e, 'erro', 'erros') + ')' : 'Sem acertos consolidados') + (dArt.pendentes ? ' · ' + pl(dArt.pendentes, 'questão', 'questões') + ' com erro pendente' : '') + '.</div>' +
         (qs.length ? '<button class="btn pequeno primario" data-acao="treinar-art" data-art="' + esc(k) + '">Treinar questões (' + qs.length + ')</button>' : '') + '</div>';
     } else if (dArt.nivel === 'amarelo') {
-      avisoVuln = '<div class="aviso-vulnerabilidade amar"><div><b>Artigo em Atenção:</b> ' + (dArt.taxa != null ? dArt.taxa + '% de acerto (' + dArt.c + 'C / ' + dArt.e + 'E)' : 'Artigo relevante (' + '★'.repeat(dArt.est) + ') ainda não testado') + '.</div>' +
+      avisoVuln = '<div class="aviso-vulnerabilidade amar"><div><b>Pede atenção:</b> ' + (dArt.taxa != null ? dArt.taxa + '% de acerto (' + pl(dArt.c, 'acerto', 'acertos') + ', ' + pl(dArt.e, 'erro', 'erros') + ')' : 'Artigo relevante (' + '★'.repeat(dArt.est) + ') ainda não testado') + '.</div>' +
         (qs.length ? '<button class="btn pequeno" data-acao="treinar-art" data-art="' + esc(k) + '">Treinar questões (' + qs.length + ')</button>' : '') + '</div>';
     } else if (dArt.nivel === 'verde') {
-      avisoVuln = '<div class="aviso-vulnerabilidade verd"><div><b>Artigo Dominado:</b> ' + dArt.taxa + '% de acerto consolidado nas questões resolvidas (' + dArt.c + 'C / ' + dArt.e + 'E).</div></div>';
+      avisoVuln = '<div class="aviso-vulnerabilidade verd"><div><b>Dominado:</b> ' + dArt.taxa + '% de acerto nas questões resolvidas (' + pl(dArt.c, 'acerto', 'acertos') + ', ' + pl(dArt.e, 'erro', 'erros') + ').</div></div>';
     }
   }
   const fria = leituraFria(k);

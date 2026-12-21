@@ -7,16 +7,16 @@ const browser = await abrirNavegador();
 const { conferir, passo, fim } = placar();
 const erros = [];
 const ctx = await browser.newContext({ viewport: { width: 400, height: 860 } });
-await ctx.addInitScript(() => {
-  if (sessionStorage.getItem('semeado')) return;
-  sessionStorage.setItem('semeado', '1');
-  localStorage.setItem('painel-anpd-ui', JSON.stringify({ vista: 'questoes', maisDia: false, qPers: false }));
-});
 const p = await ctx.newPage();
 p.setDefaultTimeout(8000);
 vigiarErros(p, erros);
 await p.goto(APP);
+// Sem script de início que grave no armazenamento (no file:// ele às vezes zera o armazenamento na recarga; ver comum.mjs):
+// abre a aba e recolhe o Personalizar como a pessoa faria, o que também fica gravado
+await p.click('.aba[data-vista="questoes"]');
 await p.waitForSelector('#vista-questoes .escolhas');
+if (await p.locator('[data-acao="set-modo"]').count()) await p.click('[data-acao="personalizar"]');
+await p.waitForSelector('[data-acao="set-modo"]', { state: 'detached' });
 
 await passo('fechada: escolhas prontas no topo, Personalizar recolhido com o resumo', async () => {
   const tits = await p.locator('#vista-questoes .escolha .escolha-txt b').allTextContents();
