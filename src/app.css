@@ -1414,3 +1414,8 @@ details.grupo-q .g-dom span{white-space:nowrap}
 /* Título grande em toda sub-tela: o primeiro título do conteúdo, logo depois do "← Mais", ganha o tamanho do cabeçalho das abas */
 #vista-mais>.voltar+.cab-sub{margin-top:6px}
 #vista-mais>.voltar+.prosa>h2:first-child,#vista-mais>.voltar+.secao>.secao-cab:first-child>h2,#vista-mais>.voltar+h2,#vista-mais>.voltar+.secao-cab>h2{font-size:clamp(1.7rem,5.5vw,2.1rem);font-weight:700;letter-spacing:-.03em;line-height:1.12}
+
+/* ===== Página 7 · Simulado ===== */
+/* Dentro do Personalizar, os blocos do simulado (prova inteira, provas recentes) são seções da lista, não caixas dentro da caixa */
+.secao.personalizar .cartao{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:14px 0 4px;margin:0}
+.secao.personalizar .cartao .secao-cab h2{font-size:1.02rem}

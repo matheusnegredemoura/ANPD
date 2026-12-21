@@ -256,7 +256,7 @@ function resumoSimulado() {
   }
   const fmt = (nome, x) => nome + ': <b>' + x.r + '/' + x.n + '</b>' + (x.br ? ' (' + x.br + ' em branco)' : '');
   const duas = partes.b.n && partes.e.n;
-  const txt = duas ? fmt('P1 · Básicos', partes.b) + ' · ' + fmt('P2 · Específicos', partes.e)
+  const txt = duas ? fmt('Básicos', partes.b) + ' · ' + fmt('Específicos', partes.e)
     : fmt('Respondidos', { n: partes.b.n + partes.e.n, r: partes.b.r + partes.e.r, br: partes.b.br + partes.e.br });
   const duv = sessao.ids.filter((id) => sessao.duv[id]).length;
   return '<p class="pequeno resumo-sim">' + txt + (duv ? ' · ' + pl(duv, 'com dúvida', 'com dúvida') : '') + '</p>';
@@ -325,7 +325,7 @@ function renderItem(q) {
         '<button class="bolha e' + (marcada === 'E' ? ' marcada' : '') + '" data-acao="responder" data-r="E"><span class="oval"><span>E</span></span>Errado</button>' + branco + '</div>';
       html += '<div class="resp-rodape">' + duvidaEl + '<p class="atalhos">C = certo · E = errado' + (sim ? ' · B = em branco · ← → navegam · U = próximo sem resposta' : branco ? ' · B = em branco' : '') + (duvidaEl ? ' · D = dúvida' : '') + '</p></div>';
     }
-    if (sim) html += '<div class="linha-btns"><button class="btn" data-acao="anterior"' + (sessao.i ? '' : ' disabled') + '>Anterior</button><button class="btn" data-acao="proximo"' + (sessao.i < sessao.ids.length - 1 ? '' : ' disabled') + '>Próximo</button><button class="btn primario" data-acao="entregar">Entregar (' + Object.keys(sessao.resp).length + '/' + sessao.ids.length + ')</button></div>';
+    if (sim) html += '<div class="linha-btns"><button class="btn" data-acao="anterior"' + (sessao.i ? '' : ' disabled') + '>Anterior</button><button class="btn" data-acao="proximo"' + (sessao.i < sessao.ids.length - 1 ? '' : ' disabled') + '>Próximo</button><button class="btn' + (Object.keys(sessao.resp).length >= sessao.ids.length ? ' primario' : '') + '" data-acao="entregar">Entregar (' + Object.keys(sessao.resp).length + '/' + sessao.ids.length + ')</button></div>';
     html += '</div>';
   } else {
     const r = sessao.resp[id], ok = r === q.g, br = r === BRANCO, gab = q.al ? 'a letra ' + q.g : q.g === 'C' ? 'CERTO' : 'ERRADO';
