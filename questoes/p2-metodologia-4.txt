@@ -1,0 +1,454 @@
+bloco: economia
+// Metodologia de pesquisa, lote 2 (simulado semanal): métodos quantitativos e análise de dados (escalas de medida,
+// medidas de posição e de dispersão, amostragem, testes, regressão e seus problemas, séries temporais e desenhos de
+// identificação causal). Itens doutrinários e autorais.
+
+=== mp4-01
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (métodos quantitativos)
+armadilha: conceito
+dif: 2
+enunciado: Em métodos quantitativos, a variável “setor econômico da empresa” é medida em escala nominal, pois suas categorias não têm ordem natural, ao passo que o “nível de risco” classificado como baixo, médio e alto é variável ordinal.
+comentario: Certo. Na escala nominal, as categorias só se distinguem; na ordinal, há ordem, mas não distância definida entre as categorias.
+
+=== mp4-02
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (métodos quantitativos)
+armadilha: conceito
+dif: 3
+enunciado: Em métodos quantitativos, como a temperatura em graus Celsius tem zero, ela é medida em escala de razão, de modo que 20 °C correspondem ao dobro do calor de 10 °C.
+comentario: Errado. O zero da escala Celsius é arbitrário, não ausência de temperatura; trata-se de escala intervalar, em que razões não têm significado. Escala de razão tem zero absoluto, como o valor de uma multa.
+
+=== mp4-03
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (métodos quantitativos)
+armadilha: conceito
+dif: 2
+enunciado: A mediana é a medida de posição que divide o conjunto ordenado de dados em duas metades e, por isso, é menos afetada por valores extremos do que a média aritmética.
+comentario: Certo. Se uma multa muito alta entra na base, a média sobe bastante; a mediana quase não se move.
+
+=== mp4-04
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (métodos quantitativos)
+armadilha: conceito
+dif: 2
+enunciado: A moda é a medida de posição que corresponde ao valor central da distribuição ordenada, e só pode ser calculada para variáveis quantitativas.
+comentario: Errado. A moda é o valor mais frequente e pode ser usada inclusive para variáveis nominais (o setor com mais empresas fiscalizadas, por exemplo). O valor central é a mediana.
+
+=== mp4-05
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (métodos quantitativos)
+armadilha: conceito
+dif: 3
+enunciado: O desvio padrão mede a dispersão dos dados em torno da média, na mesma unidade da variável, e corresponde à raiz quadrada da variância.
+comentario: Certo. Por estar na unidade original, o desvio padrão é mais fácil de interpretar que a variância.
+
+=== mp4-06
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (métodos quantitativos)
+armadilha: conceito
+dif: 3
+enunciado: Dois conjuntos de dados com a mesma média têm, necessariamente, a mesma dispersão, razão pela qual a média é suficiente para descrevê-los.
+comentario: Errado. Conjuntos com a mesma média podem ter dispersões muito diferentes. A descrição adequada combina medida de posição e medida de dispersão.
+
+=== mp4-07
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (métodos quantitativos)
+armadilha: conceito
+dif: 3
+enunciado: O coeficiente de variação, razão entre o desvio padrão e a média, permite comparar a dispersão relativa de variáveis medidas em unidades ou escalas diferentes.
+comentario: Certo. Como é adimensional, ele compara, por exemplo, a variabilidade do número de reclamações e a do valor das multas.
+
+=== mp4-08
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (métodos quantitativos)
+armadilha: conceito
+dif: 2
+enunciado: Em uma distribuição assimétrica à direita, como a de renda, a média costuma ser menor que a mediana, pois os valores mais altos são raros.
+comentario: Errado. Na assimetria à direita, os valores altos, ainda que raros, puxam a média para cima: a média costuma ser maior que a mediana.
+
+=== mp4-09
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (métodos quantitativos)
+armadilha: conceito
+dif: 2
+enunciado: Na distribuição normal, cerca de 95% das observações ficam a menos de dois desvios padrão da média, e a curva é simétrica em torno dela.
+comentario: Certo. É a regra empírica: aproximadamente 68%, 95% e 99,7% das observações a um, dois e três desvios padrão.
+
+=== mp4-10
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (métodos quantitativos)
+armadilha: conceito
+dif: 3
+enunciado: O teorema do limite central afirma que qualquer variável observada em amostras grandes passa a ter distribuição normal.
+comentario: Errado. O teorema trata da distribuição da média amostral: para amostras grandes, ela se aproxima da normal, qualquer que seja a distribuição da variável. A variável em si mantém sua distribuição.
+
+=== mp4-11
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (métodos quantitativos)
+armadilha: comparacao
+dif: 3
+enunciado: Na amostragem sistemática, sorteia-se um ponto de partida e seleciona-se cada k-ésimo elemento de uma lista, procedimento que pode gerar viés se a lista tiver periodicidade que coincida com o intervalo.
+comentario: Certo. Se a lista estiver ordenada em ciclos, o intervalo pode selecionar sempre o mesmo tipo de elemento.
+
+=== mp4-12
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (métodos quantitativos)
+armadilha: comparacao
+dif: 2
+enunciado: A amostragem por conveniência é modalidade de amostragem probabilística, porque todos os elementos que estavam disponíveis no momento da coleta tiveram a mesma chance de participar.
+comentario: Errado. A amostragem por conveniência é não probabilística: inclui quem está acessível, sem probabilidade conhecida de seleção, o que impede a generalização estatística.
+
+=== mp4-13
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (métodos quantitativos)
+armadilha: conceito
+dif: 3
+enunciado: A amostragem em bola de neve, em que participantes indicam outros, é útil para alcançar populações de difícil acesso, mas tende a concentrar a amostra em redes de contato semelhantes.
+comentario: Certo. É técnica não probabilística, comum em pesquisas qualitativas com grupos pequenos ou ocultos.
+
+=== mp4-14
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (métodos quantitativos)
+armadilha: conceito
+dif: 3
+enunciado: Para manter a mesma margem de erro, o tamanho da amostra necessário cresce na mesma proporção do tamanho da população, de modo que uma população dez vezes maior exige amostra dez vezes maior.
+comentario: Errado. Para populações grandes, o tamanho necessário depende pouco do tamanho da população e muito da margem de erro e da variabilidade desejadas.
+
+=== mp4-15
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (regressão e inferência)
+armadilha: conceito
+dif: 3
+enunciado: O teste qui-quadrado de independência verifica se duas variáveis categóricas estão associadas, comparando as frequências observadas na tabela de contingência com as esperadas sob a hipótese de independência.
+comentario: Certo. Exemplo: verificar se o tipo de infração está associado ao setor da empresa fiscalizada.
+
+=== mp4-16
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (regressão e inferência)
+armadilha: conceito
+dif: 3
+enunciado: O teste t para duas amostras independentes é indicado para verificar a associação entre duas variáveis categóricas, como setor econômico e tipo de infração.
+comentario: Errado. O teste t compara médias de uma variável quantitativa entre dois grupos. Associação entre duas variáveis categóricas é verificada com o teste qui-quadrado.
+
+=== mp4-17
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (regressão e inferência)
+armadilha: conceito
+dif: 3
+enunciado: Quando a variável dependente é binária, como ter ou não sofrido incidente de segurança, a regressão logística é alternativa usual à regressão linear, pois modela a probabilidade do evento.
+comentario: Certo. A regressão logística mantém as probabilidades estimadas entre 0 e 1, o que a linear não garante.
+
+=== mp4-18
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (regressão e inferência)
+armadilha: conceito
+dif: 3
+enunciado: Multicolinearidade é o problema de regressão que ocorre quando a variável dependente é muito correlacionada com as variáveis explicativas, o que torna o modelo inútil.
+comentario: Errado. Multicolinearidade é a correlação forte entre as variáveis explicativas, que dificulta separar o efeito de cada uma e infla os erros padrão. Correlação da dependente com as explicativas é o que se espera do modelo.
+
+=== mp4-19
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (regressão e inferência)
+armadilha: conceito
+dif: 3
+enunciado: Heterocedasticidade, em regressão, é a situação em que a variância dos erros não é constante entre as observações, o que compromete os erros padrão usuais e pode exigir correções na inferência.
+comentario: Certo. Os coeficientes por mínimos quadrados continuam não viesados, mas os testes de significância ficam incorretos sem correção.
+
+=== mp4-20
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (regressão e inferência)
+armadilha: conceito
+dif: 2
+enunciado: Na regressão linear, é seguro usar o modelo estimado para prever valores muito além da faixa de dados observada, pois a relação linear se mantém indefinidamente.
+comentario: Errado. A extrapolação fora da faixa observada é arriscada: nada garante que a relação continue linear nem que os mesmos fatores atuem.
+
+=== mp4-21
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (regressão e inferência)
+armadilha: conceito
+dif: 3
+enunciado: Com amostras muito grandes, coeficientes de magnitude desprezível podem ser estatisticamente significativos, motivo pelo qual a análise de regressão deve considerar também o tamanho do efeito.
+comentario: Certo. Significância responde se o efeito é distinguível de zero; o tamanho do efeito responde se ele importa.
+
+=== mp4-22
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (regressão e inferência)
+armadilha: conceito
+dif: 3
+enunciado: Testar dezenas de hipóteses na mesma base e relatar apenas as que deram significativas é procedimento adequado, pois cada teste isolado mantém o nível de significância escolhido.
+comentario: Errado. Com muitos testes, cresce a chance de encontrar resultados significativos por acaso. Relatar só esses é prática enviesada; é preciso corrigir para comparações múltiplas e relatar todos os testes feitos.
+
+=== mp4-23
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (padrões e tendências)
+armadilha: conceito
+dif: 2
+enunciado: Na análise de séries temporais, uma série pode ser decomposta em tendência, sazonalidade e componente irregular, o que ajuda a distinguir mudanças estruturais de oscilações previsíveis.
+comentario: Certo. A decomposição separa o movimento de longo prazo, o padrão periódico e o ruído.
+
+=== mp4-24
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (padrões e tendências)
+armadilha: causalidade
+dif: 3
+enunciado: Duas séries temporais que crescem ao longo dos anos, como o número de usuários de internet e o de reclamações a uma agência, têm correlação alta que comprova relação causal entre elas.
+comentario: Errado. Séries com tendência comum costumam ter correlação alta mesmo sem relação causal; é a regressão espúria entre séries. É preciso remover a tendência ou usar métodos próprios de séries temporais.
+
+=== mp4-25
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (padrões e tendências)
+armadilha: conceito
+dif: 3
+enunciado: Na identificação de padrões em grandes bases, modelos muito ajustados aos dados de treino podem apresentar desempenho ruim em dados novos, fenômeno conhecido como sobreajuste.
+comentario: Certo. Por isso se reserva parte dos dados para teste: o desempenho que importa é o obtido em dados que o modelo não viu.
+
+=== mp4-26
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (padrões e tendências)
+armadilha: conceito
+dif: 2
+enunciado: A detecção de anomalias em bases de dados serve apenas para eliminar erros de digitação e não tem utilidade para identificar fraudes ou comportamentos atípicos.
+comentario: Errado. A detecção de anomalias identifica observações que destoam do padrão e é usada justamente para indicar possíveis fraudes, incidentes e condutas atípicas, a serem investigadas.
+
+=== mp4-27
+gab: C
+tema: mp-avaliacao
+ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
+armadilha: conceito
+dif: 3
+enunciado: Na regressão descontínua, desenho de avaliação de impacto, compara-se quem ficou logo acima e logo abaixo de um ponto de corte de elegibilidade, supondo que esses grupos sejam semelhantes exceto pelo acesso à política.
+comentario: Certo. Exemplo: empresas com faturamento pouco acima e pouco abaixo do limite de uma obrigação. O efeito estimado vale para a vizinhança do corte.
+
+=== mp4-28
+gab: E
+tema: mp-avaliacao
+ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
+armadilha: conceito
+dif: 3
+enunciado: O efeito estimado por regressão descontínua vale igualmente para todos os beneficiários da política, inclusive os muito distantes do ponto de corte.
+comentario: Errado. A estimativa é local: vale para as unidades próximas do corte. Generalizar para quem está longe dele exige hipóteses adicionais.
+
+=== mp4-29
+gab: C
+tema: mp-avaliacao
+ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
+armadilha: conceito
+dif: 3
+enunciado: Uma variável instrumental válida deve influenciar a participação na política e afetar o resultado apenas por meio dessa participação, o que permite estimar efeitos causais mesmo com variáveis omitidas.
+comentario: Certo. As duas condições, relevância e exclusão, são o núcleo do método; a segunda não pode ser testada diretamente e exige argumentação cuidadosa.
+
+=== mp4-30
+gab: E
+tema: mp-avaliacao
+ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
+armadilha: conceito
+dif: 3
+enunciado: Em experimentos aleatorizados, o efeito da política é estimado comparando-se apenas os participantes que efetivamente aderiram à intervenção com todo o grupo de controle, descartando os sorteados que não aderiram.
+comentario: Errado. Descartar os sorteados que não aderiram quebra a comparabilidade criada pelo sorteio. A análise por intenção de tratar compara todos os sorteados com todo o grupo de controle.
+
+=== mp4-31
+gab: C
+tema: mp-avaliacao
+ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
+armadilha: conceito
+dif: 2
+enunciado: Na avaliação de impacto, a linha de base, coletada antes da intervenção, permite comparar a evolução dos grupos e verificar se eram semelhantes antes da política.
+comentario: Certo. Sem linha de base, fica difícil saber se diferenças depois da política já existiam antes.
+
+=== mp4-32
+gab: E
+tema: mp-avaliacao
+ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: uma agência comparou o número de incidentes das empresas que aderiram voluntariamente a um selo de boas práticas com o das que não aderiram e encontrou menos incidentes no primeiro grupo. Assertiva: a diferença mede o efeito causal do selo.
+comentario: Errado. A adesão voluntária gera autosseleção: empresas que já cuidavam melhor dos dados tendem a aderir. Sem desenho que controle essa seleção, a diferença não mede o efeito do selo.
+
+=== mp4-33
+gab: C
+tema: mp-avaliacao
+ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
+armadilha: conceito
+dif: 3
+enunciado: Na avaliação de impacto, efeitos de transbordamento ocorrem quando a política afeta também o grupo de controle, como quando empresas não fiscalizadas melhoram sua conduta por temerem fiscalização, o que pode levar a subestimar o impacto.
+comentario: Certo. Se o grupo de controle também muda por causa da política, a diferença entre os grupos fica menor que o efeito real.
+
+=== mp4-34
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (limitações metodológicas)
+armadilha: conceito
+dif: 2
+enunciado: O erro amostral pode ser eliminado por completo com o aumento do tamanho da amostra, o que torna dispensável qualquer cuidado com o instrumento de medição.
+comentario: Errado. Aumentar a amostra reduz o erro amostral, mas não corrige erros não amostrais, como perguntas mal formuladas, não resposta e erros de registro.
+
+=== mp4-35
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (limitações metodológicas)
+armadilha: conceito
+dif: 3
+enunciado: A não resposta em pesquisas amostrais pode gerar viés quando quem deixa de responder difere sistematicamente de quem responde em relação à variável estudada.
+comentario: Certo. A taxa de resposta, sozinha, não diz tudo: importa se os que não responderam são diferentes dos que responderam.
+
+=== mp4-36
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (limitações metodológicas)
+armadilha: conceito
+dif: 3
+enunciado: A falácia ecológica consiste em tirar conclusões sobre grupos a partir de dados individuais, como afirmar que um município é inseguro porque um de seus moradores sofreu fraude.
+comentario: Errado. A falácia ecológica é o inverso: inferir características de indivíduos a partir de dados agregados de grupos, como concluir que cada morador de um município com alta taxa de fraude foi vítima.
+
+=== mp4-37
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (limitações metodológicas)
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: em pesquisa por telefone sobre conhecimento da LGPD, os entrevistados tendem a afirmar que leem as políticas de privacidade, embora poucos o façam. Assertiva: o fenômeno é exemplo de viés de desejabilidade social, que compromete a validade das respostas.
+comentario: Certo. Respondentes tendem a dar a resposta socialmente aprovada. Perguntas indiretas, anonimato e dados de comportamento real ajudam a reduzir o problema.
+
+=== mp4-38
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (limitações metodológicas)
+armadilha: conceito
+dif: 2
+enunciado: O efeito Hawthorne é a alteração no comportamento dos participantes causada pela mudança das regras do sorteio entre os grupos de tratamento e de controle.
+comentario: Errado. O efeito Hawthorne é a mudança de comportamento das pessoas pelo simples fato de saberem que estão sendo observadas ou estudadas.
+
+=== mp4-39
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (correlação e causalidade)
+armadilha: causalidade
+dif: 3
+enunciado: O paradoxo de Simpson ocorre quando uma associação observada no conjunto dos dados se inverte ou desaparece ao separar os dados em subgrupos, o que mostra a importância de considerar variáveis de confusão.
+comentario: Certo. Uma política pode parecer pior no agregado e melhor em cada subgrupo, se os grupos tiverem composições diferentes.
+
+=== mp4-40
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (correlação e causalidade)
+armadilha: causalidade
+dif: 2
+enunciado: Para estabelecer causalidade, a ocorrência da suposta causa antes do efeito no tempo é suficiente, sendo desnecessário afastar explicações alternativas.
+comentario: Errado. A precedência temporal é necessária, mas não suficiente. Também é preciso associação consistente e a exclusão de explicações alternativas, como variáveis de confusão.
+
+=== mp4-41
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (correlação e causalidade)
+armadilha: conceito
+dif: 2
+enunciado: A correlação de Spearman, baseada nos postos das observações, é adequada para medir associação monotônica entre variáveis ordinais ou quando há valores extremos que distorceriam a correlação de Pearson.
+comentario: Certo. Por usar a ordem dos valores, e não os valores em si, ela é menos sensível a valores extremos.
+
+=== mp4-42
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (regressão e inferência)
+armadilha: conceito
+dif: 3
+enunciado: Um intervalo de confiança de 95% significa que há 95% de probabilidade de o parâmetro populacional estar dentro do intervalo específico calculado com a amostra obtida.
+comentario: Errado. Na interpretação frequentista, 95% é a proporção de intervalos que conteriam o parâmetro se o procedimento fosse repetido muitas vezes. O intervalo calculado contém ou não o parâmetro.
+
+=== mp4-43
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (regressão e inferência)
+armadilha: conceito
+dif: 2
+enunciado: O poder de um teste estatístico é a probabilidade de rejeitar a hipótese nula quando ela é falsa e aumenta, em geral, com o tamanho da amostra e com a magnitude do efeito.
+comentario: Certo. Estudos com pouco poder podem deixar de detectar efeitos reais.
+
+=== mp4-44
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (regressão e inferência)
+armadilha: conceito
+dif: 3
+enunciado: Quando um estudo com amostra pequena não encontra efeito significativo, pode-se concluir com segurança que a política não tem efeito algum.
+comentario: Errado. Com pouco poder estatístico, o estudo pode não detectar um efeito existente. Ausência de evidência não é evidência de ausência.
+
+=== mp4-45
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (coleta e tratamento de dados)
+armadilha: conceito
+dif: 2
+enunciado: Na técnica de coleta de dados, a escala de Likert mede o grau de concordância do respondente com afirmações, em categorias ordenadas, e seus resultados são, em rigor, dados ordinais.
+comentario: Certo. Por isso, a análise de cada item de Likert costuma usar medianas e frequências, embora somas de vários itens sejam por vezes tratadas como escalas intervalares.
+
+=== mp4-46
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (coleta e tratamento de dados)
+armadilha: conceito
+dif: 2
+enunciado: Em questionário, a pergunta “Você concorda que a ANPD deveria fiscalizar mais e aplicar multas maiores?” é bem formulada, pois reúne dois temas relacionados numa só resposta.
+comentario: Errado. É pergunta dupla: o respondente pode concordar com uma parte e não com a outra. Cada pergunta deve tratar de um só tema, e a redação deve evitar induzir a resposta.
+
+=== mp4-47
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (coleta e tratamento de dados)
+armadilha: conceito
+dif: 3
+enunciado: No tratamento de dados de pesquisa, a pseudonimização, que substitui identificadores diretos por códigos, reduz riscos, mas os dados continuam pessoais se for possível reidentificar os titulares com informação adicional.
+comentario: Certo. A LGPD trata o dado pseudonimizado como pessoal, porque o vínculo com o titular pode ser restabelecido.
+
+=== mp4-48
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (coleta e tratamento de dados)
+armadilha: conceito
+dif: 3
+enunciado: Na análise de dados, a imputação de valores faltantes pela média da variável preserva integralmente a variabilidade original dos dados.
+comentario: Errado. Imputar a média reduz artificialmente a variabilidade e pode distorcer correlações. Métodos como imputação múltipla preservam melhor a incerteza.
+
+=== mp4-49
+gab: C
+tema: mp-dados
+ref: doutrina Estatística aplicada (coleta e tratamento de dados)
+armadilha: conceito
+dif: 2
+enunciado: Na integração de bases de dados de fontes diferentes, é necessário harmonizar definições e códigos, como os de municípios e setores, antes de cruzar as informações.
+comentario: Certo. Bases com definições diferentes produzem cruzamentos errados ou perdas de registros.
+
+=== mp4-50
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (coleta e tratamento de dados)
+armadilha: conceito
+dif: 2
+enunciado: Na coleta de dados por raspagem de sites públicos, a natureza pública da informação afasta qualquer obrigação de proteção de dados pessoais por parte do pesquisador.
+comentario: Errado. Dados pessoais tornados públicos continuam protegidos pela LGPD: o tratamento deve considerar a finalidade, a boa-fé e o interesse público que justificaram a disponibilização.
