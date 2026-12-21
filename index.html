@@ -262,18 +262,19 @@ p{margin:0}
 @keyframes pulso{50%{transform:scale(1.15)}}
 
 /* Folha de respostas: tira de bolhas */
-/* Fita de uma linha, com rolagem lateral; a bolinha atual fica no meio (centrarTira) */
-.tira{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 2px}
-.tira::-webkit-scrollbar{display:none}
-.tira>*{flex-shrink:0}
-.tira i{width:14px;height:10px;border-radius:50%;border:1.5px solid var(--line);display:block}
-.tira i.C{background:var(--certo);border-color:var(--certo)}
-.tira i.E{background:var(--errado);border-color:var(--errado)}
-.tira i.B{background:var(--ink-3);border-color:var(--ink-3)}
-.tira i.R{background:var(--accent);border-color:var(--accent)}
-/* Depois das cores de estado: o item atual continua marcado mesmo já respondido (no simulado, a bolinha marcada tem a cor do destaque) */
-.tira i.atual{border-color:var(--accent);border-width:2px;box-shadow:0 0 0 1.5px var(--bg),0 0 0 3px var(--accent)}
-.tira button{appearance:none;border:0;padding:7px 3px;background:none;cursor:pointer}
+/* Barra contínua da sessão: cada item é um segmento; com muitos itens (simulado) os segmentos quase se encostam */
+.tira{display:flex;align-items:center;gap:2px;padding:4px 0}
+.tira.muitos{gap:1px}
+.tira>*{flex:1 1 0;min-width:0}
+.tira i{display:block;height:6px;border-radius:3px;background:var(--line)}
+.tira.muitos i{border-radius:1px}
+.tira i.C{background:var(--certo)}
+.tira i.E{background:var(--errado)}
+.tira i.B{background:var(--ink-3)}
+.tira i.R{background:var(--accent)}
+/* Depois das cores de estado: o item atual fica mais alto e contornado, mesmo já respondido */
+.tira i.atual{height:12px;border-radius:3px;box-shadow:0 0 0 2px var(--accent)}
+.tira button{appearance:none;border:0;padding:8px 0;background:none;cursor:pointer}
 
 .item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px}
 .item-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -299,7 +300,7 @@ details.apoio-det[open] summary{margin-bottom:8px}
 /* No celular, "Em branco" desce para uma linha própria: ao lado de CERTO e ERRADO a linha passava da tela */
 @media (max-width:480px){.respostas .bolha.b{flex:1 1 100%;min-height:44px}}
 .bolha{flex:1;appearance:none;border:2px solid var(--ink-2);background:var(--surface);border-radius:999px;min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;font-weight:700;font-size:.98rem;letter-spacing:.03em;color:var(--ink);transition:background .15s,border-color .15s,transform .1s}
-.bolha .oval{width:26px;height:18px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-family:var(--f-mono);font-size:12px}
+.bolha .oval{width:22px;height:22px;flex-shrink:0;line-height:1;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-family:var(--f-mono);font-size:12px}
 .bolha.c.marcada{border-color:var(--certo);color:var(--certo)}
 .bolha.e.marcada{border-color:var(--errado);color:var(--errado)}
 .bolha.b{flex:0 0 auto;padding-inline:16px;border-style:dashed;color:var(--ink-2);border-color:var(--ink-3)}
@@ -308,7 +309,7 @@ details.apoio-det[open] summary{margin-bottom:8px}
 .alternativas{display:flex;flex-direction:column;gap:8px}
 .alt{appearance:none;display:flex;align-items:flex-start;gap:12px;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;font-family:var(--f-titulo);font-size:1rem;line-height:1.5;color:var(--ink)}
 button.alt{cursor:pointer;transition:border-color .15s}
-.alt .oval{flex:0 0 auto;width:26px;height:18px;margin-top:3px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-family:var(--f-mono);font-size:12px;font-weight:700}
+.alt .oval{flex:0 0 auto;width:22px;height:22px;margin-top:2px;line-height:1;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-family:var(--f-mono);font-size:12px;font-weight:700}
 .alt.marcada{border-color:var(--accent)}
 .alt.marcada .oval{background:var(--accent);border-color:var(--accent)}
 .alt.marcada .oval span{color:var(--surface)}
@@ -1148,6 +1149,9 @@ h1,h2,h3{letter-spacing:-.015em}
 .dose .dose-sub{font-size:.92rem;color:rgba(255,255,255,.9);line-height:1.45}
 .dose .dose-alt{font-size:.9rem;opacity:.95}
 .dose .linha-btns{margin-top:2px}
+.dose .dose-extra{align-self:stretch;display:flex;flex-direction:column;gap:6px;margin-top:6px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.14)}
+.dose .dose-extra .rotulo{color:rgba(255,255,255,.85)}
+.dose .dose-extra b{font-size:1rem;line-height:1.35}
 .cartao.carta{background:var(--gold-bg);border-color:transparent;gap:8px}
 .cartao.carta .rotulo{color:var(--gold);font-family:var(--f-corpo);font-weight:700}
 .cartao.carta ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;line-height:1.5}
@@ -1460,7 +1464,8 @@ const MANUTENCAO_DIA = 10;
 const LEITURA_MAX = 25;
 // Intercalação: matérias básicas, treinadas todo dia, e blocos já estudados no cronograma, misturados na mesma sessão
 const BLOCOS_BASICOS = ['portugues', 'ingles', 'constitucional', 'administrativo', 'lai', 'etica-improbidade', 'lei-9784'];
-const MIN_DIA_ATIVO = 10;
+// Dia que conta para a sequência: 5 itens (o mínimo da noite do mentor), com card valendo meio item
+const MIN_DIA_ATIVO = 5;
 // O histórico das questões vai em quatro documentos (itens0 a itens3): cada documento da conta aceita até 256 KiB, e um
 // documento só estouraria por volta de 7 mil questões respondidas. No resto do app, "itens" continua sendo um nome só.
 const PARTES_ITENS = ['itens0', 'itens1', 'itens2', 'itens3'];
@@ -4403,7 +4408,9 @@ function cards5min() {
 // Dia da prova: nada de dose nem de "dia livre"; uma mensagem calma no lugar (a auditoria de 12/2026 achou a dose da
 // manhã oferecida na manhã da prova)
 function diaDaProva() { return diaNum(dataProva()) === HOJE(); }
-function areaDose() {
+// prox: o próximo passo do roteiro do plano (opcional), mostrado com a dose feita para o dia não parecer encerrado
+// nem esconder o que ainda dá para fazer
+function areaDose(prox, falta) {
   if (diaDaProva()) {
     return '<div class="dose feita prova"><span class="rotulo">Dia da prova</span><b class="dose-tit">Hoje é a prova. O estudo está feito.</b>' +
       '<span class="dose-sub">Nada de questão hoje: o que você sabe já está aí. Coma bem, saia com folga e leve o documento com foto e a caneta.</span>' +
@@ -4417,7 +4424,10 @@ function areaDose() {
   }
   if (feita) {
     return '<div class="dose feita"><span class="rotulo">Dose feita</span><b class="dose-tit">O essencial de hoje está feito.</b>' + (resumo ? '<span class="dose-sub">' + resumo + '</span>' : '') +
-      '<span class="dose-sub">Sobrou energia? O roteiro do plano está em Mais do dia.</span></div>';
+      (prox ? '<div class="dose-extra"><span class="rotulo">Se sobrar energia · opcional</span><b>' + esc(prox.titulo) + '</b>' +
+        (falta > 1 ? '<span class="dose-sub">Depois dele, mais ' + pl(falta - 1, 'passo', 'passos') + ' do plano em Mais do dia. Nada disso é obrigatório hoje.</span>' : '<span class="dose-sub">É o último passo do plano de hoje.</span>') +
+        '<div class="linha-btns">' + prox.botoes + '</div></div>'
+        : '<span class="dose-sub">O plano de hoje também está completo. Descanse.</span>') + '</div>';
   }
   const pDose = pausaDe(chaveDose()), pMin = pausaDe(chaveDoseMin());
   // Noite de um dia que já rendeu sem a dose (o simulado do sábado, uma sessão do plano): nada de "Cansado? Cinco
@@ -4961,7 +4971,7 @@ function renderHoje() {
   // recolhido no celular. Nada saiu: só deixou de disputar a primeira tela.
   const heroi = '<div class="cartao destaque hero"><div class="heroi">' +
     '<div><div class="dia">' + esc(fmtData(h, { weekday: 'long' })) + '</div><div class="data">' + esc(fmtData(h, { day: '2-digit', month: 'long', year: 'numeric' })) +
-    (diaDaProva() ? '' : ctx.tipo === 'dia' ? ' · ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (diaDaProva() ? '' : anel(d.r, metaDia())) + areaDose() + '</div></div>';
+    (diaDaProva() ? '' : ctx.tipo === 'dia' ? ' · ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (diaDaProva() ? '' : anel(d.r, metaDia())) + areaDose(rt.passos.find((p) => !p.feito), rt.passos.length - feitos) + '</div></div>';
   let topo = '<div class="cartao proximo-passo">' + linhaProntidao() +
     '<p class="atividade">' + (diaDaProva() ? 'Dia da prova: nada a estudar hoje.' : ctx.tipo === 'dia' ? esc(ctx.dia.atividade) : ctx.tipo === 'folga' ? '<span class="mudo">Dia livre por padrão. Próxima sessão, ' + esc(fmtData(ctx.prox.data, { weekday: 'short', day: '2-digit', month: '2-digit' })) + ':</span> ' + esc(ctx.prox.atividade) : 'Cronograma concluído: recomece pelos blocos mais fracos e pelo conteúdo do edital.') + '</p>' +
     // O que fazer agora fica na primeira tela: o primeiro passo do roteiro ainda não feito, com o botão dele
@@ -5007,7 +5017,7 @@ function renderHoje() {
   verificarRPG();
   const local = cartaoSoNoAparelho(), localTopo = local && backupAtrasado();
   const pausas = cartaoPausas(fora), nPausas = (pausas.match(/class="pausa-linha/g) || []).length, aberto = maisDoDiaAberto();
-  const resumo = ['roteiro ' + feitos + ' de ' + rt.passos.length].concat(nPausas ? [pl(nPausas, 'sessão guardada', 'sessões guardadas')] : []).join(' · ');
+  const resumo = [(doseFeita() ? 'Opcional' : 'Opcional, depois da dose') + ' · roteiro do plano ' + feitos + ' de ' + rt.passos.length].concat(nPausas ? [pl(nPausas, 'sessão guardada', 'sessões guardadas')] : []).join(' · ');
   const cabMais = '<div class="secao-cab mais-do-dia"><button class="mais-dia-btn" data-acao="mais-do-dia" aria-expanded="' + aberto + '"><span><b>Mais do dia</b><span class="pequeno mudo">' + esc(resumo) + '</span></span><span class="chevron" aria-hidden="true">' + (aberto ? '⌃' : '⌄') + '</span></button></div>';
   // Na reta final o cartão de estratégia fica fora de "Mais do dia", que no celular vem recolhido; a prévia, aberta
   // pelo botão do cartão do edital, continua lá dentro
@@ -5258,7 +5268,7 @@ function anunciarVeredito(v) {
 }
 function renderTira() {
   const atual = sessao.ids[sessao.i];
-  return '<div class="tira" role="group" aria-label="Folha de respostas">' + sessao.ids.map((id, k) => {
+  return '<div class="tira' + (sessao.ids.length > 30 ? ' muitos' : '') + '" role="group" aria-label="Folha de respostas">' + sessao.ids.map((id, k) => {
     const r = sessao.resp[id];
     let cls = '';
     if (sessao.modo === 'simulado') cls = r ? (r === BRANCO ? 'B' : 'R') : '';
@@ -5446,12 +5456,16 @@ function textoCard(nota, n, revelado) {
 const NUM_PAL = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, quatorze: 14, catorze: 14, quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19, vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, sessenta: 60, setenta: 70, oitenta: 80, noventa: 90, cem: 100, cento: 100, duzentos: 200, trezentos: 300, quatrocentos: 400, quinhentos: 500, mil: 1000 };
 const RE_DADO_CARD = /\d|\b(dois|duas|tr[eê]s|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|quatorze|catorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|duzentos|trezentos|quinhentos|mil|metade|dobro|triplo|ter[cç]os?)\b/i;
 function numerosDe(t) {
-  const out = new Set(), w = semAcento(t).replace(/(\d)\.(\d{3})/g, '$1$2').match(/\d+(?:,\d+)?|[a-z]+/g) || [];
+  // Tira todos os pontos de milhar (50.000.000 vira 50000000; uma passada só deixava 50000.000)
+  let limpo = semAcento(t), ant;
+  do { ant = limpo; limpo = limpo.replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2'); } while (limpo !== ant);
+  const out = new Set(), w = limpo.match(/\d+(?:,\d+)?|[a-z]+/g) || [];
   let acc = null;
   const fecha = () => { if (acc != null) { out.add(acc); acc = null; } };
   for (const x of w) {
     if (/^\d/.test(x)) { fecha(); out.add(Number(x.replace(',', '.'))); }
     else if (x === 'e' && acc != null) continue;
+    else if (x === 'milhao' || x === 'milhoes') { if (acc == null) { const ult = [...out].pop(); if (ult != null) { out.delete(ult); out.add(ult * 1e6); } } else { out.add(acc * 1e6); acc = null; } }
     else if (x in NUM_PAL) acc = NUM_PAL[x] === 1000 ? (acc || 1) * 1000 : (acc || 0) + NUM_PAL[x];
     else fecha();
   }
