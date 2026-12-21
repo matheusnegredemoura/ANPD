@@ -1488,3 +1488,14 @@ details.grupo-q .g-dom span{white-space:nowrap}
 .grupo-mais{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
 .cartao.daqui-para{display:flex;flex-direction:column;gap:8px;border-left:4px solid var(--accent)}
 .cartao.daqui-para p{margin:0}
+/* Ciclo 2 (12/2026): armadilhas do Cebraspe recolhidas e subtemas num cartão só */
+details.arm-anpd{display:block;padding:0 14px;margin-top:8px}
+details.arm-anpd>summary{display:flex;align-items:center;min-height:52px;padding:10px 24px 10px 0;cursor:pointer;list-style:none;position:relative}
+details.arm-anpd>summary::-webkit-details-marker{display:none}
+details.arm-anpd>summary::after{content:"⌄";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--ink-2)}
+details.arm-anpd[open]>summary::after{content:"⌃"}
+details.arm-anpd[open]{padding-bottom:12px}
+details.arm-anpd>p{margin:0 0 6px}
+.subtemas-prog details.det-lista{border-top:1px solid var(--line);padding-top:4px}
+.cards-acoes{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.cards-acoes .btn.primario{align-self:stretch}

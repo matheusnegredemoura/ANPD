@@ -128,6 +128,10 @@ function fichasTabelas(raiz) {
     t.dataset.fichas = '1';
     const cab = [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim());
     if (cab.length < 3 || t.matches('.ed-tabela')) continue;
+    // Tabela de números curtos (mistura, tempo da semana, peso, status): cabe na largura do celular e se lê melhor como
+    // tabela; virar cartões só a esticava (a de mistura passava de 2.000 px). Só as de texto longo viram cartões
+    const curtas = [...t.querySelectorAll('tbody tr')].every((tr) => [...tr.children].slice(1).every((c) => c.textContent.trim().length <= 16));
+    if (cab.length <= 5 && curtas) continue;
     t.classList.add('fichas');
     for (const tr of t.querySelectorAll('tbody tr')) [...tr.children].forEach((c, i) => { if (cab[i] && !c.dataset.c) c.dataset.c = cab[i]; });
   }

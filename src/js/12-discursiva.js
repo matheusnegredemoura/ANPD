@@ -134,8 +134,9 @@ function renderCebraspe() {
       (nReais ? '<div class="linha-btns"><button class="btn" data-acao="reais-disc" data-d="' + esc(d.id) + '">Treinar ' + pl(nReais, 'item real', 'itens reais') + '</button></div>' : '<p class="pequeno mudo">Sem item real desta matéria no banco ainda.</p>') + '</div>';
   }
   if (D.armadilhasANPD && D.armadilhasANPD.length) html += '<div class="cartao cb-disc" id="cb-armadilhas-anpd"><h2>As ' + D.armadilhasANPD.length + ' armadilhas que mais derrubam na ANPD</h2>' +
-    D.armadilhasANPD.map((a) => '<div class="gloss-item"><b>' + esc(a.titulo) + '</b><p class="pequeno"><span class="selo p1">Errado</span> ' + esc(a.errado) + '</p><p class="pequeno"><span class="selo ok">Certo</span> ' + esc(a.certo) + '</p>' +
-      '<div class="linha-btns"><button class="btn pequeno" data-acao="treinar-bloco" data-bloco="' + esc(a.bloco) + '">Treinar bloco</button></div></div>').join('') + '</div>';
+    // Cada armadilha recolhida no título (as 27 abertas passavam de 9.000 px); abrir mostra o errado, o certo e o treino
+    D.armadilhasANPD.map((a) => '<details class="gloss-item arm-anpd"><summary><b>' + esc(a.titulo) + '</b></summary><p class="pequeno"><span class="selo p1">Errado</span> ' + esc(a.errado) + '</p><p class="pequeno"><span class="selo ok">Certo</span> ' + esc(a.certo) + '</p>' +
+      '<div class="linha-btns"><button class="btn pequeno" data-acao="treinar-bloco" data-bloco="' + esc(a.bloco) + '">Treinar bloco</button></div></details>').join('') + '</div>';
   const ds = cb.discursiva;
   html += '<div class="cartao cb-disc" id="cb-discursiva"><h2>Discursiva</h2><ul class="lista-cb">' + ds.formato.map(li).join('') + '</ul>' +
     '<h3>O que caiu e como foi pontuado</h3><ul class="lista-cb">' + ds.caiu.map(li).join('') + '</ul>' +

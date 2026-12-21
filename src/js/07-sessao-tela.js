@@ -141,6 +141,14 @@ function cartaoBuscaQuestoes() {
 // Uma definição só de domínio (12/2026): em Questões e na Lei seca é o nível de revisão dos itens; nos cards, que medem
 // outra coisa (o intervalo de memória), o número se chama "memorizado"
 const NOTA_DOMINIO = '<p class="pequeno mudo nota-dominio">Domínio: quanto dos itens do bloco você acerta e mantém na revisão espaçada (item novo ou errado conta zero; acertado em várias revisões, até 100%).</p>';
+// Grupo de baralhos: quantos cards você já viu do total (memorizado em 3 semanas fica perto de zero no começo e não diz
+// nada); com algum memorizado, a parte memorizada
+function gDomCards(bs, itensDe) {
+  const cs = bs.flatMap((b) => itensDe(b)), vistos = cs.filter((c) => S.cards[c.id]).length;
+  if (!cs.length) return '';
+  const mem = cs.filter((c) => { const r = S.cards[c.id]; return r && r[1] >= 21; }).length;
+  return barra(vistos / cs.length) + '<span>' + (mem ? mem + ' memorizados' : vistos ? vistos + ' de ' + cs.length + ' vistos' : 'não iniciado') + '</span>';
+}
 function listaBlocos(sel, acao, itensDe, dominioDe, opts) {
   let html = '';
   const cards = !!(opts && opts.chave === 'cGrupos'), recolher = !!(opts && opts.recolher), chaveG = (opts && opts.chave) || 'qGrupos', abertos = new Set(UI[chaveG] || []);
@@ -167,7 +175,7 @@ function listaBlocos(sel, acao, itensDe, dominioDe, opts) {
     // Questões (12/2026): cada disciplina é um grupo recolhível com quantos blocos estão marcados e o domínio do grupo
     const domG = domPeso ? domSoma / domPeso : 0;
     html += '<details class="grupo-blocos grupo-q" data-grupos="' + chaveG + '" data-disc="' + esc(disc.id) + '"' + (abertos.has(disc.id) ? ' open' : '') + '><summary><span class="g-txt"><b>' + esc(disc.nome) + '</b><span class="pequeno mudo">' + esc(parteProvaTxt) + ' · ' + (marc ? marc + ' de ' + nB + ' marcados' : cards ? pl(nB, 'baralho', 'baralhos') : pl(nB, 'bloco', 'blocos')) + '</span></span>' +
-      '<span class="g-dom">' + (domG > 0 ? barra(domG) + '<span>' + (cards ? 'memorizado ' : 'domínio ') + (domG < 0.005 ? 'menos de 1' : Math.round(domG * 100)) + '%</span>' : '<span title="Ainda sem respostas">—</span>') + '</span></summary><div class="g-lista">' + parte + '</div></details>';
+      '<span class="g-dom">' + (cards ? gDomCards(bs, itensDe) : domG > 0 ? barra(domG) + '<span>domínio ' + (domG < 0.005 ? 'menos de 1' : Math.round(domG * 100)) + '%</span>' : '<span title="Ainda sem respostas">—</span>') + '</span></summary><div class="g-lista">' + parte + '</div></details>';
   }
   return html;
 }
@@ -190,12 +198,16 @@ function renderCards() {
   const novos = cardsNovos(blocos).length;
   const lote = Math.min(S.perfil.novosCards || 20, novos), hoje = diaLog().nc || 0;
   const vistos = TODOS_CARDS.filter((c) => S.cards[c.id]).length;
+  // Cards (ciclo 2, 12/2026): um botão só, que diz o que entra e quanto leva; "Só revisões" vira link; o "como funciona"
+  // desce para depois da ação
+  const nSessao = venc + lote, minSessao = Math.max(1, Math.round((nSessao * 10) / 60));
   let html = '<div class="cab-grande"><span class="olho-cab"><span class="ponto-atmo" aria-hidden="true"></span>' + fmtNum(CARDS.length) + ' cards cloze · ' + fmtNum(NOTAS.length) + ' notas</span><h1>Cards</h1></div>' +
-    '<div class="secao cards-topo"><details class="como-funciona"><summary>Como funcionam os cards</summary><p class="mudo pequeno">Cada card esconde um dado-chave dentro de uma frase com contexto: a norma, o artigo e a regra em volta. Os marcados “Doutrina” cobrem conceitos de gestão, riscos, dados, IA e economia, que não têm lei de referência. O texto literal dos artigos fica na lei seca, no modo Testar. Responda de cabeça, revele e diga como foi: Errei, Difícil, Bom ou Fácil. O intervalo até a próxima revisão cresce a cada acerto, como no Anki.</p></details>';
+    '<div class="secao cards-topo">';
   html += '<div class="contadores"><div class="rev"><b>' + venc + '</b><span>para revisar hoje</span></div><div class="nov"><b>' + novos + '</b><span>novos a estudar</span></div><div><b>' + vistos + '</b><span>já estudados</span></div></div>';
-  html += '<div class="linha-btns"><button class="btn primario" data-acao="cards-iniciar"' + (venc || lote ? '' : ' disabled') + '>Estudar (' + (venc + lote) + ')</button>' +
-    '<button class="btn" data-acao="cards-so-revisao"' + (venc ? '' : ' disabled') + '>Só revisões (' + venc + ')</button></div>';
-  html += '<p class="pequeno mudo">' + (venc + lote ? (venc ? pl(venc, 'revisão vence', 'revisões vencem') + ' hoje' : 'Nada vence hoje') + (lote ? ' e entram até ' + pl(lote, 'card novo', 'cards novos') + ' por sessão' : '') + '.' : 'Nada para hoje: revisões em dia e nenhum card novo nos baralhos marcados.') + (hoje >= (S.perfil.novosCards || 20) ? ' Hoje você já começou ' + hoje + ' novos: cada um volta nos próximos dias, então a fila de revisão cresce junto.' : '') + '</p></div>';
+  html += '<div class="cards-acoes"><button class="btn primario" data-acao="cards-iniciar"' + (nSessao ? '' : ' disabled') + '>' + (nSessao ? (venc ? 'Revisar ' + venc + (lote ? ' + ' + lote + ' novos' : '') : 'Estudar ' + pl(lote, 'card novo', 'cards novos')) + ' · ~' + minSessao + ' min' : 'Nada para hoje') + '</button>' +
+    (venc ? '<button class="linkish pequeno" data-acao="cards-so-revisao">' + (lote ? 'Só ' + (venc === 1 ? 'a revisão' : 'as ' + venc + ' revisões') + ', sem novos' : 'Só revisões (' + venc + ')') + '</button>' : '') + '</div>';
+  html += '<p class="pequeno mudo">' + (nSessao ? (venc ? pl(venc, 'revisão vence', 'revisões vencem') + ' hoje' : 'Nada vence hoje') + (lote ? ' e entram até ' + pl(lote, 'card novo', 'cards novos') + ' por sessão' : '') + '.' : 'Nada para hoje: revisões em dia e nenhum card novo nos baralhos marcados.') + (hoje >= (S.perfil.novosCards || 20) ? ' Hoje você já começou ' + hoje + ' novos: cada um volta nos próximos dias, então a fila de revisão cresce junto.' : '') + '</p>' +
+    '<details class="como-funciona"><summary>Como funcionam os cards</summary><p class="mudo pequeno">Cada card esconde um dado-chave dentro de uma frase com contexto: a norma, o artigo e a regra em volta. Os marcados “Doutrina” cobrem conceitos de gestão, riscos, dados, IA e economia, que não têm lei de referência. O texto literal dos artigos fica na lei seca, no modo Testar. Responda de cabeça, revele e diga como foi: Errei, Difícil, Bom ou Fácil. O intervalo até a próxima revisão cresce a cada acerto, como no Anki. “Memorizado” é a parte dos cards do baralho que já está com intervalo longo (três semanas ou mais).</p></details></div>';
   html += '<div class="secao baralhos"><div class="secao-cab"><h2>Baralhos</h2><span class="mudo pequeno">' + (sel.size ? pl(sel.size, 'marcado', 'marcados') : 'todos entram; marque para escolher') + '</span></div>' +
     listaBlocos(sel, 'toggle-bloco-card', (b) => CARDS_POR_BLOCO.get(b.id) || [], (b) => dominioCardsBloco(b.id), { recolher: true, chave: 'cGrupos' }) + '</div>';
   document.getElementById('vista-cards').innerHTML = html;

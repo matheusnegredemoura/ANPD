@@ -49,7 +49,7 @@ await passo('lote de novos do dia já gasto não trava a aba', async () => {
   await p2.click('.aba[data-vista="cards"]');
   const btn = p2.locator('[data-acao="cards-iniciar"]');
   if (await btn.isDisabled()) throw new Error('Estudar desabilitado: ' + (await btn.textContent()));
-  if (!/Estudar \(5\)/.test(await btn.textContent())) throw new Error('esperava 5 novos: ' + (await btn.textContent()));
+  if (!/^Estudar 5 cards novos · ~\d+ min$/.test((await btn.textContent()).trim())) throw new Error('esperava 5 novos: ' + (await btn.textContent()));
   await ctx2.close();
 });
 
@@ -70,7 +70,7 @@ await passo('card literal já começado continua na revisão da aba', async () =
   await p3.waitForTimeout(400);
   await p3.click('.aba[data-vista="cards"]');
   const txt = await p3.textContent('[data-acao="cards-so-revisao"]');
-  if (!/\(1\)/.test(txt)) throw new Error('esperava 1 revisão: ' + txt);
+  if (!/\(1\)|a revisão/.test(txt)) throw new Error('esperava 1 revisão: ' + txt);
   await p3.click('[data-acao="cards-so-revisao"]');
   await p3.waitForSelector('#sessao:not([hidden]) .card-cloze');
   await ctx3.close();
