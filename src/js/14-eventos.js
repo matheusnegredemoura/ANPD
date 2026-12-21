@@ -77,7 +77,7 @@ async function executar(a, alvo) {
       const c = chefeDaSemana();
       if (c.vencido || recuou(c)) { avisar('♛', nomeChefe(c.bloco), c.vencido ? 'Derrotado nesta semana.' : 'Recuou: hoje ele não aguenta mais golpes. Volta amanhã com ' + c.vida + ' de vida.'); break; }
       if (sessao) fecharSessao(false);
-      iniciarSessao({ modo: 'treino', n: BATALHA_N, blocos: [c.bloco], filtro: 'mistas', titulo: 'Batalha · ' + nomeChefe(c.bloco), chave: 'chefe:' + c.sem });
+      iniciarSessao({ modo: 'treino', n: BATALHA_N, blocos: [c.bloco], filtro: 'mistas', titulo: 'Batalha · ' + nomeChefe(c.bloco), chave: 'chefe:' + c.sem, guiado: true });
       break;
     }
     case 'equipar': { const it = IR.get(alvo.dataset.item); if (it && rpg().inv[it.id]) { rpg().eq[it.slot] = it.id; Store.salvar('perfil'); renderMais(); } break; }
@@ -86,11 +86,11 @@ async function executar(a, alvo) {
     case 'treino-rapido': {
       // Com data-d (o dia sem plano de quem já tem histórico), só os blocos da disciplina, sem os dominados
       const dd = alvo.dataset.d, bs = dd ? BLOCOS.filter((b) => b.disciplina === dd && !blocoForaDoFoco(b.id) && (POR_BLOCO.get(b.id) || []).length).map((b) => b.id) : [];
-      iniciarSessao({ modo: 'treino', n: Number(alvo.dataset.n) || 20, blocos: bs, filtro: 'mistas', titulo: dd && bs.length ? 'Treino · ' + nomeFoco(dd) : undefined, chave: dd ? 'rapido:' + dd : 'rapido', dia: alvo.dataset.pre ? 'r:' + hojeISO() : undefined });
+      iniciarSessao({ modo: 'treino', n: Number(alvo.dataset.n) || 20, blocos: bs, filtro: 'mistas', titulo: dd && bs.length ? 'Treino · ' + nomeFoco(dd) : undefined, chave: dd ? 'rapido:' + dd : 'rapido', guiado: true, dia: alvo.dataset.pre ? 'r:' + hojeISO() : undefined });
       break;
     }
     case 'abrir-modo': UI.modo = alvo.dataset.modo; if (UI.modo === 'simulado') UI.prova = 'prova'; ir('questoes'); break;
-    case 'relampago': iniciarSessao({ modo: 'relampago', blocos: (alvo.dataset.blocos || '').split(',').filter(Boolean) }); break;
+    case 'relampago': iniciarSessao({ modo: 'relampago', blocos: (alvo.dataset.blocos || '').split(',').filter(Boolean), guiado: true }); break;
     case 'set-modo': UI.modo = alvo.dataset.modo; salvarUI(); renderQuestoes(); break;
     case 'set-prova': UI.prova = alvo.dataset.prova; salvarUI(); renderQuestoes(); break;
     case 'set-n': UI.n = Number(alvo.dataset.n); salvarUI(); renderQuestoes(); break;
@@ -107,7 +107,7 @@ async function executar(a, alvo) {
         bls = BLOCOS.filter((b) => discsDeg.includes(b.disciplina)).map((b) => b.id);
         tit = degNum + 'º Degrau · Treino Focado (20 itens)';
       }
-      iniciarSessao({ modo: 'treino', n: 20, blocos: bls, filtro: 'mistas', titulo: tit || 'Treino ANPD', chave: 'deg:' + (alvo.dataset.deg || bls.join(',')) });
+      iniciarSessao({ modo: 'treino', n: 20, blocos: bls, filtro: 'mistas', titulo: tit || 'Treino ANPD', chave: 'deg:' + (alvo.dataset.deg || bls.join(',')), guiado: true });
       break;
     }
     case 'ed-prio': UI.edPrio = alvo.dataset.v; renderMais(); break;
@@ -138,7 +138,7 @@ async function executar(a, alvo) {
       const dd = alvo.dataset.d, todos = BLOCOS.filter((b) => b.disciplina === dd && (POR_BLOCO.get(b.id) || []).length).map((b) => b.id), foco = todos.filter((b) => !blocoForaDoFoco(b)), bs = foco.length ? foco : todos;
       if (!bs.length) break;
       if (retomarPausa('disc:' + dd)) break;
-      iniciarSessao({ modo: 'treino', n: 20, blocos: bs, filtro: 'mistas', titulo: 'Treino · ' + nomeFoco(dd), chave: 'disc:' + dd });
+      iniciarSessao({ modo: 'treino', n: 20, blocos: bs, filtro: 'mistas', titulo: 'Treino · ' + nomeFoco(dd), chave: 'disc:' + dd, guiado: true });
       break;
     }
     case 'simulado-semana': iniciarSessao({ modo: 'simulado', n: SIM_SEMANA_N, prova: true, minutos: Math.round(SIM_SEMANA_N * RITMO_PROVA_S / 60), titulo: 'Simulado da semana', chave: 'sim:' + semanaAtual() }); break;
@@ -262,7 +262,7 @@ async function executar(a, alvo) {
     case 'treinar-tema': {
       // O tema do dia de questões do plano; em dia de revisão, folga ou fora do plano, os temas da semana
       const ctx = contextoHoje(), bs = ctx.tipo === 'dia' ? (blocosDoDia(ctx.dia).length ? blocosDoDia(ctx.dia) : blocosDaSemana(ctx.dia)) : P1.slice();
-      iniciarSessao({ modo: 'treino', n: 20, blocos: bs, filtro: 'mistas', titulo: ctx.tipo === 'dia' && blocosDoDia(ctx.dia).length ? 'Tema de hoje' : 'Temas da semana', chave: 'tema:' + hojeISO() });
+      iniciarSessao({ modo: 'treino', n: 20, blocos: bs, filtro: 'mistas', titulo: ctx.tipo === 'dia' && blocosDoDia(ctx.dia).length ? 'Tema de hoje' : 'Temas da semana', chave: 'tema:' + hojeISO(), guiado: true });
       break;
     }
     case 'reais-disc': {

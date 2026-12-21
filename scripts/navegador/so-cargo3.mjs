@@ -2,9 +2,9 @@
 // 1) Percorre Hoje, Questões, Cards, Lei seca e as telas de Mais, com tudo aberto, e falha se "inglês" aparecer fora do
 //    banco (nome do bloco marcado "fora do cargo 3") ou do histórico (provas anteriores, como a Anatel 2024), ou sem a
 //    marca de que não cai.
-// 2) O simulado da prova completa (120 itens) não traz microeconomia do bloco de economia (é do cargo 1), nem a Convenção
+// 2) A dose, um dia do plano com o bloco economia sem subtema e o simulado da prova completa (120 itens) não trazem microeconomia do bloco de economia (é do cargo 1), nem a Convenção
 //    108+ (o edital pede só GDPR, DSA e AI Act), nem itens dos blocos fora do edital; e traz Metodologia de pesquisa.
-import { APP, abrirNavegador, diaDeEstudo, placar, vigiarErros, sairDaSessao } from './comum.mjs';
+import { APP, abrirNavegador, diaDeEstudo, placar, vigiarErros, sairDaSessao, abrirRoteiro } from './comum.mjs';
 import { montarDados } from '../build.mjs';
 
 const b = await abrirNavegador();
@@ -58,9 +58,70 @@ await passo('as abas e as telas de Mais não tratam inglês como matéria do car
   }
 });
 
+const d = montarDados();
+const QI = new Map(d.questoes.map((q) => [q.id, q]));
+const FORA = new Set(['ingles', 'seginfo', 'contabilidade', 'orcamento', 'lei-13460']);
+// Microeconomia: os itens de oferta e demanda e de estruturas de mercado, menos os de avaliação (custo-benefício,
+// análise de impacto), que são Metodologia, e os de falhas de mercado, que são Regulação (básicos)
+const NO_EDITAL = /avalia|impacto|custo-(?:benef|efetiv)|falhas? de|externalidade|bens? (?:p[úu]blico|comu|de clube)|recursos comuns|assimetria|sele[çc][ãa]o adversa|moral|barreira|captura|agente-principal|ag[êe]ncia|pigou|coase|monop[óo]lio natural|regula[çc][ãa]o econ/i;
+const ehMicro = (q) => q.b === 'economia' && (q.tm === 'ec-mercado' || q.tm === 'ec-estruturas') && !NO_EDITAL.test(q.r || '');
+// Confere os itens de uma sessão guiada: nada fora do edital, nada de microeconomia nem de Convenção 108+
+function conferirItens(onde, ids) {
+  const itens = ids.map((id) => QI.get(id)).filter(Boolean);
+  const fora = itens.filter((q) => FORA.has(q.b));
+  conferir(onde + ': nenhum item dos blocos fora do edital', !fora.length, fora.map((q) => q.id).join(','));
+  const micro = itens.filter(ehMicro);
+  conferir(onde + ': nenhuma microeconomia', !micro.length, micro.map((q) => q.id + ' ' + q.r).join(' | '));
+  const conv = itens.filter((q) => q.b === 'gdpr' && /^Conven/i.test(q.r || ''));
+  conferir(onde + ': sem Convenção 108+', !conv.length, conv.map((q) => q.id).join(','));
+  return itens;
+}
+// Os itens da sessão aberta: sai dela (antes de responder tudo) e lê a pausa mais recente no armazenamento
+async function idsDaSessao(pg, modo) {
+  // A pausa só fica gravada depois da primeira resposta: responde um item e sai
+  if (await pg.locator('#sessao button.alt').count()) await pg.locator('#sessao button.alt').first().click(); else await pg.click('#sessao .bolha.c');
+  await pg.waitForTimeout(150);
+  await sairDaSessao(pg);
+  await pg.waitForTimeout(300);
+  return pg.evaluate((modo) => {
+    const s = JSON.parse(localStorage.getItem('painel-anpd-v3') || '{}');
+    const ps = Object.values((s.perfil && s.perfil.pausas) || {}).filter((x) => x && x.ids && (!modo || x.modo === modo)).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    return ps.length ? ps[0].ids : [];
+  }, modo);
+}
+
+await passo('a dose da manhã só traz conteúdo do cargo 3', async () => {
+  await p.click('.aba[data-vista="hoje"]');
+  await p.click('#vista-hoje [data-acao="dose"]');
+  // Com erro a reler, a dose começa pelo artigo; sem, vai direto às questões
+  await p.waitForSelector('#folha:not([hidden]) [data-acao="dose-comecar"], #sessao:not([hidden]) .item-num');
+  if (await p.locator('#folha:not([hidden]) [data-acao="dose-comecar"]').count()) await p.click('[data-acao="dose-comecar"]');
+  await p.waitForSelector('#sessao:not([hidden]) .item-num');
+  const ids = await idsDaSessao(p, 'treino');
+  conferir('a dose tem itens', ids.length >= 9, String(ids.length));
+  conferirItens('dose', ids);
+});
+
+await passo('um dia do plano com o bloco economia e sem subtema não traz microeconomia', async () => {
+  // 07/04/2027: "Reta final: metodologia e avaliação", só o bloco economia, sem subtema
+  const c2 = await b.newContext({ viewport: { width: 390, height: 844 } });
+  await c2.clock.install({ time: new Date(2027, 3, 7, 10, 0) });
+  const p2 = await c2.newPage();
+  p2.setDefaultTimeout(8000);
+  vigiarErros(p2, erros);
+  await p2.goto(APP);
+  await p2.waitForSelector('.aba');
+  await abrirRoteiro(p2);
+  await p2.locator('#folha [data-acao="iniciar-dia"][data-dia="2027-04-07"]').first().click();
+  await p2.waitForSelector('#sessao:not([hidden]) .item-num');
+  const ids = await idsDaSessao(p2, 'treino');
+  conferir('o dia tem itens', ids.length >= 5, String(ids.length));
+  const itens = conferirItens('dia 07/04', ids);
+  conferir('o dia traz o bloco economia (Metodologia)', itens.length >= 5 && itens.every((q) => q.b === 'economia'), itens.map((q) => q.b).join(','));
+  await c2.close();
+});
+
 await passo('o simulado da prova completa só traz conteúdo do cargo 3', async () => {
-  const d = montarDados();
-  const QI = new Map(d.questoes.map((q) => [q.id, q]));
   await p.evaluate(() => {
     const ui = JSON.parse(localStorage.getItem('painel-anpd-ui') || '{}');
     localStorage.setItem('painel-anpd-ui', JSON.stringify(Object.assign(ui, { modo: 'simulado', prova: 'prova', n: 120 })));
@@ -72,28 +133,14 @@ await passo('o simulado da prova completa só traz conteúdo do cargo 3', async 
   await p.click('[data-acao="set-prova"][data-prova="prova"]').catch(() => {});
   await p.click('[data-acao="comecar"]');
   await p.waitForSelector('#sessao:not([hidden])');
-  if (await p.locator('button.alt').count()) await p.locator('button.alt').first().click(); else await p.click('.bolha.c');
-  await p.waitForTimeout(150);
-  await sairDaSessao(p);
-  await p.waitForTimeout(300);
-  const ids = await p.evaluate(() => {
-    const s = JSON.parse(localStorage.getItem('painel-anpd-v3') || '{}');
-    const ps = Object.values((s.perfil && s.perfil.pausas) || {}).filter((x) => x && x.modo === 'simulado' && x.ids);
-    return ps.length ? ps[0].ids : [];
-  });
+  const ids = await idsDaSessao(p, 'simulado');
   conferir('o simulado tem 120 itens', ids.length === 120, String(ids.length));
-  const itens = ids.map((id) => QI.get(id)).filter(Boolean);
-  const FORA = new Set(['ingles', 'seginfo', 'contabilidade', 'orcamento', 'lei-13460']);
-  const fora = itens.filter((q) => FORA.has(q.b));
-  conferir('nenhum item dos blocos fora do edital', !fora.length, fora.map((q) => q.id).join(','));
+  const itens = conferirItens('simulado', ids);
   const eco = itens.filter((q) => q.b === 'economia');
-  // Microeconomia: os itens de oferta e demanda e de estruturas de mercado, menos os de avaliação (custo-benefício,
-  // análise de impacto), que são Metodologia
-  const micro = eco.filter((q) => (q.tm === 'ec-mercado' || q.tm === 'ec-estruturas') && !/avalia|impacto|custo-(?:benef|efetiv)/i.test(q.r || ''));
-  conferir('nenhuma microeconomia (oferta e demanda, estruturas de mercado)', !micro.length, micro.map((q) => q.id + ' ' + q.r).join(' | '));
-  conferir('a Metodologia de pesquisa entra', eco.length >= 5, String(eco.length));
-  const conv = itens.filter((q) => q.b === 'gdpr' && /^Conven/i.test(q.r || ''));
-  conferir('sem Convenção 108+', !conv.length, conv.map((q) => q.id).join(','));
+  conferir('simulado: a Metodologia de pesquisa entra', eco.length >= 5, String(eco.length));
+  // No simulado, o bloco economia é só a cota da Metodologia (P2): as falhas de mercado da P1 não entram por ele
+  const falhas = eco.filter((q) => (q.tm === 'rg-por-que' || q.tm === 'ec-mercado' || q.tm === 'ec-estruturas') && !/avalia|impacto|custo-|estat|regress|correla/i.test(q.r || ''));
+  conferir('simulado: só Metodologia do bloco economia', !falhas.length, falhas.map((q) => q.id + ' ' + q.r).join(' | '));
 });
 
 await b.close();

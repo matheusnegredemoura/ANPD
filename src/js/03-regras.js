@@ -12,18 +12,23 @@ function blocoDominado(b) { return blocosDominados().includes(b); }
 // Fora do foco: dominado ou fora do conteúdo do edital do cargo 3 (BLOCOS_FORA_EDITAL). O painel não empurra esses
 // blocos (dose, intercaladas, simulado, revisão, cards, "maior retorno"), mas eles seguem no banco e no treino à mão
 function blocoForaDoFoco(b) { return blocoDominado(b) || foraDoEdital(b); }
-function itemNoEdital(q) { return !foraDoEdital(q.b); }
-// Simulado e prontidão medem só o que cai no cargo 3. Dois blocos vão além do programa: economia mistura a Metodologia
-// de pesquisa (estatística, avaliação de políticas e de impacto) com microeconomia, que é do cargo 1 (as noções de falhas
-// de mercado do cargo 3 ficam em Regulação, bloco regulacao-teoria); gdpr traz a Convenção 108+, que o edital não cita
-// (Políticas públicas digitais, tópico 6, pede só GDPR, DSA e AI Act). Esses itens seguem no banco e no treino à mão.
+// Conteúdo do cargo 3 item a item. Além dos blocos fora do edital, dois blocos vão além do programa: economia mistura a
+// Metodologia de pesquisa (estatística, avaliação de políticas e de impacto) e as noções de falhas de mercado de
+// Regulação (básicos) com microeconomia, que é do cargo 1; gdpr traz a Convenção 108+, que o edital não cita (Políticas
+// públicas digitais, tópico 6, pede só GDPR, DSA e AI Act). Os caminhos guiados (plano, dose, intercaladas, revisão,
+// "se tiver mais 15 min") e o simulado usam só o que está no edital; o treino escolhido à mão continua livre, e os itens
+// seguem no banco.
 const RE_METODOLOGIA = /estat|probab|amostr|econometr|regress|correla|hip[óo]tese|infer|avalia|impacto|custo-(?:benef|efetiv)|vi[ée]s|distribui|limite central|poder do teste|indicador|causal|valor presente/i;
-function itemNoSimulado(q) {
-  if (!itemNoEdital(q)) return false;
-  if (q.b === 'economia') return q.tm === 'ec-estatistica' || q.tm === 'ec-avaliacao' || RE_METODOLOGIA.test(q.r || '');
+const RE_FALHAS_MERCADO = /falhas? de (?:mercado|governo)|externalidade|bens? (?:p[úu]blico|comu|de clube)|recursos comuns|assimetria|sele[çc][ãa]o adversa|(?:risco|perigo) moral|barreiras? de entrada|captura|agente-principal|teoria da ag[êe]ncia|pigou|coase|monop[óo]lio natural|regula[çc][ãa]o econ[ôo]mica/i;
+function metodologiaEco(q) { return q.tm === 'ec-estatistica' || q.tm === 'ec-avaliacao' || RE_METODOLOGIA.test(q.r || ''); }
+function itemNoEdital(q) {
+  if (foraDoEdital(q.b)) return false;
+  if (q.b === 'economia') return metodologiaEco(q) || q.tm === 'rg-por-que' || RE_FALHAS_MERCADO.test(q.r || '');
   if (q.b === 'gdpr') return !/^Conven[çc][ãa]o 108/i.test(q.r || '');
   return true;
 }
+// No simulado, o bloco economia preenche a cota da Metodologia (P2): as falhas de mercado, que são da P1, ficam de fora
+function itemNoSimulado(q) { return itemNoEdital(q) && (q.b !== 'economia' || metodologiaEco(q)); }
 // Nome da disciplina sem os blocos já dominados: "Português e inglês" vira "Português" quando inglês está dominado
 function nomeFoco(d) {
   const nome = (DI.get(d) || { nome: d }).nome, bs = BLOCOS.filter((b) => b.disciplina === d && (POR_BLOCO.get(b.id) || []).length);
@@ -693,10 +698,11 @@ const FILTROS_BANCA = {
   ineditas: (q) => !q.o,
   multipla: (q) => !!q.al,
 };
-function poolDe(blocos, banca) {
+// guiado: caminho que o painel escolhe (plano, mais 15 min, degrau, chefe): mesmo com blocos, só o que está no edital
+function poolDe(blocos, banca, guiado) {
   const disp = (blocos || []).filter((b) => (POR_BLOCO.get(b) || []).length);
   const set = disp.length ? new Set(disp) : null;
-  const base = set ? Q.filter((q) => set.has(q.b)) : Q.filter(itemNoEdital);
+  const base = set ? Q.filter((q) => set.has(q.b) && (!guiado || itemNoEdital(q))) : Q.filter(itemNoEdital);
   const f = FILTROS_BANCA[banca];
   const filtrada = f ? base.filter(f) : base;
   return filtrada.length ? filtrada : base;
@@ -903,7 +909,7 @@ function cotasIntercaladas(n, est) {
 function selecionarIntercaladas(n) {
   const est = estatDisciplinas(), { rf, nRf, cotas } = cotasIntercaladas(n, est), nL = cotas.linguas || 0;
   const escolhidos = [], usados = new Set();
-  const pega = (pool, k) => { if (k > 0) selecionar(pool.filter((q) => !usados.has(q.id)), k, 'mistas').forEach((q) => { usados.add(q.id); escolhidos.push(q); }); };
+  const pega = (pool, k) => { if (k > 0) selecionar(pool.filter((q) => !usados.has(q.id) && itemNoEdital(q)), k, 'mistas').forEach((q) => { usados.add(q.id); escolhidos.push(q); }); };
   // Línguas em pares do mesmo texto: ler um texto para responder dois itens, como no caderno
   const doTexto = (bloco, k) => {
     if (k <= 0) return;

@@ -718,7 +718,7 @@ function iniciarDia(data) {
   if (retomarPausa(dia.data)) return;
   const titulo = fmtData(dia.data, { weekday: 'short', day: '2-digit', month: '2-digit' }) + ' · ' + (dia.modo === 'revisao' ? 'Revisão' : dia.modo === 'simulado' ? 'Simulado' : 'Treino do dia');
   if (dia.modo === 'revisao') {
-    if (!listaVencida().length && !manutencaoHoje().length) { iniciarSessao({ modo: 'treino', n: Math.min(dia.n, 20), blocos: blocosDaSemana(dia), filtro: 'mistas', titulo, dia: dia.data }); return; }
+    if (!listaVencida().length && !manutencaoHoje().length) { iniciarSessao({ modo: 'treino', n: Math.min(dia.n, 20), blocos: blocosDaSemana(dia), filtro: 'mistas', titulo, dia: dia.data, guiado: true }); return; }
     iniciarSessao({ modo: 'revisao', n: dia.n, titulo, dia: dia.data });
     return;
   }
@@ -733,11 +733,11 @@ function iniciarDia(data) {
   }
   const st = stDoDia(dia);
   if (st) { iniciarSessao({ modo: 'treino', ids: idsDoSubtemaNoDia(st, dia.blocos, nItensDoDia(dia)), titulo: titulo + ' · ' + st.nome, dia: dia.data }); return; }
-  iniciarSessao({ modo: 'treino', n: nItensDoDia(dia), blocos: dia.blocos, filtro: 'mistas', titulo, dia: dia.data });
+  iniciarSessao({ modo: 'treino', n: nItensDoDia(dia), blocos: dia.blocos, filtro: 'mistas', titulo, dia: dia.data, guiado: true });
 }
 function idsDoSubtemaNoDia(st, blocos, n) {
-  const ids = idsSubtema(st.id, 'pratica', n), usados = new Set(ids);
-  if (ids.length < n) for (const q of selecionar(poolDe(blocos).filter((q) => !usados.has(q.id) && !q.al), n - ids.length, 'mistas')) ids.push(q.id);
+  const ids = idsSubtema(st.id, 'pratica', n).filter((id) => QI.get(id) && itemNoEdital(QI.get(id))), usados = new Set(ids);
+  if (ids.length < n) for (const q of selecionar(poolDe(blocos, null, true).filter((q) => !usados.has(q.id) && !q.al), n - ids.length, 'mistas')) ids.push(q.id);
   return ids;
 }
 // Sessão de questões do dia: o simulado com o tamanho do cronograma; a revisão com até 30 itens; no treino, o pré-teste que cabe nos 15 min do Passo 2

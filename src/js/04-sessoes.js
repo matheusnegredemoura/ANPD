@@ -165,8 +165,8 @@ function iniciarSessao(cfg) {
   else if (cfg.intercalado) itens = selecionarIntercaladas(cfg.n || 30);
   else if (cfg.prova) itens = selecionarProva(cfg.n || 60);
   else if (cfg.cotas) itens = selecionarProva(cfg.n || 60, cfg.blocos);
-  else if (cfg.modo === 'relampago') itens = embaralhar(poolDe(cfg.blocos).filter((q) => !q.al));
-  else itens = selecionar(poolDe(cfg.blocos, cfg.banca), cfg.n || 20, cfg.filtro || 'mistas');
+  else if (cfg.modo === 'relampago') itens = embaralhar(poolDe(cfg.blocos, null, cfg.guiado).filter((q) => !q.al));
+  else itens = selecionar(poolDe(cfg.blocos, cfg.banca, cfg.guiado), cfg.n || 20, cfg.filtro || 'mistas');
   if (!itens.length) { avisar('!', 'Sem itens', 'Nenhuma questão disponível com esse filtro.'); return; }
   let gemeos = null;
   if (cfg.modo === 'revisao' || (cfg.modo === 'treino' && (!cfg.ids || cfg.gemeos))) ({ itens, gemeos } = trocarPorGemeos(itens));

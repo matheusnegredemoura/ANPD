@@ -418,7 +418,7 @@ function cfgRecuperacao() {
   if (st) for (const id of idsDoSubtemaNoDia(st, r.dia.blocos, Math.max(r.n, 10))) { const q = QI.get(id); if (q && r.dia.blocos.includes(q.b) && !usados.has(id)) { usados.add(id); ids.push(id); } }
   for (const f of r.falta) {
     const ja = ids.filter((id) => { const q = QI.get(id); return q.b === f.b && conta(q); }).length;
-    if (f.falta > ja) for (const q of selecionar(poolDe([f.b]).filter((q) => !usados.has(q.id) && conta(q)), f.falta - ja, 'mistas')) { usados.add(q.id); ids.push(q.id); }
+    if (f.falta > ja) for (const q of selecionar(poolDe([f.b], null, true).filter((q) => !usados.has(q.id) && conta(q)), f.falta - ja, 'mistas')) { usados.add(q.id); ids.push(q.id); }
   }
   return ids.length ? { modo: 'treino', ids: embaralhar(ids), titulo: 'Recuperação · ' + fmtData(r.dia.data, { weekday: 'short', day: '2-digit', month: '2-digit' }), dia: 'rec:' + hojeISO() } : null;
 }
