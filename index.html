@@ -1185,6 +1185,89 @@ h1,h2,h3{letter-spacing:-.015em}
 /* Texto corrido justificado, com hifenização em português para não abrir buracos na tela estreita */
 :is(.enunciado,.comando,.apoio,.explica,.citacao q,.texto-lei p,.texto-aula p,.prosa p,.prosa li,.cartao.aula p,.cartao.carta li,.cb-disc p,.lista-cb li,.lista-chave li,.gloss-item p,.inferencia){text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 
+/* Sessão de questões (12/2026, organização do painel irmão): um relógio só, cabeçalho do item discreto, botões de
+   resposta leves e, embaixo deles, a dúvida e os atalhos numa linha */
+.sessao-topo .icone-btn{width:38px;height:38px;border-radius:var(--r-pill);background:var(--surface-glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line)}
+.sessao-topo .tit b{font-size:1rem;letter-spacing:-.01em}
+.sessao-topo .relogio{padding:6px 12px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
+.sessao-topo .relogio.t-item.lento{color:var(--errado);background:var(--errado-bg);border-color:transparent}
+.sessao .item-cab{flex-wrap:nowrap;align-items:flex-start;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.item-bloco{font-size:13px;font-weight:500;color:var(--ink-3);line-height:1.4;min-width:0}
+.item-meta-dir{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.sessao .item-num{font-size:11px;color:var(--ink-3);opacity:.8}
+.zona-resp{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.sessao .respostas{display:grid;grid-template-columns:1fr 1fr auto;gap:10px}
+.sessao .respostas:has(>.bolha:only-child){display:flex}
+.sessao .bolha{min-height:54px;padding:10px 18px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);font-size:15.5px;font-weight:600;letter-spacing:-.01em;transition:transform .16s var(--ease-spring),background .16s ease,border-color .16s ease,color .16s ease}
+.sessao .bolha .oval{border-width:1.5px;color:var(--ink-3);font-weight:700}
+.sessao .bolha.c.marcada,.sessao .bolha.e.marcada{border-width:1.5px}
+.sessao .bolha.c.marcada .oval,.sessao .bolha.e.marcada .oval{color:inherit}
+.sessao .bolha.b{border-style:solid;border-color:var(--line-strong);background:transparent;color:var(--ink-2);font-weight:500;padding-inline:20px}
+.sessao .bolha.b.marcada{border-color:var(--ink-2);color:var(--ink)}
+@media (hover:hover){
+  .sessao .bolha.c:hover{background:var(--certo-bg);border-color:var(--certo);color:var(--certo)}
+  .sessao .bolha.e:hover{background:var(--errado-bg);border-color:var(--errado);color:var(--errado)}
+  .sessao .bolha:is(.c,.e):hover .oval{color:inherit}
+  .sessao .bolha.b:hover{background:var(--surface-2);color:var(--ink);transform:translateY(-1px)}
+}
+@media (max-width:480px){.sessao .respostas{grid-template-columns:1fr 1fr}.sessao .respostas .bolha.b{grid-column:1 / -1;min-height:46px}}
+.resp-rodape{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.sessao .duvida{display:inline-flex;align-items:center;gap:8px;width:fit-content;margin:0;padding:7px 13px;border-radius:var(--r-pill);background:var(--surface-2);font-size:13px;font-weight:500;color:var(--ink-2)}
+.sessao .duvida input{width:16px;height:16px;margin:0}
+.sessao .atalhos{margin:0;font-family:var(--f-mono);font-size:12px;color:var(--ink-3);opacity:.8}
+.sessao .item-cab{flex-wrap:wrap}
+.item-bloco{flex:1 1 220px}
+
+/* Cabeçalho grande das abas (Mais, Questões) e de Hoje: um olho de linha pequena e o título grande, como no iOS */
+:root{--indigo:#4B49AC;--indigo-bg:rgba(88,86,214,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-tema="claro"]){--indigo:#A5A3FF;--indigo-bg:rgba(125,122,255,.18)}}
+:root[data-theme="dark"],:root[data-tema="escuro"]{--indigo:#A5A3FF;--indigo-bg:rgba(125,122,255,.18)}
+:root[data-tema="claro"]{--indigo:#4B49AC;--indigo-bg:rgba(88,86,214,.12)}
+.cab-grande{display:flex;flex-direction:column;gap:2px;margin:4px 0 2px}
+.cab-grande h1{margin:0;font-family:var(--f-titulo);font-size:clamp(1.9rem,6vw,2.3rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.olho-cab{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.ponto-atmo{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.rotulo-secao{margin:10px 2px -2px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.busca.busca-mais{border-radius:var(--r-pill);padding-inline:18px;min-height:48px}
+
+/* Mais: painéis vivos (o número de cada um à vista) e a lista de ferramentas com ícone */
+.menu-mais .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.menu-mais .ic.tint-accent{background:var(--accent-2);color:var(--accent)}
+.menu-mais .ic.tint-gold{background:var(--gold-bg);color:var(--gold)}
+.menu-mais .ic.tint-indigo{background:var(--indigo-bg);color:var(--indigo)}
+.menu-mais .ic.tint-red{background:var(--errado-bg);color:var(--errado)}
+.menu-mais .ic.tint-green{background:var(--certo-bg);color:var(--certo)}
+.menu-mais.paineis{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:620px){.menu-mais.paineis{grid-template-columns:1fr 1fr}}
+.menu-mais.paineis button{flex-direction:column;align-items:stretch;gap:8px;padding:16px 18px}
+.painel-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.painel-olho{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.painel-dado{font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--accent);white-space:nowrap}
+.menu-mais.paineis b.painel-num{font-family:var(--f-corpo);font-size:1.7rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.painel-num small{font-size:.9rem;font-weight:500;letter-spacing:0;color:var(--ink-3)}
+.menu-mais.paineis b.painel-nome{font-size:1.25rem}
+.painel-trilho{display:block;height:5px;border-radius:var(--r-pill);background:var(--surface-2);overflow:hidden}
+.painel-trilho>span{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.painel-discs{display:flex;flex-direction:column;gap:8px}
+.painel-disc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:13px;font-weight:600;color:var(--ink)}
+.painel-disc .mono{font-size:12px;color:var(--accent)}
+.painel-disc .painel-trilho{grid-column:1 / -1;height:4px}
+.busca-q .busca{border-radius:var(--r-pill);padding-inline:18px;min-height:48px}
+
+/* Hoje (12/2026): saudação pela hora, "Ver roteiro" e o maior retorno no pé do destaque, recomeço numa linha */
+.cartao.hero .dia.saudacao{text-transform:none}
+.hero-rodape{grid-column:1 / -1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:2px}
+.cartao.hero .btn.ver-roteiro{background:rgba(255,255,255,.16);color:#FFFFFF;border-color:transparent}
+.maior-retorno{appearance:none;font:inherit;align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;cursor:pointer;color:#FFFFFF;background:transparent;border:0;border-top:1px solid rgba(255,255,255,.22);padding:10px 0 0;font-size:.9rem;line-height:1.45;opacity:.95}
+.maior-retorno b{font-weight:700}
+.maior-retorno:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+@media (hover:hover){.maior-retorno:hover{opacity:1;text-decoration:underline}}
+.dose.completo .dose-tit{font-size:1.35rem}
+.cartao.recomeco-grande{border-left:4px solid var(--accent);gap:10px}
+.cartao.recomeco-grande p{margin:0;line-height:1.5}
+.cartao.recomeco-hoje{border-left:4px solid var(--accent)}
+.roteiro-folha{display:flex;flex-direction:column;gap:12px}
+
 </style>
 
 <div class="app" id="app">
@@ -1387,6 +1470,8 @@ const ISO_RE = /^\d{4}-\d{2}-\d{2}$/;
 // Recomeços feitos até a data em que o cronograma foi refeito (replanejado) já estão nas datas novas e não se aplicam de novo
 function recomecosValidos() { const r = D.cronograma.replanejado || ''; return (S.perfil.recomecos || []).filter((x) => x && ISO_RE.test(x.de) && ISO_RE.test(x.para) && x.para > x.de && !(r && x.em && x.em <= r)); }
 function recomecarFases(fases, rc) {
+  // Recomeço que só dispensou dias antigos (nada recente para andar): o plano fica onde está
+  if (rc.so) return fases;
   const pular = new Set(rc.pular || []), dm = (iso) => fmtData(iso, { day: '2-digit', month: '2-digit' });
   const fs = fases.map((f) => Object.assign({}, f, { semanas: f.semanas.map((s) => Object.assign({}, s, { dias: s.dias.map((d) => Object.assign({}, d)) })) }));
   const mov = fs.flatMap((f) => f.semanas.flatMap((s) => s.dias)).filter((d) => d.data >= rc.de && !pular.has(d.data)).sort((a, b) => (a.data < b.data ? -1 : 1));
@@ -2415,7 +2500,7 @@ function sequencia() {
 // perfil, para um atraso novo depois não desfazer a recuperação.
 function marcarRecuperados() {
   if (pendencias().length) return;
-  const h = hojeISO(), ini = inicioAtraso(), disp = S.perfil.dispensados || {}, rec = S.perfil.recuperados || {};
+  const h = hojeISO(), ini = inicioAtraso(), disp = dispensadosTodos(), rec = S.perfil.recuperados || {};
   const novos = DIAS.filter((d) => d.data >= ini && d.data < h && !disp[d.data] && (d.modo !== 'revisao' || d.disc) && !ativo(d.data) && !rec[d.data]);
   if (!novos.length) return;
   S.perfil.recuperados = Object.assign({}, rec, Object.fromEntries(novos.map((d) => [d.data, 1])));
@@ -3308,7 +3393,7 @@ function comTempoItem() { return sessao && !['simulado', 'relampago', 'cards'].i
 function segItem() { const id = sessao.ids[sessao.i], t = (sessao.tempos || {})[id]; return t != null ? t : Math.round((Date.now() - (sessao.itemIni || Date.now())) / 1000); }
 function htmlTempoItem() {
   const s = segItem();
-  return '<span class="t-item mono' + (s > RITMO_PROVA_S ? ' lento' : '') + '" id="t-item" title="Tempo neste item; ritmo de prova: até ' + fmtTempo(RITMO_PROVA_S) + '">' + fmtTempo(s) + '</span>';
+  return '<span class="relogio t-item mono' + (s > RITMO_PROVA_S ? ' lento' : '') + '" id="t-item" title="Tempo neste item; ritmo de prova: até ' + fmtTempo(RITMO_PROVA_S) + '">' + fmtTempo(s) + '</span>';
 }
 function tique() {
   if (!sessao || sessao.fim) return;
@@ -3926,15 +4011,32 @@ function pendencias() {
 // O atraso conta a partir da criação do perfil (quem começa no meio do plano não herda semanas de atraso), ou do
 // início do plano, se a pessoa pedir para incluir os dias anteriores (S.perfil.atrasoDesde)
 function inicioAtraso() { return S.perfil.atrasoDesde || S.perfil.criado || hojeISO(); }
+// Dias dispensados: os marcados um a um e os que um recomeço depois de muitos dias fora deixou para a revisão (ficam no
+// próprio recomeço, e desfazer o recomeço os traz de volta)
+function dispensadosTodos() {
+  const d = Object.assign({}, S.perfil.dispensados || {});
+  for (const rc of recomecosValidos()) for (const x of rc.dispensa || []) if (ISO_RE.test(x)) d[x] = d[x] || rc.em || 1;
+  return d;
+}
+// Atraso grande: a partir de ATRASO_GRANDE dias do plano pendentes, a lista some e fica uma linha de recomeço
+const ATRASO_GRANDE = 7;
+// Dias corridos sem estudo até ontem (desde o último dia com resposta, card ou leitura); sem estudo nenhum, desde o
+// início do atraso
+function diasFora() {
+  const h = hojeISO();
+  let ult = null;
+  for (const [k, d] of Object.entries(S.perfil.dias || {})) if (k < h && d && ((Number(d.r) || 0) + (Number(d.k) || 0) + (Number(d.b) || 0) > 0 || (d.a || []).length || Object.keys(d.t || {}).length) && (!ult || k > ult)) ult = k;
+  return ult ? HOJE() - diaNum(ult) - 1 : HOJE() - diaNum(inicioAtraso());
+}
 // Dias do plano antes do início do atraso, já passados e não dispensados (revisão sem discursiva não conta, como no
 // atraso): ficam de fora até a pessoa incluí-los
 function diasAntesDoAtraso() {
-  const ini = inicioAtraso(), disp = S.perfil.dispensados || {};
+  const ini = inicioAtraso(), disp = dispensadosTodos();
   return DIAS.filter((d) => d.data < ini && d.data < hojeISO() && !disp[d.data] && (d.modo !== 'revisao' || d.disc));
 }
 function calcularPendencias() {
   const h = hojeISO(), ini = inicioAtraso();
-  const disp = S.perfil.dispensados || {}, lidos = S.perfil.lidos || {};
+  const disp = dispensadosTodos(), lidos = S.perfil.lidos || {};
   const out = [];
   for (const dia of DIAS) {
     if (dia.data >= h || dia.data < ini || disp[dia.data]) continue;
@@ -4002,8 +4104,16 @@ function cartaoPendencias() {
   const p = pendencias();
   if (!p.length) {
     const rcs = recomecosValidos(), ult = rcs[rcs.length - 1];
-    const nota = notaForaDoAtraso() + (ult ? '<p class="pequeno mudo">Plano recomeçado em ' + esc(fmtData(ult.para, { day: '2-digit', month: '2-digit' })) + ' (o que estava parado desde ' + esc(fmtData(ult.de, { day: '2-digit', month: '2-digit' })) + ' andou para a frente). <button class="btn pequeno" data-acao="recomeco-desfazer">Desfazer</button></p>' : '');
+    const nota = notaForaDoAtraso() + (ult ? '<p class="pequeno mudo">Plano recomeçado em ' + esc(fmtData(ult.para, { day: '2-digit', month: '2-digit' })) + ' (' + (ult.so ? 'o que ficou para trás volta pela revisão e pelas cotas do edital' : 'o que estava parado desde ' + esc(fmtData(ult.de, { day: '2-digit', month: '2-digit' })) + ' andou para a frente' + ((ult.dispensa || []).length ? '; o mais antigo volta pela revisão e pelas cotas do edital' : '')) + '). <button class="btn pequeno" data-acao="recomeco-desfazer">Desfazer</button></p>' : '');
+    // O recomeço feito hoje sobe para a tela de Hoje, numa linha com o Desfazer à vista; depois, fica em Explorar
+    if (ult && ult.em === hojeISO()) return '<div class="cartao pendencias vazio recomeco-hoje"><div class="secao-cab"><h2>Atraso do plano</h2><span class="mono pequeno mudo">0</span></div>' + nota.slice(notaForaDoAtraso().length) + '</div>';
     return nota ? '<div class="cartao pendencias vazio"><div class="secao-cab"><h2>Atraso do plano</h2><span class="mono pequeno mudo">0</span></div><p class="pequeno mudo">Nada ficou para trás desde ' + esc(fmtData(inicioAtraso(), { day: '2-digit', month: '2-digit' })) + '.</p>' + nota + '</div>' : '';
+  }
+  // Muitos dias fora: uma lista de 30 dias atrasados não serve para nada. Uma linha só, com o recomeço
+  if (p.length >= ATRASO_GRANDE) {
+    const n = diasFora(), quando = diaDoRecomeco() === hojeISO() ? 'hoje' : 'amanhã';
+    return '<div class="cartao pendencias recomeco-grande"><p><b>' + (n >= ATRASO_GRANDE ? 'Você ficou ' + pl(n, 'dia', 'dias') + ' fora.' : 'O plano acumulou ' + pl(p.length, 'dia', 'dias') + ' de atraso.') + '</b> O plano recomeça ' + quando + '; o que ficou para trás volta pela revisão e pelas cotas do edital.</p>' +
+      '<div class="linha-btns"><button class="btn pequeno primario" data-acao="recomecar">Recomeçar ' + quando + '</button></div></div>';
   }
   const bs = blocosAtrasados(p), ler = leituraAtrasada(p), sims = p.filter((x) => x.sessao && x.dia.modo === 'simulado');
   const dias = p.filter((x) => x.sessao).length;
@@ -4418,16 +4528,20 @@ function areaDose(prox, falta) {
   }
   const hora = new Date().getHours(), feita = doseFeita(), d = S.perfil.dias[hojeISO()] || {};
   const resumo = (d.r || 0) ? pl(d.r, 'item', 'itens') + ' hoje · ' + pct(d.c || 0, d.r) + '% de acerto' : '';
+  // Dose e roteiro feitos: o dia está completo, e o destaque não oferece mais nada
+  if (feita && !prox) {
+    return '<div class="dose feita completo"><span class="rotulo">Dia completo</span><b class="dose-tit">Dia completo. Descanse.</b>' + (resumo ? '<span class="dose-sub">' + resumo + '</span>' : '') +
+      '<span class="dose-sub">A dose e o roteiro de hoje estão feitos. Amanhã o plano continua daqui.</span></div>';
+  }
   if (feita && hora >= HORA_NOITE) {
     return '<div class="dose feita"><span class="rotulo">Hoje já valeu</span><b class="dose-tit">Dose feita.</b>' + (resumo ? '<span class="dose-sub">' + resumo + '</span>' : '') +
       '<span class="dose-sub">Descanse: amanhã cedo rende mais que agora.</span><div class="linha-btns"><button class="btn" data-acao="cards-5min">5 minutos de cards</button></div></div>';
   }
   if (feita) {
     return '<div class="dose feita"><span class="rotulo">Dose feita</span><b class="dose-tit">O essencial de hoje está feito.</b>' + (resumo ? '<span class="dose-sub">' + resumo + '</span>' : '') +
-      (prox ? '<div class="dose-extra"><span class="rotulo">Se sobrar energia · opcional</span><b>' + esc(prox.titulo) + '</b>' +
-        (falta > 1 ? '<span class="dose-sub">Depois dele, mais ' + pl(falta - 1, 'passo', 'passos') + ' do plano em Mais do dia. Nada disso é obrigatório hoje.</span>' : '<span class="dose-sub">É o último passo do plano de hoje.</span>') +
-        '<div class="linha-btns">' + prox.botoes + '</div></div>'
-        : '<span class="dose-sub">O plano de hoje também está completo. Descanse.</span>') + '</div>';
+      '<div class="dose-extra"><span class="rotulo">Se sobrar energia · opcional</span><b>' + esc(prox.titulo) + '</b>' +
+        (falta > 1 ? '<span class="dose-sub">Depois dele, mais ' + pl(falta - 1, 'passo', 'passos') + ' no roteiro. Nada disso é obrigatório hoje.</span>' : '<span class="dose-sub">É o último passo do roteiro de hoje.</span>') +
+        '<div class="linha-btns">' + prox.botoes + '</div></div></div>';
   }
   const pDose = pausaDe(chaveDose()), pMin = pausaDe(chaveDoseMin());
   // Noite de um dia que já rendeu sem a dose (o simulado do sábado, uma sessão do plano): nada de "Cansado? Cinco
@@ -4959,55 +5073,81 @@ function cartaoEstrategiaProva(faltaPr) {
     '<li><b>Pausa curta a cada 40 itens:</b> um minuto olhando longe, para a leitura não cair no fim.</li></ol>' +
     (auto ? '' : '<div class="linha-btns"><button class="btn pequeno" data-acao="toggle-tapering">Fechar a prévia</button></div>') + '</div>';
 }
-function renderHoje() {
-  const ctx = contextoHoje();
-  const d = diaLog();
-  const h = hojeISO();
-  const rt = roteiroHoje();
-  const feitos = rt.passos.filter((p) => p.feito).length;
-  const prox = rt.passos.find((p) => !p.feito) || cotaSemana().find((p) => !p.feito);
-  // Hoje com três coisas (12/2026): o topo tem só o dia, o anel e a dose; a carta do mentor e o padrão detectado vêm
-  // logo abaixo, e todo o resto (o próximo passo do plano, o roteiro, a semana, a Jornada...) fica em "Mais do dia",
-  // recolhido no celular. Nada saiu: só deixou de disputar a primeira tela.
-  const heroi = '<div class="cartao destaque hero"><div class="heroi">' +
-    '<div><div class="dia">' + esc(fmtData(h, { weekday: 'long' })) + '</div><div class="data">' + esc(fmtData(h, { day: '2-digit', month: 'long', year: 'numeric' })) +
-    (diaDaProva() ? '' : ctx.tipo === 'dia' ? ' · ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (diaDaProva() ? '' : anel(d.r, metaDia())) + areaDose(rt.passos.find((p) => !p.feito), rt.passos.length - feitos) + '</div></div>';
-  let topo = '<div class="cartao proximo-passo">' + linhaProntidao() +
-    '<p class="atividade">' + (diaDaProva() ? 'Dia da prova: nada a estudar hoje.' : ctx.tipo === 'dia' ? esc(ctx.dia.atividade) : ctx.tipo === 'folga' ? '<span class="mudo">Dia livre por padrão. Próxima sessão, ' + esc(fmtData(ctx.prox.data, { weekday: 'short', day: '2-digit', month: '2-digit' })) + ':</span> ' + esc(ctx.prox.atividade) : 'Cronograma concluído: recomece pelos blocos mais fracos e pelo conteúdo do edital.') + '</p>' +
-    // O que fazer agora fica na primeira tela: o primeiro passo do roteiro ainda não feito, com o botão dele
-    (prox ? '<div class="proximo"><span class="rotulo">' + (rt.passos.includes(prox) ? 'Próximo passo · ' + (rt.passos.indexOf(prox) + 1) + ' de ' + rt.passos.length : 'Roteiro de hoje feito · falta na semana') + '</span><b>' + esc(prox.titulo) + '</b><div class="linha-btns">' + prox.botoes + '</div></div>'
-      : '<div class="proximo feito"><b>Roteiro de hoje completo.</b><span class="pequeno mudo">Se sobrar tempo, veja o Atraso do plano e a Jornada, mais abaixo.</span></div>') + '</div>';
-  const aguard = ctx.tipo === 'dia' ? (ctx.dia.blocos || []).filter((b) => BI.get(b) && BI.get(b).aguardando && !(POR_BLOCO.get(b) || []).length) : [];
-  if (aguard.length) topo += '<p class="nota-aguardando">' + esc(aguard.map(nomeBloco).join('; ')) + ': ainda sem questões. A sessão usa os blocos ligados ao tema. Cole o texto na conversa com o Claude para ganhar questões próprias.</p>';
+// Roteiro completo de hoje: sai da tela e abre numa folha por cima (botão "Ver roteiro" no destaque). Só o próximo passo
+// traz a explicação aberta; nos outros ela fica recolhida em "detalhes". Um só botão em destaque, o do passo atual: cada
+// passo destacava o seu quando o anterior estava feito, e a tela chegava a ter quatro botões cheios, sem dizer por onde
+// começar
+function htmlRoteiroHoje() {
+  const h = hojeISO(), rt = roteiroHoje(), feitos = rt.passos.filter((p) => p.feito).length;
   // Dia curto: num dia apertado, 20 min (revisão vencida e 10 itens do tema) para o dia não zerar
   const curtoFeito = !!S.perfil.feitos['curto:' + h], diaHoje = S.perfil.dias[h] || {};
   const curto = feitos === rt.passos.length ? ''
     : curtoFeito ? '<p class="dia-curto pequeno"><b>Dia curto feito:</b> o dia contou. Se sobrar tempo, siga o roteiro; o que ficar para trás vai para o Atraso do plano.</p>'
     : (diaHoje.r || 0) < 20 ? '<p class="dia-curto pequeno">Sem tempo hoje? <button class="linkish" data-acao="dia-curto">Dia curto (até 20 min)</button>: até 10 revisões vencidas e 10 itens do tema, para o dia não zerar.</p>' : '';
-  let roteiro = '<div class="cartao"><div class="secao-cab"><h2>Roteiro de hoje</h2><span class="mono pequeno mudo">' + feitos + ' de ' + rt.passos.length + '</span></div>' + curto + '<div class="roteiro">';
-  // Só o próximo passo traz a explicação aberta; nos outros ela fica recolhida em "detalhes" (a tela Hoje passava de
-  // cinco telas de celular, e o roteiro sozinho era um terço dela)
   const atual = rt.passos.find((p) => !p.feito);
-  // Um só botão em destaque, o do passo atual: cada passo destacava o seu quando o anterior estava feito, e com a revisão,
-  // as questões, o atraso e a aula pendentes a tela chegava a ter quatro botões cheios, sem dizer por onde começar
   const sóAtual = (p) => (p === atual ? p.botoes : p.botoes.replace(/ primario(?=")/g, ''));
-  rt.passos.forEach((p, i) => {
-    roteiro += '<div class="passo' + (p.feito ? ' feito' : '') + (p === atual ? ' atual' : '') + '"><div class="marca-passo">' + (p.feito ? '✓' : (/^(\d+)\./.exec(p.titulo) || [, '•'])[1]) + '</div><div class="corpo-passo"><b>' + esc(p.titulo) + '</b>' + (p.feito || !p.texto ? '' : p === atual ? '<p>' + esc(p.texto) + '</p>' : '<details class="passo-mais"><summary>detalhes</summary><p>' + esc(p.texto) + '</p></details>') + '<div class="linha-btns">' + sóAtual(p) + (p.extra || '') + '</div></div></div>';
+  let html = '<div class="roteiro">';
+  rt.passos.forEach((p) => {
+    html += '<div class="passo' + (p.feito ? ' feito' : '') + (p === atual ? ' atual' : '') + '"><div class="marca-passo">' + (p.feito ? '✓' : (/^(\d+)\./.exec(p.titulo) || [, '•'])[1]) + '</div><div class="corpo-passo"><b>' + esc(p.titulo) + '</b>' + (p.feito || !p.texto ? '' : p === atual ? '<p>' + esc(p.texto) + '</p>' : '<details class="passo-mais"><summary>detalhes</summary><p>' + esc(p.texto) + '</p></details>') + '<div class="linha-btns">' + sóAtual(p) + (p.extra || '') + '</div></div></div>';
   });
-  roteiro += '</div><p class="pequeno mudo">' + (stDoDia(rt.dia) ? 'Matéria nova: revisão do que venceu, pré-teste, lei, aula e questões do mesmo tema, nessa ordem; depois as intercaladas e as lacunas.' : 'A ordem é o método: revisão primeiro, depois questão, depois a lei onde você errou, depois a memorização com lacunas.') + ' <button class="linkish" data-acao="mais" data-sub="metodo">Entenda o método</button></p></div>';
+  html += '</div><p class="pequeno mudo">' + (stDoDia(rt.dia) ? 'Matéria nova: revisão do que venceu, pré-teste, lei, aula e questões do mesmo tema, nessa ordem; depois as intercaladas e as lacunas.' : 'A ordem é o método: revisão primeiro, depois questão, depois a lei onde você errou, depois a memorização com lacunas.') + ' <button class="linkish" data-acao="mais" data-sub="metodo">Entenda o método</button></p>';
+  return '<div class="folha-cab"><div><span class="rotulo">Hoje · ' + feitos + ' de ' + rt.passos.length + '</span><h2>Roteiro de hoje</h2></div><button class="btn pequeno" data-acao="fechar-folha">Fechar</button></div>' +
+    '<div class="roteiro-folha" data-roteiro="1">' + curto + html + '</div>';
+}
+function abrirRoteiroHoje() { abrirFolha(htmlRoteiroHoje(), 'Roteiro de hoje'); }
+// A folha do roteiro acompanha o estado: se algo muda com ela aberta, ela é redesenhada no lugar
+function atualizarFolhaRoteiro() {
+  const f = document.getElementById('folha'), r = f && !f.hidden && f.querySelector('[data-roteiro]');
+  if (!r) return;
+  const topo = f.scrollTop;
+  f.querySelector('.folha-painel').innerHTML = htmlRoteiroHoje();
+  f.scrollTop = topo;
+}
+// Saudação pela hora, a mesma divisão da tonalidade do fundo (aplicarAtmosfera)
+function saudacao() { const h = new Date().getHours(); return h >= 5 && h < 12 ? 'Bom dia' : h >= 12 && h < 18 ? 'Boa tarde' : 'Boa noite'; }
+// Maior retorno agora (12/2026): a disciplina que mais tira pontos da prontidão, com um toque que abre questões dela.
+// Sem número de ganho: a estimativa por disciplina é larga demais para prometer pontos
+function linhaMaiorRetorno() {
+  const pr = prontidao(), l = pr.pior;
+  if (!l || !PONTOS_DISC[l.d]) return '';
+  const nome = (DI.get(l.d) || { nome: l.d }).nome;
+  const motivo = pr.nota == null ? 'a de maior peso na prova' : l.p == null || l.conf < 1 ? 'pesa muito e foi pouco vista' : 'é a que mais tira pontos da sua estimativa';
+  return '<button class="maior-retorno" data-acao="treinar-disciplina" data-d="' + esc(l.d) + '"><span>Maior retorno agora: <b>' + esc(nome) + '</b>, ' + esc(motivo) + '.</span><span aria-hidden="true">›</span></button>';
+}
+function renderHoje() {
+  const ctx = contextoHoje();
+  const d = diaLog();
+  const h = hojeISO();
+  const rt = roteiroHoje();
+  const feitos = rt.passos.filter((p) => p.feito).length, proxRot = rt.passos.find((p) => !p.feito);
+  const prova = diaDaProva(), completo = doseFeita() && !proxRot;
+  // Hoje (12/2026, organização do painel irmão): o destaque tem o dia, o anel e a dose; feita a dose, o próximo passo do
+  // roteiro (opcional) e a linha do maior retorno; o roteiro inteiro abre numa folha por cima ("Ver roteiro"). Na tela,
+  // abaixo do destaque, só o que pede ação: sessões guardadas, o recomeço depois de muitos dias fora, a carta e o padrão
+  // detectado. O secundário (semana, atraso curto, tempo, Jornada, modos, edital) fica em "Explorar", recolhido no celular.
+  const botaoRoteiro = prova || !rt.passos.length ? '' : '<button class="btn pequeno ver-roteiro" data-acao="abrir-roteiro-hoje">Ver roteiro (' + feitos + '/' + rt.passos.length + ')</button>';
+  const retorno = !prova && doseFeita() && proxRot ? linhaMaiorRetorno() : '';
+  const heroi = '<div class="cartao destaque hero"><div class="heroi">' +
+    '<div><div class="dia saudacao">' + esc(prova ? 'Dia da prova' : saudacao()) + '</div><div class="data">' + esc(inicial(fmtData(h, { weekday: 'long', day: '2-digit', month: 'long' }))) +
+    (prova ? '' : ctx.tipo === 'dia' ? ' · ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (prova ? '' : anel(d.r, metaDia())) + areaDose(proxRot, rt.passos.length - feitos) +
+    (retorno || (botaoRoteiro && !completo) ? '<div class="hero-rodape">' + retorno + (completo ? '' : botaoRoteiro) + '</div>' : completo ? '<div class="hero-rodape">' + botaoRoteiro + '</div>' : '') + '</div></div>';
+  const topo = '<div class="cartao proximo-passo">' + linhaProntidao() +
+    '<p class="atividade">' + (prova ? 'Dia da prova: nada a estudar hoje.' : ctx.tipo === 'dia' ? esc(ctx.dia.atividade) : ctx.tipo === 'folga' ? '<span class="mudo">Dia livre por padrão. Próxima sessão, ' + esc(fmtData(ctx.prox.data, { weekday: 'short', day: '2-digit', month: '2-digit' })) + ':</span> ' + esc(ctx.prox.atividade) : 'Cronograma concluído: recomece pelos blocos mais fracos e pelo conteúdo do edital.') + '</p></div>';
+  const aguard = ctx.tipo === 'dia' ? (ctx.dia.blocos || []).filter((b) => BI.get(b) && BI.get(b).aguardando && !(POR_BLOCO.get(b) || []).length) : [];
+  const notaAguard = aguard.length ? '<p class="nota-aguardando">' + esc(aguard.map(nomeBloco).join('; ')) + ': ainda sem questões. A sessão usa os blocos ligados ao tema. Cole o texto na conversa com o Claude para ganhar questões próprias.</p>' : '';
   const modos = '<div class="secao"><div class="secao-cab"><h2>Modos de jogo</h2></div><div class="grade-modos">' +
     '<button class="modo" data-acao="abrir-modo" data-modo="simulado"><b>Simulado Cebraspe</b><span>Uma errada anula uma certa. Prova inteira ou só os seus blocos.</span><span class="num">' + pl(S.simulados.length, 'simulado feito', 'simulados feitos') + '</span></button>' +
     '<button class="modo" data-acao="relampago" data-blocos="' + P1.join(',') + '"><b>Relâmpago 90 s</b><span>Prioridade 1 contra o relógio.</span><span class="num">Recorde: ' + (S.perfil.recordes.relampago || 0) + '</span></button>' +
     '<button class="modo" data-acao="mais" data-sub="discursiva"><b>Discursiva</b><span>Limite de linhas e correção por quesitos.</span><span class="num">' + pl(TEMAS_DISC.length, 'tema', 'temas') + '</span></button>' +
     '<button class="modo" data-acao="abrir-modo" data-modo="treino"><b>Treino livre</b><span>Escolha os blocos; gabarito comentado a cada item.</span><span class="num">' + Q.length + ' questões</span></button></div></div>';
   // Duas contagens: o prazo legal do edital e a prova estimada (domingo cerca de três meses depois)
-  const cr = D.cronograma, faltaEd = diaNum(cr.edital) - HOJE(), prova = dataProva(), oficial = !!(S.perfil.edital && S.perfil.edital.prova), faltaPr = diaNum(prova) - HOJE();
+  const cr = D.cronograma, faltaEd = diaNum(cr.edital) - HOJE(), dProva = dataProva(), oficial = !!(S.perfil.edital && S.perfil.edital.prova), faltaPr = diaNum(dProva) - HOJE();
   const dataCurta = (iso) => fmtData(iso, { day: '2-digit', month: '2-digit', year: 'numeric' });
   const contagem = (n, txt) => '<div class="contagem">' + (n > 0 ? '<span class="grande">' + n + '</span>' : '') + '<span>' + txt + '</span></div>';
   const previa = faltaPr > RETA_FINAL_DIAS ? '<div class="linha-btns"><button class="linkish pequeno" data-acao="toggle-tapering" aria-pressed="' + !!UI.tapering + '">' + (UI.tapering ? 'Fechar a prévia da reta final' : 'Prévia da reta final') + '</button></div>' : '';
   const edital = '<div class="cartao">' +
     contagem(faltaEd, faltaEd > 0 ? 'dias até ' + dataCurta(cr.edital) + ', prazo legal máximo para o edital.' : faltaEd === 0 ? 'Hoje vence o prazo legal máximo para o edital (' + dataCurta(cr.edital) + ').' : 'O prazo legal do edital (' + dataCurta(cr.edital) + ') passou: acompanhe as notícias.') +
-    contagem(faltaPr, faltaPr > 0 ? (oficial ? 'dias até a prova, ' + dataCurta(prova) + '.' : encaixeValido(S.perfil.encaixe) ? 'dias até a prova do plano encaixado, ' + dataCurta(prova) + ' (troque pela data oficial em Ajustes → Edital e prova quando o edital sair).' : 'dias até a prova provável, domingo ' + dataCurta(prova) + ' (três meses depois do edital; troque pela data oficial em Ajustes → Edital e prova).') : faltaPr === 0 ? 'Hoje é o dia da prova. Boa prova!' : 'A data ' + (oficial ? '' : 'estimada ') + 'da prova (' + dataCurta(prova) + ') passou.') + previa + '</div>';
+    contagem(faltaPr, faltaPr > 0 ? (oficial ? 'dias até a prova, ' + dataCurta(dProva) + '.' : encaixeValido(S.perfil.encaixe) ? 'dias até a prova do plano encaixado, ' + dataCurta(dProva) + ' (troque pela data oficial em Ajustes → Edital e prova quando o edital sair).' : 'dias até a prova provável, domingo ' + dataCurta(dProva) + ' (três meses depois do edital; troque pela data oficial em Ajustes → Edital e prova).') : faltaPr === 0 ? 'Hoje é o dia da prova. Boa prova!' : 'A data ' + (oficial ? '' : 'estimada ') + 'da prova (' + dataCurta(dProva) + ') passou.') + previa + '</div>';
   // Sessões guardadas que não têm botão próprio no roteiro (o dia, as intercaladas e a trilha de hoje já mostram Continuar)
   const fora = new Set(['i:' + h, chaveDose(h), chaveDoseMin(h)]);
   if (ctx.tipo === 'dia') fora.add(ctx.dia.data);
@@ -5016,15 +5156,19 @@ function renderHoje() {
   if (stH) fora.add('t:' + stH.id + ':' + (diaSt || estadoSubtema(stH.id).novos ? 'pre' : 'pratica')).add('t:' + stH.id + ':pratica:5');
   verificarRPG();
   const local = cartaoSoNoAparelho(), localTopo = local && backupAtrasado();
-  const pausas = cartaoPausas(fora), nPausas = (pausas.match(/class="pausa-linha/g) || []).length, aberto = maisDoDiaAberto();
-  const resumo = [(doseFeita() ? 'Opcional' : 'Opcional, depois da dose') + ' · roteiro do plano ' + feitos + ' de ' + rt.passos.length].concat(nPausas ? [pl(nPausas, 'sessão guardada', 'sessões guardadas')] : []).join(' · ');
-  const cabMais = '<div class="secao-cab mais-do-dia"><button class="mais-dia-btn" data-acao="mais-do-dia" aria-expanded="' + aberto + '"><span><b>Mais do dia</b><span class="pequeno mudo">' + esc(resumo) + '</span></span><span class="chevron" aria-hidden="true">' + (aberto ? '⌃' : '⌄') + '</span></button></div>';
-  // Na reta final o cartão de estratégia fica fora de "Mais do dia", que no celular vem recolhido; a prévia, aberta
-  // pelo botão do cartão do edital, continua lá dentro
+  const pausas = cartaoPausas(fora), aberto = maisDoDiaAberto();
+  // Atraso: com muitos dias fora, uma linha de recomeço logo abaixo do destaque; com poucos, a lista curta em Explorar.
+  // O recomeço feito hoje (com o Desfazer) também fica à vista
+  const atraso = cartaoPendencias(), atrasoNaTela = /recomeco-grande|recomeco-hoje/.test(atraso);
+  const resumo = 'Semana, ' + (atraso && !atrasoNaTela ? 'atraso do plano, ' : '') + 'tempo, Jornada, modos e edital';
+  const cabMais = '<div class="secao-cab mais-do-dia"><button class="mais-dia-btn" data-acao="mais-do-dia" aria-expanded="' + aberto + '"><span><b>Explorar</b><span class="pequeno mudo">' + esc(resumo) + '</span></span><span class="chevron" aria-hidden="true">' + (aberto ? '⌃' : '⌄') + '</span></button></div>';
+  // Na reta final o cartão de estratégia fica fora de Explorar, que no celular vem recolhido; a prévia, aberta pelo botão
+  // do cartão do edital, continua lá dentro
   const reta = faltaPr >= 0 && faltaPr <= RETA_FINAL_DIAS, estrategia = cartaoEstrategiaProva(faltaPr);
-  const mais = aberto ? topo + (reta ? '' : estrategia) + pausas + roteiro + cartaoSemana() + cartaoPendencias() + cartaoJornada() + cartaoTempo() + cartaoTaticoMentorando() + modos + edital : '';
-  document.getElementById('vista-hoje').innerHTML = heroi + (localTopo ? local : '') + cartaMentor() + cartaoPadrao() + (reta ? estrategia : '') + cabMais + mais + (localTopo ? '' : local) + '<p class="sync" id="sync"></p>';
+  const mais = aberto ? topo + notaAguard + (reta ? '' : estrategia) + cartaoSemana() + (atrasoNaTela ? '' : atraso) + cartaoJornada() + cartaoTempo() + cartaoTaticoMentorando() + modos + edital : '';
+  document.getElementById('vista-hoje').innerHTML = heroi + (localTopo ? local : '') + (atrasoNaTela ? atraso : '') + pausas + cartaMentor() + cartaoPadrao() + (reta ? estrategia : '') + cabMais + mais + (localTopo ? '' : local) + '<p class="sync" id="sync"></p>';
   atualizarRodapeSync();
+  atualizarFolhaRoteiro();
 }
 // Quando a conta não está disponível, o aviso não fica escondido no rodapé: sobe para o topo se o último backup tiver
 // três dias ou mais (ou se nunca houve), com o motivo que o diagnóstico encontrou e os botões de backup
@@ -5092,8 +5236,10 @@ function renderQuestoes() {
   const sel = new Set(UI.blocos);
   const pool = poolDe(UI.blocos, UI.filtroBanca);
   const usarProva = modo === 'simulado' && UI.prova === 'prova';
-  let html = cartaoPausas() + cartaoBuscaQuestoes() + cartaoInicioRapido() +
-    '<div class="secao"><div class="secao-cab"><h2>Montar sessão</h2><span class="mudo pequeno mono">' + Q.length + ' questões no banco</span></div>' +
+  // Cabeçalho grande, como em Mais; a contagem do banco sobe para a linha de cima do título
+  let html = '<div class="cab-grande"><span class="olho-cab"><span class="ponto-atmo" aria-hidden="true"></span>Banca Cebraspe · ' + fmtNum(Q.length) + ' questões no banco</span><h1>Questões</h1></div>' +
+    cartaoPausas() + cartaoBuscaQuestoes() + cartaoInicioRapido() +
+    '<div class="secao"><div class="secao-cab"><h2>Montar sessão</h2></div>' +
     '<div class="chips" role="group" aria-label="Modo">' +
     ['treino', 'simulado', 'relampago'].map((m) => '<button class="chip" data-acao="set-modo" data-modo="' + m + '" aria-pressed="' + (modo === m) + '">' + esc({ treino: 'Treino comentado', simulado: 'Simulado Cebraspe', relampago: 'Relâmpago 90 s' }[m]) + '</button>').join('') + '</div>' +
     '<p class="mudo pequeno">' + esc({
@@ -5234,7 +5380,8 @@ function renderSessao() {
     (!UI.foco && sessao.modo !== 'simulado' && sessao.modo !== 'cards' && sessao.combo >= 2 ? '<span class="combo' + (sessao.revelado || sessao.flash ? ' pulso' : '') + '">combo ×' + sessao.combo + '</span>' : '') +
     '<button class="icone-btn" data-acao="foco" aria-pressed="' + !!UI.foco + '" aria-label="' + (UI.foco ? 'Mostrar a arena' : 'Modo foco: esconder a arena e o combo') + '" title="' + (UI.foco ? 'Modo foco ligado' : 'Modo foco desligado') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></button>' +
     '<button class="icone-btn som" data-acao="som" aria-pressed="' + !!UI.som + '" aria-label="' + (UI.som ? 'Desligar o som' : 'Ligar o som') + '" title="' + (UI.som ? 'Som ligado' : 'Som desligado') + '">' + iconeSom(!!UI.som) + '</button>' +
-    (comTempoItem() ? htmlTempoItem() : '') + '<span class="relogio" id="relogio">' + relogio + '</span></div>';
+    // Um relógio só: no treino, o do item (avisa acima do ritmo de prova); no simulado, no relâmpago e nos cards, o da sessão
+    (comTempoItem() ? htmlTempoItem() : '<span class="relogio" id="relogio">' + relogio + '</span>') + '</div>';
   if (sessao.confirmar) html += renderConfirmacao();
   if (sessao.modo === 'cards') html += barra(sessao.i / sessao.ids.length) + renderCardSessao(CI.get(sessao.ids[sessao.i]));
   else { html += renderArena(QI.get(sessao.ids[sessao.i])); if (total) html += renderTira() + resumoSimulado(); html += renderItem(QI.get(sessao.ids[sessao.i])); }
@@ -5332,7 +5479,9 @@ function ordemProva(q) { const m = /(?:item|questão) (\d+)/.exec(q.pv || ''); r
 function renderComando(q) { return q.cm ? '<p class="comando">' + esc(q.cm) + '</p>' : ''; }
 function renderItem(q) {
   const id = q.id, sim = sessao.modo === 'simulado', marcada = sessao.resp[id];
-  let html = '<div class="item-cab"><span class="selo mono">' + esc(nomeBloco(q.b)) + '</span>' + seloReal(q) + '<span class="item-num">' + esc(q.id) + '</span></div>';
+  // Cabeçalho discreto: o bloco em texto cinza à esquerda; o selo de item real e o código, apagado, à direita (quem se
+  // lê primeiro é o título da sessão, no topo, e depois o enunciado)
+  let html = '<div class="item-cab"><span class="item-bloco">' + esc(nomeBloco(q.b)) + '</span><span class="item-meta-dir">' + seloReal(q) + '<span class="item-num">' + esc(q.id) + '</span></span></div>';
   html += renderApoio(q, sessao.i === 0 || sim || !sessao.ids.slice(0, sessao.i).some((x) => QI.get(x).ap === q.ap));
   html += renderComando(q);
   html += '<p class="enunciado">' + (sessao.revelado ? marcarPolaridade(marcarTermos(q.e, 3)) : esc(q.e)) + '</p>';
@@ -5345,17 +5494,20 @@ function renderItem(q) {
   if (sessao.flash) {
     html += '<div class="veredito ' + sessao.flash + '"><span>' + (sessao.flash === 'ok' ? 'Certo' : 'Errado: gabarito ' + nomeGab(q).toUpperCase()) + '</span>' + (sessao.ultimoGanho ? '<span class="ganho">+' + sessao.ultimoGanho + ' XP</span>' : '') + '</div>';
   } else if (!sessao.revelado) {
-    if (sessao.modo !== 'relampago') html += '<label class="duvida"><input type="checkbox" data-acao="duvida"' + (sessao.duv[id] ? ' checked' : '') + '> Estou em dúvida (mede quando vale chutar)</label>';
+    // Zona de resposta: os botões e, numa linha embaixo, a dúvida e os atalhos do teclado
+    const duvidaEl = sessao.modo !== 'relampago' ? '<label class="duvida" title="Mede quando vale chutar"><input type="checkbox" data-acao="duvida"' + (sessao.duv[id] ? ' checked' : '') + '> Estou em dúvida</label>' : '';
+    html += '<div class="zona-resp">';
     const branco = sim || sessao.modo !== 'relampago' ? '<button class="bolha b' + (marcada === BRANCO ? ' marcada' : '') + '" data-acao="responder" data-r="' + BRANCO + '"' + (sim ? '' : ' title="Defesa: não perde coração nem combo; o item volta na revisão"') + '>Em branco</button>' : '';
     if (q.al) {
       if (branco) html += '<div class="respostas">' + branco + '</div>';
-      html += '<p class="atalhos">Teclado: A a ' + LETRAS[q.al.length - 1] + ' marcam a alternativa' + (sim ? ' · ← → navegam · U = próximo sem resposta' : '') + '</p>';
+      html += '<div class="resp-rodape">' + duvidaEl + '<p class="atalhos">A a ' + LETRAS[q.al.length - 1] + ' marcam' + (sim ? ' · ← → navegam · U = próximo sem resposta' : '') + '</p></div>';
     } else {
-      html += '<div class="respostas"><button class="bolha c' + (marcada === 'C' ? ' marcada' : '') + '" data-acao="responder" data-r="C"><span class="oval"><span>C</span></span>CERTO</button>' +
-        '<button class="bolha e' + (marcada === 'E' ? ' marcada' : '') + '" data-acao="responder" data-r="E"><span class="oval"><span>E</span></span>ERRADO</button>' + branco + '</div>';
-      html += '<p class="atalhos">Teclado: C = certo · E = errado' + (sim ? ' · B = em branco · ← → navegam · U = próximo sem resposta' : branco ? ' · B = em branco (defesa)' : '') + ' · D = dúvida</p>';
+      html += '<div class="respostas"><button class="bolha c' + (marcada === 'C' ? ' marcada' : '') + '" data-acao="responder" data-r="C"><span class="oval"><span>C</span></span>Certo</button>' +
+        '<button class="bolha e' + (marcada === 'E' ? ' marcada' : '') + '" data-acao="responder" data-r="E"><span class="oval"><span>E</span></span>Errado</button>' + branco + '</div>';
+      html += '<div class="resp-rodape">' + duvidaEl + '<p class="atalhos">C = certo · E = errado' + (sim ? ' · B = em branco · ← → navegam · U = próximo sem resposta' : branco ? ' · B = em branco' : '') + (duvidaEl ? ' · D = dúvida' : '') + '</p></div>';
     }
     if (sim) html += '<div class="linha-btns"><button class="btn" data-acao="anterior"' + (sessao.i ? '' : ' disabled') + '>Anterior</button><button class="btn" data-acao="proximo"' + (sessao.i < sessao.ids.length - 1 ? '' : ' disabled') + '>Próximo</button><button class="btn primario" data-acao="entregar">Entregar (' + Object.keys(sessao.resp).length + '/' + sessao.ids.length + ')</button></div>';
+    html += '</div>';
   } else {
     const r = sessao.resp[id], ok = r === q.g, br = r === BRANCO, gab = q.al ? 'a letra ' + q.g : q.g === 'C' ? 'CERTO' : 'ERRADO';
     html += '<div class="veredito ' + (br ? 'defesa' : ok ? 'ok' : 'no') + '"><span>' + (br ? 'Em branco: defesa, sem perder coração. O gabarito é ' + gab + '.' : ok ? 'Você marcou ' + nomeResp(q, r) + ' e acertou.' : 'Você marcou ' + nomeResp(q, r) + '. O gabarito é ' + gab + '.') + '</span>' +
@@ -6411,6 +6563,64 @@ function renderArtigo(k) {
 }
 
 /* ================= Mais ================= */
+// Ícones da lista de ferramentas (traço simples, herdam a cor do quadrado)
+const ICONES_MAIS = {
+  trilha: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+  metodo: '<svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+  edital: '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+  vespera: '<svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  cebraspe: '<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  discursiva: '<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  pesquisar: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  glossario: '<svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  contestacoes: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+  ajustes: '<svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>'
+};
+// Página inicial de Mais (12/2026, organização do painel irmão): título grande, um filtro, os quatro painéis que mudam com
+// o estudo (progresso, plano, raio-X e personagem) com o número de cada um à vista, e depois as ferramentas, cada uma
+// com ícone e uma linha. Nada saiu: são as mesmas 14 entradas, em dois grupos.
+function menuMais() {
+  const pend = Object.values(S.pesquisa).filter((p) => !p.s).length;
+  const t = totais(), pr = prontidao(), nv = nivelDe(S.perfil.xp), faltaPr = diaNum(dataProva()) - HOJE();
+  const feitosPlano = DIAS.filter((d) => S.perfil.feitos[d.data]).length, pctPlano = pct(feitosPlano, DIAS.length);
+  const fil = semAcento((UI.maisFiltro || '').trim()), bate = (...txt) => !fil || txt.some((x) => semAcento(x).includes(fil));
+  const xpPct = Math.min(100, Math.max(0, pct(S.perfil.xp - nv.base, Math.max(1, nv.prox - nv.base))));
+  const trilho = (f) => '<span class="painel-trilho" aria-hidden="true"><span style="width:' + Math.max(0, Math.min(100, f)) + '%"></span></span>';
+  const painel = (sub, olho, dado, metrica, desc, extra) => '<button data-acao="mais" data-sub="' + sub + '"><span class="painel-cab"><span class="painel-olho">' + olho + '</span><span class="painel-dado">' + dado + '</span></span>' + metrica + '<span class="s">' + desc + '</span>' + (extra || '') + '</button>';
+  const top = DISC.filter((d) => PONTOS_DISC[d.id]).sort((a, b) => PONTOS_DISC[b.id] - PONTOS_DISC[a.id]).slice(0, 3);
+  const paineis = [
+    bate('Progresso e prontidão', 'domínio constância conquistas') && painel('progresso', 'Progresso e prontidão', faltaPr > 0 ? pl(faltaPr, 'dia', 'dias') + ' até a prova' : 'Reta final',
+      '<b class="painel-num">' + (pr.nota != null && pr.cobre >= 0.5 ? Math.round(pr.nota) + ' <small>de ' + PONTOS_PROVA + ' pontos</small>' : t.r ? pct(t.c, t.r) + '% <small>de acerto</small>' : '0 <small>itens respondidos</small>') + '</b>',
+      (t.r ? fmtNum(t.r) + ' itens respondidos · ' : '') + 'domínio por bloco, onde você cai, conquistas', trilho(pct(t.c, t.r))),
+    bate('Plano e cronograma', 'semana atraso fases blocos') && painel('plano', 'Plano e cronograma', pctPlano + '% feito',
+      '<b class="painel-num">' + feitosPlano + ' <small>de ' + pl(DIAS.length, 'dia', 'dias') + '</small></b>',
+      'Seis fases até a prova (' + fmtData(dataProva(), { day: '2-digit', month: '2-digit', year: 'numeric' }) + '), status dos blocos, textos que faltam', trilho(pctPlano)),
+    bate('Raio-X do concurso ANPD', 'carreira banca cebraspe tcu') && painel('raiox', 'Raio-X do concurso ANPD', 'Maior peso', '',
+      'Diagnóstico da carreira, banca Cebraspe e sinergia com TCU',
+      '<span class="painel-discs">' + top.map((d) => { const v = Math.round(dominioDisciplina(d.id) * 100); return '<span class="painel-disc"><span>' + esc(d.nome) + '</span><span class="mono">' + v + '%</span>' + trilho(v) + '</span>'; }).join('') + '</span>'),
+    bate('Personagem', 'nível atributos equipamento inventário chefões') && painel('personagem', 'Personagem', 'Nível ' + nv.n,
+      '<b class="painel-num painel-nome">' + esc(nv.nome) + '</b>', fmtNum(S.perfil.xp) + ' de ' + fmtNum(nv.prox) + ' XP · atributos, equipamento, inventário e chefões', trilho(xpPct))
+  ].filter(Boolean);
+  const ferr = [
+    ['trilha', 'tint-accent', 'Trilhas do zero', TRILHAS.length + ' matérias por subtema, para quem começa: pré-teste, aula, prática e domínio'],
+    ['metodo', 'tint-accent', 'Método do Mentor (6 Degraus)', 'Ciclo semanal, degraus de foco, métricas semanais e checklist'],
+    ['edital', 'tint-accent', 'Edital Projetado e Verticalizado', '10 disciplinas, 38 tópicos com prioridades A/B/C e treino direto'],
+    ['!vespera', 'tint-gold', 'Folha de véspera', 'Os itens que você errou e ainda não acertou depois, por disciplina, para reler antes da prova'],
+    ['cebraspe', 'tint-indigo', 'Como o Cebraspe cobra', 'A prova, o padrão por disciplina, itens reais e discursiva'],
+    ['discursiva', 'tint-indigo', 'Treino de discursiva', TEMAS_DISC.length + ' temas com quesitos no padrão Cebraspe, contador de linhas e nota estimada'],
+    ['pesquisar', 'tint-gold', 'Para pesquisar', pend ? pl(pend, 'tema pendente', 'temas pendentes') + ' na sua lista' : 'Temas e termos para entender melhor'],
+    ['glossario', 'tint-indigo', 'Glossário', GLOSS.length + ' termos com definição e busca sugerida'],
+    ['contestacoes', 'tint-red', 'Minhas contestações', CONTEST.length ? pl(CONTEST.length, 'contestação', 'contestações') + ', ' + CONTEST.filter((c) => c.status === 'aberta' || c.status === 'pendente').length + ' em aberto' : 'Itens que você apontou como errados e a resposta'],
+    ['ajustes', 'tint-green', 'Ajustes, backup e diagnóstico', 'Metas, salvar progresso em arquivo, conferir a gravação']
+  ].filter(([, , tt, d]) => bate(tt, d));
+  const ferrBtn = ([sub, tint, tt, d]) => '<button ' + (sub[0] === '!' ? 'data-acao="imprimir-folha-vespera"' : 'data-acao="mais" data-sub="' + sub + '"') + '><span class="ic ' + tint + '" aria-hidden="true">' + ICONES_MAIS[sub.replace('!', '')] + '</span><span class="tx"><b>' + tt + '</b><span class="s">' + d + '</span></span><span class="mudo" aria-hidden="true">›</span></button>';
+  const n = paineis.length + ferr.length;
+  return '<div class="cab-grande"><span class="olho-cab"><span class="ponto-atmo" aria-hidden="true"></span>' + (fil ? pl(n, 'ferramenta encontrada', 'ferramentas encontradas') : 'Todas as 14 ferramentas do painel') + '</span><h1>Mais</h1></div>' +
+    '<input class="busca busca-mais" id="busca-mais" type="search" autocomplete="off" placeholder="Filtrar ferramentas" aria-label="Filtrar ferramentas de Mais" value="' + esc(UI.maisFiltro || '') + '">' +
+    (paineis.length ? '<p class="rotulo-secao">Painéis vivos</p><div class="menu-mais paineis">' + paineis.join('') + '</div>' : '') +
+    (ferr.length ? '<p class="rotulo-secao">Ferramentas</p><div class="menu-mais">' + ferr.map(ferrBtn).join('') + '</div>' : '') +
+    (n ? '' : '<p class="mudo">Nenhuma ferramenta com esse nome. <button class="linkish" data-acao="limpar-busca-mais">Limpar o filtro</button></p>');
+}
 function renderMais() {
   const el = document.getElementById('vista-mais');
   const sub = UI.mais;
@@ -6430,25 +6640,7 @@ function renderMais() {
   else if (sub === 'trilha') html = (UI.subtema ? '' : voltarMais()) + renderTrilhas();
   else if (sub === 'ajustes') html = voltarMais() + renderAjustes();
   else if (sub === 'personagem') html = voltarMais() + renderPersonagem();
-  else {
-    const pend = Object.values(S.pesquisa).filter((p) => !p.s).length;
-    const item = (s, ic, t, d) => '<button data-acao="mais" data-sub="' + s + '"><span class="ic">' + ic + '</span><span class="tx"><b>' + t + '</b><span class="s">' + d + '</span></span><span class="mudo">›</span></button>';
-    html = '<div class="secao-cab"><h2>Mais</h2></div><div class="menu-mais">' +
-      item('trilha', '§', 'Trilhas do zero', TRILHAS.length + ' matérias por subtema, para quem começa: pré-teste, aula, prática e domínio') +
-      item('metodo', '1·2', 'Método do Mentor (6 Degraus)', 'Ciclo semanal, degraus de foco, métricas semanais e checklist') +
-      item('edital', '≡', 'Edital Projetado e Verticalizado', '10 disciplinas, 38 tópicos com prioridades A/B/C e treino direto') +
-      item('raiox', '◎', 'Raio-X do Concurso ANPD', 'Diagnóstico da carreira, banca Cebraspe e sinergia com TCU') +
-      '<button data-acao="imprimir-folha-vespera"><span class="ic">✗</span><span class="tx"><b>Folha de véspera</b><span class="s">Os itens que você errou e ainda não acertou depois, por disciplina, para reler antes da prova</span></span><span class="mudo">›</span></button>' +
-      item('cebraspe', 'C/E', 'Como o Cebraspe cobra', 'A prova, o padrão por disciplina, itens reais e discursiva') +
-      item('discursiva', '✎', 'Treino de discursiva', TEMAS_DISC.length + ' temas com quesitos no padrão Cebraspe, contador de linhas e nota estimada') +
-      item('personagem', '♛', 'Personagem', 'Nível, atributos, equipamento, inventário e chefões derrotados') +
-      item('progresso', '▥', 'Progresso', 'Domínio por bloco, constância, onde você cai, conquistas') +
-      item('plano', '▦', 'Plano e cronograma', 'Seis fases até a prova (' + fmtData(dataProva(), { day: '2-digit', month: '2-digit', year: 'numeric' }) + '), status dos blocos, textos que faltam') +
-      item('pesquisar', '?', 'Para pesquisar', pend ? pl(pend, 'tema pendente', 'temas pendentes') + ' na sua lista' : 'Temas e termos para entender melhor') +
-      item('glossario', 'Aa', 'Glossário', GLOSS.length + ' termos com definição e busca sugerida') +
-      item('contestacoes', '!', 'Minhas contestações', CONTEST.length ? pl(CONTEST.length, 'contestação', 'contestações') + ', ' + CONTEST.filter((c) => c.status === 'aberta' || c.status === 'pendente').length + ' em aberto' : 'Itens que você apontou como errados e a resposta') +
-      item('ajustes', '⚙', 'Ajustes, backup e diagnóstico', 'Metas, salvar progresso em arquivo, conferir a gravação') + '</div>';
-  }
+  else html = menuMais();
   el.innerHTML = comNumeros(html);
 }
 // Conquistas: as quatro mais recentes à mostra (fecham duas linhas no celular) e os cinco grupos recolhidos, cada um com a contagem
@@ -7809,6 +8001,15 @@ document.addEventListener('click', async (ev) => {
   if (!alvo) { if (ev.target.id === 'folha') fecharFolha(); return; }
   const a = alvo.dataset.acao;
   if (alvo.tagName === 'INPUT' || alvo.tagName === 'SELECT') return;
+  // Botão do roteiro (na folha por cima de Hoje): a folha fecha antes, e a ação segue (sessão, lei seca, aula...). O
+  // histórico só é acertado depois da ação: acertado antes, o "voltar" da folha fechada desfaria a sessão que abre
+  if (a !== 'fechar-folha' && alvo.closest('#folha [data-roteiro]')) {
+    const f = document.getElementById('folha');
+    f.hidden = true; f.innerHTML = ''; UI.folhaAula = null;
+    try { await executar(a, alvo); } catch (e) { registrarErro('botão ' + a, e); }
+    trancarFundo(); sincronizarHistorico();
+    return;
+  }
   try { await executar(a, alvo); } catch (e) { registrarErro('botão ' + a, e); }
 });
 async function executar(a, alvo) {
@@ -7883,6 +8084,15 @@ async function executar(a, alvo) {
       break;
     }
     case 'limpar-busca-q': UI.buscaQ = ''; renderQuestoes(); break;
+    case 'limpar-busca-mais': UI.maisFiltro = ''; renderMais(); break;
+    case 'abrir-roteiro-hoje': abrirRoteiroHoje(); break;
+    case 'treinar-disciplina': {
+      const dd = alvo.dataset.d, bs = BLOCOS.filter((b) => b.disciplina === dd && (POR_BLOCO.get(b.id) || []).length).map((b) => b.id);
+      if (!bs.length) break;
+      if (retomarPausa('disc:' + dd)) break;
+      iniciarSessao({ modo: 'treino', n: 20, blocos: bs, filtro: 'mistas', titulo: 'Treino · ' + (DI.get(dd) || { nome: dd }).nome, chave: 'disc:' + dd });
+      break;
+    }
     case 'simulado-semana': iniciarSessao({ modo: 'simulado', n: SIM_SEMANA_N, prova: true, minutos: Math.round(SIM_SEMANA_N * RITMO_PROVA_S / 60), titulo: 'Simulado da semana', chave: 'sim:' + semanaAtual() }); break;
     case 'simulado-oficial-120': iniciarSessao({ modo: 'simulado', n: TOTAL_PROVA, prova: true, minutos: minutosProva(), titulo: 'Simulado · prova inteira (' + TOTAL_PROVA + ' itens)', chave: 'sim:prova' }); break;
     case 'simulado-prova': {
@@ -8131,17 +8341,26 @@ async function executar(a, alvo) {
     // Recomeço: o primeiro dia de questões ou simulado não feito nas últimas três semanas (até hoje, e não antes do
     // início do atraso) e tudo o que vem depois dele e não foi feito recomeçam hoje, se ainda não houve estudo hoje, ou
     // amanhã (segunda, se cair no domingo)
+    // Com muitos dias fora (ATRASO_GRANDE ou mais pendentes), os dias pendentes de antes das três semanas não andam: ficam
+    // dispensados no próprio recomeço (o conteúdo deles volta pela revisão e pelas cotas do edital) e desfazer os traz de volta
     case 'recomecar': {
-      const h = hojeISO(), para = diaDoRecomeco(), disp = S.perfil.dispensados || {};
+      const h = hojeISO(), para = diaDoRecomeco(), disp = dispensadosTodos();
       const feito = (d) => !!(S.perfil.feitos[d.data] || disp[d.data] || (d.modo === 'treino' && diaCompensado(d)));
       const lim = [isoDeNum(diaNum(h) - 21), inicioAtraso()].sort()[1], ini = DIAS.find((d) => d.data >= lim && d.data <= h && d.modo !== 'revisao' && !feito(d));
-      if (!ini || ini.data >= para) { avisar('✓', 'Nada a recomeçar', 'Os dias recentes do plano estão em dia.'); break; }
-      (S.perfil.recomecos ||= []).push({ de: ini.data, para, em: h, pular: DIAS.filter((d) => d.data >= ini.data && d.data <= h && feito(d)).map((d) => d.data) });
-      Store.salvar('perfil'); aplicarPlano(); renderTudo();
-      avisar('✓', 'O plano recomeça ' + fmtData(para, { weekday: 'short', day: '2-digit', month: '2-digit' }), 'O que estava parado desde ' + fmtData(ini.data, { day: '2-digit', month: '2-digit' }) + ' andou para a frente, na mesma ordem. Dá para desfazer no cartão do atraso.');
+      const pend = pendencias(), velhos = pend.length >= ATRASO_GRANDE ? pend.filter((x) => x.dia.data < lim).map((x) => x.dia.data) : [];
+      if ((!ini || ini.data >= para) && !velhos.length) { avisar('✓', 'Nada a recomeçar', 'Os dias recentes do plano estão em dia.'); break; }
+      if (!ini || ini.data >= para) {
+        (S.perfil.recomecos ||= []).push({ de: velhos[0], para, em: h, pular: [], dispensa: velhos, so: 1 });
+        Store.salvar('perfil'); aplicarPlano(); pendCache = null; renderTudo();
+        avisar('✓', 'O plano recomeça ' + fmtData(para, { weekday: 'short', day: '2-digit', month: '2-digit' }), 'O que ficou para trás volta pela revisão e pelas cotas do edital. Dá para desfazer no cartão do atraso.');
+        break;
+      }
+      (S.perfil.recomecos ||= []).push(Object.assign({ de: ini.data, para, em: h, pular: DIAS.filter((d) => d.data >= ini.data && d.data <= h && feito(d)).map((d) => d.data) }, velhos.length ? { dispensa: velhos } : {}));
+      Store.salvar('perfil'); aplicarPlano(); pendCache = null; renderTudo();
+      avisar('✓', 'O plano recomeça ' + fmtData(para, { weekday: 'short', day: '2-digit', month: '2-digit' }), 'O que estava parado desde ' + fmtData(ini.data, { day: '2-digit', month: '2-digit' }) + ' andou para a frente, na mesma ordem' + (velhos.length ? '; o mais antigo volta pela revisão e pelas cotas do edital' : '') + '. Dá para desfazer no cartão do atraso.');
       break;
     }
-    case 'recomeco-desfazer': (S.perfil.recomecos || []).pop(); Store.salvar('perfil'); aplicarPlano(); renderTudo(); avisar('✓', 'Recomeço desfeito', 'O plano voltou às datas anteriores.'); break;
+    case 'recomeco-desfazer': (S.perfil.recomecos || []).pop(); Store.salvar('perfil'); aplicarPlano(); pendCache = null; renderTudo(); avisar('✓', 'Recomeço desfeito', 'O plano voltou às datas anteriores.'); break;
     case 'plano-original': S.perfil.encaixe = null; Store.salvar('perfil'); renderTudo(); avisar('✓', 'Plano original', 'O cronograma voltou a ser o da projeção.'); break;
     case 'backup-baixar': {
       const r = await salvarArquivo('painel-anpd-backup-' + hojeISO() + '.json', backupTexto());
@@ -8324,11 +8543,12 @@ document.addEventListener('input', (ev) => {
     timerDisc = setTimeout(() => Store.salvar('discursivas'), 1000);
     return;
   }
-  if (id !== 'busca-lei' && id !== 'busca-gloss' && id !== 'busca-edital' && id !== 'busca-questoes') return;
+  if (id !== 'busca-lei' && id !== 'busca-gloss' && id !== 'busca-edital' && id !== 'busca-questoes' && id !== 'busca-mais') return;
   const pos = ev.target.selectionStart;
   if (id === 'busca-lei') { UI.busca = ev.target.value; renderLei(); }
   else if (id === 'busca-questoes') { UI.buscaQ = ev.target.value; renderQuestoes(); }
   else if (id === 'busca-edital') { UI.edBusca = ev.target.value; renderMais(); }
+  else if (id === 'busca-mais') { UI.maisFiltro = ev.target.value; renderMais(); }
   else { UI.buscaGloss = ev.target.value; renderMais(); }
   const novo = document.getElementById(id);
   if (novo) { novo.focus(); try { novo.setSelectionRange(pos, pos); } catch (e) { /* ignore */ } }
