@@ -260,18 +260,19 @@ p{margin:0}
 @keyframes pulso{50%{transform:scale(1.15)}}
 
 /* Folha de respostas: tira de bolhas */
-/* Fita de uma linha, com rolagem lateral; a bolinha atual fica no meio (centrarTira) */
-.tira{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
-.tira::-webkit-scrollbar{display:none}
-.tira>*{flex-shrink:0}
-.tira i{width:14px;height:10px;border-radius:50%;border:1.5px solid var(--line);display:block}
-.tira i.C{background:var(--certo);border-color:var(--certo)}
-.tira i.E{background:var(--errado);border-color:var(--errado)}
-.tira i.B{background:var(--ink-3);border-color:var(--ink-3)}
-.tira i.R{background:var(--accent);border-color:var(--accent)}
-/* Depois das cores de estado: o item atual continua marcado mesmo já respondido (no simulado, a bolinha marcada tem a cor do destaque) */
-.tira i.atual{border-color:var(--accent);border-width:2px;box-shadow:0 0 0 1.5px var(--bg),0 0 0 3px var(--accent)}
-.tira button{appearance:none;border:0;padding:7px 2px;background:none;cursor:pointer}
+/* Barra contínua da sessão: cada item é um segmento; com muitos itens (simulado) os segmentos quase se encostam */
+.tira{display:flex;align-items:center;gap:2px;padding:4px 0}
+.tira.muitos{gap:1px}
+.tira>*{flex:1 1 0;min-width:0}
+.tira i{display:block;height:6px;border-radius:3px;background:var(--line)}
+.tira.muitos i{border-radius:1px}
+.tira i.C{background:var(--certo)}
+.tira i.E{background:var(--errado)}
+.tira i.B{background:var(--ink-3)}
+.tira i.R{background:var(--accent)}
+/* Depois das cores de estado: o item atual fica mais alto e contornado, mesmo já respondido */
+.tira i.atual{height:12px;border-radius:3px;box-shadow:0 0 0 2px var(--accent)}
+.tira button{appearance:none;border:0;padding:8px 0;background:none;cursor:pointer}
 
 .item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px}
 .item-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}

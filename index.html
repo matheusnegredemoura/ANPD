@@ -263,7 +263,7 @@ p{margin:0}
 
 /* Folha de respostas: tira de bolhas */
 /* Fita de uma linha, com rolagem lateral; a bolinha atual fica no meio (centrarTira) */
-.tira{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.tira{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 2px}
 .tira::-webkit-scrollbar{display:none}
 .tira>*{flex-shrink:0}
 .tira i{width:14px;height:10px;border-radius:50%;border:1.5px solid var(--line);display:block}
@@ -273,7 +273,7 @@ p{margin:0}
 .tira i.R{background:var(--accent);border-color:var(--accent)}
 /* Depois das cores de estado: o item atual continua marcado mesmo já respondido (no simulado, a bolinha marcada tem a cor do destaque) */
 .tira i.atual{border-color:var(--accent);border-width:2px;box-shadow:0 0 0 1.5px var(--bg),0 0 0 3px var(--accent)}
-.tira button{appearance:none;border:0;padding:7px 2px;background:none;cursor:pointer}
+.tira button{appearance:none;border:0;padding:7px 3px;background:none;cursor:pointer}
 
 .item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px}
 .item-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
