@@ -20,7 +20,7 @@ await passo('Hoje: pílula de abas embaixo e cartões em colunas', async () => {
   // A pílula do celular também no monitor (preferência de 12/2026): centrada, embaixo, com a largura do conteúdo
   conferir('abas numa pílula centrada embaixo, sem esticar', Math.abs(abas.x + abas.width / 2 - 1280) <= 2 && abas.y + abas.height > 1000 && abas.height < 100 && abas.width < 700, JSON.stringify(abas));
   const xs = new Set();
-  for (const el of await p.locator('#vista-hoje .coluna > .cartao').all()) { const b = await el.boundingBox(); if (b) xs.add(Math.round(b.x)); }
+  for (const el of await p.locator('#vista-hoje .coluna > :is(.cartao, .grupo-explorar)').all()) { const b = await el.boundingBox(); if (b) xs.add(Math.round(b.x)); }
   conferir('pelo menos 3 colunas de cartões', xs.size >= 3, [...xs].join(', '));
   conferir('sem rolagem lateral', await semRolagem());
   // O roteiro é o cartão mais longo: na grade, a linha dele empurrava os cartões seguintes para baixo do fim dele,
@@ -29,7 +29,9 @@ await passo('Hoje: pílula de abas embaixo e cartões em colunas', async () => {
     const bs = [...c.children].map((b) => b.getBoundingClientRect());
     return bs.slice(1).map((b, i) => Math.round(b.top - bs[i].bottom));
   }));
-  conferir('nenhum vazio entre blocos da mesma coluna', vaos.length > 0 && vaos.every((v) => v <= 24), vaos.join(', '));
+  // Com o Explorar em grupos (12/2026), cada grupo é um bloco só e pode caber um por coluna: aí não há vão a medir
+  const empilhou = await p.evaluate(() => [...document.querySelectorAll('#vista-hoje .coluna')].some((c) => c.children.length > 1));
+  conferir('nenhum vazio entre blocos da mesma coluna', (vaos.length > 0 || !empilhou) && vaos.every((v) => v <= 24), vaos.join(', '));
   // Abrir um detalhe dentro de um cartão não troca nenhum bloco de coluna
   const posicoes = () => p.evaluate(() => [...document.querySelectorAll('#vista-hoje .coluna > *')].map((b) => Math.round(b.getBoundingClientRect().left)).join(','));
   const antes = await posicoes();

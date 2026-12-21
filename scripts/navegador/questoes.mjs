@@ -20,7 +20,8 @@ await p.waitForSelector('[data-acao="set-modo"]', { state: 'detached' });
 
 await passo('fechada: escolhas prontas no topo, Personalizar recolhido com o resumo', async () => {
   const tits = await p.locator('#vista-questoes .escolha .escolha-txt b').allTextContents();
-  conferir('o simulado da prova está entre as escolhas', tits.includes('Simulado da prova'), tits.join(' | '));
+  conferir('o simulado de 30 itens está entre as escolhas', tits.includes('Simulado'), tits.join(' | '));
+  conferir('a prova inteira fica a um toque', (await p.locator('#vista-questoes .escolhas [data-acao="simulado-oficial-120"]').count()) === 1);
   conferir('sem histórico, não há "Minhas erradas" vazia nem "· 0"', !tits.includes('Minhas erradas') && !/· 0\b/.test(await p.textContent('#vista-questoes .escolhas')), tits.join(' | '));
   conferir('a busca continua no topo, antes das escolhas', await p.evaluate(() => { const b = document.getElementById('busca-questoes'), e = document.querySelector('.escolhas'); return !!(b && e && (b.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING)); }));
   const resumo = (await p.textContent('.pers-resumo')).trim();
@@ -34,6 +35,7 @@ await passo('Personalizar aberto: opções, grupos por disciplina e Começar fix
   await p.waitForSelector('[data-acao="set-modo"]');
   const btn = (await p.textContent('.comecar-fixo')).trim();
   conferir('Começar diz o que vai começar', btn === 'Começar · 20 itens de treino', btn);
+  conferir('enxuto: modo e quantidade à vista, o resto em "Mais opções"', (await p.locator('.personalizar > .campo [data-acao="set-modo"]').count()) === 3 && (await p.locator('.personalizar > .campo [data-acao="set-n"]').count()) >= 3 && (await p.locator('details.mais-opcoes [data-acao="set-banca"]').count()) >= 3 && (await p.locator('details.mais-opcoes [data-acao="preset"]').count()) === 4);
   const grupos = await p.locator('#vista-questoes details.grupo-q').count();
   conferir('blocos agrupados por disciplina, recolhidos', grupos >= 5 && (await p.locator('#vista-questoes details.grupo-q[open]').count()) === 0, String(grupos));
   conferir('presets mantidos', (await p.locator('[data-acao="preset"]').count()) === 4);

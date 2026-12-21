@@ -33,7 +33,7 @@ await passo('Hoje: prontidão no topo, Jornada recolhida e cartão da semana', a
   const sem = (await p.textContent('.cartao.semana')).replace(/\s+/g, ' ');
   conferir('a discursiva sugerida é de tema com espelho oficial', oficiais.some((t) => sem.includes(t)), sem.slice(0, 200));
   conferir('discursiva e simulado da semana pendentes', /0 de 2/.test(sem) && /Discursiva da semana/.test(sem) && /Simulado da semana \(30 itens\)/.test(sem), sem.slice(0, 120));
-  const ordem = await p.evaluate(() => [...document.querySelectorAll('#vista-hoje > .cartao')].map((c) => c.className));
+  const ordem = await p.evaluate(() => [...document.querySelectorAll('#vista-hoje .cartao')].map((c) => c.className));
   const iR = ordem.findIndex((c) => /semana/.test(c)), iJ = ordem.findIndex((c) => /jornada/.test(c));
   conferir('a semana vem antes da Jornada', iR >= 0 && iJ > iR, ordem.join(' | '));
 });

@@ -611,11 +611,11 @@ function renderHoje() {
     '<p class="atividade">' + (prova ? 'Dia da prova: nada a estudar hoje.' : ctx.tipo === 'dia' ? esc(ctx.dia.atividade) : ctx.tipo === 'folga' ? '<span class="mudo">Dia livre por padrão. Próxima sessão, ' + esc(fmtData(ctx.prox.data, { weekday: 'short', day: '2-digit', month: '2-digit' })) + ':</span> ' + esc(ctx.prox.atividade) : 'Cronograma concluído: recomece pelos blocos mais fracos e pelo conteúdo do edital.') + '</p></div>';
   const aguard = ctx.tipo === 'dia' ? (ctx.dia.blocos || []).filter((b) => BI.get(b) && BI.get(b).aguardando && !(POR_BLOCO.get(b) || []).length) : [];
   const notaAguard = aguard.length ? '<p class="nota-aguardando">' + esc(aguard.map(nomeBloco).join('; ')) + ': ainda sem questões. A sessão usa os blocos ligados ao tema. Cole o texto na conversa com o Claude para ganhar questões próprias.</p>' : '';
-  const modos = '<div class="secao"><div class="secao-cab"><h2>Jornada e modos</h2></div>' + cartaoJornada() + '<div class="grade-modos">' +
+  const modos = '<section class="grupo-explorar" aria-label="Jornada e modos"><h2 class="grupo-tit">Jornada e modos</h2>' + cartaoJornada() + '<div class="grade-modos">' +
     '<button class="modo" data-acao="abrir-modo" data-modo="simulado"><b>Simulado Cebraspe</b><span>Uma errada anula uma certa. Prova inteira ou só os seus blocos.</span><span class="num">' + pl(S.simulados.length, 'simulado feito', 'simulados feitos') + '</span></button>' +
     '<button class="modo" data-acao="relampago" data-blocos="' + P1.join(',') + '"><b>Relâmpago 90 s</b><span>Os temas que mais caem, contra o relógio.</span><span class="num">Recorde: ' + (S.perfil.recordes.relampago || 0) + '</span></button>' +
     '<button class="modo" data-acao="mais" data-sub="discursiva"><b>Discursiva</b><span>Limite de linhas e correção por quesitos.</span><span class="num">' + pl(TEMAS_DISC.length, 'tema', 'temas') + '</span></button>' +
-    '<button class="modo" data-acao="abrir-modo" data-modo="treino"><b>Treino livre</b><span>Escolha os blocos; gabarito comentado a cada item.</span><span class="num">' + fmtNum(Q.length) + ' questões</span></button></div></div>';
+    '<button class="modo" data-acao="abrir-modo" data-modo="treino"><b>Treino livre</b><span>Escolha os blocos; gabarito comentado a cada item.</span><span class="num">' + fmtNum(Q.length) + ' questões</span></button></div></section>';
   // Duas contagens: o prazo legal do edital e a prova estimada (domingo cerca de três meses depois)
   const cr = D.cronograma, faltaEd = diaNum(cr.edital) - HOJE(), dProva = dataProva(), oficial = !!(S.perfil.edital && S.perfil.edital.prova), faltaPr = diaNum(dProva) - HOJE();
   const dataCurta = (iso) => fmtData(iso, { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -643,7 +643,7 @@ function renderHoje() {
   const reta = faltaPr >= 0 && faltaPr <= RETA_FINAL_DIAS, estrategia = cartaoEstrategiaProva(faltaPr);
   // Explorar (12/2026): três blocos fixos, na ordem do que decide o estudo: a semana (metas, tempo e o ajuste tático),
   // a prontidão e a prova (contagem e estratégia); o atraso, se houver; Jornada e modos de jogo no fim
-  const grupo = (t, corpo) => '<div class="secao-cab explorar-cab"><h2>' + t + '</h2></div>' + corpo;
+  const grupo = (t, corpo) => '<section class="grupo-explorar" aria-label="' + t + '"><h2 class="grupo-tit">' + t + '</h2>' + corpo + '</section>';
   const mais = aberto ? grupo('Semana', cartaoSemana() + cartaoTempo() + cartaoTaticoMentorando()) + grupo('Prontidão', topo + notaAguard) + grupo('Prova', edital + (reta ? '' : estrategia)) + (atrasoNaTela ? '' : atraso) + modos : '';
   document.getElementById('vista-hoje').innerHTML = heroi + (localTopo ? local : '') + (atrasoNaTela ? atraso : '') + pausas + cartaMentor() + cartaoPadrao(at) + (reta ? estrategia : '') + cabMais + mais + (localTopo ? '' : local) + '<p class="sync" id="sync"></p>';
   atualizarRodapeSync();

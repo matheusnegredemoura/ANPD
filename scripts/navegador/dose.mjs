@@ -1,5 +1,5 @@
 // Dose da manhã: Hoje enxuto (destaque com a dose, "Mais do dia" recolhido), um toque abre o artigo do erro mais
-// recente e depois 15 questões (2 de português e 2 de inglês, 2 ou 3 dominados vencidos, até 5 erradas ou com dúvida, e
+// recente e depois 15 questões (4 de português, já que inglês vem marcado como dominado, 2 ou 3 dominados vencidos, até 5 erradas ou com dúvida, e
 // o resto pelo peso do edital corrigido pela prática dos últimos 14 dias). Feita e depois das 17h, "Hoje já valeu" com
 // 5 minutos de cards; à noite sem ela, a dose mínima de 5 erradas. No dia da prova, nada de dose.
 import { abrirNavegador, placar } from './comum.mjs';
@@ -53,7 +53,8 @@ await passo('de manhã, Hoje mostra a dose e recolhe o resto', async () => {
   const nL = ds.filter((d) => d === 'lgpd').length;
   conferir('LGPD no peso do edital (3 a 5 das 11 fora línguas)', nL >= 3 && nL <= 5, ds.join(','));
   const blocos = ids.map((id) => QI.get(id).b);
-  conferir('2 de português e 2 de inglês', blocos.filter((b) => b === 'portugues').length >= 2 && blocos.filter((b) => b === 'ingles').length >= 2, blocos.join(','));
+  // Inglês vem marcado como dominado (Ajustes): as quatro de línguas são de português
+  conferir('4 de português e nenhuma de inglês', blocos.filter((b) => b === 'portugues').length >= 4 && !blocos.includes('ingles'), blocos.join(','));
   const its = await p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).itens);
   const hoje = Math.max(...Object.values(its).map((r) => r[4]));
   const vistos = [...semeados].filter((id) => its[id][4] === hoje);

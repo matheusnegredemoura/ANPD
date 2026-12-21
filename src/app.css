@@ -1258,7 +1258,9 @@ h1,h2,h3{letter-spacing:-.015em}
 .opcao15 span{font-size:.85rem;opacity:.88;line-height:1.35}
 .opcao15:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
 @media (hover:hover){.opcao15:hover{background:rgba(255,255,255,.22)}}
-.explorar-cab{margin-top:6px}
+.grupo-explorar{display:flex;flex-direction:column;gap:12px}
+.grupo-explorar>.cartao,.grupo-explorar>.grade-modos{margin:0}
+.grupo-tit{margin:8px 0 0;font-size:1.2rem;font-weight:700;letter-spacing:-.01em}
 .cartao.recomeco-grande{border-left:4px solid var(--accent);gap:10px}
 .cartao.recomeco-grande p{margin:0;line-height:1.5}
 .cartao.recomeco-hoje{border-left:4px solid var(--accent)}
@@ -1306,6 +1308,15 @@ details.cartao.carta ul{margin-top:8px}
 .escolha.continuar{border-color:var(--accent)}
 .escolha.continuar .escolha-txt b{color:var(--accent)}
 .escolha-descartar{align-self:flex-end;min-height:32px;padding:4px 8px}
+.escolha.principal{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset,var(--sombra)}
+.escolha.principal .escolha-num{color:var(--accent)}
+details.mais-opcoes{margin-top:14px;border-top:1px solid var(--line)}
+details.mais-opcoes>summary{display:flex;flex-direction:column;gap:2px;min-height:56px;justify-content:center;padding:10px 28px 10px 0;cursor:pointer;list-style:none;position:relative}
+details.mais-opcoes>summary::-webkit-details-marker{display:none}
+details.mais-opcoes>summary::after{content:"⌄";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--ink-2)}
+details.mais-opcoes[open]>summary::after{content:"⌃"}
+details.mais-opcoes>summary b{font-size:.98rem}
+.nota-dominio{margin:10px 0 0}
 .secao.personalizar{border:1px solid var(--line);border-radius:var(--r-lg,18px);background:var(--surface);padding:4px 16px;box-shadow:var(--sombra)}
 .secao.personalizar.aberto{padding-bottom:16px}
 .pers-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:10px 0;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;font:inherit}

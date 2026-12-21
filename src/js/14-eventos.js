@@ -2,7 +2,7 @@
 // Grupos de blocos de Questões e de baralhos de Cards: o aberto/fechado fica guardado neste aparelho, para sobreviver ao redesenho da lista
 document.addEventListener('toggle', (ev) => {
   const g = ev.target;
-  if (!g || !g.matches || !g.matches('details.grupo-q')) return;
+  if (!g || !g.matches || !g.matches('details[data-grupos]')) return;
   const k = g.dataset.grupos === 'cGrupos' ? 'cGrupos' : 'qGrupos', set = new Set(UI[k] || []);
   if (g.open) set.add(g.dataset.disc); else set.delete(g.dataset.disc);
   UI[k] = [...set]; gravarLocais();
