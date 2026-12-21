@@ -1510,6 +1510,17 @@ details.doc[open]>summary::after{content:"⌃"}
 details.doc>summary>h2,details.doc>summary>.secao-cab{margin:0;flex:1;min-width:0}
 details.doc>summary>.secao-cab{margin-bottom:0}
 details.doc>.doc-corpo{padding-bottom:14px;display:flex;flex-direction:column;gap:10px}
+/* Constância da semana no destaque de Hoje */
+.semana-pontos{grid-column:1 / -1;display:flex;align-items:flex-end;gap:10px;margin-top:4px;color:rgba(255,255,255,.78);font-size:.72rem;font-weight:600}
+.semana-pontos .sp{display:flex;flex-direction:column;align-items:center;gap:4px;width:18px}
+.semana-pontos .sp i{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55)}
+.semana-pontos .sp.ok i{background:#FFFFFF;border-color:#FFFFFF}
+.semana-pontos .sp.hoje{color:#FFFFFF}
+.semana-pontos .sp.hoje i{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.semana-pontos .sp.futuro{opacity:.45}
+.semana-pontos .sp-txt{margin-left:auto;font-size:.8rem;color:rgba(255,255,255,.88)}
+/* Ciclo 4: atalhos de teclado só onde há teclado (no toque eram ruído embaixo do item) */
+@media (hover:none) and (pointer:coarse){.resp-rodape .atalhos{display:none}}
 
 </style>
 
@@ -2733,9 +2744,9 @@ function cartaoTempoHistorico() {
     '<div><b class="mono">' + (tq30 >= 600 ? Math.round(tq30 / r30) + ' s' : '—') + '</b><span>por item (30 dias)</span></div>' +
     '<div><b class="mono">' + (melhor ? fmtDur(melhor[1]) : '—') + '</b><span>' + (melhor ? 'melhor dia (' + esc(fmtData(melhor[0], { day: '2-digit', month: '2-digit' })) + ')' : 'melhor dia') + '</span></div></div>' +
     '<div class="dominio">' + ATIV.map(([k, nome]) => '<div class="dom-linha"><span class="nome">' + nome + '</span>' + barra(tot[k] / maxAt, '', '--accent:var(--at-' + k + ')') + '<span class="val">' + pct(tot[k], seg30) + '%</span></div>').join('') + '</div>' +
-    '<div class="tabela-env"><table class="tabela"><thead><tr><th>Dia</th><th>Tempo</th><th>Itens</th><th>Acerto</th><th>Cards</th></tr></thead><tbody>' +
+    '<details class="det-lista" data-det="tempo7"' + (UI.det && UI.det.tempo7 ? ' open' : '') + '><summary>Os últimos 7 dias, dia a dia</summary><div class="tabela-env"><table class="tabela"><thead><tr><th>Dia</th><th>Tempo</th><th>Itens</th><th>Acerto</th><th>Cards</th></tr></thead><tbody>' +
     diasAte(7).reverse().map(([iso, d]) => '<tr><td>' + esc(fmtData(iso, { weekday: 'short', day: '2-digit', month: '2-digit' })) + '</td><td class="mono">' + fmtDur(segundosEstudo(d)) + (metaMin(iso) ? ' / ' + fmtDur(metaMin(iso) * 60) : '') + '</td><td class="mono">' + ((d && d.r) || 0) + '</td><td class="mono">' + (d && d.r ? pct(d.c, d.r) + '%' : '—') + '</td><td class="mono">' + ((d && d.k) || 0) + '</td></tr>').join('') +
-    '</tbody></table></div>' +
+    '</tbody></table></div></details>' +
     '<p class="pequeno mudo">' + (S.perfil.tempoDesde ? 'O relógio conta desde ' + esc(fmtData(S.perfil.tempoDesde, { day: '2-digit', month: '2-digit', year: 'numeric' })) + '. ' : '') + 'Itens por hora e tempo por item medem só o tempo em sessões de questões. Painel, plano e ajustes não entram no total.</p></div>';
   return html;
 }
@@ -3953,7 +3964,7 @@ function anel(valor, total) {
   const passou = total && valor > total;
   return '<div class="anel" role="img" aria-label="' + (passou ? valor + ' itens hoje, meta de ' + total + ' batida' : valor + ' de ' + total + ' itens hoje') + '"><svg viewBox="0 0 86 86"><circle class="trilho" cx="43" cy="43" r="' + r + '"/>' +
     '<circle class="valor' + (f >= 1 ? ' cheio' : '') + '" cx="43" cy="43" r="' + r + '" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - f)).toFixed(1) + '"/></svg>' +
-    '<div class="meio"><div><b>' + valor + '</b><br>' + (passou ? '<span class="batida"><span>meta</span> <span>batida</span></span>' : '<span>de ' + total + '</span>') + '</div></div></div>';
+    '<div class="meio"><div><b>' + valor + '</b><br>' + (passou ? '<span class="batida"><span>meta</span> <span>batida</span></span>' : '<span>de ' + total + '<br>itens</span>') + '</div></div></div>';
 }
 function barra(f, cls, estilo) { return '<div class="barra' + (cls ? ' ' + cls : '') + '"' + (estilo ? ' style="' + estilo + '"' : '') + '><i style="width:' + Math.round(Math.max(0, Math.min(1, f)) * 100) + '%"></i></div>'; }
 function voltarMais() { return '<button class="btn pequeno voltar" data-acao="mais" data-sub="menu">← Mais</button>'; }
@@ -5466,6 +5477,20 @@ function blocoMais15(at) {
   if (!opc.length) return '';
   return '<div class="mais15"><span class="rotulo">Se tiver mais 15 min</span>' + opc.join('') + '</div>';
 }
+// Constância da semana no destaque (ciclo 3, 12/2026): os dados de uso mostram 20 min em 7 dias e um dia só com 10 min
+// ou mais. O que pesa agora é estudar todo dia um pouco, e o destaque mostra isso: sete pontos, de segunda a domingo,
+// cheios nos dias com 10 min ou 10 itens. É só a medida, sem prêmio nem placar
+function semanaHero() {
+  const ini = diaNum(semanaAtual()), h = HOJE(), letras = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
+  let feitos = 0;
+  const pts = letras.map((l, i) => {
+    const n = ini + i, d = S.perfil.dias[isoDeNum(n)], ok = !!d && (segundosEstudo(d) >= 600 || (d.r || 0) >= 10);
+    if (ok) feitos++;
+    return '<span class="sp' + (ok ? ' ok' : '') + (n === h ? ' hoje' : '') + (n > h ? ' futuro' : '') + '" aria-hidden="true"><i></i>' + l + '</span>';
+  }).join('');
+  const passados = h - ini + 1;
+  return '<div class="semana-pontos" role="img" aria-label="Estudou em ' + feitos + ' de ' + passados + ' dias desta semana">' + pts + '<span class="sp-txt">' + feitos + ' de ' + passados + (passados === 1 ? ' dia' : ' dias') + '</span></div>';
+}
 function renderHoje() {
   const ctx = contextoHoje();
   const d = diaLog();
@@ -5482,7 +5507,7 @@ function renderHoje() {
   const retorno = !prova && doseFeita() && at ? blocoMais15(at) : '';
   const heroi = '<div class="cartao destaque hero"><div class="heroi">' +
     '<div><div class="dia saudacao">' + esc(prova ? 'Dia da prova' : saudacao()) + '</div><div class="data">' + esc(inicial(fmtData(h, { weekday: 'long', day: '2-digit', month: 'long' }))) +
-    (prova ? '' : ctx.tipo === 'dia' ? ' · meta ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (prova ? '' : anel(d.r, metaDia())) + areaDose(at) +
+    (prova ? '' : ctx.tipo === 'dia' ? ' · meta ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (prova ? '' : anel(d.r, metaDia())) + areaDose(at) + (prova ? '' : semanaHero()) +
     (retorno || botaoRoteiro ? '<div class="hero-rodape">' + retorno + botaoRoteiro + '</div>' : '') + '</div></div>';
   const topo = '<div class="cartao proximo-passo">' + linhaProntidao() +
     '<p class="atividade">' + (prova ? 'Dia da prova: nada a estudar hoje.' : ctx.tipo === 'dia' ? esc(ctx.dia.atividade) : ctx.tipo === 'folga' ? '<span class="mudo">Dia livre por padrão. Próxima sessão, ' + esc(fmtData(ctx.prox.data, { weekday: 'short', day: '2-digit', month: '2-digit' })) + ':</span> ' + esc(ctx.prox.atividade) : 'Cronograma concluído: recomece pelos blocos mais fracos e pelo conteúdo do edital.') + '</p></div>';
@@ -5629,7 +5654,7 @@ function escolhasProntas() {
   if (venc) { const pv = pausaDe('rev'); html += escolha('data-acao="iniciar-revisao"', pv ? 'Continuar · lista curta' : 'Lista curta vencida', pv ? resumoPausa(pv) : 'Os erros que voltam hoje, ' + Math.min(venc, REV_SESSAO) + ' por vez', venc, 'principal'); }
   if (mr) { const pd = pausaDe('disc:' + mr.d); html += escolha('data-acao="treinar-disciplina" data-d="' + esc(mr.d) + '"', pd ? 'Continuar · ' + mr.nome : 'A matéria que mais tira pontos', pd ? resumoPausa(pd) : mr.nome + ', ' + mr.motivo, 20); }
   if (bsTema.length) { const pt = pausaDe('tema:' + h), nome = doDia ? 'Tema de hoje' : 'Temas da semana'; html += escolha('data-acao="treinar-tema"', pt ? 'Continuar · ' + nome.toLowerCase() : nome, pt ? resumoPausa(pt) : bsTema.slice(0, 3).map(nomeBloco).join(', ') + (bsTema.length > 3 ? ' e mais ' + (bsTema.length - 3) : ''), 20); }
-  if (nErr) { const pe = pausaDe('erradas'); html += escolha('data-acao="treinar-erradas"', pe ? 'Continuar · minhas erradas' : 'Minhas erradas', pe ? resumoPausa(pe) : 'Todas as que você já errou, 20 por vez', nErr); }
+  if (nErr) { const pe = pausaDe('erradas'); html += escolha('data-acao="treinar-erradas"', pe ? 'Continuar · minhas erradas' : 'Minhas erradas', pe ? resumoPausa(pe) : 'Todas as que você já errou, inclusive as que já saíram da lista curta, 20 por vez', nErr); }
   if (nReais) { const pr = pausaDe('reais:ineditos'); html += escolha('data-acao="treinar-reais"', pr ? 'Continuar · itens de prova' : 'Itens de prova inéditos', pr ? resumoPausa(pr) : 'Questões de provas reais que você ainda não viu', nReais); }
   const pSim = pausaDe('sim:prova'), pSem = pausaDe('sim:' + semanaAtual());
   if (pSim) html += escolha('data-acao="simulado-oficial-120"', 'Continuar o simulado da prova', resumoPausa(pSim), TOTAL_PROVA);
@@ -7257,7 +7282,10 @@ function prontidao() {
 function frasePior(pr) {
   const l = pr.pior;
   if (!l || pr.nota == null || l.perde < 1) return '';
-  const pouco = l.p == null ? ', ainda sem respostas' : l.conf < 1 ? ', pouco vista (' + Math.round(l.cobre * 100) + '% do banco)' : '';
+  // Com um bloco dominado fora (inglês), a parte vista é a dos blocos que ficam (português), não a da disciplina inteira
+  const bs = BLOCOS.filter((b) => b.disciplina === l.d && !blocoDominado(b.id)).flatMap((b) => (POR_BLOCO.get(b.id) || []).filter((q) => !q.al));
+  const cobre = bs.length && nomeFoco(l.d) !== (DI.get(l.d) || {}).nome ? bs.filter((q) => { const r = rec(q.id); return r && r[0] >= 0; }).length / bs.length : l.cobre;
+  const pouco = l.p == null ? ', ainda sem respostas' : l.conf < 1 ? ', pouco vista (' + Math.round(cobre * 100) + '% do banco)' : '';
   return 'Mais tira pontos: ' + nomeFoco(l.d) + ', cerca de ' + Math.round(l.perde) + ' dos ' + PONTOS_DISC[l.d] + pouco;
 }
 // Mistura praticada nos últimos 14 dias × peso de cada disciplina na prova: as intercaladas cobrem o que falta
