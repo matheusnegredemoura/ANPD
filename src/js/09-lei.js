@@ -264,7 +264,7 @@ function legendaCamadas(soTexto) {
 }
 function seletorLei() {
   return '<label class="so-leitor" for="sel-lei">Norma</label><select id="sel-lei" class="sel-lei" data-acao="sel-lei">' +
-    GRUPOS.map((g) => '<optgroup label="' + esc(g.nome) + '">' + g.ids.map((id) => '<option value="' + esc(id) + '"' + (id === UI.lei ? ' selected' : '') + '>' + esc(LEIS[id].nome) + '</option>').join('') + '</optgroup>').join('') + '</select>';
+    GRUPOS.map((g) => '<optgroup label="' + esc(g.nome) + '">' + g.ids.map((id) => '<option value="' + esc(id) + '"' + (id === UI.lei ? ' selected' : '') + ' title="' + esc(LEIS[id].nome) + '">' + esc(LEIS[id].curto || LEIS[id].nome) + '</option>').join('') + '</optgroup>').join('') + '</select>';
 }
 function primeiraLinha(a) { const ls = a.texto.split('\n'); return (/^Article \d+$/.test(ls[0]) && ls[1] ? ls[1] : ls[0]).replace(/^(Art\.|CLÁUSULA|APÊNDICE|ENUNCIADO)\s*[\dIVXL\-A-Zº°o.]+\s*/, '').replace(/^[IVXL]+ - /, ''); }
 
@@ -325,6 +325,7 @@ function renderLei() {
     '<div class="secao lei-topo"><div class="lei-barra"><div class="sel-lei-caixa">' + seletorLei() + '</div>' +
     '<input class="busca" aria-keyshortcuts="/" id="busca-lei" type="search" placeholder="Buscar nas normas" title="Ex.: quinze dias, encarregado, Senado" value="' + esc(UI.busca) + '" aria-label="Buscar em todas as normas"></div>' +
     (L.aviso ? '<p class="aviso-conferir">' + esc(L.aviso) + '</p>' : '') +
+    '<p class="lei-nome">' + esc(L.nome) + '</p>' +
     '<p class="pequeno mudo lei-info">' + pl(arts.length, 'unidade', 'unidades') + ' · ' + lidos + ' lida' + (lidos === 1 ? '' : 's') + ' · ' + pl((arts.reduce((n, a) => n + (POR_ART.get(a.k) || []).length, 0)), 'questão ligada', 'questões ligadas') + ' · <a href="' + esc(L.url) + '" target="_blank" rel="noopener">Fonte oficial ↗</a></p>' +
     '<div class="chips"><button class="chip" data-acao="ranking" aria-pressed="' + (UI.ranking && !UI.termometro) + '">Mais importantes primeiro</button><button class="chip" data-acao="ler-tudo">Ler do início</button></div>' +
     '<details class="como-funciona"><summary>Como ler a grade</summary><p class="pequeno mudo">Estrelas: quanto o artigo cai, comparado com os outros desta norma. Pontos: seus acertos e erros. Cor da borda: vermelho, você erra; amarelo, atenção; verde, domina.</p></details></div>';

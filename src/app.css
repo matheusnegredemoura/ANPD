@@ -1441,3 +1441,7 @@ details.grupo-q .g-dom span{white-space:nowrap}
 .gi-leg{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px;border:1.5px solid var(--line)}
 .gi-leg.marcado{background:var(--accent);border-color:var(--accent)}
 .gi-leg.branco{background:var(--surface-2);border-style:dashed}
+
+/* ===== Lei seca: nome curto no seletor, nome completo logo abaixo ===== */
+.lei-nome{margin:0;font-weight:600;font-size:1rem;line-height:1.35}
+.lei-topo .lei-nome+.lei-info{margin-top:-6px}
