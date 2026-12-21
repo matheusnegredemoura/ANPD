@@ -1,0 +1,576 @@
+bloco: riscos
+// Gestão de riscos, governança e conformidade, lote B (itens 3.3 e 4.1 a 4.5 do edital do cargo 3): indicadores de risco,
+// conformidade e efetividade; estratégias de resposta; planos de tratamento; medidas corretivas e preventivas; remediação
+// de irregularidades; acompanhamento e avaliação da efetividade das medidas. Itens autorais.
+// Doutrina: ABNT NBR ISO 31000:2018, COSO, Modelo das Três Linhas (IIA, 2020), Guia PMBOK, ABNT NBR ISO 9000 e normas de
+// auditoria interna do IIA. Itens de norma conferidos com fontes/ (res1, in-mpcgu1, dec9203, lei12846, lgpd).
+
+=== grb-01
+gab: C
+tema: gr-controles
+ref: doutrina Indicadores de risco, conformidade e efetividade, indicador antecedente × consequente (COSO, indicadores-chave de risco)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: para acompanhar o risco de acesso indevido a bases de dados pessoais, uma agência passou a medir, mês a mês, o percentual de contas de administrador com permissões há mais de um ano sem revisão e o número de acessos indevidos confirmados. Assertiva: a primeira medida opera como indicador antecedente do risco, pois aponta aumento da exposição antes de o evento ocorrer, ao passo que a segunda é indicador consequente, que registra eventos já materializados.
+comentario: Certo. O indicador antecedente (de tendência) acompanha causas ou condições que precedem o evento, como permissões sem revisão. O consequente (de resultado) conta o que já aconteceu, como os acessos indevidos confirmados. Um painel de riscos equilibrado combina os dois tipos.
+
+=== grb-02
+gab: E
+tema: gr-controles
+ref: doutrina Indicadores de risco, conformidade e efetividade, KRI × KPI (COSO, indicadores-chave de risco)
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: o painel de uma ouvidoria federal exibe o percentual de manifestações respondidas no prazo legal no último trimestre e a taxa de rotatividade da equipe de atendimento, que sobe há três meses. Assertiva: o primeiro é indicador-chave de risco (KRI), porque antecipa a exposição a atrasos futuros, e a segunda é indicador-chave de desempenho (KPI), porque mede o resultado já alcançado pela unidade.
+comentario: Errado. A classificação está invertida. O percentual respondido no prazo mede resultado já obtido: é indicador de desempenho (KPI) e, no caso, também de conformidade com o prazo legal. A rotatividade crescente não mede resultado algum; sinaliza aumento da exposição ao risco de atraso e funciona como KRI.
+
+=== grb-03
+gab: C
+tema: gr-controles
+ref: doutrina Indicadores de risco, conformidade e efetividade, KRI, KPI e KCI (gestão de riscos corporativos)
+armadilha: conceito
+dif: 3
+enunciado: O indicador-chave de controle (KCI) distingue-se dos indicadores de risco e de desempenho: em vez de medir a exposição ao risco ou o grau de alcance dos objetivos, informa se determinado controle está operando como foi desenhado, a exemplo do percentual de cópias de segurança restauradas com êxito nos testes periódicos, e por isso os complementa, sem substituí-los.
+comentario: Certo. O KCI acompanha o funcionamento dos controles; o KRI, a exposição ao risco; o KPI, o alcance dos objetivos. Um controle que deixa de operar (KCI em queda) tende a elevar a exposição, mas as três medidas são distintas e se complementam.
+
+=== grb-04
+gab: E
+tema: gr-controles
+ref: doutrina Indicadores de risco, conformidade e efetividade, conformidade × efetividade (COSO, controle interno)
+armadilha: causalidade
+dif: 2
+enunciado: Como o indicador de conformidade afere o grau de aderência da organização às normas e aos controles previstos, um índice de 100% de conformidade nos controles de um processo demonstra que eles foram efetivos, isto é, que o risco a que se destinavam foi reduzido ao nível pretendido pela organização.
+comentario: Errado. Conformidade e efetividade são dimensões diferentes. O indicador de conformidade mostra que o controle previsto foi executado; não mostra que o risco diminuiu. Um controle mal desenhado pode ser cumprido à risca sem produzir efeito, e a efetividade se mede pelo resultado sobre o risco.
+
+=== grb-05
+gab: E
+tema: gr-controles
+ref: res1 22, II
+trecho: os objetivos a serem alcançados e os parâmetros ou indicadores usados para medir a consecução desses objetivos, quando cabível
+armadilha: comparacao
+dif: 3
+enunciado: Na atividade de monitoramento da ANPD, voltada, entre outros fins, a analisar a conformidade dos agentes de tratamento, cabe ao Mapa de Temas Prioritários avaliar as atividades de fiscalização realizadas no ciclo, com apresentação de indicadores e resultados, e ao Relatório de Ciclo de Monitoramento fixar os objetivos a alcançar e os parâmetros ou indicadores que medirão sua consecução.
+comentario: Errado. Os papéis estão trocados. O Relatório de Ciclo de Monitoramento olha para trás: avalia as atividades do ciclo e apresenta indicadores e resultados (art. 20, § 1º, I, da Resolução CD/ANPD nº 1/2021). O Mapa de Temas Prioritários olha para a frente: traz os objetivos a alcançar e os parâmetros ou indicadores para medir sua consecução, quando cabível (art. 22, II).
+
+=== grb-06
+gab: C
+tema: gr-controles
+ref: res1 22, II
+trecho: os objetivos a serem alcançados e os parâmetros ou indicadores usados para medir a consecução desses objetivos, quando cabível
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: ao elaborar o Mapa de Temas Prioritários, a Coordenação-Geral de Fiscalização definiu, para o tema da conformidade no tratamento de dados de crianças, os objetivos a alcançar, mas registrou, motivadamente, não ser cabível fixar parâmetro ou indicador para medir a consecução de um deles. Assertiva: a falta do indicador, nesse ponto, não contraria por si só o Regulamento de Fiscalização da ANPD, que prevê parâmetros ou indicadores de consecução dos objetivos quando cabível.
+comentario: Certo. Art. 22, II, da Resolução CD/ANPD nº 1/2021: o Mapa engloba os objetivos a alcançar e os parâmetros ou indicadores usados para medir sua consecução, quando cabível. A ressalva final impede tratar o indicador como exigência absoluta para todo objetivo.
+
+=== grb-07
+gab: E
+tema: gr-controles
+ref: res1 25, § 2º
+trecho: Os requerimentos integrarão o cálculo dos indicadores do ciclo de monitoramento vigente na data de seu registro nos sistemas da ANPD
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma denúncia que questionava a conformidade de um aplicativo de saúde à LGPD foi registrada nos sistemas da ANPD no último mês de um ciclo de monitoramento, e sua admissibilidade só foi analisada no ciclo seguinte. Assertiva: para fins de indicadores, a denúncia integra o cálculo do ciclo em que foi analisada, e não o daquele em que foi registrada.
+comentario: Errado. Art. 25, § 2º, da Resolução CD/ANPD nº 1/2021: os requerimentos, gênero que abrange a denúncia e a petição de titular, integram o cálculo dos indicadores do ciclo de monitoramento vigente na data de seu registro nos sistemas da ANPD. O marco é o registro, não a análise de admissibilidade.
+
+=== grb-08
+gab: E
+tema: gr-controles
+ref: res1 33
+trecho: A ANPD poderá divulgar informações e dados setoriais agregados e de desempenho em seu sítio eletrônico como medida preventiva
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: para estimular a conformidade no setor de telecomunicações, a ANPD, que não havia instaurado processo sancionador contra agente algum do setor, publicou em seu sítio dados setoriais agregados de desempenho, entre eles a taxa de pedidos de titulares atendidos. Assertiva: por expor o desempenho dos agentes regulados, a divulgação configura a sanção de publicização da infração, cuja aplicação pressupõe prévio processo administrativo sancionador.
+comentario: Errado. A divulgação de informações e dados setoriais agregados e de desempenho é medida preventiva (arts. 32, I, e 33 da Resolução CD/ANPD nº 1/2021), e as medidas da atividade preventiva não constituem sanção (art. 31). A publicização da infração é sanção da LGPD (art. 52, IV), aplicada depois de apurada e confirmada a infração.
+
+=== grb-09
+gab: C
+tema: gr-controles
+ref: inmpcgu1 17, II, c
+trecho: como será medido o desempenho da gestão de riscos
+armadilha: rol
+dif: 3
+enunciado: Situação hipotética: a política de gestão de riscos de uma autarquia federal define princípios, competências e a periodicidade com que os riscos serão identificados e avaliados, mas silencia sobre a forma de medir o desempenho da própria gestão de riscos. Assertiva: a política não atende ao conteúdo mínimo da IN Conjunta MP/CGU nº 1/2016, ainda que a autarquia mantenha indicadores de conformidade para seus processos finalísticos.
+comentario: Certo. Art. 17, II, c: a política deve especificar ao menos, entre outras diretrizes, como será medido o desempenho da gestão de riscos. Indicadores dos processos finalísticos não suprem a lacuna, porque medem outra coisa.
+
+=== grb-10
+gab: E
+tema: gr-controles
+ref: doutrina Indicadores de risco, conformidade e efetividade, limiares do KRI e apetite a risco (COSO, indicadores-chave de risco)
+armadilha: fecho
+dif: 2
+enunciado: Os limiares de um indicador-chave de risco (KRI) não são fixados ao acaso: devem ser calibrados pelo apetite e pela tolerância a risco da organização, e a ultrapassagem do limiar de alerta significa que o risco já se materializou, o que impõe o acionamento imediato do plano de contingência.
+comentario: Errado. A primeira parte está certa: os limiares decorrem do apetite e da tolerância. Ultrapassar o limiar, porém, indica aumento da exposição, não a ocorrência do evento; a consequência é escalonar o assunto e rever a forma de lidar com o risco. O plano de contingência é acionado quando o risco se materializa.
+
+=== grb-11
+gab: C
+tema: gr-controles
+ref: inmpcgu1 10, §§ 4º e 5º
+trecho: As operações de um órgão ou entidade serão efetivas quando alcançarem os resultados pretendidos a médio e longo prazo
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: para reduzir os incidentes causados por erro humano no atendimento, um ministério cumpriu a meta anual de capacitar em proteção de dados todos os servidores que atendem o público; nos exercícios seguintes, porém, esses incidentes mantiveram-se no mesmo patamar. Assertiva: pelos conceitos da IN Conjunta MP/CGU nº 1/2016, a operação foi eficaz, porque cumpriu a meta de produção, mas os indicadores de efetividade ficaram aquém, pois o resultado pretendido a médio e longo prazo deixou de ser alcançado.
+comentario: Certo. Art. 10, §§ 4º e 5º: as operações são eficazes quando cumprem objetivos imediatos, traduzidos em metas de produção ou de atendimento, e efetivas quando alcançam os resultados pretendidos a médio e longo prazo, com impacto positivo. Capacitar todos os servidores é meta de produção; reduzir os incidentes é o resultado pretendido.
+
+=== grb-12
+gab: E
+tema: gr-controles
+ref: doutrina Indicadores de risco, conformidade e efetividade (Modelo das Três Linhas do IIA, 2020)
+armadilha: fecho
+dif: 3
+enunciado: No Modelo das Três Linhas do IIA, os indicadores de risco e de conformidade de um processo são acompanhados pela gestão que o conduz, com apoio e questionamento das funções de segunda linha; à auditoria interna, por sua vez, cabe assumir a operação desses indicadores quando os limiares forem ultrapassados, a fim de preservar a objetividade da medição.
+comentario: Errado. A parte inicial está correta: gerenciar riscos é papel da gestão (primeira linha), com apoio, monitoramento e questionamento da segunda. A auditoria interna avalia e assessora com independência; se assumisse a operação dos indicadores, passaria a exercer atividade de gestão e perderia a independência que dá valor à sua avaliação.
+
+=== grb-13
+gab: C
+tema: gr-controles
+ref: doutrina Indicadores de risco, conformidade e efetividade, KRI × KPI (COSO, indicadores-chave de risco)
+armadilha: interpretacao
+dif: 3
+enunciado: Um indicador-chave de risco pode deteriorar-se sem que nenhum indicador de desempenho tenha sido afetado, pois sinaliza exposição futura, e não resultado corrente; por isso, um painel em que todos os indicadores de desempenho estão dentro da meta não autoriza concluir que os riscos estão dentro do apetite.
+comentario: Certo. O indicador de desempenho informa o que já foi entregue; o de risco, o que pode vir a comprometer a entrega. Metas cumpridas hoje convivem com exposição crescente, como a dependência de um único fornecedor, e a leitura conjunta dos dois tipos de indicador é que permite avaliar se o risco está dentro do apetite.
+
+=== grb-14
+gab: C
+tema: gr-controles
+ref: doutrina Indicadores de risco, conformidade e efetividade, KRI e causas do risco (COSO, indicadores-chave de risco)
+armadilha: causalidade
+dif: 2
+enunciado: Para que cumpram a função de alerta antecipado, convém que os indicadores de risco sejam construídos a partir das causas ou fontes do evento, em vez de se limitarem aos seus efeitos, pois a medição das consequências só informa depois que o risco se materializou.
+comentario: Certo. O indicador ligado à causa, como o percentual de sistemas sem atualização de segurança, muda antes do evento e dá tempo de agir. O indicador ligado ao efeito, como as perdas registradas, é consequente: serve para aprender com o ocorrido, não para antecipá-lo.
+
+=== grb-15
+gab: E
+tema: gr-tratamento
+ref: doutrina Estratégias de resposta ao risco (ABNT NBR ISO 31000:2018, opções de tratamento)
+armadilha: fecho
+dif: 3
+enunciado: Situação hipotética: para tratar riscos de vazamento ligados a um cadastro de beneficiários, um órgão desistiu de implantar o módulo de consulta pública, que criaria nova porta de exposição, cifrou a base existente e contratou seguro contra incidentes cibernéticos. Assertiva: as medidas correspondem, respectivamente, a evitar, mitigar e compartilhar o risco, e sua adoção simultânea contraria a ABNT NBR ISO 31000:2018, que não admite a combinação de opções de tratamento para um mesmo risco.
+comentario: Errado. A classificação das três medidas está correta. O erro está no fim: para a norma, as opções de tratamento não são necessariamente mutuamente exclusivas nem apropriadas em todas as circunstâncias, de modo que podem ser combinadas.
+
+=== grb-16
+gab: C
+tema: gr-tratamento
+ref: doutrina Estratégias de resposta ao risco (ABNT NBR ISO 31000:2018, opções de tratamento)
+armadilha: rol
+dif: 3
+enunciado: Na ABNT NBR ISO 31000:2018, tratar o risco não significa necessariamente reduzi-lo: entre as opções de tratamento figura a de assumir ou mesmo aumentar o risco para perseguir uma oportunidade, ao lado de opções como evitar a atividade, alterar a probabilidade ou as consequências, compartilhar o risco e retê-lo por decisão fundamentada.
+comentario: Certo. A norma define risco como efeito da incerteza nos objetivos, que pode ser negativo ou positivo. Por isso, o rol de opções de tratamento inclui assumir ou aumentar o risco para perseguir uma oportunidade, além das opções voltadas a evitar, modificar, compartilhar ou reter o risco.
+
+=== grb-17
+gab: E
+tema: gr-tratamento
+ref: inmpcgu1 16, V
+trecho: A escolha da estratégia dependerá do nível de exposição a riscos previamente estabelecido pela organização em confronto com a avaliação que se fez do risco
+armadilha: extrapolacao
+dif: 3
+enunciado: Situação hipotética: em um órgão do Executivo federal, certo risco foi avaliado em nível inferior ao limite de exposição previamente fixado pelo Comitê de Governança, Riscos e Controles, e o gestor decidiu aceitá-lo e não adotou novos controles. Assertiva: a decisão contraria a IN Conjunta MP/CGU nº 1/2016, que só admite a estratégia de aceitar depois de esgotadas as tentativas de evitar, transferir ou tratar o risco.
+comentario: Errado. Art. 16, V: a organização identifica qual estratégia seguir (evitar, transferir, aceitar ou tratar), e a escolha depende do nível de exposição a riscos previamente estabelecido, em confronto com a avaliação que se fez do risco. A norma não cria ordem de preferência entre as estratégias; o risco avaliado abaixo do limite pode ser aceito.
+
+=== grb-18
+gab: C
+tema: gr-tratamento
+ref: doutrina Estratégias de resposta ao risco, oportunidades (Guia PMBOK)
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: ao perceber que a adesão antecipada a um serviço compartilhado de nuvem poderia encurtar o prazo de um projeto, o gerente destacou seus técnicos mais experientes para a migração, para assegurar que o ganho ocorresse. Assertiva: a medida corresponde à estratégia de explorar a oportunidade, e não à de melhorá-la, pois procura garantir que o evento favorável aconteça, em vez de somente aumentar sua probabilidade ou seu impacto.
+comentario: Certo. Para riscos positivos, explorar é eliminar a incerteza, fazendo a oportunidade acontecer, e alocar os profissionais mais capazes é o exemplo clássico. Melhorar é aumentar a probabilidade ou o impacto do evento favorável, sem garanti-lo. As demais estratégias para oportunidades são compartilhar e aceitar.
+
+=== grb-19
+gab: E
+tema: gr-tratamento
+ref: doutrina Estratégias de resposta ao risco, aceitação ativa e passiva (Guia PMBOK)
+armadilha: comparacao
+dif: 2
+enunciado: Na resposta a riscos de um projeto, aceitar um risco não equivale a ignorá-lo: na aceitação passiva, a organização constitui reserva de contingência de prazo, de dinheiro ou de recursos para absorver o impacto do evento, enquanto na aceitação ativa nenhuma providência é tomada além da revisão periódica do risco.
+comentario: Errado. As definições estão invertidas. Na aceitação ativa, a organização se prepara para o evento, em geral com reserva de contingência de prazo, dinheiro ou recursos. Na passiva, não adota providência alguma além de acompanhar o risco periodicamente.
+
+=== grb-20
+gab: C
+tema: gr-tratamento
+ref: doutrina Estratégias de resposta ao risco no setor público (ABNT NBR ISO 31000:2018; COSO ERM)
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: como resposta ao risco de judicialização de suas decisões, a área técnica de uma agência propôs que a entidade deixasse de fiscalizar determinado setor, atribuição que a lei lhe impõe. Assertiva: a estratégia de evitar o risco não está disponível nesse caso, pois a entidade não pode abandonar atividade de exercício obrigatório, restando-lhe mitigar, compartilhar ou aceitar o risco, nos limites da lei.
+comentario: Certo. Evitar o risco é decidir não iniciar ou não continuar a atividade que lhe dá origem. No setor público, essa opção encontra limite na lei: a competência atribuída é de exercício obrigatório, de modo que o órgão trata o risco por outras estratégias, sem renunciar à atribuição.
+
+=== grb-21
+gab: E
+tema: gr-tratamento
+ref: doutrina Estratégias de resposta ao risco (ABNT NBR ISO 31000:2018, seleção das opções de tratamento)
+armadilha: extrapolacao
+dif: 2
+enunciado: Segundo a ABNT NBR ISO 31000:2018, a escolha da resposta ao risco apoia-se na comparação entre o custo da medida e a perda evitada, de modo que as obrigações da organização, seus compromissos voluntários e a visão das partes interessadas só entram na decisão quando as opções tiverem custo equivalente.
+comentario: Errado. A seleção das opções pondera benefícios e custos, mas a norma afirma que a justificativa do tratamento é mais ampla que considerações econômicas e deve levar em conta as obrigações da organização, os compromissos voluntários e a visão das partes interessadas. Esses elementos integram toda decisão, não servem de critério de desempate.
+
+=== grb-22
+gab: C
+tema: gr-tratamento
+ref: doutrina Estratégias de resposta ao risco, risco secundário e risco residual (Guia PMBOK; ABNT NBR ISO 31000:2018)
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: para tratar o risco de perdas financeiras com incidentes cibernéticos, uma empresa pública contratou seguro; ao fazê-lo, passou a conviver com a possibilidade de a seguradora negar a cobertura por descumprimento de cláusulas da apólice. Assertiva: essa possibilidade é risco secundário, pois nasce da própria resposta adotada, e distingue-se do risco residual, que é a parcela do risco original remanescente depois de compartilhado o risco com a seguradora.
+comentario: Certo. Risco secundário é o que surge como resultado direto da implementação de uma resposta; risco residual é o que resta do risco original depois da resposta. A ISO 31000 registra a mesma ideia ao advertir que o tratamento pode introduzir novos riscos, que também precisam ser gerenciados.
+
+=== grb-23
+gab: C
+tema: gr-tratamento
+ref: doutrina Planos de tratamento de riscos (ABNT NBR ISO 31000:2018)
+armadilha: rol
+dif: 2
+enunciado: A ABNT NBR ISO 31000:2018 dá à sequência de execução lugar no próprio plano, em vez de deixá-la a cada responsável: convém que o plano de tratamento identifique claramente a ordem em que os tratamentos de riscos serão implementados, além de indicar ações propostas, recursos requeridos, medidas de desempenho e prazos.
+comentario: Certo. Segundo a norma, convém que o plano identifique claramente a ordem de implementação do tratamento. Entre as informações do plano estão ainda a justificativa das opções, os responsáveis por aprovar e implementar, as ações propostas, os recursos, as medidas de desempenho, as restrições, os relatos e o monitoramento requeridos e os prazos.
+
+=== grb-24
+gab: E
+tema: gr-tratamento
+ref: doutrina Planos de tratamento de riscos (ABNT NBR ISO 31000:2018)
+armadilha: fecho
+dif: 2
+enunciado: Na ABNT NBR ISO 31000:2018, que concebe o tratamento de riscos como processo iterativo, quando não há opção de tratamento disponível, ou quando as opções existentes não modificam suficientemente o risco, convém que o risco seja registrado e, por não comportar plano de tratamento, retirado do monitoramento e da análise crítica até que surja nova opção.
+comentario: Errado. Nessas hipóteses, a norma recomenda o contrário do que consta no fim do item: o risco deve ser registrado e mantido sob análise crítica contínua. A falta de opção de tratamento é razão para acompanhar o risco de perto, não para deixá-lo de lado.
+
+=== grb-25
+gab: C
+tema: gr-tratamento
+ref: doutrina Planos de tratamento de riscos e plano de contingência (ABNT NBR ISO 31000:2018; Guia PMBOK)
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: além de reduzir, com redundância de servidores, a probabilidade de queda de seu sistema de arrecadação, uma secretaria de fazenda documentou o procedimento a executar se, apesar disso, o sistema ficar fora do ar, com responsáveis designados e recursos reservados. Assertiva: o procedimento documentado é plano de contingência, a ser acionado somente se o risco se materializar, e não substitui as ações do plano de tratamento voltadas a reduzir a probabilidade do evento.
+comentario: Certo. As ações de tratamento atuam antes do evento, sobre a probabilidade ou a consequência. O plano de contingência é preparado com antecedência, mas só é executado quando o gatilho ocorre. Os dois instrumentos se somam: a redundância reduz a chance de queda, e a contingência limita o dano se ela acontecer.
+
+=== grb-26
+gab: E
+tema: gr-tratamento
+ref: dec9203 17, III
+trecho: estabelecimento de controles internos proporcionais aos riscos, de maneira a considerar suas causas, fontes, consequências e impactos, observada a relação custo-benefício
+armadilha: excecao
+dif: 2
+enunciado: De acordo com a política de governança da administração pública federal, os controles internos previstos em um plano de ação para tratamento de riscos devem ser proporcionais aos riscos e considerar suas causas, fontes, consequências e impactos, ficando dispensada a ponderação entre custo e benefício quando o risco for classificado em nível alto.
+comentario: Errado. Art. 17, III, do Decreto nº 9.203/2017: os controles internos são proporcionais aos riscos e consideram suas causas, fontes, consequências e impactos, observada a relação custo-benefício. O decreto não abre exceção para os riscos de nível alto.
+
+=== grb-27
+gab: C
+tema: gr-tratamento
+ref: inmpcgu1 20, § 1º
+trecho: O agente responsável pelo gerenciamento de determinado risco deve ser o gestor com alçada suficiente para orientar e acompanhar as ações de mapeamento, avaliação e mitigação do risco
+armadilha: sujeito
+dif: 3
+enunciado: Situação hipotética: o plano de ação de uma universidade federal para o risco de atraso em licitações associou o risco ao coordenador de compras, que tem alçada para orientar e acompanhar as providências, e distribuiu a execução de cada ação a servidores da equipe. Assertiva: o arranjo é compatível com a IN Conjunta MP/CGU nº 1/2016, que exige agente responsável formalmente identificado e com alçada suficiente, e não que ele execute pessoalmente as ações de mitigação.
+comentario: Certo. Art. 20, caput e § 1º: cada risco mapeado e avaliado deve estar associado a um agente responsável formalmente identificado, que é o gestor com alçada para orientar e acompanhar as ações. Orientar e acompanhar não é executar: as ações podem caber a outros servidores, sem que o gestor deixe de responder pelo risco.
+
+=== grb-28
+gab: E
+tema: gr-tratamento
+ref: doutrina Planos de tratamento de riscos (ABNT NBR ISO 31000:2018, risco remanescente)
+armadilha: excecao
+dif: 2
+enunciado: Concluída a implementação do plano de tratamento, convém, segundo a ABNT NBR ISO 31000:2018, que o risco remanescente seja documentado e submetido a monitoramento e análise crítica, não sendo necessária a sua comunicação aos tomadores de decisão quando o nível residual estiver dentro dos critérios de risco da organização.
+comentario: Errado. A norma recomenda que os tomadores de decisão e as demais partes interessadas estejam cientes da natureza e da extensão do risco remanescente após o tratamento, sem ressalvar o caso em que ele fica dentro dos critérios. O restante do item está correto: o risco remanescente é documentado, monitorado e, quando apropriado, tratado de novo.
+
+=== grb-29
+gab: C
+tema: gr-tratamento
+ref: doutrina Planos de tratamento de riscos (ABNT NBR ISO 31000:2018, processo iterativo)
+armadilha: interpretacao
+dif: 2
+enunciado: Na ABNT NBR ISO 31000:2018, a execução integral do plano de tratamento não encerra o tratamento do risco: por se tratar de processo iterativo, cabe avaliar a eficácia do tratamento realizado, decidir se o risco remanescente é aceitável e, não o sendo, realizar tratamento adicional.
+comentario: Certo. O tratamento de riscos é iterativo: formular e selecionar opções, planejar e implementar, avaliar a eficácia, decidir se o risco remanescente é aceitável e, se não for, tratar de novo. Cumprir o plano é etapa do ciclo, não o seu fim.
+
+=== grb-30
+gab: E
+tema: gr-tratamento
+ref: doutrina Planos de ação e Modelo das Três Linhas (IIA, 2020)
+armadilha: sujeito
+dif: 3
+enunciado: Situação hipotética: relatório da auditoria interna de uma agência apontou que o controle de concessão de acessos a um sistema era ineficaz e recomendou sua reformulação. Assertiva: no Modelo das Três Linhas, cabe à própria auditoria interna elaborar e executar o plano de ação que corrigirá o controle, por ter sido ela a identificar a deficiência, ficando a gestão responsável por atestar a conclusão das medidas.
+comentario: Errado. Os papéis estão trocados. Elaborar e executar o plano de ação é tarefa da gestão, que responde pelos controles; a auditoria interna acompanha a implementação e avalia o resultado. Se executasse a correção, a auditoria passaria a avaliar o próprio trabalho e comprometeria sua independência.
+
+=== grb-31
+gab: C
+tema: gr-tratamento
+ref: doutrina Planos de tratamento de riscos (ABNT NBR ISO 31000:2018)
+armadilha: interpretacao
+dif: 2
+enunciado: A ABNT NBR ISO 31000:2018 admite que um tratamento cuidadosamente concebido e implementado deixe de produzir os resultados esperados ou produza consequências indesejadas, razão pela qual o monitoramento e a análise crítica devem integrar a implementação do plano de tratamento, em vez de ficarem reservados ao seu encerramento.
+comentario: Certo. A norma reconhece que o tratamento pode falhar ou gerar efeitos não pretendidos e, por isso, quer o monitoramento e a análise crítica como parte integrante da implementação, para que as formas de tratamento se tornem e permaneçam eficazes.
+
+=== grb-32
+gab: E
+tema: gr-tratamento
+ref: inmpcgu1 2, XII
+trecho: Política de gestão de riscos: declaração das intenções e diretrizes gerais de uma organização relacionadas à gestão de riscos
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: instado pela CGU a apresentar o plano de tratamento de determinado risco, um instituto federal encaminhou apenas a política de gestão de riscos aprovada por seu comitê de governança. Assertiva: o documento supre o pedido, pois, na IN Conjunta MP/CGU nº 1/2016, a política de gestão de riscos é o instrumento que detalha, para cada risco avaliado, as ações de tratamento, os responsáveis e os prazos.
+comentario: Errado. Art. 2º, XII: a política de gestão de riscos é a declaração das intenções e diretrizes gerais da organização sobre o tema, e seu conteúdo mínimo (art. 17) são princípios, diretrizes e competências. O detalhamento de ações, responsáveis e prazos para um risco determinado é matéria do plano de tratamento, que a política não substitui.
+
+=== grb-33
+gab: C
+tema: gr-tratamento
+ref: doutrina Medidas corretivas e preventivas, correção × ação corretiva (ABNT NBR ISO 9000)
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: ao constatar que relatórios com dados pessoais de servidores haviam sido enviados a destinatários errados, um órgão recolheu as mensagens e, em seguida, apurou que a falha vinha de lista de distribuição desatualizada, que passou a ser revista a cada movimentação de pessoal. Assertiva: o recolhimento das mensagens é correção, e a revisão da lista é ação corretiva, pois a primeira elimina a não conformidade detectada, e a segunda atua sobre a causa para evitar a repetição.
+comentario: Certo. Correção é a ação que elimina a não conformidade detectada; ação corretiva é a que elimina a causa da não conformidade, para evitar a recorrência. Recolher as mensagens resolve o caso; rever a lista a cada movimentação ataca a origem da falha.
+
+=== grb-34
+gab: E
+tema: gr-tratamento
+ref: doutrina Medidas corretivas e preventivas, ação corretiva × ação preventiva (ABNT NBR ISO 9000)
+armadilha: comparacao
+dif: 2
+enunciado: Ação corretiva e ação preventiva atuam ambas sobre causas, e não sobre efeitos; distinguem-se porque a corretiva elimina a causa de não conformidade apenas potencial, para que ela não chegue a ocorrer, ao passo que a preventiva elimina a causa de não conformidade já ocorrida, para que não se repita.
+comentario: Errado. As definições estão invertidas. A ação corretiva elimina a causa de não conformidade que já ocorreu, para evitar a repetição; a preventiva elimina a causa de não conformidade potencial, para evitar a ocorrência. É verdade que ambas atuam sobre causas, o que as distingue da correção, que trata o efeito.
+
+=== grb-35
+gab: E
+tema: gr-tratamento
+ref: doutrina Medidas corretivas e preventivas, correção × ação corretiva (ABNT NBR ISO 9000)
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: após um vazamento, o controlador restaurou a base a partir de cópia de segurança e redefiniu as senhas comprometidas, sem investigar por que o acesso indevido fora possível. Assertiva: as providências configuram ação corretiva em sentido técnico, já que, ao restabelecerem a situação anterior, eliminaram a causa da não conformidade e afastaram a possibilidade de recorrência.
+comentario: Errado. Restaurar a base e redefinir senhas são correções: tratam o efeito do incidente. A ação corretiva pressupõe identificar e eliminar a causa, e aqui a causa nem sequer foi investigada, de modo que a falha explorada continua presente e o evento pode se repetir.
+
+=== grb-36
+gab: C
+tema: gr-tratamento
+ref: res1 32, § 2º, I
+trecho: enseja a progressão de atuação da ANPD para que, a seu critério, adote outras medidas preventivas ou atue de modo repressivo
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um agente de tratamento não atendeu a aviso expedido pela Coordenação-Geral de Fiscalização, e esta, em vez de lavrar auto de infração, dirigiu-lhe solicitação de regularização. Assertiva: a opção é legítima, pois o não atendimento de medida preventiva enseja a progressão da atuação da ANPD, mas não a obriga a passar à via repressiva: a seu critério, a Agência pode adotar outra medida preventiva.
+comentario: Certo. Art. 32, § 2º, I, da Resolução CD/ANPD nº 1/2021: o não atendimento de medida preventiva enseja a progressão da atuação para que a ANPD, a seu critério, adote outras medidas preventivas ou atue de modo repressivo. Pelo inciso II, o descumprimento será circunstância agravante se vier a ser instaurado processo sancionador.
+
+=== grb-37
+gab: C
+tema: gr-tratamento
+ref: res1 15, § 4º
+trecho: voltada à interrupção de situações de dano ou risco, à recondução à plena conformidade e à punição dos responsáveis
+armadilha: absoluto
+dif: 3
+enunciado: No Regulamento de Fiscalização da ANPD, a recondução do agente de tratamento à plena conformidade não é finalidade exclusiva das medidas preventivas: também a atividade repressiva, de caráter coercitivo, volta-se a ela, além de buscar a interrupção de situações de dano ou risco e a punição dos responsáveis.
+comentario: Certo. Art. 15, §§ 3º e 4º, da Resolução CD/ANPD nº 1/2021. A atividade preventiva busca, de preferência por solução dialogada, reconduzir o agente à plena conformidade ou evitar ou remediar situações de risco ou dano. A repressiva, coercitiva, volta-se à interrupção do dano ou risco, à recondução à plena conformidade e à punição. O que as separa é o meio e a punição, não o objetivo de conformidade.
+
+=== grb-38
+gab: E
+tema: gr-tratamento
+ref: res1 35
+trecho: cuja complexidade não justifique a elaboração de plano de conformidade
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: a ANPD verificou que a adequação do sistema legado de um hospital exigiria várias etapas ao longo de meses, com resultados intermediários a acompanhar. Assertiva: a medida preventiva indicada é a solicitação de regularização, reservada pelo Regulamento de Fiscalização às situações de maior complexidade, ao passo que o plano de conformidade se destina a irregularidades cuja correção deva ocorrer em prazo determinado e sem maior complexidade.
+comentario: Errado. A relação está invertida. Art. 35 da Resolução CD/ANPD nº 1/2021: a solicitação de regularização e o informe destinam-se a situações em que a regularização deva ocorrer em prazo determinado e cuja complexidade não justifique plano de conformidade. O caso descrito, com etapas e resultados intermediários, é o campo do plano de conformidade (art. 36).
+
+=== grb-39
+gab: C
+tema: gr-tratamento
+ref: res1 31
+trecho: As medidas aplicadas pela Coordenação-Geral de Fiscalização ao longo da atividade preventiva não constituem sanção ao agente regulado
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: antes de qualquer processo sancionador, a ANPD dirigiu solicitação de regularização a uma empresa, que a impugnou sob o argumento de se tratar de medida corretiva, só cabível em conjunto com a advertência. Assertiva: o argumento não procede, pois a solicitação de regularização é medida preventiva, que não constitui sanção e independe de processo sancionador, ao passo que as medidas corretivas do regulamento de dosimetria são as determinadas pela ANPD em conjunto com a sanção de advertência.
+comentario: Certo. A solicitação de regularização é medida preventiva (art. 32, III, da Resolução CD/ANPD nº 1/2021) e não constitui sanção (art. 31). Medidas corretivas, na Resolução CD/ANPD nº 4/2023 (art. 2º, V), são as determinadas para corrigir a infração e reconduzir o infrator à conformidade, aplicadas com a advertência. A empresa confundiu os dois institutos.
+
+=== grb-40
+gab: E
+tema: gr-tratamento
+ref: inmpcgu1 8, XV
+trecho: comunicação do resultado da avaliação dos controles internos da gestão aos responsáveis pela adoção de ações corretivas, incluindo a alta administração
+armadilha: extrapolacao
+dif: 3
+enunciado: Entre os princípios dos controles internos da gestão previstos na IN Conjunta MP/CGU nº 1/2016 está o de que o resultado da avaliação desses controles seja comunicado aos responsáveis por adotar as medidas corretivas, reservando-se à alta administração apenas a ciência das deficiências que não forem sanadas no prazo.
+comentario: Errado. Art. 8º, XV: o resultado da avaliação dos controles internos da gestão é comunicado aos responsáveis pela adoção de ações corretivas, incluindo a alta administração. A norma não condiciona a ciência da alta administração à falta de correção no prazo.
+
+=== grb-41
+gab: C
+tema: gr-tratamento
+ref: inmpcgu1 11, V
+trecho: corrigir tempestivamente as deficiências dos controles internos
+armadilha: interpretacao
+dif: 2
+enunciado: Na IN Conjunta MP/CGU nº 1/2016, o componente monitoramento dos controles internos da gestão cumpre mais que a função de aferição: realizado por revisões específicas ou de modo contínuo, destina-se também a que as deficiências dos controles sejam corrigidas a tempo, de modo que a adoção de medidas corretivas integra a finalidade do próprio monitoramento.
+comentario: Certo. Art. 11, V: o monitoramento é obtido por revisões específicas ou monitoramento contínuo, com o fim de aferir a eficácia, a eficiência e a efetividade dos controles, entre outros atributos, e de corrigir tempestivamente as suas deficiências. Medir sem corrigir não cumpre a finalidade do componente.
+
+=== grb-42
+gab: E
+tema: gr-tratamento
+ref: lgpd 52, § 1º, X
+trecho: a pronta adoção de medidas corretivas
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: logo depois de detectar tratamento irregular de dados de clientes, e antes de qualquer atuação da ANPD, uma empresa adotou medidas corretivas que fizeram cessar a irregularidade. Assertiva: de acordo com a LGPD, a pronta adoção de medidas corretivas exclui a infração, de modo que a ANPD não pode aplicar sanção pelo período em que o tratamento irregular perdurou.
+comentario: Errado. Art. 52, § 1º, X, da LGPD: a pronta adoção de medidas corretivas é parâmetro a considerar na aplicação das sanções. Pesa na escolha e na medida da sanção, mas não apaga a infração já cometida nem impede a ANPD de sancioná-la.
+
+=== grb-43
+gab: E
+tema: gr-tratamento
+ref: res1 36, § 2º
+trecho: Caberá ao agente de tratamento comprovar o atendimento ao resultado esperado, além das medidas adotadas para reversão da situação dentro do prazo estabelecido
+armadilha: sujeito
+dif: 3
+enunciado: Situação hipotética: um controlador executou, no prazo, todas as ações previstas em seu plano de conformidade e apresentou à ANPD os comprovantes de execução, mas não demonstrou que o resultado esperado fora alcançado. Assertiva: o plano deve ser tido por cumprido, pois ao agente de tratamento cabe comprovar a adoção das medidas, e à Coordenação-Geral de Fiscalização, verificar de ofício se o resultado foi atingido.
+comentario: Errado. Art. 36, § 2º, da Resolução CD/ANPD nº 1/2021: cabe ao agente de tratamento comprovar o atendimento ao resultado esperado, além das medidas adotadas para reverter a situação no prazo. O ônus de demonstrar o resultado é do agente; executar as ações sem provar o resultado não cumpre o plano.
+
+=== grb-44
+gab: C
+tema: gr-tratamento
+ref: res1 35, §§ 1º e 2º
+trecho: devendo comprovar a regularização dentro do prazo determinado
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: a ANPD dirigiu informe a uma secretaria estadual de saúde, em razão de infração decorrente do tratamento de dados pessoais de pacientes. Assertiva: embora o informe seja a medida usada quando a infração decorre de tratamento por órgãos públicos, a secretaria também deve comprovar a regularização dentro do prazo determinado, tal como o agente privado que recebe solicitação de regularização.
+comentario: Certo. Art. 35, §§ 1º e 2º, da Resolução CD/ANPD nº 1/2021. O informe é usado quando a infração decorre do tratamento de dados pessoais por órgãos públicos, e tanto ele quanto a solicitação de regularização descrevem a situação e impõem ao agente comprovar a regularização dentro do prazo determinado.
+
+=== grb-45
+gab: C
+tema: gr-tratamento
+ref: lei12846 7, VIII
+trecho: a existência de mecanismos e procedimentos internos de integridade, auditoria e incentivo à denúncia de irregularidades e a aplicação efetiva de códigos de ética e de conduta no âmbito da pessoa jurídica
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: responsabilizada por ato lesivo à administração pública, uma empresa que mantém programa de integridade em funcionamento e já ressarciu o dano pleiteia que nenhuma sanção lhe seja aplicada. Assertiva: o pleito não encontra amparo na Lei nº 12.846/2013, pois a existência de mecanismos internos de integridade é levada em consideração na aplicação das sanções, sem afastá-las, e a reparação do dano é obrigação que subsiste ao lado da sanção.
+comentario: Certo. Art. 7º, VIII, da Lei nº 12.846/2013: os mecanismos e procedimentos internos de integridade são levados em consideração na aplicação das sanções, isto é, influem na dosagem. Pelo art. 6º, § 3º, a aplicação das sanções não exclui a obrigação de reparar integralmente o dano: sanção e reparação são consequências distintas, e uma não substitui a outra.
+
+=== grb-46
+gab: E
+tema: gr-tratamento
+ref: lei12846 7, VIII
+trecho: a aplicação efetiva de códigos de ética e de conduta no âmbito da pessoa jurídica
+armadilha: literal
+dif: 3
+enunciado: Situação hipotética: em processo de responsabilização, uma empresa apresentou código de ética aprovado por sua diretoria, que não foi divulgado aos empregados nem aplicado a caso algum, e pediu que o documento fosse considerado em seu favor como programa de integridade. Assertiva: o pedido deve ser acolhido, pois a Lei nº 12.846/2013 manda levar em consideração a existência de códigos de ética e de conduta na pessoa jurídica, sem indagar de sua aplicação.
+comentario: Errado. Art. 7º, VIII, da Lei nº 12.846/2013: o que se leva em consideração é a aplicação efetiva de códigos de ética e de conduta no âmbito da pessoa jurídica, ao lado da existência de mecanismos internos de integridade, auditoria e incentivo à denúncia. Código que nunca foi divulgado nem aplicado não atende ao critério legal.
+
+=== grb-47
+gab: E
+tema: gr-tratamento
+ref: dec9203 19
+trecho: destinadas à prevenção, à detecção, à punição e à remediação de fraudes e atos de corrupção
+armadilha: rol
+dif: 2
+enunciado: O programa de integridade que os órgãos e as entidades da administração federal direta, autárquica e fundacional devem instituir tem por objetivo promover medidas de prevenção e de detecção de fraudes e atos de corrupção, ao passo que a punição e a remediação dessas irregularidades, por dependerem de processo próprio, não integram o seu objetivo.
+comentario: Errado. Art. 19 do Decreto nº 9.203/2017: o programa de integridade tem o objetivo de promover medidas e ações institucionais destinadas à prevenção, à detecção, à punição e à remediação de fraudes e atos de corrupção. Punição e remediação integram o objetivo do programa.
+
+=== grb-48
+gab: C
+tema: gr-tratamento
+ref: doutrina Remediação de irregularidades, regularização × reparação × sanção (LGPD, arts. 42 e 52)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: ao constatar que compartilhava dados de clientes com parceiros comerciais sem base legal, uma empresa interrompeu o compartilhamento, obteve dos parceiros a eliminação das cópias e indenizou os clientes prejudicados; meses depois, foi multada pela ANPD. Assertiva: a interrupção e a eliminação das cópias regularizam a situação, a indenização repara o dano, e a multa pune a infração, de modo que nenhuma dessas providências se confunde com as demais nem, por si só, torna as outras desnecessárias.
+comentario: Certo. Regularizar é fazer cessar a irregularidade e desfazer seus efeitos; reparar é recompor o dano causado às pessoas; sancionar é punir a infração. São planos distintos: a regularização e a reparação pesam a favor do agente na aplicação da sanção, mas não a excluem, e a sanção não dispensa a reparação.
+
+=== grb-49
+gab: E
+tema: gr-tratamento
+ref: res1 18, V
+trecho: atuar na busca da correção de práticas irregulares e da reparação ou minimização de eventuais danos
+armadilha: fecho
+dif: 3
+enunciado: Na atividade de monitoramento, a Coordenação-Geral de Fiscalização da ANPD levanta informações para planejar e subsidiar a atuação fiscalizatória e analisa a conformidade dos agentes de tratamento, mas buscar a correção de práticas irregulares e a reparação ou minimização de danos, isto é, a remediação das irregularidades, é finalidade estranha a essa atividade, própria da atuação repressiva.
+comentario: Errado. Art. 18 da Resolução CD/ANPD nº 1/2021: o monitoramento tem, entre seus intuitos, planejar e subsidiar a atuação fiscalizatória (I), analisar a conformidade dos agentes (II) e também atuar na busca da correção de práticas irregulares e da reparação ou minimização de eventuais danos (V). A remediação já é objetivo do monitoramento, antes de qualquer atuação repressiva.
+
+=== grb-50
+gab: C
+tema: gr-tratamento
+ref: lgpd 52, I
+trecho: advertência, com indicação de prazo para adoção de medidas corretivas
+armadilha: comparacao
+dif: 3
+enunciado: Na LGPD, a advertência é mais que censura formal ao infrator: vem acompanhada da indicação de prazo para que o infrator adote medidas corretivas, de modo que a correção da irregularidade pode ser exigida do agente tanto pela via sancionatória quanto, sem natureza de sanção, por medida preventiva como a solicitação de regularização.
+comentario: Certo. Art. 52, I, da LGPD: a advertência traz a indicação de prazo para a adoção de medidas corretivas. No Regulamento de Fiscalização (Resolução CD/ANPD nº 1/2021, arts. 31, 32 e 35), a solicitação de regularização também fixa prazo para regularizar, mas é medida preventiva e não constitui sanção.
+
+=== grb-51
+gab: E
+tema: gr-tratamento
+ref: res1 43, §§ 2º e 3º
+trecho: A suspensão do processo terá início após a assinatura do termo de ajustamento de conduta
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: no curso de processo administrativo sancionador instaurado pela Coordenação-Geral de Fiscalização, uma empresa pretende assumir perante a ANPD o compromisso de corrigir as irregularidades apuradas e, com isso, obter a suspensão do processo. Assertiva: o instrumento adequado é o plano de conformidade, medida preventiva cuja assinatura suspende o processo sancionador e cujo cumprimento integral conduz ao seu arquivamento.
+comentario: Errado. Os efeitos descritos são os do termo de ajustamento de conduta (art. 43 da Resolução CD/ANPD nº 1/2021): a proposta vai à deliberação do Conselho Diretor, a suspensão do processo começa após a assinatura do termo e o arquivamento ocorre depois de verificado o cumprimento integral. O plano de conformidade é medida preventiva do processo de fiscalização (arts. 32, IV, e 36) e não tem esses efeitos.
+
+=== grb-52
+gab: C
+tema: gr-tratamento
+ref: res1 36, IV e V
+trecho: critérios de acompanhamento
+trecho: trajetória de alcance dos resultados esperados
+armadilha: rol
+dif: 2
+enunciado: Situação hipotética: o plano de conformidade apresentado por uma operadora de planos de saúde indica o objeto, as ações de reversão da situação e uma data única para a entrega final, sem critérios de acompanhamento nem trajetória de alcance dos resultados esperados. Assertiva: o plano não atende ao conteúdo mínimo fixado no Regulamento de Fiscalização da ANPD, que inclui ambos os elementos, ao lado do objeto, dos prazos e das ações previstas.
+comentario: Certo. Art. 36 da Resolução CD/ANPD nº 1/2021: o plano de conformidade contém, no mínimo, objeto, prazos, ações previstas para reversão da situação identificada, critérios de acompanhamento e trajetória de alcance dos resultados esperados. Sem os dois últimos, não há como acompanhar a evolução das medidas durante a execução.
+
+=== grb-53
+gab: E
+tema: gr-tratamento
+ref: inmpcgu1 20, § 2º, II
+trecho: monitorar o risco ao longo do tempo, de modo a garantir que as respostas adotadas resultem na manutenção do risco em níveis adequados
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: implementadas todas as respostas previstas para o risco de fraude na concessão de diárias, o gestor desse risco em uma autarquia registrou o fato no sistema e encerrou o acompanhamento, por entender cumprida sua atribuição. Assertiva: a conduta atende à IN Conjunta MP/CGU nº 1/2016, pois, implementadas as respostas, o risco não exige novo monitoramento pelo gestor até a revisão seguinte da política de gestão de riscos.
+comentario: Errado. Art. 20, § 2º, II: é responsabilidade do gestor de risco monitorar o risco ao longo do tempo, de modo a garantir que as respostas adotadas resultem na manutenção do risco em níveis adequados. Implementar as respostas não encerra a atribuição; é preciso verificar, de forma continuada, se elas produzem o efeito esperado.
+
+=== grb-54
+gab: E
+tema: gr-tratamento
+ref: inmpcgu1 24, III
+trecho: avaliar a eficácia dos controles internos da gestão implementados pelos órgãos e entidades para mitigar os riscos, bem como outras respostas aos riscos avaliados
+armadilha: rol
+dif: 3
+enunciado: No acompanhamento da gestão de riscos dos órgãos e entidades do Poder Executivo federal, a CGU pode avaliar, além da política de gestão de riscos, a eficácia dos controles internos implementados para mitigar os riscos, mas sua avaliação não alcança as demais respostas aos riscos, como a opção por transferi-los ou aceitá-los, que são decisões privativas do gestor.
+comentario: Errado. Art. 24, III, da IN Conjunta MP/CGU nº 1/2016: a CGU pode avaliar a eficácia dos controles internos da gestão implementados para mitigar os riscos, bem como outras respostas aos riscos avaliados. A decisão sobre a resposta é do órgão, mas a avaliação da CGU a alcança.
+
+=== grb-55
+gab: C
+tema: gr-tratamento
+ref: inmpcgu1 16, VIII
+trecho: buscando assegurar que estes funcionem como previsto e que sejam modificados apropriadamente, de acordo com mudanças nas condições que alterem o nível de exposição a riscos
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: os controles de acesso de um órgão continuam operando exatamente como foram desenhados, mas a migração de seus sistemas para a nuvem alterou o nível de exposição a riscos. Assertiva: para a IN Conjunta MP/CGU nº 1/2016, o monitoramento não se satisfaz com a constatação de que os controles funcionam como previsto: busca assegurar também que sejam modificados apropriadamente diante da mudança, sob pena de perda de efetividade.
+comentario: Certo. Art. 16, VIII: o monitoramento avalia a qualidade da gestão de riscos e dos controles internos da gestão, buscando assegurar que funcionem como previsto e que sejam modificados apropriadamente, de acordo com mudanças nas condições que alterem o nível de exposição a riscos. Controle que opera como desenhado pode ter deixado de responder ao risco atual.
+
+=== grb-56
+gab: E
+tema: gr-tratamento
+ref: doutrina Avaliação da efetividade de controles, desenho e operação (COSO; normas de auditoria)
+armadilha: comparacao
+dif: 3
+enunciado: Na avaliação de controles, o teste de desenho verifica se o controle foi executado de forma consistente ao longo do período, e o teste de efetividade operacional verifica se o controle, tal como concebido, é capaz de mitigar o risco a que se destina; por isso, um controle pode ser aprovado em um teste e reprovado no outro.
+comentario: Errado. As definições estão invertidas. O teste de desenho verifica se o controle, tal como concebido, é capaz de mitigar o risco; o de efetividade operacional, se ele foi executado de forma consistente ao longo do período. A conclusão do item é verdadeira: há controle bem desenhado que não é executado e controle executado com rigor que foi mal desenhado.
+
+=== grb-57
+gab: C
+tema: gr-tratamento
+ref: doutrina Acompanhamento das recomendações de auditoria e avaliação da efetividade (normas de auditoria interna do IIA)
+armadilha: sujeito
+dif: 3
+enunciado: Situação hipotética: a gestão de uma agência decidiu não implementar recomendação da auditoria interna, por considerar o custo do controle superior ao benefício, e formalizou a aceitação do risco. Assertiva: no acompanhamento das recomendações, não cabe à auditoria interna impor a implementação; se entender que o nível de risco aceito é inaceitável para a organização, deve discutir a questão com a alta administração e, persistindo a divergência, levá-la ao órgão de governança.
+comentario: Certo. A decisão sobre a resposta ao risco é da gestão, que pode aceitá-lo. A auditoria interna monitora o andamento das recomendações e, se concluir que a gestão aceitou nível de risco inaceitável para a organização, discute o tema com a alta administração e, não resolvida a questão, comunica o órgão de governança. Ela não substitui a gestão na decisão.
+
+=== grb-58
+gab: E
+tema: gr-tratamento
+ref: doutrina Acompanhamento e avaliação da efetividade no Modelo das Três Linhas (IIA, 2020)
+armadilha: sujeito
+dif: 3
+enunciado: No Modelo das Três Linhas do IIA, tanto as funções de segunda linha, como as de gestão de riscos e de conformidade, quanto a auditoria interna acompanham a efetividade do gerenciamento de riscos, mas só as de segunda linha o fazem com independência em relação à gestão, por não responderem pela operação dos controles.
+comentario: Errado. A independência em relação à gestão é atributo da auditoria interna, que presta avaliação e assessoria independentes e objetivas. As funções de segunda linha apoiam, monitoram e questionam o gerenciamento de riscos, mas integram a gestão e não são independentes dela.
+
+=== grb-59
+gab: C
+tema: gr-tratamento
+ref: doutrina Acompanhamento e avaliação da efetividade das medidas (ABNT NBR ISO 31000:2018, monitoramento e análise crítica)
+armadilha: interpretacao
+dif: 2
+enunciado: O acompanhamento da efetividade das medidas de tratamento deve integrar-se à gestão, em vez de correr à margem dela: segundo a ABNT NBR ISO 31000:2018, convém que os resultados do monitoramento e da análise crítica sejam incorporados às atividades de gestão de desempenho, medição e relato da organização.
+comentario: Certo. A norma recomenda que os resultados do monitoramento e da análise crítica sejam incorporados a todas as atividades de gestão de desempenho, medição e relato da organização. O que se apura sobre as medidas alimenta as decisões de gestão, em vez de ficar em relatório apartado.
+
+=== grb-60
+gab: E
+tema: gr-tratamento
+ref: doutrina Avaliação da efetividade das medidas implementadas (programa de integridade; indicadores)
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: depois de implantar canal de denúncias, uma empresa estatal viu o número de relatos de irregularidades recebidos triplicar no primeiro ano, sem mudança relevante em seu quadro de pessoal ou em suas operações. Assertiva: na avaliação da efetividade do programa de integridade, o aumento deve ser lido como prova de que as irregularidades cresceram na empresa, o que demonstra a ineficácia das medidas preventivas adotadas.
+comentario: Errado. O dado não sustenta a conclusão. Com um canal novo, o aumento de relatos costuma refletir maior capacidade de detecção e maior confiança de quem relata, e não crescimento das irregularidades. A avaliação da efetividade exige outros indicadores, como a proporção de relatos procedentes, o tempo de apuração e a reincidência.
