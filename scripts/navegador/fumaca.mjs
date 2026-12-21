@@ -227,7 +227,9 @@ for (const sub of ['trilha', 'metodo', 'edital', 'raiox', 'cebraspe', 'discursiv
     await p.click('[data-acao="mais"][data-sub="menu"]').catch(() => {});
     await p.click('.menu-mais [data-sub="' + sub + '"]');
     await p.waitForTimeout(100);
-    await p.screenshot({ path: foto('mais-' + sub + '.png'), fullPage: true });
+    // A foto é só registro (a conferência é a largura, abaixo): página muito longa (Cebraspe, glossário) pode passar do
+    // tempo da captura de página inteira, e isso não é falha da tela
+    await p.screenshot({ path: foto('mais-' + sub + '.png'), fullPage: true, timeout: 15000 }).catch(() => {});
     const larg = await larguraSobrando(p);
     if (larg > 0) throw new Error(larg + 'px a mais');
   });
