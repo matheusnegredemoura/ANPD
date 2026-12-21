@@ -4208,6 +4208,18 @@ function roteiroHoje() {
     extra: botaoRecomecar(chaveInt)
   });
 
+  // Cards vencidos (~4 min): prazos, números e literalidade se fixam no card, não na questão. Até o ciclo 8 (12/2026) os
+  // cards só apareciam na aba Cards e num link da noite, e o uso mostrou 4 min de cards em 30 dias com dezenas vencidos
+  const cVenc = cardsVencidos().length, cHoje = d.k || 0;
+  if (cVenc || cHoje) passos.push({
+    titulo: 'Cards vencidos (~' + Math.max(2, Math.round(Math.min(CARDS_DIA, cVenc) * 10 / 60)) + ' min)',
+    feito: !cVenc || cHoje >= CARDS_DIA,
+    go: { acao: 'cards-dia' }, min: Math.max(2, Math.round(Math.min(CARDS_DIA, cVenc) * 10 / 60)),
+    sub: pl(cVenc, 'card vencido', 'cards vencidos'),
+    texto: 'Prazos, números e o texto literal que a questão cobra e não fixa: ' + Math.min(CARDS_DIA, cVenc) + ' dos ' + pl(cVenc, 'card vencido', 'cards vencidos') + ' de hoje, dos mais atrasados para os mais recentes.',
+    botoes: '<button class="btn pequeno primario" data-acao="cards-dia">Revisar ' + Math.min(CARDS_DIA, cVenc) + ' cards</button>'
+  });
+
   // Discursiva: no dia que o plano marca (e nos dias longos, um esboço ou o espelho)
   const discOk = (dd ? discFeita(dd) : false) || (d.t && (d.t.d || 0) >= 300) || discSalvaHoje();
   const tDisc = dd ? temaDisc(dd) : TEMAS_DISC[0], atrDisc = dd ? pendencias().filter((x) => x.disc).length : 0;
@@ -4653,12 +4665,14 @@ function cartaoPadrao(at) {
   if (!p) return '';
   // A leitura que já é o "Estudar agora" do destaque não ganha um segundo botão aqui
   const naFila = !!at && at.id === 'ponto' && at.dados && at.dados.k === p.k;
+  // A dose abre com a leitura deste mesmo artigo: o cartão não oferece a leitura de novo
+  const naDose = !naFila && !!at && at.id === 'dose' && !pausaDe(chaveDose()) && (artigoDaDose() || {}).k === p.k;
   const abertos = [...pontos().values()].filter((x) => x.estado !== 'resolvido').length, total = pontos().size;
   const ler = p.estado === 'ler';
   return '<div class="cartao padrao compacto" data-ponto="' + esc(p.k) + '"><div class="padrao-linha"><span class="rotulo">Padrão detectado</span>' +
     '<p><b>' + esc(p.titulo) + '</b>: ' + esc(resumoPonto(p)) + '. ' + (ler ? (p.desde ? 'Os erros voltaram depois da leitura.' : 'Repetir não está resolvendo: leia antes de refazer.')
       : 'Já lido: refaça; ' + Math.round(PONTO_ACERTO * 100) + '% em ' + PONTO_MIN + ' respostas ou mais resolve.') + (abertos > 1 ? ' <span class="mudo">' + pl(abertos - 1, 'outro ponto espera', 'outros pontos esperam') + '.</span>' : '') + '</p></div>' +
-    '<div class="linha-btns">' + (naFila ? '<span class="pequeno mudo">A leitura é o próximo passo do Estudar agora.</span>' : ler
+    '<div class="linha-btns">' + (naFila ? '<span class="pequeno mudo">A leitura é o próximo passo do Estudar agora.</span>' : naDose ? '<span class="pequeno mudo">A ' + esc(at.titulo.charAt(0).toLowerCase() + at.titulo.slice(1)) + ' começa por este artigo.</span>' : ler
       ? '<button class="btn pequeno" data-acao="ponto-ler" data-k="' + esc(p.k) + '">' + (p.k.startsWith('tm:') ? 'Ler a aula' : 'Ler o artigo') + ' · 2 min</button>'
       : '<button class="btn pequeno" data-acao="ponto-refazer" data-k="' + esc(p.k) + '">' + esc(rotuloPausa('ponto:' + p.k, 'Refazer · ' + pl(p.n, 'item', 'itens'))) + '</button>') +
     (total > 1 ? '<button class="linkish pequeno" data-acao="pontos-folha">Ver os ' + total + ' pontos</button>' : '') + '</div></div>';
@@ -4822,6 +4836,13 @@ function comecarDoseMinima() {
   if (itens.length < DOSE_MIN) errosParaDose(DOSE_MIN - itens.length, new Set(itens.map((q) => q.id)), false).forEach((q) => itens.push(q));
   if (!itens.length) { comecarDose(); return; }
   iniciarSessao({ modo: 'treino', ids: embaralhar(itens).map((q) => q.id), gemeos: true, titulo: 'Dose mínima', dia: k, novo: true });
+}
+// Passo de cards do roteiro: os vencidos, até CARDS_DIA por vez
+const CARDS_DIA = 20;
+function cardsDoDia() {
+  const ids = cardsVencidos().slice(0, CARDS_DIA).map((c) => c.id);
+  if (!ids.length) { avisar('C', 'Nenhum card vencido', 'Os cards de hoje já estão em dia.'); return; }
+  iniciarCards(ids, 'Cards vencidos');
 }
 function cards5min() {
   const ids = cardsVencidos().slice(0, 12).map((c) => c.id);
@@ -8829,6 +8850,7 @@ async function executar(a, alvo) {
     case 'dose-comecar': comecarDose(); break;
     case 'dose-minima': comecarDoseMinima(); break;
     case 'cards-5min': cards5min(); break;
+    case 'cards-dia': cardsDoDia(); break;
     case 'ponto-ler': lerPonto(alvo.dataset.k); break;
     case 'ponto-refazer': refazerPonto(alvo.dataset.k); break;
     case 'pontos-folha': folhaPontos(); break;
