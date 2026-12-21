@@ -74,6 +74,18 @@ function menuMais() {
     '<input class="busca busca-mais" id="busca-mais" type="search" autocomplete="off" placeholder="Filtrar ferramentas" aria-label="Filtrar ferramentas de Mais" value="' + esc(UI.maisFiltro || '') + '">' +
     corpo + (n ? '' : '<p class="mudo">Nenhuma ferramenta com esse nome. <button class="linkish" data-acao="limpar-busca-mais">Limpar o filtro</button></p>');
 }
+// Das telas de diagnóstico e de plano para o estudo (12/2026): cada uma termina (ou, em Progresso e Plano, começa) com o
+// próximo passo da fila do dia e, se for outro, a matéria que mais tira pontos, em um toque. Ler sobre o estudo não
+// substitui estudar
+function cartaoDaquiPara() {
+  const at = proximaAtividade(), mr = maiorRetorno();
+  const outro = mr && !(at && at.acao === 'treinar-disciplina' && at.dados && at.dados.d === mr.d);
+  if (!at && !outro) return '';
+  return '<div class="cartao daqui-para"><span class="rotulo">Daqui para o estudo</span>' +
+    (at ? '<p class="pequeno"><b>' + esc(at.titulo) + '</b> · ~' + at.min + ' min' + (at.sub ? ' · ' + esc(at.sub) : '') + '</p>' : '') +
+    '<div class="linha-btns">' + (at ? '<button class="btn primario" data-acao="' + at.acao + '"' + dadosAttr(at.dados) + '>Estudar agora</button>' : '') +
+    (outro ? '<button class="btn" data-acao="treinar-disciplina" data-d="' + esc(mr.d) + '">' + esc(mr.nome) + ' · 20 itens</button>' : '') + '</div></div>';
+}
 function renderMais() {
   const el = document.getElementById('vista-mais');
   const sub = UI.mais;
@@ -82,14 +94,14 @@ function renderMais() {
   el.classList.toggle('com-folha', sub === 'discursiva' && !!UI.discTema);
   // Toda sub-tela abre com o título grande (auditoria 12/2026): as que não tinham título ganham um aqui
   const titulo = (t) => '<div class="cab-grande cab-sub"><h1>' + t + '</h1></div>';
-  if (sub === 'progresso') html = voltarMais() + titulo('Progresso e prontidão') + renderProgresso();
-  else if (sub === 'plano') html = voltarMais() + titulo('Plano e cronograma') + renderPlano();
+  if (sub === 'progresso') html = voltarMais() + titulo('Progresso e prontidão') + cartaoDaquiPara() + renderProgresso();
+  else if (sub === 'plano') html = voltarMais() + titulo('Plano e cronograma') + cartaoDaquiPara() + renderPlano();
   else if (sub === 'pesquisar') html = voltarMais() + renderPesquisar();
   else if (sub === 'glossario') html = voltarMais() + renderGlossario();
-  else if (sub === 'metodo') html = voltarMais() + renderMetodo();
-  else if (sub === 'edital') html = voltarMais() + renderEditalANPD();
-  else if (sub === 'raiox') html = voltarMais() + renderRaioXANPD();
-  else if (sub === 'cebraspe') html = voltarMais() + renderCebraspe();
+  else if (sub === 'metodo') html = voltarMais() + renderMetodo() + cartaoDaquiPara();
+  else if (sub === 'edital') html = voltarMais() + renderEditalANPD() + cartaoDaquiPara();
+  else if (sub === 'raiox') html = voltarMais() + renderRaioXANPD() + cartaoDaquiPara();
+  else if (sub === 'cebraspe') html = voltarMais() + renderCebraspe() + cartaoDaquiPara();
   else if (sub === 'discursiva') html = (UI.discTema ? '' : voltarMais()) + renderDiscursiva() + (UI.discTema ? '' : htmlEsqueletos());
   else if (sub === 'contestacoes') html = voltarMais() + renderContestacoes();
   else if (sub === 'trilha') html = (UI.subtema ? '' : voltarMais()) + renderTrilhas();

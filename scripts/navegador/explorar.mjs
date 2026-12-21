@@ -50,6 +50,21 @@ await passo('Mais: título grande, quatro grupos, todas as 14 entradas', async (
   conferir('a entrada abre a página', (await p.locator('#vista-mais [data-acao="mais"][data-sub="menu"]').count()) === 1);
 });
 
+// As telas de diagnóstico e de plano levam ao estudo: um cartão "Daqui para o estudo" com o Estudar agora
+await passo('Mais: diagnóstico e plano terminam com uma ação de estudo', async () => {
+  for (const sub of ['progresso', 'plano', 'raiox', 'edital', 'metodo', 'cebraspe']) {
+    await p.click('.aba[data-vista="mais"]');
+    await p.click('[data-acao="mais"][data-sub="menu"]').catch(() => {});
+    await p.click('#vista-mais .menu-mais [data-acao="mais"][data-sub="' + sub + '"]');
+    conferir(sub + ': cartão com a ação de estudo', (await p.locator('#vista-mais .daqui-para .btn').count()) >= 1);
+  }
+  await p.click('#vista-mais .daqui-para .btn.primario');
+  await p.waitForTimeout(400);
+  conferir('o toque começa o estudo', (await p.locator('#sessao:not([hidden]), #folha:not([hidden]), #vista-lei:not([hidden])').count()) >= 1);
+  await p.goto(p.url().split('#')[0]);
+  await p.waitForSelector('.aba');
+});
+
 await passo('Questões: título grande com a contagem do banco', async () => {
   await p.click('.aba[data-vista="questoes"]');
   conferir('título grande', (await p.textContent('#vista-questoes .cab-grande h1')).trim() === 'Questões');
