@@ -24,27 +24,30 @@ export function itensDistintos(filtro, n, usados = new Set()) {
 }
 // itens: { id: [nível, próxima - hoje, acertos, erros, último - hoje, dúvidaAcerto, dúvidaErro, primeiroOk] } (as
 // datas são relativas a hoje); perfilExtra: campos somados ao perfil, com feitos e dias relativos ({ hoje: {...} })
-export async function abrirSemeado(browser, { hora = 7, minuto = 30, itens = {}, perfilExtra = {}, maisDia = false, ui = {}, largura = 400, altura = 860, tema = null, diasAFrente = 0 } = {}) {
+export async function abrirSemeado(browser, { hora = 7, minuto = 30, itens = {}, perfilExtra = {}, maisDia = false, ui = {}, cards = {}, largura = 400, altura = 860, tema = null, diasAFrente = 0 } = {}) {
   const ctx = await browser.newContext({ viewport: { width: largura, height: altura }, colorScheme: tema === 'escuro' ? 'dark' : 'light' });
   const t = new Date();
   t.setDate(t.getDate() + diasAFrente);
   t.setHours(hora, minuto, 0, 0);
   await ctx.clock.install({ time: t });
-  await ctx.addInitScript(({ itens, perfilExtra, maisDia, ui }) => {
+  await ctx.addInitScript(({ itens, perfilExtra, maisDia, ui, cards }) => {
     if (sessionStorage.getItem('semeado')) return;
     sessionStorage.setItem('semeado', '1');
     const agora = new Date(), hoje = Math.round(Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate()) / 86400000);
     const iso = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
     const its = {};
     for (const [id, r] of Object.entries(itens)) its[id] = [r[0], hoje + r[1], r[2], r[3], hoje + r[4], r[5] || 0, r[6] || 0, r[7] == null ? 1 : r[7]];
+    // Cards: [vence em (dias a partir de hoje), etapa, facilidade, repetições, lapsos, visto em (dias)]
+    const cs = {};
+    for (const [id, r] of Object.entries(cards)) cs[id] = [hoje + r[0], r[1], r[2], r[3], r[4] || 0, hoje + r[5]];
     const feitos = {};
     for (const [k, v] of Object.entries(perfilExtra.feitos || {})) feitos[k.replace('{hoje}', iso(hoje))] = v;
     const dias = {};
     for (const [k, v] of Object.entries(perfilExtra.dias || {})) dias[k === 'hoje' ? iso(hoje) : k] = v;
     const perfil = Object.assign({ xp: 0, meta: 30, novosCards: 20, intercaladas: 20, melhorSeq: 0, conq: {}, recordes: { combo: 0, relampago: 0 }, status: {}, lidos: {}, saidos: 0, criado: iso(hoje - 30) }, perfilExtra, { feitos, dias });
-    localStorage.setItem('painel-anpd-v3', JSON.stringify({ perfil, itens: its, cards: {}, simulados: [], pesquisa: {}, disc: {}, t: {} }));
+    localStorage.setItem('painel-anpd-v3', JSON.stringify({ perfil, itens: its, cards: cs, simulados: [], pesquisa: {}, disc: {}, t: {} }));
     localStorage.setItem('painel-anpd-ui', JSON.stringify(Object.assign({ vista: 'hoje', maisDia }, ui)));
-  }, { itens, perfilExtra, maisDia, ui });
+  }, { itens, perfilExtra, maisDia, ui, cards });
   const p = await ctx.newPage();
   p.setDefaultTimeout(8000);
   const erros = [];

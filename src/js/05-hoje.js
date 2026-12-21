@@ -116,7 +116,7 @@ function roteiroHoje() {
   // Questões do tema / pré-teste (~15 min)
   let qTemaFeita = false;
   let qTemaBtns = '';
-  let qTemaTxt = '', qTemaGo = null, qTemaMin = 15;
+  let qTemaTxt = '', qTemaGo = null, qTemaMin = 15, qTemaSub = '';
   if (dia) {
     qTemaFeita = !!S.perfil.feitos[dia.data];
     const nDia = nItensDoDia(dia);
@@ -130,16 +130,21 @@ function roteiroHoje() {
   } else {
     qTemaFeita = !!S.perfil.feitos['r:' + hojeISO()];
     const n = nPreTeste();
-    qTemaTxt = 'Sem sessão programada hoje: ' + n + ' questões para medir o nível nos blocos centrais.';
-    qTemaGo = { acao: 'treino-rapido', dados: { n: String(n), pre: '1' } };
+    // Dia sem sessão do plano (o domingo): quem já tem histórico treina a disciplina que mais tira pontos da nota; o
+    // pré-teste geral fica para quem ainda não tem medida
+    const pr = prontidao(), lw = pr.linhas.filter((l) => l.p != null && l.perde >= 1).sort((a, b) => b.perde - a.perde)[0], pd = lw ? lw.d : null;
+    qTemaTxt = pd ? 'Sem sessão do plano hoje: ' + n + ' questões de ' + nomeFoco(pd) + ', a disciplina que mais tira pontos da sua nota (cerca de ' + Math.round(lw.perde) + ' dos ' + PONTOS_DISC[pd] + ').'
+      : 'Sem sessão programada hoje: ' + n + ' questões para medir o nível nos blocos centrais.';
+    qTemaSub = pd ? nomeFoco(pd) + ' · a que mais tira pontos' : 'Blocos centrais';
+    qTemaGo = { acao: 'treino-rapido', dados: Object.assign({ n: String(n), pre: '1' }, pd ? { d: pd } : {}) };
     qTemaMin = minItens(n);
-    qTemaBtns = '<button class="btn pequeno primario" data-acao="treino-rapido" data-n="' + n + '" data-pre="1">Treino rápido (' + n + ' itens)</button>';
+    qTemaBtns = '<button class="btn pequeno primario" data-acao="treino-rapido" data-n="' + n + '" data-pre="1"' + (pd ? ' data-d="' + esc(pd) + '"' : '') + '>' + (pd ? esc(nomeFoco(pd)) + ' · ' + n + ' itens' : 'Treino rápido (' + n + ' itens)') + '</button>';
   }
   passos.push({
     titulo: 'Questões do tema (~15 min)',
     feito: qTemaFeita,
     // O assunto concreto à vista nos passos fechados (antes, só o "O que é" recolhido dizia de que tema eram as questões)
-    sub: dia ? (dia.modo === 'simulado' ? 'Simulado do dia' : (dia.blocos || []).map(nomeBloco).join(' · ')) : 'Blocos centrais',
+    sub: dia ? (dia.modo === 'simulado' ? 'Simulado do dia' : (dia.blocos || []).map(nomeBloco).join(' · ')) : qTemaSub,
     go: qTemaGo, min: qTemaMin,
     texto: qTemaTxt,
     botoes: qTemaBtns,
@@ -210,9 +215,22 @@ function roteiroHoje() {
     titulo: 'Treino intercalado (~' + Math.round(nInt) + ' min)',
     feito: intFeita,
     go: { acao: 'intercaladas' }, min: minItens(nInt),
+    sub: maiores.join(' · '),
     texto: nInt + ' itens para a sua prática chegar ao peso de cada matéria na prova' + (maiores.length ? ': ' + maiores.join(', ') : '') + (rf ? '; reforço em ' + DI.get(rf.d).nome + ' (' + Math.round(rf.ac * 100) + '% de acerto, a mais baixa entre as matérias pesadas)' : '') + '.',
     botoes: '<button class="btn pequeno' + (qTemaFeita && leiFeita && !intFeita ? ' primario' : '') + '" data-acao="intercaladas">' + esc(rotuloPausa(chaveInt, 'Treinar itens intercalados')) + '</button>',
     extra: botaoRecomecar(chaveInt)
+  });
+
+  // Cards vencidos (~4 min): prazos, números e literalidade se fixam no card, não na questão. Até o ciclo 8 (12/2026) os
+  // cards só apareciam na aba Cards e num link da noite, e o uso mostrou 4 min de cards em 30 dias com dezenas vencidos
+  const cVenc = cardsVencidos().length, cHoje = d.k || 0;
+  if (cVenc || cHoje) passos.push({
+    titulo: 'Cards vencidos (~' + Math.max(2, Math.round(Math.min(CARDS_DIA, cVenc) * 10 / 60)) + ' min)',
+    feito: !cVenc || cHoje >= CARDS_DIA,
+    go: { acao: 'cards-dia' }, min: Math.max(2, Math.round(Math.min(CARDS_DIA, cVenc) * 10 / 60)),
+    sub: pl(cVenc, 'card vencido', 'cards vencidos'),
+    texto: 'Prazos, números e o texto literal que a questão cobra e não fixa: ' + Math.min(CARDS_DIA, cVenc) + ' dos ' + pl(cVenc, 'card vencido', 'cards vencidos') + ' de hoje, dos mais atrasados para os mais recentes.',
+    botoes: '<button class="btn pequeno primario" data-acao="cards-dia">Revisar ' + Math.min(CARDS_DIA, cVenc) + ' cards</button>'
   });
 
   // Discursiva: no dia que o plano marca (e nos dias longos, um esboço ou o espelho)

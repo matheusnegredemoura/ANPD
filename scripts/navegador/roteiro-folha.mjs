@@ -3,7 +3,8 @@
 // bloco "Se tiver mais 15 min" abre questões da disciplina que mais tira pontos (sem inglês, que a pessoa já domina); com a dose e o roteiro feitos, o destaque
 // diz "Dia completo. Descanse." sem oferecer outra tarefa. A saudação segue a hora.
 import { abrirNavegador, placar, sairDaSessao } from './comum.mjs';
-import { abrirSemeado } from './semente.mjs';
+import { abrirSemeado, banco } from './semente.mjs';
+import { montarDados } from '../build.mjs';
 
 const browser = await abrirNavegador();
 const { conferir, passo, fim } = placar();
@@ -91,6 +92,46 @@ await passo('dose e roteiro feitos: "Dia completo. Descanse." sem outra tarefa',
 await passo('à tarde, a saudação muda', async () => {
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 15, perfilExtra: { criado: iso(-1) } });
   conferir('Boa tarde', /^Boa tarde/.test((await hero(p)).trim()));
+  todos.push(...erros);
+  await ctx.close();
+});
+
+// Ciclo 8: cards vencidos entram no roteiro como um passo, com até 20 por sessão
+await passo('cards vencidos viram um passo do roteiro', async () => {
+  const ids = montarDados().cloze.slice(0, 25).map((n) => n.id + '.1');
+  const cards = Object.fromEntries(ids.map((id) => [id, [-1, 3, 250, 2, 0, -4]]));
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 9, cards, perfilExtra: { criado: iso(-1) } });
+  await p.click('.cartao.hero [data-acao="abrir-roteiro-hoje"]');
+  await p.waitForSelector('#folha:not([hidden]) [data-roteiro]');
+  const passoC = p.locator('#folha .roteiro .passo', { hasText: 'Cards vencidos' });
+  conferir('o passo aparece com o total vencido', (await passoC.count()) === 1 && /25 cards vencidos/.test(await passoC.textContent()), (await passoC.count()) ? (await passoC.textContent()).replace(/\s+/g, ' ') : 'sem passo');
+  await passoC.locator('[data-acao="cards-dia"]').click();
+  await p.waitForSelector('#sessao:not([hidden])');
+  const tot = /de (\d+)/.exec(await p.textContent('.sessao-topo .tit'));
+  conferir('a sessão traz 20 cards', tot && Number(tot[1]) === 20, tot && tot[0]);
+  todos.push(...erros);
+  await ctx.close();
+});
+
+// Ciclo 8: no dia sem sessão do plano (domingo), quem já tem medida treina a disciplina que mais tira pontos, não o
+// pré-teste geral
+await passo('domingo sem plano: questões da disciplina que mais tira pontos', async () => {
+  const { Q, disc } = banco();
+  const its = {};
+  Q.filter((q) => !q.al && disc(q) === 'regulacao').slice(0, 30).forEach((q, i) => { its[q.id] = [0, 1, i % 3 ? 0 : 1, i % 3 ? 1 : 0, -1, 0, 0, i % 3 ? 0 : 1]; });
+  const ate = (7 - new Date().getDay()) % 7 || 7;
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 9, itens: its, diasAFrente: ate, perfilExtra: { criado: iso(-1) } });
+  await p.click('.cartao.hero [data-acao="abrir-roteiro-hoje"]');
+  await p.waitForSelector('#folha:not([hidden]) [data-roteiro]');
+  const passoT = p.locator('#folha .roteiro .passo', { hasText: 'Questões do tema' });
+  const t = (await passoT.textContent()).replace(/\s+/g, ' ');
+  const btn = passoT.locator('[data-acao="treino-rapido"]');
+  if (await btn.count()) {
+    conferir('o passo nomeia a disciplina que mais tira pontos', /a que mais tira pontos/.test(t) && (await btn.getAttribute('data-d')) != null, t.slice(0, 200));
+    await btn.click();
+    await p.waitForSelector('#sessao:not([hidden])');
+    conferir('a sessão é da disciplina', /^Treino · /.test((await p.textContent('.sessao-topo .tit b')).trim()), await p.textContent('.sessao-topo .tit b'));
+  } else conferir('domingo sem sessão do plano', false, t.slice(0, 200));
   todos.push(...erros);
   await ctx.close();
 });

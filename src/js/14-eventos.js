@@ -83,7 +83,12 @@ async function executar(a, alvo) {
     case 'equipar': { const it = IR.get(alvo.dataset.item); if (it && rpg().inv[it.id]) { rpg().eq[it.slot] = it.id; Store.salvar('perfil'); renderMais(); } break; }
     case 'iniciar-revisao': iniciarSessao({ modo: 'revisao', n: REV_SESSAO, chave: 'rev' }); break;
     case 'intercaladas': if (retomarPausa('i:' + hojeISO())) break; iniciarSessao({ modo: 'treino', intercalado: true, n: nIntercaladas(), titulo: 'Questões intercaladas', dia: 'i:' + hojeISO() }); break;
-    case 'treino-rapido': iniciarSessao({ modo: 'treino', n: Number(alvo.dataset.n) || 20, blocos: [], filtro: 'mistas', chave: 'rapido', dia: alvo.dataset.pre ? 'r:' + hojeISO() : undefined }); break;
+    case 'treino-rapido': {
+      // Com data-d (o dia sem plano de quem já tem histórico), só os blocos da disciplina, sem os dominados
+      const dd = alvo.dataset.d, bs = dd ? BLOCOS.filter((b) => b.disciplina === dd && !blocoDominado(b.id) && (POR_BLOCO.get(b.id) || []).length).map((b) => b.id) : [];
+      iniciarSessao({ modo: 'treino', n: Number(alvo.dataset.n) || 20, blocos: bs, filtro: 'mistas', titulo: dd && bs.length ? 'Treino · ' + nomeFoco(dd) : undefined, chave: dd ? 'rapido:' + dd : 'rapido', dia: alvo.dataset.pre ? 'r:' + hojeISO() : undefined });
+      break;
+    }
     case 'abrir-modo': UI.modo = alvo.dataset.modo; if (UI.modo === 'simulado') UI.prova = 'prova'; ir('questoes'); break;
     case 'relampago': iniciarSessao({ modo: 'relampago', blocos: (alvo.dataset.blocos || '').split(',').filter(Boolean) }); break;
     case 'set-modo': UI.modo = alvo.dataset.modo; salvarUI(); renderQuestoes(); break;
@@ -183,6 +188,7 @@ async function executar(a, alvo) {
     case 'dose-comecar': comecarDose(); break;
     case 'dose-minima': comecarDoseMinima(); break;
     case 'cards-5min': cards5min(); break;
+    case 'cards-dia': cardsDoDia(); break;
     case 'ponto-ler': lerPonto(alvo.dataset.k); break;
     case 'ponto-refazer': refazerPonto(alvo.dataset.k); break;
     case 'pontos-folha': folhaPontos(); break;
