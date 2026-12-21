@@ -1490,6 +1490,26 @@ details.grupo-q .g-dom span{white-space:nowrap}
 .grupo-mais{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
 .cartao.daqui-para{display:flex;flex-direction:column;gap:8px;border-left:4px solid var(--accent)}
 .cartao.daqui-para p{margin:0}
+/* Ciclo 2 (12/2026): armadilhas do Cebraspe recolhidas e subtemas num cartão só */
+details.arm-anpd{display:block;padding:0 14px;margin-top:8px}
+details.arm-anpd>summary{display:flex;align-items:center;min-height:52px;padding:10px 24px 10px 0;cursor:pointer;list-style:none;position:relative}
+details.arm-anpd>summary::-webkit-details-marker{display:none}
+details.arm-anpd>summary::after{content:"⌄";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--ink-2)}
+details.arm-anpd[open]>summary::after{content:"⌃"}
+details.arm-anpd[open]{padding-bottom:12px}
+details.arm-anpd>p{margin:0 0 6px}
+.subtemas-prog details.det-lista{border-top:1px solid var(--line);padding-top:4px}
+.cards-acoes{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.cards-acoes .btn.primario{align-self:stretch}
+/* Ciclo 3 (12/2026): seções de leitura longa recolhidas no título */
+.cartao.com-doc{padding-top:4px;padding-bottom:4px}
+details.doc>summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 28px 10px 0;cursor:pointer;list-style:none;position:relative}
+details.doc>summary::-webkit-details-marker{display:none}
+details.doc>summary::after{content:"⌄";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--ink-2)}
+details.doc[open]>summary::after{content:"⌃"}
+details.doc>summary>h2,details.doc>summary>.secao-cab{margin:0;flex:1;min-width:0}
+details.doc>summary>.secao-cab{margin-bottom:0}
+details.doc>.doc-corpo{padding-bottom:14px;display:flex;flex-direction:column;gap:10px}
 
 </style>
 
@@ -5707,6 +5727,14 @@ function cartaoBuscaQuestoes() {
 // Uma definição só de domínio (12/2026): em Questões e na Lei seca é o nível de revisão dos itens; nos cards, que medem
 // outra coisa (o intervalo de memória), o número se chama "memorizado"
 const NOTA_DOMINIO = '<p class="pequeno mudo nota-dominio">Domínio: quanto dos itens do bloco você acerta e mantém na revisão espaçada (item novo ou errado conta zero; acertado em várias revisões, até 100%).</p>';
+// Grupo de baralhos: quantos cards você já viu do total (memorizado em 3 semanas fica perto de zero no começo e não diz
+// nada); com algum memorizado, a parte memorizada
+function gDomCards(bs, itensDe) {
+  const cs = bs.flatMap((b) => itensDe(b)), vistos = cs.filter((c) => S.cards[c.id]).length;
+  if (!cs.length) return '';
+  const mem = cs.filter((c) => { const r = S.cards[c.id]; return r && r[1] >= 21; }).length;
+  return barra(vistos / cs.length) + '<span>' + (mem ? mem + ' memorizados' : vistos ? vistos + ' de ' + cs.length + ' vistos' : 'não iniciado') + '</span>';
+}
 function listaBlocos(sel, acao, itensDe, dominioDe, opts) {
   let html = '';
   const cards = !!(opts && opts.chave === 'cGrupos'), recolher = !!(opts && opts.recolher), chaveG = (opts && opts.chave) || 'qGrupos', abertos = new Set(UI[chaveG] || []);
@@ -5733,7 +5761,7 @@ function listaBlocos(sel, acao, itensDe, dominioDe, opts) {
     // Questões (12/2026): cada disciplina é um grupo recolhível com quantos blocos estão marcados e o domínio do grupo
     const domG = domPeso ? domSoma / domPeso : 0;
     html += '<details class="grupo-blocos grupo-q" data-grupos="' + chaveG + '" data-disc="' + esc(disc.id) + '"' + (abertos.has(disc.id) ? ' open' : '') + '><summary><span class="g-txt"><b>' + esc(disc.nome) + '</b><span class="pequeno mudo">' + esc(parteProvaTxt) + ' · ' + (marc ? marc + ' de ' + nB + ' marcados' : cards ? pl(nB, 'baralho', 'baralhos') : pl(nB, 'bloco', 'blocos')) + '</span></span>' +
-      '<span class="g-dom">' + (domG > 0 ? barra(domG) + '<span>' + (cards ? 'memorizado ' : 'domínio ') + (domG < 0.005 ? 'menos de 1' : Math.round(domG * 100)) + '%</span>' : '<span title="Ainda sem respostas">—</span>') + '</span></summary><div class="g-lista">' + parte + '</div></details>';
+      '<span class="g-dom">' + (cards ? gDomCards(bs, itensDe) : domG > 0 ? barra(domG) + '<span>domínio ' + (domG < 0.005 ? 'menos de 1' : Math.round(domG * 100)) + '%</span>' : '<span title="Ainda sem respostas">—</span>') + '</span></summary><div class="g-lista">' + parte + '</div></details>';
   }
   return html;
 }
@@ -5756,12 +5784,16 @@ function renderCards() {
   const novos = cardsNovos(blocos).length;
   const lote = Math.min(S.perfil.novosCards || 20, novos), hoje = diaLog().nc || 0;
   const vistos = TODOS_CARDS.filter((c) => S.cards[c.id]).length;
+  // Cards (ciclo 2, 12/2026): um botão só, que diz o que entra e quanto leva; "Só revisões" vira link; o "como funciona"
+  // desce para depois da ação
+  const nSessao = venc + lote, minSessao = Math.max(1, Math.round((nSessao * 10) / 60));
   let html = '<div class="cab-grande"><span class="olho-cab"><span class="ponto-atmo" aria-hidden="true"></span>' + fmtNum(CARDS.length) + ' cards cloze · ' + fmtNum(NOTAS.length) + ' notas</span><h1>Cards</h1></div>' +
-    '<div class="secao cards-topo"><details class="como-funciona"><summary>Como funcionam os cards</summary><p class="mudo pequeno">Cada card esconde um dado-chave dentro de uma frase com contexto: a norma, o artigo e a regra em volta. Os marcados “Doutrina” cobrem conceitos de gestão, riscos, dados, IA e economia, que não têm lei de referência. O texto literal dos artigos fica na lei seca, no modo Testar. Responda de cabeça, revele e diga como foi: Errei, Difícil, Bom ou Fácil. O intervalo até a próxima revisão cresce a cada acerto, como no Anki.</p></details>';
+    '<div class="secao cards-topo">';
   html += '<div class="contadores"><div class="rev"><b>' + venc + '</b><span>para revisar hoje</span></div><div class="nov"><b>' + novos + '</b><span>novos a estudar</span></div><div><b>' + vistos + '</b><span>já estudados</span></div></div>';
-  html += '<div class="linha-btns"><button class="btn primario" data-acao="cards-iniciar"' + (venc || lote ? '' : ' disabled') + '>Estudar (' + (venc + lote) + ')</button>' +
-    '<button class="btn" data-acao="cards-so-revisao"' + (venc ? '' : ' disabled') + '>Só revisões (' + venc + ')</button></div>';
-  html += '<p class="pequeno mudo">' + (venc + lote ? (venc ? pl(venc, 'revisão vence', 'revisões vencem') + ' hoje' : 'Nada vence hoje') + (lote ? ' e entram até ' + pl(lote, 'card novo', 'cards novos') + ' por sessão' : '') + '.' : 'Nada para hoje: revisões em dia e nenhum card novo nos baralhos marcados.') + (hoje >= (S.perfil.novosCards || 20) ? ' Hoje você já começou ' + hoje + ' novos: cada um volta nos próximos dias, então a fila de revisão cresce junto.' : '') + '</p></div>';
+  html += '<div class="cards-acoes"><button class="btn primario" data-acao="cards-iniciar"' + (nSessao ? '' : ' disabled') + '>' + (nSessao ? (venc ? 'Revisar ' + venc + (lote ? ' + ' + lote + ' novos' : '') : 'Estudar ' + pl(lote, 'card novo', 'cards novos')) + ' · ~' + minSessao + ' min' : 'Nada para hoje') + '</button>' +
+    (venc ? '<button class="linkish pequeno" data-acao="cards-so-revisao">' + (lote ? 'Só ' + (venc === 1 ? 'a revisão' : 'as ' + venc + ' revisões') + ', sem novos' : 'Só revisões (' + venc + ')') + '</button>' : '') + '</div>';
+  html += '<p class="pequeno mudo">' + (nSessao ? (venc ? pl(venc, 'revisão vence', 'revisões vencem') + ' hoje' : 'Nada vence hoje') + (lote ? ' e entram até ' + pl(lote, 'card novo', 'cards novos') + ' por sessão' : '') + '.' : 'Nada para hoje: revisões em dia e nenhum card novo nos baralhos marcados.') + (hoje >= (S.perfil.novosCards || 20) ? ' Hoje você já começou ' + hoje + ' novos: cada um volta nos próximos dias, então a fila de revisão cresce junto.' : '') + '</p>' +
+    '<details class="como-funciona"><summary>Como funcionam os cards</summary><p class="mudo pequeno">Cada card esconde um dado-chave dentro de uma frase com contexto: a norma, o artigo e a regra em volta. Os marcados “Doutrina” cobrem conceitos de gestão, riscos, dados, IA e economia, que não têm lei de referência. O texto literal dos artigos fica na lei seca, no modo Testar. Responda de cabeça, revele e diga como foi: Errei, Difícil, Bom ou Fácil. O intervalo até a próxima revisão cresce a cada acerto, como no Anki. “Memorizado” é a parte dos cards do baralho que já está com intervalo longo (três semanas ou mais).</p></details></div>';
   html += '<div class="secao baralhos"><div class="secao-cab"><h2>Baralhos</h2><span class="mudo pequeno">' + (sel.size ? pl(sel.size, 'marcado', 'marcados') : 'todos entram; marque para escolher') + '</span></div>' +
     listaBlocos(sel, 'toggle-bloco-card', (b) => CARDS_POR_BLOCO.get(b.id) || [], (b) => dominioCardsBloco(b.id), { recolher: true, chave: 'cGrupos' }) + '</div>';
   document.getElementById('vista-cards').innerHTML = html;
@@ -7132,6 +7164,25 @@ function renderMais() {
   else if (sub === 'personagem') html = voltarMais() + titulo('Personagem') + renderPersonagem();
   else html = menuMais();
   el.innerHTML = comNumeros(html);
+  if (DOC_SUBS.has(sub)) recolherSecoes(el, sub);
+}
+// Telas de leitura longa (ciclo 3, 12/2026): Método, Edital, Raio-X e Como o Cebraspe cobra passavam de 10 mil px no
+// celular. Cada seção com título vira um índice: o título à vista, o conteúdo num toque. Ficam abertas as seções que
+// têm campo de digitar (pesos do edital) e o cartão "Daqui para o estudo"; os atalhos do topo abrem a seção antes de
+// rolar até ela. O aberto/fechado dura enquanto o app está aberto
+const DOC_SUBS = new Set(['metodo', 'edital', 'raiox', 'cebraspe']);
+function recolherSecoes(el, sub) {
+  const abertos = (UI.docAbertos ||= {});
+  [...el.querySelectorAll(':scope > .cartao')].forEach((c, i) => {
+    if (c.matches('.daqui-para') || c.querySelector('input, select, textarea, details.doc')) return;
+    const h = c.querySelector(':scope > h2, :scope > .secao-cab');
+    if (!h || !h.textContent.trim()) return;
+    const k = sub + ':' + (c.id || i), d = document.createElement('details'), sm = document.createElement('summary'), corpo = document.createElement('div');
+    d.className = 'doc'; d.dataset.doc = k; d.open = !!abertos[k]; corpo.className = 'doc-corpo';
+    sm.appendChild(h);
+    while (c.firstChild) corpo.appendChild(c.firstChild);
+    d.append(sm, corpo); c.appendChild(d); c.classList.add('com-doc');
+  });
 }
 // Conquistas: as quatro mais recentes à mostra (fecham duas linhas no celular) e os cinco grupos recolhidos, cada um com a contagem
 function cartaoConquistas() {
@@ -7283,15 +7334,19 @@ function renderProgresso() {
   const prat = doms.filter((x) => x.resp).sort((a, b) => a.d - b.d), nprat = doms.filter((x) => !x.resp).sort((a, b) => a.b.prioridade - b.b.prioridade);
   const linhaDom = (x) => '<button class="dom-linha" data-acao="treinar-bloco" data-bloco="' + esc(x.b.id) + '"><span class="nome">' + esc(x.b.nome) + (x.resp ? ' · ' + x.resp + ' respondidas' : '') + '</span>' + barra(x.d) + '<span class="val">' + Math.round(x.d * 100) + '%</span></button>';
   html += '<div class="cartao"><div class="secao-cab"><h2>Domínio por bloco</h2><span class="mudo pequeno">' + pl(prat.length, 'bloco praticado', 'blocos praticados') + '</span></div>' +
-    (prat.length ? '<div class="dominio">' + prat.map(linhaDom).join('') + '</div>' : '<p class="mudo">Nenhum bloco praticado ainda.</p>') +
+    // Os 8 mais fracos à vista (onde treinar); o resto dos praticados a um toque (a lista inteira passava de 3.000 px)
+    (prat.length ? '<div class="dominio">' + prat.slice(0, 8).map(linhaDom).join('') + '</div>' + (prat.length > 8 ? '<details class="det-lista" data-det="prat"' + (UI.det.prat ? ' open' : '') + '><summary>Os outros praticados (' + (prat.length - 8) + ')</summary><div class="dominio">' + prat.slice(8).map(linhaDom).join('') + '</div></details>' : '') : '<p class="mudo">Nenhum bloco praticado ainda.</p>') +
     (nprat.length ? '<details class="det-lista" data-det="nprat"' + (UI.det.nprat ? ' open' : '') + '><summary>Ainda não praticados (' + nprat.length + ')</summary><div class="dominio">' + nprat.map(linhaDom).join('') + '</div></details>' : '') +
     '<p class="pequeno mudo">Do mais fraco ao mais forte; toque num bloco para treinar 20 itens dele. Acerto de primeira vale 80%; o item chega a 100% quando você confirma o acerto na revisão seguinte. Erro zera.</p></div>';
+  // Subtemas das trilhas num cartão só, uma linha recolhível por trilha
+  html += '<div class="cartao subtemas-prog"><div class="secao-cab"><h2>Domínio por subtema</h2><span class="mudo pequeno">' + pl(TRILHAS.length, 'trilha', 'trilhas') + '</span></div>';
   for (const t of TRILHAS) {
     const dom = t.subtemas.filter((st) => estadoSubtema(st.id).status === 'dominado').length;
-    html += '<div class="cartao"><details class="det-lista" data-det="st-' + esc(t.id) + '"' + (UI.det['st-' + t.id] ? ' open' : '') + '><summary><b>Domínio por subtema · ' + esc(t.nome.replace(/ do zero$/, '')) + '</b> <span class="mudo pequeno">' + dom + ' de ' + t.subtemas.length + ' dominados</span></summary><div class="dominio">' +
+    html += '<details class="det-lista" data-det="st-' + esc(t.id) + '"' + (UI.det['st-' + t.id] ? ' open' : '') + '><summary><b>' + esc(t.nome.replace(/ do zero$/, '')) + '</b> <span class="mudo pequeno">' + dom + ' de ' + t.subtemas.length + ' dominados</span></summary><div class="dominio">' +
       t.subtemas.map((st) => { const e = estadoSubtema(st.id); return '<button class="dom-linha" data-acao="subtema" data-st="' + esc(st.id) + '"><span class="nome">' + esc(st.nome) + '</span>' + barra(e.acerto * (e.n ? e.resp / e.n : 0)) + '<span class="val">' + (e.status === 'dominado' ? '✓' : e.resp + '/' + e.n) + '</span></button>'; }).join('') +
-      '</div><p class="pequeno mudo">A barra combina quanto do subtema você já respondeu e quanto acerta hoje. ✓ = dominado.</p></details></div>';
+      '</div><p class="pequeno mudo">A barra combina quanto do subtema você já respondeu e quanto acerta hoje. ✓ = dominado.</p></details>';
   }
+  html += '</div>';
   const porDisc = {};
   for (const q of Q) { const r = rec(q.id); if (!r || r[0] < 0) continue; const dd = (BI.get(q.b) || {}).disciplina; const x = (porDisc[dd] ||= { c: 0, e: 0 }); x.c += r[2]; x.e += r[3]; }
   const discs = Object.entries(porDisc).filter(([, v]) => v.c + v.e >= 3);
@@ -7400,12 +7455,14 @@ function renderPlano() {
     html += '</div>';
   }
   html += '</div><div class="cartao"><h2>Peso por disciplina</h2><div class="tabela-env"><table class="tabela"><thead><tr><th>Disciplina</th><th>Na nota</th><th>Prioridade</th></tr></thead><tbody>' + DISC.slice().sort((a, b) => (PONTOS_DISC[b.id] || 0) - (PONTOS_DISC[a.id] || 0)).map((d) => '<tr><td>' + esc(d.nome) + '</td><td class="num">' + (PONTOS_DISC[d.id] ? (Math.round((PONTOS_DISC[d.id] / PONTOS_PROVA) * 1000) / 10).toLocaleString('pt-BR') + '%' : '—') + '</td><td style="text-align:right"><span class="selo' + (d.peso === 'MÁXIMO' ? ' p1' : d.peso === 'ALTO' ? ' p2' : '') + '">' + esc(d.peso) + '</span></td></tr>').join('') + '</tbody></table></div><p class="pequeno mudo">Na nota: quanto a disciplina vale numa prova de ' + PONTOS_PROVA + ' pontos, em que cada item básico vale ' + PESO_BASICA + ' e cada específico vale ' + PESO_ESPECIFICA + (S.perfil.edital ? ' (edital informado em Ajustes).' : ' (projeção da Anatel 2024 até sair o edital).') + ' Prioridade: ordem de estudo do guia do cargo. Português e inglês entram um pouco todo dia, nas questões intercaladas.</p></div>';
-  html += '<div class="cartao"><div class="secao-cab"><h2>Status dos blocos</h2><span class="mudo pequeno">Toque no status para mudar</span></div><div class="tabela-env"><table class="tabela"><thead><tr><th>Bloco</th><th>Domínio</th><th>Status</th></tr></thead><tbody>';
+  // Status dos blocos recolhido (12/2026): são todos os blocos do banco, quase 8.000 px no celular; o resumo diz o placar
+  const nConc = BLOCOS.filter((b) => S.perfil.status[b.id] === 'concluido').length, nAnd = BLOCOS.filter((b) => S.perfil.status[b.id] === 'andamento').length;
+  html += '<div class="cartao"><details class="det-lista" data-det="status-blocos"' + (UI.det['status-blocos'] ? ' open' : '') + '><summary><b>Status dos blocos</b> <span class="mudo pequeno">' + nConc + ' concluídos · ' + nAnd + ' em andamento · ' + BLOCOS.length + ' no total</span></summary><p class="pequeno mudo">Toque no status para mudar.</p><div class="tabela-env"><table class="tabela"><thead><tr><th>Bloco</th><th>Domínio</th><th>Status</th></tr></thead><tbody>';
   BLOCOS.slice().sort((a, b) => a.prioridade - b.prioridade).forEach((b) => {
     const st = S.perfil.status[b.id] || 'nao', dmn = dominioBloco(b.id);
     html += '<tr><td>' + esc(b.nome) + '<br><span class="pequeno mudo">' + esc(b.dispositivos) + '</span></td><td class="num">' + (dmn === null ? '—' : Math.round(dmn * 100) + '%') + '</td><td><button class="selo status-btn' + (st === 'concluido' ? ' ok' : st === 'andamento' ? ' p2' : '') + '" data-acao="status" data-bloco="' + b.id + '">' + STATUS_ROT[st] + '</button></td></tr>';
   });
-  html += '</tbody></table></div></div>';
+  html += '</tbody></table></div></details></div>';
   html += '<div class="cartao"><h2>Textos que faltam</h2><p class="mudo">A lei seca já tem ' + Object.keys(LEIS).length + ' normas. Cada documento novo enviado ao Claude vira questões e cards conferidos contra a letra da norma ou contra o gabarito oficial.</p><ul>' + (D.faltam || []).map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul></div>';
   return html;
 }
@@ -8201,8 +8258,9 @@ function renderCebraspe() {
       (nReais ? '<div class="linha-btns"><button class="btn" data-acao="reais-disc" data-d="' + esc(d.id) + '">Treinar ' + pl(nReais, 'item real', 'itens reais') + '</button></div>' : '<p class="pequeno mudo">Sem item real desta matéria no banco ainda.</p>') + '</div>';
   }
   if (D.armadilhasANPD && D.armadilhasANPD.length) html += '<div class="cartao cb-disc" id="cb-armadilhas-anpd"><h2>As ' + D.armadilhasANPD.length + ' armadilhas que mais derrubam na ANPD</h2>' +
-    D.armadilhasANPD.map((a) => '<div class="gloss-item"><b>' + esc(a.titulo) + '</b><p class="pequeno"><span class="selo p1">Errado</span> ' + esc(a.errado) + '</p><p class="pequeno"><span class="selo ok">Certo</span> ' + esc(a.certo) + '</p>' +
-      '<div class="linha-btns"><button class="btn pequeno" data-acao="treinar-bloco" data-bloco="' + esc(a.bloco) + '">Treinar bloco</button></div></div>').join('') + '</div>';
+    // Cada armadilha recolhida no título (as 27 abertas passavam de 9.000 px); abrir mostra o errado, o certo e o treino
+    D.armadilhasANPD.map((a) => '<details class="gloss-item arm-anpd"><summary><b>' + esc(a.titulo) + '</b></summary><p class="pequeno"><span class="selo p1">Errado</span> ' + esc(a.errado) + '</p><p class="pequeno"><span class="selo ok">Certo</span> ' + esc(a.certo) + '</p>' +
+      '<div class="linha-btns"><button class="btn pequeno" data-acao="treinar-bloco" data-bloco="' + esc(a.bloco) + '">Treinar bloco</button></div></details>').join('') + '</div>';
   const ds = cb.discursiva;
   html += '<div class="cartao cb-disc" id="cb-discursiva"><h2>Discursiva</h2><ul class="lista-cb">' + ds.formato.map(li).join('') + '</ul>' +
     '<h3>O que caiu e como foi pontuado</h3><ul class="lista-cb">' + ds.caiu.map(li).join('') + '</ul>' +
@@ -8468,6 +8526,10 @@ function fichasTabelas(raiz) {
     t.dataset.fichas = '1';
     const cab = [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim());
     if (cab.length < 3 || t.matches('.ed-tabela')) continue;
+    // Tabela de números curtos (mistura, tempo da semana, peso, status): cabe na largura do celular e se lê melhor como
+    // tabela; virar cartões só a esticava (a de mistura passava de 2.000 px). Só as de texto longo viram cartões
+    const curtas = [...t.querySelectorAll('tbody tr')].every((tr) => [...tr.children].slice(1).every((c) => c.textContent.trim().length <= 16));
+    if (cab.length <= 5 && curtas) continue;
     t.classList.add('fichas');
     for (const tr of t.querySelectorAll('tbody tr')) [...tr.children].forEach((c, i) => { if (cab[i] && !c.dataset.c) c.dataset.c = cab[i]; });
   }
@@ -8512,6 +8574,7 @@ function abrirArtigo(art, fila) {
 // Grupos de blocos de Questões e de baralhos de Cards: o aberto/fechado fica guardado neste aparelho, para sobreviver ao redesenho da lista
 document.addEventListener('toggle', (ev) => {
   const g = ev.target;
+  if (g && g.matches && g.matches('details.doc')) { (UI.docAbertos ||= {})[g.dataset.doc] = g.open; return; }
   if (!g || !g.matches || !g.matches('details[data-grupos]')) return;
   // Capítulos da lei seca: por norma, e a primeira mexida grava o estado de todos (o padrão vem dos capítulos com erro)
   if (g.dataset.grupos === 'lCaps') {
@@ -8847,7 +8910,7 @@ async function executar(a, alvo) {
       folhaContestar(rec.q);
       break;
     }
-    case 'rolar': { const el = document.getElementById(alvo.dataset.alvo); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); break; }
+    case 'rolar': { const el = document.getElementById(alvo.dataset.alvo); if (el) { const d = el.querySelector(':scope > details.doc'); if (d) d.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } break; }
     case 'reais': {
       const ids = REAIS.map((q) => q.id);
       iniciarSessao({ modo: alvo.dataset.modo, ids: alvo.dataset.modo === 'simulado' ? ids.sort((a, b) => ordemProva(QI.get(a)) - ordemProva(QI.get(b))) : embaralhar(ids), titulo: alvo.dataset.modo === 'simulado' ? 'Itens reais como prova' : 'Itens reais de prova', chave: 'reais-' + alvo.dataset.modo });
