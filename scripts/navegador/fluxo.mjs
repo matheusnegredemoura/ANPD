@@ -103,7 +103,7 @@ await passo('tudo feito: dia completo, sem botão de estudar', async () => {
   const { ctx, p } = await abrirSemeado(browser, { hora: 10, perfilExtra: { criado: iso(-1), feitos: { 'dose:{hoje}': 1, '{hoje}': 1, 'r:{hoje}': 1, 'aula:{hoje}': 1, 't:{hoje}': 1, 'i:{hoje}': 1 }, dias: { hoje: hojeDia } } });
   const d = await destaque(p);
   const faltam = await p.evaluate(() => document.querySelector('.ver-roteiro')?.textContent || '');
-  const m = /\((\d+)\/(\d+)\)/.exec(faltam);
+  const m = /(\d+) de (\d+)/.exec(faltam);
   if (m && m[1] === m[2]) {
     conferir('Dia completo. Descanse.', /Dia completo\. Descanse\./.test(d) && (await p.locator('#vista-hoje .cartao.hero .estudar').count()) === 0, d);
   } else {

@@ -696,7 +696,7 @@ details.det-lista[open]>summary{margin-bottom:10px}
 /* Atalhos de teclado só fazem sentido com teclado */
 .grade-modos>.modo:last-child:nth-child(odd){grid-column:1 / -1}
 /* Diversão com o estudo: resultado da sessão, linhas extras da resposta e botão de som */
-.cartao.ganhos{border-color:var(--gold);display:flex;flex-direction:column;gap:10px}
+.cartao.ganhos{display:flex;flex-direction:column;gap:10px}
 .ganho-dom{display:flex;flex-direction:column;gap:5px}
 .gd-cab{display:flex;justify-content:space-between;gap:10px;font-size:.92rem}
 .gd-cab>span:first-child{min-width:0}
@@ -1383,3 +1383,11 @@ details.grupo-q .g-dom span{white-space:nowrap}
   #vista-questoes>.busca-q{max-width:720px}
 }
 .campo .secao-cab>.rot{font-weight:700;font-size:.9rem}
+
+/* ===== Página 3 · Sessão de questões ===== */
+/* No celular, texto justificado abre buracos entre as palavras: alinhado à esquerda, sem hifenizar */
+@media (max-width:699px){
+  :is(.enunciado,.comando,.apoio,.explica,.citacao q,.texto-lei p,.texto-aula p,.prosa p,.prosa li,.cartao.aula p,.cartao.carta li,.cb-disc p,.lista-cb li,.lista-chave li,.gloss-item p,.inferencia){text-align:left;hyphens:manual;-webkit-hyphens:manual}
+}
+/* Toque: chips com alvo de 44 px (causa do erro, filtros, presets) */
+@media (pointer:coarse){.chip{min-height:44px}}

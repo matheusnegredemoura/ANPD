@@ -533,7 +533,7 @@ function renderResultado() {
   }
   html += cartaoBatalha();
   const soMe = ids.length && ids.every((id) => QI.get(id).al);
-  html += '<div class="cartao destaque"><span class="rotulo">' + (soMe ? 'Acertos (na múltipla escolha, o erro não desconta)' : 'Nota líquida Cebraspe (certas − erradas)') + '</span><div class="nota-final"><span class="grande">' + liq + '</span><span class="mudo">de ' + n + ' possíveis · ' + (n ? Math.round((liq / n) * 100) : 0) + '%</span></div>' +
+  html += '<div class="cartao destaque"><span class="rotulo">' + (soMe ? 'Acertos (na múltipla escolha, o erro não desconta)' : 'Nota no critério Cebraspe: cada erro anula um acerto') + '</span><div class="nota-final"><span class="grande">' + liq + '</span><span class="mudo">de ' + n + ' possíveis · ' + (n ? Math.round((liq / n) * 100) : 0) + '%</span></div>' +
     '<div class="placar"><div class="C"><b>' + c + '</b><span>certas</span></div><div class="E"><b>' + e + '</b><span>erradas</span></div><div><b>' + b + '</b><span>em branco</span></div><div class="L"><b>+' + sessao.xp + '</b><span>XP</span></div></div>';
   // Régua de eliminação (a do edital informado ou, como projeção, a da Anatel 2024): só faz sentido na prova inteira
   if (sessao.modo === 'simulado' && sessao.prova && ids.length >= TOTAL_PROVA) {
@@ -566,7 +566,23 @@ function renderResultado() {
   if (sessao.ineditos && sessao.ineditos.n >= 5) html += '<p class="pequeno">Nos ' + sessao.ineditos.n + ' itens que você via pela primeira vez, acerto de <b>' + pct(sessao.ineditos.c, sessao.ineditos.n) + '%</b>. É a medida mais fiel do seu nível: item repetido se reconhece.</p>';
   if (sessao.comboMax >= 3) html += '<p class="mudo">Maior sequência de acertos: ' + sessao.comboMax + '.</p>';
   html += '</div>';
+  let proximoAcaoBtn = '';
+  if (sessao.st && sessao.tipoSubtema === 'pre') {
+    // Subtema sem artigo de lei (matéria doutrinária): o passo seguinte é a aula
+    proximoAcaoBtn = artsDoSubtema(SUBTEMAS.get(sessao.st) || {}).length
+      ? '<button class="btn primario" data-acao="st-lei" data-st="' + esc(sessao.st) + '">Próximo: ler a lei do subtema</button>'
+      : '<button class="btn primario" data-acao="st-aula" data-st="' + esc(sessao.st) + '">Próximo: a aula do subtema</button>';
+  } else if (sessao.st && sessao.tipoSubtema === 'pratica') {
+    proximoAcaoBtn = '<button class="btn primario" data-acao="subtema" data-st="' + esc(sessao.st) + '">Voltar ao subtema</button>';
+  }
+  const refazer = idsParaRefazer().length ? '<button class="btn" data-acao="refazer-erros">Refazer ' + pl(idsParaRefazer().length, 'erro ou branco', 'erros e brancos') + '</button>' : '';
+  // Fluxo guiado (12/2026): no fim, "Seguir" para a próxima da fila do dia, direto; "Parar por hoje" ao lado. A trilha
+  // aberta pelo Mais (pré-teste e prática do subtema) mantém o próximo passo dela
+  const acoesFim = proximoAcaoBtn ? '<div class="linha-btns">' + proximoAcaoBtn + refazer + '<button class="btn" data-acao="fechar-sessao">Concluir</button></div>'
+    : fimDeEtapa(null, '<button class="btn" data-acao="fechar-sessao">Parar por hoje</button>', refazer);
+  // A próxima ação fica logo abaixo da nota e do que a sessão rendeu, antes dos detalhes (onde errou, revisar itens)
   html += cartaoGanhos();
+  html += acoesFim;
   if (sessao.modo === 'simulado' && Object.keys(porDisc).length > 1) {
     html += '<div class="cartao"><h2>Por disciplina</h2><div class="tabela-env"><table class="tabela"><thead><tr><th>Disciplina</th><th>C</th><th>E</th><th>B</th><th>Líquida</th><th>Pontos</th></tr></thead><tbody>' +
       Object.entries(porDisc).sort((a, b) => b[1].ptMax - a[1].ptMax).map(([dd, v]) => { const t = v.c + v.e + v.b; return '<tr><td>' + esc((DI.get(dd) || { nome: dd }).nome) + '</td><td class="num">' + v.c + '</td><td class="num">' + v.e + '</td><td class="num">' + v.b + '</td><td class="num">' + (v.c - v.e + v.eMc) + ' (' + pct(v.c - v.e + v.eMc, t) + '%)</td><td class="num">' + v.pt + ' de ' + v.ptMax + '</td></tr>'; }).join('') + '</tbody></table></div>' +
@@ -584,20 +600,7 @@ function renderResultado() {
   html += cartaoArmadilhasSessao(ids);
   html += '<div class="secao"><div class="secao-cab"><h2>Revisar itens</h2><span class="mudo pequeno">Erros e brancos primeiro</span></div><div class="lista-rev">' +
     ordenada.map((x) => '<button data-acao="revisar-item" data-q="' + esc(x.q.id) + '" data-r="' + esc(sessao.resp[x.q.id] || BRANCO) + '"><span class="marca-res ' + x.cls + '">' + ({ C: '✓', E: '✗', B: '–' }[x.cls]) + '</span><span class="txt">' + esc(x.q.e) + '</span></button>').join('') + '</div></div>';
-  let proximoAcaoBtn = '';
-  if (sessao.st && sessao.tipoSubtema === 'pre') {
-    // Subtema sem artigo de lei (matéria doutrinária): o passo seguinte é a aula
-    proximoAcaoBtn = artsDoSubtema(SUBTEMAS.get(sessao.st) || {}).length
-      ? '<button class="btn primario" data-acao="st-lei" data-st="' + esc(sessao.st) + '">2. Ler Lei Seca do Subtema ›</button>'
-      : '<button class="btn primario" data-acao="st-aula" data-st="' + esc(sessao.st) + '">2. Abrir a aula do subtema ›</button>';
-  } else if (sessao.st && sessao.tipoSubtema === 'pratica') {
-    proximoAcaoBtn = '<button class="btn primario" data-acao="subtema" data-st="' + esc(sessao.st) + '">Voltar ao Subtema ›</button>';
-  }
-  const refazer = idsParaRefazer().length ? '<button class="btn" data-acao="refazer-erros">Refazer ' + pl(idsParaRefazer().length, 'erro ou branco', 'erros e brancos') + '</button>' : '';
-  // Fluxo guiado (12/2026): no fim, "Seguir" para a próxima da fila do dia, direto; "Parar por hoje" ao lado. A trilha
-  // aberta pelo Mais (pré-teste e prática do subtema) mantém o próximo passo dela
-  if (proximoAcaoBtn) html += '<div class="linha-btns">' + proximoAcaoBtn + refazer + '<button class="btn" data-acao="fechar-sessao">Concluir</button></div>';
-  else html += fimDeEtapa(null, '<button class="btn" data-acao="fechar-sessao">Parar por hoje</button>', refazer);
+
   return html;
 }
 
