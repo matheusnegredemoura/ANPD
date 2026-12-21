@@ -120,6 +120,21 @@ const emOrdem = (v) => v === 'lei' || (v === 'mais' && UI.mais === 'glossario');
 for (const v of VISTAS) { const el = document.getElementById('vista-' + v); if (el) new MutationObserver(() => alvenaria(v)).observe(el, { childList: true }); }
 let alvenariaTimer = null;
 window.addEventListener('resize', () => { clearTimeout(alvenariaTimer); alvenariaTimer = setTimeout(() => alvenaria(UI.vista), 150); });
+// Tabelas largas em fichas no celular (12/2026): cada célula leva o rótulo da coluna (data-c), e abaixo de 600 px o CSS
+// mostra cada linha como um cartão, com a primeira célula como título e os rótulos como legenda. No monitor, a tabela
+// continua. Vale para toda tabela .tabela de três colunas ou mais, menos a de digitar o edital (campos curtos, já cabe)
+function fichasTabelas(raiz) {
+  for (const t of raiz.querySelectorAll('table.tabela:not([data-fichas])')) {
+    t.dataset.fichas = '1';
+    const cab = [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+    if (cab.length < 3 || t.matches('.ed-tabela')) continue;
+    t.classList.add('fichas');
+    for (const tr of t.querySelectorAll('tbody tr')) [...tr.children].forEach((c, i) => { if (cab[i] && !c.dataset.c) c.dataset.c = cab[i]; });
+  }
+}
+let fichasPendente = false;
+new MutationObserver(() => { if (fichasPendente) return; fichasPendente = true; requestAnimationFrame(() => { fichasPendente = false; fichasTabelas(document); }); }).observe(document.body, { childList: true, subtree: true });
+fichasTabelas(document);
 // Página do subtema já na parte pedida: na lei, abre o primeiro artigo ainda não lido; na aula do dia, dá baixa no passo
 function abrirSubtemaEm(id, parte) {
   if (!SUBTEMAS.get(id)) return;

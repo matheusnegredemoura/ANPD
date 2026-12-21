@@ -1417,3 +1417,16 @@ details.grupo-q .g-dom span{white-space:nowrap}
 /* ===== Página 8 · Folhas e avisos ===== */
 /* Na folha do padrão, o título já diz o artigo: o cabeçalho do artigo fica só com a estrutura (capítulo, seção) */
 .folha-ponto .art-inline-cab>b{display:none}
+
+/* ===== Tabelas largas em fichas no celular (fichasTabelas, em 13-backup.js) ===== */
+@media (max-width:599px){
+  .tabela.fichas thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tabela.fichas,.tabela.fichas tbody,.tabela.fichas tr,.tabela.fichas td,.tabela.fichas tbody th{display:block;width:auto}
+  .tabela.fichas tr{border:1px solid var(--line);border-radius:var(--r-md);padding:10px 14px;margin-bottom:8px;background:var(--surface)}
+  .tabela.fichas td,.tabela.fichas tbody th{border:0;padding:3px 0;text-align:left}
+  .tabela.fichas td.num{text-align:left}
+  .tabela.fichas tr>:first-child{font-weight:700;font-size:.95rem;padding-bottom:4px}
+  .tabela.fichas tr>:not(:first-child)[data-c]::before{content:attr(data-c);display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-top:4px}
+  .tabela-env:has(.tabela.fichas){overflow:visible}
+}
+
