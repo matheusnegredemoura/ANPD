@@ -20,7 +20,7 @@ function blocoForaDoFoco(b) { return blocoDominado(b) || foraDoEdital(b); }
 // seguem no banco.
 const RE_METODOLOGIA = /estat|probab|amostr|econometr|regress|correla|hip[óo]tese|infer|avalia|impacto|custo-(?:benef|efetiv)|vi[ée]s|distribui|limite central|poder do teste|indicador|causal|valor presente/i;
 const RE_FALHAS_MERCADO = /falhas? de (?:mercado|governo)|externalidade|bens? (?:p[úu]blico|comu|de clube)|recursos comuns|assimetria|sele[çc][ãa]o adversa|(?:risco|perigo) moral|barreiras? de entrada|captura|agente-principal|teoria da ag[êe]ncia|pigou|coase|monop[óo]lio natural|regula[çc][ãa]o econ[ôo]mica/i;
-function metodologiaEco(q) { return q.tm === 'ec-estatistica' || q.tm === 'ec-avaliacao' || RE_METODOLOGIA.test(q.r || ''); }
+function metodologiaEco(q) { return q.tm === 'ec-estatistica' || q.tm === 'ec-avaliacao' || /^mp-/.test(q.tm || '') || RE_METODOLOGIA.test(q.r || ''); }
 function itemNoEdital(q) {
   if (foraDoEdital(q.b)) return false;
   if (q.b === 'economia') return metodologiaEco(q) || q.tm === 'rg-por-que' || RE_FALHAS_MERCADO.test(q.r || '');

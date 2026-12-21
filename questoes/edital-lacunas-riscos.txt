@@ -1,0 +1,237 @@
+bloco: riscos
+// Itens do edital com pouco ou nenhum material em Gestão de Riscos e em Metodologia (riscos emergentes e comunicação
+// de riscos): plano de tratamento de riscos (ABNT NBR ISO 31000:2018, seção de tratamento), risco inerente e
+// residual, apetite e tolerância (IN Conjunta MP/CGU 1/2016, conferida com fontes/in-mpcgu1.txt), riscos
+// individuais, coletivos e sistêmicos, riscos emergentes e comunicação e consulta. Itens escritos para o banco.
+
+=== edr-01
+gab: C
+tema: sg-riscos
+ref: doutrina Gestão de riscos (ISO 31000, plano de tratamento)
+armadilha: conceito
+dif: 2
+enunciado: Segundo a ABNT NBR ISO 31000, o propósito dos planos de tratamento de riscos é especificar como as opções de tratamento escolhidas serão implementadas, de modo que os envolvidos compreendam os arranjos e o progresso possa ser monitorado.
+comentario: Certo. Escolhida a opção de tratamento, o plano diz como ela será posta em prática, por quem e em que ordem, o que permite acompanhar a execução.
+
+=== edr-02
+gab: E
+tema: sg-riscos
+ref: doutrina Gestão de riscos (ISO 31000, plano de tratamento)
+armadilha: rol
+dif: 3
+enunciado: Para a ABNT NBR ISO 31000, o plano de tratamento de riscos deve indicar as ações propostas e os responsáveis por aprová-las e implementá-las, mas não precisa prever os recursos necessários nem o cronograma das ações, definidos depois, na fase de monitoramento.
+comentario: Errado. A norma inclui no plano os recursos requeridos (inclusive para contingências) e quando se espera que as ações sejam iniciadas e concluídas, ao lado da justificativa das opções, das medidas de desempenho, das restrições e do reporte e monitoramento requeridos.
+
+=== edr-03
+gab: C
+tema: sg-riscos
+ref: doutrina Gestão de riscos (ISO 31000, plano de tratamento)
+armadilha: conceito
+dif: 2
+enunciado: Conforme a ABNT NBR ISO 31000, os planos de tratamento de riscos devem ser integrados aos planos e processos de gestão da organização, em consulta com as partes interessadas apropriadas.
+comentario: Certo. O tratamento não é um projeto paralelo: entra no planejamento e nos processos que a organização já usa para gerir suas atividades.
+
+=== edr-04
+gab: E
+tema: sg-riscos
+ref: doutrina Gestão de riscos (ISO 31000, plano de tratamento)
+armadilha: absoluto
+dif: 2
+enunciado: Executado o plano de tratamento de riscos, o risco residual deixa de exigir atenção da organização, uma vez que, segundo a ABNT NBR ISO 31000, o tratamento elimina o risco que motivou a ação.
+comentario: Errado. O tratamento modifica o risco, mas raramente o elimina; o risco residual deve ser documentado e submetido a monitoramento, análise crítica e, se for o caso, a tratamento adicional.
+
+=== edr-05
+gab: C
+tema: sg-riscos
+ref: doutrina Gestão de riscos (ISO 31000, plano de tratamento)
+armadilha: conceito
+dif: 3
+enunciado: Na ABNT NBR ISO 31000, a seleção das opções que comporão o plano de tratamento envolve equilibrar os benefícios potenciais em relação aos objetivos com os custos, o esforço ou as desvantagens da implementação, considerando também que o próprio tratamento pode introduzir novos riscos.
+comentario: Certo. A norma pede atenção aos riscos que o tratamento pode criar ou modificar, que também precisam ser geridos, e às obrigações e compromissos da organização na escolha das opções.
+
+=== edr-06
+gab: E
+tema: sg-riscos
+ref: doutrina Gestão de riscos (ISO 31000, plano de tratamento)
+armadilha: conceito
+dif: 2
+enunciado: Situação hipotética: uma agência elaborou plano de tratamento para o risco de vazamento de dados em seu sistema de protocolo, com ações, responsáveis e prazos, mas sem indicar por que escolheu reduzir a probabilidade em vez de compartilhar o risco. Assertiva: segundo a ABNT NBR ISO 31000, o plano está completo, pois a justificativa da opção escolhida não integra o plano de tratamento.
+comentario: Errado. A justificativa para a seleção das opções de tratamento, incluindo os benefícios esperados, é uma das informações que o plano deve conter.
+
+=== edr-07
+gab: C
+tema: sg-riscos
+ref: inmpcgu1 16
+trecho: bem como a preparação prévia de planos de contingência e resposta à materialização dos riscos
+armadilha: conceito
+dif: 2
+enunciado: Na IN Conjunta MP/CGU 1/2016, as atividades de controles internos da gestão abrangem controles preventivos e detectivos e a preparação antecipada de um plano de resposta para o caso de o risco se concretizar.
+comentario: Certo. Art. 16, VI: as atividades de controle mitigam os riscos que a organização optou por tratar e incluem planos de contingência e de resposta à materialização dos riscos, preparados antes do evento.
+
+=== edr-08
+gab: E
+tema: sg-riscos
+ref: inmpcgu1 20
+trecho: monitorar o risco ao longo do tempo, de modo a garantir que as respostas adotadas resultem na manutenção do risco em níveis adequados
+armadilha: sujeito
+dif: 3
+enunciado: Pela IN Conjunta MP/CGU 1/2016, acompanhar ao longo do tempo se as respostas previstas no plano de tratamento mantêm o risco em níveis adequados cabe à auditoria interna, e não ao gestor de risco.
+comentario: Errado. O art. 20, § 2º, II, atribui ao gestor de risco monitorar o risco ao longo do tempo para garantir que as respostas adotadas o mantenham em níveis adequados, de acordo com a política de gestão de riscos.
+
+=== edr-09
+gab: C
+tema: sg-riscos
+ref: inmpcgu1 2
+trecho: risco inerente: risco a que uma organização está exposta sem considerar quaisquer ações gerenciais que possam reduzir a probabilidade de sua ocorrência ou seu impacto
+armadilha: conceito
+dif: 2
+enunciado: De acordo com a IN Conjunta MP/CGU 1/2016, risco inerente é aquele a que a organização se expõe quando se desconsideram as ações gerenciais capazes de diminuir sua probabilidade ou seu impacto.
+comentario: Certo. Art. 2º, XIV. Depois das ações de tratamento, o que resta é o risco residual (XV).
+
+=== edr-10
+gab: E
+tema: sg-riscos
+ref: inmpcgu1 2
+trecho: risco residual: risco a que uma organização está exposta após a implementação de ações gerenciais para o tratamento do risco
+armadilha: conceito
+dif: 2
+enunciado: Situação hipotética: após instalar controle de acesso por dois fatores em seus sistemas, um órgão reavaliou o risco de invasão e concluiu que ele ficou em nível baixo. Assertiva: à luz da IN Conjunta MP/CGU 1/2016, esse nível baixo corresponde ao risco inerente de invasão.
+comentario: Errado. O risco medido depois da implementação das ações gerenciais de tratamento é o residual (art. 2º, XV). O inerente é o avaliado sem considerar essas ações (XIV).
+
+=== edr-11
+gab: C
+tema: sg-riscos
+ref: inmpcgu1 16
+trecho: Os riscos devem ser avaliados quando à sua condição de inerentes e residuais
+armadilha: conceito
+dif: 2
+enunciado: Na IN Conjunta MP/CGU 1/2016, a avaliação de riscos, feita sob a ótica da probabilidade e do impacto, deve considerar tanto a condição inerente quanto a condição residual de cada risco.
+comentario: Certo. Art. 16, IV. A comparação entre inerente e residual mostra quanto os controles existentes de fato reduzem a exposição.
+
+=== edr-12
+gab: E
+tema: sg-riscos
+ref: doutrina Gestão de riscos (risco inerente e residual)
+armadilha: conceito
+dif: 3
+enunciado: Quando o risco residual permanece acima do apetite a risco da organização mesmo depois dos controles, a conclusão técnica é que o risco inerente foi mal calculado, pois o residual nunca pode superar o nível tolerado.
+comentario: Errado. O residual pode, sim, continuar acima do apetite; nesse caso, a organização deve adotar tratamento adicional ou outra resposta (evitar ou transferir, por exemplo), e não presumir erro na medição do risco inerente.
+
+=== edr-13
+gab: C
+tema: sg-riscos
+ref: doutrina Gestão de riscos (riscos individuais, coletivos e sistêmicos)
+armadilha: conceito
+dif: 2
+enunciado: Risco sistêmico é aquele cuja materialização não se limita a um indivíduo ou a uma organização, mas pode propagar-se pelas interconexões de um sistema e afetar seu funcionamento como um todo, como ocorre no contágio entre instituições financeiras.
+comentario: Certo. O que caracteriza o risco sistêmico é a propagação: o dano em um ponto se espalha pelo sistema. Por isso a gestão desse risco costuma caber a reguladores, e não apenas a cada agente isoladamente.
+
+=== edr-14
+gab: E
+tema: sg-riscos
+ref: doutrina Gestão de riscos (riscos individuais, coletivos e sistêmicos)
+armadilha: conceito
+dif: 2
+enunciado: Na proteção de dados pessoais, o risco coletivo confunde-se com o risco individual: só há risco coletivo quando cada titular afetado sofre dano relevante que justifique, isoladamente, a atuação do regulador.
+comentario: Errado. Risco coletivo é o que atinge um grupo ou a sociedade, ainda que o dano para cada titular seja pequeno, como na discriminação de um grupo por decisões automatizadas. Por isso a atuação regulatória pode se justificar mesmo sem dano individual relevante.
+
+=== edr-15
+gab: C
+tema: sg-riscos
+ref: doutrina Gestão de riscos (riscos individuais, coletivos e sistêmicos)
+armadilha: comparacao
+dif: 3
+enunciado: Em um mesmo tratamento de dados, podem coexistir riscos individuais, como o vazamento dos dados de uma pessoa, riscos coletivos, como a discriminação de um grupo, e riscos sistêmicos, como a perda de confiança em todo um serviço digital do qual a sociedade depende.
+comentario: Certo. As três categorias não se excluem: diferem pelo alcance do dano (a pessoa, o grupo, o sistema) e pedem respostas em escalas diferentes.
+
+=== edr-16
+gab: C
+tema: sg-riscos
+ref: inmpcgu1 2
+trecho: apetite a risco: nível de risco que uma organização está disposta a aceitar
+armadilha: conceito
+dif: 2
+enunciado: Segundo a IN Conjunta MP/CGU 1/2016, apetite a risco corresponde ao nível de risco que a organização se dispõe a aceitar, e a escolha da resposta a cada risco depende do nível de exposição previamente estabelecido em confronto com a avaliação feita.
+comentario: Certo. Art. 2º, II, e art. 16, V. Riscos avaliados acima do nível aceito pedem resposta (evitar, transferir ou tratar); abaixo dele, podem ser aceitos.
+
+=== edr-17
+gab: E
+tema: sg-riscos
+ref: doutrina Gestão de riscos (apetite e tolerância)
+armadilha: conceito
+dif: 3
+enunciado: Tolerância ao risco e apetite a risco são sinônimos na literatura de gestão de riscos: ambos designam a variação máxima aceitável no desempenho de cada objetivo específico.
+comentario: Errado. Apetite é o nível de risco que a organização, de modo amplo, está disposta a aceitar na busca de seus objetivos; a tolerância é a variação aceitável em torno desse nível, em relação a um objetivo específico, e funciona como limite operacional.
+
+=== edr-18
+gab: C
+tema: sg-riscos
+ref: doutrina Gestão de riscos (apetite e limites jurídicos)
+armadilha: conceito
+dif: 3
+enunciado: Para um órgão público, o apetite a risco encontra limites jurídicos: a organização não pode declarar-se disposta a aceitar riscos que impliquem descumprimento de lei ou violação de direitos fundamentais, ainda que o benefício esperado seja alto.
+comentario: Certo. Na administração pública, a legalidade e a proteção de direitos (por exemplo, dos titulares de dados pessoais) funcionam como teto do apetite: há riscos que não podem ser simplesmente aceitos por conveniência.
+
+=== edr-19
+gab: C
+tema: sg-riscos
+ref: doutrina Gestão de riscos (riscos emergentes)
+armadilha: conceito
+dif: 2
+enunciado: Riscos emergentes são riscos novos ou em evolução, ainda pouco conhecidos, cuja probabilidade e cujo impacto são difíceis de estimar com dados históricos, como os associados a tecnologias recém-adotadas.
+comentario: Certo. Por faltar histórico, a identificação de riscos emergentes apoia-se em varredura do ambiente, consulta a especialistas e cenários, e não apenas em séries de eventos passados.
+
+=== edr-20
+gab: E
+tema: sg-riscos
+ref: doutrina Gestão de riscos (riscos emergentes)
+armadilha: conceito
+dif: 2
+enunciado: Como não há dados históricos sobre riscos emergentes, a boa prática é aguardar sua primeira materialização para só então incluí-los no registro de riscos da organização.
+comentario: Errado. A identificação de riscos emergentes é antecipatória: usa sinais fracos, monitoramento de tendências e consulta a especialistas para registrar e acompanhar esses riscos antes que se materializem.
+
+=== edr-21
+gab: C
+tema: sg-riscos
+ref: doutrina Gestão de riscos (riscos emergentes)
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: a área de inteligência regulatória de uma autoridade de proteção de dados acompanha publicações científicas, decisões de reguladores estrangeiros e lançamentos de produtos para detectar novos riscos ao tratamento de dados. Assertiva: essa prática é forma de identificação de riscos emergentes.
+comentario: Certo. O monitoramento sistemático do ambiente externo é a principal fonte de identificação de riscos emergentes, que ainda não aparecem nos registros internos da organização.
+
+=== edr-22
+gab: E
+tema: sg-riscos
+ref: doutrina Gestão de riscos (riscos emergentes)
+armadilha: comparacao
+dif: 3
+enunciado: Riscos emergentes distinguem-se dos demais por serem, necessariamente, de alto impacto e de alta probabilidade, razão pela qual devem receber sempre a resposta de evitar.
+comentario: Errado. O traço distintivo do risco emergente é a novidade e a incerteza sobre seu comportamento, não um nível elevado de impacto e probabilidade; a resposta depende da avaliação, como para os demais riscos.
+
+=== edr-23
+gab: C
+tema: sg-riscos
+ref: doutrina Gestão de riscos (ISO 31000, comunicação e consulta)
+armadilha: conceito
+dif: 2
+enunciado: Na ABNT NBR ISO 31000, a comunicação e consulta com partes interessadas permeia todas as etapas do processo de gestão de riscos: a comunicação busca promover a compreensão do risco, e a consulta, obter retorno e informação para apoiar a tomada de decisão.
+comentario: Certo. A comunicação de riscos não é uma etapa final; acompanha desde o estabelecimento do contexto até o monitoramento e reúne diferentes áreas de especialização.
+
+=== edr-24
+gab: E
+tema: sg-riscos
+ref: doutrina Gestão de riscos (ISO 31000, comunicação e consulta)
+armadilha: conceito
+dif: 2
+enunciado: Segundo a ABNT NBR ISO 31000, a comunicação de riscos às partes interessadas ocorre uma única vez, ao final do processo, quando o relatório de avaliação e tratamento já está concluído.
+comentario: Errado. A comunicação e consulta ocorre dentro de cada etapa e ao longo de todo o processo, e não apenas ao seu término.
+
+=== edr-25
+gab: C
+tema: sg-riscos
+ref: inmpcgu1 16
+trecho: A comunicação das informações produzidas deve atingir todos os níveis, por meio de canais claros e abertos que permitam que a informação flua em todos os sentidos
+armadilha: conceito
+dif: 2
+enunciado: Para a IN Conjunta MP/CGU 1/2016, a comunicação de riscos deve chegar a todos os níveis da organização por canais claros e abertos, pelos quais a informação circule em todos os sentidos, e não apenas de cima para baixo.
+comentario: Certo. Art. 16, VII. A informação deve chegar a tempo de permitir que cada um cumpra suas responsabilidades e inclui dados internos e externos.

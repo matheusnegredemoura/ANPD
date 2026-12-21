@@ -71,21 +71,20 @@ await passo('celular leve: só a disciplina de maior peso × falta aberta', asyn
 });
 
 await passo('filtros e busca', async () => {
-  await p.click('#vista-mais [data-acao="ed-filtro"][data-v="sem"]');
-  const sem = await p.$$eval('#vista-mais .ed-item', (xs) => xs.map((x) => x.dataset.k));
-  conferir('sem material: as 11 lacunas', sem.length === 11 && sem.includes('MP 2.1') && sem.includes('LP 7.2'), sem.join(','));
+  conferir('sem lacunas no banco, sem o filtro "Sem material"', !(await p.locator('#vista-mais [data-acao="ed-filtro"][data-v="sem"]').count()));
   await p.click('#vista-mais [data-acao="ed-filtro"][data-v="fracos"]');
   const fr = await p.$$eval('#vista-mais .ed-item', (xs) => xs.map((x) => x.dataset.k));
   conferir('fracos: concordância', fr.includes('LP 5.5') && !fr.includes('LP 5.7'), fr.join(','));
   await p.click('#vista-mais [data-acao="ed-filtro"][data-v="nao"]');
   const nao = await p.locator('#vista-mais .ed-item').count();
-  conferir('não iniciados: o resto, sem as lacunas', nao === 220 - iniciados - 11, String(nao));
+  conferir('não iniciados: o resto', nao === 220 - iniciados, String(nao));
   await p.click('#vista-mais [data-acao="ed-filtro"][data-v="todos"]');
   await p.fill('#busca-edital', 'crase');
   const bs = await p.$$eval('#vista-mais .ed-item', (xs) => xs.map((x) => x.dataset.k));
   conferir('busca acha o item', bs.join(',') === 'LP 5.7', bs.join(','));
   await p.fill('#busca-edital', '');
-  conferir('lacunas no topo', /11 itens sem material/.test(await texto(p, '#vista-mais .ed-lacunas summary')));
+  const topo = await texto(p, '#vista-mais .ed-lacunas summary');
+  conferir('no topo, só as normas fora da Lei seca (nenhuma lacuna nem item com pouco material)', /Normas fora da Lei seca/.test(topo) && !/sem material|menos de 5/.test(topo), topo);
 });
 
 await passo('marca manual de estudado conta como iniciado e fica no perfil', async () => {

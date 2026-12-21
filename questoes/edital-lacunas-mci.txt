@@ -1,0 +1,22 @@
+bloco: marco-civil
+// Riscos sistêmicos dos provedores de aplicações no regulamento do Marco Civil (Decreto nº 8.771/2016, com a redação
+// do Decreto nº 12.975/2026), para o item de riscos individuais, coletivos e sistêmicos do edital. Conferidos com
+// fontes/dec8771.txt.
+
+=== edc-mc1
+gab: E
+ref: dec8771 16-C
+trecho: os riscos sistêmicos criados ou potencializados pelas suas atividades ou pela circulação dos conteúdos referidos no art. 16-B
+armadilha: extrapolacao
+dif: 2
+enunciado: O regulamento do Marco Civil da Internet restringe o dever dos provedores de aplicações quanto aos riscos sistêmicos aos riscos criados diretamente por suas próprias atividades, excluídos os que a circulação de conteúdos de terceiros apenas potencializa.
+comentario: Errado. O art. 16-C alcança os riscos sistêmicos criados ou potencializados pelas atividades do provedor ou pela circulação dos conteúdos graves listados no art. 16-B, que são, em regra, de terceiros.
+
+=== edc-mc2
+gab: C
+ref: dec8771 16-C
+trecho: sem prejuízo do dever de cuidado, monitorar, identificar, avaliar e gerir, de forma diligente
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: uma rede social mantém equipe que mapeia como seus algoritmos de recomendação podem ampliar a circulação de conteúdo terrorista e adota medidas para reduzir esse efeito. Assertiva: a conduta corresponde ao dever, previsto no regulamento do Marco Civil, de gerir com diligência os riscos sistêmicos ligados à plataforma, o qual não afasta o dever de cuidado.
+comentario: Certo. O art. 16-C impõe monitorar, identificar, avaliar e gerir de forma diligente os riscos sistêmicos, sem prejuízo do dever de cuidado. Terrorismo é um dos conteúdos do art. 16-B.

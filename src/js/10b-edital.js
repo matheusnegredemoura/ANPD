@@ -115,11 +115,13 @@ function linhaItemEdital(it, filho) {
 function barraEd(v) { return '<span class="barra ed-barra" aria-hidden="true"><i style="width:' + Math.round(Math.max(0, Math.min(1, v)) * 100) + '%"></i></span>'; }
 function renderEditalANPD() {
   const ed = (D.mentor && D.mentor.edital) || {};
-  const filtro = UI.edFiltro || 'todos', busca = semAcento((UI.edBusca || '').trim());
+  const busca = semAcento((UI.edBusca || '').trim());
   const todos = EDV.itens.map((it) => [it, estadoItemEdital(EDV_K(it))]);
   const N = todos.length, ini = todos.filter(([, e]) => e.iniciado).length;
   const conta = (f) => todos.filter(([, e]) => f(e)).length;
   const nF = conta((e) => e.status === 'fraco'), nN = conta((e) => !e.iniciado && e.status !== 'sem'), nS = conta((e) => e.status === 'sem');
+  // Sem lacunas no banco, o filtro "Sem material" some (e quem o tinha escolhido volta a ver todos)
+  const filtro = UI.edFiltro === 'sem' && !nS ? 'todos' : UI.edFiltro || 'todos';
   const passa = ([it, e]) => (filtro === 'todos' || (filtro === 'fracos' && e.status === 'fraco') || (filtro === 'nao' && !e.iniciado && e.status !== 'sem') || (filtro === 'sem' && e.status === 'sem')) &&
     (!busca || semAcento(it.disc + ' ' + it.num + ' ' + it.texto + ' ' + nomeCurtoDisc(it.disc)).includes(busca));
   const filtrando = filtro !== 'todos' || !!busca;
@@ -132,14 +134,14 @@ function renderEditalANPD() {
       const r = resumoDiscEdital(d.id);
       return '<li><button class="ed-disc-lin" data-acao="ed-ir" data-disc="' + d.id + '"><span class="ed-sigla">' + d.id + '</span><span class="ed-dnome">' + esc(nomeCurtoDisc(d.id)) + '</span>' + barraEd(r.ini / Math.max(1, r.n)) + '<span class="ed-dnum">' + r.ini + '/' + r.n + '</span></button></li>';
     }).join('') + '</ul>' +
-    '<div class="chips ed-filtros" role="group" aria-label="Filtrar itens">' + [['todos', 'Todos'], ['fracos', 'Fracos · ' + nF], ['nao', 'Não iniciados · ' + nN], ['sem', 'Sem material · ' + nS]].map(([v, t]) => '<button class="chip" data-acao="ed-filtro" data-v="' + v + '" aria-pressed="' + (filtro === v) + '">' + t + '</button>').join('') + '</div>' +
+    '<div class="chips ed-filtros" role="group" aria-label="Filtrar itens">' + [['todos', 'Todos'], ['fracos', 'Fracos · ' + nF], ['nao', 'Não iniciados · ' + nN]].concat(nS ? [['sem', 'Sem material · ' + nS]] : []).map(([v, t]) => '<button class="chip" data-acao="ed-filtro" data-v="' + v + '" aria-pressed="' + (filtro === v) + '">' + t + '</button>').join('') + '</div>' +
     '<input class="busca" aria-keyshortcuts="/" id="busca-edital" type="search" autocomplete="off" placeholder="Buscar no edital: crase, encarregado, regressão, BPMN" aria-label="Buscar item do edital" value="' + esc(UI.edBusca || '') + '"></div>';
 
   // Lacunas: o que o edital pede e o banco ainda não tem (ou tem pouco), no topo, para não passar despercebido
   const lac = todos.filter(([, e]) => e.status === 'sem'), pouco = todos.filter(([, e]) => e.n > 0 && e.n < 5), comObs = todos.filter(([it]) => it.obs);
   if (lac.length || pouco.length || comObs.length) {
-    html += '<div class="cartao ed-lacunas ed-fixo"><details data-det="ed-lacunas"' + (UI.det['ed-lacunas'] ? ' open' : '') + '><summary><b>Lacunas do banco</b><span class="selo st-sem">' + pl(lac.length, 'item sem material', 'itens sem material') + '</span>' + (pouco.length ? '<span class="selo">' + pouco.length + ' com menos de 5 questões</span>' : '') + '</summary>' +
-      '<p class="pequeno mudo">Itens do edital sem questão no banco: estude pela norma ou pelo material do curso e marque como estudado. Os de pouco material servem para checar, não para firmar.</p>' +
+    html += '<div class="cartao ed-lacunas ed-fixo"><details data-det="ed-lacunas"' + (UI.det['ed-lacunas'] ? ' open' : '') + '><summary><b>' + (lac.length || pouco.length ? 'Lacunas do banco' : 'Normas fora da Lei seca') + '</b>' + (lac.length ? '<span class="selo st-sem">' + pl(lac.length, 'item sem material', 'itens sem material') + '</span>' : '') + (pouco.length ? '<span class="selo">' + pouco.length + ' com menos de 5 questões</span>' : '') + '</summary>' +
+      (lac.length || pouco.length ? '<p class="pequeno mudo">Itens do edital sem questão no banco: estude pela norma ou pelo material do curso e marque como estudado. Os de pouco material servem para checar, não para firmar.</p>' : '') +
       (lac.length ? '<ul class="ed-lac-lista">' + lac.map(([it]) => '<li><b>' + esc(EDV_K(it)) + '</b> ' + esc(it.texto) + '</li>').join('') + '</ul>' : '') +
       (pouco.length ? '<p class="pequeno"><b>Pouco material:</b> ' + pouco.map(([it, e]) => esc(EDV_K(it)) + ' (' + e.n + ')').join(', ') + '.</p>' : '') +
       (comObs.length ? '<p class="pequeno"><b>Norma do edital fora da Lei seca:</b> ' + comObs.map(([it]) => esc(EDV_K(it))).join(', ') + ' (detalhe no item).</p>' : '') +

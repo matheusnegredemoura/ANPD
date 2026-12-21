@@ -83,7 +83,7 @@ export const RE_METODOLOGIA = /estat|probab|amostr|econometr|regress|correla|hip
 export const RE_FALHAS_MERCADO = /falhas? de (?:mercado|governo)|externalidade|bens? (?:p[úu]blico|comu|de clube)|recursos comuns|assimetria|sele[çc][ãa]o adversa|(?:risco|perigo) moral|barreiras? de entrada|captura|agente-principal|teoria da ag[êe]ncia|pigou|coase|monop[óo]lio natural|regula[çc][ãa]o econ[ôo]mica/i;
 export function itemNoEdital(q) {
   if (BLOCOS_FORA.includes(q.b)) return false;
-  if (q.b === 'economia') return q.tm === 'ec-estatistica' || q.tm === 'ec-avaliacao' || RE_METODOLOGIA.test(q.r || '') || q.tm === 'rg-por-que' || RE_FALHAS_MERCADO.test(q.r || '');
+  if (q.b === 'economia') return q.tm === 'ec-estatistica' || q.tm === 'ec-avaliacao' || /^mp-/.test(q.tm || '') || RE_METODOLOGIA.test(q.r || '') || q.tm === 'rg-por-que' || RE_FALHAS_MERCADO.test(q.r || '');
   if (q.b === 'gdpr') return !/^Conven[çc][ãa]o 108/i.test(q.r || '');
   return true;
 }
