@@ -2,16 +2,18 @@ bloco: economia
 // Metodologia de pesquisa, lote 1 (simulado semanal): metodologia científica (problema, hipóteses, variáveis, desenho,
 // métodos de investigação e validação), pesquisa jurídica (normativa, jurisprudencial, doutrinária e comparada) e
 // pesquisa empírica (métodos quantitativos, qualitativos e mistos; coleta, tratamento e análise de dados). Itens
-// doutrinários e autorais, sem trecho literal (as obras da referência não estão em fontes/).
+// autorais de doutrina (as obras da referência não estão em fontes/), revistos em 21/12/2026 para cobrar aplicação:
+// a maior parte traz um estudo concreto e pede o julgamento do desenho, do método ou da inferência. O mp1-49 cita a
+// LGPD, conferido com fontes/lgpd.txt.
 
 === mp1-01
 gab: C
 tema: mp-pesquisa
-ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: conceito
-dif: 2
-enunciado: Pesquisa científica é o procedimento racional e sistemático que busca respostas a problemas propostos, e o que a distingue do conhecimento comum é o emprego de método explícito, que permite a outros examinar como as conclusões foram obtidas.
-comentario: Certo. O método científico torna o caminho da pesquisa verificável: outros podem repetir os passos, conferir os dados e criticar as conclusões.
+ref: doutrina Metodologia científica (Marconi e Lakatos, Fundamentos de metodologia científica)
+armadilha: comparacao
+dif: 3
+enunciado: Segundo a metodologia científica, o conhecimento científico distingue-se do senso comum menos pelo objeto estudado ou pela veracidade das afirmações do que pelo modo de obtê-las, de sorte que uma afirmação verdadeira, mas alcançada sem procedimento que outros possam verificar, não constitui, só por ser verdadeira, conhecimento científico.
+comentario: Certo. O que separa os dois tipos de conhecimento é o método, isto é, o caminho explícito e verificável que leva à conclusão. O senso comum também pode acertar, e a ciência também pode errar; por isso a veracidade, sozinha, não torna científica uma afirmação.
 
 === mp1-02
 gab: E
@@ -19,134 +21,134 @@ tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
 armadilha: comparacao
 dif: 2
-enunciado: No método dedutivo, o pesquisador parte da observação de casos particulares para chegar a uma generalização, como ao concluir, depois de examinar dezenas de fiscalizações, que empresas sem encarregado têm mais incidentes.
-comentario: Errado. O exemplo descreve a indução, que vai dos casos particulares à generalização. A dedução parte de premissas gerais para chegar a conclusões sobre casos particulares.
+enunciado: Ao concluir que empresas sem encarregado sofrem incidentes de segurança depois de examinar 60 processos de fiscalização e constatar que, em todos, a empresa sem encarregado havia sofrido incidente, o analista emprega o método dedutivo, no qual a verdade das premissas garante a verdade da conclusão.
+comentario: Errado. Passar de casos observados a uma regra geral é raciocínio indutivo, e a conclusão indutiva é apenas provável: uma empresa não examinada pode contrariá-la. A garantia de que premissas verdadeiras levam a conclusão verdadeira é própria da dedução, que parte do geral para o particular.
 
 === mp1-03
 gab: C
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: conceito
+armadilha: caso
 dif: 3
-enunciado: No método hipotético-dedutivo, formula-se uma hipótese para resolver o problema, deduzem-se dela consequências observáveis e submetem-se essas consequências a testes que podem refutá-la.
-comentario: Certo. Na formulação associada a Popper, a hipótese nunca é provada definitivamente: resiste aos testes (é corroborada) ou é refutada.
+enunciado: Situação hipotética: para explicar o aumento de incidentes de segurança em órgãos públicos, uma pesquisadora propôs que a causa era a migração dos sistemas para a nuvem e deduziu que, sendo assim, órgãos que não migraram não teriam tido aumento; os dados mostraram aumento equivalente também nesses órgãos. Assertiva: pelo método hipotético-dedutivo, o resultado refuta a hipótese tal como formulada, embora não indique qual é a causa do aumento.
+comentario: Certo. No método hipotético-dedutivo, extrai-se da hipótese uma consequência observável, e a observação contrária a essa consequência refuta a hipótese. A refutação elimina uma explicação, mas não fornece a explicação correta, que exige nova hipótese e novo teste.
 
 === mp1-04
-gab: E
+gab: C
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
 armadilha: conceito
 dif: 2
-enunciado: Quanto aos objetivos, a pesquisa exploratória é aquela que busca estabelecer relações de causa e efeito entre variáveis por meio de experimentos controlados.
-comentario: Errado. A pesquisa exploratória busca familiaridade com um problema pouco conhecido, para torná-lo mais explícito ou formular hipóteses. Relações de causa e efeito são objeto da pesquisa explicativa.
+enunciado: Quanto aos objetivos, a pesquisa exploratória tem planejamento flexível e costuma servir de etapa preliminar de investigação mais ampla; por isso, presta-se a tornar o problema mais explícito e a construir hipóteses, e não a testar hipóteses precisas ou a estimar a frequência de um fenômeno na população.
+comentario: Certo. A pesquisa exploratória busca familiaridade com um problema pouco conhecido, por meio de levantamento bibliográfico, entrevistas e exame de casos. Testar hipóteses precisas e medir frequências são tarefas de pesquisas explicativas e descritivas, que em geral vêm depois.
 
 === mp1-05
-gab: C
-tema: mp-pesquisa
-ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: conceito
-dif: 2
-enunciado: A pesquisa descritiva tem como objetivo principal descrever características de uma população ou fenômeno, ou estabelecer relações entre variáveis, e costuma valer-se de técnicas padronizadas de coleta, como questionários.
-comentario: Certo. Um levantamento sobre quantas empresas de um setor nomearam encarregado é exemplo de pesquisa descritiva.
-
-=== mp1-06
 gab: E
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: conceito
+armadilha: comparacao
 dif: 3
-enunciado: Situação hipotética: antes de regular um tema novo, uma agência fez entrevistas abertas com especialistas e leu relatórios estrangeiros para entender o fenômeno e formular perguntas que ainda não sabia fazer. Assertiva: trata-se de pesquisa explicativa, pois o objetivo é identificar as causas do fenômeno.
-comentario: Errado. Buscar familiaridade com um tema pouco conhecido e formular perguntas é o objetivo da pesquisa exploratória. A explicativa pressupõe o fenômeno já descrito e investiga seus fatores determinantes.
+enunciado: Situação hipotética: uma agência aplicou questionário padronizado a 800 controladores e verificou que a proporção dos que mantêm registro das operações de tratamento cresce com o porte da empresa; o estudo não investigou por que as empresas menores registram menos. Assertiva: quanto aos objetivos, a pesquisa é explicativa, pois estabeleceu relação entre duas variáveis.
+comentario: Errado. Na classificação de Gil, a pesquisa descritiva descreve características de uma população ou estabelece relações entre variáveis, que é o que o estudo fez. A pesquisa explicativa vai adiante: busca identificar os fatores que determinam ou contribuem para o fenômeno, pergunta que o estudo deixou de lado.
 
-=== mp1-07
+=== mp1-06
 gab: C
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: conceito
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: antes de regular um tema novo, uma agência fez entrevistas abertas com dez especialistas para identificar os problemas existentes e, com as categorias obtidas, montou questionário aplicado a amostra sorteada de 500 regulados. Assertiva: a primeira etapa é exploratória e a segunda, descritiva, e apenas a segunda permite estimar a frequência de cada problema entre os regulados.
+comentario: Certo. As entrevistas abertas serviram para conhecer um tema pouco estudado e formular as perguntas, o que caracteriza a pesquisa exploratória. O questionário aplicado a amostra sorteada descreve a população e permite estimar frequências; as opiniões de dez especialistas escolhidos não permitem essa estimativa.
+
+=== mp1-07
+gab: E
+tema: mp-pesquisa
+ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
+armadilha: causalidade
 dif: 2
-enunciado: Hipótese é uma proposição testável que oferece resposta provisória ao problema de pesquisa, e deve ser formulada de modo que os dados possam confirmá-la ou refutá-la.
-comentario: Certo. Uma hipótese que nenhum resultado possível pudesse contrariar não serve à pesquisa empírica.
+enunciado: Situação hipotética: como resposta provisória ao problema de pesquisa, um projeto enuncia a hipótese de que a fiscalização da agência pode ou não alterar o comportamento dos regulados, a depender das circunstâncias. Assertiva: a hipótese está bem formulada, pois, como nenhum resultado empírico será capaz de contrariá-la, sua confirmação pelos dados está assegurada.
+comentario: Errado. A hipótese deve ser testável, isto é, deve ser possível imaginar um resultado que a contrarie. Uma afirmação compatível com todo e qualquer resultado não corre risco de refutação e, por isso mesmo, nada informa: a impossibilidade de contrariá-la é defeito, e não qualidade.
 
 === mp1-08
 gab: E
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
 armadilha: comparacao
-dif: 2
-enunciado: Em estudo que investiga se o valor das multas aplicadas reduz a reincidência das empresas, o valor das multas é a variável dependente e a reincidência, a variável independente.
-comentario: Errado. A variável independente é a suposta causa (valor das multas) e a dependente, o efeito que se quer explicar (reincidência). O item inverteu os papéis.
+dif: 3
+enunciado: Situação hipotética: um estudo supõe que o treinamento das equipes reduz os incidentes de segurança porque leva os servidores a adotar autenticação em dois fatores, que por sua vez evita os incidentes. Assertiva: no modelo descrito, o treinamento é a variável independente, o número de incidentes é a variável dependente e a adoção da autenticação é variável de confusão, a ser mantida constante na análise.
+comentario: Errado. A adoção da autenticação é variável mediadora: está no caminho entre a causa e o efeito e explica como o treinamento atua. Variável de confusão é a que influencia tanto a causa quanto o efeito sem estar entre eles; mantê-la constante é correto, ao passo que fixar a mediadora esconderia justamente o efeito que se quer medir.
 
 === mp1-09
 gab: C
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: conceito
+armadilha: causalidade
 dif: 3
-enunciado: Variável de confusão é aquela que se associa tanto à variável independente quanto à dependente e, se não controlada, pode produzir associação aparente entre elas que não decorre de relação causal.
-comentario: Certo. Exemplo: o porte da empresa pode influenciar tanto a nomeação de encarregado quanto o número de incidentes registrados. Sem controlar o porte, a comparação engana.
+enunciado: Situação hipotética: levantamento mostra que empresas com seguro cibernético registram mais incidentes de segurança que as demais; sabe-se que empresas grandes contratam o seguro com mais frequência e, por terem mais sistemas, sofrem mais incidentes. Assertiva: o porte atua como variável de confusão, e a associação entre seguro e incidentes pode desaparecer, ou até se inverter, quando a comparação é feita entre empresas de mesmo porte.
+comentario: Certo. O porte influencia tanto a contratação do seguro quanto o número de incidentes, o que produz associação entre os dois mesmo sem relação causal. Comparar empresas de mesmo porte é a forma de controlar a variável de confusão; feito isso, a associação pode sumir ou mudar de sinal.
 
 === mp1-10
 gab: E
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: conceito
-dif: 2
-enunciado: No desenho experimental, a distribuição dos participantes entre grupo de tratamento e grupo de controle é feita pelo pesquisador conforme sua avaliação de quem mais se beneficiaria da intervenção.
-comentario: Errado. No experimento, a distribuição é aleatória. É o sorteio que torna os grupos comparáveis em média, inclusive nas características não observadas; a escolha pelo pesquisador introduz viés de seleção.
+armadilha: extrapolacao
+dif: 3
+enunciado: Situação hipotética: em desenho experimental para testar um curso de capacitação, um órgão abriu inscrições aos servidores e, entre os 200 inscritos, sorteou 100 para fazer o curso; depois comparou o desempenho dos sorteados com o dos 100 inscritos não sorteados. Assertiva: como todos os participantes se inscreveram por vontade própria, a comparação entre sorteados e não sorteados fica comprometida por viés de autosseleção.
+comentario: Errado. O sorteio foi feito entre os inscritos, de modo que sorteados e não sorteados são comparáveis, inclusive quanto à motivação que os levou a se inscrever: a comparação tem validade interna. A inscrição voluntária limita outra coisa, a generalização do resultado a servidores que não se inscreveriam (validade externa).
 
 === mp1-11
-gab: C
-tema: mp-pesquisa
-ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: comparacao
-dif: 3
-enunciado: Desenho quase-experimental é aquele que compara grupos expostos e não expostos a uma intervenção sem distribuição aleatória, o que exige cuidado adicional com diferenças prévias entre os grupos.
-comentario: Certo. Na ausência de sorteio, técnicas como pareamento e diferenças em diferenças tentam tornar os grupos comparáveis.
-
-=== mp1-12
 gab: E
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: conceito
+armadilha: comparacao
 dif: 2
-enunciado: O estudo de corte transversal acompanha os mesmos indivíduos ao longo de vários anos, registrando as mudanças ocorridas em cada um deles.
-comentario: Errado. O estudo transversal observa a população em um único momento. Acompanhar os mesmos indivíduos ao longo do tempo é próprio do estudo longitudinal, como o de painel.
+enunciado: O estudo que compara a evolução dos incidentes de segurança em setor alcançado por nova norma com a de setor semelhante não alcançado por ela adota desenho experimental, uma vez que dispõe de grupo tratado e de grupo de controle.
+comentario: Errado. O que define o experimento é a distribuição aleatória das unidades entre os grupos, feita pelo pesquisador. Aqui a própria norma determinou quem seria alcançado, de modo que o desenho é quase-experimental, e a conclusão depende de os setores serem comparáveis antes da norma.
+
+=== mp1-12
+gab: C
+tema: mp-pesquisa
+ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
+armadilha: extrapolacao
+dif: 3
+enunciado: Situação hipotética: em 2026, uma pesquisa entrevistou, de uma só vez, servidores com 1, 5 e 10 anos de carreira e verificou que os mais antigos conhecem menos a LGPD. Assertiva: por ser de corte transversal, o estudo não permite afirmar que o conhecimento de cada servidor diminui ao longo da carreira, pois as diferenças podem refletir a formação recebida por cada geração ao ingressar.
+comentario: Certo. O estudo transversal observa pessoas diferentes em um único momento; para saber como cada pessoa muda com o tempo, seria preciso acompanhar as mesmas pessoas (estudo longitudinal). A diferença entre os grupos pode decorrer de quem eles são, e não do tempo de carreira, o que se chama efeito de coorte.
 
 === mp1-13
 gab: C
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: conceito
+armadilha: comparacao
 dif: 2
-enunciado: Validade, em pesquisa, refere-se ao grau em que o instrumento ou o estudo mede de fato aquilo que pretende medir; confiabilidade refere-se à consistência dos resultados quando a medição é repetida.
-comentario: Certo. Uma balança desregulada é confiável (dá sempre o mesmo valor) mas não válida (o valor está errado). As duas qualidades são necessárias.
+enunciado: Situação hipotética: para medir a maturidade das empresas em proteção de dados, um questionário pergunta apenas se a empresa tem política de privacidade publicada; aplicado duas vezes às mesmas empresas, produziu respostas idênticas. Assertiva: o instrumento mostrou confiabilidade, mas sua validade é discutível, pois a publicação de uma política pode não refletir a maturidade que se pretende medir.
+comentario: Certo. Confiabilidade é a consistência da medida quando repetida, e o questionário a demonstrou. Validade é medir de fato o que se pretende; ter um documento publicado é, no máximo, um dos aspectos da maturidade, de modo que o instrumento pode estar medindo com constância a coisa errada.
 
 === mp1-14
 gab: E
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: conceito
+armadilha: comparacao
 dif: 3
-enunciado: Um instrumento de pesquisa que produz sempre os mesmos resultados quando aplicado repetidas vezes ao mesmo grupo é, por essa razão, necessariamente válido.
-comentario: Errado. Consistência indica confiabilidade, não validade. O instrumento pode medir de forma estável algo diferente do que se pretendia.
+enunciado: Em pesquisa, a validade é condição necessária, mas não suficiente, da confiabilidade: um instrumento de medida pode ser válido sem ser confiável, mas não pode ser confiável sem ser válido.
+comentario: Errado. A relação é a inversa: a confiabilidade é condição necessária, mas não suficiente, da validade. Um instrumento que dá resultados inconsistentes não pode estar medindo bem o que pretende, ao passo que um instrumento consistente pode medir, com estabilidade, algo diferente do pretendido.
 
 === mp1-15
 gab: C
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: conceito
+armadilha: caso
 dif: 2
-enunciado: A replicabilidade, isto é, a possibilidade de outro pesquisador repetir o estudo e obter resultados semelhantes, é um dos meios de validação dos resultados da pesquisa científica.
-comentario: Certo. Por isso o relatório descreve dados, método e procedimentos com detalhe suficiente para a repetição.
+enunciado: Situação hipotética: um estudo com 40 empresas encontrou forte efeito de um treinamento sobre a redução de incidentes; três estudos posteriores, com amostras maiores e o mesmo protocolo, não encontraram efeito algum. Assertiva: sob a ótica da replicabilidade, as tentativas frustradas enfraquecem a conclusão original, que pode ter decorrido do acaso em amostra pequena, sem que isso implique fraude ou erro de cálculo no primeiro estudo.
+comentario: Certo. A replicação é meio de validação de resultados: um achado que não se repete com o mesmo protocolo perde força. Em amostras pequenas, efeitos grandes aparecem por acaso com mais facilidade, de modo que a falha de replicação não pressupõe má conduta do primeiro pesquisador.
 
 === mp1-16
 gab: E
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: conceito
+armadilha: extrapolacao
 dif: 2
-enunciado: Na validação de resultados, a revisão por pares é dispensável quando o estudo emprega amostra grande, pois o tamanho da amostra elimina erros de desenho e de interpretação.
-comentario: Errado. Amostra grande reduz o erro aleatório, mas não corrige vieses de desenho, de medição ou de interpretação. A revisão crítica por outros pesquisadores continua necessária.
+enunciado: Como meio de validação de resultados da pesquisa científica, a revisão por pares atesta que os dados do estudo são verdadeiros e que suas conclusões foram reproduzidas de forma independente antes da publicação.
+comentario: Errado. Na revisão por pares, especialistas examinam a coerência do método, da análise e das conclusões com base no manuscrito; em regra, não refazem a coleta nem reproduzem o estudo. A reprodução independente é outra forma de validação, a replicação, que ocorre depois.
 
 === mp1-17
 gab: C
@@ -154,374 +156,375 @@ tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
 armadilha: conceito
 dif: 3
-enunciado: Hipótese nula é a afirmação de ausência de efeito ou de diferença, que o teste estatístico procura rejeitar com base nos dados; não rejeitá-la não equivale a prová-la verdadeira.
-comentario: Certo. A não rejeição indica apenas que os dados não trouxeram evidência suficiente contra a hipótese nula, o que pode decorrer, por exemplo, de amostra pequena.
+enunciado: Em teste estatístico, a hipótese nula costuma enunciar a ausência de efeito, e a conclusão de que o efeito existe é obtida de forma indireta: rejeita-se a nula quando os dados seriam improváveis caso ela fosse verdadeira, sem que isso equivalha a provar diretamente a hipótese alternativa.
+comentario: Certo. O teste parte da suposição de que não há efeito e mede quão improváveis seriam os dados nessa suposição. Dados muito improváveis levam a rejeitar a nula, o que apoia a alternativa, mas com margem de erro; não se trata de prova direta.
 
 === mp1-18
-gab: E
+gab: C
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
 armadilha: conceito
-dif: 2
-enunciado: Desenho de pesquisa é a etapa final do estudo, realizada depois da coleta de dados, em que o pesquisador decide quais conclusões apresentar no relatório.
-comentario: Errado. O desenho de pesquisa é o plano feito antes da coleta: define o tipo de estudo, a amostra, as variáveis, os instrumentos e a estratégia de análise.
+dif: 3
+enunciado: O desenho de pesquisa é definido antes da coleta e determina que dados obter e como analisá-los; por isso, uma fragilidade do desenho, como a falta de grupo de comparação, em regra não é sanada depois pela sofisticação da análise estatística.
+comentario: Certo. A análise trabalha com os dados que o desenho permitiu coletar: se não houve grupo de comparação, nenhuma técnica cria a informação que falta, e os modelos estatísticos apenas trocam essa falta por suposições. Daí a regra de planejar o desenho antes de ir a campo.
 
 === mp1-19
-gab: C
-tema: mp-juridica
-ref: doutrina Pesquisa jurídica (metodologia da pesquisa em direito)
-armadilha: conceito
-dif: 2
-enunciado: A pesquisa jurídica pode ser dogmática, quando sistematiza e interpreta o direito posto, ou empírica, quando investiga como as normas funcionam na prática, por exemplo com dados de processos e decisões.
-comentario: Certo. As duas abordagens se complementam: a dogmática diz o que a norma determina; a empírica mostra como ela é aplicada.
-
-=== mp1-20
 gab: E
 tema: mp-juridica
 ref: doutrina Pesquisa jurídica (metodologia da pesquisa em direito)
-armadilha: conceito
+armadilha: comparacao
 dif: 2
-enunciado: Por tratar de normas, a pesquisa jurídica é sempre teórica e não admite métodos empíricos, como levantamentos estatísticos de decisões judiciais.
-comentario: Errado. A pesquisa jurídica empírica usa dados de processos, decisões e práticas institucionais, com métodos quantitativos e qualitativos, para examinar o funcionamento real do direito.
+enunciado: A pesquisa que levanta todas as decisões de segunda instância proferidas por uma agência de 2023 a 2025 e calcula em que proporção as multas foram reduzidas em grau de recurso é pesquisa jurídica de tipo dogmático, pois seu objeto são decisões que aplicam normas.
+comentario: Errado. A pesquisa dogmática interpreta e sistematiza o direito posto, para dizer o que a norma determina. Contar decisões para saber o que de fato acontece nos recursos é pesquisa empírica em direito; o critério é a pergunta e o método, e não o fato de o material ser jurídico.
+
+=== mp1-20
+gab: C
+tema: mp-juridica
+ref: doutrina Pesquisa jurídica (metodologia da pesquisa em direito)
+armadilha: comparacao
+dif: 3
+enunciado: Em pesquisa jurídica, a constatação empírica, por levantamento estatístico, de que a maioria dos regulados descumpre certa obrigação não autoriza, por si só, a conclusão dogmática de que a obrigação deixou de ser exigível, pois a validade da norma e sua eficácia social são questões distintas.
+comentario: Certo. Validade diz respeito à pertinência da norma ao ordenamento; eficácia social, à sua observância de fato. O descumprimento generalizado é dado relevante para avaliar a política regulatória, mas não revoga a norma, que continua exigível até ser alterada ou invalidada pelo meio próprio.
 
 === mp1-21
 gab: C
 tema: mp-juridica
 ref: doutrina Pesquisa jurídica (metodologia da pesquisa em direito)
-armadilha: conceito
-dif: 3
-enunciado: Na pesquisa normativa sobre uma obrigação regulatória, a consulta ao regulamento e às resoluções do órgão regulador é necessária, pois atos infralegais costumam detalhar prazos, procedimentos e critérios que a lei apenas esboça.
-comentario: Certo. O direito aplicável a um setor regulado só aparece por inteiro quando se juntam lei, decreto e atos do regulador, respeitada a hierarquia entre eles.
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: em pesquisa normativa sobre o prazo para comunicar incidentes de segurança, um analista encontrou, na lei, dispositivo que remete a matéria à definição da autoridade reguladora e, sem procurar o regulamento, registrou que não havia prazo fixado. Assertiva: a conclusão é metodologicamente frágil, pois a remissão indica que o conteúdo da obrigação pode estar em ato infralegal, cuja consulta integra a pesquisa normativa.
+comentario: Certo. A pesquisa normativa não termina na lei: remissões a regulamento mostram que prazos, procedimentos e critérios podem ter sido fixados por decreto ou por resolução do órgão regulador. Concluir pela inexistência do prazo sem consultar esses atos é tomar a parte pelo todo.
 
 === mp1-22
 gab: E
 tema: mp-juridica
 ref: doutrina Pesquisa jurídica (metodologia da pesquisa em direito)
-armadilha: conceito
+armadilha: excecao
 dif: 3
-enunciado: Em pesquisa normativa, quando duas normas de mesma hierarquia tratam do mesmo tema de forma incompatível, prevalece sempre a geral sobre a especial, independentemente da data de edição.
-comentario: Errado. Pelo critério da especialidade, a norma especial prevalece sobre a geral naquilo que regula. O critério cronológico (a posterior prevalece) e o hierárquico também entram na análise.
+enunciado: Situação hipotética: em pesquisa normativa, um analista encontrou regra de lei especial de 2015, aplicável a um setor, e regra de lei geral de 2020, de mesma hierarquia, que dispõe de modo diverso sobre o mesmo ponto para os regulados em geral, sem mencionar a anterior. Assertiva: pelo critério cronológico, a regra geral de 2020 revogou a regra especial de 2015, que deixou de valer para o setor.
+comentario: Errado. A lei nova que estabelece disposições gerais a par das especiais já existentes não revoga nem modifica a anterior (LINDB, art. 2º, § 2º). No conflito entre o critério cronológico e o da especialidade, prevalece, em regra, a norma especial, que segue regendo o setor; a regra geral vale para os demais casos.
 
 === mp1-23
-gab: C
-tema: mp-juridica
-ref: doutrina Pesquisa jurídica (metodologia da pesquisa em direito)
-armadilha: conceito
-dif: 2
-enunciado: A pesquisa jurisprudencial bem conduzida registra o tribunal, o órgão julgador, a data e a íntegra das decisões consultadas, de modo que o leitor possa verificar o contexto de cada julgado.
-comentario: Certo. Sem essas informações, o leitor não consegue avaliar se a decisão é representativa nem se o entendimento ainda vale.
-
-=== mp1-24
 gab: E
 tema: mp-juridica
 ref: doutrina Pesquisa jurídica (metodologia da pesquisa em direito)
-armadilha: conceito
+armadilha: comparacao
 dif: 3
-enunciado: Situação hipotética: em pesquisa jurisprudencial, um analista encontrou acórdão antigo do STF em um sentido e tese de repercussão geral mais recente em sentido contrário. Assertiva: o analista deve apresentar o acórdão antigo como o entendimento do tribunal, por ser anterior.
-comentario: Errado. A tese mais recente, firmada em repercussão geral, indica o entendimento atual e tem efeito vinculante. O acórdão antigo serve para mostrar a evolução da jurisprudência.
+enunciado: Situação hipotética: em pesquisa jurisprudencial, um analista localizou acórdão em que o tribunal extinguiu o processo por falta de legitimidade da autora e no qual o relator observou, de passagem, que a tese por ela defendida seria procedente no mérito. Assertiva: a observação sobre o mérito integra a razão de decidir do acórdão e, por isso, pode ser citada como precedente do tribunal favorável à tese.
+comentario: Errado. A razão de decidir (ratio decidendi) é o fundamento necessário à conclusão do julgado, que aqui foi a falta de legitimidade. O comentário sobre o mérito é dito de passagem (obiter dictum): não foi necessário à decisão e não forma precedente, embora possa ser mencionado como indicação da opinião do relator.
+
+=== mp1-24
+gab: C
+tema: mp-juridica
+ref: doutrina Pesquisa jurídica (metodologia da pesquisa em direito)
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: pesquisa jurisprudencial identificou doze acórdãos de turmas de um tribunal superior em determinado sentido, todos anteriores a 2022, e uma tese fixada em 2024 pelo mesmo tribunal, em julgamento de recursos repetitivos, em sentido oposto. Assertiva: o entendimento atual do tribunal é o da tese de 2024, e não o que resultaria da contagem dos julgados encontrados.
+comentario: Certo. Na pesquisa jurisprudencial, pesam a data e a natureza do julgamento, e não só o número de decisões. A tese firmada em recursos repetitivos é precedente qualificado e posterior, que supera a orientação anterior das turmas; apresentar os doze acórdãos como posição do tribunal seria erro de método.
 
 === mp1-25
 gab: C
 tema: mp-juridica
 ref: doutrina Pesquisa jurídica (metodologia da pesquisa em direito)
-armadilha: conceito
+armadilha: caso
 dif: 2
-enunciado: A pesquisa doutrinária deve indicar com precisão a obra, a edição e a página consultadas, até para permitir que o leitor confira se o autor de fato sustentou a posição atribuída a ele.
-comentario: Certo. A referência precisa é condição de verificabilidade e de honestidade intelectual.
+enunciado: Situação hipotética: em nota técnica apoiada em pesquisa doutrinária, um analista atribuiu a certo autor a tese de que o legítimo interesse dispensa teste de balanceamento, com base em citação que encontrou no manual de outro autor, sem consultar a obra original. Assertiva: trata-se de citação de segunda mão, que deve ser indicada como tal e, sempre que possível, substituída pela consulta ao original, pois o intermediário pode ter reproduzido a ideia de modo impreciso.
+comentario: Certo. A pesquisa doutrinária deve permitir que o leitor confira se o autor de fato disse o que lhe é atribuído. Quando não se teve acesso à obra, a citação por intermédio de outro autor precisa ser declarada (apud), e a conferência no original evita repetir leitura equivocada de terceiros.
 
 === mp1-26
-gab: E
+gab: C
 tema: mp-juridica
 ref: doutrina Pesquisa jurídica (metodologia da pesquisa em direito)
 armadilha: conceito
-dif: 2
-enunciado: Na pesquisa bibliográfica, a citação indireta, em que se reproduz a ideia do autor com palavras próprias, dispensa a indicação da fonte, exigida apenas na transcrição literal.
-comentario: Errado. A paráfrase também exige a indicação da fonte. A ideia continua sendo do autor citado; omitir a referência configura plágio.
+dif: 3
+enunciado: Na pesquisa bibliográfica, a paráfrase da ideia de um autor, com indicação da fonte, é citação indireta e não leva aspas; já a reprodução literal de um trecho sem aspas, ainda que acompanhada da indicação da fonte, apresenta como do pesquisador palavras que são de outrem.
+comentario: Certo. A indicação da fonte informa de quem é a ideia; as aspas (ou o recuo, nas citações longas) informam de quem são as palavras. Copiar o texto literalmente sem esse sinal, mesmo citando a obra, faz o leitor supor que a redação é do pesquisador.
 
 === mp1-27
 gab: C
 tema: mp-comparado
 ref: doutrina Direito comparado (análise comparativa de marcos regulatórios)
-armadilha: conceito
-dif: 2
-enunciado: Na análise comparativa de marcos regulatórios, a comparação deve considerar não só o texto das normas, mas também o contexto institucional, como a estrutura do regulador, seus poderes e a forma de aplicação das regras.
-comentario: Certo. Normas de redação parecida podem produzir efeitos muito diferentes conforme o desenho institucional e a prática de aplicação.
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: estudo comparado concluiu que o país X protege menos os titulares de dados que o Brasil porque sua lei não prevê a figura do encarregado; o estudo não considerou que, em X, a mesma função é cumprida por auditorias externas obrigatórias. Assertiva: a conclusão desatende ao método funcional, pelo qual se comparam as soluções dadas ao mesmo problema, mesmo que por institutos de nome e estrutura diferentes.
+comentario: Certo. No método funcional, o ponto de partida da comparação é o problema a resolver, e não o nome do instituto. A ausência de uma figura com a mesma denominação nada diz sobre o nível de proteção se outro mecanismo cumpre a mesma função no ordenamento comparado.
 
 === mp1-28
 gab: E
 tema: mp-comparado
 ref: doutrina Direito comparado (análise comparativa de marcos regulatórios)
-armadilha: conceito
-dif: 3
-enunciado: Em direito comparado, a semelhança literal entre dispositivos de dois países basta para concluir que os institutos têm a mesma função e produzem os mesmos efeitos nos dois ordenamentos.
-comentario: Errado. A comparação funcional examina o problema que cada instituto resolve e como opera no sistema. Termos iguais podem designar institutos diferentes, e termos diferentes, institutos equivalentes.
+armadilha: extrapolacao
+dif: 2
+enunciado: Situação hipotética: ao comparar dois marcos regulatórios, um analista verificou que ambos preveem multa de até 2% do faturamento e concluiu que o rigor sancionatório é equivalente; em um dos países, porém, a autoridade nunca aplicou a sanção e depende de decisão judicial para executá-la. Assertiva: a conclusão é adequada, pois, na análise comparativa, basta o texto vigente das normas para aferir a equivalência entre regimes.
+comentario: Errado. A comparação de marcos regulatórios considera o direito tal como aplicado, e não só o texto: poderes da autoridade, prática sancionatória e meios de execução fazem parte do regime. Duas regras idênticas no papel podem ter rigor muito diferente na prática.
 
 === mp1-29
-gab: C
+gab: E
 tema: mp-comparado
 ref: doutrina Direito comparado (análise comparativa de marcos regulatórios)
-armadilha: conceito
+armadilha: causalidade
 dif: 3
-enunciado: Ao comparar a LGPD com o Regulamento Geral de Proteção de Dados europeu, o analista que verifica como cada um trata as bases legais, os direitos dos titulares e as sanções está adotando critérios explícitos de comparação, o que dá método à análise comparativa.
-comentario: Certo. Critérios definidos de antemão evitam a comparação impressionista e permitem identificar semelhanças e diferenças de modo sistemático.
+enunciado: Situação hipotética: para sustentar que a comunicação de incidentes em prazo fixo é a tendência internacional, um estudo comparou cinco países, todos escolhidos por já adotarem prazo fixo. Assertiva: como os cinco ordenamentos convergem na mesma solução, o estudo basta para demonstrar a tendência internacional afirmada.
+comentario: Errado. Os países foram selecionados justamente pelo resultado que se queria demonstrar, de modo que a convergência era inevitável e nada prova. Na análise comparativa, a escolha dos ordenamentos precisa seguir critério definido antes e independente da conclusão, incluindo países que adotaram outras soluções.
 
 === mp1-30
-gab: E
+gab: C
 tema: mp-comparado
 ref: doutrina Direito comparado (análise comparativa de marcos regulatórios)
-armadilha: conceito
+armadilha: caso
 dif: 2
-enunciado: O transplante de soluções regulatórias estrangeiras é recomendável sem adaptação, pois regras que funcionaram em um país tendem a produzir os mesmos resultados em qualquer outro.
-comentario: Errado. A literatura de direito comparado alerta para os riscos do transplante sem adaptação: diferenças institucionais, econômicas e culturais alteram os efeitos da regra.
+enunciado: Situação hipotética: um país copiou a regra europeia que condiciona transferências internacionais de dados a decisão de adequação, mas sua autoridade, recém-criada e com poucos servidores, não emitiu nenhuma decisão em cinco anos, e as empresas passaram a recorrer apenas a cláusulas contratuais. Assertiva: o caso ilustra que o transplante jurídico pode produzir, no país receptor, funcionamento diverso do observado na origem, apesar da identidade de texto.
+comentario: Certo. O texto de uma regra pode ser transplantado; a capacidade institucional que a faz funcionar, não. Por isso a análise comparativa de marcos regulatórios examina as condições de aplicação no país receptor antes de recomendar a importação de uma solução.
 
 === mp1-31
-gab: C
-tema: mp-pesquisa
-ref: doutrina Estatística aplicada (métodos quantitativos)
-armadilha: conceito
-dif: 2
-enunciado: Métodos quantitativos buscam medir fenômenos e analisar relações entre variáveis por meio de dados numéricos e técnicas estatísticas, o que permite, com amostra adequada, generalizar resultados para a população.
-comentario: Certo. A generalização estatística depende de amostra probabilística e de tamanho suficiente.
-
-=== mp1-32
 gab: E
 tema: mp-pesquisa
 ref: doutrina Estatística aplicada (métodos quantitativos)
-armadilha: conceito
+armadilha: extrapolacao
 dif: 3
-enunciado: Em pesquisa quantitativa por questionário, uma amostra muito grande compensa a falta de aleatoriedade na seleção, de modo que um levantamento on-line respondido apenas por voluntários representa bem toda a população.
-comentario: Errado. Tamanho não corrige viés de seleção: voluntários podem diferir sistematicamente do restante da população. A representatividade depende do processo de seleção, não só do número de respostas.
+enunciado: Situação hipotética: pesquisa por amostra aleatória de 1.000 empresas estimou em 40% a proporção das que têm encarregado, com margem de erro de 3 pontos percentuais; depois se verificou que o cadastro usado no sorteio não continha as empresas abertas nos dois últimos anos. Assertiva: a margem de erro divulgada já incorpora a incerteza decorrente da ausência das empresas novas no cadastro.
+comentario: Errado. A margem de erro mede apenas o erro amostral, isto é, a variação esperada entre amostras sorteadas do mesmo cadastro. A exclusão das empresas novas é erro de cobertura, um viés que não diminui com o tamanho da amostra nem aparece na margem; se as empresas novas diferirem das antigas, a estimativa estará deslocada.
 
-=== mp1-33
+=== mp1-32
 gab: C
 tema: mp-pesquisa
 ref: doutrina Estatística aplicada (métodos quantitativos)
-armadilha: conceito
-dif: 2
-enunciado: Na amostragem estratificada, a população é dividida em grupos homogêneos segundo uma característica, como o porte da empresa, e sorteiam-se unidades dentro de cada grupo.
-comentario: Certo. A estratificação garante a presença de todos os grupos na amostra e pode aumentar a precisão das estimativas.
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: para estimar a proporção de usuários que leem políticas de privacidade, o instituto A sorteou 1.200 pessoas de um cadastro nacional, e o instituto B recebeu 80 mil respostas de voluntários a enquete divulgada em redes sociais. Assertiva: embora muito menor, a amostra de A tende a fornecer estimativa mais confiável da proporção na população, e só para ela faz sentido calcular margem de erro.
+comentario: Certo. O que permite generalizar é o sorteio, que dá a cada pessoa chance conhecida de ser escolhida, e não o número de respostas. Voluntários de enquete diferem sistematicamente da população (interessam-se mais pelo tema), e esse viés não se reduz com 80 mil respostas; a margem de erro pressupõe seleção probabilística.
 
-=== mp1-34
+=== mp1-33
 gab: E
 tema: mp-pesquisa
 ref: doutrina Estatística aplicada (métodos quantitativos)
 armadilha: comparacao
+dif: 2
+enunciado: Para estimar o gasto médio com segurança da informação, o pesquisador que separa as empresas em micro, pequenas, médias e grandes e sorteia empresas dentro de cada grupo emprega amostragem por conglomerados; o que sorteia 20 municípios e entrevista todas as empresas dos municípios sorteados emprega amostragem estratificada.
+comentario: Errado. Os nomes estão trocados. Na amostragem estratificada, a população é dividida em grupos e sorteiam-se unidades dentro de todos eles, como fez o primeiro pesquisador. Na amostragem por conglomerados, sorteiam-se grupos inteiros, como os municípios, e pesquisam-se as unidades dos grupos sorteados.
+
+=== mp1-34
+gab: C
+tema: mp-pesquisa
+ref: doutrina Estatística aplicada (métodos quantitativos)
+armadilha: comparacao
 dif: 3
-enunciado: Na amostragem por conglomerados, sorteiam-se indivíduos de todos os grupos da população, de forma que cada grupo esteja necessariamente representado na amostra.
-comentario: Errado. A descrição corresponde à amostragem estratificada. Na amostragem por conglomerados, sorteiam-se grupos inteiros (por exemplo, municípios) e pesquisam-se as unidades dos grupos sorteados.
+enunciado: Na amostragem estratificada, o ganho de precisão é maior quando os estratos são internamente homogêneos e diferentes entre si quanto à variável estudada; na amostragem por conglomerados, ao contrário, a semelhança entre as unidades de um mesmo conglomerado reduz a precisão, em comparação com a amostra aleatória simples de mesmo tamanho.
+comentario: Certo. No estrato homogêneo, poucas unidades bastam para representá-lo bem. No conglomerado, unidades parecidas entre si repetem informação, de modo que entrevistar todas as empresas de poucos municípios informa menos que entrevistar o mesmo número de empresas espalhadas; a vantagem dos conglomerados é o custo, não a precisão.
 
 === mp1-35
 gab: C
 tema: mp-pesquisa
 ref: doutrina Estatística aplicada (métodos quantitativos)
-armadilha: conceito
+armadilha: caso
 dif: 2
-enunciado: Em levantamento por questionário, perguntas fechadas facilitam a tabulação e a comparação das respostas, ao passo que perguntas abertas captam nuances que as alternativas previstas não alcançam.
-comentario: Certo. A escolha depende do objetivo: questionários de grande escala costumam combinar maioria de perguntas fechadas com poucas abertas.
+enunciado: Situação hipotética: em questionário sobre privacidade, a pergunta que indaga se o respondente concorda que as empresas abusam dos seus dados foi posta imediatamente antes da que pede o grau de satisfação com os aplicativos que utiliza. Assertiva: a redação da primeira pergunta induz a resposta, e sua posição pode contaminar a resposta à segunda, problemas que o aumento do tamanho da amostra não corrige.
+comentario: Certo. Pergunta que já traz um juízo (abusam) empurra o respondente para a concordância, e a ordem das perguntas cria contexto que afeta as seguintes. São erros de medida, que se repetem em todas as respostas; ampliar a amostra reduz o erro amostral, não esse tipo de viés.
 
 === mp1-36
 gab: E
 tema: mp-pesquisa
 ref: doutrina Estatística aplicada (métodos quantitativos)
-armadilha: conceito
-dif: 2
-enunciado: Em métodos quantitativos, a margem de erro de uma pesquisa amostral aumenta à medida que cresce o tamanho da amostra, mantidas as demais condições.
-comentario: Errado. A margem de erro diminui com o aumento da amostra, porque as estimativas ficam mais precisas.
+armadilha: numero
+dif: 3
+enunciado: Em levantamento por amostra aleatória simples, mantidos o nível de confiança e a variabilidade da população, duplicar o tamanho da amostra reduz a margem de erro à metade.
+comentario: Errado. A margem de erro é inversamente proporcional à raiz quadrada do tamanho da amostra. Para reduzi-la à metade, é preciso quadruplicar a amostra; duplicá-la reduz a margem em cerca de 30%.
 
 === mp1-37
-gab: C
-tema: mp-pesquisa
-ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: conceito
-dif: 2
-enunciado: A entrevista semiestruturada, técnica comum em métodos qualitativos, segue um roteiro de temas, mas permite ao entrevistador aprofundar respostas e explorar assuntos que surgem durante a conversa.
-comentario: Certo. Ela combina comparabilidade (o mesmo roteiro para todos) e flexibilidade (perguntas de aprofundamento).
-
-=== mp1-38
 gab: E
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: conceito
+armadilha: extrapolacao
 dif: 3
-enunciado: Em pesquisa qualitativa, a saturação teórica é atingida quando o pesquisador alcança o número de entrevistas definido por fórmula estatística a partir do tamanho da população.
-comentario: Errado. Saturação é o ponto em que novas entrevistas ou observações deixam de trazer informações novas relevantes. Não decorre de fórmula de tamanho amostral.
+enunciado: Situação hipotética: para compreender por que pequenos comerciantes deixam de responder às requisições de titulares, uma pesquisadora fez entrevistas semiestruturadas com 15 comerciantes, escolhidos por terem perfis variados. Assertiva: a técnica é inadequada ao objetivo da pesquisa, pois, com 15 entrevistados não sorteados, não se pode estimar a proporção de comerciantes que descumprem a obrigação.
+comentario: Errado. O objetivo era compreender razões, e não medir proporções; para isso, a entrevista semiestruturada com participantes escolhidos pela variedade de perfis é adequada. É verdade que 15 entrevistas não permitem estimar frequências, mas essa limitação não atinge a pergunta que a pesquisa se propôs a responder.
 
-=== mp1-39
+=== mp1-38
 gab: C
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: conceito
+armadilha: caso
 dif: 3
-enunciado: A observação participante, técnica qualitativa em que o pesquisador se insere no ambiente estudado, permite compreender práticas que os participantes não relatariam em entrevista, mas exige cuidado com a influência do pesquisador sobre o grupo.
-comentario: Certo. A presença do observador pode alterar o comportamento observado, e o pesquisador deve registrar e refletir sobre esse efeito.
+enunciado: Situação hipotética: em pesquisa qualitativa com encarregados de dados, a partir da décima segunda entrevista as falas passaram a repetir temas já codificados, sem acrescentar categorias, e a pesquisadora encerrou a coleta na décima quinta. Assertiva: a decisão se justifica pelo critério de saturação, embora não autorize afirmar que as categorias encontradas se distribuem na população na proporção observada entre os entrevistados.
+comentario: Certo. Na saturação, a coleta termina quando novas entrevistas deixam de trazer informação nova para as categorias de análise. O critério garante a cobertura dos temas, não a representatividade estatística: saber quantos, na população, pensam de cada modo exigiria amostra probabilística.
+
+=== mp1-39
+gab: E
+tema: mp-pesquisa
+ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
+armadilha: extrapolacao
+dif: 2
+enunciado: Situação hipotética: para estudar como uma equipe trata pedidos de titulares, um pesquisador integrou-se por três semanas à rotina do setor, com o conhecimento de todos; nos primeiros dias, os servidores seguiram o manual à risca e, depois, voltaram aos atalhos habituais. Assertiva: a mudança de conduta dos primeiros dias mostra que a observação participante não capta as práticas reais do grupo, o que apenas a entrevista permite.
+comentario: Errado. A reação inicial à presença do pesquisador é conhecida e tende a diminuir com a permanência prolongada em campo, como ocorreu no caso: foi a observação que revelou os atalhos. A entrevista colhe o que as pessoas dizem fazer e também está sujeita a respostas socialmente desejáveis.
 
 === mp1-40
 gab: E
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: conceito
-dif: 2
-enunciado: Por não usar estatística, a pesquisa qualitativa dispensa critérios de rigor, cabendo ao pesquisador apresentar suas impressões pessoais sobre o tema.
-comentario: Errado. A pesquisa qualitativa tem critérios próprios de rigor: registro sistemático, transparência sobre a seleção de casos e a análise, triangulação de fontes e reflexão sobre o papel do pesquisador.
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: relatório de pesquisa qualitativa sobre a implementação de uma norma baseou-se em oito entrevistas, todas com gestores indicados pela própria área responsável pela norma, e concluiu que a implementação foi bem-sucedida. Assertiva: como a pesquisa qualitativa não busca representatividade estatística, a forma de seleção dos entrevistados não afeta a credibilidade da conclusão.
+comentario: Errado. A premissa é verdadeira, mas a conclusão não decorre dela. A seleção intencional é legítima quando busca variedade de perspectivas; ouvir apenas pessoas indicadas pelo interessado no resultado enviesa os achados. O rigor qualitativo pede critérios explícitos de seleção e a busca de vozes divergentes, como as dos regulados.
 
 === mp1-41
-gab: C
-tema: mp-pesquisa
-ref: doutrina Métodos mistos (Creswell, Projeto de pesquisa)
-armadilha: conceito
-dif: 3
-enunciado: No desenho sequencial exploratório de métodos mistos, uma etapa qualitativa inicial, como entrevistas, serve para identificar categorias e construir o instrumento depois aplicado em larga escala na etapa quantitativa.
-comentario: Certo. É o desenho indicado quando não há instrumento pronto para medir o fenômeno: primeiro se entende, depois se mede.
-
-=== mp1-42
 gab: E
 tema: mp-pesquisa
 ref: doutrina Métodos mistos (Creswell, Projeto de pesquisa)
-armadilha: conceito
+armadilha: comparacao
 dif: 3
-enunciado: Situação hipotética: uma avaliação combinou dados administrativos de reclamações com grupos focais com consumidores, e os resultados das duas fontes divergiram. Assertiva: em métodos mistos, a divergência invalida o estudo, que deve ser refeito com uma só abordagem.
-comentario: Errado. A divergência entre fontes é um achado: pede explicação e pode revelar aspectos que uma abordagem isolada não mostraria. A integração dos resultados inclui discutir essas diferenças.
+enunciado: Situação hipotética: sem saber que obstáculos os pequenos provedores enfrentam para cumprir uma norma, uma equipe realizou grupos focais, extraiu deles doze obstáculos e os converteu em itens de questionário aplicado a amostra de 600 provedores, para medir a frequência de cada um. Assertiva: trata-se de desenho de métodos mistos sequencial explanatório, pois a segunda etapa explica os achados da primeira.
+comentario: Errado. Quando a etapa qualitativa vem primeiro e serve para construir o instrumento da etapa quantitativa, o desenho é sequencial exploratório. No explanatório, a ordem é a inversa: começa-se pelos números e usam-se entrevistas ou grupos focais para explicar os resultados obtidos.
+
+=== mp1-42
+gab: C
+tema: mp-pesquisa
+ref: doutrina Métodos mistos (Creswell, Projeto de pesquisa)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: em avaliação com métodos mistos, os dados administrativos mostraram queda de 30% nas reclamações depois de nova regra, mas, nos grupos focais, consumidores relataram ter deixado de reclamar por considerarem o canal inútil. Assertiva: a divergência não invalida o estudo; ao contrário, a etapa qualitativa sugere que a queda das reclamações pode não indicar melhora do serviço, o que recomenda cautela no uso desse indicador como medida de resultado.
+comentario: Certo. Em métodos mistos, resultados discordantes são achado a explorar, e não defeito a esconder. Aqui a etapa qualitativa mostrou que o número de reclamações mede também a confiança no canal, de modo que sua queda admite leitura oposta à que os dados administrativos sugeriam.
 
 === mp1-43
 gab: C
 tema: mp-pesquisa
 ref: doutrina Métodos mistos (Creswell, Projeto de pesquisa)
-armadilha: conceito
+armadilha: caso
 dif: 2
-enunciado: Em avaliações de políticas públicas, métodos mistos são úteis porque os dados quantitativos indicam a magnitude dos resultados e os qualitativos ajudam a entender por que e como eles ocorreram.
-comentario: Certo. A combinação responde ao mesmo tempo quanto mudou e por quê.
+enunciado: Situação hipotética: avaliação de impacto com grupo de controle mostrou que um programa de capacitação não reduziu incidentes de segurança, sem indicar por quê. Assertiva: acrescentar ao estudo uma etapa qualitativa, com entrevistas a participantes e instrutores, é meio adequado para esclarecer se a falha esteve no desenho do programa ou em sua execução, questão que a estimativa quantitativa do efeito, por si só, não responde.
+comentario: Certo. A estimativa de impacto diz se houve efeito e de que tamanho; não diz por que ele ocorreu ou deixou de ocorrer. Essa é a utilidade dos métodos mistos em avaliação: os dados qualitativos explicam os mecanismos por trás do número.
 
 === mp1-44
 gab: C
 tema: mp-dados
 ref: doutrina Estatística aplicada (coleta e tratamento de dados)
-armadilha: conceito
-dif: 2
-enunciado: Dados primários são coletados pelo próprio pesquisador para o objetivo do estudo; dados secundários já existem e foram produzidos por terceiros, como registros administrativos e estatísticas oficiais.
-comentario: Certo. Dados secundários são mais baratos e rápidos, mas foram produzidos para outros fins, o que exige atenção a definições e lacunas.
+armadilha: extrapolacao
+dif: 3
+enunciado: Situação hipotética: para medir a ocorrência de incidentes de segurança no país, um estudo usou como dado secundário o número de comunicações de incidentes recebidas pela autoridade a cada ano e, diante do aumento das comunicações, concluiu que os incidentes aumentaram. Assertiva: a conclusão é frágil, pois o registro administrativo mede os incidentes comunicados, e o aumento pode refletir maior cumprimento do dever de comunicar, e não maior número de incidentes.
+comentario: Certo. Dados secundários foram produzidos para outra finalidade, e é preciso saber o que de fato medem. As comunicações dependem de os incidentes serem detectados e informados; mudanças na regra ou na fiscalização alteram o registro sem que a realidade medida tenha mudado.
 
 === mp1-45
 gab: E
 tema: mp-dados
 ref: doutrina Estatística aplicada (coleta e tratamento de dados)
-armadilha: conceito
-dif: 2
-enunciado: Registros administrativos, como os dados de processos de fiscalização de uma agência, são dados primários, pois foram produzidos pelo próprio órgão que realiza a pesquisa.
-comentario: Errado. Para a pesquisa, registros administrativos são dados secundários: foram produzidos para a gestão do processo, e não para responder à pergunta do estudo.
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: para estudar o tempo de tramitação dos processos sancionadores, uma analista da própria agência extraiu as datas registradas no sistema de processos ao longo dos últimos cinco anos. Assertiva: por terem sido produzidos pelo órgão a que pertence a pesquisadora, os registros constituem dados primários da pesquisa.
+comentario: Errado. Dados primários são os coletados pelo pesquisador para responder à pergunta do estudo. Os registros do sistema foram produzidos antes, para gerir os processos, e são dados secundários, ainda que o órgão seja o mesmo; por isso convém verificar como cada data era lançada antes de usá-la.
 
 === mp1-46
-gab: C
+gab: E
 tema: mp-dados
 ref: doutrina Estatística aplicada (coleta e tratamento de dados)
-armadilha: conceito
+armadilha: causalidade
 dif: 3
-enunciado: No tratamento de dados, a exclusão automática de todos os registros com algum valor faltante pode enviesar a análise quando a falta de informação não ocorre ao acaso.
-comentario: Certo. Se, por exemplo, as empresas menores deixam mais campos em branco, excluí-las distorce o retrato do setor. A análise deve investigar o padrão da ausência.
+enunciado: Situação hipotética: em base de 5.000 empresas, 30% não informaram o faturamento, omissão mais frequente entre as microempresas; o analista excluiu os registros com dados faltantes e calculou o faturamento médio das empresas restantes. Assertiva: a exclusão reduz a precisão da estimativa, mas não a enviesa, de modo que a média obtida representa o faturamento médio das 5.000 empresas.
+comentario: Errado. A exclusão só não enviesa quando a falta do dado ocorre ao acaso. Aqui faltaram sobretudo os dados das microempresas, de menor faturamento, e a média das restantes superestima a do conjunto. O tratamento de dados faltantes começa por examinar quem deixou de informar.
 
 === mp1-47
 gab: E
 tema: mp-dados
 ref: doutrina Estatística aplicada (coleta e tratamento de dados)
-armadilha: conceito
-dif: 2
-enunciado: No tratamento de dados, valores extremos (outliers) devem ser sempre excluídos da base, pois resultam necessariamente de erro de digitação ou de medição.
-comentario: Errado. Valores extremos podem ser erros, mas também casos reais e relevantes. Devem ser investigados antes de qualquer decisão de exclusão, que deve ser documentada.
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: ao tratar a base de multas, um analista encontrou dois valores extremos: um registro de 3 bilhões de reais, superior ao faturamento anual da empresa multada, e outro de 40 milhões de reais, aplicado a grande plataforma e confirmado nos autos. Assertiva: por serem outliers, cabe excluir os dois registros antes do cálculo da multa média, para que esta reflita as multas usuais.
+comentario: Errado. Valor extremo é sinal para investigar, e não motivo automático de exclusão. O primeiro registro é incompatível com o faturamento da empresa e indica erro, a corrigir ou remover. O segundo é observação legítima, confirmada nos autos: excluí-lo distorce a análise; pode-se, no máximo, apresentar a média com e sem ele ou usar a mediana.
 
 === mp1-48
-gab: C
+gab: E
 tema: mp-dados
 ref: doutrina Estatística aplicada (coleta e tratamento de dados)
-armadilha: conceito
+armadilha: extrapolacao
 dif: 2
-enunciado: Antes de aplicar um questionário em larga escala, o pré-teste com pequeno grupo da população-alvo ajuda a identificar perguntas ambíguas, alternativas incompletas e problemas de ordem.
-comentario: Certo. O pré-teste reduz erros de medição que seriam caros de corrigir depois da coleta.
+enunciado: Se, no pré-teste de um questionário com 20 empresas do público-alvo, metade delas entender “operador” como o funcionário que opera o sistema e a pergunta for reescrita, as respostas do pré-teste devem ser somadas às da aplicação definitiva, para aproveitar toda a informação coletada.
+comentario: Errado. O pré-teste serve para detectar perguntas ambíguas e corrigir o instrumento, e não para produzir dados. Como a pergunta mudou depois do teste, as respostas das 20 empresas referem-se a outra redação e não são comparáveis com as da aplicação definitiva.
 
 === mp1-49
 gab: E
 tema: mp-dados
-ref: doutrina Estatística aplicada (coleta e tratamento de dados)
-armadilha: conceito
+ref: lgpd 13, § 1º
+trecho: em nenhuma hipótese poderá revelar dados pessoais
+armadilha: causalidade
 dif: 3
-enunciado: Situação hipotética: para estudar o cumprimento da LGPD em hospitais, uma equipe usará dados com informações de saúde dos pacientes. Assertiva: por se tratar de pesquisa, a coleta e o tratamento desses dados dispensam medidas de anonimização ou de segurança.
-comentario: Errado. A pesquisa deve proteger os dados pessoais, sobretudo os sensíveis. A LGPD admite o tratamento para estudos por órgão de pesquisa, mas recomenda a anonimização sempre que possível e exige medidas de segurança.
+enunciado: Situação hipotética: órgão de pesquisa obteve de hospitais base de prontuários para estudo em saúde pública; concluído o tratamento de dados, publicou, junto com os resultados, tabela com o nome, a idade e o diagnóstico de cada paciente. Assertiva: a divulgação é compatível com a LGPD, pois o tratamento de dados pessoais sensíveis para a realização de estudos por órgão de pesquisa não depende do consentimento do titular.
+comentario: Errado. O tratamento de dados sensíveis para estudos por órgão de pesquisa de fato não exige consentimento (art. 11, II, c), mas isso não autoriza expor os participantes: a divulgação dos resultados do estudo em saúde pública “em nenhuma hipótese poderá revelar dados pessoais” (art. 13, § 1º). A base legal para tratar os dados não se estende à publicação de dados identificados.
 
 === mp1-50
-gab: C
+gab: E
 tema: mp-dados
 ref: doutrina Estatística aplicada (coleta e tratamento de dados)
-armadilha: conceito
-dif: 3
-enunciado: Na análise de dados, documentar as etapas de limpeza, transformação e codificação das variáveis permite que outros reproduzam o tratamento de dados e avaliem se as escolhas afetaram os resultados.
-comentario: Certo. O registro das decisões de tratamento é parte da reprodutibilidade da pesquisa.
+armadilha: causalidade
+dif: 2
+enunciado: Quando dois analistas partem da mesma base bruta de reclamações e chegam a totais diferentes por setor, a divergência revela erro de cálculo de um deles, pois, a partir da mesma base bruta, o tratamento de dados não comporta escolhas capazes de alterar os totais.
+comentario: Errado. Remover duplicatas, recodificar categorias e tratar dados faltantes envolvem escolhas legítimas que mudam os resultados. Por isso as etapas de limpeza e codificação devem ser documentadas: sem o registro dos critérios, ninguém consegue reproduzir o tratamento nem avaliar seu efeito sobre os totais.
 
 === mp1-51
 gab: E
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
-armadilha: conceito
-dif: 2
-enunciado: Na formulação do problema de pesquisa, quanto mais amplo e genérico for o enunciado, maior a chance de a pesquisa produzir resposta precisa e verificável.
-comentario: Errado. Problemas amplos demais não podem ser respondidos com os recursos e o tempo de uma pesquisa. A precisão vem da delimitação do objeto, do período e do contexto.
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um projeto formula como pergunta de pesquisa a de saber por que a exigência de relatório de impacto reduziu os incidentes de segurança nas empresas de grande porte entre 2021 e 2025. Assertiva: a pergunta está bem formulada, pois delimita o objeto, a população e o período e pode ser respondida com dados.
+comentario: Errado. A pergunta delimita objeto, população e período, mas dá como certo o que ainda precisa ser investigado: que a exigência reduziu os incidentes. Antes de perguntar por que, o problema de pesquisa deveria indagar se houve redução e se ela pode ser atribuída à exigência.
 
 === mp1-52
 gab: C
 tema: mp-pesquisa
 ref: doutrina Metodologia científica (Gil, Como elaborar projetos de pesquisa)
 armadilha: conceito
-dif: 3
-enunciado: A pergunta de pesquisa “A exigência de relatório de impacto reduziu incidentes de segurança em operadores de grande porte entre 2021 e 2025?” delimita objeto, população e período, o que a torna passível de investigação empírica.
-comentario: Certo. A pergunta indica a intervenção, o resultado, a população e o período, e pode ser respondida com dados.
+dif: 2
+enunciado: A pergunta de pesquisa que indaga se a obrigação de nomear encarregado reduziu o tempo de resposta aos titulares nas empresas de médio porte entre 2022 e 2025 delimita objeto, população e período, mas só se torna investigável depois que o pesquisador define como medirá o tempo de resposta e com que situação comparará o período posterior à obrigação.
+comentario: Certo. Delimitar a pergunta é o primeiro passo. Para investigá-la, os conceitos precisam ser traduzidos em medidas observáveis (operacionalização), e a ideia de redução supõe um termo de comparação, como o período anterior ou empresas não alcançadas pela obrigação.
 
 === mp1-53
 gab: E
 tema: mp-juridica
 ref: doutrina Pesquisa jurídica (metodologia da pesquisa em direito)
-armadilha: conceito
-dif: 2
-enunciado: Na pesquisa normativa, o texto publicado originalmente no Diário Oficial é sempre suficiente, dispensando a consulta a alterações posteriores, já que a norma não muda depois de publicada.
-comentario: Errado. Normas são alteradas, revogadas em parte e têm dispositivos vetados ou suspensos. A pesquisa normativa deve verificar a redação vigente e o histórico de alterações.
+armadilha: absoluto
+dif: 3
+enunciado: Na pesquisa normativa destinada a instruir a análise de infração cometida em 2022, quando vigorava a Resolução A, revogada em 2024 pela Resolução B, o analista deve basear-se exclusivamente no texto da Resolução B, pois o objeto desse tipo de pesquisa é a norma vigente.
+comentario: Errado. O texto vigente responde à pergunta sobre o direito de hoje; para fatos passados, a pesquisa normativa precisa recuperar a redação em vigor na data do fato, que em regra é a aplicável (tempus regit actum). A norma posterior pode importar, por exemplo se for mais favorável ao infrator, mas não é a única a examinar.
 
 === mp1-54
-gab: E
-tema: mp-juridica
-ref: doutrina Pesquisa jurídica (metodologia da pesquisa em direito)
-armadilha: conceito
-dif: 3
-enunciado: Na pesquisa normativa, dispositivo declarado inconstitucional pelo STF em controle concentrado continua aplicável enquanto não for formalmente revogado pelo Legislativo.
-comentario: Errado. A declaração de inconstitucionalidade em controle concentrado tem eficácia geral e efeito vinculante, e retira o dispositivo da aplicação, mesmo sem revogação formal. A pesquisa normativa deve verificar o controle de constitucionalidade.
-
-=== mp1-55
-gab: E
-tema: mp-juridica
-ref: doutrina Pesquisa jurídica (metodologia da pesquisa em direito)
-armadilha: conceito
-dif: 2
-enunciado: Na pesquisa jurisprudencial, a busca restrita a uma única palavra-chave garante a localização de todas as decisões relevantes sobre o tema.
-comentario: Errado. Decisões usam vocabulário variado. A busca deve combinar sinônimos, termos técnicos e dispositivos legais, e o pesquisador deve registrar os critérios usados.
-
-=== mp1-56
 gab: C
 tema: mp-juridica
 ref: doutrina Pesquisa jurídica (metodologia da pesquisa em direito)
-armadilha: conceito
+armadilha: absoluto
+dif: 2
+enunciado: Na pesquisa normativa, o fato de um dispositivo constar sem alterações do texto compilado da lei não basta para concluir que ele é aplicável: o dispositivo pode ter sido declarado inconstitucional em controle concentrado, ter a eficácia suspensa por medida cautelar ou depender de regulamentação ainda não editada.
+comentario: Certo. O texto compilado registra alterações e revogações feitas por outras normas, mas nem sempre as decisões judiciais que afetam o dispositivo. A pesquisa normativa completa confere também o controle de constitucionalidade e a existência do regulamento de que a regra dependa para produzir efeitos.
+
+=== mp1-55
+gab: C
+tema: mp-juridica
+ref: doutrina Pesquisa jurídica (metodologia da pesquisa em direito)
+armadilha: caso
 dif: 3
-enunciado: Na pesquisa doutrinária, a consulta a mais de um autor e a obras de correntes diferentes reduz o risco de o pesquisador tomar uma posição isolada como se fosse consenso.
-comentario: Certo. O mapeamento das correntes mostra onde há consenso e onde há divergência relevante.
+enunciado: Situação hipotética: para medir como um tribunal decide pedidos de indenização por vazamento de dados, um analista fez pesquisa jurisprudencial com a expressão “dano moral presumido” e verificou que 85% dos acórdãos localizados concederam a indenização. Assertiva: o percentual tende a superestimar a taxa de concessão, pois a expressão usada na busca costuma aparecer justamente nas decisões que acolhem o pedido.
+comentario: Certo. O termo de busca funciona como filtro: decisões que negam a indenização costumam usar outras expressões e ficam fora do resultado. A amostra localizada é enviesada pelo próprio critério de busca; o levantamento deveria partir de termos neutros quanto ao resultado, como o tema do pedido.
+
+=== mp1-56
+gab: E
+tema: mp-juridica
+ref: doutrina Pesquisa jurídica (metodologia da pesquisa em direito)
+armadilha: extrapolacao
+dif: 2
+enunciado: Em pesquisa doutrinária, o analista que encontra a mesma tese em seis manuais, cinco dos quais se limitam a reproduzir o argumento do sexto, e localiza dois artigos recentes que a contestam pode apresentá-la, em nota técnica, como entendimento pacífico da doutrina, dado o número de obras que a acolhem.
+comentario: Errado. Cinco dos manuais apenas repetem o sexto, de modo que há, na prática, um argumento, e não seis; e existem artigos que o contestam, o que afasta a ideia de entendimento pacífico. A pesquisa doutrinária pesa os fundamentos e registra as divergências, em vez de contar adesões.
 
 === mp1-57
 gab: E
 tema: mp-pesquisa
 ref: doutrina Métodos mistos (Creswell, Projeto de pesquisa)
-armadilha: conceito
-dif: 2
-enunciado: Métodos mistos exigem, necessariamente, que as etapas quantitativa e qualitativa sejam realizadas ao mesmo tempo, sendo vedados desenhos sequenciais.
-comentario: Errado. Os métodos mistos admitem desenhos convergentes (simultâneos) e sequenciais, explanatórios ou exploratórios, conforme a pergunta de pesquisa.
+armadilha: extrapolacao
+dif: 3
+enunciado: Situação hipotética: em desenho de métodos mistos sequencial explanatório, depois de levantamento com 1.000 empresas, a equipe escolheu para as entrevistas as empresas com resultados extremos ou inesperados no levantamento. Assertiva: a escolha compromete o desenho, pois a etapa qualitativa deveria usar amostra sorteada entre as respondentes, para preservar a representatividade.
+comentario: Errado. No desenho explanatório, a etapa qualitativa existe para explicar os resultados quantitativos, e a seleção intencional dos casos que mais precisam de explicação é o procedimento esperado. A representatividade estatística é requisito da etapa quantitativa, não das entrevistas.
 
 === mp1-58
-gab: E
+gab: C
 tema: mp-pesquisa
 ref: doutrina Métodos mistos (Creswell, Projeto de pesquisa)
-armadilha: conceito
+armadilha: caso
 dif: 3
-enunciado: A triangulação de dados, nos métodos mistos, tem como finalidade substituir a análise de uma das abordagens pela outra, de modo que só um tipo de dado precise ser interpretado.
-comentario: Errado. A triangulação coteja fontes e métodos diferentes sobre o mesmo fenômeno para fortalecer ou matizar as conclusões; os dois tipos de dados são analisados e integrados.
+enunciado: Situação hipotética: para verificar se as empresas cumprem a obrigação de registrar as operações de tratamento, uma equipe cruzou respostas a questionário, documentos apresentados pelas empresas e entrevistas com encarregados, e as três fontes apontaram na mesma direção. Assertiva: a convergência obtida por triangulação aumenta a confiança na conclusão, embora não afaste a possibilidade de um viés comum às três fontes, já que todas dependem do que as empresas declaram ou escolhem apresentar.
+comentario: Certo. A triangulação compara fontes ou métodos diferentes, e a concordância entre eles reforça o achado. Ela protege contra o erro próprio de cada fonte, mas não contra o que as três compartilham; aqui, todas partem das empresas, o que recomendaria acrescentar fonte independente, como a fiscalização no local.
