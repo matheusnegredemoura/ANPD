@@ -84,6 +84,8 @@ await cenario('Navegador limpo + responde questão antes de carregar a conta', {
   nuvem: nuvemBase, tNuvem: agora - 3600e3, local: null, ui: null, atrasoMs: 2500,
   acao: async (p) => {
     await p.waitForTimeout(300);
+    // Navegador limpo no celular: o roteiro fica em "Mais do dia", recolhido (abrir não grava nada na conta)
+    if (await p.locator('[data-acao="mais-do-dia"][aria-expanded="false"]').count()) await p.click('[data-acao="mais-do-dia"]');
     await p.click('[data-acao="iniciar-dia"]');
     await p.waitForSelector('#sessao:not([hidden])');
     if (await p.locator('button.alt').count()) await p.locator('button.alt').first().click(); else await p.click('.bolha.c');

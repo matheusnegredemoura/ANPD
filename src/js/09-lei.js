@@ -7,6 +7,7 @@ function marcarLido(art) {
   if (!Array.isArray(d.a) || !Object.isExtensible(d.a)) d.a = Array.from(d.a || []);
   if (!d.a.includes(art)) { d.a.push(art); ganharXP(artigosDeErros().has(art) ? XP_LER_ERRO : XP_LER); }
   if (!S.perfil.lidos[art]) S.perfil.lidos[art] = hojeISO();
+  notarLeitura(art);
   verificarConquistas();
   verificarRPG();
   Store.salvar('perfil');

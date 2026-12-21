@@ -4,7 +4,8 @@
 const SEM_REPETICAO = new Set(Q.filter((q) => q.ap != null && (BI.get(q.b) || {}).disciplina === 'linguas').map((q) => q.id));
 function rec(id) { return S.itens[id]; }
 function emRevisao(id) { const r = rec(id); return !!r && r[0] >= 0 && r[0] < 3 && !SEM_REPETICAO.has(id); }
-function vencida(id) { const r = rec(id); return emRevisao(id) && r[1] <= HOJE(); }
+// Item crônico de ponto ainda não lido depois do último erro fica fora até a leitura (padrão detectado, 05b-mentor.js)
+function vencida(id) { const r = rec(id); return emRevisao(id) && r[1] <= HOJE() && !foraAteLer(id); }
 // Item dominado parado há mais que o dobro do intervalo programado (o teto diário de manutenção atrasa a volta) conta
 // como nível 2 até ser revisto: o domínio não mostra como sabido o que não se confere há semanas
 function dominioItem(id) {
@@ -18,7 +19,7 @@ function dominioBloco(bid) {
   if (!qs.length) return null;
   return qs.reduce((s, q) => s + dominioItem(q.id), 0) / qs.length;
 }
-function dominadoVencido(id) { const r = rec(id); return !!r && r[0] >= 3 && r[1] <= HOJE() && !SEM_REPETICAO.has(id); }
+function dominadoVencido(id) { const r = rec(id); return !!r && r[0] >= 3 && r[1] <= HOJE() && !SEM_REPETICAO.has(id) && !foraAteLer(id); }
 function manutencaoFeitaHoje() { const d = S.perfil.dias[hojeISO()]; return (d && d.m) || 0; }
 // Itens dominados vencidos que entram hoje (respeitando o limite diário), dos mais atrasados para os mais recentes
 // Teto do dia: sobe com o volume real (até um quarto da mediana de itens por dia) e só até o fluxo que mantém a fila em
@@ -33,7 +34,8 @@ function tetoManutencao() {
 }
 function manutencaoHoje() {
   const resta = Math.max(0, tetoManutencao() - manutencaoFeitaHoje());
-  return resta ? Q.filter((q) => dominadoVencido(q.id)).sort((a, b) => rec(a.id)[1] - rec(b.id)[1]).slice(0, resta) : [];
+  // Os que já foram errados ou respondidos com dúvida vêm antes dos sempre certos (12/2026)
+  return resta ? Q.filter((q) => dominadoVencido(q.id)).sort((a, b) => prioritario(b) - prioritario(a) || rec(a.id)[1] - rec(b.id)[1]).slice(0, resta) : [];
 }
 // Ordem da fila (11/2026): primeiro o que está mais fresco em relação ao intervalo do nível (dias desde a última
 // resposta ÷ 1, 2 ou 4 nos níveis 0, 1 e 2), e não o vencido há mais tempo. Com fila maior que a sessão, o mais antigo
@@ -72,6 +74,7 @@ function podarPerfil() {
   delete S.perfil.migr; delete S.perfil.migrado;
   const limite = isoDeNum(HOJE() - 14);
   for (const [iso, d] of Object.entries(S.perfil.dias || {})) if (iso < limite && d.a && d.a.length) d.a = [];
+  podarMarcas();
 }
 function ativo(iso) { const d = S.perfil.dias[iso]; return !!d && (d.r + (d.k || 0) / 2) >= MIN_DIA_ATIVO; }
 
@@ -391,6 +394,7 @@ function registrar(q, resp, duvida) {
   if (eraManutencao) { d.m = (d.m || 0) + 1; if (ok && !duvida) d.mc = (d.mc || 0) + 1; }
   if (pontual) { d.mp = (d.mp || 0) + 1; if (ok && !duvida) d.mpc = (d.mpc || 0) + 1; }
   if (ok === false) sugerirPesquisaDoErro(q);
+  notarPonto(q, ok);
   return ok;
 }
 // Avaliador de cansaço. Depois de CANSACO_MIN itens no dia, olha os 20 últimos: há cansaço quando você erra o que já
@@ -744,7 +748,7 @@ function selecionar(pool, n, filtro) {
   for (const q of pool) {
     const r = rec(q.id);
     if (!r || r[0] < 0) { if (!RESERVA_MEDIDA.has(q.id)) novas.push(q); }
-    else if (SEM_REPETICAO.has(q.id)) resto.push(q);
+    else if (SEM_REPETICAO.has(q.id) || foraAteLer(q.id)) resto.push(q);
     else if (r[0] < 3 && r[1] <= hoje) venc.push(q);
     else if (r[0] < 3) lista.push(q);
     else if (r[1] <= hoje) domV.push(q);

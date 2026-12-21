@@ -144,6 +144,8 @@ function folhaAula(id) {
     '<h3>Armadilhas</h3><ul class="lista-chave armadilhas">' + st.armadilhas.map((c) => '<li>' + esc(c) + '</li>').join('') + '</ul>';
   abrirFolha(html, 'Aula: ' + st.nome);
   UI.folhaAula = id;
+  notarLeitura('tm:' + id);
+  Store.salvar('perfil');
 }
 function renderTrilhas() {
   if (UI.subtema && SUBTEMAS.get(UI.subtema)) return renderSubtema(UI.subtema);

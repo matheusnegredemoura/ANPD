@@ -17,7 +17,7 @@ const CAMPOS_UI = ['modo', 'n', 'filtro', 'prova', 'blocos', 'blocosCards', 'cam
 function prefsUI() { const o = {}; for (const k of CAMPOS_UI) if (UI[k] !== undefined) o[k] = UI[k]; return o; }
 function salvarUI() {
   const p = prefsUI();
-  gravarLS(CHAVE_UI, Object.assign({ vista: UI.vista }, p));
+  gravarLS(CHAVE_UI, Object.assign({ vista: UI.vista, maisDia: UI.maisDia }, p));
   if (JSON.stringify(p) !== JSON.stringify(S.perfil.ui || null)) { S.perfil.ui = p; Store.salvar('perfil'); }
 }
 // Preferências vindas da conta (outro aparelho, navegador limpo ou versão nova do painel)
@@ -29,7 +29,7 @@ function aplicarPrefs() {
   UI.blocosCards = (UI.blocosCards || []).filter((b) => BI.has(b));
   if (!LEIS[UI.lei]) UI.lei = 'lgpd';
   if (!TEMAS.some(([v]) => v === UI.tema)) UI.tema = 'auto';
-  gravarLS(CHAVE_UI, Object.assign({ vista: UI.vista }, prefsUI()));
+  gravarLS(CHAVE_UI, Object.assign({ vista: UI.vista, maisDia: UI.maisDia }, prefsUI()));
   aplicarTema();
 }
 // Tema: 'auto' segue o aparelho e o claude.ai; 'horario' fica escuro das 19h às 6h. A escolha acompanha a conta.
@@ -49,12 +49,19 @@ function temaEscuroAtivo() {
   if (raiz.dataset.theme) return raiz.dataset.theme === 'dark';
   return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
 }
+// Tonalidade pela hora do dia (data-atmo): manhã das 5h às 12h, tarde até as 18h, noite no resto. Muda só o fundo e o
+// degradê do topo de Hoje, nos dois temas; o contraste do texto é o mesmo nas três
+function aplicarAtmosfera() {
+  const h = new Date().getHours();
+  document.documentElement.dataset.atmo = h >= 5 && h < 12 ? 'manha' : h >= 12 && h < 18 ? 'tarde' : 'noite';
+}
 if (!TEMAS.some(([v]) => v === UI.tema)) UI.tema = 'auto';
 aplicarTema();
+aplicarAtmosfera();
 // Em Automático, o ícone do topo acompanha a troca de tema do aparelho
 try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => renderTopo()); } catch (e) { /* navegador antigo */ }
-// No modo pelo horário, confere a hora a cada minuto
-setInterval(() => { if (UI.tema === 'horario') { const antes = document.documentElement.dataset.tema; aplicarTema(); if (antes !== document.documentElement.dataset.tema) renderTopo(); } }, 60000);
+// A cada minuto, confere a hora: tonalidade do fundo e, no modo pelo horário, o tema
+setInterval(() => { aplicarAtmosfera(); if (UI.tema === 'horario') { const antes = document.documentElement.dataset.tema; aplicarTema(); if (antes !== document.documentElement.dataset.tema) renderTopo(); } }, 60000);
 
 /* ================= Persistência ================= */
 // Junção de duas cópias do mesmo documento (a da conta e a deste navegador).
@@ -150,6 +157,8 @@ function mesclarDoc(n, nuvem, local, localNovo) {
   // quando a mais nova não tem nenhuma
   p.dispensados = Object.assign({}, velho.dispensados, novo.dispensados);
   p.recuperados = Object.assign({}, velho.recuperados, novo.recuperados);
+  // Causa do erro marcada em qualquer aparelho; no mesmo item, vale a da cópia mais nova (inclusive a desmarcação, '')
+  p.causaErro = Object.assign({}, velho.causaErro, novo.causaErro);
   // Sessões pausadas: cada uma fica com o registro mais recente dos dois aparelhos (um simulado pela metade num deles
   // não some porque o outro gravou depois); a marca de encerrada, mais nova, vence a pausa antiga
   p.pausas = mesclarMapa(velho.pausas, novo.pausas, (a, b) => (num(b && b.ts) >= num(a && a.ts) ? b : a));
@@ -157,6 +166,17 @@ function mesclarDoc(n, nuvem, local, localNovo) {
   p.lidos = mesclarMapa(nuvem.lidos, local.lidos, (a, b) => (b < a ? b : a));
   p.trilha = mesclarMapa(nuvem.trilha, local.trilha, (a, b) => (b < a ? b : a));
   p.recordes = mesclarMapa(nuvem.recordes, local.recordes, (a, b) => Math.max(num(a), num(b)));
+  // Padrão detectado: marcas de erro e acerto por ponto e de leitura, a mais recente de cada lado; a anistia feita em
+  // qualquer aparelho não se repete no outro
+  // As contagens desde a leitura (posições 2 a 4) vêm do lado com a leitura mais recente; na mesma, do que contou mais
+  p.pontoMarcas = mesclarMapa(nuvem.pontoMarcas, local.pontoMarcas, (a, b) => {
+    if (!a || !b) return a || b;
+    const c = num(a[4]) !== num(b[4]) ? (num(a[4]) > num(b[4]) ? a : b) : num(a[2]) >= num(b[2]) ? a : b;
+    return [Math.max(num(a[0]), num(b[0])), Math.max(num(a[1]), num(b[1]))].concat(c.length > 2 ? [num(c[2]), num(c[3]), num(c[4])] : []);
+  });
+  p.leitura = mesclarMapa(nuvem.leitura, local.leitura, (a, b) => Math.max(num(a), num(b)));
+  p.anistia = [nuvem.anistia, local.anistia].filter(Boolean).sort()[0];
+  if (nuvem.anistiaV || local.anistiaV) p.anistiaV = Math.max(num(nuvem.anistiaV), num(local.anistiaV));
   p.criado = [nuvem.criado, local.criado].filter(Boolean).sort()[0] || hojeISO();
   if (!p.ui && velho.ui) p.ui = velho.ui;
   p.rpg = mesclarRPG(velho.rpg, novo.rpg);
@@ -323,6 +343,7 @@ const Store = {
     if (sujos.length) this.salvar(...sujos);
     // Primeira abertura com preferências na conta: leva as deste navegador
     if (!S.perfil.ui) salvarUI();
+    try { migrarAnistia(); aliviarFila(); } catch (e) { registrarErro('reagendar a revisão (anistia)', e); }
     renderTudo();
   },
   salvar(...nomes) {

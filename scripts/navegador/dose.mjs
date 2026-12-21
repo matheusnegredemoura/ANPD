@@ -1,0 +1,152 @@
+// Dose da manhã: Hoje enxuto (destaque com a dose, "Mais do dia" recolhido), um toque abre o artigo do erro mais
+// recente e depois 15 questões (2 de português e 2 de inglês, 2 ou 3 dominados vencidos, até 5 erradas ou com dúvida, e
+// o resto pelo peso do edital corrigido pela prática dos últimos 14 dias). Feita e depois das 17h, "Hoje já valeu" com
+// 5 minutos de cards; à noite sem ela, a dose mínima de 5 erradas. No dia da prova, nada de dose.
+import { abrirNavegador, placar } from './comum.mjs';
+import { abrirSemeado, banco, itensDistintos, responderItem } from './semente.mjs';
+
+const browser = await abrirNavegador();
+const { conferir, passo, fim } = placar();
+const todosErros = [];
+const { disc } = banco();
+
+// 4 erros de LGPD, 4 de outras disciplinas (fora línguas) e 1 acerto com dúvida, todos vencidos hoje e em pontos
+// diferentes (nenhum padrão detectado)
+const usados = new Set();
+const lgpd = itensDistintos((q) => disc(q) === 'lgpd' && !q.o, 4, usados);
+const outros = itensDistintos((q) => disc(q) && disc(q) !== 'lgpd' && disc(q) !== 'linguas' && !q.o, 4, usados);
+const duvida = itensDistintos((q) => disc(q) === 'eca' && !q.o, 1, usados);
+const itens = {};
+lgpd.concat(outros).forEach((q, i) => { itens[q.id] = [0, 0, 0, 1, -1 - (i % 3), 0, 0, 0]; });
+for (const q of duvida) itens[q.id] = [2, 0, 1, 0, -2, 1, 0, 1];
+const semeados = new Set(Object.keys(itens));
+const errados = new Set(lgpd.concat(outros).map((q) => q.id));
+
+await passo('de manhã, Hoje mostra a dose e recolhe o resto', async () => {
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, itens });
+  const btn = (await p.textContent('#vista-hoje .cartao.hero [data-acao="dose"]')).trim();
+  conferir('botão da dose da manhã no destaque', /^Dose da manhã · 20 min$/.test(btn), btn);
+  conferir('roteiro recolhido em Mais do dia', (await p.locator('#vista-hoje .roteiro').count()) === 0 && (await p.locator('[data-acao="mais-do-dia"][aria-expanded="false"]').count()) === 1);
+  conferir('sem padrão detectado (cada erro num artigo)', (await p.locator('.cartao.padrao').count()) === 0);
+  await p.click('[data-acao="mais-do-dia"]');
+  conferir('Mais do dia abre o roteiro', (await p.locator('#vista-hoje .roteiro').count()) >= 1);
+  await p.click('[data-acao="mais-do-dia"]');
+
+  await p.click('[data-acao="dose"]');
+  await p.waitForSelector('#folha:not([hidden]) [data-acao="dose-comecar"]');
+  const folha = (await p.textContent('#folha')).replace(/\s+/g, ' ');
+  conferir('a dose começa pelo artigo', /Dose da manhã · 1 de 2/.test(folha) && (await p.locator('#folha .texto-lei').count()) === 1, folha.slice(0, 120));
+  await p.click('[data-acao="dose-comecar"]');
+  await p.waitForSelector('#sessao:not([hidden]) .item-num');
+  // O app roda numa função fechada: a sessão se lê pela tela (cabeçalho e item) e o efeito, pelo armazenamento. O item
+  // errado pode voltar trocado por um gêmeo inédito; o original então ganha a data de hoje
+  const cab = (await p.textContent('#sessao .sessao-topo .tit span')).trim();
+  conferir('15 questões', /de 15\b/.test(cab), cab);
+  const { QI } = banco(), ids = [];
+  for (let i = 0; i < 15; i++) {
+    ids.push(await responderItem(p, true));
+    await p.click('#sessao [data-acao="proximo"]');
+  }
+  const ds = ids.map((id) => disc(QI.get(id)));
+  // Sem prática recente que conte (menos de 20 itens), vale o peso do edital: LGPD tem uns 35% da prova fora línguas
+  const nL = ds.filter((d) => d === 'lgpd').length;
+  conferir('LGPD no peso do edital (3 a 5 das 11 fora línguas)', nL >= 3 && nL <= 5, ds.join(','));
+  const blocos = ids.map((id) => QI.get(id).b);
+  conferir('2 de português e 2 de inglês', blocos.filter((b) => b === 'portugues').length >= 2 && blocos.filter((b) => b === 'ingles').length >= 2, blocos.join(','));
+  const its = await p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).itens);
+  const hoje = Math.max(...Object.values(its).map((r) => r[4]));
+  const vistos = [...semeados].filter((id) => its[id][4] === hoje);
+  conferir('de 3 a 5 erradas ou com dúvida', vistos.length >= 3 && vistos.length <= 5, vistos.length + ': ' + vistos.join(','));
+  await p.waitForSelector('#sessao [data-acao="fechar-sessao"]');
+  await p.click('#sessao [data-acao="fechar-sessao"]');
+  await p.waitForTimeout(200);
+  const hero = (await p.textContent('#vista-hoje .cartao.hero')).replace(/\s+/g, ' ');
+  conferir('feita de manhã: o destaque diz que o essencial está feito', /Dose feita/.test(hero) && /15 itens hoje · 100% de acerto/.test(hero), hero.slice(0, 160));
+  const feito = await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('painel-anpd-v3')).perfil.feitos).filter((k) => k.startsWith('dose:')));
+  conferir('a dose fica marcada no dia', feito.length === 1, feito.join(','));
+  todosErros.push(...erros);
+  await ctx.close();
+});
+
+await passo('à noite, com a dose feita: "Hoje já valeu" e 5 minutos de cards', async () => {
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 20, itens, perfilExtra: { feitos: { 'dose:{hoje}': 1 }, dias: { hoje: { r: 15, c: 12, e: 3, b: 0, xp: 0, k: 0, nc: 0, a: [], t: {} } } } });
+  const hero = (await p.textContent('#vista-hoje .cartao.hero')).replace(/\s+/g, ' ');
+  conferir('Hoje já valeu, com o resumo', /Hoje já valeu/.test(hero) && /15 itens hoje · 80% de acerto/.test(hero), hero.slice(0, 160));
+  conferir('opção de 5 minutos de cards', (await p.locator('.cartao.hero [data-acao="cards-5min"]').count()) === 1);
+  conferir('sem botão de dose', (await p.locator('.cartao.hero [data-acao="dose"]').count()) === 0);
+  todosErros.push(...erros);
+  await ctx.close();
+});
+
+await passo('à noite, sem a dose: a dose mínima traz 5 erradas', async () => {
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 20, itens });
+  const btn = (await p.textContent('.cartao.hero [data-acao="dose-minima"]')).trim();
+  conferir('botão da dose mínima', /Dose mínima · 5 itens/.test(btn), btn);
+  await p.click('[data-acao="dose-minima"]');
+  await p.waitForSelector('#sessao:not([hidden]) .item-num');
+  const cab = (await p.textContent('#sessao .sessao-topo .tit span')).trim();
+  conferir('5 itens', /de 5\b/.test(cab), cab);
+  for (let i = 0; i < 5; i++) { await responderItem(p, true); await p.click('#sessao [data-acao="proximo"]'); }
+  const its = await p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).itens);
+  const hoje = Math.max(...Object.values(its).map((r) => r[4]));
+  conferir('todos já errados ou com dúvida', [...semeados].filter((id) => its[id][4] === hoje).length === 5);
+  todosErros.push(...erros);
+  await ctx.close();
+});
+
+await passo('à noite, sem a dose mas depois do simulado: o dia já rendeu e o anel diz meta batida', async () => {
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 20, itens, perfilExtra: { dias: { hoje: { r: 120, c: 90, e: 30, b: 0, xp: 0, k: 0, nc: 0, a: [], t: {} } } } });
+  const hero = (await p.textContent('#vista-hoje .cartao.hero')).replace(/\s+/g, ' ');
+  conferir('o dia já rendeu, com o resumo', /O dia já rendeu/.test(hero) && /120 itens hoje · 75% de acerto/.test(hero) && !/Cansado/.test(hero), hero.slice(0, 200));
+  conferir('a dose mínima fica como opção', (await p.locator('.cartao.hero [data-acao="dose-minima"]').count()) === 1);
+  const anel = (await p.textContent('#vista-hoje .anel .meio')).replace(/\s+/g, ' ').trim();
+  conferir('anel: 120 e meta batida, sem "120 de 20"', /^120\s*meta batida$/.test(anel), anel);
+  todosErros.push(...erros);
+  await ctx.close();
+});
+
+await passo('com LGPD praticada demais e a fila de dominados cheia: a dose corrige a mistura e traz 3 dominados', async () => {
+  const u = new Set(semeados);
+  // 40 de LGPD respondidos nos últimos dias (nível 3, sem vencer) e 15 dominados vencidos de outras disciplinas
+  const muitos = itensDistintos((q) => disc(q) === 'lgpd', 40, u), dom = itensDistintos((q) => disc(q) && !['lgpd', 'linguas'].includes(disc(q)), 15, u);
+  const its0 = {};
+  muitos.forEach((q, i) => { its0[q.id] = [3, 5, 1, 0, -1 - (i % 5), 0, 0, 1]; });
+  for (const q of dom) its0[q.id] = [4, -3, 3, 0, -25, 0, 0, 1];
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, itens: its0 });
+  await p.click('[data-acao="dose"]');
+  if (await p.locator('#folha:not([hidden]) [data-acao="dose-comecar"]').count()) await p.click('[data-acao="dose-comecar"]');
+  await p.waitForSelector('#sessao:not([hidden]) .item-num');
+  const { QI } = banco(), ids = [];
+  for (let i = 0; i < 15; i++) { ids.push(await responderItem(p, true)); await p.click('#sessao [data-acao="proximo"]'); }
+  const ds = ids.map((id) => disc(QI.get(id)));
+  conferir('15 questões', ids.length === 15);
+  conferir('nenhuma de LGPD (passou do dobro do peso)', !ds.includes('lgpd'), ds.join(','));
+  const its = await p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).itens);
+  const hoje = Math.max(...Object.values(its).map((r) => r[4]));
+  const feitos = dom.filter((q) => its[q.id][4] === hoje);
+  conferir('3 dominados vencidos dentro da dose', feitos.length === 3, String(feitos.length));
+  todosErros.push(...erros);
+  await ctx.close();
+});
+
+await passo('no dia da prova: sem dose, sem "dia livre", uma mensagem calma; no dia seguinte, nada quebra', async () => {
+  const d = new Date(), iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, itens, perfilExtra: { edital: { prova: iso } }, maisDia: true });
+  const hero = (await p.textContent('#vista-hoje .cartao.hero')).replace(/\s+/g, ' ');
+  conferir('mensagem de dia de prova', /Dia da prova/.test(hero) && /Boa prova/.test(hero), hero.slice(0, 200));
+  conferir('sem botão de dose nem de dose mínima', (await p.locator('#vista-hoje [data-acao="dose"], #vista-hoje [data-acao="dose-minima"]').count()) === 0);
+  const tela = (await p.textContent('#vista-hoje')).replace(/\s+/g, ' ');
+  conferir('o dia não aparece como livre', !/Dia livre/.test(tela) && /nada a estudar hoje/.test(tela), tela.slice(0, 300));
+  todosErros.push(...erros);
+  await ctx.close();
+  const ontem = new Date(d.getTime() - 864e5), isoOntem = ontem.getFullYear() + '-' + String(ontem.getMonth() + 1).padStart(2, '0') + '-' + String(ontem.getDate()).padStart(2, '0');
+  const depois = await abrirSemeado(browser, { hora: 7, itens, perfilExtra: { edital: { prova: isoOntem } }, maisDia: true });
+  const t2 = (await depois.p.textContent('#vista-hoje')).replace(/\s+/g, ' ');
+  conferir('depois da prova: a dose volta e a contagem diz que a data passou', (await depois.p.locator('#vista-hoje [data-acao="dose"]').count()) === 1 && /passou/.test(t2) && !/NaN|undefined/.test(t2), t2.slice(0, 200));
+  todosErros.push(...depois.erros);
+  await depois.ctx.close();
+});
+
+conferir('sem erro de página', !todosErros.length, todosErros.join(' | '));
+await browser.close();
+fim(todosErros);

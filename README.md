@@ -50,6 +50,8 @@ dados/claro.json        artigos das trilhas em português claro (chave lei:artig
 dados/cronograma.json   cronograma diário até a prova provável (151 dias)
 dados/cebraspe.json     página Como o Cebraspe cobra (cada item citado precisa existir no banco)
 dados/discursivas.json  temas de discursiva com quesitos (cada quesito precisa de um conceito por nota)
+dados/carta.json        carta do mentor no topo de Hoje (aparece no dia da data e no seguinte)
+dados/ciclo-noturno.json chave da tarefa noturna: ela só age com "ativo": true, ligado quando sair a versão com o edital
 src/                    app.html, app.css e js/ (o código do app, um arquivo por parte; o build junta na ordem do nome)
 scripts/                validador, build e testes
 dist/                   app gerado pelo build, fora do git (index.html completo; artifact.html para publicar)

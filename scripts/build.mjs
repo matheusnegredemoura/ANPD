@@ -298,6 +298,7 @@ export function montarDados() {
     armadilhas: ARMADILHAS,
     armadilhasANPD,
     mentor,
+    carta: JSON.parse(ler('dados', 'carta.json')),
     questoes: lista,
     apoios,
     lei,
