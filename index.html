@@ -1420,6 +1420,34 @@ details.grupo-q .g-dom span{white-space:nowrap}
 /* Na folha do padrão, o título já diz o artigo: o cabeçalho do artigo fica só com a estrutura (capítulo, seção) */
 .folha-ponto .art-inline-cab>b{display:none}
 
+/* ===== Tabelas largas em fichas no celular (fichasTabelas, em 13-backup.js) ===== */
+@media (max-width:599px){
+  .tabela.fichas thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tabela.fichas,.tabela.fichas tbody,.tabela.fichas tr,.tabela.fichas td,.tabela.fichas tbody th{display:block;width:auto}
+  .tabela.fichas tr{border:1px solid var(--line);border-radius:var(--r-md);padding:10px 14px;margin-bottom:8px;background:var(--surface)}
+  .tabela.fichas td,.tabela.fichas tbody th{border:0;padding:3px 0;text-align:left}
+  .tabela.fichas td.num{text-align:left}
+  .tabela.fichas tr>:first-child{font-weight:700;font-size:.95rem;padding-bottom:4px}
+  .tabela.fichas tr>:not(:first-child)[data-c]::before{content:attr(data-c);display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-top:4px}
+  .tabela-env:has(.tabela.fichas){overflow:visible}
+}
+
+/* ===== Simulado: folha com a grade dos itens ===== */
+.grade-btn{align-self:flex-start;margin:6px 0 0}
+.grade-itens{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin-top:10px}
+.gi{min-height:48px;border-radius:12px;border:1.5px solid var(--line-strong,var(--line));background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;position:relative}
+.gi.marcado{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.gi.branco{background:var(--surface-2);border-style:dashed;color:var(--ink-2)}
+.gi.atual{outline:3px solid var(--accent);outline-offset:2px}
+.gi.duv::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.gi-leg{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px;border:1.5px solid var(--line)}
+.gi-leg.marcado{background:var(--accent);border-color:var(--accent)}
+.gi-leg.branco{background:var(--surface-2);border-style:dashed}
+
+/* ===== Lei seca: nome curto no seletor, nome completo logo abaixo ===== */
+.lei-nome{margin:0;font-weight:600;font-size:1rem;line-height:1.35}
+.lei-topo .lei-nome+.lei-info{margin-top:-6px}
+
 </style>
 
 <div class="app" id="app">
@@ -5713,8 +5741,25 @@ function renderTira() {
     else if (r) cls = r === QI.get(id).g ? 'C' : 'E';
     if (id === atual) cls += ' atual';
     const i = '<i class="' + cls.trim() + '"></i>';
-    return sessao.modo === 'simulado' ? '<button data-acao="ir-item" data-i="' + k + '" aria-label="Item ' + (k + 1) + ': ' + (r ? (r === BRANCO ? 'em branco' : 'marcado') : 'sem resposta') + '"' + (id === atual ? ' aria-current="step"' : '') + '>' + i + '</button>' : i;
-  }).join('') + '</div>';
+    return i;
+  }).join('') + '</div>' +
+    // Simulado (12/2026): a tira é só a barra de progresso; a navegação vai para a folha com a grade dos itens
+    (sessao.modo === 'simulado' ? '<button class="btn pequeno grade-btn" data-acao="grade-itens">Itens · ' + Object.keys(sessao.resp).length + ' de ' + sessao.ids.length + ' marcados</button>' : '');
+}
+// Folha com a grade numerada do simulado: cada item com o estado (sem resposta, marcado, em branco, com dúvida) e o
+// atual em destaque; tocar leva ao item e fecha a folha
+function folhaGradeItens() {
+  if (!sessao) return;
+  const atual = sessao.i, n = sessao.ids.length, marc = Object.keys(sessao.resp).length;
+  const brancos = sessao.ids.filter((id) => sessao.resp[id] === BRANCO).length;
+  const cel = sessao.ids.map((id, k) => {
+    const r = sessao.resp[id], est = r ? (r === BRANCO ? 'branco' : 'marcado') : 'vazio';
+    const nome = { vazio: 'sem resposta', marcado: 'marcado', branco: 'em branco' }[est] + (sessao.duv[id] ? ', com dúvida' : '');
+    return '<button class="gi ' + est + (k === atual ? ' atual' : '') + (sessao.duv[id] ? ' duv' : '') + '" data-acao="ir-item" data-i="' + k + '" aria-label="Item ' + (k + 1) + ': ' + nome + '"' + (k === atual ? ' aria-current="step"' : '') + '>' + (k + 1) + '</button>';
+  }).join('');
+  abrirFolha(cabFolha('Simulado', pl(marc, 'item marcado', 'itens marcados') + ' de ' + n) +
+    '<p class="pequeno mudo legenda-grade"><span class="gi-leg marcado"></span>marcado · <span class="gi-leg branco"></span>em branco (' + brancos + ') · <span class="gi-leg vazio"></span>sem resposta (' + (n - marc) + ')</p>' +
+    '<div class="grade-itens">' + cel + '</div>', 'Itens do simulado');
 }
 // No simulado, quanto já foi respondido em cada parte da prova (o em branco marcado conta como resposta). Nada de nota:
 // o gabarito só aparece no fim
@@ -6589,7 +6634,7 @@ function legendaCamadas(soTexto) {
 }
 function seletorLei() {
   return '<label class="so-leitor" for="sel-lei">Norma</label><select id="sel-lei" class="sel-lei" data-acao="sel-lei">' +
-    GRUPOS.map((g) => '<optgroup label="' + esc(g.nome) + '">' + g.ids.map((id) => '<option value="' + esc(id) + '"' + (id === UI.lei ? ' selected' : '') + '>' + esc(LEIS[id].nome) + '</option>').join('') + '</optgroup>').join('') + '</select>';
+    GRUPOS.map((g) => '<optgroup label="' + esc(g.nome) + '">' + g.ids.map((id) => '<option value="' + esc(id) + '"' + (id === UI.lei ? ' selected' : '') + ' title="' + esc(LEIS[id].nome) + '">' + esc(LEIS[id].curto || LEIS[id].nome) + '</option>').join('') + '</optgroup>').join('') + '</select>';
 }
 function primeiraLinha(a) { const ls = a.texto.split('\n'); return (/^Article \d+$/.test(ls[0]) && ls[1] ? ls[1] : ls[0]).replace(/^(Art\.|CLÁUSULA|APÊNDICE|ENUNCIADO)\s*[\dIVXL\-A-Zº°o.]+\s*/, '').replace(/^[IVXL]+ - /, ''); }
 
@@ -6650,6 +6695,7 @@ function renderLei() {
     '<div class="secao lei-topo"><div class="lei-barra"><div class="sel-lei-caixa">' + seletorLei() + '</div>' +
     '<input class="busca" aria-keyshortcuts="/" id="busca-lei" type="search" placeholder="Buscar nas normas" title="Ex.: quinze dias, encarregado, Senado" value="' + esc(UI.busca) + '" aria-label="Buscar em todas as normas"></div>' +
     (L.aviso ? '<p class="aviso-conferir">' + esc(L.aviso) + '</p>' : '') +
+    '<p class="lei-nome">' + esc(L.nome) + '</p>' +
     '<p class="pequeno mudo lei-info">' + pl(arts.length, 'unidade', 'unidades') + ' · ' + lidos + ' lida' + (lidos === 1 ? '' : 's') + ' · ' + pl((arts.reduce((n, a) => n + (POR_ART.get(a.k) || []).length, 0)), 'questão ligada', 'questões ligadas') + ' · <a href="' + esc(L.url) + '" target="_blank" rel="noopener">Fonte oficial ↗</a></p>' +
     '<div class="chips"><button class="chip" data-acao="ranking" aria-pressed="' + (UI.ranking && !UI.termometro) + '">Mais importantes primeiro</button><button class="chip" data-acao="ler-tudo">Ler do início</button></div>' +
     '<details class="como-funciona"><summary>Como ler a grade</summary><p class="pequeno mudo">Estrelas: quanto o artigo cai, comparado com os outros desta norma. Pontos: seus acertos e erros. Cor da borda: vermelho, você erra; amarelo, atenção; verde, domina.</p></details></div>';
@@ -8260,6 +8306,21 @@ const emOrdem = (v) => v === 'lei' || (v === 'mais' && UI.mais === 'glossario');
 for (const v of VISTAS) { const el = document.getElementById('vista-' + v); if (el) new MutationObserver(() => alvenaria(v)).observe(el, { childList: true }); }
 let alvenariaTimer = null;
 window.addEventListener('resize', () => { clearTimeout(alvenariaTimer); alvenariaTimer = setTimeout(() => alvenaria(UI.vista), 150); });
+// Tabelas largas em fichas no celular (12/2026): cada célula leva o rótulo da coluna (data-c), e abaixo de 600 px o CSS
+// mostra cada linha como um cartão, com a primeira célula como título e os rótulos como legenda. No monitor, a tabela
+// continua. Vale para toda tabela .tabela de três colunas ou mais, menos a de digitar o edital (campos curtos, já cabe)
+function fichasTabelas(raiz) {
+  for (const t of raiz.querySelectorAll('table.tabela:not([data-fichas])')) {
+    t.dataset.fichas = '1';
+    const cab = [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+    if (cab.length < 3 || t.matches('.ed-tabela')) continue;
+    t.classList.add('fichas');
+    for (const tr of t.querySelectorAll('tbody tr')) [...tr.children].forEach((c, i) => { if (cab[i] && !c.dataset.c) c.dataset.c = cab[i]; });
+  }
+}
+let fichasPendente = false;
+new MutationObserver(() => { if (fichasPendente) return; fichasPendente = true; requestAnimationFrame(() => { fichasPendente = false; fichasTabelas(document); }); }).observe(document.body, { childList: true, subtree: true });
+fichasTabelas(document);
 // Página do subtema já na parte pedida: na lei, abre o primeiro artigo ainda não lido; na aula do dia, dá baixa no passo
 function abrirSubtemaEm(id, parte) {
   if (!SUBTEMAS.get(id)) return;
@@ -8434,7 +8495,8 @@ async function executar(a, alvo) {
     case 'som': UI.som = !UI.som; salvarUI(); tocar('acerto'); renderSessao(); break;
     case 'foco': UI.foco = !UI.foco; salvarUI(); renderSessao(); break;
     case 'anterior': if (sessao && sessao.i > 0) { sessao.i--; renderSessao(); } break;
-    case 'ir-item': if (sessao) { sessao.i = Number(alvo.dataset.i); renderSessao(); } break;
+    case 'ir-item': if (sessao) { sessao.i = Number(alvo.dataset.i); if (alvo.closest('#folha')) fecharFolha(); renderSessao(); } break;
+    case 'grade-itens': folhaGradeItens(); break;
     case 'entregar': if (sessao) { sessao.confirmar = 'entregar'; renderSessao(); document.getElementById('sessao').scrollTop = 0; } break;
     case 'confirmar-entrega': if (sessao) { sessao.confirmar = null; finalizar(); } break;
     case 'cancelar-conf': if (sessao) { sessao.confirmar = null; renderSessao(); } break;
