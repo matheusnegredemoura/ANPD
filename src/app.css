@@ -1395,3 +1395,17 @@ details.grupo-q .g-dom span{white-space:nowrap}
 /* ===== Página 4 · Cards ===== */
 .cards-topo{display:flex;flex-direction:column;gap:12px}
 .cards-topo details.como-funciona{margin:0}
+
+/* ===== Página 5 · Lei seca ===== */
+.lei-topo{display:flex;flex-direction:column;gap:10px}
+.lei-barra{display:flex;gap:8px;align-items:stretch}
+.lei-barra .sel-lei-caixa{flex:1 1 0;min-width:0;margin:0}
+.lei-barra .sel-lei{min-height:46px;text-overflow:ellipsis}
+.lei-barra .busca{flex:1.2 1 0;min-width:0;margin:0}
+.lei-info{margin:0}
+.lei-topo .chips{margin:0}
+.lei-topo details.como-funciona{margin:-6px 0 0}
+/* Caixas de apoio (pesquisar termos, leitura fria) sem tracejado: fundo levemente destacado, como os agrupados do iOS */
+.pesquisar-box{border:0;background:var(--surface-2);border-radius:var(--r-md,12px);padding:12px 14px}
+.chip.termo-chip{border-style:solid;border-color:var(--line);background:var(--surface)}
+.fria-aviso{border:0;background:var(--surface-2);border-radius:var(--r-md,12px);padding:10px 14px}

@@ -263,7 +263,7 @@ function legendaCamadas(soTexto) {
     item('teste', soTexto ? 'Testar: esconder prazos e deve × pode' : 'Testar: esconder prazos, deve × pode e lacunas', 'background:var(--surface-2);border:1px solid var(--line)') + '</div>';
 }
 function seletorLei() {
-  return '<label class="rotulo" for="sel-lei">Norma</label><select id="sel-lei" class="sel-lei" data-acao="sel-lei">' +
+  return '<label class="so-leitor" for="sel-lei">Norma</label><select id="sel-lei" class="sel-lei" data-acao="sel-lei">' +
     GRUPOS.map((g) => '<optgroup label="' + esc(g.nome) + '">' + g.ids.map((id) => '<option value="' + esc(id) + '"' + (id === UI.lei ? ' selected' : '') + '>' + esc(LEIS[id].nome) + '</option>').join('') + '</optgroup>').join('') + '</select>';
 }
 function primeiraLinha(a) { const ls = a.texto.split('\n'); return (/^Article \d+$/.test(ls[0]) && ls[1] ? ls[1] : ls[0]).replace(/^(Art\.|CLÁUSULA|APÊNDICE|ENUNCIADO)\s*[\dIVXL\-A-Zº°o.]+\s*/, '').replace(/^[IVXL]+ - /, ''); }
@@ -321,13 +321,13 @@ function renderLei() {
   const lidos = arts.filter((a) => S.perfil.lidos && S.perfil.lidos[a.k]).length;
   const nLidos = Object.keys(S.perfil.lidos || {}).length;
   let html = '<div class="cab-grande"><span class="olho-cab"><span class="ponto-atmo" aria-hidden="true"></span>' + pl(Object.keys(LEIS).length, 'norma', 'normas') + ' · ' + pl(nLidos, 'artigo lido', 'artigos lidos') + '</span><h1>Lei seca</h1></div>' +
-    '<div class="secao"><div class="sel-lei-caixa">' + seletorLei() + '</div>' +
-    '<div class="secao-cab"><h2>' + esc(L.nome) + '</h2><a class="pequeno" href="' + esc(L.url) + '" target="_blank" rel="noopener">Fonte oficial ↗</a></div>' +
+    // Auditoria 12/2026: norma e busca numa linha; o nome da norma já está no seletor, e a legenda da grade fica recolhida
+    '<div class="secao lei-topo"><div class="lei-barra"><div class="sel-lei-caixa">' + seletorLei() + '</div>' +
+    '<input class="busca" aria-keyshortcuts="/" id="busca-lei" type="search" placeholder="Buscar nas normas" title="Ex.: quinze dias, encarregado, Senado" value="' + esc(UI.busca) + '" aria-label="Buscar em todas as normas"></div>' +
     (L.aviso ? '<p class="aviso-conferir">' + esc(L.aviso) + '</p>' : '') +
-    '<p class="pequeno mudo">' + pl(arts.length, 'unidade', 'unidades') + ' · ' + lidos + ' lida' + (lidos === 1 ? '' : 's') + ' · ' + pl((arts.reduce((n, a) => n + (POR_ART.get(a.k) || []).length, 0)), 'questão ligada', 'questões ligadas') + '</p>' +
-    '<input class="busca" aria-keyshortcuts="/" id="busca-lei" type="search" placeholder="Buscar em todas as normas" title="Ex.: quinze dias, encarregado, Senado" value="' + esc(UI.busca) + '" aria-label="Buscar em todas as normas">' +
+    '<p class="pequeno mudo lei-info">' + pl(arts.length, 'unidade', 'unidades') + ' · ' + lidos + ' lida' + (lidos === 1 ? '' : 's') + ' · ' + pl((arts.reduce((n, a) => n + (POR_ART.get(a.k) || []).length, 0)), 'questão ligada', 'questões ligadas') + ' · <a href="' + esc(L.url) + '" target="_blank" rel="noopener">Fonte oficial ↗</a></p>' +
     '<div class="chips"><button class="chip" data-acao="ranking" aria-pressed="' + (UI.ranking && !UI.termometro) + '">Mais importantes primeiro</button><button class="chip" data-acao="ler-tudo">Ler do início</button></div>' +
-    '<p class="pequeno mudo">Estrelas: quanto o artigo cai, comparado com os outros desta norma. Pontos: seus acertos e erros. Cor da borda: vermelho, você erra; amarelo, atenção; verde, domina.</p></div>';
+    '<details class="como-funciona"><summary>Como ler a grade</summary><p class="pequeno mudo">Estrelas: quanto o artigo cai, comparado com os outros desta norma. Pontos: seus acertos e erros. Cor da borda: vermelho, você erra; amarelo, atenção; verde, domina.</p></details></div>';
   // Um diagnóstico por artigo, reaproveitado no termômetro, no ranking de vulnerabilidades e na grade de artigos
   const diag = new Map(arts.map((a) => [a.k, diagnosticoArtigo(a.k)]));
   const diagArts = [...diag.values()];
