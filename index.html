@@ -1530,6 +1530,7 @@ details.doc>.doc-corpo{padding-bottom:14px;display:flex;flex-direction:column;ga
 .sim-meio{color:var(--ink-3);font-size:.86rem;grid-column:1/-1;grid-row:2}
 .sim-pts{font-variant-numeric:tabular-nums;text-align:right}
 .sim-pts b{font-size:1.05rem}
+.passo-sub{display:block;font-size:.9rem;color:var(--ink-2);margin-top:2px;line-height:1.35}
 
 </style>
 
@@ -4130,6 +4131,8 @@ function roteiroHoje() {
   passos.push({
     titulo: 'Questões do tema (~15 min)',
     feito: qTemaFeita,
+    // O assunto concreto à vista nos passos fechados (antes, só o "O que é" recolhido dizia de que tema eram as questões)
+    sub: dia ? (dia.modo === 'simulado' ? 'Simulado do dia' : (dia.blocos || []).map(nomeBloco).join(' · ')) : 'Blocos centrais',
     go: qTemaGo, min: qTemaMin,
     texto: qTemaTxt,
     botoes: qTemaBtns,
@@ -4137,7 +4140,10 @@ function roteiroHoje() {
   });
 
   // Dias perdidos do plano: a recuperação entra logo depois das questões do dia
-  const rec = proximaRecuperacao(), atrasados = blocosAtrasados();
+  // Atraso grande: o cartão de recomeço resolve o atraso de uma vez; o roteiro não manda recuperar dia por dia (eram
+  // semanas de sessões de recuperação na frente do estudo do dia)
+  const grande = pendencias().length >= ATRASO_GRANDE;
+  const rec = grande ? null : proximaRecuperacao(), atrasados = blocosAtrasados();
   if (rec) passos.push({ titulo: 'Recuperar o atraso', semNumero: true, feito: !!S.perfil.feitos['rec:' + hojeISO()],
     go: { acao: 'recuperar' }, min: minItens(rec.falta.reduce((a, f) => a + (f.falta || 0), 0) || 10),
     texto: rec.falta.map((f) => nomeBloco(f.b)).join(', ') + (atrasados.length > rec.falta.length ? ' (depois, mais ' + pl(atrasados.length - rec.falta.length, 'matéria', 'matérias') + ')' : '') + '.',
@@ -4153,6 +4159,7 @@ function roteiroHoje() {
   if (!semLei) passos.push({
     titulo: 'Lei seca com grifos (~' + (longo ? 15 : 10) + ' min)',
     feito: leiFeita,
+    sub: arts.length ? arts.slice(0, Math.min(3, metaLeitura)).map(nomeArt).join(' · ') + (metaLeitura > 3 ? ' e mais ' + (metaLeitura - 3) : '') : stPlano ? stPlano.nome : '',
     go: stPlano ? { acao: 'st-lei', dados: { st: stPlano.id } } : arts.length ? { acao: 'ler-dia' } : { acao: 'ir', dados: { vista: 'lei' } },
     min: arts.length ? Math.max(2, 2 * (metaLeitura - lidosHoje)) : 10,
     texto: arts.length
@@ -4169,6 +4176,7 @@ function roteiroHoje() {
   if (stPlano || (longo && stH)) passos.push({
     titulo: 'Aula da trilha & jurisprudência (~10 min)',
     feito: aulaFeita,
+    sub: stH.nome,
     go: stPlano ? { acao: 'st-aula', dados: { st: stPlano.id } } : { acao: 'aula-folha', dados: { st: stH.id, marca: '1' } }, min: 10,
     texto: (nomeTrilha(stH.trilha) || 'Trilha do zero') + ': ' + stH.nome + '. Mapa mental, exemplos e as armadilhas da banca.',
     botoes: stPlano ? '<button class="btn pequeno' + ((semLei ? qTemaFeita : leiFeita) && !aulaFeita ? ' primario' : '') + '" data-acao="st-aula" data-st="' + esc(stPlano.id) + '">Abrir a aula</button>'
@@ -5452,7 +5460,7 @@ function htmlRoteiroHoje() {
   const sóAtual = (p) => (p === atual ? p.botoes : p.botoes.replace(/ primario(?=")/g, ''));
   let html = '<div class="roteiro">';
   rt.passos.forEach((p) => {
-    html += '<div class="passo' + (p.feito ? ' feito' : '') + (p === atual ? ' atual' : '') + '"><div class="marca-passo">' + (p.feito ? '✓' : (/^(\d+)\./.exec(p.titulo) || [, '•'])[1]) + '</div><div class="corpo-passo"><b>' + esc(tituloPasso(p.titulo)) + '</b>' + (p.min && !p.feito ? '<span class="passo-min">~' + p.min + ' min</span>' : '') + (p.feito || !p.texto ? '' : p === atual ? '<p>' + esc(p.texto) + '</p>' : '<details class="passo-mais"><summary>O que é</summary><p>' + esc(p.texto) + '</p></details>') + '<div class="linha-btns">' + sóAtual(p) + (p.extra || '') + '</div></div></div>';
+    html += '<div class="passo' + (p.feito ? ' feito' : '') + (p === atual ? ' atual' : '') + '"><div class="marca-passo">' + (p.feito ? '✓' : (/^(\d+)\./.exec(p.titulo) || [, '•'])[1]) + '</div><div class="corpo-passo"><b>' + esc(tituloPasso(p.titulo)) + '</b>' + (p.sub && !p.feito && p !== atual ? '<span class="passo-sub">' + esc(p.sub) + '</span>' : '') + (p.min && !p.feito ? '<span class="passo-min">~' + p.min + ' min</span>' : '') + (p.feito || !p.texto ? '' : p === atual ? '<p>' + esc(p.texto) + '</p>' : '<details class="passo-mais"><summary>O que é</summary><p>' + esc(p.texto) + '</p></details>') + '<div class="linha-btns">' + sóAtual(p) + (p.extra || '') + '</div></div></div>';
   });
   html += '</div><p class="pequeno mudo">' + (stDoDia(rt.dia) ? 'Matéria nova: revisão do que venceu, pré-teste, lei, aula e questões do mesmo tema, nessa ordem; depois as intercaladas e as lacunas.' : 'A ordem é o método: revisão primeiro, depois questão, depois a lei onde você errou, depois a memorização com lacunas.') + ' <button class="linkish" data-acao="mais" data-sub="metodo">Entenda o método</button></p>';
   return '<div class="folha-cab"><div><span class="rotulo">Hoje · ' + feitos + ' de ' + rt.passos.length + '</span><h2>Roteiro de hoje</h2></div><button class="btn pequeno" data-acao="fechar-folha">Fechar</button></div>' +
@@ -5998,9 +6006,10 @@ function renderItem(q) {
     const cansouAqui = avisoCansacoSessao(id);
     html += cansouAqui || (sessao.cansaco ? avisoCansaco(sessao.cansaco) : '');
     if (!ok && !br) html += notaPadrao(q);
-    if (!ok) html += barraCausa(q, r);
     html += extrasResposta(q);
     html += renderExplicacao(q);
+    // A causa vem depois da explicação: lido o comentário, dá para saber se faltou a regra ou se foi a leitura
+    if (!ok) html += barraCausa(q, r);
     html += '<button class="btn primario largo" data-acao="proximo">' + (sessao.i < sessao.ids.length - 1 ? 'Próximo item' : 'Ver resultado') + '</button><p class="atalhos">Enter = próximo</p>';
   }
   return dupla ? '<article class="item dupla"><div class="item-esq">' + esq + '</div><div class="item-dir">' + html + '</div></article>' : '<article class="item">' + esq + html + '</article>';
@@ -6278,9 +6287,12 @@ function renderResultado() {
       '</p><p class="mudo pequeno">No Cebraspe, chutar só compensa quando a chance de acerto passa de 50%.</p></div>';
   }
   const lista = ids.map((id) => { const q = QI.get(id), r = sessao.resp[id] || BRANCO; return { q, cls: r === BRANCO ? 'B' : r === q.g ? 'C' : 'E' }; });
-  const ordenada = lista.filter((x) => x.cls !== 'C').concat(lista.filter((x) => x.cls === 'C'));
-  html += '<div class="secao"><div class="secao-cab"><h2>Revisar itens</h2><span class="mudo pequeno">Erros e brancos primeiro</span></div><div class="lista-rev">' +
-    ordenada.map((x) => '<button data-acao="revisar-item" data-q="' + esc(x.q.id) + '" data-r="' + esc(sessao.resp[x.q.id] || BRANCO) + '"><span class="marca-res ' + x.cls + '">' + ({ C: '✓', E: '✗', B: '–' }[x.cls]) + '</span><span class="txt">' + esc(x.q.e) + '</span></button>').join('') + '</div></div>';
+  // Erros e brancos à vista; as certas a um toque (numa sessão boa, a lista inteira empurrava o fim da tela)
+  const linhaRev = (x) => '<button data-acao="revisar-item" data-q="' + esc(x.q.id) + '" data-r="' + esc(sessao.resp[x.q.id] || BRANCO) + '"><span class="marca-res ' + x.cls + '">' + ({ C: '✓', E: '✗', B: '–' }[x.cls]) + '</span><span class="txt">' + esc(x.q.e) + '</span></button>';
+  const falhas = lista.filter((x) => x.cls !== 'C'), certas = lista.filter((x) => x.cls === 'C');
+  html += '<div class="secao"><div class="secao-cab"><h2>Revisar itens</h2><span class="mudo pequeno">' + (falhas.length ? pl(falhas.length, 'erro ou branco', 'erros e brancos') : 'nenhum erro') + '</span></div>' +
+    (falhas.length ? '<div class="lista-rev">' + falhas.map(linhaRev).join('') + '</div>' : '') +
+    (certas.length ? (falhas.length ? '<details class="det-lista det-certas"><summary>' + pl(certas.length, 'certa', 'certas') + '</summary><div class="lista-rev">' + certas.map(linhaRev).join('') + '</div></details>' : '<div class="lista-rev">' + certas.map(linhaRev).join('') + '</div>') : '') + '</div>';
   if (sessao.xp) rodape += '<p class="pequeno mudo">+' + fmtNum(sessao.xp) + ' XP nesta sessão.</p>';
   if (rodape) html += '<div class="rodape-resultado">' + rodape + '</div>';
   return html;
@@ -6315,8 +6327,7 @@ function folhaItem(id, resp) {
   const q = QI.get(id);
   let html = cabFolha(nomeBloco(q.b), q.id) + renderApoio(q, false) + renderComando(q) + '<p class="enunciado">' + marcarTermos(q.e, 3) + '</p>' + renderAlternativas(q, resp, true);
   if (resp) html += '<div class="veredito ' + (resp === BRANCO ? 'defesa' : resp === q.g ? 'ok' : 'no') + '"><span>' + (resp === BRANCO ? (sessao.modo === 'simulado' ? 'Em branco.' : 'Em branco: defesa, sem perder coração.') : 'Você marcou ' + nomeResp(q, resp) + '.') + ' Gabarito: ' + nomeGab(q).toUpperCase() + '.</span></div>';
-  if (resp && resp !== q.g) html += barraCausa(q, resp);
-  abrirFolha(html + renderExplicacao(q), 'Item ' + q.id);
+  abrirFolha(html + renderExplicacao(q) + (resp && resp !== q.g ? barraCausa(q, resp) : ''), 'Item ' + q.id);
 }
 // Artigo aberto na própria tela, logo abaixo do botão: sem folha por cima e sem trocar de aba, para funcionar igual em
 // qualquer aparelho. O mesmo botão fecha. Com "lista" (os artigos de um subtema), a caixa ganha anterior e próximo.
@@ -7379,7 +7390,7 @@ function renderProgresso() {
   // Bloco dominado (inglês) vai para o fim, sem empurrão
   const ganho = (x) => blocoDominado(x.b.id) ? -1 : (1 - x.d) * (4 - (x.b.prioridade || 3));
   const prat = doms.filter((x) => x.resp).sort((a, b) => ganho(b) - ganho(a) || a.d - b.d), nprat = doms.filter((x) => !x.resp).sort((a, b) => a.b.prioridade - b.b.prioridade);
-  const linhaDom = (x) => '<button class="dom-linha" data-acao="treinar-bloco" data-bloco="' + esc(x.b.id) + '"><span class="nome">' + esc(x.b.nome) + (x.b.prioridade === 1 ? ' · <b>cai muito</b>' : '') + (x.resp ? ' · ' + pl(x.resp, 'respondida', 'respondidas') : '') + '</span>' + barra(x.d) + '<span class="val">' + Math.round(x.d * 100) + '%</span></button>';
+  const linhaDom = (x) => '<button class="dom-linha" data-acao="treinar-bloco" data-bloco="' + esc(x.b.id) + '"><span class="nome">' + esc(x.b.nome) + (x.resp ? ' · ' + pl(x.resp, 'respondida', 'respondidas') : '') + '</span>' + barra(x.d) + '<span class="val">' + Math.round(x.d * 100) + '%</span></button>';
   let dominios = '<div class="cartao"><div class="secao-cab"><h2>Domínio por bloco</h2><span class="mudo pequeno">' + pl(prat.length, 'bloco praticado', 'blocos praticados') + '</span></div>' +
     // Os 8 mais fracos à vista (onde treinar); o resto dos praticados a um toque (a lista inteira passava de 3.000 px)
     (prat.length ? '<div class="dominio">' + prat.slice(0, 8).map(linhaDom).join('') + '</div>' + (prat.length > 8 ? '<details class="det-lista" data-det="prat"' + (UI.det.prat ? ' open' : '') + '><summary>Os outros praticados (' + (prat.length - 8) + ')</summary><div class="dominio">' + prat.slice(8).map(linhaDom).join('') + '</div></details>' : '') : '<p class="mudo">Nenhum bloco praticado ainda.</p>') +
