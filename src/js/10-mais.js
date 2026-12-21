@@ -300,8 +300,8 @@ function renderProgresso() {
   dominios += '<div class="cartao subtemas-prog"><div class="secao-cab"><h2>Domínio por subtema</h2><span class="mudo pequeno">' + pl(TRILHAS.length, 'trilha', 'trilhas') + '</span></div>';
   for (const t of TRILHAS) {
     const dom = t.subtemas.filter((st) => estadoSubtema(st.id).status === 'dominado').length;
-    dominios += '<details class="det-lista" data-det="st-' + esc(t.id) + '"' + (UI.det['st-' + t.id] ? ' open' : '') + '><summary><b>' + esc(t.nome.replace(/ do zero$/, '')) + '</b> <span class="mudo pequeno">' + dom + ' de ' + t.subtemas.length + ' dominados</span></summary><div class="dominio">' +
-      t.subtemas.map((st) => { const e = estadoSubtema(st.id); return '<button class="dom-linha" data-acao="subtema" data-st="' + esc(st.id) + '"><span class="nome">' + esc(st.nome) + '</span>' + barra(e.acerto * (e.n ? e.resp / e.n : 0)) + '<span class="val">' + (e.status === 'dominado' ? '✓' : e.resp + '/' + e.n) + '</span></button>'; }).join('') +
+    dominios += '<details class="det-lista" data-det="st-' + esc(t.id) + '"' + (UI.det['st-' + t.id] ? ' open' : '') + '><summary><b>' + esc(t.nome.replace(/ do zero/, '')) + '</b> <span class="mudo pequeno">' + dom + ' de ' + t.subtemas.length + ' dominados</span></summary><div class="dominio">' +
+      t.subtemas.map((st) => { const e = estadoSubtema(st.id); return '<button class="dom-linha" data-acao="subtema" data-st="' + esc(st.id) + '"><span class="nome">' + esc(st.nome) + (st.fora ? ' <small class="mudo">(fora do cargo 3)</small>' : '') + '</span>' + barra(e.acerto * (e.n ? e.resp / e.n : 0)) + '<span class="val">' + (e.status === 'dominado' ? '✓' : e.resp + '/' + e.n) + '</span></button>'; }).join('') +
       '</div><p class="pequeno mudo">A barra combina quanto do subtema você já respondeu e quanto acerta hoje. ✓ = dominado.</p></details>';
   }
   dominios += '</div>';
@@ -459,7 +459,7 @@ function renderPesquisar() {
   const ctx = contextoHoje();
   const doDia = new Set(blocosDoDia(ctx.tipo === 'dia' ? ctx.dia : ctx.tipo === 'folga' ? ctx.prox : null));
   html += '<div class="secao"><div class="secao-cab"><h2>Sugestões por bloco</h2></div><p class="mudo pequeno">Temas que costumam confundir em cada bloco. Os blocos do dia vêm abertos.</p>';
-  BLOCOS.filter((b) => (b.pesquisar || []).length).sort((a, b) => (doDia.has(b.id) ? 0 : 1) - (doDia.has(a.id) ? 0 : 1) || a.prioridade - b.prioridade).forEach((b) => {
+  BLOCOS.filter((b) => (b.pesquisar || []).length && !foraDoEdital(b.id)).sort((a, b) => (doDia.has(b.id) ? 0 : 1) - (doDia.has(a.id) ? 0 : 1) || a.prioridade - b.prioridade).forEach((b) => {
     const faltam = b.pesquisar.filter((t) => !S.pesquisa[chavePesq(t)]).length;
     html += '<details class="grupo-pesq"' + (doDia.has(b.id) ? ' open' : '') + '><summary><span>' + esc(b.nome) + '</span><span class="mono pequeno mudo">' + faltam + ' de ' + b.pesquisar.length + '</span></summary><div class="grupo-blocos">' + b.pesquisar.map((t) => {
       const na = !!S.pesquisa[chavePesq(t)];
@@ -605,7 +605,7 @@ function cartaoFaseANPD() {
     [['f1', 'Etapa 1 · Base ANPD + Tronco TCU'], ['f2', 'Etapa 2 · Ciclo e degraus'], ['f3', 'Etapa 3 · Reta final pós-edital']].map(([id, rot]) => '<button class="chip" data-acao="anpd-set-fase" data-fase="' + id + '" aria-pressed="' + (f === id) + '">' + rot + '</button>').join('') +
     '</div>';
   if (f === 'f1') {
-    html += '<p class="pequeno mudo">Pré-edital, construção de base: o seu plano tem <b>{horasPre} por semana</b> (1 h nos dias úteis e um bloco longo no sábado), e é ele que o roteiro do dia segue; o mentor sugere 18 a 25 h para quem tem esse tempo. As horas se dividem entre o Núcleo Duro da ANPD (LGPD, Resoluções, ECA Digital e Regulação) e o <b>Tronco Comum</b> com o TCU (Constitucional, Administrativo, Gestão, Economia e Português).</p>';
+    html += '<p class="pequeno mudo">Pré-edital, construção de base: o seu plano tem <b>{horasPre} por semana</b> (1 h nos dias úteis e um bloco longo no sábado), e é ele que o roteiro do dia segue; o mentor sugere 18 a 25 h para quem tem esse tempo. As horas se dividem entre o Núcleo Duro da ANPD (LGPD, Resoluções, ECA Digital e Regulação) e o <b>Tronco Comum</b> com o TCU (Constitucional, Administrativo, Gestão, Metodologia e Português).</p>';
   } else if (f === 'f2') {
     html += '<p class="pequeno mudo">Tração e fechamento de lacunas: as horas do seu plano (<b>{horasPre} por semana</b>) no ciclo rotativo, nas proporções do ciclo de 25 h do mentor, com foco na subida dos <b>6 Degraus de Prioridade</b>. Só avance para o próximo degrau quando atingir a nota líquida de saída (≥ +0,60).</p>';
   } else {

@@ -384,7 +384,7 @@ function valorDosItens() { const f = (x) => String(x).replace('.', ','); return 
 // Com "so" (conjunto de blocos), entram só as fatias que têm itens certo/errado nesses blocos, e os pesos se refazem entre elas
 function cotasProva(n, so) {
   let fatias = Object.entries(PROVA_BASICA).map(([d, k]) => ['b', d, k]).concat(Object.entries(PROVA_ESPECIFICA).map(([d, k]) => ['e', d, k]));
-  if (so) fatias = fatias.filter(([p, d]) => Q.some((q) => so.has(q.b) && !q.al && (BI.get(q.b) || {}).disciplina === d && parteProva(q) === p));
+  if (so) fatias = fatias.filter(([p, d]) => Q.some((q) => so.has(q.b) && !q.al && itemNoSimulado(q) && (BI.get(q.b) || {}).disciplina === d && parteProva(q) === p));
   const tot = fatias.reduce((a, f) => a + f[2], 0) || 1;
   const base = fatias.map(([p, d, k]) => { const x = (n * k) / tot; return [p, d, Math.floor(x), x - Math.floor(x)]; });
   let falta = n - base.reduce((a, b) => a + b[2], 0);

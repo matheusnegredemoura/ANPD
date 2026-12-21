@@ -301,7 +301,8 @@ function cotaSemana() {
   const tent = (id) => ((S.disc[id] || {}).tentativas || []).length;
   // Entre os menos treinados, primeiro os temas com espelho oficial da banca: são a única régua externa de severidade
   const oficial = (t) => (/^oficial-/.test(t.id) ? 0 : 1);
-  const tema = TEMAS_DISC.slice().sort((a, b) => tent(a.id) - tent(b.id) || oficial(a) - oficial(b))[0];
+  // Tema marcado como fora do cargo 3 (campo fora) não entra no rodízio
+  const tema = TEMAS_DISC.filter((t) => !t.fora).sort((a, b) => tent(a.id) - tent(b.id) || oficial(a) - oficial(b))[0];
   const simPlano = DIAS.find((x) => x.modo === 'simulado' && x.data >= hojeISO() && x.data <= fim);
   const chaveSim = 'sim:' + sem;
   return [

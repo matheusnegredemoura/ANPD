@@ -90,7 +90,7 @@
     "banca": "Cebraspe",
     "vagas": "300",
     "inscritos": "11.200",
-    "obs": "STI/MGI Analista em TI: forte cobrança de LGPD, SegInfo (NIST/ISO) e Governo Digital"
+    "obs": "STI/MGI Analista em TI: forte cobrança de LGPD e Governo Digital; a segurança da informação (NIST/ISO) que caiu lá não cai no cargo 3"
    }
   ],
   "comparativoBancas": [
@@ -247,7 +247,7 @@
    },
    {
     "id": "c-eca-si",
-    "materia": "ECA Digital (Lei 15.211 e Dec. 12.880), IA e Segurança da Informação",
+    "materia": "ECA Digital (Lei 15.211 e Dec. 12.880), Marco Civil e IA",
     "horas": 4,
     "disc": "eca",
     "bloco": "eca-digital"
@@ -261,7 +261,7 @@
    },
    {
     "id": "c-ges-eco",
-    "materia": "Gestão Pública, Dados, Economia, Línguas e Orçamento (Intercaladas)",
+    "materia": "Gestão Pública, Riscos, Metodologia e Português (Intercaladas)",
     "horas": 2,
     "disc": "gestao",
     "bloco": "gestao-publica"
@@ -288,14 +288,14 @@
     "erro": "Decorar só a lei seca e errar questões de estudo de caso baseadas nos Guias da ANPD."
    },
    {
-    "tipo": "Segurança da Informação e Privacidade Técnica",
-    "materias": "ISO 27001/27002/27701, NIST CSF 2.0, Criptografia, Incidentes (Dec. 10.748 e PNCiber)",
-    "como": "Focar na diferença entre conceitos (simétrica × assimétrica, hash × assinatura, anonimização × pseudonimização, funções do NIST CSF 2.0).",
-    "erro": "Aprofundar em detalhes de redes/hardware e esquecer governança de segurança e privacidade."
+    "tipo": "Metodologia de Pesquisa e Avaliação de Políticas",
+    "materias": "Metodologia científica, pesquisa jurídica e empírica, correlação × causalidade, regressão e inferência, avaliação de políticas e de impacto, cenários e comunicação de dados",
+    "como": "Treinar os pares que a banca troca (correlação × causalidade, validade interna × externa, avaliação de implementação × de resultado × de impacto, quantitativo × qualitativo) em itens curtos e no bloco de Metodologia.",
+    "erro": "Gastar tempo com microeconomia e cálculo, que não estão no programa do cargo 3, e deixar a interpretação de resultados de lado."
    },
    {
     "tipo": "Tronco Comum (Direito, Ética, Gestão e Português)",
-    "materias": "Constitucional, Administrativo, Lei 9.784, LAI, Ética pública, Gestão pública e Português (o edital do cargo 3 não tem inglês nem economia)",
+    "materias": "Constitucional, Administrativo, Lei 9.784, LAI, Ética pública, Gestão pública e Português",
     "como": "Sessão diária de Intercaladas + progresso do Painel TCU trazido pelo arquivo de backup dele, para aproveitar cada bateria.",
     "erro": "Gastar 60% da semana nas matérias básicas, quando as específicas são 70 dos 120 itens."
    },
@@ -319,7 +319,7 @@
    },
    {
     "prova": "STI/MGI 2024 — Analista em TI (Cebraspe)",
-    "uso": "Itens recentes de LGPD, Segurança da Informação (NIST/ISO), Governança de Dados e Governo Digital",
+    "uso": "Itens recentes de LGPD, Governança de Dados e Governo Digital (os de segurança da informação não caem no cargo 3)",
     "url": "https://www.cebraspe.org.br/concursos/mgi_24_sti"
    }
   ],
@@ -343,16 +343,16 @@
     "obs": "Cai na parte básica e na específica"
    },
    {
-    "mat": "Segurança da Informação",
-    "primarias": "NIST CSF 2.0; Dec. 12.572/2025 (PNSI); Dec. 11.856/2023 (PNCiber); Dec. 10.748/2021; IN GSI nº 1/2020; ISO 27001/27002/27701/31000",
-    "livro": "Trilha Segurança da Informação do zero",
-    "obs": "Domine os 6 núcleos do NIST CSF 2.0 (Govern, Identify, Protect, Detect, Respond, Recover)"
+    "mat": "Gestão de Riscos, Governança e Conformidade",
+    "primarias": "ISO 31000; Modelo das Três Linhas (IIA); IN Conjunta MP/CGU nº 1/2016; Dec. 9.203/2017 (governança pública); Lei 14.129/2021 (Governo Digital)",
+    "livro": "Trilha Metodologia e gestão do zero (gestão pública) + bloco Gestão de riscos, controles internos e três linhas",
+    "obs": "Disciplina nova do cargo 3, cerca de 13 itens na P2: domine o ciclo do risco (identificar, analisar, avaliar, tratar, monitorar) e as respostas ao risco"
    },
    {
-    "mat": "Direito Comparado (GDPR e Conv. 108+)",
-    "primarias": "GDPR (Arts. 1 a 99 anexados); Convenção 108+; Jurisprudência TJUE (Schrems I e II)",
-    "livro": "Trilha Direito Comparado do zero",
-    "obs": "Foque nas diferenças diretas entre GDPR e LGPD"
+    "mat": "Regulação de Plataformas no Mundo (GDPR, DSA, AI Act)",
+    "primarias": "GDPR (arts. 1 a 99 anexados); DSA; AI Act; Online Safety Act (Reino Unido); Jurisprudência TJUE (Schrems I e II)",
+    "livro": "Trilha Direito Comparado do zero (a Convenção 108+ que ela traz não cai no cargo 3)",
+    "obs": "Noções, em Políticas públicas digitais (P2): foque nas diferenças diretas entre GDPR e LGPD"
    }
   ],
   "retaFinal16Semanas": [

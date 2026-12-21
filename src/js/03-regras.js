@@ -13,6 +13,17 @@ function blocoDominado(b) { return blocosDominados().includes(b); }
 // blocos (dose, intercaladas, simulado, revisão, cards, "maior retorno"), mas eles seguem no banco e no treino à mão
 function blocoForaDoFoco(b) { return blocoDominado(b) || foraDoEdital(b); }
 function itemNoEdital(q) { return !foraDoEdital(q.b); }
+// Simulado e prontidão medem só o que cai no cargo 3. Dois blocos vão além do programa: economia mistura a Metodologia
+// de pesquisa (estatística, avaliação de políticas e de impacto) com microeconomia, que é do cargo 1 (as noções de falhas
+// de mercado do cargo 3 ficam em Regulação, bloco regulacao-teoria); gdpr traz a Convenção 108+, que o edital não cita
+// (Políticas públicas digitais, tópico 6, pede só GDPR, DSA e AI Act). Esses itens seguem no banco e no treino à mão.
+const RE_METODOLOGIA = /estat|probab|amostr|econometr|regress|correla|hip[óo]tese|infer|avalia|impacto|custo-(?:benef|efetiv)|vi[ée]s|distribui|limite central|poder do teste|indicador|causal|valor presente/i;
+function itemNoSimulado(q) {
+  if (!itemNoEdital(q)) return false;
+  if (q.b === 'economia') return q.tm === 'ec-estatistica' || q.tm === 'ec-avaliacao' || RE_METODOLOGIA.test(q.r || '');
+  if (q.b === 'gdpr') return !/^Conven[çc][ãa]o 108/i.test(q.r || '');
+  return true;
+}
 // Nome da disciplina sem os blocos já dominados: "Português e inglês" vira "Português" quando inglês está dominado
 function nomeFoco(d) {
   const nome = (DI.get(d) || { nome: d }).nome, bs = BLOCOS.filter((b) => b.disciplina === d && (POR_BLOCO.get(b.id) || []).length);
@@ -804,7 +815,7 @@ function selecionarProva(n, blocos) {
   const usados = new Set();
   const so = blocos && blocos.length ? new Set(blocos) : null;
   for (const [parte, disc, k] of cotasProva(n, so)) {
-    const pool = Q.filter((q) => { const b = BI.get(q.b); return b && b.disciplina === disc && parteProva(q) === parte && !q.al && (so ? so.has(q.b) : itemNoEdital(q)); });
+    const pool = Q.filter((q) => { const b = BI.get(q.b); return b && b.disciplina === disc && parteProva(q) === parte && !q.al && (so ? so.has(q.b) : true) && itemNoSimulado(q); });
     // Metade da fatia vem de itens reais inéditos, que medem o nível da banca melhor que os escritos para o banco.
     // Depois agrupa por texto dentro da fatia: os irmãos do mesmo texto são da mesma disciplina, e a cota não muda; como
     // os irmãos de um item real também são reais, a parte real pode passar da metade.
@@ -812,14 +823,14 @@ function selecionarProva(n, blocos) {
     const sorteio = reais.concat(selecionar(pool.filter((q) => !reais.includes(q)), Math.min(pool.length, k) - reais.length, 'novas'));
     emBlocosDeTexto(sorteio, true, so).forEach((q) => { if (!usados.has(q.id)) { escolhidos.push(q); usados.add(q.id); } });
   }
-  if (escolhidos.length < n) selecionar(Q.filter((q) => !usados.has(q.id) && !q.al && (so ? so.has(q.b) : itemNoEdital(q))), n - escolhidos.length, 'novas').forEach((q) => escolhidos.push(q));
+  if (escolhidos.length < n) selecionar(Q.filter((q) => !usados.has(q.id) && !q.al && (so ? so.has(q.b) : true) && itemNoSimulado(q)), n - escolhidos.length, 'novas').forEach((q) => escolhidos.push(q));
   return embaralhar(escolhidos.slice(0, n));
 }
 
 function inedito(q) { const r = rec(q.id); return !r || r[0] < 0; }
 // Itens reais certo/errado ainda não respondidos, repartidos pelo peso de cada disciplina na nota
 function selecionarReais(n) {
-  const livres = embaralhar(REAIS.filter((q) => !q.al && inedito(q) && itemNoEdital(q)));
+  const livres = embaralhar(REAIS.filter((q) => !q.al && inedito(q) && itemNoSimulado(q)));
   const porD = new Map();
   for (const q of livres) { const d = (BI.get(q.b) || {}).disciplina; if (!porD.has(d)) porD.set(d, []); porD.get(d).push(q); }
   const out = [];

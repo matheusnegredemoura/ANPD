@@ -1570,3 +1570,5 @@ details.doc>.doc-corpo{padding-bottom:14px;display:flex;flex-direction:column;ga
    artifact. Repetir o ajuste em cada elemento e dar max-height aos blocos de leitura (que o autosizing não amplia) trava o tamanho no que o CSS manda. */
 body,body *{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
 :is(.enunciado,.comando,.apoio,.explica,.texto-lei,.texto-lei p,.texto-aula p,.prosa p,.prosa li,.cartao.aula p,.inferencia,.citacao q){max-height:1000000px}
+.aviso-fora{margin:4px 0 8px;padding:8px 12px;border-radius:var(--r-md,12px);background:var(--surface-2);color:var(--ink-2);font-size:.9rem;font-weight:600}
+.lista-st li.st-fora b{color:var(--ink-2)}

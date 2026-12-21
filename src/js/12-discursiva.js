@@ -65,7 +65,7 @@ function grupoDisc(parte, titulo, nota) {
       lista.map((x) => {
         const tent = estadoDisc(x.id).tentativas, ult = tent[0];
         return '<div class="cartao"><div class="secao-cab"><h2>' + esc(x.titulo) + '</h2><span class="selo mono">' + x.linhas + ' linhas · ' + x.pontos + ' pts</span></div>' +
-          '<p class="pequeno mudo">Tempo sugerido: ' + x.minutos + ' min · ' + (ult ? 'última nota ' + (Number(ult.nq) || 0).toFixed(2).replace('.', ',') + ' de ' + x.pontos + ' em ' + esc(fmtData(ult.d, { day: '2-digit', month: '2-digit' })) + ' · ' + pl(tent.length, 'tentativa', 'tentativas') : 'ainda não feito') + '</p>' +
+          (x.fora ? '<p class="aviso-fora">' + esc(x.fora) + '</p>' : '') + '<p class="pequeno mudo">Tempo sugerido: ' + x.minutos + ' min · ' + (ult ? 'última nota ' + (Number(ult.nq) || 0).toFixed(2).replace('.', ',') + ' de ' + x.pontos + ' em ' + esc(fmtData(ult.d, { day: '2-digit', month: '2-digit' })) + ' · ' + pl(tent.length, 'tentativa', 'tentativas') : 'ainda não feito') + '</p>' +
           '<div class="linha-btns"><button class="btn primario" data-acao="disc-abrir" data-t="' + esc(x.id) + '">' + (estadoDisc(x.id).rascunho ? 'Continuar' : 'Escrever') + '</button></div></div>';
       }).join('') + '</section>';
 }
@@ -73,6 +73,7 @@ function grupoDisc(parte, titulo, nota) {
 function renderTemaDisc(t) {
   const st = estadoDisc(t.id), corrigindo = UI.discFase === 'correcao';
   let html = '<button class="btn pequeno voltar" data-acao="disc-voltar">← Temas</button>' +
+    (t.fora ? '<p class="aviso-fora">' + esc(t.fora) + '</p>' : '') +
     '<div class="cartao"><span class="rotulo">Discursiva · até ' + t.linhas + ' linhas · ' + t.pontos + ' pontos · tempo sugerido ' + t.minutos + ' min</span><h2>' + esc(t.titulo) + '</h2>' +
     '<p>' + esc(t.comando) + '</p><ol class="lista-cb">' + t.aspectos.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ol></div>' +
     '<div class="secao-cab" style="margin-top:10px"><label class="rotulo" for="disc-texto">Folha de resposta (' + t.linhas + ' linhas)</label><span class="mudo pequeno mono" id="disc-cont">' + contadorDisc(t) + '</span></div>' +

@@ -3705,12 +3705,13 @@
     },
     {
       "id": "seguranca",
-      "nome": "Segurança da informação do zero",
-      "resumo": "Dos três pilares da segurança aos sistemas de gestão, riscos e resposta a incidentes, para quem nunca estudou a matéria.",
+      "nome": "Segurança da informação do zero (fora do cargo 3)",
+      "resumo": "Não cai no cargo 3. Dela, só a gestão de riscos (ISO 31000) e a privacidade desde a concepção entram no edital, em Gestão de riscos e em Proteção de dados; o resto fica para consulta.",
       "subtemas": [
         {
           "id": "sg-principios",
           "nome": "Os princípios: confidencialidade, integridade e disponibilidade",
+          "fora": "Não cai no cargo 3 (segurança da informação).",
           "resumo": "A tríade CID, autenticidade e não repúdio, e o hexagrama parkeriano.",
           "simples": "Segurança da informação é garantir que a informação certa chegue à pessoa certa, na hora certa. Isso se apoia em três pilares, a tríade CID: confidencialidade (só quem pode vê), integridade (ninguém altera sem autorização) e disponibilidade (a informação está lá quando se precisa). Somam-se a eles a autenticidade (a origem é verdadeira) e o não repúdio (o autor não consegue negar o que fez).",
           "artigos": [],
@@ -3862,6 +3863,7 @@
         {
           "id": "sg-ameacas",
           "nome": "Ameaças, vulnerabilidades e ataques",
+          "fora": "Não cai no cargo 3 (segurança da informação).",
           "resumo": "O vocabulário do risco (ativo, ameaça, vulnerabilidade, impacto) e os ataques e códigos maliciosos mais cobrados.",
           "simples": "Risco aparece quando uma ameaça (algo que pode causar dano, como um invasor) encontra uma vulnerabilidade (uma falha, como uma senha fraca) num ativo que tem valor. Os ataques mais cobrados exploram as pessoas (engenharia social e phishing, a isca por e-mail ou mensagem), usam programas maliciosos (vírus, worm e ransomware, que sequestra os dados e cobra resgate) ou derrubam serviços (negação de serviço, DoS e DDoS).",
           "artigos": [],
@@ -4053,6 +4055,7 @@
         {
           "id": "sg-cripto",
           "nome": "Criptografia, hash, assinatura e certificado digital",
+          "fora": "Não cai no cargo 3 (segurança da informação).",
           "resumo": "Simétrica e assimétrica, para que serve o hash, como a assinatura digital funciona e o papel da ICP-Brasil.",
           "simples": "Criptografia embaralha a informação para que só quem tem a chave consiga ler. Na simétrica, a mesma chave fecha e abre; na assimétrica, cada pessoa tem um par: a chave pública, que todos podem conhecer, e a privada, que só ela guarda. O hash é um resumo da mensagem que muda totalmente se um único caractere mudar, e por isso denuncia alterações. A assinatura digital usa o hash e a chave privada do autor, e o certificado digital liga uma chave pública a uma pessoa ou empresa.",
           "artigos": [],
@@ -4211,6 +4214,7 @@
         {
           "id": "sg-iso",
           "nome": "ISO/IEC 27001 e 27002: sistema de gestão e controles",
+          "fora": "Não cai no cargo 3 (segurança da informação).",
           "resumo": "O que é um SGSI, o que a 27001 exige (seções 4 a 10 e declaração de aplicabilidade) e como a 27002 organiza os controles.",
           "simples": "A ISO/IEC 27001 diz o que uma organização precisa ter para gerir a segurança da informação de forma organizada, o chamado SGSI, e é a norma que dá certificado. A ISO/IEC 27002 é o manual de controles: explica como aplicar as medidas de proteção, que a organização escolhe depois de avaliar os seus riscos. Na versão de 2022, são 93 controles em quatro temas: organizacionais, de pessoas, físicos e tecnológicos.",
           "artigos": [],
@@ -4522,6 +4526,7 @@
         {
           "id": "sg-nist",
           "nome": "NIST CSF 2.0 e incidentes no governo federal",
+          "fora": "Não cai no cargo 3 (segurança da informação).",
           "resumo": "As seis funções do NIST CSF 2.0, perfis e níveis, e a estrutura de resposta a incidentes da administração federal.",
           "simples": "O NIST CSF 2.0 é um guia americano muito usado que organiza a cibersegurança em seis funções: Governar (a novidade da versão 2.0), Identificar, Proteger, Detectar, Responder e Recuperar. No governo federal brasileiro, cada órgão deve ter um gestor de segurança da informação, um comitê e uma equipe de resposta a incidentes (ETIR), e todos se ligam a uma rede de gestão de incidentes coordenada pelo GSI.",
           "artigos": [
@@ -4835,12 +4840,13 @@
     },
     {
       "id": "economia-gestao",
-      "nome": "Economia e gestão do zero",
-      "resumo": "Mercados, estatística e avaliação de políticas, depois políticas públicas, estratégia, dados e orçamento: o básico das matérias de apoio da prova.",
+      "nome": "Metodologia e gestão do zero",
+      "resumo": "Estatística e avaliação de políticas (Metodologia de pesquisa), depois políticas públicas, estratégia e dados (Gestão pública). Oferta e demanda, estruturas de mercado e orçamento ficam marcados: não caem no cargo 3.",
       "subtemas": [
         {
           "id": "ec-mercado",
           "nome": "Oferta, demanda e elasticidade",
+          "fora": "Não cai no cargo 3: microeconomia é do cargo 1.",
           "resumo": "Como preço e quantidade se formam no mercado e quanto a demanda reage a preço e renda.",
           "simples": "O preço de um produto sai do encontro entre a demanda (quanto as pessoas querem comprar a cada preço) e a oferta (quanto as empresas querem vender). Se muda o preço do próprio produto, anda-se ao longo da curva; se muda outra coisa, como a renda, a curva inteira se desloca. Elasticidade mede a força da reação: se o preço sobe 1% e a quantidade comprada cai mais de 1%, a demanda é elástica; se cai menos, é inelástica.",
           "artigos": [],
@@ -4984,6 +4990,7 @@
         {
           "id": "ec-estruturas",
           "nome": "Estruturas de mercado: concorrência, monopólio e oligopólio",
+          "fora": "Não cai no cargo 3: microeconomia é do cargo 1. As falhas de mercado caem em Regulação, no subtema sobre por que o Estado regula.",
           "resumo": "Quantos vendem, se o produto é igual e se é fácil entrar: o que isso faz com preço, quantidade e bem-estar.",
           "simples": "Os mercados vão do mais competitivo ao menos: concorrência perfeita (muitas empresas, produto igual), concorrência monopolística, oligopólio (poucas empresas que se observam) e monopólio (uma só). Quanto menos competição, mais alto o preço e menor a quantidade, e a sociedade perde bem-estar. O monopólio natural é o caso em que uma única empresa atende o mercado mais barato do que várias, como numa rede de distribuição de água; por isso, em vez de dividi-lo, o Estado o regula.",
           "artigos": [],
@@ -5849,6 +5856,7 @@
         {
           "id": "gp-orcamento",
           "nome": "Orçamento público: PPA, LDO e LOA",
+          "fora": "Vai além do cargo 3: o edital cita o PPA e o orçamento só como instrumentos do planejamento (Gestão pública, 1.2).",
           "resumo": "As três leis orçamentárias, a exclusividade da LOA, créditos adicionais e as etapas da despesa.",
           "simples": "O orçamento federal se apoia em três leis, todas de iniciativa do Executivo (CF, art. 165): o PPA, que planeja quatro anos; a LDO, que traz as metas e prioridades e orienta a montagem do orçamento do ano seguinte; e a LOA, que estima as receitas e fixa as despesas do ano. A despesa pública passa por três etapas: empenho (reservar o dinheiro), liquidação (conferir a entrega) e pagamento.",
           "artigos": [
@@ -11497,12 +11505,12 @@
     },
     {
       "id": "comparado",
-      "nome": "Direito Comparado: GDPR e Convenção 108+ do zero",
-      "resumo": "As 6 bases legais do GDPR (sem proteção ao crédito), DPO, violação em 72h, multas de 20 mi €/4%, Convenção 108+ e casos Schrems I e II.",
+      "nome": "Direito Comparado: GDPR do zero",
+      "resumo": "As 6 bases legais do GDPR (sem proteção ao crédito), DPO, violação em 72h, multas de 20 mi €/4% e casos Schrems I e II, as noções que Políticas públicas digitais pede. A Convenção 108+, que a aula também traz, não cai no cargo 3.",
       "subtemas": [
         {
           "id": "cp-gdpr",
-          "nome": "GDPR, Convenção 108+ do Conselho da Europa e Jurisprudência Schrems",
+          "nome": "GDPR e jurisprudência Schrems",
           "resumo": "Comparativo direto LGPD × GDPR (6 vs. 10 bases legais, 72h vs. 3 dias úteis, multas, DPO) e Convenção 108+.",
           "simples": "O GDPR europeu inspirou a LGPD, mas a banca adora cobrar onde eles são diferentes: o GDPR só tem 6 bases legais (não tem proteção ao crédito!), exige notificar vazamento em até 72 horas e aplica multas de até 20 milhões de euros ou 4% do faturamento global.",
           "licao": {

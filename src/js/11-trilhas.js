@@ -36,7 +36,8 @@ const ROTULO_ST = { vazio: 'sem itens ainda', novo: 'não começado', curso: 'em
 function proximoSubtema(trilhaId) {
   const t = TRILHAS.find((x) => x.id === trilhaId);
   if (!t) return null;
-  const est = t.subtemas.map((st) => [st, estadoSubtema(st.id)]).filter(([, e]) => e.n && e.status !== 'dominado');
+  // Subtema marcado como fora do cargo 3 (campo fora em dados/trilhas.json) fica para consulta: não é sugerido
+  const est = t.subtemas.filter((st) => !st.fora).map((st) => [st, estadoSubtema(st.id)]).filter(([, e]) => e.n && e.status !== 'dominado');
   return (est.find(([, e]) => !e.visto) || est[0] || [null])[0];
 }
 // Blocos de cada trilha e de cada subtema: os das questões que entram nele
@@ -158,7 +159,7 @@ function renderTrilhas() {
     const t = TRILHAS.find((x) => x.id === ult.trilha), i = t.subtemas.findIndex((x) => x.id === ult.id);
     html += '<div class="cartao destaque retomar"><span class="rotulo">Onde você parou</span><b>' + esc(t.nome) + ' · ' + (i + 1) + '. ' + esc(ult.nome) + '</b><div class="linha-btns"><button class="btn primario retomar-st" data-acao="subtema" data-st="' + esc(ult.id) + '">Retomar</button></div></div>';
   }
-  if (TRILHAS.length > 2) html += '<div class="chips cb-nav">' + TRILHAS.map((t) => '<button class="chip" data-acao="rolar" data-alvo="tr-' + esc(t.id) + '">' + esc(t.nome.replace(/ do zero$/, '')) + '</button>').join('') + '</div>';
+  if (TRILHAS.length > 2) html += '<div class="chips cb-nav">' + TRILHAS.map((t) => '<button class="chip" data-acao="rolar" data-alvo="tr-' + esc(t.id) + '">' + esc(t.nome.replace(/ do zero/, '')) + '</button>').join('') + '</div>';
   for (const t of TRILHAS) {
     const est = t.subtemas.map((st) => estadoSubtema(st.id));
     const dom = est.filter((e) => e.status === 'dominado').length, vistos = est.filter((e) => e.visto || e.status === 'dominado').length;
@@ -168,7 +169,7 @@ function renderTrilhas() {
       (prox && vistos ? '<div class="linha-btns"><button class="btn pequeno primario continuar-st" data-acao="subtema" data-st="' + esc(prox.id) + '">Continuar: ' + (iProx + 1) + '. ' + esc(prox.nome) + '</button></div>' : '') + '<ol class="lista-st">' +
       t.subtemas.map((st, i) => {
         const e = est[i];
-        return '<li><button data-acao="subtema" data-st="' + esc(st.id) + '"><span class="txt"><b>' + esc(st.nome) + '</b><span class="pequeno mudo">' + pl(e.n, 'questão', 'questões') + (e.resp ? ' · respondidas ' + e.resp + ' · acerto atual ' + Math.round(e.acerto * 100) + '%' : '') + '</span></span>' + chipEstado(e) + '</button></li>';
+        return '<li' + (st.fora ? ' class="st-fora"' : '') + '><button data-acao="subtema" data-st="' + esc(st.id) + '"><span class="txt"><b>' + esc(st.nome) + '</b><span class="pequeno mudo">' + (st.fora ? 'Não cai no cargo 3 · ' : '') + pl(e.n, 'questão', 'questões') + (e.resp ? ' · respondidas ' + e.resp + ' · acerto atual ' + Math.round(e.acerto * 100) + '%' : '') + '</span></span>' + chipEstado(e) + '</button></li>';
       }).join('') + '</ol></div>';
   }
   return html;
@@ -190,7 +191,7 @@ function renderSubtema(id) {
   const pos = t.subtemas.findIndex((x) => x.id === id);
   const prox = t.subtemas[pos + 1];
   let html = '<button class="btn pequeno voltar" data-acao="subtema" data-st="">← Trilhas</button>' +
-    '<div class="cartao destaque"><span class="rotulo">Subtema ' + (pos + 1) + ' de ' + t.subtemas.length + '</span><h2 class="titulo-st">' + esc(st.nome) + '</h2><p>' + esc(st.resumo) + '</p>' + htmlSimples(st) +
+    '<div class="cartao destaque"><span class="rotulo">Subtema ' + (pos + 1) + ' de ' + t.subtemas.length + '</span><h2 class="titulo-st">' + esc(st.nome) + '</h2>' + (st.fora ? '<p class="aviso-fora">' + esc(st.fora) + '</p>' : '') + '<p>' + esc(st.resumo) + '</p>' + htmlSimples(st) +
     '<div class="linha-st">' + chipEstado(e) + '<span class="pequeno mudo">' + (e.visto ? 'estudado em ' + esc(fmtData(e.visto, { day: '2-digit', month: '2-digit' })) + ' · ' : '') + pl(e.n, 'questão', 'questões') + ' · ' + e.resp + ' respondidas · ' + (e.resp ? 'acerto atual ' + Math.round(e.acerto * 100) + '%' : 'nenhuma respondida') + ' · domínio pede ' + e.minimo + ' respondidas com 80% de acerto</span></div>' +
     '<div class="linha-btns">' + passosDoSubtema(st, e).map((x, i, a) => '<button class="btn' + (x.primario ? ' primario' : '') + '" ' + x.attrs + '>' + (a.length > 1 ? (i + 1) + '. ' : '') + esc(x.rot) + '</button>').join('') +
     (e.erros ? '<button class="btn" data-acao="trilha-sessao" data-st="' + esc(id) + '" data-tipo="erros">' + esc(rotuloPausa('t:' + id + ':erros', 'Refazer erros · ' + e.erros)) + '</button>' : '') +
