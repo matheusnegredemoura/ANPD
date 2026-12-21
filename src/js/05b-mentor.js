@@ -216,11 +216,12 @@ function folhaPontos() {
   const ps = pontosOrdenados();
   const n = (e) => ps.filter((p) => p.estado === e).length;
   let html = cabFolha('Padrão detectado', pl(ps.length, 'ponto', 'pontos') + ' onde o erro se repete') +
-    '<p class="mudo">Ordenados pelos erros recentes. Item errado ' + CRONICO + ' vezes ou mais sai da revisão até você ler o ponto; depois da leitura ele volta. Dali em diante contam só as respostas novas: ' + Math.round(PONTO_ACERTO * 100) + '% de acerto em pelo menos ' + PONTO_MIN + ' resolve o ponto, e ' + PONTO_RELER + ' erros pedem outra leitura.</p>' +
+    '<details class="como-funciona"><summary>Como um ponto se resolve</summary><p class="mudo">Ordenados pelos erros recentes. Item errado ' + CRONICO + ' vezes ou mais sai da revisão até você ler o ponto; depois da leitura ele volta. Dali em diante contam só as respostas novas: ' + Math.round(PONTO_ACERTO * 100) + '% de acerto em pelo menos ' + PONTO_MIN + ' resolve o ponto, e ' + PONTO_RELER + ' erros pedem outra leitura.</p></details>' +
     '<p class="pequeno">' + n('ler') + ' para ler · ' + n('refazer') + ' para refazer · ' + n('resolvido') + ' ' + (n('resolvido') === 1 ? 'resolvido' : 'resolvidos') + '</p><ol class="lista-pontos">';
   for (const p of ps) {
     html += '<li class="ponto-' + p.estado + '"><div><b>' + esc(p.titulo) + '</b><span class="pequeno mudo">' + esc(resumoPonto(p)) + (p.cron ? ' · ' + pl(p.cron, 'crônico', 'crônicos') : '') + '</span></div>' +
-      '<span class="estado-ponto">' + ROTULO_ESTADO[p.estado] + '</span>' +
+      // O botão já diz o que fazer (Ler, Refazer); o selo de estado fica só para o resolvido
+      (p.estado === 'resolvido' ? '<span class="estado-ponto">' + ROTULO_ESTADO[p.estado] + '</span>' : '') +
       (p.estado === 'resolvido' ? '' : '<button class="btn pequeno' + (p.estado === 'ler' ? '' : ' primario') + '" data-acao="' + (p.estado === 'ler' ? 'ponto-ler' : 'ponto-refazer') + '" data-k="' + esc(p.k) + '">' + (p.estado === 'ler' ? 'Ler' : 'Refazer') + '</button>') + '</li>';
   }
   abrirFolha(html + '</ol>', 'Padrão detectado');
@@ -233,7 +234,7 @@ function lerPonto(k) {
   if (!ARTI.get(k)) return;
   marcarLido(k);
   const n = p ? p.n : 0;
-  abrirFolha(cabFolha('Padrão detectado', p ? frasePonto(p) : tituloPonto(k)) + htmlArtInline(k, p ? p.itens[0] : null, null, 'folha-ponto') +
+  abrirFolha(cabFolha('Padrão detectado', p ? frasePonto(p) : tituloPonto(k)) + '<div class="folha-ponto">' + htmlArtInline(k, p ? p.itens[0] : null, null, 'folha-ponto') + '</div>' +
     // Fluxo guiado: "Li, seguir" abre a próxima da fila; refazer agora e parar ficam ao lado
     '<div class="linha-btns fim-folha fim-etapa">' + (sessao ? '' : botaoSeguir({ lido: true })) +
     (n ? '<button class="btn' + (sessao || !proximaAtividade() ? ' primario' : '') + '" data-acao="ponto-refazer" data-k="' + esc(k) + '">Li. Refazer ' + (n === 1 ? 'o item' : 'os ' + n + ' itens') + '</button>' : '') +

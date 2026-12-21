@@ -1419,3 +1419,7 @@ details.grupo-q .g-dom span{white-space:nowrap}
 /* Dentro do Personalizar, os blocos do simulado (prova inteira, provas recentes) são seções da lista, não caixas dentro da caixa */
 .secao.personalizar .cartao{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:14px 0 4px;margin:0}
 .secao.personalizar .cartao .secao-cab h2{font-size:1.02rem}
+
+/* ===== Página 8 · Folhas e avisos ===== */
+/* Na folha do padrão, o título já diz o artigo: o cabeçalho do artigo fica só com a estrutura (capítulo, seção) */
+.folha-ponto .art-inline-cab>b{display:none}
