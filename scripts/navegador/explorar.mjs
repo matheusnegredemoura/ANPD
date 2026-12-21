@@ -23,11 +23,15 @@ await passo('Explorar recolhido e, aberto, só o secundário', async () => {
 });
 
 const ENTRADAS = ['progresso', 'plano', 'raiox', 'personagem', 'trilha', 'metodo', 'edital', 'cebraspe', 'discursiva', 'pesquisar', 'glossario', 'contestacoes', 'ajustes'];
-await passo('Mais: título grande, painéis vivos e ferramentas, todas as 14 entradas', async () => {
+await passo('Mais: título grande, quatro grupos, todas as 14 entradas', async () => {
   await p.click('.aba[data-vista="mais"]');
   conferir('título grande', (await p.textContent('#vista-mais .cab-grande h1')).trim() === 'Mais');
   const paineis = await p.locator('#vista-mais .menu-mais.paineis > button').evaluateAll((bs) => bs.map((b) => b.dataset.sub));
-  conferir('quatro painéis vivos no topo', paineis.join(',') === 'progresso,plano,raiox,personagem', paineis.join(','));
+  conferir('quatro painéis com número', paineis.join(',') === 'progresso,raiox,plano,personagem', paineis.join(','));
+  const grupos = await p.locator('#vista-mais .grupo-mais > .rotulo-secao').allTextContents();
+  conferir('quatro grupos, Conta no fim', grupos.join(',') === 'Diagnóstico,Plano,Referência,Conta', grupos.join(','));
+  const ultimo = await p.locator('#vista-mais .grupo-mais').last().locator('button').evaluateAll((bs) => bs.map((b) => b.dataset.sub));
+  conferir('o personagem é a última entrada', ultimo[ultimo.length - 1] === 'personagem', ultimo.join(','));
   const ferr = await p.locator('#vista-mais .menu-mais:not(.paineis) > button').count();
   conferir('dez ferramentas', ferr === 10, String(ferr));
   for (const s of ENTRADAS) conferir('entrada ' + s, (await p.locator('#vista-mais .menu-mais [data-acao="mais"][data-sub="' + s + '"]').count()) === 1);
