@@ -584,7 +584,7 @@ function anel(valor, total) {
   const passou = total && valor > total;
   return '<div class="anel" role="img" aria-label="' + (passou ? valor + ' itens hoje, meta de ' + total + ' batida' : valor + ' de ' + total + ' itens hoje') + '"><svg viewBox="0 0 86 86"><circle class="trilho" cx="43" cy="43" r="' + r + '"/>' +
     '<circle class="valor' + (f >= 1 ? ' cheio' : '') + '" cx="43" cy="43" r="' + r + '" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - f)).toFixed(1) + '"/></svg>' +
-    '<div class="meio"><div><b>' + valor + '</b><br><span>' + (passou ? 'meta batida' : 'de ' + total) + '</span></div></div></div>';
+    '<div class="meio"><div><b>' + valor + '</b><br>' + (passou ? '<span class="batida"><span>meta</span> <span>batida</span></span>' : '<span>de ' + total + '</span>') + '</div></div></div>';
 }
 function barra(f, cls, estilo) { return '<div class="barra' + (cls ? ' ' + cls : '') + '"' + (estilo ? ' style="' + estilo + '"' : '') + '><i style="width:' + Math.round(Math.max(0, Math.min(1, f)) * 100) + '%"></i></div>'; }
 function voltarMais() { return '<button class="btn pequeno voltar" data-acao="mais" data-sub="menu">← Mais</button>'; }

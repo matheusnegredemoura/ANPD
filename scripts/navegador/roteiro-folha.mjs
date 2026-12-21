@@ -47,7 +47,8 @@ await passo('antes da dose: saudação, dose no destaque e "Ver roteiro", sem a 
 await passo('dose feita: próximo passo opcional, maior retorno e Ver roteiro', async () => {
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 8, perfilExtra: { criado: iso(-1), feitos: { 'dose:{hoje}': 1 }, dias: { hoje: diaHoje } } });
   const t = await hero(p);
-  conferir('dose feita e passo opcional', /O essencial de hoje está feito/.test(t) && /opcional/i.test(t), t.slice(0, 200));
+  // Fluxo guiado: feita a dose, o mesmo botão "Estudar agora" passa ao próximo passo do roteiro
+  conferir('dose feita e o próximo passo no botão', /Dose feita/.test(t) && /Passo \d de \d/.test(t) && (await p.locator('.cartao.hero .estudar').count()) === 1, t.slice(0, 200));
   const linha = ((await p.textContent('.cartao.hero .maior-retorno').catch(() => '')) || '').replace(/\s+/g, ' ');
   conferir('linha do maior retorno, sem pontos prometidos', /^Maior retorno agora: .+\./.test(linha.trim()) && !/\d+[,.]?\d*\s*(pts|pontos)/.test(linha), linha);
   const nome = ((await p.textContent('.cartao.hero .maior-retorno b')) || '').trim();

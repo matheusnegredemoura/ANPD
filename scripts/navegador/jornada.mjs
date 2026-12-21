@@ -274,7 +274,6 @@ await passo('batalha retomada continua com os corações de quando você saiu', 
   await responder(p, false);
   await p.click('[data-acao="proximo"]');
   await p.click('[data-acao="sair-sessao"]');
-  await p.click('[data-acao="confirmar-saida"]');
   await p.waitForTimeout(300);
   await abrirJornada(p);
   await p.click('.cartao.jornada [data-acao="enfrentar-chefe"]');

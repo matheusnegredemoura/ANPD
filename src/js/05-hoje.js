@@ -69,6 +69,11 @@ function artigosDoDia(dia) { return leituraDoDia(dia).arts; }
 
 // "Recomeçar do zero" apaga a sessão guardada: vai em "extra" do passo, que o roteiro mostra e o cartão do topo não
 function botaoRecomecar(k) { return pausaDe(k) ? '<button class="btn pequeno" data-acao="descartar-pausa" data-k="' + esc(k) + '">Recomeçar do zero</button>' : ''; }
+// Minutos honestos para n itens: no ritmo da própria pessoa (a mediana de segundos por item dos dias recentes) ou, sem
+// histórico, um minuto por item
+function minItens(n) { const r = ritmo(), s = r && r.s ? r.s : 60; return Math.max(2, Math.round((n * s) / 60)); }
+// Cada passo traz, além dos botões do roteiro, a ação que o inicia direto (go: data-acao e data-*) e o tempo estimado
+// (min): é o que a fila do dia (proximaAtividade) usa para o botão "Estudar agora" e o "Seguir" do fim de cada etapa
 function roteiroHoje() {
   const ctx = contextoHoje();
   const dia = ctx.tipo === 'dia' ? ctx.dia : null;
@@ -98,6 +103,7 @@ function roteiroHoje() {
   passos.push({
     titulo: 'Revisão espaçada (~10 min)',
     feito: revFeita,
+    go: { acao: 'iniciar-revisao' }, min: minItens(Math.min(venc + manut, REV_SESSAO) || 5),
     texto: (venc || manut)
       ? [venc ? pl(venc, 'questão da lista curta', 'questões da lista curta') : '', manut ? pl(manut, 'item de manutenção', 'itens de manutenção') : ''].filter(Boolean).join(', ') + '.' + (venc + manut > REV_SESSAO ? ' Cada sessão traz ' + REV_SESSAO + ', primeiro os erros mais recentes e os que estão perto de sair da lista; o resto vem na próxima.' : '')
       : 'Memória em dia! Nenhum item pendente de revisão para agora.',
@@ -110,24 +116,29 @@ function roteiroHoje() {
   // Questões do tema / pré-teste (~15 min)
   let qTemaFeita = false;
   let qTemaBtns = '';
-  let qTemaTxt = '';
+  let qTemaTxt = '', qTemaGo = null, qTemaMin = 15;
   if (dia) {
     qTemaFeita = !!S.perfil.feitos[dia.data];
     const nDia = nItensDoDia(dia);
     qTemaTxt = dia.modo === 'simulado'
       ? 'Simulado do dia: ' + nDia + ' itens, com tempo e nota líquida.'
       : nDia + ' questões para achar os pontos cegos do tema (' + (dia.blocos || []).map(nomeBloco).join(', ') + ').';
+    qTemaGo = { acao: 'iniciar-dia', dados: { dia: dia.data } };
+    qTemaMin = dia.modo === 'simulado' ? Math.round(nDia * RITMO_PROVA_MIN) : minItens(nDia);
     qTemaBtns = '<button class="btn pequeno primario" data-acao="iniciar-dia" data-dia="' + dia.data + '">' +
       esc(rotuloPausa(dia.data, (qTemaFeita ? 'Outra rodada' : 'Resolver questões') + ' · ' + nDia + ' itens')) + '</button>';
   } else {
     qTemaFeita = !!S.perfil.feitos['r:' + hojeISO()];
     const n = nPreTeste();
     qTemaTxt = 'Sem sessão programada hoje: ' + n + ' questões para medir o nível nos blocos centrais.';
+    qTemaGo = { acao: 'treino-rapido', dados: { n: String(n), pre: '1' } };
+    qTemaMin = minItens(n);
     qTemaBtns = '<button class="btn pequeno primario" data-acao="treino-rapido" data-n="' + n + '" data-pre="1">Treino rápido (' + n + ' itens)</button>';
   }
   passos.push({
     titulo: 'Questões do tema (~15 min)',
     feito: qTemaFeita,
+    go: qTemaGo, min: qTemaMin,
     texto: qTemaTxt,
     botoes: qTemaBtns,
     extra: dia ? botaoRecomecar(dia.data) : ''
@@ -136,6 +147,7 @@ function roteiroHoje() {
   // Dias perdidos do plano: a recuperação entra logo depois das questões do dia
   const rec = proximaRecuperacao(), atrasados = blocosAtrasados();
   if (rec) passos.push({ titulo: 'Recuperar o atraso', semNumero: true, feito: !!S.perfil.feitos['rec:' + hojeISO()],
+    go: { acao: 'recuperar' }, min: minItens(rec.falta.reduce((a, f) => a + (f.falta || 0), 0) || 10),
     texto: rec.falta.map((f) => nomeBloco(f.b)).join(', ') + (atrasados.length > rec.falta.length ? ' (depois, mais ' + pl(atrasados.length - rec.falta.length, 'matéria', 'matérias') + ')' : '') + '.',
     botoes: botaoRecuperar() });
 
@@ -149,6 +161,8 @@ function roteiroHoje() {
   if (!semLei) passos.push({
     titulo: 'Lei seca com grifos (~' + (longo ? 15 : 10) + ' min)',
     feito: leiFeita,
+    go: stPlano ? { acao: 'st-lei', dados: { st: stPlano.id } } : arts.length ? { acao: 'ler-dia' } : { acao: 'ir', dados: { vista: 'lei' } },
+    min: arts.length ? Math.max(2, 2 * (metaLeitura - lidosHoje)) : 10,
     texto: arts.length
       ? 'Leitura atenta dos ' + metaLeitura + ' artigos prioritários com grifos de prazos, verbos e exceções (' + lidosHoje + ' de ' + metaLeitura + ' lidos hoje).'
       : 'Consulte os artigos das normas com destaque para armadilhas Cebraspe.',
@@ -163,6 +177,7 @@ function roteiroHoje() {
   if (stPlano || (longo && stH)) passos.push({
     titulo: 'Aula da trilha & jurisprudência (~10 min)',
     feito: aulaFeita,
+    go: stPlano ? { acao: 'st-aula', dados: { st: stPlano.id } } : { acao: 'aula-folha', dados: { st: stH.id, marca: '1' } }, min: 10,
     texto: (nomeTrilha(stH.trilha) || 'Trilha do zero') + ': ' + stH.nome + '. Mapa mental, exemplos e as armadilhas da banca.',
     botoes: stPlano ? '<button class="btn pequeno' + ((semLei ? qTemaFeita : leiFeita) && !aulaFeita ? ' primario' : '') + '" data-acao="st-aula" data-st="' + esc(stPlano.id) + '">Abrir a aula</button>'
       : '<button class="btn pequeno' + (leiFeita && !aulaFeita ? ' primario' : '') + '" data-acao="aula-folha" data-st="' + esc(stH.id) + '" data-marca="1">Abrir aula da trilha</button>'
@@ -174,6 +189,7 @@ function roteiroHoje() {
   if (longo) passos.push({
     titulo: 'Fixação prática (~5 min)',
     feito: fixFeita,
+    go: stH ? { acao: 'trilha-sessao', dados: { st: stH.id, tipo: 'pratica', n: '5' } } : { acao: 'treino-rapido', dados: { n: '5' } }, min: minItens(5),
     texto: '5 itens práticos para aplicar os artigos lidos e consolidar os pontos exigidos pela banca.',
     botoes: stH
       ? '<button class="btn pequeno' + (aulaFeita && !fixFeita ? ' primario' : '') + '" data-acao="trilha-sessao" data-st="' + esc(stH.id) + '" data-tipo="pratica" data-n="5">' + esc(rotuloPausa('t:' + stH.id + ':pratica:5', 'Fixar na prática (5 itens)')) + '</button>'
@@ -186,6 +202,7 @@ function roteiroHoje() {
   passos.push({
     titulo: 'Treino intercalado (~' + Math.round(nInt) + ' min)',
     feito: intFeita,
+    go: { acao: 'intercaladas' }, min: minItens(nInt),
     texto: nInt + ' itens para a sua prática chegar ao peso de cada matéria na prova' + (maiores.length ? ': ' + maiores.join(', ') : '') + (rf ? '; reforço em ' + DI.get(rf.d).nome + ' (' + Math.round(rf.ac * 100) + '% de acerto, a mais baixa entre as matérias pesadas)' : '') + '.',
     botoes: '<button class="btn pequeno' + (qTemaFeita && leiFeita && !intFeita ? ' primario' : '') + '" data-acao="intercaladas">' + esc(rotuloPausa(chaveInt, 'Treinar itens intercalados')) + '</button>',
     extra: botaoRecomecar(chaveInt)
@@ -197,6 +214,7 @@ function roteiroHoje() {
   if (dd || longo) passos.push({
     titulo: dd ? 'Discursiva do dia (~10 min)' : 'Discursiva ou espelho (~10 min)',
     feito: discOk,
+    go: { acao: 'disc-dia', dados: { t: (tDisc && tDisc.id) || 'sancoes' } }, min: 10,
     texto: dd
       ? 'Tema do dia: ' + (tDisc ? tDisc.titulo : 'Tema do edital') + '. Esboce os quesitos ou analise o espelho Cebraspe.' + (atrDisc ? ' Há ' + pl(atrDisc, 'discursiva atrasada', 'discursivas atrasadas') + ': cada uma salva dá baixa primeiro na de hoje e depois na mais antiga.' : '')
       : 'Pratique a estruturação de tópicos e o padrão de resposta Cebraspe de um tema da ANPD.',

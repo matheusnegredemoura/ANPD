@@ -27,9 +27,10 @@ for (let i = 0; i < 3; i++) {
 const quartoAntes = (await p.textContent('.item-num')).trim();
 console.log('respondidos:', respondidos.join(', '), '· próximo seria', quartoAntes, '· total', total);
 await p.click('[data-acao="sair-sessao"]');
-const msg = (await p.textContent('#sessao .cartao.destaque')).trim();
-conferir('confirmação explica que os itens que faltam ficam guardados', /ficam guardados/.test(msg), msg.slice(0, 140));
-await p.click('[data-acao="confirmar-saida"]');
+// Treino sai direto, sem tela de confirmação (nada se perde): o aviso diz onde continuar
+await p.waitForSelector('#avisos .aviso');
+const msg = (await p.textContent('#avisos')).trim();
+conferir('sai sem confirmação, e o aviso explica que a sessão ficou guardada', await p.locator('#sessao').isHidden() && /Sessão guardada/.test(msg) && /Continuar/.test(msg), msg.slice(0, 140));
 await p.waitForTimeout(300);
 await abrirRoteiro(p);
 const rotulo1 = (await p.locator('[data-acao="iniciar-dia"]').first().textContent()).trim();
@@ -55,7 +56,6 @@ if (await p.locator('button.alt').count()) await p.locator('button.alt').first()
 await p.waitForSelector('.veredito');
 await p.click('[data-acao="proximo"]');
 await p.click('[data-acao="sair-sessao"]');
-await p.click('[data-acao="confirmar-saida"]');
 await p.waitForTimeout(300);
 await abrirRoteiro(p);
 const rotulo3 = (await p.locator('[data-acao="iniciar-dia"]').first().textContent()).trim();
@@ -77,7 +77,6 @@ if (await p.locator('button.alt').count()) await p.locator('button.alt').first()
 await p.waitForSelector('.veredito');
 await p.click('[data-acao="proximo"]');
 await p.click('[data-acao="sair-sessao"]');
-await p.click('[data-acao="confirmar-saida"]');
 await p.waitForTimeout(300);
 conferir('aba Questões mostra o treino interrompido', (await p.locator('#vista-questoes [data-acao="retomar-pausa"]').count()) === 1);
 await p.locator('#vista-questoes [data-acao="retomar-pausa"]').first().click();

@@ -195,20 +195,22 @@ function resumoPonto(p) {
   return (e ? pl(e, 'erro', 'erros') + ' em ' + pl(n, 'resposta', 'respostas') : n === 1 ? '1 certa' : n + ' de ' + n + ' certas') + ' desde a leitura';
 }
 function frasePonto(p) { return p.titulo + ': ' + resumoPonto(p); }
-function cartaoPadrao() {
+// Padrão detectado, compacto (fluxo guiado de 12/2026): a leitura do artigo crônico já entra na fila do dia ("Estudar
+// agora"); aqui fica a informação numa linha, com o atalho para refazer ou ler e a lista de pontos
+function cartaoPadrao(at) {
   const p = diaDaProva() ? null : pontoUrgente();
   if (!p) return '';
+  // A leitura que já é o "Estudar agora" do destaque não ganha um segundo botão aqui
+  const naFila = !!at && at.id === 'ponto' && at.dados && at.dados.k === p.k;
   const abertos = [...pontos().values()].filter((x) => x.estado !== 'resolvido').length, total = pontos().size;
-  const ler = p.estado === 'ler', releitura = ler && p.desde;
-  return '<div class="cartao padrao" data-ponto="' + esc(p.k) + '"><span class="rotulo">Padrão detectado</span>' +
-    '<h2>' + esc(frasePonto(p)) + '</h2>' +
-    '<p>' + (ler ? (releitura ? 'Os erros voltaram depois da leitura.' : 'Repetir não está resolvendo.') + ' Leia o ' + (p.k.startsWith('tm:') ? 'resumo da aula' : 'artigo') + ' (2 min) e depois refaça.'
-      : 'Você já leu. Agora refaça ' + (p.n === 1 ? 'o item' : 'os ' + p.n + ' itens') + ', em questões novas quando houver: ' + Math.round(PONTO_ACERTO * 100) + '% de acerto em ' + PONTO_MIN + ' respostas ou mais resolve o ponto.') + '</p>' +
-    '<div class="linha-btns">' + (ler
-      ? '<button class="btn primario" data-acao="ponto-ler" data-k="' + esc(p.k) + '">' + (p.k.startsWith('tm:') ? 'Ler a aula' : 'Ler o artigo') + '</button>'
-      : '<button class="btn primario" data-acao="ponto-refazer" data-k="' + esc(p.k) + '">' + esc(rotuloPausa('ponto:' + p.k, 'Refazer agora · ' + pl(p.n, 'item', 'itens'))) + '</button>') +
-    (total > 1 ? '<button class="linkish" data-acao="pontos-folha">Ver os ' + total + ' pontos</button>' : '') + '</div>' +
-    (abertos > 1 ? '<p class="pequeno mudo">' + pl(abertos - 1, 'outro ponto espera', 'outros pontos esperam') + ' leitura ou nova tentativa.</p>' : '') + '</div>';
+  const ler = p.estado === 'ler';
+  return '<div class="cartao padrao compacto" data-ponto="' + esc(p.k) + '"><div class="padrao-linha"><span class="rotulo">Padrão detectado</span>' +
+    '<p><b>' + esc(p.titulo) + '</b>: ' + esc(resumoPonto(p)) + '. ' + (ler ? (p.desde ? 'Os erros voltaram depois da leitura.' : 'Repetir não está resolvendo: leia antes de refazer.')
+      : 'Já lido: refaça; ' + Math.round(PONTO_ACERTO * 100) + '% em ' + PONTO_MIN + ' respostas ou mais resolve.') + (abertos > 1 ? ' <span class="mudo">' + pl(abertos - 1, 'outro ponto espera', 'outros pontos esperam') + '.</span>' : '') + '</p></div>' +
+    '<div class="linha-btns">' + (naFila ? '<span class="pequeno mudo">A leitura é o próximo passo do Estudar agora.</span>' : ler
+      ? '<button class="btn pequeno" data-acao="ponto-ler" data-k="' + esc(p.k) + '">' + (p.k.startsWith('tm:') ? 'Ler a aula' : 'Ler o artigo') + ' · 2 min</button>'
+      : '<button class="btn pequeno" data-acao="ponto-refazer" data-k="' + esc(p.k) + '">' + esc(rotuloPausa('ponto:' + p.k, 'Refazer · ' + pl(p.n, 'item', 'itens'))) + '</button>') +
+    (total > 1 ? '<button class="linkish pequeno" data-acao="pontos-folha">Ver os ' + total + ' pontos</button>' : '') + '</div></div>';
 }
 function folhaPontos() {
   const ps = pontosOrdenados();
@@ -232,7 +234,10 @@ function lerPonto(k) {
   marcarLido(k);
   const n = p ? p.n : 0;
   abrirFolha(cabFolha('Padrão detectado', p ? frasePonto(p) : tituloPonto(k)) + htmlArtInline(k, p ? p.itens[0] : null, null, 'folha-ponto') +
-    (n ? '<div class="linha-btns fim-folha"><button class="btn primario" data-acao="ponto-refazer" data-k="' + esc(k) + '">Li. Refazer ' + (n === 1 ? 'o item' : 'os ' + n + ' itens') + '</button></div>' : ''), 'Leitura: ' + tituloPonto(k));
+    // Fluxo guiado: "Li, seguir" abre a próxima da fila; refazer agora e parar ficam ao lado
+    '<div class="linha-btns fim-folha fim-etapa">' + (sessao ? '' : botaoSeguir({ lido: true })) +
+    (n ? '<button class="btn' + (sessao || !proximaAtividade() ? ' primario' : '') + '" data-acao="ponto-refazer" data-k="' + esc(k) + '">Li. Refazer ' + (n === 1 ? 'o item' : 'os ' + n + ' itens') + '</button>' : '') +
+    '<button class="btn" data-acao="fechar-folha">' + (sessao ? 'Voltar' : 'Parar por hoje') + '</button></div>', 'Leitura: ' + tituloPonto(k));
   // Por trás da folha, Hoje já mostra o ponto como lido (o item crônico volta à revisão)
   if (UI.vista === 'hoje') renderHoje();
 }
@@ -376,45 +381,36 @@ function cards5min() {
 // Dia da prova: nada de dose nem de "dia livre"; uma mensagem calma no lugar (a auditoria de 12/2026 achou a dose da
 // manhã oferecida na manhã da prova)
 function diaDaProva() { return diaNum(dataProva()) === HOJE(); }
-// prox: o próximo passo do roteiro do plano (opcional), mostrado com a dose feita para o dia não parecer encerrado
-// nem esconder o que ainda dá para fazer
-function areaDose(prox, falta) {
+// Fluxo guiado (12/2026): um botão só, "Estudar agora", que inicia direto o que a fila do dia (proximaAtividade) manda
+// fazer, com o quê e o tempo embaixo. A dose continua sendo o essencial (ela vem primeiro); feita, o botão passa ao
+// ponto crônico e ao roteiro, sem a pessoa abrir lista nenhuma. À noite, a dose mínima, e as saídas leves ficam como links
+function areaDose(at) {
   if (diaDaProva()) {
     return '<div class="dose feita prova"><span class="rotulo">Dia da prova</span><b class="dose-tit">Hoje é a prova. O estudo está feito.</b>' +
       '<span class="dose-sub">Nada de questão hoje: o que você sabe já está aí. Coma bem, saia com folga e leve o documento com foto e a caneta.</span>' +
       '<span class="dose-sub">Na prova, as básicas primeiro e, sem base nenhuma, branco. Boa prova.</span></div>';
   }
-  const hora = new Date().getHours(), feita = doseFeita(), d = S.perfil.dias[hojeISO()] || {};
+  const hora = new Date().getHours(), feita = doseFeita(), noite = hora >= HORA_NOITE, d = S.perfil.dias[hojeISO()] || {};
   const resumo = (d.r || 0) ? pl(d.r, 'item', 'itens') + ' hoje · ' + pct(d.c || 0, d.r) + '% de acerto' : '';
-  // Dose e roteiro feitos: o dia está completo, e o destaque não oferece mais nada
-  if (feita && !prox) {
+  // Saídas leves, como links: a dose inteira em vez da mínima; à noite de um dia que já rendeu, cinco erros; com a dose
+  // feita à noite, cinco minutos de cards
+  const alt = !feita && noite && at && at.id === 'dose-min' ? '<button class="linkish dose-alt" data-acao="dose">Prefiro a dose inteira (20 min)</button>'
+    : !feita && noite && (!at || at.id !== 'dose') ? '<button class="linkish dose-alt" data-acao="dose-minima">Ainda assim, 5 dos que você errou</button>' : '';
+  const cards = feita && noite ? '<button class="linkish dose-alt" data-acao="cards-5min">5 minutos de cards</button>' : '';
+  if (!at) {
+    // Noite de um dia que já rendeu sem a dose (o simulado do sábado): nada de "cinco itens bastam" depois de 120 itens
+    if (!feita) return '<div class="dose rendeu"><span class="rotulo">Noite</span><b class="dose-tit">O dia já rendeu.</b>' + (resumo ? '<span class="dose-sub">' + resumo + '</span>' : '') +
+      '<span class="dose-sub">Descanse: amanhã cedo, a dose inteira.</span>' + alt + '</div>';
     return '<div class="dose feita completo"><span class="rotulo">Dia completo</span><b class="dose-tit">Dia completo. Descanse.</b>' + (resumo ? '<span class="dose-sub">' + resumo + '</span>' : '') +
-      '<span class="dose-sub">A dose e o roteiro de hoje estão feitos. Amanhã o plano continua daqui.</span></div>';
+      '<span class="dose-sub">A dose e o roteiro de hoje estão feitos. Amanhã o plano continua daqui.</span>' + cards + '</div>';
   }
-  if (feita && hora >= HORA_NOITE) {
-    return '<div class="dose feita"><span class="rotulo">Hoje já valeu</span><b class="dose-tit">Dose feita.</b>' + (resumo ? '<span class="dose-sub">' + resumo + '</span>' : '') +
-      '<span class="dose-sub">Descanse: amanhã cedo rende mais que agora.</span><div class="linha-btns"><button class="btn" data-acao="cards-5min">5 minutos de cards</button></div></div>';
-  }
-  if (feita) {
-    return '<div class="dose feita"><span class="rotulo">Dose feita</span><b class="dose-tit">O essencial de hoje está feito.</b>' + (resumo ? '<span class="dose-sub">' + resumo + '</span>' : '') +
-      '<div class="dose-extra"><span class="rotulo">Se sobrar energia · opcional</span><b>' + esc(prox.titulo) + '</b>' +
-        (falta > 1 ? '<span class="dose-sub">Depois dele, mais ' + pl(falta - 1, 'passo', 'passos') + ' no roteiro. Nada disso é obrigatório hoje.</span>' : '<span class="dose-sub">É o último passo do roteiro de hoje.</span>') +
-        '<div class="linha-btns">' + prox.botoes + '</div></div></div>';
-  }
-  const pDose = pausaDe(chaveDose()), pMin = pausaDe(chaveDoseMin());
-  // Noite de um dia que já rendeu sem a dose (o simulado do sábado, uma sessão do plano): nada de "Cansado? Cinco
-  // itens bastam" depois de 120 itens; a dose mínima fica como opção
-  if (hora >= HORA_NOITE && !pDose && !pMin && (d.r || 0) >= DOSE_N) {
-    return '<div class="dose rendeu"><span class="rotulo">Noite</span><b class="dose-tit">O dia já rendeu.</b><span class="dose-sub">' + resumo + '</span>' +
-      '<span class="dose-sub">Descanse: amanhã cedo, a dose inteira.</span><button class="linkish dose-alt" data-acao="dose-minima">Ainda assim, 5 dos que você errou</button></div>';
-  }
-  if (hora >= HORA_NOITE && !pDose) {
-    return '<div class="dose noite"><span class="rotulo">Noite</span><b class="dose-tit">Cansado? Cinco itens bastam.</b><span class="dose-sub">Só os que você errou. Amanhã cedo, a dose inteira.</span>' +
-      '<button class="btn primario dose-btn" data-acao="dose-minima">' + esc(pMin ? 'Continuar · ' + resumoPausa(pMin) : 'Dose mínima · 5 itens') + '</button>' +
-      '<button class="linkish dose-alt" data-acao="dose">Prefiro a dose inteira (20 min)</button></div>';
-  }
-  return '<div class="dose"><button class="btn primario dose-btn" data-acao="dose">' + esc(pDose ? 'Continuar a dose · ' + resumoPausa(pDose) : (hora < 12 ? 'Dose da manhã' : 'Dose de hoje') + ' · 20 min') + '</button>' +
-    '<span class="dose-sub">1 artigo, ' + DOSE_N + ' questões e línguas, num toque.</span></div>';
+  // Feita a dose (ou rendido o dia, à noite), o destaque diz isso junto do botão: seguir é escolha, parar também vale
+  const nota = feita && noite ? '<span class="dose-sub"><b>Hoje já valeu</b>' + (resumo ? ' · ' + resumo : '') + '. Parar aqui também está ótimo.</span>'
+    : feita ? '<span class="dose-sub">Dose feita' + (resumo ? ' · ' + resumo : '') + '.</span>'
+    : noite && at.id !== 'dose-min' && at.id !== 'dose' ? '<span class="dose-sub"><b>O dia já rendeu</b>' + (resumo ? ' · ' + resumo : '') + '. Parar aqui também está ótimo; amanhã cedo, a dose inteira.</span>' : '';
+  return '<div class="dose agora' + (feita ? ' feita' : '') + '"><span class="rotulo">' + esc(at.kicker) + '</span>' +
+    '<button class="btn primario dose-btn estudar" data-acao="' + at.acao + '"' + dadosAttr(at.dados) + '>Estudar agora</button>' +
+    '<span class="dose-sub agora-o-que"><b>' + esc(at.titulo) + '</b> · ' + at.min + ' min</span>' + (at.sub ? '<span class="dose-sub agora-sub">' + esc(at.sub) + '</span>' : '') + nota + alt + cards + '</div>';
 }
 
 // "Mais do dia" aberto ou recolhido: escolha deste aparelho (fica no armazenamento local, não na conta); sem escolha,
@@ -428,7 +424,9 @@ function cartaMentor() {
   if (!c || !Array.isArray(c.linhas) || !c.linhas.length) return '';
   const h = HOJE(), d = diaNum(c.data);
   if (!(d === h || d === h - 1)) return '';
-  return '<div class="cartao carta"><span class="rotulo">Carta do mentor · ' + esc(fmtData(c.data, { day: 'numeric', month: 'long' })) + '</span><ul>' + c.linhas.map((l) => '<li>' + esc(l) + '</li>').join('') + '</ul></div>';
+  // Compacta (12/2026): a primeira linha à vista e o resto num toque, para a carta informar sem disputar com o "Estudar agora"
+  return '<details class="cartao carta"><summary><span class="rotulo">Carta do mentor · ' + esc(fmtData(c.data, { day: 'numeric', month: 'long' })) + '</span><span class="carta-1">' + esc(c.linhas[0]) + '</span></summary>' +
+    (c.linhas.length > 1 ? '<ul>' + c.linhas.slice(1).map((l) => '<li>' + esc(l) + '</li>').join('') + '</ul>' : '') + '</details>';
 }
 
 /* ---------- Cansaço na sessão ---------- */

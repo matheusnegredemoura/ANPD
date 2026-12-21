@@ -24,6 +24,13 @@ document.addEventListener('click', async (ev) => {
   }
   try { await executar(a, alvo); } catch (e) { registrarErro('botão ' + a, e); }
 });
+function sairGuardando() {
+  const k = chavePausa(sessao), cards = sessao.modo === 'cards';
+  fecharSessao();
+  const p = k && pausaDe(k);
+  if (p) avisar('II', 'Sessão guardada', resumoPausa(p).replace(/^./, (c) => c.toUpperCase()) + '. Toque em Continuar para seguir de onde parou.');
+  else if (cards) avisar('C', 'Cards salvos', 'Os que você avaliou ficam salvos; os outros continuam na fila.');
+}
 async function executar(a, alvo) {
   switch (a) {
     case 'ir':
@@ -129,17 +136,15 @@ async function executar(a, alvo) {
     case 'sair-sessao':
       if (!sessao) break;
       if (sessao.fim || (sessao.modo === 'cards' ? sessao.i === 0 : !Object.keys(sessao.resp).length)) fecharSessao();
+      // Menos toques (12/2026): treino, revisão e cards saem direto, porque nada se perde (a sessão fica guardada e o
+      // aviso diz onde continuar); o simulado (relógio de prova, opção de descartar) e o relâmpago (sem recorde) confirmam
+      else if (sessao.modo === 'treino' || sessao.modo === 'revisao' || sessao.modo === 'cards') sairGuardando();
       else { sessao.confirmar = 'sair'; renderSessao(); document.getElementById('sessao').scrollTop = 0; }
       break;
+    case 'seguir': case 'li-seguir': await seguirFluxo(alvo); break;
     case 'descartar-pausa': descartarPausa(alvo.dataset.k); renderTudo(); break;
     case 'retomar-pausa': retomarPausa(alvo.dataset.k); break;
-    case 'confirmar-saida': {
-      const k = chavePausa(sessao);
-      fecharSessao();
-      const p = k && pausaDe(k);
-      if (p) avisar('II', 'Sessão guardada', resumoPausa(p).replace(/^./, (c) => c.toUpperCase()) + '. Toque em Continuar para seguir de onde parou.');
-      break;
-    }
+    case 'confirmar-saida': sairGuardando(); break;
     case 'sair-descartar': { const k = chavePausa(sessao); fecharSessao(false); if (k) descartarPausa(k); renderTudo(); break; }
     case 'fechar-sessao': fecharSessao(); break;
     // Mentor (05b-mentor.js): dose da manhã, padrão detectado e cansaço na sessão
@@ -188,7 +193,7 @@ async function executar(a, alvo) {
     case 'voltar-lei': pararFala(); if (UI.artSel && ARTI.get(UI.artSel)) UI.lei = ARTI.get(UI.artSel).lei; UI.artSel = null; UI.leiFila = null; renderLei(); window.scrollTo(0, 0); break;
     case 'ler-dia': { const ctx = contextoHoje(); const arts = artigosDoDia(ctx.tipo === 'dia' ? ctx.dia : null); if (arts.length) abrirArtigo(arts[0], arts); break; }
     case 'ler-tudo': if (artsDe(UI.lei).length) abrirArtigo(artsDe(UI.lei)[0].k, null); break;
-    case 'fim-fila': UI.leiFila = null; UI.artSel = null; avisar('§', 'Leitura do dia concluída', 'Agora os cards cloze desses artigos.'); ir('hoje'); break;
+    case 'fim-fila': UI.leiFila = null; UI.artSel = null; avisar('§', 'Leitura concluída', 'O que falta do dia continua em Hoje, no Estudar agora.'); ir('hoje'); break;
     case 'ranking': UI.ranking = !UI.ranking; if (UI.ranking) UI.termometro = false; renderLei(); break;
     case 'toggle-termometro': UI.termometro = !UI.termometro; if (UI.termometro) UI.ranking = false; renderLei(); break;
     case 'neutralizar-vulnerabilidades': {

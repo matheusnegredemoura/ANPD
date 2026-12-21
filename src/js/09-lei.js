@@ -500,7 +500,9 @@ function renderArtigo(k) {
     '<button class="btn pequeno" data-acao="nav-art" data-art="' + esc(ant || '') + '"' + (ant ? '' : ' disabled') + ' aria-label="Artigo anterior">←</button>' +
     '<button class="btn pequeno" data-acao="nav-art" data-art="' + esc(prox || '') + '"' + (prox ? '' : ' disabled') + ' aria-label="Próximo artigo">→</button></div></div>';
   if (L.aviso) html += '<p class="aviso-conferir">' + esc(L.aviso) + '</p>';
-  if (fila) html += '<div class="fila-leitura"><span>Leitura do dia: ' + (idx + 1) + ' de ' + fila.length + '</span>' + (prox ? '' : '<button class="btn pequeno" data-acao="fim-fila">Concluir leitura</button>') + '</div>';
+  // Leitura em fila (a do dia, a do atraso): "Li, próximo" anda na fila; no último artigo, "Li, seguir" marca a leitura e
+  // abre a próxima etapa do dia direto (fluxo guiado, 12/2026); "Parar por hoje" volta a Hoje
+  if (fila) html += '<div class="fila-leitura"><span>Leitura do dia: ' + (idx + 1) + ' de ' + fila.length + '</span>' + (prox ? '<button class="btn pequeno primario" data-acao="nav-art" data-art="' + esc(prox) + '">Li, próximo ›</button>' : '') + '</div>';
   const est = estrelas(k);
   const dArt = diagnosticoArtigo(k);
   let avisoVuln = '';
@@ -528,6 +530,7 @@ function renderArtigo(k) {
   if (!qs.length && !cs.length) html += '<p class="mudo pequeno">Nenhuma questão ou card do banco cita este artigo diretamente.</p>';
   const termos = termosDe(a.texto, 5, 0.5);
   if (termos.length) html += '<div class="pesquisar-box"><span class="rotulo">Termos deste artigo para entender</span><div class="chips">' + termos.map((t) => '<button class="chip termo-chip" data-acao="termo" data-t="' + t.g.i + '">' + esc(t.g.t) + '</button>').join('') + '</div></div>';
-  return html + '</div></div>';
+  const fimFila = fila && !prox ? fimDeEtapa({ lido: true, arts: fila }, '<button class="btn" data-acao="fim-fila">Parar por hoje</button>') : '';
+  return html + '</div></div>' + fimFila;
 }
 

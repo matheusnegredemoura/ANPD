@@ -141,7 +141,9 @@ function folhaAula(id) {
   if (!st) return;
   const html = cabFolha('Aula', st.nome) + htmlSimples(st) + legendaCamadas(true) + htmlAula(st) +
     '<h3>Pontos-chave</h3><ul class="lista-chave">' + st.chave.map((c) => '<li>' + grifarProsa(c) + '</li>').join('') + '</ul>' +
-    '<h3>Armadilhas</h3><ul class="lista-chave armadilhas">' + st.armadilhas.map((c) => '<li>' + esc(c) + '</li>').join('') + '</ul>';
+    '<h3>Armadilhas</h3><ul class="lista-chave armadilhas">' + st.armadilhas.map((c) => '<li>' + esc(c) + '</li>').join('') + '</ul>' +
+    // Fora da sessão, a aula termina com "Seguir" para a próxima etapa do dia
+    (sessao ? '' : fimDeEtapa({ lido: true, pular: AULA_ACOES }, '<button class="btn" data-acao="fechar-folha">Parar por hoje</button>'));
   abrirFolha(html, 'Aula: ' + st.nome);
   UI.folhaAula = id;
   notarLeitura('tm:' + id);
@@ -194,16 +196,21 @@ function renderSubtema(id) {
     (e.erros ? '<button class="btn" data-acao="trilha-sessao" data-st="' + esc(id) + '" data-tipo="erros">' + esc(rotuloPausa('t:' + id + ':erros', 'Refazer erros · ' + e.erros)) + '</button>' : '') +
     '</div></div>';
   const arts = artsDoSubtema(st).filter((k) => ARTI.get(k));
+  // Subtema do plano de hoje: a lei e a aula terminam com "Seguir" para a próxima etapa do dia (fluxo guiado, 12/2026)
+  const ctxH = contextoHoje(), doDia = ctxH.tipo === 'dia' && ctxH.dia.modo === 'treino' && ctxH.dia.st === id;
+  const parar = '<button class="btn" data-acao="ir" data-vista="hoje">Parar por hoje</button>';
   if (arts.length) {
     const caixa = 'art-st-' + id.replace(/[^\w-]/g, '');
     html += '<div class="cartao" id="lei-' + esc(id) + '"><h2>Lei seca deste subtema</h2><p class="pequeno mudo">Leia antes da aula, um artigo por vez: o texto abre aqui embaixo, com os grifos. Não precisa entender tudo agora; a aula explica o que ficar difícil.</p>' +
       htmlPalavras(st) + '<div class="chips">' +
       arts.map((k) => '<button class="chip" data-acao="art-inline" data-art="' + esc(k) + '" data-box="' + caixa + '" aria-expanded="false" aria-controls="' + caixa + '">' + esc(nomeArt(k)) + '</button>').join('') + '</div>' +
-      '<div class="art-inline" id="' + caixa + '" data-lista="' + esc(arts.join(',')) + '" hidden></div></div>';
+      '<div class="art-inline" id="' + caixa + '" data-lista="' + esc(arts.join(',')) + '" hidden></div>' +
+      (doDia ? fimDeEtapa({ lido: true, arts, pular: LEITURA_ACOES }, parar) : '') + '</div>';
   }
   html += '<div class="cartao aula" id="aula-' + esc(id) + '"><h2>Aula</h2>' + (arts.length ? '' : htmlPalavras(st)) + legendaCamadas(true) +
     (arts.length ? '<p class="pequeno mudo">Toque numa citação sublinhada (“art. 3º”) para ler o artigo ali mesmo.</p>' : '') + htmlAula(st) +
-    (e.n ? '<div class="linha-btns fim-aula"><button class="btn primario" data-acao="trilha-sessao" data-st="' + esc(id) + '" data-tipo="pratica">' + esc(rotuloPausa('t:' + id + ':pratica', 'Fixar com questões · ' + pl(Math.min(20, e.n), 'item', 'itens'))) + '</button></div>' : '') + '</div>';
+    (e.n ? '<div class="linha-btns fim-aula"><button class="btn' + (doDia ? '' : ' primario') + '" data-acao="trilha-sessao" data-st="' + esc(id) + '" data-tipo="pratica">' + esc(rotuloPausa('t:' + id + ':pratica', 'Fixar com questões · ' + pl(Math.min(20, e.n), 'item', 'itens'))) + '</button></div>' : '') +
+    (doDia ? fimDeEtapa({ lido: true, pular: LEITURA_ACOES.concat(AULA_ACOES) }, parar) : '') + '</div>';
   html += '<div class="cartao"><h2>Pontos-chave</h2><ul class="lista-chave">' + st.chave.map((c) => '<li>' + grifarProsa(c) + '</li>').join('') + '</ul></div>';
   html += '<div class="cartao"><h2>Como o Cebraspe tenta te derrubar</h2><ul class="lista-chave armadilhas">' + st.armadilhas.map((c) => '<li>' + esc(c) + '</li>').join('') + '</ul></div>';
   const reais = (POR_TEMA.get(id) || []).filter((q) => q.o).length;

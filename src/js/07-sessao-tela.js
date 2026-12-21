@@ -445,7 +445,7 @@ function renderResultadoCards() {
     '<div class="cartao destaque"><span class="rotulo">Cards revisados</span><div class="nota-final"><span class="grande">' + total + '</span><span class="mudo">retenção ' + pct(n[3] + n[4], total) + '%</span></div>' +
     '<div class="placar"><div class="E"><b>' + n[1] + '</b><span>errei</span></div><div><b>' + n[2] + '</b><span>difícil</span></div><div class="C"><b>' + n[3] + '</b><span>bom</span></div><div class="L"><b>' + n[4] + '</b><span>fácil</span></div></div>' +
     '<p class="mudo">+' + sessao.xp + ' XP. Os cards marcados como “Errei” voltaram no fim da sessão e voltam amanhã também.</p></div>' +
-    '<div class="linha-btns"><button class="btn primario" data-acao="fechar-sessao">Concluir</button></div>';
+    fimDeEtapa(null, '<button class="btn" data-acao="fechar-sessao">Parar por hoje</button>');
 }
 // Em que tipo de pegadinha caíram os erros desta sessão (certo/errado; a múltipla escolha não tem armadilha marcada).
 // Os erros se repetem por padrão, e o padrão é o que dá para treinar de propósito
@@ -544,11 +544,11 @@ function renderResultado() {
   } else if (sessao.st && sessao.tipoSubtema === 'pratica') {
     proximoAcaoBtn = '<button class="btn primario" data-acao="subtema" data-st="' + esc(sessao.st) + '">Voltar ao Subtema ›</button>';
   }
-  html += '<div class="linha-btns">' +
-    (proximoAcaoBtn || '<button class="btn primario" data-acao="fechar-sessao">Concluir</button>') +
-    (idsParaRefazer().length ? '<button class="btn" data-acao="refazer-erros">Refazer ' + pl(idsParaRefazer().length, 'erro ou branco', 'erros e brancos') + '</button>' : '') +
-    (proximoAcaoBtn ? '<button class="btn" data-acao="fechar-sessao">Concluir</button>' : '') +
-    '</div>';
+  const refazer = idsParaRefazer().length ? '<button class="btn" data-acao="refazer-erros">Refazer ' + pl(idsParaRefazer().length, 'erro ou branco', 'erros e brancos') + '</button>' : '';
+  // Fluxo guiado (12/2026): no fim, "Seguir" para a próxima da fila do dia, direto; "Parar por hoje" ao lado. A trilha
+  // aberta pelo Mais (pré-teste e prática do subtema) mantém o próximo passo dela
+  if (proximoAcaoBtn) html += '<div class="linha-btns">' + proximoAcaoBtn + refazer + '<button class="btn" data-acao="fechar-sessao">Concluir</button></div>';
+  else html += fimDeEtapa(null, '<button class="btn" data-acao="fechar-sessao">Parar por hoje</button>', refazer);
   return html;
 }
 

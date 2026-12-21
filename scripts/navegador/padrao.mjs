@@ -47,8 +47,8 @@ async function revisar(errar) {
 await passo('o cartão aponta o artigo com mais erros', async () => {
   const t = (await p.textContent('.cartao.padrao')).replace(/\s+/g, ' ');
   conferir('título com artigo, erros e itens', /Padrão detectado/.test(t) && /Art\. 2º da LGPD: 5 erros em 2 itens/.test(t), t.slice(0, 160));
-  conferir('pede leitura antes de repetir', /Repetir não está resolvendo\. Leia o artigo \(2 min\) e depois refaça\./.test(t));
-  conferir('botão Ler o artigo e link para os 2 pontos', (await p.locator('.cartao.padrao [data-acao="ponto-ler"]').count()) === 1 && /Ver os 2 pontos/.test(t));
+  conferir('pede leitura antes de repetir', /Repetir não está resolvendo: leia antes de refazer\./.test(t), t);
+  conferir('botão Ler o artigo (2 min) e link para os 2 pontos', (await p.locator('.cartao.padrao [data-acao="ponto-ler"]').count()) === 1 && /Ler o artigo · 2 min/.test(t) && /Ver os 2 pontos/.test(t));
   const ordem = await p.locator('#vista-hoje > *').evaluateAll((els) => els.map((e) => e.className));
   conferir('o padrão vem antes de Mais do dia', ordem.findIndex((c) => /padrao/.test(c)) < ordem.findIndex((c) => /mais-do-dia/.test(c)), ordem.join(' | '));
 });

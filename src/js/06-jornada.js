@@ -476,6 +476,68 @@ function cartaoEstrategiaProva(faltaPr) {
     '<li><b>Pausa curta a cada 40 itens:</b> um minuto olhando longe, para a leitura não cair no fim.</li></ol>' +
     (auto ? '' : '<div class="linha-btns"><button class="btn pequeno" data-acao="toggle-tapering">Fechar a prévia</button></div>') + '</div>';
 }
+/* ---------- Fila do dia: o que vem agora ---------- */
+// Uma decisão só para o botão "Estudar agora" de Hoje e para o "Seguir" do fim de cada etapa (sessão, cards, leitura),
+// para o estudo andar sem a pessoa conferir o que falta: a dose (à noite, a mínima); a leitura do artigo crônico que
+// espera leitura; o próximo passo do roteiro; uma revisão extra se ainda houver vencidas; e nada (dia completo). É o
+// destaque do painel irmão ("Agora no seu roteiro": o passo atual com o botão dele, PASSO n DE m), com a dose e o ponto
+// na frente. opts.pular: ações de passos a dar por feitos (a leitura que acabou de terminar, antes de ser contada)
+const LEITURA_ACOES = ['st-lei', 'ler-dia', 'ir'], AULA_ACOES = ['st-aula', 'aula-folha'];
+function tituloCurto(t) { return t.replace(/^\d+\.\s*/, '').replace(/\s*\(~[^)]*\)/, ''); }
+function proximaAtividade(opts) {
+  const pular = (opts && opts.pular) || [];
+  if (diaDaProva()) return null;
+  const hora = new Date().getHours(), d = S.perfil.dias[hojeISO()] || {};
+  if (!doseFeita()) {
+    const pDose = pausaDe(chaveDose()), pMin = pausaDe(chaveDoseMin());
+    if (hora < HORA_NOITE || pDose) return { id: 'dose', titulo: hora < 12 ? 'Dose da manhã' : 'Dose de hoje', sub: pDose ? 'Continuar · ' + resumoPausa(pDose) : '1 artigo, ' + DOSE_N + ' questões e línguas', min: 20, acao: 'dose', kicker: 'O essencial de hoje' };
+    // À noite, cinco dos erros bastam; num dia que já rendeu (o simulado do sábado), nem isso: a dose fica como opção
+    if (pMin || (d.r || 0) < DOSE_N) return { id: 'dose-min', titulo: 'Dose mínima', sub: pMin ? 'Continuar · ' + resumoPausa(pMin) : 'Só ' + DOSE_MIN + ' dos que você errou', min: 5, acao: 'dose-minima', kicker: 'Noite · cinco itens bastam' };
+  }
+  // O artigo crônico (item errado 3 vezes ou mais) que espera leitura: dois minutos antes de seguir
+  const p = [...pontos().values()].filter((x) => x.estado === 'ler' && x.cron > 0 && !x.k.startsWith('tm:') && ARTI.get(x.k)).sort((a, b) => b.cron - a.cron || errosRecentes(b) - errosRecentes(a) || b.erroT - a.erroT)[0];
+  if (p) return { id: 'ponto', titulo: 'Ler o ' + p.titulo.charAt(0).toLowerCase() + p.titulo.slice(1), sub: 'Padrão detectado: ' + resumoPonto(p), min: 2, acao: 'ponto-ler', dados: { k: p.k }, kicker: 'Antes de seguir' };
+  const rt = roteiroHoje(), i = rt.passos.findIndex((x) => !x.feito && x.go && !pular.includes(x.go.acao));
+  if (i >= 0) {
+    const x = rt.passos[i], g = x.go, h = hojeISO();
+    // Sessão do passo guardada no meio: o botão continua de onde parou, e o destaque diz quanto falta
+    const kp = g.acao === 'iniciar-dia' ? g.dados.dia : g.acao === 'intercaladas' ? 'i:' + h : g.acao === 'recuperar' ? 'rec:' + h : g.acao === 'iniciar-revisao' ? 'rev' : null, pp = kp && pausaDe(kp);
+    return { id: 'passo', titulo: tituloCurto(x.titulo), sub: pp ? 'Continuar · ' + resumoPausa(pp) : '', min: x.min, acao: g.acao, dados: g.dados, kicker: x.semNumero ? 'Do atraso do plano' : 'Passo ' + (i + 1) + ' de ' + rt.passos.length };
+  }
+  // Roteiro feito e ainda há vencidas: uma sessão extra de revisão, uma vez (depois, o resto volta amanhã)
+  const venc = listaVencida().length;
+  if (venc && (d.rv || 0) + (d.m || 0) < 2 * REV_SESSAO) return { id: 'revisao', titulo: 'Revisão extra', sub: pl(venc, 'questão vencida', 'questões vencidas') + ' na lista curta', min: minItens(Math.min(venc, REV_SESSAO)), acao: 'iniciar-revisao', kicker: 'Se sobrar energia' };
+  return null;
+}
+function dadosAttr(dados) { return Object.entries(dados || {}).map(([k, v]) => ' data-' + k + '="' + esc(String(v)) + '"').join(''); }
+// "Seguir" do fim de cada etapa: inicia a próxima da fila direto (a sessão ou a folha aberta fecham antes); sem próxima,
+// nada (quem chama mostra "Dia completo"). lido: o rótulo "Li, seguir"; arts: os artigos que o toque marca como lidos
+function botaoSeguir(opts) {
+  const o = opts || {}, at = proximaAtividade(o);
+  if (!at) return '';
+  return '<button class="btn primario seguir" data-acao="' + (o.arts ? 'li-seguir' : 'seguir') + '"' + (o.arts ? ' data-arts="' + esc(o.arts.join(',')) + '"' : '') + (o.pular ? ' data-pular="' + esc(o.pular.join(',')) + '"' : '') + '>' +
+    (o.lido ? 'Li, seguir' : 'Seguir') + ': ' + esc(at.titulo) + ' · ~' + at.min + ' min</button>';
+}
+// Fim de etapa: "Seguir" como ação principal e "Parar por hoje" ao lado, sem culpa (o que ficou continua na fila e nas
+// sessões guardadas); sem próxima, o dia completo
+function fimDeEtapa(opts, parar, extra) {
+  const seg = botaoSeguir(opts);
+  return seg ? '<div class="linha-btns fim-etapa">' + seg + (extra || '') + parar + '</div>'
+    : '<p class="dia-completo-nota"><b>Dia completo.</b> Descanse: amanhã o plano continua daqui.</p><div class="linha-btns fim-etapa">' + parar.replace('class="btn"', 'class="btn primario"').replace('Parar por hoje', 'Concluir') + (extra || '') + '</div>';
+}
+// Toque em "Seguir": marca a leitura (li-seguir), fecha a camada aberta sem mexer no histórico e abre a próxima direto
+async function seguirFluxo(alvo) {
+  const arts = (alvo.dataset.arts || '').split(',').filter((k) => ARTI.get(k)), pular = (alvo.dataset.pular || '').split(',').filter(Boolean);
+  for (const k of arts) marcarLido(k);
+  if (arts.length) Store.salvar('perfil');
+  const at = proximaAtividade({ pular });
+  const f = document.getElementById('folha');
+  if (!f.hidden) { f.hidden = true; f.innerHTML = ''; UI.folhaAula = null; }
+  if (sessao) fecharSessao(true, true);
+  if (!at) { if (UI.vista !== 'hoje') ir('hoje'); else renderTudo(); }
+  else { const b = document.createElement('button'); b.dataset.acao = at.acao; Object.assign(b.dataset, at.dados || {}); await executar(at.acao, b); }
+  trancarFundo(); sincronizarHistorico();
+}
 // Roteiro completo de hoje: sai da tela e abre numa folha por cima (botão "Ver roteiro" no destaque). Só o próximo passo
 // traz a explicação aberta; nos outros ela fica recolhida em "detalhes". Um só botão em destaque, o do passo atual: cada
 // passo destacava o seu quando o anterior estava feito, e a tela chegava a ter quatro botões cheios, sem dizer por onde
@@ -522,18 +584,19 @@ function renderHoje() {
   const d = diaLog();
   const h = hojeISO();
   const rt = roteiroHoje();
-  const feitos = rt.passos.filter((p) => p.feito).length, proxRot = rt.passos.find((p) => !p.feito);
-  const prova = diaDaProva(), completo = doseFeita() && !proxRot;
+  const feitos = rt.passos.filter((p) => p.feito).length;
+  const prova = diaDaProva(), at = proximaAtividade();
   // Hoje (12/2026, organização do painel irmão): o destaque tem o dia, o anel e a dose; feita a dose, o próximo passo do
   // roteiro (opcional) e a linha do maior retorno; o roteiro inteiro abre numa folha por cima ("Ver roteiro"). Na tela,
   // abaixo do destaque, só o que pede ação: sessões guardadas, o recomeço depois de muitos dias fora, a carta e o padrão
   // detectado. O secundário (semana, atraso curto, tempo, Jornada, modos, edital) fica em "Explorar", recolhido no celular.
-  const botaoRoteiro = prova || !rt.passos.length ? '' : '<button class="btn pequeno ver-roteiro" data-acao="abrir-roteiro-hoje">Ver roteiro (' + feitos + '/' + rt.passos.length + ')</button>';
-  const retorno = !prova && doseFeita() && proxRot ? linhaMaiorRetorno() : '';
+  // Fluxo guiado (12/2026): o destaque tem um botão só, "Estudar agora", e a lista inteira fica como link secundário
+  const botaoRoteiro = prova || !rt.passos.length ? '' : '<button class="linkish ver-roteiro" data-acao="abrir-roteiro-hoje">Ver roteiro (' + feitos + '/' + rt.passos.length + ')</button>';
+  const retorno = !prova && doseFeita() && at ? linhaMaiorRetorno() : '';
   const heroi = '<div class="cartao destaque hero"><div class="heroi">' +
     '<div><div class="dia saudacao">' + esc(prova ? 'Dia da prova' : saudacao()) + '</div><div class="data">' + esc(inicial(fmtData(h, { weekday: 'long', day: '2-digit', month: 'long' }))) +
-    (prova ? '' : ctx.tipo === 'dia' ? ' · ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (prova ? '' : anel(d.r, metaDia())) + areaDose(proxRot, rt.passos.length - feitos) +
-    (retorno || (botaoRoteiro && !completo) ? '<div class="hero-rodape">' + retorno + (completo ? '' : botaoRoteiro) + '</div>' : completo ? '<div class="hero-rodape">' + botaoRoteiro + '</div>' : '') + '</div></div>';
+    (prova ? '' : ctx.tipo === 'dia' ? ' · ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (prova ? '' : anel(d.r, metaDia())) + areaDose(at) +
+    (retorno || botaoRoteiro ? '<div class="hero-rodape">' + retorno + botaoRoteiro + '</div>' : '') + '</div></div>';
   const topo = '<div class="cartao proximo-passo">' + linhaProntidao() +
     '<p class="atividade">' + (prova ? 'Dia da prova: nada a estudar hoje.' : ctx.tipo === 'dia' ? esc(ctx.dia.atividade) : ctx.tipo === 'folga' ? '<span class="mudo">Dia livre por padrão. Próxima sessão, ' + esc(fmtData(ctx.prox.data, { weekday: 'short', day: '2-digit', month: '2-digit' })) + ':</span> ' + esc(ctx.prox.atividade) : 'Cronograma concluído: recomece pelos blocos mais fracos e pelo conteúdo do edital.') + '</p></div>';
   const aguard = ctx.tipo === 'dia' ? (ctx.dia.blocos || []).filter((b) => BI.get(b) && BI.get(b).aguardando && !(POR_BLOCO.get(b) || []).length) : [];
@@ -569,7 +632,7 @@ function renderHoje() {
   // do cartão do edital, continua lá dentro
   const reta = faltaPr >= 0 && faltaPr <= RETA_FINAL_DIAS, estrategia = cartaoEstrategiaProva(faltaPr);
   const mais = aberto ? topo + notaAguard + (reta ? '' : estrategia) + cartaoSemana() + (atrasoNaTela ? '' : atraso) + cartaoJornada() + cartaoTempo() + cartaoTaticoMentorando() + modos + edital : '';
-  document.getElementById('vista-hoje').innerHTML = heroi + (localTopo ? local : '') + (atrasoNaTela ? atraso : '') + pausas + cartaMentor() + cartaoPadrao() + (reta ? estrategia : '') + cabMais + mais + (localTopo ? '' : local) + '<p class="sync" id="sync"></p>';
+  document.getElementById('vista-hoje').innerHTML = heroi + (localTopo ? local : '') + (atrasoNaTela ? atraso : '') + pausas + cartaMentor() + cartaoPadrao(at) + (reta ? estrategia : '') + cabMais + mais + (localTopo ? '' : local) + '<p class="sync" id="sync"></p>';
   atualizarRodapeSync();
   atualizarFolhaRoteiro();
 }

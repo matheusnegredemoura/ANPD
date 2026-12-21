@@ -24,8 +24,9 @@ const errados = new Set(lgpd.concat(outros).map((q) => q.id));
 
 await passo('de manhã, Hoje mostra a dose e recolhe o resto', async () => {
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, itens });
-  const btn = (await p.textContent('#vista-hoje .cartao.hero [data-acao="dose"]')).trim();
-  conferir('botão da dose da manhã no destaque', /^Dose da manhã · 20 min$/.test(btn), btn);
+  // Fluxo guiado: um botão só, "Estudar agora", que inicia a dose; o quê e o tempo vêm embaixo
+  const btn = (await p.textContent('#vista-hoje .cartao.hero .estudar[data-acao="dose"]')).trim(), sub = (await p.textContent('#vista-hoje .cartao.hero .agora-o-que')).trim();
+  conferir('botão da dose da manhã no destaque', btn === 'Estudar agora' && /^Dose da manhã · 20 min$/.test(sub), btn + ' / ' + sub);
   conferir('roteiro fora da tela e Explorar recolhido', (await p.locator('#vista-hoje [data-roteiro], #vista-hoje .passo.atual').count()) === 0 && (await p.locator('[data-acao="mais-do-dia"][aria-expanded="false"]').count()) === 1);
   conferir('sem padrão detectado (cada erro num artigo)', (await p.locator('.cartao.padrao').count()) === 0);
   await p.click('.cartao.hero [data-acao="abrir-roteiro-hoje"]');
@@ -80,8 +81,8 @@ await passo('à noite, com a dose feita: "Hoje já valeu" e 5 minutos de cards',
 
 await passo('à noite, sem a dose: a dose mínima traz 5 erradas', async () => {
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 20, itens });
-  const btn = (await p.textContent('.cartao.hero [data-acao="dose-minima"]')).trim();
-  conferir('botão da dose mínima', /Dose mínima · 5 itens/.test(btn), btn);
+  const btn = (await p.textContent('.cartao.hero .estudar[data-acao="dose-minima"]')).trim(), sub = (await p.textContent('.cartao.hero .agora-o-que')).trim();
+  conferir('botão da dose mínima', btn === 'Estudar agora' && /Dose mínima · 5 min/.test(sub), btn + ' / ' + sub);
   await p.click('[data-acao="dose-minima"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   const cab = (await p.textContent('#sessao .sessao-topo .tit span')).trim();
