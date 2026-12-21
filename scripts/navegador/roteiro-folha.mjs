@@ -104,7 +104,8 @@ await passo('à tarde, a saudação muda', async () => {
 
 // Ciclo 8: cards vencidos entram no roteiro como um passo, com até 20 por sessão
 await passo('cards vencidos viram um passo do roteiro', async () => {
-  const ids = montarDados().cloze.slice(0, 25).map((n) => n.id + '.1');
+  // Só cards do conteúdo do cargo 3: o passo guiado deixa de fora Convenção 108+, microeconomia e blocos fora do edital
+  const ids = montarDados().cloze.filter((n) => n.l !== 'conv108' && !['economia', 'ingles', 'seginfo', 'contabilidade', 'orcamento', 'lei-13460'].includes(n.b)).slice(0, 25).map((n) => n.id + '.1');
   const cards = Object.fromEntries(ids.map((id) => [id, [-1, 3, 250, 2, 0, -4]]));
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 9, cards, perfilExtra: { criado: iso(-1) } });
   await p.click('.cartao.hero [data-acao="abrir-roteiro-hoje"]');

@@ -3,6 +3,9 @@
 document.addEventListener('toggle', (ev) => {
   const g = ev.target;
   if (g && g.matches && g.matches('details.doc')) { (UI.docAbertos ||= {})[g.dataset.doc] = g.open; return; }
+  // Disciplinas do edital verticalizado: o aberto/fechado vale enquanto o app está aberto
+  // (com filtro ou busca, todas abrem sem ser escolha da pessoa: não grava)
+  if (g && g.matches && g.matches('details.ed-d')) { if ((UI.edFiltro || 'todos') === 'todos' && !(UI.edBusca || '').trim()) (UI.edAbertas ||= {})[g.dataset.disc] = g.open; return; }
   if (!g || !g.matches || !g.matches('details[data-grupos]')) return;
   // Capítulos da lei seca: por norma, e a primeira mexida grava o estado de todos (o padrão vem dos capítulos com erro)
   if (g.dataset.grupos === 'lCaps') {
@@ -110,7 +113,11 @@ async function executar(a, alvo) {
       iniciarSessao({ modo: 'treino', n: 20, blocos: bls, filtro: 'mistas', titulo: tit || 'Treino ANPD', chave: 'deg:' + (alvo.dataset.deg || bls.join(',')), guiado: true });
       break;
     }
-    case 'ed-prio': UI.edPrio = alvo.dataset.v; renderMais(); break;
+    case 'ed-filtro': UI.edFiltro = alvo.dataset.v; renderMais(); break;
+    case 'ed-ir': { (UI.edAbertas ||= {})[alvo.dataset.disc] = true; renderMais(); const el = document.getElementById('ed-' + alvo.dataset.disc); if (el) el.scrollIntoView({ block: 'start' }); break; }
+    case 'ed-treinar': treinarItemEdital(alvo.dataset.k); break;
+    case 'ed-cards': cardsItemEdital(alvo.dataset.k); break;
+    case 'ed-marca': marcarItemEdital(alvo.dataset.k, alvo.dataset.m); renderMais(); break;
     case 'preset': {
       const p = alvo.dataset.preset, comQ = BLOCOS.filter((b) => (POR_BLOCO.get(b.id) || []).length);
       UI.blocos = p === 'p1' ? FOCO_EDITAL.slice() : p === 'lgpd' ? comQ.filter((b) => b.disciplina === 'lgpd').map((b) => b.id) : p === 'tudo' ? comQ.filter((b) => !foraDoEdital(b.id)).map((b) => b.id) : [];

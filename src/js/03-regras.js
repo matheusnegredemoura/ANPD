@@ -628,16 +628,27 @@ function avaliarCard(id, nota) {
   verificarRPG();
   return novo;
 }
-function cardsVencidos(blocos) {
+// Card do conteúdo do cargo 3, a mesma régua de itemNoEdital: fora os blocos fora do edital, a Convenção 108+ e, no bloco
+// economia, o que não é metodologia nem falha de mercado (microeconomia é do cargo 1)
+function cardNoEdital(c) {
+  const n = c.nota;
+  if (foraDoEdital(n.b) || n.l === 'conv108' || /Conven[çc][ãa]o 108/i.test(n.r || '')) return false;
+  if (n.b === 'economia') { const s = (n.r || '') + ' ' + n.t; return RE_METODOLOGIA.test(s) || RE_FALHAS_MERCADO.test(s); }
+  return true;
+}
+// guiado: o passo de cards do roteiro, da dose e do "5 minutos de cards" só traz o que o edital cobra (cardNoEdital);
+// a aba Cards, escolhida à mão, segue livre
+function cardsVencidos(blocos, guiado) {
   const set = blocos && blocos.length ? new Set(blocos) : null;
+  const ok = (c) => (set ? set.has(c.nota.b) : !foraDoEdital(c.nota.b)) && (!guiado || cardNoEdital(c));
   // Revisão percorre todos os cards: os literais que a pessoa já começou seguem vencendo na aba Cards; novos só vêm
   // do baralho com contexto (cardsNovos)
-  return TODOS_CARDS.filter((c) => (set ? set.has(c.nota.b) : !foraDoEdital(c.nota.b)) && cardVencido(c.id)).sort((a, b) => S.cards[a.id][0] - S.cards[b.id][0]);
+  return TODOS_CARDS.filter((c) => ok(c) && cardVencido(c.id)).sort((a, b) => S.cards[a.id][0] - S.cards[b.id][0]);
 }
-function cardsNovos(blocos) {
+function cardsNovos(blocos, guiado) {
   const set = blocos && blocos.length ? new Set(blocos) : null;
   // Prazos, números e quóruns entram antes: é o dado arbitrário que o card fixa melhor; conceito se treina com questão
-  return CARDS.filter((c) => (set ? set.has(c.nota.b) : !foraDoEdital(c.nota.b)) && cardNovo(c.id)).sort((a, b) => (b.nota.nu || 0) - (a.nota.nu || 0));
+  return CARDS.filter((c) => (set ? set.has(c.nota.b) : !foraDoEdital(c.nota.b)) && (!guiado || cardNoEdital(c)) && cardNovo(c.id)).sort((a, b) => (b.nota.nu || 0) - (a.nota.nu || 0));
 }
 const REV_MAX = 60;
 // Itens por sessão de revisão de questões (cerca de 10 minutos no ritmo de prova)

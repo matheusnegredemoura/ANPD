@@ -312,6 +312,7 @@ export function montarDados() {
     glossario: gloss,
     respostasContest,
     claro,
+    editalVertical: JSON.parse(ler('dados', 'edital-vertical.json')),
   };
 }
 

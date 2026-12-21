@@ -223,7 +223,7 @@ function roteiroHoje() {
 
   // Cards vencidos (~4 min): prazos, números e literalidade se fixam no card, não na questão. Até o ciclo 8 (12/2026) os
   // cards só apareciam na aba Cards e num link da noite, e o uso mostrou 4 min de cards em 30 dias com dezenas vencidos
-  const cVenc = cardsVencidos().length, cHoje = d.k || 0;
+  const cVenc = cardsVencidos(null, true).length, cHoje = d.k || 0;
   if (cVenc || cHoje) passos.push({
     titulo: 'Cards vencidos (~' + Math.max(2, Math.round(Math.min(CARDS_DIA, cVenc) * 10 / 60)) + ' min)',
     feito: !cVenc || cHoje >= CARDS_DIA,

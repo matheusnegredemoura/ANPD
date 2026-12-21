@@ -493,7 +493,7 @@ function metricasSemanaMentor() {
   const total = c + e;
   const liq = total > 0 ? (c - e) / total : 0;
   const venc = listaVencida().length;
-  const cardsV = cardsVencidos().length;
+  const cardsV = cardsVencidos(null, true).length;
   const cad = cadState();
   const errosPendentes = Q.filter((q) => { const x = rec(q.id); return x && x[3] > 0 && !(x[0] > 0) && !SEM_REPETICAO.has(q.id); }).length;
   const degrauAtual = cad.degrau || 1;
@@ -779,54 +779,6 @@ function renderRaioXANPD() {
   return html;
 }
 
-function renderEditalANPD() {
-  const ed = (D.mentor && D.mentor.edital) || {};
-  const fPrio = UI.edPrio || 'todas';
-  const busca = semAcento((UI.edBusca || '').trim());
-  let html = '<div class="prosa"><h2>Edital verticalizado · cargo 3</h2>' +
-    '<p>O conteúdo programático do Edital nº 1 – ANPD, de 18/12/2026: conhecimentos básicos (item 17.2.2) e específicos do cargo 3, qualquer formação. A prioridade segue a estimativa de itens de cada disciplina (Raio-X). Toque em <b>Treinar</b> para abrir uma bateria com as questões do bloco mais próximo do tópico.</p></div>';
-
-  html += cartaoProvaEdital();
-
-  const topicos = ed.topicos || [];
-  html += '<div class="cartao"><div class="campo"><span class="rot">Filtrar por prioridade</span><div class="chips">' +
-    [['todas', 'Todas (' + topicos.length + ')'], ...['A', 'B', 'C'].map((v) => [v, ({ A: 'Prioridade alta', B: 'Prioridade média', C: 'Prioridade baixa' })[v] + ' (' + topicos.filter((t) => t.prio === v).length + ')'])].map(([v, t]) => '<button class="chip" data-acao="ed-prio" data-v="' + v + '" aria-pressed="' + (fPrio === v) + '">' + t + '</button>').join('') +
-    '</div></div>' +
-    '<input class="busca" aria-keyshortcuts="/" id="busca-edital" type="search" placeholder="Filtrar tópico, norma ou conceito" title="Ex.: riscos, BPMN, regressão, encarregado, AIR" value="' + esc(UI.edBusca || '') + '"></div>';
-
-  const porMat = new Map();
-  for (const t of topicos) {
-    if (fPrio !== 'todas' && t.prio !== fPrio) continue;
-    if (busca && !semAcento((t.grupo || '') + ' ' + (t.mat || '') + ' ' + (t.topico || '') + ' ' + (t.estudar || '')).includes(busca)) continue;
-    if (!porMat.has(t.mat)) porMat.set(t.mat, { grupo: t.grupo, topicos: [] });
-    porMat.get(t.mat).topicos.push(t);
-  }
-
-  for (const [matNome, info] of porMat.entries()) {
-    html += '<div class="cartao"><div class="secao-cab"><h2>' + esc(matNome) + '</h2><span class="selo mono">' + esc(info.grupo) + ' · ' + pl(info.topicos.length, 'tópico', 'tópicos') + '</span></div><div>' +
-      info.topicos.map((t) => {
-        const nQ = (POR_BLOCO.get(t.bloco) || []).length;
-        return '<div class="anpd-topico-linha"><div><div><span class="selo ' + (t.prio === 'A' ? 'p1' : t.prio === 'B' ? 'p2' : '') + '">' + ({ A: 'Prioridade alta', B: 'Prioridade média', C: 'Prioridade baixa' })[t.prio] + '</span> ' +
-          '<span class="anpd-tag-hist">' + esc(t.hist || 'Core') + '</span> ' +
-          '<b>' + esc(t.topico) + '</b></div>' +
-          '<p class="pequeno mudo" style="margin:3px 0 0">' + esc(t.estudar) + '</p></div>' +
-          (t.bloco && nQ ? '<button class="btn pequeno" data-acao="treinar-bloco" data-bloco="' + esc(t.bloco) + '">Treinar (' + nQ + ')</button>' : '') + '</div>';
-      }).join('') + '</div></div>';
-  }
-
-  if (ed.provasTCs && ed.provasTCs.length) {
-    html += '<div class="cartao"><h2>Espelhos Cebraspe para Especialista em Regulação</h2>' +
-      '<div class="tabela-env"><table class="tabela"><thead><tr><th>Prova</th><th>Banca</th><th>Estrutura</th><th>O que sinaliza</th></tr></thead><tbody>' +
-      ed.provasTCs.map((p) => '<tr><td><b>' + esc(p.prova) + '</b></td><td class="mono">' + esc(p.banca) + '</td><td class="pequeno">' + esc(p.est) + '</td><td class="pequeno mudo">' + esc(p.sinal) + '</td></tr>').join('') +
-      '</tbody></table></div></div>';
-  }
-
-  if (ed.naoCaiu && ed.naoCaiu.length) {
-    html += '<div class="cartao"><h2>O que NÃO priorizar no estudo (Custo × Benefício baixo)</h2><ul class="lista-cb">' +
-      ed.naoCaiu.map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul></div>';
-  }
-  return html;
-}
 /* ================= Contestação de itens ================= */
 // Cada contestação fica neste navegador e numa coleção compartilhada do banco do app, onde o Claude lê,
 // corrige o item na rodada seguinte e devolve status e resposta.
