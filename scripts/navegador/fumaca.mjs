@@ -155,10 +155,13 @@ await passo('lei seca: ranking, grifos e busca', async () => {
   await p.fill('#busca-lei', '');
 });
 
+// Os capítulos da lei seca vêm recolhidos (menos os com erro): abre o do artigo antes do toque, como a pessoa faria
+const abrirCapitulo = (k) => p.evaluate((art) => { const b = document.querySelector('#vista-lei .art-btn[data-art="' + art + '"]'), d = b && b.closest('details'); if (d) d.open = true; }, k);
 await passo('lei seca: outras normas', async () => {
   await p.click('.aba[data-vista="lei"]');
   await p.selectOption('#sel-lei', 'cf88');
   await p.waitForTimeout(150);
+  await abrirCapitulo('cf88:5');
   await p.click('#vista-lei .art-btn[data-art="cf88:5"]');
   await p.waitForSelector('.texto-lei');
   if (!(await p.textContent('.texto-lei')).includes('LXXIX')) throw new Error('art. 5º da CF incompleto');
@@ -166,6 +169,7 @@ await passo('lei seca: outras normas', async () => {
   await p.click('[data-acao="voltar-lei"]');
   for (const [lei, k] of [['dec1171', 'dec1171:XIV'], ['res19c', 'res19c:16'], ['eca', 'eca:263'], ['ingsi1', 'ingsi1:18'], ['gdpr', 'gdpr:33'], ['conv108', 'conv108:15'], ['nistcsf', 'nistcsf:GV.OC'], ['lei13460', 'lei13460:10-A']]) {
     await p.selectOption('#sel-lei', lei);
+    await abrirCapitulo(k);
     await p.click('#vista-lei .art-btn[data-art="' + k + '"]');
     await p.waitForSelector('.texto-lei');
     await p.click('[data-acao="voltar-lei"]');

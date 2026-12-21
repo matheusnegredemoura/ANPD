@@ -12,7 +12,8 @@ vigiarErros(p, erros);
 await p.goto(APP);
 await p.waitForTimeout(500);
 
-const crono = p.locator('#cronometro');
+// Na lei seca o cronômetro fica na própria página (.crono-slot); fora dela, o flutuante (#cronometro)
+const crono = p.locator(':is(#cronometro, .crono-slot):visible').first();
 const segundos = async () => { const m = /(\d+):(\d\d)/.exec((await crono.textContent()) || ''); return m ? Number(m[1]) * 60 + Number(m[2]) : -1; };
 await p.clock.runFor(2000);
 conferir('no painel, o cronômetro fica escondido', await crono.isHidden());
@@ -80,9 +81,14 @@ await p.click('.aba[data-vista="hoje"]');
 await p.evaluate(() => { document.querySelector('[data-acao="investigar"]') ? document.querySelector('[data-acao="investigar"]').click() : null; });
 await p.waitForTimeout(100);
 if (await p.locator('#folha:not([hidden])').count()) {
-  await p.mouse.wheel(0, 50);
-  await p.clock.runFor(31000);
-  conferir('com a folha aberta, o cronômetro mostra leitura', await crono.isVisible() && /Leitura/.test((await crono.textContent()) || ''), await crono.textContent());
+  // A folha é leitura e o tempo conta, mas o cronômetro não flutua sobre ela (12/2026)
+  await p.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  const f1 = await leitura();
+  await p.keyboard.press('Shift');
+  await p.clock.runFor(20000);
+  await p.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  const f2 = await leitura();
+  conferir('com a folha aberta, a leitura conta e o cronômetro não cobre a folha', f2 > f1 && (await p.locator('#cronometro').isHidden()), f1 + ' → ' + f2);
 } else conferir('abriu a folha do Investigar', false);
 
 await browser.close();

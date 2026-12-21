@@ -178,12 +178,16 @@ function atualizarCronometro() {
   const el = document.getElementById('cronometro');
   if (!el) return;
   const k = atividadeAtual(), mostra = (k === 'l' || k === 'd') && !document.hidden;
-  el.hidden = !mostra;
-  if (!mostra) return;
+  // Lugar do cronômetro (12/2026): na lei seca ele entra na própria página (a linha da norma, o topo do artigo), e o
+  // flutuante, que cobria títulos e folhas, só aparece onde não há esse lugar; com uma folha aberta, some (o tempo segue)
+  const slots = [...document.querySelectorAll('.crono-slot')].filter((x) => !x.closest('[hidden]'));
+  const folha = document.getElementById('folha'), comFolha = !!(folha && !folha.hidden);
+  el.hidden = !mostra || slots.length > 0 || comFolha;
+  if (!mostra) { slots.forEach((x) => { x.innerHTML = ''; }); return; }
   const agora = Date.now(), parado = ocioso(k, agora);
   const seg = ((((S.perfil.dias[hojeISO()] || {}).t) || {})[k] || 0) + (parado ? 0 : Math.min(agora - ultimoTique, (k === 'l' ? OCIOSO_LER_S : OCIOSO_S) * 1000) / 1000);
-  el.classList.toggle('parado', parado);
-  el.innerHTML = '<i aria-hidden="true"></i>' + (k === 'l' ? 'Leitura' : 'Discursiva') + ' hoje <b class="mono">' + fmtRelogio(seg) + '</b>' + (parado ? ' · pausado' : '');
+  const txt = '<i aria-hidden="true"></i>' + (k === 'l' ? 'Leitura' : 'Discursiva') + ' hoje <b class="mono">' + fmtRelogio(seg) + '</b>' + (parado ? ' · pausado' : '');
+  for (const x of [el].concat(slots)) { x.classList.toggle('parado', parado); if (x.innerHTML !== txt) x.innerHTML = txt; }
 }
 // final: chamada ao esconder ou fechar a página, para gravar o pedaço do intervalo em curso
 function contarTempo(final) {

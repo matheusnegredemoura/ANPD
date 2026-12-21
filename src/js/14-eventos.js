@@ -3,6 +3,12 @@
 document.addEventListener('toggle', (ev) => {
   const g = ev.target;
   if (!g || !g.matches || !g.matches('details[data-grupos]')) return;
+  // Capítulos da lei seca: por norma, e a primeira mexida grava o estado de todos (o padrão vem dos capítulos com erro)
+  if (g.dataset.grupos === 'lCaps') {
+    const todos = [...document.querySelectorAll('#vista-lei details.capitulo')].filter((x) => x.open).map((x) => Number(x.dataset.disc));
+    if (UI.lCaps && UI.lCaps.todas) return;
+    UI.lCaps = Object.assign({}, UI.lCaps, { [UI.lei]: todos }); gravarLocais(); return;
+  }
   const k = g.dataset.grupos === 'cGrupos' ? 'cGrupos' : 'qGrupos', set = new Set(UI[k] || []);
   if (g.open) set.add(g.dataset.disc); else set.delete(g.dataset.disc);
   UI[k] = [...set]; gravarLocais();
@@ -120,6 +126,8 @@ async function executar(a, alvo) {
       if (i >= 0) l.splice(i, 1); else l.push(b);
       S.perfil.dominados = l; Store.salvar('perfil'); renderMais(); break;
     }
+    // Lei seca: todos os capítulos abertos (escolha deste aparelho, para todas as normas) ou de volta ao padrão
+    case 'capitulos-todos': UI.lCaps = UI.lCaps && UI.lCaps.todas ? {} : { todas: true }; gravarLocais(); renderLei(); break;
     case 'treinar-disciplina': {
       const dd = alvo.dataset.d, todos = BLOCOS.filter((b) => b.disciplina === dd && (POR_BLOCO.get(b.id) || []).length).map((b) => b.id), foco = todos.filter((b) => !blocoDominado(b)), bs = foco.length ? foco : todos;
       if (!bs.length) break;

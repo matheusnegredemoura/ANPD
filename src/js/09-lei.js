@@ -327,8 +327,11 @@ function renderLei() {
     (L.aviso ? '<p class="aviso-conferir">' + esc(L.aviso) + '</p>' : '') +
     '<p class="lei-nome">' + esc(L.nome) + '</p>' +
     '<p class="pequeno mudo lei-info">' + pl(arts.length, 'unidade', 'unidades') + ' · ' + lidos + ' lida' + (lidos === 1 ? '' : 's') + ' · ' + pl((arts.reduce((n, a) => n + (POR_ART.get(a.k) || []).length, 0)), 'questão ligada', 'questões ligadas') + ' · <a href="' + esc(L.url) + '" target="_blank" rel="noopener">Fonte oficial ↗</a></p>' +
-    '<div class="chips"><button class="chip" data-acao="ranking" aria-pressed="' + (UI.ranking && !UI.termometro) + '">Mais importantes primeiro</button><button class="chip" data-acao="ler-tudo">Ler do início</button></div>' +
-    '<details class="como-funciona"><summary>Como ler a grade</summary><p class="pequeno mudo">Estrelas: quanto o artigo cai, comparado com os outros desta norma. Pontos: seus acertos e erros. Cor da borda: vermelho, você erra; amarelo, atenção; verde, domina.</p></details></div>';
+    '<p class="crono-linha"><span class="crono-slot cronometro-inline"></span></p></div>';
+  // Lei seca (12/2026): "Onde você erra" logo abaixo da norma, com uma ação só; as outras formas de ver a norma vêm
+  // depois, numa linha de chips, junto da legenda da grade
+  const vistas = '<div class="secao lei-vistas"><div class="chips"><button class="chip" data-acao="ranking" aria-pressed="' + (UI.ranking && !UI.termometro) + '">Mais importantes primeiro</button><button class="chip" data-acao="toggle-termometro" aria-pressed="' + !!UI.termometro + '">Do pior para o melhor</button><button class="chip" data-acao="ler-tudo">Ler do início</button>' + (UI.termometro || UI.ranking ? '' : '<button class="chip" data-acao="capitulos-todos" aria-pressed="' + !!(UI.lCaps && UI.lCaps.todas) + '">Abrir todos os capítulos</button>') + '</div>' +
+    '<details class="como-funciona"><summary>Como ler a grade</summary><p class="pequeno mudo">Estrelas: quanto o artigo cai, comparado com os outros desta norma. Pontos: seus acertos e erros. Cor da borda: vermelho, você erra; amarelo, atenção; verde, domina. O capítulo com mais artigos em que você erra já vem aberto.</p></details></div>';
   // Um diagnóstico por artigo, reaproveitado no termômetro, no ranking de vulnerabilidades e na grade de artigos
   const diag = new Map(arts.map((a) => [a.k, diagnosticoArtigo(a.k)]));
   const diagArts = [...diag.values()];
@@ -349,8 +352,7 @@ function renderLei() {
     '</div></div>' +
     '<div class="linha-btns" style="margin-top:10px">' +
       (vermArts.length ? '<button class="btn primario" data-acao="neutralizar-vulnerabilidades">' + esc(rotuloPausa('vuln:' + (UI.lei || 'lgpd'), 'Refazer onde erro · ' + pl(totQuestoesVerm, 'item', 'itens'))) + '</button>' : amarArts.length ? '<button class="btn primario" data-acao="neutralizar-vulnerabilidades">Treinar os ' + amarArts.length + ' artigos em atenção</button>' : '') +
-      '<button class="chip" data-acao="toggle-termometro" aria-pressed="' + !!UI.termometro + '">' + (UI.termometro ? 'Ver a lei por capítulos' : 'Ver do pior para o melhor') + '</button>' +
-    '</div></div>';
+    '</div></div>' + vistas;
   if (UI.busca.trim().length >= 3) html += '<div class="resultado-busca">' + buscarLei(UI.busca) + '</div>';
   else if (UI.termometro) {
     const diagList = arts.map((a) => ({ a, d: diag.get(a.k) }))
@@ -392,12 +394,24 @@ function renderLei() {
       ? '<div class="ranking">' + top.map(({ a }) => '<button data-acao="abrir-art" data-art="' + esc(a.k) + '"><b>' + esc(rotuloArt(a.k)) + '</b><span class="t">' + esc(primeiraLinha(a).slice(0, 90)) + '</span><span class="estrelas">' + '★'.repeat(estrelas(a.k)) + '</span></button>').join('') + '</div>'
       : '<p class="vazio-msg">Ainda não há questões nem cards ligados a esta norma para montar o ranking.</p>';
   } else {
-    let atual = null, aberto = false;
+    // Capítulos recolhíveis (12/2026): a grade inteira da LGPD passava de 3.000 px no celular. Vem aberto o capítulo com
+    // mais artigos em que você erra (ou, sem nenhum, o primeiro); o resumo de cada um diz quantos você erra; o
+    // aberto/fechado fica guardado neste aparelho, por norma
+    const caps = [];
+    for (const a of arts) { const cap = a.estrutura[0] || ''; if (!caps.length || caps[caps.length - 1].cap !== cap) caps.push({ cap, arts: [] }); caps[caps.length - 1].arts.push(a); }
+    const salvos = (UI.lCaps || {})[UI.lei];
+    const nErros = caps.map((c) => c.arts.filter((a) => diag.get(a.k).nivel === 'vermelho').length), maxE = Math.max(0, ...nErros);
+    const padrao = maxE ? [nErros.indexOf(maxE)] : [];
+    const todas = !!(UI.lCaps && UI.lCaps.todas), abertos = new Set(todas ? caps.map((c, i) => i) : Array.isArray(salvos) ? salvos : padrao.length ? padrao : [0]);
+    let atual = null, aberto = false, ic = -1;
     for (const a of arts) {
       const cap = a.estrutura[0] || '';
       if (cap !== atual || !aberto) {
-        if (aberto) html += '</div></div>';
-        html += '<div class="capitulo">' + (cap ? '<h3>' + esc(cap.replace(/\s*\(Redação dada[^)]*\)/, '')) + '</h3>' : '') + '<div class="artigos">';
+        if (aberto) html += '</div></details>';
+        ic++;
+        const c = caps[ic], nErra = c.arts.filter((x) => diag.get(x.k).nivel === 'vermelho').length, nLidos = c.arts.filter((x) => S.perfil.lidos && S.perfil.lidos[x.k]).length;
+        const tit = cap ? cap.replace(/\s*\(Redação dada[^)]*\)/, '') : L.curto || L.nome;
+        html += '<details class="capitulo" data-grupos="lCaps" data-disc="' + ic + '"' + (abertos.has(ic) || caps.length === 1 ? ' open' : '') + '><summary><span class="cap-txt"><b>' + esc(tit) + '</b><span class="pequeno mudo">' + pl(c.arts.length, 'artigo', 'artigos') + ' · ' + nLidos + ' lido' + (nLidos === 1 ? '' : 's') + (nErra ? ' · <span class="cap-erra">' + pl(nErra, 'em que você erra', 'em que você erra') + '</span>' : '') + '</span></span></summary><div class="artigos">';
         aberto = true; atual = cap;
       }
       const qs = POR_ART.get(a.k) || [];
@@ -408,9 +422,10 @@ function renderLei() {
       const termoCls = dArt.nivel === 'vermelho' ? ' termo-verm' : dArt.nivel === 'amarelo' ? ' termo-amar' : dArt.nivel === 'verde' ? ' termo-verd' : '';
       html += '<button class="art-btn' + (S.perfil.lidos && S.perfil.lidos[a.k] ? ' lido' : '') + termoCls + (vetado ? ' vetado' : '') + '" data-acao="abrir-art" data-art="' + esc(a.k) + '"' + ' aria-label="' + esc(rotuloArt(a.k)) + '" title="' + esc(rotuloArt(a.k)) + (dArt.taxa != null ? ' · ' + dArt.taxa + '% acerto' : '') + '">' + esc(a.id) + (est ? '<span class="estrelas">' + '★'.repeat(est) + '</span>' : '') + '<span class="pontos">' + pontos + '</span></button>';
     }
-    if (aberto) html += '</div></div>';
+    if (aberto) html += '</div></details>';
   }
   el.innerHTML = html;
+  atualizarCronometro();
 }
 // Busca em todas as normas: a norma aberta vem primeiro; no máximo 60 resultados
 // Sem resultado exato, tenta a família da palavra: "transferencia" acha "transferir" (prefixo de 60% da palavra)
@@ -500,7 +515,8 @@ function renderArtigo(k) {
   const cs = CARDS_POR_ART.get(k) || [];
   let html = '<div class="secao-cab"><button class="btn pequeno" data-acao="voltar-lei">' + esc(L.curto) + ': todos os artigos</button><div class="linha-btns">' +
     '<button class="btn pequeno" data-acao="nav-art" data-art="' + esc(ant || '') + '"' + (ant ? '' : ' disabled') + ' aria-label="Artigo anterior">←</button>' +
-    '<button class="btn pequeno" data-acao="nav-art" data-art="' + esc(prox || '') + '"' + (prox ? '' : ' disabled') + ' aria-label="Próximo artigo">→</button></div></div>';
+    '<button class="btn pequeno" data-acao="nav-art" data-art="' + esc(prox || '') + '"' + (prox ? '' : ' disabled') + ' aria-label="Próximo artigo">→</button></div></div>' +
+    '<p class="crono-linha"><span class="crono-slot cronometro-inline"></span></p>';
   if (L.aviso) html += '<p class="aviso-conferir">' + esc(L.aviso) + '</p>';
   // Leitura em fila (a do dia, a do atraso): "Li, próximo" anda na fila; no último artigo, "Li, seguir" marca a leitura e
   // abre a próxima etapa do dia direto (fluxo guiado, 12/2026); "Parar por hoje" volta a Hoje

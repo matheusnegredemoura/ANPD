@@ -364,8 +364,23 @@ button.alt{cursor:pointer;transition:border-color .15s}
 .sel-lei-caixa{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
 .sel-lei{width:100%;max-width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:1rem}
 .sel-lei:focus{outline:2px solid var(--accent);outline-offset:1px}
-.capitulo{display:flex;flex-direction:column;gap:6px}
-.capitulo h3{font-size:.95rem;font-family:var(--f-corpo);font-weight:700;color:var(--ink-2);padding-top:6px}
+details.capitulo{display:block;border-top:1px solid var(--line)}
+details.capitulo>summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 0;cursor:pointer;list-style:none}
+details.capitulo>summary::-webkit-details-marker{display:none}
+details.capitulo>summary::after{content:"⌄";color:var(--ink-2);margin-left:auto;flex-shrink:0}
+details.capitulo[open]>summary::after{content:"⌃"}
+details.capitulo[open]>.artigos{padding-bottom:14px}
+.cap-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cap-txt b{font-size:.95rem;font-weight:700;line-height:1.3;color:var(--ink)}
+.cap-erra{color:var(--errado);font-weight:600}
+.crono-linha{margin:4px 0 0;min-height:0}
+.cronometro-inline:empty{display:none}
+.crono-linha:has(.crono-slot:empty){margin:0}
+.cronometro-inline{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2);font-size:.8rem;background:var(--surface-2);border-radius:999px;padding:4px 10px}
+.cronometro-inline b{color:var(--ink);font-variant-numeric:tabular-nums}
+.cronometro-inline i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.cronometro-inline.parado i{background:var(--ink-3)}
+.lei-vistas .chips{margin-bottom:4px}
 .artigos{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
 .art-btn{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 4px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--f-mono);font-size:.82rem;font-weight:600;color:var(--ink)}
 .art-btn .pontos{display:flex;gap:2px;height:6px}
