@@ -1384,10 +1384,6 @@ details.grupo-q .g-dom span{white-space:nowrap}
 }
 .campo .secao-cab>.rot{font-weight:700;font-size:.9rem}
 
-/* ===== Página 3 · Sessão de questões ===== */
-/* No celular, texto justificado abre buracos entre as palavras: alinhado à esquerda, sem hifenizar */
-@media (max-width:699px){
-  :is(.enunciado,.comando,.apoio,.explica,.citacao q,.texto-lei p,.texto-aula p,.prosa p,.prosa li,.cartao.aula p,.cartao.carta li,.cb-disc p,.lista-cb li,.lista-chave li,.gloss-item p,.inferencia){text-align:left;hyphens:manual;-webkit-hyphens:manual}
 }
 /* Toque: chips com alvo de 44 px (causa do erro, filtros, presets) */
 @media (pointer:coarse){.chip{min-height:44px}}

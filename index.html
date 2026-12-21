@@ -501,8 +501,8 @@ button.alt{cursor:pointer;transition:border-color .15s}
 .notas-card .n3{border-color:var(--certo);color:var(--certo)}
 .notas-card .n4{border-color:var(--accent);color:var(--accent)}
 .contadores b{font-size:1.4rem}
-.contadores .rev b{color:var(--certo)}
-.contadores .nov b{color:var(--accent)}
+.contadores .rev b{color:var(--ink)}
+.contadores .nov b{color:var(--ink)}
 
 /* Grifos da lei seca */
 .camadas{display:flex;flex-wrap:wrap;gap:6px}
@@ -698,7 +698,7 @@ details.det-lista[open]>summary{margin-bottom:10px}
 /* Atalhos de teclado só fazem sentido com teclado */
 .grade-modos>.modo:last-child:nth-child(odd){grid-column:1 / -1}
 /* Diversão com o estudo: resultado da sessão, linhas extras da resposta e botão de som */
-.cartao.ganhos{border-color:var(--gold);display:flex;flex-direction:column;gap:10px}
+.cartao.ganhos{display:flex;flex-direction:column;gap:10px}
 .ganho-dom{display:flex;flex-direction:column;gap:5px}
 .gd-cab{display:flex;justify-content:space-between;gap:10px;font-size:.92rem}
 .gd-cab>span:first-child{min-width:0}
@@ -1348,6 +1348,80 @@ details.como-funciona[open] summary::after{transform:rotate(90deg)}
 details.como-funciona p{margin:0 0 8px}
 @media (prefers-reduced-motion:reduce){details.como-funciona summary::after{transition:none}}
 
+/* ===== Página 1 · Hoje (auditoria por página) ===== */
+.contagem .grande{color:var(--ink)}
+.passo-min{display:block;font-size:.8rem;color:var(--ink-3);margin-top:1px}
+.passo-mais summary{min-height:44px;display:flex;align-items:center;font-size:.85rem;padding:0 12px 0 0}
+.pront-topo{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:.92rem;line-height:1.45}
+.pront-topo .pront-tit{flex-basis:100%;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.pront-topo .pront-num{font-size:1rem}
+.pront-topo .pront-num b{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pront-topo .pront-faixa{color:var(--ink-2)}
+.pront-topo .pront-pior{flex-basis:100%;margin-top:2px}
+.pront-topo>.linkish{flex-basis:100%;text-align:left;min-height:44px;display:flex;align-items:center}
+.cartao.proximo-passo .atividade{border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+.passo-mais summary{list-style:none;color:var(--accent)}
+.passo-mais summary::-webkit-details-marker{display:none}
+.passo-mais summary::after{content:"›";margin-left:6px;transition:transform .15s}
+.passo-mais[open] summary::after{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.passo-mais summary::after{transition:none}}
+.pront-topo .pront-faixa{flex-basis:100%}
+
+/* ===== Página 2 · Questões ===== */
+.escolha-txt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+details.grupo-q .g-dom{width:84px}
+details.grupo-q .g-dom span{white-space:nowrap}
+@media (min-width:1200px){
+  .escolhas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #vista-questoes>.busca-q{max-width:720px}
+}
+
+/* ===== Página 2 · Questões ===== */
+.escolha-txt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+details.grupo-q .g-dom{width:84px}
+details.grupo-q .g-dom span{white-space:nowrap}
+@media (min-width:1200px){
+  .escolhas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #vista-questoes>.busca-q{max-width:720px}
+}
+.campo .secao-cab>.rot{font-weight:700;font-size:.9rem}
+
+}
+/* Toque: chips com alvo de 44 px (causa do erro, filtros, presets) */
+@media (pointer:coarse){.chip{min-height:44px}}
+
+/* ===== Página 4 · Cards ===== */
+.cards-topo{display:flex;flex-direction:column;gap:12px}
+.cards-topo details.como-funciona{margin:0}
+
+/* ===== Página 5 · Lei seca ===== */
+.lei-topo{display:flex;flex-direction:column;gap:10px}
+.lei-barra{display:flex;gap:8px;align-items:stretch}
+.lei-barra .sel-lei-caixa{flex:1 1 0;min-width:0;margin:0}
+.lei-barra .sel-lei{min-height:46px;text-overflow:ellipsis}
+.lei-barra .busca{flex:1.2 1 0;min-width:0;margin:0}
+.lei-info{margin:0}
+.lei-topo .chips{margin:0}
+.lei-topo details.como-funciona{margin:-6px 0 0}
+/* Caixas de apoio (pesquisar termos, leitura fria) sem tracejado: fundo levemente destacado, como os agrupados do iOS */
+.pesquisar-box{border:0;background:var(--surface-2);border-radius:var(--r-md,12px);padding:12px 14px}
+.chip.termo-chip{border-style:solid;border-color:var(--line);background:var(--surface)}
+.fria-aviso{border:0;background:var(--surface-2);border-radius:var(--r-md,12px);padding:10px 14px}
+
+/* ===== Página 6 · Mais e sub-telas ===== */
+/* Título grande em toda sub-tela: o primeiro título do conteúdo, logo depois do "← Mais", ganha o tamanho do cabeçalho das abas */
+#vista-mais>.voltar+.cab-sub{margin-top:6px}
+#vista-mais>.voltar+.prosa>h2:first-child,#vista-mais>.voltar+.secao>.secao-cab:first-child>h2,#vista-mais>.voltar+h2,#vista-mais>.voltar+.secao-cab>h2{font-size:clamp(1.7rem,5.5vw,2.1rem);font-weight:700;letter-spacing:-.03em;line-height:1.12}
+
+/* ===== Página 7 · Simulado ===== */
+/* Dentro do Personalizar, os blocos do simulado (prova inteira, provas recentes) são seções da lista, não caixas dentro da caixa */
+.secao.personalizar .cartao{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:14px 0 4px;margin:0}
+.secao.personalizar .cartao .secao-cab h2{font-size:1.02rem}
+
+/* ===== Página 8 · Folhas e avisos ===== */
+/* Na folha do padrão, o título já diz o artigo: o cabeçalho do artigo fica só com a estrutura (capítulo, seção) */
+.folha-ponto .art-inline-cab>b{display:none}
+
 </style>
 
 <div class="app" id="app">
@@ -1867,7 +1941,7 @@ function inicial(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 function fmtData(iso, op) { return inicial(new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', op)); }
 function embaralhar(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function semAcento(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
-function pl(n, s, p) { return n + ' ' + (n === 1 ? s : p); }
+function pl(n, s, p) { return (typeof n === 'number' && Math.abs(n) >= 1000 ? fmtNum(n) : n) + ' ' + (n === 1 ? s : p); }
 function pct(a, b) { return b ? Math.round((a / b) * 100) : 0; }
 function fmtNum(n) { return Number(n).toLocaleString('pt-BR'); }
 function fmtTempo(seg) { seg = Math.max(0, Math.round(seg)); return String(Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0'); }
@@ -1910,7 +1984,7 @@ let sessao = null;
 const CAMPOS_UI = ['modo', 'n', 'filtro', 'prova', 'blocos', 'blocosCards', 'camadas', 'lei', 'tema', 'som', 'foco', 'stUltimo'];
 // Escolhas só deste aparelho (não vão para a conta): a aba aberta, "Explorar" aberto, "Personalizar" de Questões aberto e
 // os grupos de blocos abertos nele
-function locaisUI() { return { vista: UI.vista, maisDia: UI.maisDia, qPers: UI.qPers, qGrupos: UI.qGrupos }; }
+function locaisUI() { return { vista: UI.vista, maisDia: UI.maisDia, qPers: UI.qPers, qGrupos: UI.qGrupos, cGrupos: UI.cGrupos }; }
 function gravarLocais() { gravarLS(CHAVE_UI, Object.assign({}, lerLS(CHAVE_UI) || {}, locaisUI())); }
 function prefsUI() { const o = {}; for (const k of CAMPOS_UI) if (UI[k] !== undefined) o[k] = UI[k]; return o; }
 function salvarUI() {
@@ -3397,7 +3471,7 @@ function novaSessao(cfg, ids) {
   };
 }
 function tituloModo(m) {
-  return { treino: 'Treino', revisao: 'Revisão da lista curta', simulado: 'Simulado Cebraspe', relampago: 'Relâmpago 90 s', cards: 'Cards cloze' }[m] || 'Sessão';
+  return { treino: 'Treino', revisao: 'Revisão da lista curta', simulado: 'Simulado Cebraspe', relampago: 'Relâmpago 90 s', cards: 'Cards' }[m] || 'Sessão';
 }
 // Enquanto um diálogo está aberto, o fundo fica inerte: sem Tab, sem leitor de tela, sem clique.
 // Sem isto o aria-modal="true" de #sessao e #folha é promessa falsa: o Tab saía do diálogo e caía
@@ -4460,11 +4534,12 @@ function folhaPontos() {
   const ps = pontosOrdenados();
   const n = (e) => ps.filter((p) => p.estado === e).length;
   let html = cabFolha('Padrão detectado', pl(ps.length, 'ponto', 'pontos') + ' onde o erro se repete') +
-    '<p class="mudo">Ordenados pelos erros recentes. Item errado ' + CRONICO + ' vezes ou mais sai da revisão até você ler o ponto; depois da leitura ele volta. Dali em diante contam só as respostas novas: ' + Math.round(PONTO_ACERTO * 100) + '% de acerto em pelo menos ' + PONTO_MIN + ' resolve o ponto, e ' + PONTO_RELER + ' erros pedem outra leitura.</p>' +
+    '<details class="como-funciona"><summary>Como um ponto se resolve</summary><p class="mudo">Ordenados pelos erros recentes. Item errado ' + CRONICO + ' vezes ou mais sai da revisão até você ler o ponto; depois da leitura ele volta. Dali em diante contam só as respostas novas: ' + Math.round(PONTO_ACERTO * 100) + '% de acerto em pelo menos ' + PONTO_MIN + ' resolve o ponto, e ' + PONTO_RELER + ' erros pedem outra leitura.</p></details>' +
     '<p class="pequeno">' + n('ler') + ' para ler · ' + n('refazer') + ' para refazer · ' + n('resolvido') + ' ' + (n('resolvido') === 1 ? 'resolvido' : 'resolvidos') + '</p><ol class="lista-pontos">';
   for (const p of ps) {
     html += '<li class="ponto-' + p.estado + '"><div><b>' + esc(p.titulo) + '</b><span class="pequeno mudo">' + esc(resumoPonto(p)) + (p.cron ? ' · ' + pl(p.cron, 'crônico', 'crônicos') : '') + '</span></div>' +
-      '<span class="estado-ponto">' + ROTULO_ESTADO[p.estado] + '</span>' +
+      // O botão já diz o que fazer (Ler, Refazer); o selo de estado fica só para o resolvido
+      (p.estado === 'resolvido' ? '<span class="estado-ponto">' + ROTULO_ESTADO[p.estado] + '</span>' : '') +
       (p.estado === 'resolvido' ? '' : '<button class="btn pequeno' + (p.estado === 'ler' ? '' : ' primario') + '" data-acao="' + (p.estado === 'ler' ? 'ponto-ler' : 'ponto-refazer') + '" data-k="' + esc(p.k) + '">' + (p.estado === 'ler' ? 'Ler' : 'Refazer') + '</button>') + '</li>';
   }
   abrirFolha(html + '</ol>', 'Padrão detectado');
@@ -4477,7 +4552,7 @@ function lerPonto(k) {
   if (!ARTI.get(k)) return;
   marcarLido(k);
   const n = p ? p.n : 0;
-  abrirFolha(cabFolha('Padrão detectado', p ? frasePonto(p) : tituloPonto(k)) + htmlArtInline(k, p ? p.itens[0] : null, null, 'folha-ponto') +
+  abrirFolha(cabFolha('Padrão detectado', p ? frasePonto(p) : tituloPonto(k)) + '<div class="folha-ponto">' + htmlArtInline(k, p ? p.itens[0] : null, null, 'folha-ponto') + '</div>' +
     // Fluxo guiado: "Li, seguir" abre a próxima da fila; refazer agora e parar ficam ao lado
     '<div class="linha-btns fim-folha fim-etapa">' + (sessao ? '' : botaoSeguir({ lido: true })) +
     (n ? '<button class="btn' + (sessao || !proximaAtividade() ? ' primario' : '') + '" data-acao="ponto-refazer" data-k="' + esc(k) + '">Li. Refazer ' + (n === 1 ? 'o item' : 'os ' + n + ' itens') + '</button>' : '') +
@@ -5104,8 +5179,8 @@ function cartaoJornada() {
     : mh.bau ? '<p class="pequeno">Baú aberto: <b>+' + (BAU_XP + (mh.xp || 0)) + ' XP</b> (a coleção está adiantada para a data da prova)</p>'
     : '<p class="pequeno mudo">Três missões abrem o baú do dia: ele traz o próximo item da coleção, do comum ao lendário, sem sorteio e no ritmo que a completa até a prova. O chefão vencido traz o próximo épico ou lendário.</p>';
   // Recolhida por padrão (a tela Hoje começa pelo roteiro): o resumo mostra nível, missões e a vida do chefão
-  return '<div class="cartao jornada"><details data-det="jornada"' + (UI.det.jornada ? ' open' : '') + '><summary class="jornada-resumo"><b>Jornada</b><span class="mono pequeno mudo">nível ' + nv.n + ' · ' + feitas + '/' + mh.ids.length + ' missões · ' +
-    (c.vencido ? 'chefão vencido' : 'chefão ' + Math.round((c.vida / c.max) * 100) + '% de vida' + (recuou(c) ? ', volta amanhã' : '')) + '</span></summary>' +
+  return '<div class="cartao jornada"><details data-det="jornada"' + (UI.det.jornada ? ' open' : '') + '><summary class="jornada-resumo"><b>Jornada</b><span class="pequeno mudo">nível ' + nv.n + ' · missões ' + feitas + ' de ' + mh.ids.length + ' · ' +
+    (c.vencido ? 'chefão vencido' : c.vida >= c.max ? 'chefão ainda sem golpe' : 'chefão com ' + Math.round((c.vida / c.max) * 100) + '% da vida' + (recuou(c) ? ', volta amanhã' : '')) + '</span></summary>' +
     heroi + chefe + '<div class="missoes">' + missoes + '</div>' + bau + '</details></div>';
 }
 // Ficha do personagem (Mais → Personagem): atributos medidos pelo domínio real, equipamento e inventário
@@ -5141,11 +5216,11 @@ function cartaoTrofeus() {
 function linhaProntidao() {
   const pr = prontidao(), n = pr.real.n;
   const txt = pr.nota != null && pr.cobre >= 0.5
-    ? 'Prontidão: <b>' + Math.round(pr.nota) + '</b> de ' + PONTOS_PROVA + ' pontos líquidos' + (pr.faixa ? ' (provavelmente entre ' + pr.faixa[0] + ' e ' + pr.faixa[1] + ')' : '') + ' · itens reais: ' + pct(pr.real.c, n || 1) + '% em ' + n +
-      (pr.semReais + pr.semDados ? ' · ' + pl(pr.semReais + pr.semDados, 'disciplina ainda sem medida própria', 'disciplinas ainda sem medida própria') : '') +
+    ? '<span class="pront-tit">Prontidão</span> <span class="pront-num"><b>' + Math.round(pr.nota) + '</b> de ' + PONTOS_PROVA + ' pontos</span> <span class="pront-faixa">' + (pr.faixa ? 'Provavelmente entre ' + pr.faixa[0] + ' e ' + pr.faixa[1] + '. ' : '') + pct(pr.real.c, n || 1) + '% de acerto nos ' + pl(n, 'item real', 'itens reais') +
+      (pr.semReais + pr.semDados ? '; ' + pl(pr.semReais + pr.semDados, 'disciplina ainda sem medida própria', 'disciplinas ainda sem medida própria') : '') + '.</span>' +
       (frasePior(pr) ? '<span class="pront-pior">' + esc(frasePior(pr)) + '.</span>' : '')
-    : 'Prontidão: ' + (n ? pct(pr.real.c, n) + '% nos ' + pl(n, 'item real respondido', 'itens reais respondidos') + '; ' : '') + 'a estimativa fica confiável perto de 100 itens reais (o simulado da semana ajuda)';
-  return '<p class="pront-topo">' + txt + ' <button class="linkish pequeno" data-acao="mais" data-sub="progresso">detalhes</button></p>';
+    : '<span class="pront-tit">Prontidão</span> ' + (n ? pct(pr.real.c, n) + '% nos ' + pl(n, 'item real respondido', 'itens reais respondidos') + '; ' : '') + 'a estimativa fica confiável perto de 100 itens reais (o simulado da semana ajuda)';
+  return '<p class="pront-topo">' + txt + ' <button class="linkish pequeno" data-acao="mais" data-sub="progresso">Ver o progresso</button></p>';
 }
 // Estratégia de prova e reta final. Nas RETA_FINAL_DIAS antes da data da prova (dataProva: a do edital, a do plano
 // encaixado ou a estimada), o cartão entra sozinho em Hoje, logo abaixo do destaque; antes disso, só como prévia, pelo
@@ -5239,6 +5314,8 @@ async function seguirFluxo(alvo) {
 // traz a explicação aberta; nos outros ela fica recolhida em "detalhes". Um só botão em destaque, o do passo atual: cada
 // passo destacava o seu quando o anterior estava feito, e a tela chegava a ter quatro botões cheios, sem dizer por onde
 // começar
+// Título do passo na folha: o número já está no círculo e o tempo vai numa linha própria
+function tituloPasso(t) { return String(t).replace(/^\d+\.\s*/, '').replace(/\s*\(~\d+ min\)$/, ''); }
 function htmlRoteiroHoje() {
   const h = hojeISO(), rt = roteiroHoje(), feitos = rt.passos.filter((p) => p.feito).length;
   // Dia curto: num dia apertado, 20 min (revisão vencida e 10 itens do tema) para o dia não zerar
@@ -5250,7 +5327,7 @@ function htmlRoteiroHoje() {
   const sóAtual = (p) => (p === atual ? p.botoes : p.botoes.replace(/ primario(?=")/g, ''));
   let html = '<div class="roteiro">';
   rt.passos.forEach((p) => {
-    html += '<div class="passo' + (p.feito ? ' feito' : '') + (p === atual ? ' atual' : '') + '"><div class="marca-passo">' + (p.feito ? '✓' : (/^(\d+)\./.exec(p.titulo) || [, '•'])[1]) + '</div><div class="corpo-passo"><b>' + esc(p.titulo) + '</b>' + (p.feito || !p.texto ? '' : p === atual ? '<p>' + esc(p.texto) + '</p>' : '<details class="passo-mais"><summary>detalhes</summary><p>' + esc(p.texto) + '</p></details>') + '<div class="linha-btns">' + sóAtual(p) + (p.extra || '') + '</div></div></div>';
+    html += '<div class="passo' + (p.feito ? ' feito' : '') + (p === atual ? ' atual' : '') + '"><div class="marca-passo">' + (p.feito ? '✓' : (/^(\d+)\./.exec(p.titulo) || [, '•'])[1]) + '</div><div class="corpo-passo"><b>' + esc(tituloPasso(p.titulo)) + '</b>' + (p.min && !p.feito ? '<span class="passo-min">~' + p.min + ' min</span>' : '') + (p.feito || !p.texto ? '' : p === atual ? '<p>' + esc(p.texto) + '</p>' : '<details class="passo-mais"><summary>O que é</summary><p>' + esc(p.texto) + '</p></details>') + '<div class="linha-btns">' + sóAtual(p) + (p.extra || '') + '</div></div></div>';
   });
   html += '</div><p class="pequeno mudo">' + (stDoDia(rt.dia) ? 'Matéria nova: revisão do que venceu, pré-teste, lei, aula e questões do mesmo tema, nessa ordem; depois as intercaladas e as lacunas.' : 'A ordem é o método: revisão primeiro, depois questão, depois a lei onde você errou, depois a memorização com lacunas.') + ' <button class="linkish" data-acao="mais" data-sub="metodo">Entenda o método</button></p>';
   return '<div class="folha-cab"><div><span class="rotulo">Hoje · ' + feitos + ' de ' + rt.passos.length + '</span><h2>Roteiro de hoje</h2></div><button class="btn pequeno" data-acao="fechar-folha">Fechar</button></div>' +
@@ -5292,11 +5369,11 @@ function renderHoje() {
   // abaixo do destaque, só o que pede ação: sessões guardadas, o recomeço depois de muitos dias fora, a carta e o padrão
   // detectado. O secundário (semana, atraso curto, tempo, Jornada, modos, edital) fica em "Explorar", recolhido no celular.
   // Fluxo guiado (12/2026): o destaque tem um botão só, "Estudar agora", e a lista inteira fica como link secundário
-  const botaoRoteiro = prova || !rt.passos.length ? '' : '<button class="linkish ver-roteiro" data-acao="abrir-roteiro-hoje">Ver roteiro (' + feitos + '/' + rt.passos.length + ')</button>';
+  const botaoRoteiro = prova || !rt.passos.length ? '' : '<button class="linkish ver-roteiro" data-acao="abrir-roteiro-hoje">Ver roteiro · ' + feitos + ' de ' + rt.passos.length + '</button>';
   const retorno = !prova && doseFeita() && at ? linhaMaiorRetorno() : '';
   const heroi = '<div class="cartao destaque hero"><div class="heroi">' +
     '<div><div class="dia saudacao">' + esc(prova ? 'Dia da prova' : saudacao()) + '</div><div class="data">' + esc(inicial(fmtData(h, { weekday: 'long', day: '2-digit', month: 'long' }))) +
-    (prova ? '' : ctx.tipo === 'dia' ? ' · ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (prova ? '' : anel(d.r, metaDia())) + areaDose(at) +
+    (prova ? '' : ctx.tipo === 'dia' ? ' · meta ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (prova ? '' : anel(d.r, metaDia())) + areaDose(at) +
     (retorno || botaoRoteiro ? '<div class="hero-rodape">' + retorno + botaoRoteiro + '</div>' : '') + '</div></div>';
   const topo = '<div class="cartao proximo-passo">' + linhaProntidao() +
     '<p class="atividade">' + (prova ? 'Dia da prova: nada a estudar hoje.' : ctx.tipo === 'dia' ? esc(ctx.dia.atividade) : ctx.tipo === 'folga' ? '<span class="mudo">Dia livre por padrão. Próxima sessão, ' + esc(fmtData(ctx.prox.data, { weekday: 'short', day: '2-digit', month: '2-digit' })) + ':</span> ' + esc(ctx.prox.atividade) : 'Cronograma concluído: recomece pelos blocos mais fracos e pelo conteúdo do edital.') + '</p></div>';
@@ -5306,7 +5383,7 @@ function renderHoje() {
     '<button class="modo" data-acao="abrir-modo" data-modo="simulado"><b>Simulado Cebraspe</b><span>Uma errada anula uma certa. Prova inteira ou só os seus blocos.</span><span class="num">' + pl(S.simulados.length, 'simulado feito', 'simulados feitos') + '</span></button>' +
     '<button class="modo" data-acao="relampago" data-blocos="' + P1.join(',') + '"><b>Relâmpago 90 s</b><span>Os temas que mais caem, contra o relógio.</span><span class="num">Recorde: ' + (S.perfil.recordes.relampago || 0) + '</span></button>' +
     '<button class="modo" data-acao="mais" data-sub="discursiva"><b>Discursiva</b><span>Limite de linhas e correção por quesitos.</span><span class="num">' + pl(TEMAS_DISC.length, 'tema', 'temas') + '</span></button>' +
-    '<button class="modo" data-acao="abrir-modo" data-modo="treino"><b>Treino livre</b><span>Escolha os blocos; gabarito comentado a cada item.</span><span class="num">' + Q.length + ' questões</span></button></div></div>';
+    '<button class="modo" data-acao="abrir-modo" data-modo="treino"><b>Treino livre</b><span>Escolha os blocos; gabarito comentado a cada item.</span><span class="num">' + fmtNum(Q.length) + ' questões</span></button></div></div>';
   // Duas contagens: o prazo legal do edital e a prova estimada (domingo cerca de três meses depois)
   const cr = D.cronograma, faltaEd = diaNum(cr.edital) - HOJE(), dProva = dataProva(), oficial = !!(S.perfil.edital && S.perfil.edital.prova), faltaPr = diaNum(dProva) - HOJE();
   const dataCurta = (iso) => fmtData(iso, { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -5417,7 +5494,7 @@ function rotuloComecar(usarProva) {
 }
 // Um cartão de escolha pronta: título, o que é e, à direita, quantos itens
 function escolha(attrs, tit, sub, num, cls) {
-  return '<button class="escolha' + (cls ? ' ' + cls : '') + '" ' + attrs + '><span class="escolha-txt"><b>' + esc(tit) + '</b><span>' + esc(sub) + '</span></span>' + (num != null ? '<span class="escolha-num">' + esc(String(num)) + '</span>' : '') + '<span class="escolha-seta" aria-hidden="true">›</span></button>';
+  return '<button class="escolha' + (cls ? ' ' + cls : '') + '" ' + attrs + '><span class="escolha-txt"><b>' + esc(tit) + '</b><span>' + esc(sub) + '</span></span>' + (num != null ? '<span class="escolha-num">' + esc(typeof num === 'number' ? fmtNum(num) : String(num)) + '</span>' : '') + '<span class="escolha-seta" aria-hidden="true">›</span></button>';
 }
 function escolhasProntas() {
   const h = hojeISO(), nErr = Q.filter((q) => { const r = rec(q.id); return r && r[3] > 0 && !SEM_REPETICAO.has(q.id); }).length;
@@ -5480,7 +5557,7 @@ function renderQuestoes() {
     }
     if (modo !== 'relampago') html += '<div class="campo"><span class="rot">Quantidade de itens</span><div class="chips">' + ns.map((n) => '<button class="chip" data-acao="set-n" data-n="' + n + '" aria-pressed="' + (UI.n === n) + '">' + n + '</button>').join('') + '</div></div>';
     if (modo !== 'relampago') html += '<div class="campo"><span class="rot">Banca e formato</span><div class="chips">' +
-      [['todas', 'Todos (' + Q.length + ')'], ['cebraspe', 'Só certo ou errado'], ['reais', 'Só itens de prova'], ['ineditas', 'Só itens do painel'], ['multipla', 'Só múltipla escolha']].map(([v, t]) => '<button class="chip" data-acao="set-banca" data-banca="' + v + '" aria-pressed="' + ((UI.filtroBanca || 'todas') === v) + '">' + t + '</button>').join('') + '</div></div>';
+      [['todas', 'Todos (' + fmtNum(Q.length) + ')'], ['cebraspe', 'Só certo ou errado'], ['reais', 'Só itens de prova'], ['ineditas', 'Só itens do painel'], ['multipla', 'Só múltipla escolha']].map(([v, t]) => '<button class="chip" data-acao="set-banca" data-banca="' + v + '" aria-pressed="' + ((UI.filtroBanca || 'todas') === v) + '">' + t + '</button>').join('') + '</div></div>';
     if (modo === 'treino') html += '<div class="campo"><span class="rot">Quais itens</span><div class="chips">' + [['mistas', 'Vencidas + inéditas'], ['novas', 'Só inéditas'], ['erradas', 'Só as que já errei']].map(([v, t]) => '<button class="chip" data-acao="set-filtro" data-filtro="' + v + '" aria-pressed="' + (UI.filtro === v) + '">' + t + '</button>').join('') + '</div></div>';
     if (!usarProva) {
       html += '<div class="campo blocos-q"><div class="secao-cab"><span class="rot">Blocos</span><span class="mudo pequeno">' + (UI.blocos.length ? pl(pool.length, 'item disponível', 'itens disponíveis') : 'nenhum marcado: vale o banco inteiro') + '</span></div>' +
@@ -5493,7 +5570,7 @@ function renderQuestoes() {
   html += '</div>';
   const conferidos = REAIS.filter(gabConferido).length, prelim = REAIS.filter((q) => /preliminar/.test(q.pv)).length;
   const nIades = REAIS.filter((q) => bancaDe(q) === 'IADES').length;
-  if (REAIS.length) html += '<div class="cartao reais compacto"><div class="secao-cab"><h2>Itens reais de prova</h2><span class="mudo pequeno">' + REAIS.length + ' itens · 2021 a 2026</span></div>' +
+  if (REAIS.length) html += '<div class="cartao reais compacto"><div class="secao-cab"><h2>Itens reais de prova</h2><span class="mudo pequeno">' + fmtNum(REAIS.length) + ' itens · 2021 a 2026</span></div>' +
     '<details class="det-lista"><summary>De onde vêm e como o gabarito foi conferido</summary><p class="mudo pequeno">' + (REAIS.length - conferidos - prelim) + ' com gabarito oficial definitivo, ' + conferidos + ' avulsos, com o gabarito conferido na lei ou no texto da prova' + (prelim ? ', e ' + prelim + ' com o gabarito preliminar da banca, conferido na lei e a revisar quando sair o definitivo' : '') + '. ' + (nIades ? nIades + ' são da seleção da própria ANPD (IADES, 2025).' : '') + '</p></details>' +
     '<div class="linha-btns"><button class="btn pequeno" data-acao="reais" data-modo="treino">Treinar com comentário</button><button class="btn pequeno" data-acao="reais" data-modo="simulado">Fazer como prova</button><button class="linkish pequeno" data-acao="mais" data-sub="cebraspe">Como o Cebraspe cobra</button></div></div>';
   // Com o Personalizar aberto, o fim da página guarda o espaço do botão fixo: nada fica por baixo dele
@@ -5525,7 +5602,7 @@ function cartaoBuscaQuestoes() {
 }
 function listaBlocos(sel, acao, itensDe, dominioDe, opts) {
   let html = '';
-  const recolher = !!(opts && opts.recolher), abertos = new Set(UI.qGrupos || []);
+  const cards = !!(opts && opts.chave === 'cGrupos'), recolher = !!(opts && opts.recolher), chaveG = (opts && opts.chave) || 'qGrupos', abertos = new Set(UI[chaveG] || []);
   for (const disc of DISC) {
     const bs = BLOCOS.filter((b) => b.disciplina === disc.id);
     let parte = '', marc = 0, nB = 0, domSoma = 0, domPeso = 0;
@@ -5539,7 +5616,7 @@ function listaBlocos(sel, acao, itensDe, dominioDe, opts) {
       nB++; if (sel.has(b.id)) marc++; domSoma += dom * qs.length; domPeso += qs.length;
       const prov = qs.every((q) => q.v === 0);
       parte += '<label class="bloco-op"><input type="checkbox" data-acao="' + acao + '" data-bloco="' + b.id + '"' + (sel.has(b.id) ? ' checked' : '') + '>' +
-        '<div class="txt"><b>' + esc(b.nome) + '</b><small>' + esc(b.dispositivos) + ' · ' + qs.length + ' itens' + (prov ? ' · provisórias, conferir na fonte' : '') + '</small></div>' +
+        '<div class="txt"><b>' + esc(b.nome) + '</b><small>' + esc(b.dispositivos) + ' · ' + (cards ? pl(qs.length, 'card', 'cards') : qs.length + ' itens') + (prov ? ' · provisórias, conferir na fonte' : '') + '</small></div>' +
         // Sem resposta ainda, um traço: "0%" leria como desempenho ruim
         '<div class="dom">' + (dom > 0 ? barra(dom) + '<span>' + Math.round(dom * 100) + '%</span>' : '<span title="Ainda sem respostas">—</span>') + '</div></label>';
     }
@@ -5548,8 +5625,8 @@ function listaBlocos(sel, acao, itensDe, dominioDe, opts) {
     if (!recolher) { html += '<div class="grupo-blocos"><span class="rotulo">' + esc(disc.nome) + ' · ' + esc(parteProvaTxt) + '</span>' + parte + '</div>'; continue; }
     // Questões (12/2026): cada disciplina é um grupo recolhível com quantos blocos estão marcados e o domínio do grupo
     const domG = domPeso ? domSoma / domPeso : 0;
-    html += '<details class="grupo-blocos grupo-q" data-disc="' + esc(disc.id) + '"' + (abertos.has(disc.id) ? ' open' : '') + '><summary><span class="g-txt"><b>' + esc(disc.nome) + '</b><span class="pequeno mudo">' + esc(parteProvaTxt) + ' · ' + (marc ? marc + ' de ' + nB + ' marcados' : pl(nB, 'bloco', 'blocos')) + '</span></span>' +
-      '<span class="g-dom">' + (domG > 0 ? barra(domG) + '<span>' + Math.round(domG * 100) + '%</span>' : '<span title="Ainda sem respostas">—</span>') + '</span></summary><div class="g-lista">' + parte + '</div></details>';
+    html += '<details class="grupo-blocos grupo-q" data-grupos="' + chaveG + '" data-disc="' + esc(disc.id) + '"' + (abertos.has(disc.id) ? ' open' : '') + '><summary><span class="g-txt"><b>' + esc(disc.nome) + '</b><span class="pequeno mudo">' + esc(parteProvaTxt) + ' · ' + (marc ? marc + ' de ' + nB + ' marcados' : cards ? pl(nB, 'baralho', 'baralhos') : pl(nB, 'bloco', 'blocos')) + '</span></span>' +
+      '<span class="g-dom">' + (domG > 0 ? barra(domG) + '<span>domínio ' + (domG < 0.005 ? 'menos de 1' : Math.round(domG * 100)) + '%</span>' : '<span title="Ainda sem respostas">—</span>') + '</span></summary><div class="g-lista">' + parte + '</div></details>';
   }
   return html;
 }
@@ -5573,13 +5650,13 @@ function renderCards() {
   const lote = Math.min(S.perfil.novosCards || 20, novos), hoje = diaLog().nc || 0;
   const vistos = TODOS_CARDS.filter((c) => S.cards[c.id]).length;
   let html = '<div class="cab-grande"><span class="olho-cab"><span class="ponto-atmo" aria-hidden="true"></span>' + fmtNum(CARDS.length) + ' cards cloze · ' + fmtNum(NOTAS.length) + ' notas</span><h1>Cards</h1></div>' +
-    '<details class="como-funciona"><summary>Como funcionam os cards</summary><p class="mudo pequeno">Cada card esconde um dado-chave dentro de uma frase com contexto: a norma, o artigo e a regra em volta. Os marcados “Doutrina” cobrem conceitos de gestão, riscos, dados, IA e economia, que não têm lei de referência. O texto literal dos artigos fica na lei seca, no modo Testar. Responda de cabeça, revele e diga como foi: Errei, Difícil, Bom ou Fácil. O intervalo até a próxima revisão cresce a cada acerto, como no Anki.</p></details>';
+    '<div class="secao cards-topo"><details class="como-funciona"><summary>Como funcionam os cards</summary><p class="mudo pequeno">Cada card esconde um dado-chave dentro de uma frase com contexto: a norma, o artigo e a regra em volta. Os marcados “Doutrina” cobrem conceitos de gestão, riscos, dados, IA e economia, que não têm lei de referência. O texto literal dos artigos fica na lei seca, no modo Testar. Responda de cabeça, revele e diga como foi: Errei, Difícil, Bom ou Fácil. O intervalo até a próxima revisão cresce a cada acerto, como no Anki.</p></details>';
   html += '<div class="contadores"><div class="rev"><b>' + venc + '</b><span>para revisar hoje</span></div><div class="nov"><b>' + novos + '</b><span>novos a estudar</span></div><div><b>' + vistos + '</b><span>já estudados</span></div></div>';
   html += '<div class="linha-btns"><button class="btn primario" data-acao="cards-iniciar"' + (venc || lote ? '' : ' disabled') + '>Estudar (' + (venc + lote) + ')</button>' +
     '<button class="btn" data-acao="cards-so-revisao"' + (venc ? '' : ' disabled') + '>Só revisões (' + venc + ')</button></div>';
-  html += '<p class="pequeno mudo">' + (venc + lote ? (venc ? pl(venc, 'revisão vence', 'revisões vencem') + ' hoje' : 'Nada vence hoje') + (lote ? ' e entram até ' + pl(lote, 'card novo', 'cards novos') + ' por sessão' : '') + '.' : 'Nada para hoje: revisões em dia e nenhum card novo nos baralhos marcados.') + (hoje >= (S.perfil.novosCards || 20) ? ' Hoje você já começou ' + hoje + ' novos: cada um volta nos próximos dias, então a fila de revisão cresce junto.' : '') + '</p>';
-  html += '<div class="secao"><div class="secao-cab"><h2>Baralhos</h2><span class="mudo pequeno">' + (sel.size ? pl(sel.size, 'marcado', 'marcados') : 'todos entram; marque para escolher') + '</span></div>' +
-    listaBlocos(sel, 'toggle-bloco-card', (b) => CARDS_POR_BLOCO.get(b.id) || [], (b) => dominioCardsBloco(b.id)) + '</div>';
+  html += '<p class="pequeno mudo">' + (venc + lote ? (venc ? pl(venc, 'revisão vence', 'revisões vencem') + ' hoje' : 'Nada vence hoje') + (lote ? ' e entram até ' + pl(lote, 'card novo', 'cards novos') + ' por sessão' : '') + '.' : 'Nada para hoje: revisões em dia e nenhum card novo nos baralhos marcados.') + (hoje >= (S.perfil.novosCards || 20) ? ' Hoje você já começou ' + hoje + ' novos: cada um volta nos próximos dias, então a fila de revisão cresce junto.' : '') + '</p></div>';
+  html += '<div class="secao baralhos"><div class="secao-cab"><h2>Baralhos</h2><span class="mudo pequeno">' + (sel.size ? pl(sel.size, 'marcado', 'marcados') : 'todos entram; marque para escolher') + '</span></div>' +
+    listaBlocos(sel, 'toggle-bloco-card', (b) => CARDS_POR_BLOCO.get(b.id) || [], (b) => dominioCardsBloco(b.id), { recolher: true, chave: 'cGrupos' }) + '</div>';
   document.getElementById('vista-cards').innerHTML = html;
 }
 /* ================= Render da sessão ================= */
@@ -5653,7 +5730,7 @@ function resumoSimulado() {
   }
   const fmt = (nome, x) => nome + ': <b>' + x.r + '/' + x.n + '</b>' + (x.br ? ' (' + x.br + ' em branco)' : '');
   const duas = partes.b.n && partes.e.n;
-  const txt = duas ? fmt('P1 · Básicos', partes.b) + ' · ' + fmt('P2 · Específicos', partes.e)
+  const txt = duas ? fmt('Básicos', partes.b) + ' · ' + fmt('Específicos', partes.e)
     : fmt('Respondidos', { n: partes.b.n + partes.e.n, r: partes.b.r + partes.e.r, br: partes.b.br + partes.e.br });
   const duv = sessao.ids.filter((id) => sessao.duv[id]).length;
   return '<p class="pequeno resumo-sim">' + txt + (duv ? ' · ' + pl(duv, 'com dúvida', 'com dúvida') : '') + '</p>';
@@ -5722,7 +5799,7 @@ function renderItem(q) {
         '<button class="bolha e' + (marcada === 'E' ? ' marcada' : '') + '" data-acao="responder" data-r="E"><span class="oval"><span>E</span></span>Errado</button>' + branco + '</div>';
       html += '<div class="resp-rodape">' + duvidaEl + '<p class="atalhos">C = certo · E = errado' + (sim ? ' · B = em branco · ← → navegam · U = próximo sem resposta' : branco ? ' · B = em branco' : '') + (duvidaEl ? ' · D = dúvida' : '') + '</p></div>';
     }
-    if (sim) html += '<div class="linha-btns"><button class="btn" data-acao="anterior"' + (sessao.i ? '' : ' disabled') + '>Anterior</button><button class="btn" data-acao="proximo"' + (sessao.i < sessao.ids.length - 1 ? '' : ' disabled') + '>Próximo</button><button class="btn primario" data-acao="entregar">Entregar (' + Object.keys(sessao.resp).length + '/' + sessao.ids.length + ')</button></div>';
+    if (sim) html += '<div class="linha-btns"><button class="btn" data-acao="anterior"' + (sessao.i ? '' : ' disabled') + '>Anterior</button><button class="btn" data-acao="proximo"' + (sessao.i < sessao.ids.length - 1 ? '' : ' disabled') + '>Próximo</button><button class="btn' + (Object.keys(sessao.resp).length >= sessao.ids.length ? ' primario' : '') + '" data-acao="entregar">Entregar (' + Object.keys(sessao.resp).length + '/' + sessao.ids.length + ')</button></div>';
     html += '</div>';
   } else {
     const r = sessao.resp[id], ok = r === q.g, br = r === BRANCO, gab = q.al ? 'a letra ' + q.g : q.g === 'C' ? 'CERTO' : 'ERRADO';
@@ -5930,7 +6007,7 @@ function renderResultado() {
   }
   html += cartaoBatalha();
   const soMe = ids.length && ids.every((id) => QI.get(id).al);
-  html += '<div class="cartao destaque"><span class="rotulo">' + (soMe ? 'Acertos (na múltipla escolha, o erro não desconta)' : 'Nota líquida Cebraspe (certas − erradas)') + '</span><div class="nota-final"><span class="grande">' + liq + '</span><span class="mudo">de ' + n + ' possíveis · ' + (n ? Math.round((liq / n) * 100) : 0) + '%</span></div>' +
+  html += '<div class="cartao destaque"><span class="rotulo">' + (soMe ? 'Acertos (na múltipla escolha, o erro não desconta)' : 'Nota no critério Cebraspe: cada erro anula um acerto') + '</span><div class="nota-final"><span class="grande">' + liq + '</span><span class="mudo">de ' + n + ' possíveis · ' + (n ? Math.round((liq / n) * 100) : 0) + '%</span></div>' +
     '<div class="placar"><div class="C"><b>' + c + '</b><span>certas</span></div><div class="E"><b>' + e + '</b><span>erradas</span></div><div><b>' + b + '</b><span>em branco</span></div><div class="L"><b>+' + sessao.xp + '</b><span>XP</span></div></div>';
   // Régua de eliminação (a do edital informado ou, como projeção, a da Anatel 2024): só faz sentido na prova inteira
   if (sessao.modo === 'simulado' && sessao.prova && ids.length >= TOTAL_PROVA) {
@@ -5963,7 +6040,23 @@ function renderResultado() {
   if (sessao.ineditos && sessao.ineditos.n >= 5) html += '<p class="pequeno">Nos ' + sessao.ineditos.n + ' itens que você via pela primeira vez, acerto de <b>' + pct(sessao.ineditos.c, sessao.ineditos.n) + '%</b>. É a medida mais fiel do seu nível: item repetido se reconhece.</p>';
   if (sessao.comboMax >= 3) html += '<p class="mudo">Maior sequência de acertos: ' + sessao.comboMax + '.</p>';
   html += '</div>';
+  let proximoAcaoBtn = '';
+  if (sessao.st && sessao.tipoSubtema === 'pre') {
+    // Subtema sem artigo de lei (matéria doutrinária): o passo seguinte é a aula
+    proximoAcaoBtn = artsDoSubtema(SUBTEMAS.get(sessao.st) || {}).length
+      ? '<button class="btn primario" data-acao="st-lei" data-st="' + esc(sessao.st) + '">Próximo: ler a lei do subtema</button>'
+      : '<button class="btn primario" data-acao="st-aula" data-st="' + esc(sessao.st) + '">Próximo: a aula do subtema</button>';
+  } else if (sessao.st && sessao.tipoSubtema === 'pratica') {
+    proximoAcaoBtn = '<button class="btn primario" data-acao="subtema" data-st="' + esc(sessao.st) + '">Voltar ao subtema</button>';
+  }
+  const refazer = idsParaRefazer().length ? '<button class="btn" data-acao="refazer-erros">Refazer ' + pl(idsParaRefazer().length, 'erro ou branco', 'erros e brancos') + '</button>' : '';
+  // Fluxo guiado (12/2026): no fim, "Seguir" para a próxima da fila do dia, direto; "Parar por hoje" ao lado. A trilha
+  // aberta pelo Mais (pré-teste e prática do subtema) mantém o próximo passo dela
+  const acoesFim = proximoAcaoBtn ? '<div class="linha-btns">' + proximoAcaoBtn + refazer + '<button class="btn" data-acao="fechar-sessao">Concluir</button></div>'
+    : fimDeEtapa(null, '<button class="btn" data-acao="fechar-sessao">Parar por hoje</button>', refazer);
+  // A próxima ação fica logo abaixo da nota e do que a sessão rendeu, antes dos detalhes (onde errou, revisar itens)
   html += cartaoGanhos();
+  html += acoesFim;
   if (sessao.modo === 'simulado' && Object.keys(porDisc).length > 1) {
     html += '<div class="cartao"><h2>Por disciplina</h2><div class="tabela-env"><table class="tabela"><thead><tr><th>Disciplina</th><th>C</th><th>E</th><th>B</th><th>Líquida</th><th>Pontos</th></tr></thead><tbody>' +
       Object.entries(porDisc).sort((a, b) => b[1].ptMax - a[1].ptMax).map(([dd, v]) => { const t = v.c + v.e + v.b; return '<tr><td>' + esc((DI.get(dd) || { nome: dd }).nome) + '</td><td class="num">' + v.c + '</td><td class="num">' + v.e + '</td><td class="num">' + v.b + '</td><td class="num">' + (v.c - v.e + v.eMc) + ' (' + pct(v.c - v.e + v.eMc, t) + '%)</td><td class="num">' + v.pt + ' de ' + v.ptMax + '</td></tr>'; }).join('') + '</tbody></table></div>' +
@@ -5981,20 +6074,7 @@ function renderResultado() {
   html += cartaoArmadilhasSessao(ids);
   html += '<div class="secao"><div class="secao-cab"><h2>Revisar itens</h2><span class="mudo pequeno">Erros e brancos primeiro</span></div><div class="lista-rev">' +
     ordenada.map((x) => '<button data-acao="revisar-item" data-q="' + esc(x.q.id) + '" data-r="' + esc(sessao.resp[x.q.id] || BRANCO) + '"><span class="marca-res ' + x.cls + '">' + ({ C: '✓', E: '✗', B: '–' }[x.cls]) + '</span><span class="txt">' + esc(x.q.e) + '</span></button>').join('') + '</div></div>';
-  let proximoAcaoBtn = '';
-  if (sessao.st && sessao.tipoSubtema === 'pre') {
-    // Subtema sem artigo de lei (matéria doutrinária): o passo seguinte é a aula
-    proximoAcaoBtn = artsDoSubtema(SUBTEMAS.get(sessao.st) || {}).length
-      ? '<button class="btn primario" data-acao="st-lei" data-st="' + esc(sessao.st) + '">2. Ler Lei Seca do Subtema ›</button>'
-      : '<button class="btn primario" data-acao="st-aula" data-st="' + esc(sessao.st) + '">2. Abrir a aula do subtema ›</button>';
-  } else if (sessao.st && sessao.tipoSubtema === 'pratica') {
-    proximoAcaoBtn = '<button class="btn primario" data-acao="subtema" data-st="' + esc(sessao.st) + '">Voltar ao Subtema ›</button>';
-  }
-  const refazer = idsParaRefazer().length ? '<button class="btn" data-acao="refazer-erros">Refazer ' + pl(idsParaRefazer().length, 'erro ou branco', 'erros e brancos') + '</button>' : '';
-  // Fluxo guiado (12/2026): no fim, "Seguir" para a próxima da fila do dia, direto; "Parar por hoje" ao lado. A trilha
-  // aberta pelo Mais (pré-teste e prática do subtema) mantém o próximo passo dela
-  if (proximoAcaoBtn) html += '<div class="linha-btns">' + proximoAcaoBtn + refazer + '<button class="btn" data-acao="fechar-sessao">Concluir</button></div>';
-  else html += fimDeEtapa(null, '<button class="btn" data-acao="fechar-sessao">Parar por hoje</button>', refazer);
+
   return html;
 }
 
@@ -6510,7 +6590,7 @@ function legendaCamadas(soTexto) {
     item('teste', soTexto ? 'Testar: esconder prazos e deve × pode' : 'Testar: esconder prazos, deve × pode e lacunas', 'background:var(--surface-2);border:1px solid var(--line)') + '</div>';
 }
 function seletorLei() {
-  return '<label class="rotulo" for="sel-lei">Norma</label><select id="sel-lei" class="sel-lei" data-acao="sel-lei">' +
+  return '<label class="so-leitor" for="sel-lei">Norma</label><select id="sel-lei" class="sel-lei" data-acao="sel-lei">' +
     GRUPOS.map((g) => '<optgroup label="' + esc(g.nome) + '">' + g.ids.map((id) => '<option value="' + esc(id) + '"' + (id === UI.lei ? ' selected' : '') + '>' + esc(LEIS[id].nome) + '</option>').join('') + '</optgroup>').join('') + '</select>';
 }
 function primeiraLinha(a) { const ls = a.texto.split('\n'); return (/^Article \d+$/.test(ls[0]) && ls[1] ? ls[1] : ls[0]).replace(/^(Art\.|CLÁUSULA|APÊNDICE|ENUNCIADO)\s*[\dIVXL\-A-Zº°o.]+\s*/, '').replace(/^[IVXL]+ - /, ''); }
@@ -6568,13 +6648,13 @@ function renderLei() {
   const lidos = arts.filter((a) => S.perfil.lidos && S.perfil.lidos[a.k]).length;
   const nLidos = Object.keys(S.perfil.lidos || {}).length;
   let html = '<div class="cab-grande"><span class="olho-cab"><span class="ponto-atmo" aria-hidden="true"></span>' + pl(Object.keys(LEIS).length, 'norma', 'normas') + ' · ' + pl(nLidos, 'artigo lido', 'artigos lidos') + '</span><h1>Lei seca</h1></div>' +
-    '<div class="secao"><div class="sel-lei-caixa">' + seletorLei() + '</div>' +
-    '<div class="secao-cab"><h2>' + esc(L.nome) + '</h2><a class="pequeno" href="' + esc(L.url) + '" target="_blank" rel="noopener">Fonte oficial ↗</a></div>' +
+    // Auditoria 12/2026: norma e busca numa linha; o nome da norma já está no seletor, e a legenda da grade fica recolhida
+    '<div class="secao lei-topo"><div class="lei-barra"><div class="sel-lei-caixa">' + seletorLei() + '</div>' +
+    '<input class="busca" aria-keyshortcuts="/" id="busca-lei" type="search" placeholder="Buscar nas normas" title="Ex.: quinze dias, encarregado, Senado" value="' + esc(UI.busca) + '" aria-label="Buscar em todas as normas"></div>' +
     (L.aviso ? '<p class="aviso-conferir">' + esc(L.aviso) + '</p>' : '') +
-    '<p class="pequeno mudo">' + pl(arts.length, 'unidade', 'unidades') + ' · ' + lidos + ' lida' + (lidos === 1 ? '' : 's') + ' · ' + pl((arts.reduce((n, a) => n + (POR_ART.get(a.k) || []).length, 0)), 'questão ligada', 'questões ligadas') + '</p>' +
-    '<input class="busca" aria-keyshortcuts="/" id="busca-lei" type="search" placeholder="Buscar em todas as normas" title="Ex.: quinze dias, encarregado, Senado" value="' + esc(UI.busca) + '" aria-label="Buscar em todas as normas">' +
+    '<p class="pequeno mudo lei-info">' + pl(arts.length, 'unidade', 'unidades') + ' · ' + lidos + ' lida' + (lidos === 1 ? '' : 's') + ' · ' + pl((arts.reduce((n, a) => n + (POR_ART.get(a.k) || []).length, 0)), 'questão ligada', 'questões ligadas') + ' · <a href="' + esc(L.url) + '" target="_blank" rel="noopener">Fonte oficial ↗</a></p>' +
     '<div class="chips"><button class="chip" data-acao="ranking" aria-pressed="' + (UI.ranking && !UI.termometro) + '">Mais importantes primeiro</button><button class="chip" data-acao="ler-tudo">Ler do início</button></div>' +
-    '<p class="pequeno mudo">Estrelas: quanto o artigo cai, comparado com os outros desta norma. Pontos: seus acertos e erros. Cor da borda: vermelho, você erra; amarelo, atenção; verde, domina.</p></div>';
+    '<details class="como-funciona"><summary>Como ler a grade</summary><p class="pequeno mudo">Estrelas: quanto o artigo cai, comparado com os outros desta norma. Pontos: seus acertos e erros. Cor da borda: vermelho, você erra; amarelo, atenção; verde, domina.</p></details></div>';
   // Um diagnóstico por artigo, reaproveitado no termômetro, no ranking de vulnerabilidades e na grade de artigos
   const diag = new Map(arts.map((a) => [a.k, diagnosticoArtigo(a.k)]));
   const diagArts = [...diag.values()];
@@ -6823,8 +6903,8 @@ function menuMais() {
   ].filter(Boolean);
   const ferr = [
     ['trilha', 'tint-accent', 'Trilhas do zero', TRILHAS.length + ' matérias por subtema, para quem começa: pré-teste, aula, prática e domínio'],
-    ['metodo', 'tint-accent', 'Método do Mentor (6 Degraus)', 'Ciclo semanal, degraus de foco, métricas semanais e checklist'],
-    ['edital', 'tint-accent', 'Edital Projetado e Verticalizado', '10 disciplinas, 38 tópicos com prioridades A/B/C e treino direto'],
+    ['metodo', 'tint-accent', 'Método de estudo', 'O ciclo da semana, os seis degraus de prioridade, as métricas e o checklist'],
+    ['edital', 'tint-accent', 'Edital verticalizado', '10 disciplinas e 38 tópicos, com prioridade alta, média ou baixa e treino direto'],
     ['!vespera', 'tint-gold', 'Folha de véspera', 'Os itens que você errou e ainda não acertou depois, por disciplina, para reler antes da prova'],
     ['cebraspe', 'tint-indigo', 'Como o Cebraspe cobra', 'A prova, o padrão por disciplina, itens reais e discursiva'],
     ['discursiva', 'tint-indigo', 'Treino de discursiva', TEMAS_DISC.length + ' temas com quesitos no padrão Cebraspe, contador de linhas e nota estimada'],
@@ -6847,8 +6927,10 @@ function renderMais() {
   let html;
   // Folha da discursiva aberta: uma coluna só, para a pauta ter a largura da linha da folha da banca
   el.classList.toggle('com-folha', sub === 'discursiva' && !!UI.discTema);
-  if (sub === 'progresso') html = voltarMais() + renderProgresso();
-  else if (sub === 'plano') html = voltarMais() + renderPlano();
+  // Toda sub-tela abre com o título grande (auditoria 12/2026): as que não tinham título ganham um aqui
+  const titulo = (t) => '<div class="cab-grande cab-sub"><h1>' + t + '</h1></div>';
+  if (sub === 'progresso') html = voltarMais() + titulo('Progresso e prontidão') + renderProgresso();
+  else if (sub === 'plano') html = voltarMais() + titulo('Plano e cronograma') + renderPlano();
   else if (sub === 'pesquisar') html = voltarMais() + renderPesquisar();
   else if (sub === 'glossario') html = voltarMais() + renderGlossario();
   else if (sub === 'metodo') html = voltarMais() + renderMetodo();
@@ -6859,7 +6941,7 @@ function renderMais() {
   else if (sub === 'contestacoes') html = voltarMais() + renderContestacoes();
   else if (sub === 'trilha') html = (UI.subtema ? '' : voltarMais()) + renderTrilhas();
   else if (sub === 'ajustes') html = voltarMais() + renderAjustes();
-  else if (sub === 'personagem') html = voltarMais() + renderPersonagem();
+  else if (sub === 'personagem') html = voltarMais() + titulo('Personagem') + renderPersonagem();
   else html = menuMais();
   el.innerHTML = comNumeros(html);
 }
@@ -6961,7 +7043,7 @@ function cartaoProntidao() {
     '<div class="dom-linha"><span class="nome">Itens reais de prova · ' + pl(real.n, 'primeira resposta', 'primeiras respostas') + '</span>' + barra(real.n ? real.c / real.n : 0) + '<span class="val">' + taxa(real) + '</span></div>' +
     '<div class="dom-linha"><span class="nome">Itens escritos para o banco · ' + pl(banco.n, 'primeira resposta', 'primeiras respostas') + '</span>' + barra(banco.n ? banco.c / banco.n : 0) + '<span class="val">' + taxa(banco) + '</span></div></div>';
   if (pr.nota != null && pr.cobre >= 0.5) {
-    html += '<div class="nota-final"><span class="grande">' + Math.round(pr.nota) + '</span><span class="mudo">de ' + PONTOS_PROVA + ' pontos líquidos, se marcasse a prova inteira hoje' + (pr.faixa ? '; com 95% de confiança, entre ' + pr.faixa[0] + ' e ' + pr.faixa[1] + '. A faixa estreita conforme você responde itens reais' : '') + (pr.cobre < 0.99 ? '. Só ' + Math.round(pr.cobre * 100) + '% da nota tem medida própria; o resto entra com um acerto-base de ' + Math.round(PRONT_BASE * 100) + '%' : '') + (pr.linhas.some((l) => l.p != null && l.conf < 1) ? '. Disciplina pouco vista (menos de ' + Math.round(PRONT_COBRE * 100) + '% do banco ou de ' + PRONT_RESP + ' respostas) conta com um acerto mais perto desse acerto-base, e a faixa alarga' : '') + (pr.semReais ? '. ' + pl(pr.semReais, 'disciplina é estimada', 'disciplinas são estimadas') + ' pelo banco, por ter menos de 10 itens reais respondidos' : '') + '.</span></div>';
+    html += '<div class="nota-final"><span class="grande">' + Math.round(pr.nota) + '</span><span class="mudo">de ' + PONTOS_PROVA + ' pontos, se marcasse a prova inteira hoje' + (pr.faixa ? '; com 95% de confiança, entre ' + pr.faixa[0] + ' e ' + pr.faixa[1] + '. A faixa estreita conforme você responde itens reais' : '') + (pr.cobre < 0.99 ? '. Só ' + Math.round(pr.cobre * 100) + '% da nota tem medida própria; o resto entra com um acerto-base de ' + Math.round(PRONT_BASE * 100) + '%' : '') + (pr.linhas.some((l) => l.p != null && l.conf < 1) ? '. Disciplina pouco vista (menos de ' + Math.round(PRONT_COBRE * 100) + '% do banco ou de ' + PRONT_RESP + ' respostas) conta com um acerto mais perto desse acerto-base, e a faixa alarga' : '') + (pr.semReais ? '. ' + pl(pr.semReais, 'disciplina é estimada', 'disciplinas são estimadas') + ' pelo banco, por ter menos de 10 itens reais respondidos' : '') + '.</span></div>';
   }
   const pior = pr.cobre >= 0.5 ? frasePior(pr) : '';
   if (pior) html += '<p class="pront-pior">' + esc(pior) + '.</p>';
@@ -7003,7 +7085,7 @@ function cartaoCausasErro() {
 function renderProgresso() {
   const t = totais(), seq = sequencia();
   // Nível e XP ficam na Jornada (Hoje) e na ficha do personagem
-  let html = '<div class="estat"><div><b>' + fmtNum(t.r) + '</b><span>itens respondidos</span></div><div><b>' + pct(t.c, t.r) + '%</b><span>de acerto</span></div><div><b>' + fmtNum(t.c - t.e) + '</b><span>nota líquida acumulada</span></div>' +
+  let html = '<div class="estat"><div><b>' + fmtNum(t.r) + '</b><span>itens respondidos</span></div><div><b>' + pct(t.c, t.r) + '%</b><span>de acerto</span></div><div><b>' + fmtNum(t.c - t.e) + '</b><span>nota Cebraspe acumulada</span></div>' +
     '<div><b>' + fmtNum(t.k) + '</b><span>cards revisados</span></div><div><b>' + seq + '</b><span>dias seguidos</span></div><div><b>' + (S.perfil.melhorSeq || 0) + '</b><span>melhor sequência</span></div></div>';
   html += cartaoProntidao() + cartaoCausasErro() + cartaoMistura();
   html += cartaoTempoHistorico();
@@ -7151,7 +7233,7 @@ function renderPesquisar() {
     '<div class="chips"><button class="chip" data-acao="filtro-pesq" data-f="pendentes" aria-pressed="' + (UI.filtroPesq !== 'feitos') + '">Pendentes</button><button class="chip" data-acao="filtro-pesq" data-f="feitos" aria-pressed="' + (UI.filtroPesq === 'feitos') + '">Entendidos</button></div>';
   html += '<div class="lista-pesq">' + (vis.length ? vis.map((x) => {
     const g = glossDe(x.t);
-    return '<div class="pesq-linha' + (x.s ? ' feito' : '') + '"><input type="checkbox" data-acao="pesq-feito" data-k="' + esc(x.k) + '"' + (x.s ? ' checked' : '') + ' aria-label="Marcar como entendido"><div class="tx"><b>' + esc(x.t) + '</b><small>' + esc(x.o || '') + ' · ' + esc(fmtData(x.d, { day: '2-digit', month: '2-digit' })) + '</small>' +
+    return '<div class="pesq-linha' + (x.s ? ' feito' : '') + '"><input type="checkbox" data-acao="pesq-feito" data-k="' + esc(x.k) + '"' + (x.s ? ' checked' : '') + ' aria-label="Marcar como entendido"><div class="tx"><b>' + esc(x.t) + '</b><small>' + esc(/^erro em /.test(x.o || '') ? 'de um item que você errou' : x.o || '') + ' · ' + esc(fmtData(x.d, { day: '2-digit', month: '2-digit' })) + '</small>' +
       (g ? '<button class="linkish pequeno" data-acao="termo" data-t="' + g.i + '">Ver definição</button>' : '') + '</div><button class="btn pequeno" data-acao="investigar" data-t="' + esc(x.t) + '" data-o="' + esc(x.o || '') + '">Investigar</button></div>';
   }).join('') : '<p class="vazio-msg">' + (UI.filtroPesq === 'feitos' ? 'Nada marcado como entendido ainda.' : 'Lista vazia. Os temas sugeridos abaixo e os termos das questões erradas aparecem aqui.') + '</p>') + '</div>' +
     (corta ? '<button class="linkish pequeno" data-acao="pesq-todos">Mostrar os outros ' + (todos.length - PESQ_VISIVEIS) + ' pendentes</button>' : '');
@@ -7246,9 +7328,9 @@ function cartaoTaticoMentorando(forcar = false) {
 
   let html = '<div class="cartao destaque termometro-card" style="border-left:4px solid var(--accent);margin-bottom:14px">' +
     '<div class="secao-cab"><div style="display:flex;align-items:center;gap:8px">' +
-    '<span class="selo p1" style="font-weight:700">Balanço Semanal do Mentorando</span>' +
+    '<span class="selo" style="font-weight:700">Balanço da semana</span>' +
     '<span class="mono pequeno mudo">' + esc(fmtData(ms.semIni, { day: '2-digit', month: '2-digit' })) + ' a ' + esc(fmtData(hojeISO(), { day: '2-digit', month: '2-digit' })) + '</span>' +
-    '</div><button class="linkish pequeno" data-acao="mais" data-sub="metodo">Método 6 Degraus ›</button></div>' +
+    '</div><button class="linkish pequeno" data-acao="mais" data-sub="metodo">Método de estudo ›</button></div>' +
     '<div class="estat" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0 12px">' +
     '<div style="padding:8px 10px;background:var(--surface);border-radius:var(--r)">' +
       '<b class="mono" style="font-size:1.15rem">' + ms.r + ' <span class="pequeno mudo" style="font-size:.75rem">/ ' + ms.metaQuestoes + '</span></b>' +
@@ -7257,7 +7339,7 @@ function cartaoTaticoMentorando(forcar = false) {
     '</div>' +
     '<div style="padding:8px 10px;background:var(--surface);border-radius:var(--r)">' +
       '<b class="mono" style="font-size:1.15rem;color:' + liqCor + '">' + liqPct + '</b>' +
-      '<span style="font-size:.76rem">líquido Cebraspe (meta ≥ +60%)</span>' +
+      '<span style="font-size:.76rem">nota Cebraspe (meta: 60%)</span>' +
     '</div>' +
     '<div style="padding:8px 10px;background:var(--surface);border-radius:var(--r)">' +
       '<b class="mono" style="font-size:1.15rem">' + ms.degrauAtual + 'º <span class="pequeno mudo" style="font-size:.75rem">/ 6</span></b>' +
@@ -7297,11 +7379,11 @@ function metricasDegrau(degNum) {
 function cartaoFaseANPD() {
   const c = cadState();
   const f = c.fase || 'f2';
-  let html = '<div class="cartao anpd-banner-fase"><div class="secao-cab"><h2>Etapa e ciclo do método do mentor</h2>' +
+  let html = '<div class="cartao anpd-banner-fase"><div class="secao-cab"><h2>Em que etapa você está</h2>' +
     '<div class="chips"><button class="linkish pequeno" data-acao="mais" data-sub="raiox">Ver Raio-X</button>' +
-    '<button class="linkish pequeno" data-acao="mais" data-sub="edital">Ver Edital Verticalizado</button></div></div>' +
+    '<button class="linkish pequeno" data-acao="mais" data-sub="edital">Ver o edital verticalizado</button></div></div>' +
     '<div class="chips" role="group" aria-label="Etapa do método">' +
-    [['f1', 'Etapa 1 · Base ANPD + Tronco TCU'], ['f2', 'Etapa 2 · Ciclo e 6 Degraus'], ['f3', 'Etapa 3 · Reta final pós-edital']].map(([id, rot]) => '<button class="chip" data-acao="anpd-set-fase" data-fase="' + id + '" aria-pressed="' + (f === id) + '">' + rot + '</button>').join('') +
+    [['f1', 'Etapa 1 · Base ANPD + Tronco TCU'], ['f2', 'Etapa 2 · Ciclo e degraus'], ['f3', 'Etapa 3 · Reta final pós-edital']].map(([id, rot]) => '<button class="chip" data-acao="anpd-set-fase" data-fase="' + id + '" aria-pressed="' + (f === id) + '">' + rot + '</button>').join('') +
     '</div>';
   if (f === 'f1') {
     html += '<p class="pequeno mudo">Pré-edital, construção de base: o seu plano tem <b>{horasPre} por semana</b> (1 h nos dias úteis e um bloco longo no sábado), e é ele que o roteiro do dia segue; o mentor sugere 18 a 25 h para quem tem esse tempo. As horas se dividem entre o Núcleo Duro da ANPD (LGPD, Resoluções, ECA Digital e Regulação) e o <b>Tronco Comum</b> com o TCU (Constitucional, Administrativo, Gestão, Economia e Português).</p>';
@@ -7322,8 +7404,8 @@ function renderMetodo() {
   const c = cadState();
   const semKey = semanaAtual();
   const chk = (c.checkSem && c.checkSem[semKey]) || {};
-  let html = '<div class="prosa"><h2>Método do Mentor · Especialista em Regulação ANPD</h2>' +
-    '<p>Roteiro operacional de estudo focado na carreira de regulação da ANPD: 6 métricas semanais quantitativas, subida sequencial pelos 6 Degraus de Prioridade, ciclo de 25 horas e checklist semanal de controle.</p></div>';
+  let html = '<div class="prosa"><h2>Método de estudo</h2>' +
+    '<p>Como o painel organiza a sua semana: seis métricas para acompanhar, seis degraus de prioridade (um de cada vez), um ciclo de 25 horas e um checklist de fim de semana.</p></div>';
   html += cartaoFaseANPD();
   html += cartaoTaticoMentorando(true);
 
@@ -7332,7 +7414,7 @@ function renderMetodo() {
     mt.metricasSemanais.map((m) => '<tr><td><b>' + esc(m.metrica) + '</b></td><td class="pequeno">' + esc(m.como) + '</td><td><b>' + esc(m.meta) + '</b></td></tr>').join('') +
     '</tbody></table></div></div>';
 
-  html += '<div class="cartao"><div class="secao-cab"><h2>2. Os 6 Degraus de Prioridade (Subida em Sequência)</h2><span class="selo p1">Nota líquida ≥ +0,60</span></div>' +
+  html += '<div class="cartao"><div class="secao-cab"><h2>2. Os seis degraus de prioridade, um de cada vez</h2><span class="selo p1">Avança com nota 0,60 ou mais</span></div>' +
     '<p class="pequeno mudo">Não estude as 10 disciplinas ao mesmo tempo sem critério. Suba um degrau de foco por vez; ao atingir a meta de saída, a disciplina entra em modo de manutenção no ciclo semanal (questões intercaladas + revisão espaçada).</p>' +
     mt.degrausFoco.map((d) => {
       const md = metricasDegrau(d.ordem);
@@ -7342,7 +7424,7 @@ function renderMetodo() {
       return '<div class="anpd-degrau' + (ativo ? ' ativo' : '') + (md.pronto ? ' ok' : '') + '">' +
         '<div class="secao-cab"><b>' + d.ordem + 'º degrau · ' + esc(d.bloco) + '</b><span class="mono pequeno">' + (md.pronto ? '✓ Meta atingida' : Math.round(md.dom * 100) + '% domínio · ' + md.resp + ' itens vistos') + '</span></div>' +
         '<p class="pequeno" style="margin:4px 0">' + esc(d.motivo) + '</p>' +
-        '<p class="pequeno mudo">Critério para avançar: <b>' + esc(d.saida) + '</b> · Nota líquida atual: <b>' + (md.totalRespostas ? (md.liq >= 0 ? '+' : '') + md.liq.toFixed(2).replace('.', ',') : '—') + '</b></p>' +
+        '<p class="pequeno mudo">Critério para avançar: <b>' + esc(d.saida) + '</b> · Nota atual: <b>' + (md.totalRespostas ? (md.liq >= 0 ? '+' : '') + md.liq.toFixed(2).replace('.', ',') : '—') + '</b></p>' +
         '<div class="linha-btns"><button class="btn pequeno' + (ativo ? ' primario' : '') + '" data-acao="anpd-treino-rapido" data-blocos="' + esc(blocosDeg.join(',')) + '" data-tit="Degrau ' + d.ordem + ' · ' + esc(d.bloco) + '">' + esc(rotuloPausa('deg:' + blocosDeg.join(','), 'Treinar 20 itens deste degrau')) + '</button>' +
         (ativo ? '<span class="selo ok">Degrau ativo no ciclo</span>' : '<button class="btn pequeno" data-acao="anpd-set-degrau" data-deg="' + d.ordem + '">Definir como degrau ativo</button>') +
         '</div></div>';
@@ -7455,8 +7537,8 @@ function renderEditalANPD() {
   const ed = (D.mentor && D.mentor.edital) || {};
   const fPrio = UI.edPrio || 'todas';
   const busca = semAcento((UI.edBusca || '').trim());
-  let html = '<div class="prosa"><h2>Edital Projetado e Conteúdo Programático — ANPD</h2>' +
-    '<p>Estrutura projetada para Especialista em Regulação com base na Lei 15.352/2026, Decreto 12.881/2026 e no padrão das agências federais no Cebraspe (Anatel, ANAC e BACEN). Clique em <b>Treinar</b> em qualquer tópico para abrir uma bateria direta com questões do bloco.</p></div>';
+  let html = '<div class="prosa"><h2>Edital verticalizado (projeção)</h2>' +
+    '<p>Estrutura projetada para Especialista em Regulação com base na Lei 15.352/2026, Decreto 12.881/2026 e no padrão das agências federais no Cebraspe (Anatel, ANAC e BACEN). Toque em <b>Treinar</b> em qualquer tópico para abrir uma bateria direta com questões do bloco.</p></div>';
 
   if (ed.pesosProjetados && ed.pesosProjetados.length) {
     html += '<div class="cartao"><div class="secao-cab"><h2>Pesos projetados das 10 disciplinas</h2><span class="selo mono">Básicos vs. Específicos</span></div>' +
@@ -7467,7 +7549,7 @@ function renderEditalANPD() {
 
   const topicos = ed.topicos || [];
   html += '<div class="cartao"><div class="campo"><span class="rot">Filtrar por prioridade</span><div class="chips">' +
-    [['todas', 'Todas (' + topicos.length + ')'], ...['A', 'B', 'C'].map((v) => [v, 'Prioridade ' + v + ' (' + topicos.filter((t) => t.prio === v).length + ')'])].map(([v, t]) => '<button class="chip" data-acao="ed-prio" data-v="' + v + '" aria-pressed="' + (fPrio === v) + '">' + t + '</button>').join('') +
+    [['todas', 'Todas (' + topicos.length + ')'], ...['A', 'B', 'C'].map((v) => [v, ({ A: 'Prioridade alta', B: 'Prioridade média', C: 'Prioridade baixa' })[v] + ' (' + topicos.filter((t) => t.prio === v).length + ')'])].map(([v, t]) => '<button class="chip" data-acao="ed-prio" data-v="' + v + '" aria-pressed="' + (fPrio === v) + '">' + t + '</button>').join('') +
     '</div></div>' +
     '<input class="busca" aria-keyshortcuts="/" id="busca-edital" type="search" placeholder="Filtrar tópico, norma ou conceito" title="Ex.: legítimo interesse, encarregado, AIR, NIST, DPO" value="' + esc(UI.edBusca || '') + '"></div>';
 
@@ -7483,7 +7565,7 @@ function renderEditalANPD() {
     html += '<div class="cartao"><div class="secao-cab"><h2>' + esc(matNome) + '</h2><span class="selo mono">' + esc(info.grupo) + ' · ' + pl(info.topicos.length, 'tópico', 'tópicos') + '</span></div><div>' +
       info.topicos.map((t) => {
         const nQ = (POR_BLOCO.get(t.bloco) || []).length;
-        return '<div class="anpd-topico-linha"><div><div><span class="selo ' + (t.prio === 'A' ? 'p1' : t.prio === 'B' ? 'p2' : '') + '">Prio ' + esc(t.prio) + '</span> ' +
+        return '<div class="anpd-topico-linha"><div><div><span class="selo ' + (t.prio === 'A' ? 'p1' : t.prio === 'B' ? 'p2' : '') + '">' + ({ A: 'Prioridade alta', B: 'Prioridade média', C: 'Prioridade baixa' })[t.prio] + '</span> ' +
           '<span class="anpd-tag-hist">' + esc(t.hist || 'Core') + '</span> ' +
           '<b>' + esc(t.topico) + '</b></div>' +
           '<p class="pequeno mudo" style="margin:3px 0 0">' + esc(t.estudar) + '</p></div>' +
@@ -7910,7 +7992,7 @@ function renderCebraspe() {
   const li = (t) => '<li>' + esc(t) + '</li>';
   const nC = REAIS.filter((q) => !q.al && q.g === 'C').length, nMc = REAIS.filter((q) => q.al).length;
   const chip = (id) => { const q = QI.get(id); return q ? '<button class="chip item-real" data-acao="revisar-item" data-q="' + esc(id) + '" title="' + esc(q.pv || '') + '">' + esc(numItem(q)) + ' · ' + nomeGab(q) + '</button>' : ''; };
-  let html = '<div class="prosa"><h2>Como o Cebraspe cobra</h2><p>' + esc(cb.fonte) + '</p></div>';
+  let html = '<div class="prosa"><h2>Como o Cebraspe cobra</h2><p>O painel projeta a prova da ANPD no modelo da Anatel 2024: certo ou errado, e cada erro anula um acerto. Aqui estão a prova, o padrão por disciplina, os itens reais e a discursiva.</p><details class="como-funciona"><summary>De onde vêm os dados</summary><p class="pequeno mudo">' + esc(cb.fonte) + '</p></details></div>';
   html += '<div class="chips cb-nav">' + cb.disciplinas.map((d) => { const x = DISC.find((y) => y.id === d.id); return x ? '<button class="chip" data-acao="rolar" data-alvo="cb-' + esc(d.id) + '">' + esc(x.nome) + '</button>' : ''; }).join('') + '<button class="chip" data-acao="rolar" data-alvo="cb-construcao">Como o item é feito</button><button class="chip" data-acao="rolar" data-alvo="cb-raiox">O que a banca repete</button><button class="chip" data-acao="rolar" data-alvo="cb-discursiva">Discursiva</button><button class="chip" data-acao="rolar" data-alvo="cb-provas">Provas para mandar</button></div>';
   html += '<div class="cartao"><h2>A prova e a pontuação</h2><div class="tabela-env"><table class="tabela cb-tabela"><thead><tr><th>Prova</th><th>Tamanho</th><th>Corte</th></tr></thead><tbody>' +
     cb.estrutura.map((e) => '<tr><td>' + esc(e.prova) + '</td><td>' + esc(e.itens) + '</td><td>' + esc(e.corte) + '</td></tr>').join('') + '</tbody></table></div>' +
@@ -8133,7 +8215,7 @@ function renderTudo() {
 // sincronização ocupam a largura toda. Toda tela é redesenhada por inteiro (innerHTML), e o observador remonta.
 const TELA_LARGA = window.matchMedia('(min-width:1200px)');
 const COLUNA_MIN = { hoje: 460, questoes: 460, cards: 460, mais: 540, lei: 540 };
-const largaToda = (c) => c.matches('.secao-cab,.voltar,.menu-mais,.sync');
+const largaToda = (c) => c.matches('.secao-cab,.voltar,.menu-mais,.sync,.cab-grande,.busca-q,.escolhas');
 function alvenaria(v) {
   const el = document.getElementById('vista-' + v);
   if (!el || el.hidden) return;
@@ -8214,13 +8296,13 @@ function abrirArtigo(art, fila) {
 }
 
 /* ================= Eventos ================= */
-// Grupos de blocos de Questões: o aberto/fechado fica guardado neste aparelho, para sobreviver ao redesenho da lista
+// Grupos de blocos de Questões e de baralhos de Cards: o aberto/fechado fica guardado neste aparelho, para sobreviver ao redesenho da lista
 document.addEventListener('toggle', (ev) => {
   const g = ev.target;
   if (!g || !g.matches || !g.matches('details.grupo-q')) return;
-  const set = new Set(UI.qGrupos || []);
+  const k = g.dataset.grupos === 'cGrupos' ? 'cGrupos' : 'qGrupos', set = new Set(UI[k] || []);
   if (g.open) set.add(g.dataset.disc); else set.delete(g.dataset.disc);
-  UI.qGrupos = [...set]; gravarLocais();
+  UI[k] = [...set]; gravarLocais();
 }, true);
 document.addEventListener('click', async (ev) => {
   // Modo Testar da lei seca e das aulas: a tarja some no toque e volta no segundo. Um prazo cortado por outro grifo
