@@ -34,7 +34,7 @@ const estado = () => p.evaluate(() => JSON.parse(localStorage.getItem('painel-an
 
 await passo('minhas erradas: X vem trocado pelo gêmeo, Y (sem gêmeo) vem ele mesmo', async () => {
   await p.click('[data-acao="ir"][data-vista="questoes"]');
-  await p.locator('.inicio-rapido [data-acao="treinar-erradas"]').click();
+  await p.locator('.escolhas [data-acao="treinar-erradas"]').click();
   await p.waitForSelector('#sessao:not([hidden])');
   const vistos = [];
   for (let i = 0; i < 2; i++) {

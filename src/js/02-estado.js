@@ -14,10 +14,14 @@ let sessao = null;
 // ou o app do Claude limpam o armazenamento local. A aba aberta (vista) fica só neste aparelho.
 // stUltimo: o último subtema aberto, para a página de trilhas oferecer a volta a ele depois de sair do app
 const CAMPOS_UI = ['modo', 'n', 'filtro', 'prova', 'blocos', 'blocosCards', 'camadas', 'lei', 'tema', 'som', 'foco', 'stUltimo'];
+// Escolhas só deste aparelho (não vão para a conta): a aba aberta, "Explorar" aberto, "Personalizar" de Questões aberto e
+// os grupos de blocos abertos nele
+function locaisUI() { return { vista: UI.vista, maisDia: UI.maisDia, qPers: UI.qPers, qGrupos: UI.qGrupos }; }
+function gravarLocais() { gravarLS(CHAVE_UI, Object.assign({}, lerLS(CHAVE_UI) || {}, locaisUI())); }
 function prefsUI() { const o = {}; for (const k of CAMPOS_UI) if (UI[k] !== undefined) o[k] = UI[k]; return o; }
 function salvarUI() {
   const p = prefsUI();
-  gravarLS(CHAVE_UI, Object.assign({ vista: UI.vista, maisDia: UI.maisDia }, p));
+  gravarLS(CHAVE_UI, Object.assign(locaisUI(), p));
   if (JSON.stringify(p) !== JSON.stringify(S.perfil.ui || null)) { S.perfil.ui = p; Store.salvar('perfil'); }
 }
 // Preferências vindas da conta (outro aparelho, navegador limpo ou versão nova do painel)
@@ -29,7 +33,7 @@ function aplicarPrefs() {
   UI.blocosCards = (UI.blocosCards || []).filter((b) => BI.has(b));
   if (!LEIS[UI.lei]) UI.lei = 'lgpd';
   if (!TEMAS.some(([v]) => v === UI.tema)) UI.tema = 'auto';
-  gravarLS(CHAVE_UI, Object.assign({ vista: UI.vista, maisDia: UI.maisDia }, prefsUI()));
+  gravarLS(CHAVE_UI, Object.assign(locaisUI(), prefsUI()));
   aplicarTema();
 }
 // Tema: 'auto' segue o aparelho e o claude.ai; 'horario' fica escuro das 19h às 6h. A escolha acompanha a conta.

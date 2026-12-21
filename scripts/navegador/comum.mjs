@@ -31,7 +31,8 @@ export async function abrirNavegador() {
   const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
   // "Explorar" (a semana, o atraso, a Jornada e o resto de Hoje; antes "Mais do dia") fica recolhido no celular. Os testes que clicam
   // nesses cartões abrem com ele aberto, como quem já o abriu uma vez; os testes da tela de Hoje enxuta (dose.mjs,
-  // padrao.mjs) gravam maisDia: false, e o que o teste grava prevalece. A leitura é que leva o padrão, sem gravar
+  // padrao.mjs) gravam maisDia: false, e o que o teste grava prevalece. O mesmo vale para o "Personalizar" de Questões
+  // (qPers): os testes que montam sessão o encontram aberto; questoes.mjs confere o recolhido. A leitura é que leva o padrão, sem gravar
   // nada: no file://, script de início que grava no armazenamento faz o Chromium às vezes abrir o documento seguinte
   // com o armazenamento vazio (ver fria.mjs), e os testes que recarregam a página perdiam o estado
   const novoContexto = browser.newContext.bind(browser);
@@ -42,7 +43,7 @@ export async function abrirNavegador() {
       Storage.prototype.getItem = function (k) {
         const v = ler.call(this, k);
         if (k !== 'painel-anpd-ui' || this !== window.localStorage) return v;
-        try { const u = JSON.parse(v || '{}') || {}; if (u.maisDia === undefined) u.maisDia = true; return JSON.stringify(u); } catch (e) { return v; }
+        try { const u = JSON.parse(v || '{}') || {}; if (u.maisDia === undefined) u.maisDia = true; if (u.qPers === undefined) u.qPers = true; return JSON.stringify(u); } catch (e) { return v; }
       };
     });
     // A folha do roteiro (aberta por abrirRoteiro) é modal: um clique fora dela, numa aba ou num cartão de Hoje, primeiro

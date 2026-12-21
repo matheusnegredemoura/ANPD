@@ -64,7 +64,7 @@ await passo('edital salvo: contagem, simulado e régua seguem o edital', async (
   conferir('contagem com a data do edital', /6 ?dias até a prova, \d\d\/\d\d\/\d{4}\./.test(h), h.match(/.{4}dias até a prova[^.]*/)?.[0]);
   await p.click('[data-acao="abrir-modo"][data-modo="simulado"]');
   const s = (await p.textContent('#vista-questoes')).replace(/\s+/g, ' ');
-  conferir('simulado da prova inteira com 129 itens e a régua nova', /129 itens · 3h46/.test(s) && /nota mínima de 5 na P1, 12 na P2 e 25 no conjunto/.test(s), s.match(/Simulado no formato.{0,300}/)?.[0]);
+  conferir('simulado da prova inteira com 129 itens e a régua nova', /129 itens · 3h46/.test(s) && /nota mínima de 5 nos básicos, 12 nos específicos e 25 no conjunto/.test(s), s.match(/Simulado no formato.{0,300}/)?.[0]);
 });
 
 await passo('revisão não vence depois da prova', async () => {

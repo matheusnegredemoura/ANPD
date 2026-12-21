@@ -1,4 +1,12 @@
 /* ================= Eventos ================= */
+// Grupos de blocos de Questões: o aberto/fechado fica guardado neste aparelho, para sobreviver ao redesenho da lista
+document.addEventListener('toggle', (ev) => {
+  const g = ev.target;
+  if (!g || !g.matches || !g.matches('details.grupo-q')) return;
+  const set = new Set(UI.qGrupos || []);
+  if (g.open) set.add(g.dataset.disc); else set.delete(g.dataset.disc);
+  UI.qGrupos = [...set]; gravarLocais();
+}, true);
 document.addEventListener('click', async (ev) => {
   // Modo Testar da lei seca e das aulas: a tarja some no toque e volta no segundo. Um prazo cortado por outro grifo
   // (o que cai começando no meio dele) vira pedaços colados: todos abrem juntos. Na leitura fria não há tarja
@@ -97,6 +105,8 @@ async function executar(a, alvo) {
       salvarUI(); renderQuestoes(); break;
     }
     case 'comecar': comecarConfigurado(); break;
+    // Personalizar de Questões aberto ou recolhido: escolha deste aparelho, como o Explorar de Hoje
+    case 'personalizar': UI.qPers = !personalizarAberto(); gravarLocais(); renderQuestoes(); { const b = document.querySelector('[data-acao="personalizar"]'); if (b) b.focus({ preventScroll: true }); } break;
     case 'treinar-busca-q': {
       const ids = embaralhar(buscarQuestoes(UI.buscaQ).map((q) => q.id)).slice(0, BUSCA_Q_MAX);
       if (ids.length) iniciarSessao({ modo: 'treino', ids, titulo: 'Busca: ' + UI.buscaQ.trim() });
@@ -150,7 +160,7 @@ async function executar(a, alvo) {
     // Mentor (05b-mentor.js): dose da manhã, padrão detectado e cansaço na sessão
     case 'mais-do-dia': {
       // Escolha deste aparelho: vai só para o armazenamento local, sem gravar o perfil da conta
-      UI.maisDia = !maisDoDiaAberto(); gravarLS(CHAVE_UI, Object.assign({}, lerLS(CHAVE_UI) || {}, { vista: UI.vista, maisDia: UI.maisDia })); renderHoje();
+      UI.maisDia = !maisDoDiaAberto(); gravarLS(CHAVE_UI, Object.assign({}, lerLS(CHAVE_UI) || {}, locaisUI())); renderHoje();
       const b = document.querySelector('[data-acao="mais-do-dia"]'); if (b) b.focus({ preventScroll: true });
       break;
     }

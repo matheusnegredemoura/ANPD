@@ -50,7 +50,7 @@ await passo('Questões: título grande com a contagem do banco', async () => {
   await p.click('.aba[data-vista="questoes"]');
   conferir('título grande', (await p.textContent('#vista-questoes .cab-grande h1')).trim() === 'Questões');
   conferir('contagem do banco na linha de cima', /Banca Cebraspe · [\d.]+ questões no banco/.test(await p.textContent('#vista-questoes .cab-grande .olho-cab')));
-  conferir('busca, início rápido e montar sessão continuam', (await p.locator('#busca-questoes').count()) === 1 && (await p.locator('.inicio-rapido').count()) === 1 && (await p.locator('[data-acao="comecar"]').count()) === 1);
+  conferir('busca, escolhas prontas e montar sessão continuam', (await p.locator('#busca-questoes').count()) === 1 && (await p.locator('.escolhas').count()) === 1 && (await p.locator('[data-acao="comecar"]').count()) === 1);
 });
 
 todos.push(...erros);

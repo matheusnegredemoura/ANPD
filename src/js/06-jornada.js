@@ -572,11 +572,15 @@ function atualizarFolhaRoteiro() {
 function saudacao() { const h = new Date().getHours(); return h >= 5 && h < 12 ? 'Bom dia' : h >= 12 && h < 18 ? 'Boa tarde' : 'Boa noite'; }
 // Maior retorno agora (12/2026): a disciplina que mais tira pontos da prontidão, com um toque que abre questões dela.
 // Sem número de ganho: a estimativa por disciplina é larga demais para prometer pontos
-function linhaMaiorRetorno() {
+function maiorRetorno() {
   const pr = prontidao(), l = pr.pior;
-  if (!l || !PONTOS_DISC[l.d]) return '';
-  const nome = (DI.get(l.d) || { nome: l.d }).nome;
-  const motivo = pr.nota == null ? 'a de maior peso na prova' : l.p == null || l.conf < 1 ? 'pesa muito e foi pouco vista' : 'é a que mais tira pontos da sua estimativa';
+  if (!l || !PONTOS_DISC[l.d]) return null;
+  return { d: l.d, nome: (DI.get(l.d) || { nome: l.d }).nome, motivo: pr.nota == null ? 'a de maior peso na prova' : l.p == null || l.conf < 1 ? 'pesa muito e foi pouco vista' : 'é a que mais tira pontos da sua estimativa' };
+}
+function linhaMaiorRetorno() {
+  const m = maiorRetorno();
+  if (!m) return '';
+  const l = m, nome = m.nome, motivo = m.motivo;
   return '<button class="maior-retorno" data-acao="treinar-disciplina" data-d="' + esc(l.d) + '"><span>Maior retorno agora: <b>' + esc(nome) + '</b>, ' + esc(motivo) + '.</span><span aria-hidden="true">›</span></button>';
 }
 function renderHoje() {

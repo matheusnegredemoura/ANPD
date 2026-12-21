@@ -1,4 +1,5 @@
-// Início rápido da aba Questões: minhas erradas, itens de prova inéditos e tema de hoje, num toque. Confere também o
+// Escolhas prontas da aba Questões (antes "Início rápido"): minhas erradas, itens de prova inéditos e tema de hoje, num
+// toque, em cartões com o que é e quantos itens. Confere também o
 // anúncio fixo do veredito para leitor de tela (#anuncio-sessao), que fica dentro do diálogo e não é recriado a cada
 // desenho da sessão.
 import { APP, abrirNavegador, placar, responder, sairDaSessao, vigiarErros } from './comum.mjs';
@@ -29,14 +30,17 @@ const p = await ctx.newPage();
 vigiarErros(p, erros);
 await p.goto(APP);
 await p.waitForSelector('.aba');
-const botao = (acao) => p.locator('.inicio-rapido [data-acao="' + acao + '"]');
-const irQuestoes = async () => { await p.click('[data-acao="ir"][data-vista="questoes"]'); await p.waitForSelector('.inicio-rapido'); };
+const botao = (acao) => p.locator('.escolhas [data-acao="' + acao + '"]');
+const titulo = async (acao) => ((await botao(acao).locator('.escolha-txt b').textContent()) || '').trim();
+const irQuestoes = async () => { await p.click('[data-acao="ir"][data-vista="questoes"]'); await p.waitForSelector('.escolhas'); };
 
 await passo('a faixa mostra as três sessões, com as contagens', async () => {
   await irQuestoes();
-  conferir('minhas erradas: 2', /Minhas erradas · 2$/.test((await botao('treinar-erradas').textContent()).trim()), await botao('treinar-erradas').textContent());
-  conferir('itens de prova inéditos disponíveis', !(await botao('treinar-reais').isDisabled()));
-  conferir('dia de questões do plano: tema de hoje', (await botao('treinar-tema').textContent()).trim() === 'Tema de hoje', await botao('treinar-tema').textContent());
+  const nErr = ((await botao('treinar-erradas').locator('.escolha-num').textContent()) || '').trim();
+  conferir('minhas erradas: 2', (await titulo('treinar-erradas')) === 'Minhas erradas' && nErr === '2', nErr);
+  conferir('itens de prova inéditos disponíveis', (await botao('treinar-reais').count()) === 1);
+  conferir('dia de questões do plano: tema de hoje', (await titulo('treinar-tema')) === 'Tema de hoje', await titulo('treinar-tema'));
+  conferir('o simulado da prova e a matéria que mais tira pontos também estão lá', (await botao('simulado-oficial-120').count()) === 1 && (await botao('treinar-disciplina').count()) === 1);
 });
 
 await passo('minhas erradas abre só os itens errados, e o veredito é anunciado uma vez', async () => {
@@ -59,7 +63,7 @@ await passo('sair guarda a sessão, e o botão vira Continuar', async () => {
   await sairDaSessao(p);
   await p.waitForSelector('#sessao', { state: 'hidden' });
   await irQuestoes();
-  conferir('Continuar na faixa', /^Continuar/.test((await botao('treinar-erradas').textContent()).trim()), await botao('treinar-erradas').textContent());
+  conferir('Continuar no cartão', /^Continuar/.test(await titulo('treinar-erradas')), await titulo('treinar-erradas'));
 });
 
 await passo('tema de hoje treina os blocos do dia', async () => {

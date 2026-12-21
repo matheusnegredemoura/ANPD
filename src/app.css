@@ -693,8 +693,6 @@ details.det-lista[open]>summary{margin-bottom:10px}
 /* Atividade de dia anterior em Para encaixar: no máximo duas linhas */
 /* Atalhos de teclado só fazem sentido com teclado */
 .grade-modos>.modo:last-child:nth-child(odd){grid-column:1 / -1}
-/* O botão de começar acompanha a lista de blocos, para não exigir rolar até o fim */
-.comecar-fixo{position:sticky;bottom:calc(var(--abas-h) + 12px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:var(--sombra)}
 /* Diversão com o estudo: resultado da sessão, linhas extras da resposta e botão de som */
 .cartao.ganhos{border-color:var(--gold);display:flex;flex-direction:column;gap:10px}
 .ganho-dom{display:flex;flex-direction:column;gap:5px}
@@ -973,14 +971,13 @@ body.kb-aberto :is(.abas,.cronometro,.comecar-fixo){display:none}
 /* Item depois da resposta: no celular, os dois lados seguem empilhados como antes */
 .item-esq,.item-dir{display:contents}
 
-/* Tela larga (monitor, ultrawide): abas numa coluna à esquerda, cartões em colunas, sessão com o item à esquerda e o
-   gabarito comentado à direita. A altura útil de uma ultrawide é curta, então a barra de baixo vira trilho lateral. */
+/* Tela larga (monitor, ultrawide): cartões em colunas, sessão com o item à esquerda e o gabarito comentado à direita.
+   A barra de abas continua a pílula flutuante do celular, centrada embaixo (preferência de 12/2026: antes virava um
+   trilho à esquerda); o fim da página guarda o espaço dela */
 @media (min-width:1200px){
-  :root{--trilho:96px;--abas-h:0px}
-  .app{max-width:none;margin:0;padding-left:calc(var(--trilho) + 32px);padding-right:32px;padding-bottom:32px}
+  :root{--trilho:0px}
+  .app{max-width:none;margin:0;padding-left:32px;padding-right:32px;padding-bottom:calc(var(--abas-h) + 28px + env(safe-area-inset-bottom,0px))}
   .topo{margin-inline:-32px;padding-inline:32px}
-  .abas{top:0;bottom:0;right:auto;width:var(--trilho);flex-direction:column;justify-content:center;gap:6px;border-top:0;border-right:1px solid var(--line);padding:16px 8px}
-  .abas>.aba{flex:0 0 auto;max-width:none;width:100%;padding:12px 4px;font-size:.78rem}
   /* Colunas montadas pelo app (alvenaria, em 13-backup.js): o bloco fica na coluna em que entrou, e um bloco longo
      não deixa vazio embaixo dos curtos */
   .vista>*{min-width:0;margin:0 0 18px}
@@ -1133,12 +1130,6 @@ h1,h2,h3{letter-spacing:-.015em}
 .estrategia-box ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;line-height:1.5}
 .estrategia-box .previa{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);background:var(--gold-bg);border-radius:var(--r-pill);padding:3px 10px}
 
-/* Monitor largo: o trilho lateral do layout acima, agora em vidro */
-@media (min-width:1200px){
-  .abas{left:0;right:auto;top:0;bottom:0;transform:none;width:var(--trilho);max-width:none;border-radius:0;border:0;border-right:1px solid var(--line);box-shadow:none;flex-direction:column;justify-content:center;gap:6px;padding:16px 8px}
-  .abas>.aba{flex-direction:column;gap:3px;width:100%;padding:12px 4px;font-size:12px;border-radius:var(--r-md);min-width:0}
-  .topo{margin-inline:-32px;padding-inline:32px}
-}
 
 /* Mentor (12/2026): dose da manhã no destaque, carta, padrão detectado, "Mais do dia" e aviso de cansaço na sessão */
 .dose{grid-column:1 / -1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22)}
@@ -1292,3 +1283,54 @@ details.cartao.carta ul{margin-top:8px}
 .fim-etapa .btn.seguir{flex:1 1 260px;min-height:50px;font-size:1rem;justify-content:center;text-align:center}
 .dia-completo-nota{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--surface-2);line-height:1.45}
 .fila-leitura .btn.primario{margin-left:auto}
+
+/* ================= Questões (12/2026): escolhas prontas, Personalizar e blocos por disciplina ================= */
+.escolhas{display:grid;grid-template-columns:1fr;gap:10px;margin-block:4px 8px}
+@media (min-width:620px){.escolhas{grid-template-columns:1fr 1fr}.escolhas .escolha-par{grid-column:1 / -1}}
+.escolha-par{display:flex;flex-direction:column;gap:2px}
+.escolha{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:14px 16px;border-radius:var(--r-lg,18px);border:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;box-shadow:var(--sombra);font:inherit;transition:transform .15s ease,border-color .15s ease}
+.escolha:hover{border-color:var(--line-strong)}
+.escolha:active{transform:scale(.99)}
+.escolha-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.escolha-txt b{font-size:1rem;font-weight:650;letter-spacing:-.01em;line-height:1.3}
+.escolha-txt span{font-size:.86rem;color:var(--ink-2);line-height:1.4}
+.escolha-num{font-size:1.15rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;flex-shrink:0}
+.escolha-seta{font-size:1.4rem;color:var(--ink-2);flex-shrink:0;line-height:1}
+.escolha.continuar{border-color:var(--accent)}
+.escolha.continuar .escolha-txt b{color:var(--accent)}
+.escolha-descartar{align-self:flex-end;min-height:32px;padding:4px 8px}
+.secao.personalizar{border:1px solid var(--line);border-radius:var(--r-lg,18px);background:var(--surface);padding:4px 16px;box-shadow:var(--sombra)}
+.secao.personalizar.aberto{padding-bottom:16px}
+.pers-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:10px 0;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.pers-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pers-txt b{font-size:1.02rem}
+.pers-cab .chevron{font-size:1.1rem;color:var(--ink-2)}
+.secao.personalizar .campo{margin-top:14px}
+.secao.personalizar .cartao{margin-top:12px;box-shadow:none}
+.blocos-q .secao-cab{margin-bottom:6px}
+.blocos-q .chips{margin-bottom:10px}
+details.grupo-q{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-top:8px;padding:0 12px}
+details.grupo-q>summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;cursor:pointer;list-style:none}
+details.grupo-q>summary::-webkit-details-marker{display:none}
+details.grupo-q>summary::after{content:"⌄";color:var(--ink-2);font-size:1rem;margin-left:2px}
+details.grupo-q[open]>summary::after{content:"⌃"}
+details.grupo-q .g-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+details.grupo-q .g-txt b{font-size:.95rem;line-height:1.3}
+details.grupo-q .g-dom{width:64px;flex-shrink:0;display:flex;flex-direction:column;gap:3px;align-items:flex-end}
+details.grupo-q .g-dom span{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+details.grupo-q .g-lista{display:flex;flex-direction:column;gap:8px;padding-bottom:12px}
+/* Começar: fixo acima da barra de abas, só com o Personalizar aberto; o espaço no fim impede que cubra algo */
+.comecar-fixo{position:fixed;left:50%;transform:translateX(-50%);width:min(728px,calc(100vw - 32px));bottom:calc(var(--abas-h) + 10px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:var(--sombra-dock,var(--sombra));min-height:52px}
+.espaco-comecar{height:76px}
+.cartao.reais.compacto{gap:8px}
+.cartao.reais.compacto .linha-btns{align-items:center}
+@media (prefers-reduced-motion:reduce){.escolha{transition:none}.escolha:active{transform:none}}
+.btn.largo.comecar-fixo{width:min(728px,calc(100vw - 32px))}
+/* Dentro do grupo, os blocos são linhas de uma lista (sem caixa dentro de caixa) */
+details.grupo-q{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:0;margin-top:0}
+details.grupo-q:last-child{border-bottom:1px solid var(--line)}
+details.grupo-q .g-lista{gap:0;padding-bottom:6px}
+details.grupo-q .bloco-op{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:12px 0 12px 2px;min-height:56px}
+details.grupo-q .bloco-op .dom span{font-family:var(--f-corpo);font-variant-numeric:tabular-nums}
+.cartao.reais.compacto{border:1px solid var(--line);border-style:solid;background:var(--surface)}
+.cartao.reais.compacto h2{color:var(--ink)}

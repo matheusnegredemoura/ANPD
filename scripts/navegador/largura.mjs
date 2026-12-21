@@ -1,4 +1,4 @@
-// Tela larga (ultrawide 2560×1080): abas num trilho à esquerda, cartões em colunas, sem rolagem lateral; na sessão, o
+// Tela larga (ultrawide 2560×1080): abas na mesma pílula flutuante do celular, centrada embaixo, cartões em colunas, sem rolagem lateral; na sessão, o
 // item fica à esquerda e o gabarito comentado à direita; na lei seca, o texto à esquerda e o português claro ao lado.
 import { APP, abrirNavegador, placar, responder, vigiarErros, abrirRoteiro } from './comum.mjs';
 
@@ -15,9 +15,10 @@ await p.waitForSelector('#vista-hoje .cartao.hero');
 const caixa = (sel) => p.locator(sel).first().boundingBox();
 const semRolagem = () => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
-await passo('Hoje: trilho lateral e cartões em colunas', async () => {
+await passo('Hoje: pílula de abas embaixo e cartões em colunas', async () => {
   const abas = await caixa('#abas');
-  conferir('abas em trilho vertical à esquerda', abas.x === 0 && abas.height > 900 && abas.width < 140, JSON.stringify(abas));
+  // A pílula do celular também no monitor (preferência de 12/2026): centrada, embaixo, com a largura do conteúdo
+  conferir('abas numa pílula centrada embaixo, sem esticar', Math.abs(abas.x + abas.width / 2 - 1280) <= 2 && abas.y + abas.height > 1000 && abas.height < 100 && abas.width < 700, JSON.stringify(abas));
   const xs = new Set();
   for (const el of await p.locator('#vista-hoje .coluna > .cartao').all()) { const b = await el.boundingBox(); if (b) xs.add(Math.round(b.x)); }
   conferir('pelo menos 3 colunas de cartões', xs.size >= 3, [...xs].join(', '));

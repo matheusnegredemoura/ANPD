@@ -91,6 +91,9 @@ await passo('item com fonte não anexada mostra o aviso', async () => {
   await p.click('.aba[data-vista="questoes"]');
   await p.click('[data-acao="set-modo"][data-modo="treino"]');
   await p.click('[data-acao="preset"][data-preset="nada"]');
+  // Os blocos ficam em grupos por disciplina, recolhidos: abre o grupo do bloco antes de marcar
+  const grupo = p.locator('details.grupo-q:has(input[data-bloco="lei-9784"])');
+  if (!(await grupo.evaluate((d) => d.open))) await grupo.locator('summary').click();
   await p.check('input[data-acao="toggle-bloco"][data-bloco="lei-9784"]');
   await p.click('[data-acao="comecar"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
