@@ -236,12 +236,14 @@ function roteiroHoje() {
   // Discursiva: no dia que o plano marca (e nos dias longos, um esboço ou o espelho)
   const discOk = (dd ? discFeita(dd) : false) || (d.t && (d.t.d || 0) >= 300) || discSalvaHoje();
   const tDisc = dd ? temaDisc(dd) : TEMAS_DISC[0], atrDisc = dd ? pendencias().filter((x) => x.disc).length : 0;
+  // No dia do plano, o texto inteiro no tempo sugerido do tema (redação e situação-problema do edital: 40 a 45 min)
+  const minDisc = (tDisc && Number(tDisc.minutos)) || 40;
   if (dd || longo) passos.push({
-    titulo: dd ? 'Discursiva do dia (~10 min)' : 'Discursiva ou espelho (~10 min)',
+    titulo: dd ? 'Discursiva do dia (~' + minDisc + ' min)' : 'Discursiva ou espelho (~10 min)',
     feito: discOk,
-    go: { acao: 'disc-dia', dados: { t: (tDisc && tDisc.id) || 'sancoes' } }, min: 10,
+    go: { acao: 'disc-dia', dados: { t: (tDisc && tDisc.id) || 'sancoes' } }, min: dd ? minDisc : 10,
     texto: dd
-      ? 'Tema do dia: ' + (tDisc ? tDisc.titulo : 'Tema do edital') + '. Esboce os quesitos ou analise o espelho Cebraspe.' + (atrDisc ? ' Há ' + pl(atrDisc, 'discursiva atrasada', 'discursivas atrasadas') + ': cada uma salva dá baixa primeiro na de hoje e depois na mais antiga.' : '')
+      ? 'Tema do dia: ' + (tDisc ? tDisc.titulo : 'Tema do edital') + '. Escreva o texto inteiro, como na prova' + (tDisc && tDisc.linhas ? ' (até ' + tDisc.linhas + ' linhas)' : '') + ', e corrija pelos quesitos: a discursiva vale 3 vezes na nota final.' + (atrDisc ? ' Há ' + pl(atrDisc, 'discursiva atrasada', 'discursivas atrasadas') + ': cada uma salva dá baixa primeiro na de hoje e depois na mais antiga.' : '')
       : 'Pratique a estruturação de tópicos e o padrão de resposta Cebraspe de um tema da ANPD.',
     botoes: '<button class="btn pequeno' + (intFeita && !discOk ? ' primario' : '') + '" data-acao="disc-dia" data-t="' + esc((tDisc && tDisc.id) || 'sancoes') + '">Escrever / Ver espelho</button>'
   });

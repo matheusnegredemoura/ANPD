@@ -1,6 +1,596 @@
 {
- "fonte": "Formato do edital da Anatel 2024 (Cebraspe): questão longa de até 30 linhas valendo 20 pontos e questão curta de até 15 linhas valendo 10 pontos. Nota de cada questão = conteúdo − desconto de português (4 × erros ÷ linhas na longa; 2 × erros ÷ linhas na curta). Os quesitos abaixo seguem o estilo dos padrões de resposta do Cebraspe, com conceitos crescentes; os elementos esperados citam o dispositivo que os sustenta.",
+ "fonte": "Formato do edital nº 1 – ANPD, de 18/12/2026 (item 9): a prova discursiva (P3) tem uma redação de até 20 linhas sobre os conhecimentos básicos e uma questão de até 20 linhas com situação-problema dos conhecimentos específicos do cargo, cada uma valendo 20 pontos. Nota de cada uma = conteúdo − 4 × erros ÷ linhas (9.7.4 e 9.7.5); elimina quem somar menos de 20 dos 40 pontos (9.7.7), e a discursiva vale 3 vezes na nota final (10.1). Os temas abaixo seguem esse formato; os de outros formatos (Anatel 2024 e outras provas do Cebraspe, de 15 a 50 linhas) ficam no fim como treino extra. Os quesitos seguem o estilo dos padrões de resposta do Cebraspe, com conceitos crescentes, e os elementos esperados citam o dispositivo que os sustenta.",
  "temas": [
+  {
+   "id": "red-agencias",
+   "parte": "redacao",
+   "titulo": "Redação: autonomia das agências reguladoras e controle social",
+   "linhas": 20,
+   "pontos": 20,
+   "fatorErro": 4,
+   "minutos": 40,
+   "comando": "As agências reguladoras federais têm regime jurídico próprio, definido pela Lei nº 13.848/2019, que combina autonomia e mecanismos de controle. Redija um texto dissertativo sobre esse tema, abordando os seguintes aspectos:",
+   "aspectos": [
+    "elementos que caracterizam a natureza especial das agências reguladoras;",
+    "instrumentos de participação social na produção de normas;",
+    "mecanismos de controle e de prestação de contas."
+   ],
+   "quesitos": [
+    {
+     "titulo": "Natureza especial",
+     "max": 3,
+     "esperado": [
+      "Ausência de tutela ou de subordinação hierárquica, autonomia funcional, decisória, administrativa e financeira e investidura a termo dos dirigentes, com estabilidade durante os mandatos (Lei 13.848/2019, art. 3º).",
+      "Dever de adequação entre meios e fins, vedadas obrigações, restrições e sanções além do necessário ao interesse público (art. 4º)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Mencionou autonomia de forma genérica.",
+      "Citou ao menos três elementos da natureza especial.",
+      "Citou os elementos e explicou por que a autonomia protege a decisão técnica de pressões de curto prazo."
+     ]
+    },
+    {
+     "titulo": "Participação social",
+     "max": 3,
+     "esperado": [
+      "Minutas e propostas de alteração de atos normativos de interesse geral passam por consulta pública antes da decisão do colegiado (art. 9º).",
+      "A AIR precede a edição e a alteração desses atos e informa a decisão (art. 6º); a agência pode ainda fazer audiência pública e outros meios de participação."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou a consulta pública sem dizer quando é exigida.",
+      "Explicou a consulta pública prévia aos atos de interesse geral.",
+      "Explicou a consulta pública e a ligou à AIR como instrumento de decisão informada."
+     ]
+    },
+    {
+     "titulo": "Controle e prestação de contas",
+     "max": 3,
+     "esperado": [
+      "Controle externo pelo Congresso Nacional, com auxílio do TCU (art. 14).",
+      "Ouvidor sem subordinação hierárquica e sem acumular funções, que zela pela qualidade e pela tempestividade dos serviços (art. 22)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou um controle sem o identificar.",
+      "Citou o controle externo e a ouvidoria.",
+      "Citou o controle externo e a ouvidoria e mostrou que autonomia não significa ausência de controle."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "red-etica",
+   "parte": "redacao",
+   "titulo": "Redação: ética pública e conflito de interesses",
+   "linhas": 20,
+   "pontos": 20,
+   "fatorErro": 4,
+   "minutos": 40,
+   "comando": "A confiança da sociedade na administração depende da conduta ética de seus agentes. Redija um texto dissertativo sobre ética no serviço público federal, abordando os seguintes aspectos:",
+   "aspectos": [
+    "deveres e vedações do Código de Ética do servidor federal e a atuação das comissões de ética;",
+    "situações de conflito de interesses durante e depois do exercício do cargo;",
+    "consequências jurídicas do conflito de interesses."
+   ],
+   "quesitos": [
+    {
+     "titulo": "Código de Ética e comissões",
+     "max": 3,
+     "esperado": [
+      "Deveres como agir com probidade, comunicar aos superiores ato contrário ao interesse público e abster-se de usar a função com finalidade estranha ao interesse público (Decreto 1.171/1994, inciso XIV); vedações como usar o cargo para obter favorecimento e usar informação privilegiada (inciso XV).",
+      "A Comissão de Ética orienta e aconselha e aplica a pena de censura, com parecer fundamentado (incisos XVI e XXII)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou deveres ou vedações de forma genérica.",
+      "Citou deveres e vedações e a censura.",
+      "Citou deveres, vedações e a censura e distinguiu a esfera ética da disciplinar."
+     ]
+    },
+    {
+     "titulo": "Conflito de interesses",
+     "max": 3,
+     "esperado": [
+      "Conflito é o confronto entre interesses públicos e privados que possa comprometer o interesse coletivo ou influenciar indevidamente a função, e independe de dano ao erário ou de vantagem recebida (Lei 12.813/2013, arts. 3º, I, e 4º, § 2º).",
+      "Durante o cargo: usar informação privilegiada, prestar serviço a empresa regulada pelo ente, receber presente fora dos limites (art. 5º); depois: a qualquer tempo, usar informação privilegiada, e, por seis meses, prestar serviço a quem se relacionou com o cargo, salvo autorização (art. 6º)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Definiu conflito de modo impreciso.",
+      "Definiu conflito e citou situações durante o cargo.",
+      "Definiu conflito e citou situações durante e depois do cargo, com a quarentena de seis meses."
+     ]
+    },
+    {
+     "titulo": "Consequências",
+     "max": 3,
+     "esperado": [
+      "Improbidade que atenta contra princípios (Lei 8.429/1992, art. 11), quando não configuradas as dos arts. 9º e 10, e pena de demissão, sem prejuízo de outras sanções (Lei 12.813, art. 12).",
+      "Fiscalização pela Comissão de Ética Pública ou pela CGU, conforme o agente (art. 8º)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou sanção sem fundamento.",
+      "Citou improbidade ou demissão com fundamento.",
+      "Citou improbidade, demissão e quem fiscaliza, mostrando a independência das esferas."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "red-processo",
+   "parte": "redacao",
+   "titulo": "Redação: processo administrativo, motivação e autotutela",
+   "linhas": 20,
+   "pontos": 20,
+   "fatorErro": 4,
+   "minutos": 40,
+   "comando": "A Lei nº 9.784/1999 disciplina o processo administrativo federal e protege o administrado e o interesse público. Redija um texto dissertativo sobre esse tema, abordando os seguintes aspectos:",
+   "aspectos": [
+    "princípios e critérios que orientam o processo administrativo;",
+    "dever de motivação dos atos administrativos;",
+    "anulação e revogação dos atos e o limite temporal da autotutela."
+   ],
+   "quesitos": [
+    {
+     "titulo": "Princípios e critérios",
+     "max": 3,
+     "esperado": [
+      "Legalidade, finalidade, motivação, razoabilidade, proporcionalidade, moralidade, ampla defesa, contraditório, segurança jurídica, interesse público e eficiência (Lei 9.784/1999, art. 2º).",
+      "Critérios como atuação conforme a lei e o Direito, objetividade no atendimento do interesse público e adequação entre meios e fins (art. 2º, parágrafo único)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou princípios sem os relacionar ao processo.",
+      "Citou ao menos quatro princípios corretamente.",
+      "Citou os princípios e explicou ao menos um critério com exemplo."
+     ]
+    },
+    {
+     "titulo": "Motivação",
+     "max": 3,
+     "esperado": [
+      "Os atos devem ser motivados, com indicação dos fatos e dos fundamentos jurídicos, quando, por exemplo, neguem, limitem ou afetem direitos, imponham sanções ou decidam recursos (art. 50).",
+      "A motivação deve ser explícita, clara e congruente e pode consistir em concordância com pareceres anteriores, que então integram o ato (art. 50, § 1º)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Mencionou a motivação sem dizer quando é exigida.",
+      "Explicou quando a motivação é exigida.",
+      "Explicou quando é exigida e a motivação por remissão a pareceres."
+     ]
+    },
+    {
+     "titulo": "Autotutela",
+     "max": 3,
+     "esperado": [
+      "A Administração deve anular os atos ilegais e pode revogar os inconvenientes ou inoportunos, respeitados os direitos adquiridos (art. 53).",
+      "O direito de anular atos com efeitos favoráveis ao destinatário decai em cinco anos da prática, salvo comprovada má-fé (art. 54)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Confundiu anulação e revogação.",
+      "Distinguiu anulação e revogação.",
+      "Distinguiu as duas e explicou a decadência de cinco anos e a ressalva da má-fé."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "red-protecao-dados",
+   "parte": "redacao",
+   "titulo": "Redação: proteção de dados como direito fundamental",
+   "linhas": 20,
+   "pontos": 20,
+   "fatorErro": 4,
+   "minutos": 40,
+   "comando": "Desde a Emenda Constitucional nº 115/2022, a proteção dos dados pessoais é direito fundamental expresso. Redija um texto dissertativo sobre esse tema, abordando os seguintes aspectos:",
+   "aspectos": [
+    "fundamento constitucional e papel da LGPD;",
+    "princípios que orientam o tratamento de dados pessoais;",
+    "tratamento de dados pelo Poder Público e atuação da ANPD."
+   ],
+   "quesitos": [
+    {
+     "titulo": "Fundamento",
+     "max": 3,
+     "esperado": [
+      "É assegurado, nos termos da lei, o direito à proteção dos dados pessoais, inclusive nos meios digitais (CF, art. 5º, LXXIX), e compete à União legislar e fiscalizar a matéria (art. 21, XXVI, e art. 22, XXX).",
+      "A LGPD disciplina o tratamento por pessoa natural ou jurídica, de direito público ou privado, para proteger liberdade, privacidade e o livre desenvolvimento da personalidade (LGPD, art. 1º)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou a LGPD sem o fundamento constitucional.",
+      "Citou o direito fundamental e a LGPD.",
+      "Citou o direito fundamental, a competência da União e os objetivos da LGPD."
+     ]
+    },
+    {
+     "titulo": "Princípios",
+     "max": 3,
+     "esperado": [
+      "Boa-fé e princípios como finalidade, adequação, necessidade, transparência, segurança, prevenção, não discriminação e responsabilização e prestação de contas (LGPD, art. 6º).",
+      "O tratamento depende de base legal, como consentimento, cumprimento de obrigação legal ou execução de políticas públicas (art. 7º)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou princípios de forma genérica.",
+      "Citou ao menos quatro princípios corretamente.",
+      "Citou os princípios e os relacionou à exigência de base legal."
+     ]
+    },
+    {
+     "titulo": "Poder Público e ANPD",
+     "max": 3,
+     "esperado": [
+      "O Poder Público trata dados para atender sua finalidade pública, na persecução do interesse público e para executar competências legais, informando as hipóteses de tratamento e indicando encarregado (art. 23).",
+      "O uso compartilhado entre órgãos atende a finalidades específicas de políticas públicas e atribuição legal (art. 26), e a ANPD zela pela proteção de dados, edita regulamentos e fiscaliza e aplica sanções (art. 55-J)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou a ANPD sem dizer o que faz.",
+      "Explicou as condições do tratamento pelo Poder Público.",
+      "Explicou essas condições, o compartilhamento e as competências da ANPD."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "red-transparencia",
+   "parte": "redacao",
+   "titulo": "Redação: transparência pública e informação pessoal",
+   "linhas": 20,
+   "pontos": 20,
+   "fatorErro": 4,
+   "minutos": 40,
+   "comando": "A Lei de Acesso à Informação e a LGPD convivem na administração pública. Redija um texto dissertativo sobre esse tema, abordando os seguintes aspectos:",
+   "aspectos": [
+    "publicidade como regra e transparência ativa e passiva;",
+    "restrição de acesso às informações pessoais;",
+    "critérios para atender pedido de acesso que envolva dados pessoais."
+   ],
+   "quesitos": [
+    {
+     "titulo": "Publicidade",
+     "max": 3,
+     "esperado": [
+      "Publicidade como preceito geral e sigilo como exceção, divulgação de informações de interesse público independentemente de solicitação e controle social (LAI, art. 3º).",
+      "Qualquer interessado pode pedir informação, sem precisar dizer os motivos (LAI, art. 10, caput e § 3º)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou a publicidade sem a regra geral.",
+      "Explicou a publicidade como regra e a transparência ativa.",
+      "Explicou a regra, a transparência ativa e a passiva e a vedação de exigir motivos."
+     ]
+    },
+    {
+     "titulo": "Informação pessoal",
+     "max": 3,
+     "esperado": [
+      "Informações pessoais relativas à intimidade, vida privada, honra e imagem têm acesso restrito, independentemente de classificação, por até cem anos, a agentes autorizados e ao titular (LAI, art. 31, § 1º, I).",
+      "Terceiros acessam por previsão legal ou consentimento expresso, e a restrição não pode ser invocada para prejudicar apuração de irregularidades (art. 31, § 1º, II, e § 4º)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Mencionou a restrição sem prazo ou alcance.",
+      "Explicou a restrição e o prazo.",
+      "Explicou a restrição, o prazo e os limites da restrição."
+     ]
+    },
+    {
+     "titulo": "Conciliação",
+     "max": 3,
+     "esperado": [
+      "Dados sobre a atuação do Estado, como remuneração de agentes e contratos, tendem à divulgação; dados da intimidade, à proteção.",
+      "Sempre que possível, dar acesso à parte não sigilosa com ocultação da informação pessoal (LAI, art. 7º, § 2º), observando finalidade e necessidade (LGPD, art. 6º)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Apresentou critério vago.",
+      "Apresentou um critério coerente com as leis.",
+      "Apresentou critérios coerentes, com o acesso parcial por ocultação."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sp-riscos",
+   "parte": "situacao",
+   "titulo": "Situação-problema: gestão de riscos num serviço digital",
+   "linhas": 20,
+   "pontos": 20,
+   "fatorErro": 4,
+   "minutos": 45,
+   "comando": "Um órgão federal vai lançar, em três meses, um serviço digital que reúne dados de beneficiários de vários cadastros públicos. O dirigente pediu à equipe um plano de gestão de riscos antes do lançamento. Considerando essa situação hipotética, redija um texto dissertativo, abordando os seguintes aspectos:",
+   "aspectos": [
+    "etapas do processo de gestão de riscos a seguir no caso;",
+    "tipos de risco relevantes e respostas possíveis a cada um;",
+    "responsabilidades e controles proporcionais ao risco."
+   ],
+   "quesitos": [
+    {
+     "titulo": "Processo",
+     "max": 3,
+     "esperado": [
+      "Fixar objetivos, identificar eventos, avaliar riscos por probabilidade e impacto, responder, controlar, comunicar e monitorar (IN Conjunta MP/CGU 1/2016, art. 16).",
+      "A Lei 14.129/2021 exige sistema de gestão de riscos e de controle interno para identificar, avaliar, tratar, monitorar e analisar criticamente os riscos da prestação digital (art. 48)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou etapas soltas.",
+      "Descreveu as etapas na ordem.",
+      "Descreveu as etapas e as aplicou ao serviço do caso."
+     ]
+    },
+    {
+     "titulo": "Riscos e respostas",
+     "max": 3,
+     "esperado": [
+      "Tipologias: operacionais (falha de sistema, de pessoas), de imagem, legais (proteção de dados) e financeiros (IN 1/2016, art. 18); no caso, vazamento de dados e indisponibilidade do serviço.",
+      "Respostas: evitar, transferir, aceitar ou tratar, conforme o apetite a risco; distinguir risco inerente de residual (IN 1/2016, arts. 2º e 16, V)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou um risco sem resposta.",
+      "Citou riscos do caso e respostas.",
+      "Citou riscos do caso, respostas adequadas e a diferença entre risco inerente e residual."
+     ]
+    },
+    {
+     "titulo": "Responsabilidades e controles",
+     "max": 3,
+     "esperado": [
+      "O dirigente máximo responde pela estrutura de gestão de riscos, e cada risco tem um responsável formalmente identificado (IN 1/2016, arts. 19 e 20).",
+      "Controles proporcionais aos riscos, observada a relação custo-benefício, e proteção das liberdades civis e dos direitos fundamentais (Lei 14.129, art. 48, II e IV), inclusive medidas de segurança da LGPD (art. 46)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou controle genérico.",
+      "Indicou responsáveis e controles.",
+      "Indicou responsáveis e controles proporcionais, com a proteção dos dados dos beneficiários."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sp-air",
+   "parte": "situacao",
+   "titulo": "Situação-problema: AIR antes de uma norma da ANPD",
+   "linhas": 20,
+   "pontos": 20,
+   "fatorErro": 4,
+   "minutos": 45,
+   "comando": "A ANPD pretende editar resolução que obriga plataformas digitais a adotar novo mecanismo de verificação de idade. Um diretor sugere dispensar a análise de impacto regulatório para ganhar tempo. Considerando essa situação hipotética, redija um texto dissertativo, abordando os seguintes aspectos:",
+   "aspectos": [
+    "obrigatoriedade da AIR no caso e hipóteses em que a dispensa seria cabível;",
+    "conteúdo mínimo do relatório de AIR;",
+    "participação social e acompanhamento depois da edição."
+   ],
+   "quesitos": [
+    {
+     "titulo": "Obrigatoriedade e dispensa",
+     "max": 3,
+     "esperado": [
+      "A AIR é obrigatória para atos normativos de interesse geral dos agentes econômicos, consumidores ou usuários (Lei 13.848/2019, art. 6º; Decreto 10.411/2020, art. 3º), o que alcança a resolução do caso.",
+      "A dispensa exige decisão fundamentada em hipóteses como urgência, baixo impacto ou norma superior que não admita alternativas, com nota técnica (Decreto 10.411, art. 4º); ganhar tempo não basta."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Afirmou ou negou a obrigatoriedade sem fundamento.",
+      "Explicou a obrigatoriedade no caso.",
+      "Explicou a obrigatoriedade e por que a dispensa sugerida não se sustenta."
+     ]
+    },
+    {
+     "titulo": "Relatório",
+     "max": 3,
+     "esperado": [
+      "Problema regulatório, afetados, fundamentação legal, objetivos, alternativas, incluídas a não ação e soluções não normativas, impactos e custos, experiência internacional, comparação das alternativas e estratégia de implementação e monitoramento (Decreto 10.411, art. 6º).",
+      "Metodologias como custo-benefício, custo-efetividade, multicritério ou análise de risco (art. 7º)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou elementos soltos.",
+      "Citou ao menos quatro elementos do relatório.",
+      "Citou os elementos, a não ação como alternativa e uma metodologia aplicada ao caso."
+     ]
+    },
+    {
+     "titulo": "Participação e acompanhamento",
+     "max": 3,
+     "esperado": [
+      "Consulta pública da minuta antes da decisão do Conselho Diretor (Lei 13.848, art. 9º).",
+      "Avaliação de resultado regulatório depois da edição, para verificar se os objetivos foram alcançados (Decreto 10.411, art. 2º, III)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou participação de forma vaga.",
+      "Citou a consulta pública prévia.",
+      "Citou a consulta pública e a avaliação de resultado regulatório."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sp-avaliacao",
+   "parte": "situacao",
+   "titulo": "Situação-problema: avaliar uma política pública digital",
+   "linhas": 20,
+   "pontos": 20,
+   "fatorErro": 4,
+   "minutos": 45,
+   "comando": "Um ministério implantou, há dois anos, programa de inclusão digital em municípios pequenos e precisa demonstrar seus resultados ao órgão de controle. Os dados disponíveis são registros administrativos de atendimentos e uma pesquisa amostral com beneficiários. Considerando essa situação hipotética, redija um texto dissertativo, abordando os seguintes aspectos:",
+   "aspectos": [
+    "tipo de avaliação adequado ao momento do programa;",
+    "indicadores a construir e sua classificação;",
+    "cuidados metodológicos para atribuir os resultados ao programa."
+   ],
+   "quesitos": [
+    {
+     "titulo": "Tipo de avaliação",
+     "max": 3,
+     "esperado": [
+      "Programa em execução há dois anos admite avaliação ex post (de resultados e de impacto) ou in itinere (de processo); a avaliação ex ante é anterior à implantação.",
+      "A escolha depende da pergunta: se o programa funcionou como desenhado (processo) ou se mudou a situação dos beneficiários (impacto)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou um tipo sem justificar.",
+      "Indicou o tipo adequado ao momento.",
+      "Indicou o tipo e relacionou-o à pergunta de avaliação."
+     ]
+    },
+    {
+     "titulo": "Indicadores",
+     "max": 3,
+     "esperado": [
+      "Indicadores de insumo (recursos), processo (atividades), produto (atendimentos realizados), resultado (uso de serviços digitais pelos atendidos) e impacto (efeitos de longo prazo).",
+      "Bons indicadores são válidos, confiáveis, mensuráveis e comparáveis no tempo, com linha de base."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou indicadores sem classificar.",
+      "Classificou indicadores do caso.",
+      "Classificou indicadores do caso e apontou atributos de qualidade e a linha de base."
+     ]
+    },
+    {
+     "titulo": "Atribuição",
+     "max": 3,
+     "esperado": [
+      "Para atribuir efeitos ao programa é preciso um contrafactual: comparar com grupo de controle ou de comparação semelhante (por exemplo, municípios ainda não atendidos), não só o antes e depois.",
+      "Cuidados com viés de seleção, representatividade da amostra e qualidade dos registros administrativos; a gestão por evidências está entre as diretrizes da Lei 14.129/2021 (arts. 24, VII, e 47, III)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Mencionou comparação de forma vaga.",
+      "Explicou a necessidade de contrafactual.",
+      "Explicou o contrafactual e os vieses que ameaçam a conclusão."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sp-abertura-dados",
+   "parte": "situacao",
+   "titulo": "Situação-problema: pedido de abertura de base com dados pessoais",
+   "linhas": 20,
+   "pontos": 20,
+   "fatorErro": 4,
+   "minutos": 45,
+   "comando": "Um pesquisador pediu a uma agência federal a abertura da base de reclamações de usuários, que contém nome, CPF e relato dos consumidores. O setor responsável quer negar o pedido por inteiro, alegando que a base tem dados pessoais e inconsistências. Considerando essa situação hipotética, redija um texto dissertativo, abordando os seguintes aspectos:",
+   "aspectos": [
+    "regras da Lei do Governo Digital para o pedido de abertura;",
+    "limites impostos pela proteção de dados pessoais;",
+    "solução recomendada para o caso."
+   ],
+   "quesitos": [
+    {
+     "titulo": "Pedido de abertura",
+     "max": 3,
+     "esperado": [
+      "Qualquer interessado pode pedir a abertura, vedadas exigências sobre os motivos, com os procedimentos e prazos da LAI (Lei 14.129/2021, art. 30, caput, §§ 2º e 4º).",
+      "Inconsistências na base não impedem o atendimento (art. 32), e a negativa deve ser fundamentada, com recurso em dez dias (arts. 34 e 35)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou o direito de pedir de forma genérica.",
+      "Explicou as regras do pedido.",
+      "Explicou as regras e afastou a inconsistência como motivo de negativa."
+     ]
+    },
+    {
+     "titulo": "Proteção de dados",
+     "max": 3,
+     "esperado": [
+      "Publicidade das bases não pessoais como regra e respeito à privacidade dos dados pessoais e sensíveis (Lei 14.129, art. 29, § 1º, I e VIII).",
+      "Informações pessoais de intimidade e vida privada têm acesso restrito (LAI, art. 31), e o tratamento observa finalidade e necessidade (LGPD, art. 6º)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou a LGPD sem dizer o que limita.",
+      "Explicou o limite da informação pessoal.",
+      "Explicou o limite e a convivência com a publicidade como regra."
+     ]
+    },
+    {
+     "titulo": "Solução",
+     "max": 3,
+     "esperado": [
+      "Negar por inteiro é desproporcional: cabe abrir a base com anonimização prévia dos campos pessoais, como admite a disponibilização para pesquisa e avaliação de políticas (Lei 14.129, art. 36).",
+      "Se parte não puder ser aberta, dar acesso à parte restante por ocultação (LAI, art. 7º, § 2º) e fundamentar a negativa parcial."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Propôs solução sem fundamento.",
+      "Propôs a abertura com anonimização.",
+      "Propôs a abertura com anonimização e o acesso parcial fundamentado."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sp-plataforma",
+   "parte": "situacao",
+   "titulo": "Situação-problema: plataforma notificada por conteúdo íntimo",
+   "linhas": 20,
+   "pontos": 20,
+   "fatorErro": 4,
+   "minutos": 45,
+   "comando": "Uma mulher notificou, pelo canal oficial de uma rede social, a exibição não autorizada de vídeo íntimo seu, produzido com manipulação por inteligência artificial. Doze horas depois, o vídeo continuava disponível, e cópias reapareceram. Considerando essa situação hipotética, redija um texto dissertativo, abordando os seguintes aspectos:",
+   "aspectos": [
+    "deveres do provedor diante da notificação;",
+    "medidas contra a recirculação e responsabilidade do provedor;",
+    "atuação da ANPD no caso."
+   ],
+   "quesitos": [
+    {
+     "titulo": "Deveres diante da notificação",
+     "max": 3,
+     "esperado": [
+      "Conteúdo íntimo inclui o produzido ou manipulado por IA (Decreto 12.976/2026, art. 3º, I); após notificação da vítima, a indisponibilização deve ocorrer em até duas horas (art. 7º, § 1º), e o prazo de doze horas foi descumprido.",
+      "O provedor confirma o recebimento e comunica a decisão e o fundamento (art. 6º); o Marco Civil já previa responsabilidade subsidiária pela divulgação não autorizada de nudez após notificação (Lei 12.965/2014, art. 21)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou o dever de remover sem prazo.",
+      "Citou o prazo de duas horas e o descumprimento.",
+      "Citou o prazo, o conceito que inclui IA e o dever de comunicação."
+     ]
+    },
+    {
+     "titulo": "Recirculação e responsabilidade",
+     "max": 3,
+     "esperado": [
+      "O conteúdo deve ser indisponibilizado de toda a aplicação e marcado digitalmente para bloquear o reenvio (art. 7º, § 4º).",
+      "Falha sistêmica na indisponibilização gera responsabilidade (art. 4º), e o provedor deve guardar e encaminhar ao Poder Público as informações sobre autoria (art. 13)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Mencionou bloqueio de forma vaga.",
+      "Explicou a marcação para bloquear o reenvio.",
+      "Explicou a marcação, a falha sistêmica e a guarda de provas."
+     ]
+    },
+    {
+     "titulo": "ANPD",
+     "max": 3,
+     "esperado": [
+      "Compete à ANPD a regulação, a fiscalização e a apuração de infrações do Decreto 12.976 (art. 14), nos termos do art. 19-A do Decreto 8.771/2016.",
+      "A atuação segue o processo fiscalizatório e sancionador da autoridade, com acolhimento à vítima sem revitimização (art. 2º, II e IV)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou outro órgão como competente.",
+      "Indicou a competência da ANPD.",
+      "Indicou a competência da ANPD e os princípios de centralidade da vítima e não revitimização."
+     ]
+    }
+   ]
+  },
   {
    "id": "sancoes",
    "titulo": "Sanções da LGPD e dosimetria",

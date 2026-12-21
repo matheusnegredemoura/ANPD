@@ -1,6 +1,7 @@
 // Edital nº 1 – ANPD (cargo 3): o lembrete da inscrição em Hoje anda com as datas do Anexo I e some quando a pessoa
 // marca a inscrição e a taxa; o Raio-X mostra a estimativa de itens por disciplina com a faixa e, a um toque, como
-// chegamos a ela; o simulado da prova inteira não traz itens de blocos fora do conteúdo do cargo 3.
+// chegamos a ela; o simulado da prova inteira não traz itens de blocos fora do conteúdo do cargo 3; a discursiva
+// segue o formato do edital (redação e situação-problema de 20 linhas).
 import { readFileSync } from 'node:fs';
 import { abrirNavegador, placar, sairDaSessao } from './comum.mjs';
 import { abrirSemeado, banco } from './semente.mjs';
@@ -74,6 +75,29 @@ await passo('simulado da prova inteira sem blocos fora do edital', async () => {
   }
   conferir('nenhum bloco fora do edital', ![...blocos].some((b) => FORA.includes(b)), [...blocos].join(','));
   await sairDaSessao(p);
+  todos.push(...erros);
+  await ctx.close();
+});
+
+await passo('discursiva no formato do edital: redação e situação-problema de 20 linhas', async () => {
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 9 });
+  await p.click('.aba[data-vista="mais"]');
+  await p.click('[data-acao="mais"][data-sub="menu"]').catch(() => {});
+  await p.click('.menu-mais [data-sub="discursiva"]');
+  await p.waitForTimeout(200);
+  if (await p.locator('[data-acao="disc-voltar"]').count()) await p.click('[data-acao="disc-voltar"]');
+  const grupos = await p.$$eval('#vista-mais .grupo-disc', (gs) => gs.map((g) => ({ t: g.querySelector('.rotulo-secao').textContent, selos: [...g.querySelectorAll('.selo')].map((s) => s.textContent) })));
+  conferir('a redação vem primeiro, depois a situação-problema, depois os outros formatos', grupos.length === 3 && /Redação/.test(grupos[0].t) && /Situação-problema/.test(grupos[1].t) && /Outros formatos/.test(grupos[2].t), grupos.map((g) => g.t).join(' | '));
+  conferir('as duas partes do edital só têm temas de 20 linhas e 20 pontos', grupos.slice(0, 2).every((g) => g.selos.length >= 5 && g.selos.every((s) => s === '20 linhas · 20 pts')), JSON.stringify(grupos.slice(0, 2).map((g) => g.selos)));
+  const cartaoPlano = await texto(p, '#vista-mais .cartao:has(h2:text-is("Discursiva no plano"))');
+  conferir('o cartão do plano explica as duas partes', /redação sobre os conhecimentos básicos/.test(cartaoPlano) && /situação-problema do cargo 3/.test(cartaoPlano), cartaoPlano.slice(0, 200));
+  await p.locator('#vista-mais .grupo-disc').nth(1).locator('[data-acao="disc-abrir"]').first().click();
+  const tema = await texto(p, '#vista-mais .cartao:has(.rotulo)');
+  conferir('o tema abre com o limite e a nota do edital', /até 20 linhas · 20 pontos/.test(tema) && /Situação hipotética|situação hipotética/.test(tema), tema.slice(0, 200));
+  // As discursivas do plano refeito são todas desses temas
+  const temasEdital = new Set(JSON.parse(readFileSync(new URL('../../dados/discursivas.json', import.meta.url), 'utf8')).temas.filter((t) => t.parte).map((t) => t.id));
+  const dias = plano.fases.flatMap((f) => f.semanas.flatMap((s) => s.dias)).filter((d) => d.disc && d.data >= plano.replanejado);
+  conferir('as discursivas do plano refeito são da redação ou da situação-problema', dias.length > 40 && dias.every((d) => temasEdital.has(d.disc)), String(dias.length));
   todos.push(...erros);
   await ctx.close();
 });

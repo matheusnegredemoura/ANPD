@@ -43,7 +43,7 @@ function cartaoDiscPlano() {
   // as adiantadas já têm baixa e não contam como próximas
   const restam = DIAS_DISC.filter((d) => d.data > h && !discFeita(d) && !disp[d.data]).length;
   return '<div class="cartao"><div class="secao-cab"><h2>Discursiva no plano</h2><span class="mono pequeno mudo">' + feitas + ' de ' + devidas.length + '</span></div>' +
-    '<p>Uma por semana; duas por semana nas seis últimas antes da prova. ' + (devidas.length ? (feitas >= devidas.length ? 'Você está em dia.' : pl(devidas.length - feitas, 'discursiva atrasada', 'discursivas atrasadas') + ': cada correção salva dá baixa numa delas, da mais antiga para a mais nova.') : '') + '</p>' +
+    '<p>A prova tem duas partes de 20 linhas, e o plano alterna as duas: a redação sobre os conhecimentos básicos e a situação-problema do cargo 3. Duas por semana na primeira volta; quatro por semana da segunda volta até a prova. ' + (devidas.length ? (feitas >= devidas.length ? 'Você está em dia.' : pl(devidas.length - feitas, 'discursiva atrasada', 'discursivas atrasadas') + ': cada correção salva dá baixa numa delas, da mais antiga para a mais nova.') : '') + '</p>' +
     (prox ? '<p class="pequeno">Próxima: <b>' + esc(fmtData(prox.data, { weekday: 'short', day: '2-digit', month: '2-digit' })) + '</b>, ' + esc((temaDisc(prox) || { titulo: prox.disc }).titulo) + '. Depois dela, mais ' + Math.max(0, restam - (prox.data > h ? 1 : 0)) + ' até a prova.</p><div class="linha-btns">' + botaoDiscDia(prox, true) + '</div>' : '') + '</div>';
 }
 function renderDiscursiva() {
@@ -51,13 +51,26 @@ function renderDiscursiva() {
   if (!t) {
     UI.discTema = null;
     return '<div class="prosa"><h2>Treino de discursiva</h2><p>' + esc((D.discursivas || {}).fonte || '') + '</p><p>Escreva como na prova: sem consulta, no tempo sugerido e dentro do limite de linhas. Depois corrija pelos quesitos com honestidade. O conceito máximo exige explicar, não só citar.</p></div>' + cartaoDiscPlano() +
-      TEMAS_DISC.map((x) => {
+      grupoDisc('redacao', 'Redação · conhecimentos básicos', 'A primeira parte da P3: 20 linhas, 20 pontos (edital, 9.1, a).') +
+      grupoDisc('situacao', 'Situação-problema · cargo 3', 'A segunda parte: 20 linhas, 20 pontos, sobre os conhecimentos específicos (9.1, b).') +
+      grupoDisc('', 'Outros formatos · treino extra', 'Temas de 15 a 50 linhas, da Anatel 2024 e de outras provas do Cebraspe. Servem para treinar conteúdo; na prova, cada parte tem até 20 linhas.');
+  }
+  return renderTemaDisc(t);
+}
+// Lista dos temas de uma parte da prova discursiva, com título e nota de rodapé
+function grupoDisc(parte, titulo, nota) {
+  const lista = TEMAS_DISC.filter((x) => (x.parte || '') === parte);
+  if (!lista.length) return '';
+  return '<section class="grupo-disc" aria-label="' + esc(titulo) + '"><p class="rotulo-secao">' + esc(titulo) + '</p><p class="pequeno mudo">' + esc(nota) + '</p>' +
+      lista.map((x) => {
         const tent = estadoDisc(x.id).tentativas, ult = tent[0];
         return '<div class="cartao"><div class="secao-cab"><h2>' + esc(x.titulo) + '</h2><span class="selo mono">' + x.linhas + ' linhas · ' + x.pontos + ' pts</span></div>' +
           '<p class="pequeno mudo">Tempo sugerido: ' + x.minutos + ' min · ' + (ult ? 'última nota ' + (Number(ult.nq) || 0).toFixed(2).replace('.', ',') + ' de ' + x.pontos + ' em ' + esc(fmtData(ult.d, { day: '2-digit', month: '2-digit' })) + ' · ' + pl(tent.length, 'tentativa', 'tentativas') : 'ainda não feito') + '</p>' +
           '<div class="linha-btns"><button class="btn primario" data-acao="disc-abrir" data-t="' + esc(x.id) + '">' + (estadoDisc(x.id).rascunho ? 'Continuar' : 'Escrever') + '</button></div></div>';
-      }).join('');
-  }
+      }).join('') + '</section>';
+}
+// Um tema: comando, folha de resposta e, depois de escrever, a correção pelos quesitos
+function renderTemaDisc(t) {
   const st = estadoDisc(t.id), corrigindo = UI.discFase === 'correcao';
   let html = '<button class="btn pequeno voltar" data-acao="disc-voltar">← Temas</button>' +
     '<div class="cartao"><span class="rotulo">Discursiva · até ' + t.linhas + ' linhas · ' + t.pontos + ' pontos · tempo sugerido ' + t.minutos + ' min</span><h2>' + esc(t.titulo) + '</h2>' +
