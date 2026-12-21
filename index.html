@@ -213,15 +213,16 @@ p{margin:0}
 .heroi .dia{font-family:var(--f-titulo);font-size:1.5rem;font-weight:600}
 .heroi .data{font-family:var(--f-mono);color:var(--ink-2);font-size:.85rem}
 .heroi .atividade{grid-column:1 / -1;font-size:1.02rem;line-height:1.5}
-.anel{width:86px;height:86px;position:relative;flex-shrink:0}
+.anel{font-size:16px;width:5.375em;height:5.375em;position:relative;flex-shrink:0}
 .anel svg{width:100%;height:100%;transform:rotate(-90deg)}
 .anel circle{fill:none;stroke-width:8}
 .anel .trilho{stroke:var(--surface-2)}
 .anel .valor{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .6s ease}
 .anel .valor.cheio{stroke:var(--gold)}
-.anel .meio{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.05}
-.anel .meio b{font-family:var(--f-mono);font-size:1.15rem}
-.anel .meio span{font-size:12px;color:var(--ink-2)}
+.anel .meio{position:absolute;inset:.75em;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.anel .meio b{font-family:var(--f-mono);font-size:1.375em;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.anel.longo .meio b{font-size:1.05em}
+.anel .meio span{font-size:.6875em;line-height:1.15;margin-top:.15em;color:var(--ink-2);white-space:nowrap}
 .nota-aguardando{font-size:.86rem;color:var(--gold);background:var(--gold-bg);padding:8px 10px;border-radius:8px}
 
 .barra{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden}
@@ -274,8 +275,10 @@ p{margin:0}
 .tira i.E{background:var(--errado)}
 .tira i.B{background:var(--ink-3)}
 .tira i.R{background:var(--accent)}
-/* Depois das cores de estado: o item atual fica mais alto e contornado, mesmo já respondido */
-.tira i.atual{height:12px;border-radius:3px;box-shadow:0 0 0 2px var(--accent)}
+/* Depois das cores de estado: o item atual fica só mais alto, sem moldura (moldura grossa parecia botão); ainda sem
+   resposta, ganha a cor de destaque */
+.tira i.atual{height:10px;border-radius:5px}
+.tira i.atual:not(.C):not(.E):not(.B):not(.R){background:var(--accent)}
 .tira button{appearance:none;border:0;padding:8px 0;background:none;cursor:pointer}
 
 .item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px}
@@ -1093,6 +1096,9 @@ h1,h2,h3{letter-spacing:-.015em}
 .cartao.hero :is(.data,.mudo,.rotulo,p.pequeno,span.pequeno){color:rgba(255,255,255,.9)}
 .cartao.hero .anel .meio span{color:rgba(255,255,255,.9)}
 .cartao.hero .data{font-family:var(--f-corpo);font-weight:500}
+/* A data e a meta do dia: sem separador que possa abrir a linha de baixo; a meta é uma pílula que desce inteira */
+.heroi .data{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.meta-chip{display:inline-block;white-space:nowrap;font-size:.8em;font-weight:600;padding:1px 8px;border-radius:var(--r-pill);background:rgba(255,255,255,.16);color:#FFFFFF}
 .cartao.hero .rotulo{font-family:var(--f-corpo);font-weight:700}
 .cartao.hero .anel .trilho{stroke:rgba(255,255,255,.2)}
 .cartao.hero .anel .valor{stroke:#FFFFFF}
@@ -1284,12 +1290,10 @@ h1,h2,h3{letter-spacing:-.015em}
 .roteiro-folha{display:flex;flex-direction:column;gap:12px}
 
 /* ================= Fluxo guiado (12/2026): um botão, a fila do dia e o "Seguir" ================= */
-/* Anel: "meta batida" em duas linhas curtas, dentro do círculo com folga */
-.anel .meio span.batida{display:block;font-size:10.5px;line-height:1.12;letter-spacing:.01em}
-.anel .meio span.batida span{display:block;font-size:inherit;color:inherit}
 /* Destaque: o que vem agora (kicker, como o "Agora no seu roteiro" do painel irmão), o botão e o quê + tempo */
 .dose.agora .rotulo{color:rgba(255,255,255,.82);font-family:var(--f-corpo);font-weight:700;letter-spacing:.06em}
-.dose.agora .agora-o-que{font-size:1rem;color:#FFFFFF}
+.dose.agora .agora-o-que{font-size:1.06rem;color:#FFFFFF;margin-top:-2px}
+.dose.agora .dose-btn{margin-top:4px}
 .dose.agora .agora-o-que b{font-weight:700}
 .dose.agora .agora-sub{font-size:.86rem;opacity:.9;margin-top:-4px}
 .cartao.hero .linkish.ver-roteiro{color:#FFFFFF;opacity:.92;font-size:.92rem;text-underline-offset:3px}
@@ -1533,6 +1537,34 @@ details.doc>.doc-corpo{padding-bottom:14px;display:flex;flex-direction:column;ga
 .passo-sub{display:block;font-size:.9rem;color:var(--ink-2);margin-top:2px;line-height:1.35}
 .grupo-disc{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .grupo-disc>.pequeno{margin:-4px 2px 0}
+
+/* ===== iPhone (12/2026): leitura do enunciado, cabeçalho da sessão e lei seca com dois sinais ===== */
+/* Enunciado: justificado sempre, mas sem rios. Tamanho de leitura no celular, entrelinha 1,5 e quebra "pretty" (onde houver),
+   com hifenização só em palavras de 6+ letras para não cortar quase toda linha */
+:is(.enunciado,.texto-lei p,.texto-aula p,.explica){text-wrap:pretty;hyphenate-limit-chars:6 3 3;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3}
+@media (max-width:599px){
+  .enunciado{font-size:1.0625rem;line-height:1.5;word-spacing:-.02em}
+  .sessao .item{padding:16px}
+  /* Título da sessão numa linha só, com reticências; o completo fica no title */
+  .sessao-topo .tit b{display:block;white-space:nowrap;text-overflow:ellipsis;-webkit-line-clamp:none;font-size:.98rem}
+  .texto-lei,.art-inline .texto-lei{font-size:1.0625rem;line-height:1.6}
+  /* "Refazer · " sai do título no celular (fica no title) para o artigo caber inteiro */
+  .sessao-topo .tit-pre{display:none}
+  /* Recuo menor dos incisos e alíneas: a coluna estreita abria rios no justificado */
+  .texto-lei p.inc{padding-left:12px}
+  .texto-lei p.ali{padding-left:24px}
+}
+/* Lei seca: dois sinais. Onde você erra = sublinhado vermelho fino; palavra-chave (prazos, alerta, deve × pode) = seminegrito,
+   no mesmo tamanho e cor, sem itálico. Sem fundos de bloco (quebravam a justificação); "o que cai", se ligado, é um tom
+   contínuo e sem recuo */
+.texto-lei p.caput{font-weight:400}
+.g-erro,.texto-lei mark.erro{background:none;box-shadow:none;border-radius:0;text-decoration:underline;text-decoration-color:var(--errado);text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-skip-ink:auto}
+:is(.g-num,.g-alerta,.g-verbo){font-weight:600;font-style:normal;color:inherit;text-decoration:none;font-size:inherit}
+.g-erro :is(.g-num,.g-alerta,.g-verbo),:is(.g-num,.g-alerta,.g-verbo).g-erro{text-decoration:underline;text-decoration-color:var(--errado);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.g-cai,.texto-lei mark{background:var(--mark);border-radius:0;padding:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.g-cai.g-alerta,.g-cai .g-alerta,.g-alerta .g-cai{text-decoration:none}
+.legenda-fixa{display:flex;flex-wrap:nowrap;gap:14px;line-height:1.4;white-space:nowrap;overflow:hidden}
+.legenda-fixa>span{flex:none}
 
 </style>
 
@@ -2124,10 +2156,14 @@ function perfilPadrao() {
 const S = { perfil: perfilPadrao(), itens: {}, cards: {}, simulados: [], pesquisa: {}, disc: {} };
 // Último golpe no chefão (a tela da resposta anima o dano) e pendências do plano já calculadas neste desenho da tela
 let golpeRecente = null, pendCache = null;
-const UI = Object.assign({ lei: 'lgpd', vista: 'hoje', modo: 'treino', n: 20, filtro: 'mistas', prova: 'blocos', blocos: FOCO_EDITAL.slice(), blocosCards: [], faseAberta: null, camadas: { cai: true, num: true, alerta: true, verbo: true, erro: true } }, lerLS(CHAVE_UI) || {});
+const UI = Object.assign({ lei: 'lgpd', vista: 'hoje', modo: 'treino', n: 20, filtro: 'mistas', prova: 'blocos', blocos: FOCO_EDITAL.slice(), blocosCards: [], faseAberta: null, camadas: { cai: false, num: true, alerta: true, verbo: true, erro: true, v: 2 } }, lerLS(CHAVE_UI) || {});
 UI.discTema = null; UI.discFase = null; UI.discAval = {}; UI.discNE = 0; UI.det = {};
 UI.artSel = null; UI.busca = ''; UI.mais = 'menu'; UI.leiFila = null; UI.ranking = false; UI.filtroPesq = 'pendentes'; UI.buscaGloss = ''; UI.buscaQ = ''; UI.artInline = null;
 if (!UI.camadas) UI.camadas = { cai: true, num: true, alerta: true, verbo: true, erro: true };
+// Lei seca com dois sinais só (onde você erra e palavra-chave): "o que cai" passou a vir desligado; quem já tinha as
+// camadas gravadas recebe o novo padrão uma vez (a marca v vai junto com as camadas para a conta)
+function migrarCamadas() { if (UI.camadas && UI.camadas.v !== 2) { UI.camadas.cai = false; UI.camadas.v = 2; } }
+migrarCamadas();
 let sessao = null;
 // Preferências que acompanham a conta (vão no documento do perfil), para não se perderem quando o navegador
 // ou o app do Claude limpam o armazenamento local. A aba aberta (vista) fica só neste aparelho.
@@ -2150,6 +2186,7 @@ function aplicarPrefs() {
   for (const k of CAMPOS_UI) if (p[k] !== undefined) UI[k] = Array.isArray(p[k]) ? p[k].slice() : p[k] && typeof p[k] === 'object' ? Object.assign({}, p[k]) : p[k];
   UI.blocos = (UI.blocos || []).filter((b) => BI.has(b));
   UI.blocosCards = (UI.blocosCards || []).filter((b) => BI.has(b));
+  migrarCamadas();
   if (!LEIS[UI.lei]) UI.lei = 'lgpd';
   if (!TEMAS.some(([v]) => v === UI.tema)) UI.tema = 'auto';
   gravarLS(CHAVE_UI, Object.assign(locaisUI(), prefsUI()));
@@ -4014,13 +4051,17 @@ function iconeSom(ligado) { return '<svg viewBox="0 0 24 24" aria-hidden="true">
 function iconeLua() { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'; }
 function iconeSol() { return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'; }
 function iconeEngrenagem() { return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'; }
-function anel(valor, total) {
-  const r = 36, circ = 2 * Math.PI * r, f = Math.min(1, total ? valor / total : 0);
-  // Passada a meta (num sábado de simulado, 120 itens), o anel diz "meta batida" em vez de "120 de 20"
-  const passou = total && valor > total;
-  return '<div class="anel" role="img" aria-label="' + (passou ? valor + ' itens hoje, meta de ' + total + ' batida' : valor + ' de ' + total + ' itens hoje') + '"><svg viewBox="0 0 86 86"><circle class="trilho" cx="43" cy="43" r="' + r + '"/>' +
-    '<circle class="valor' + (f >= 1 ? ' cheio' : '') + '" cx="43" cy="43" r="' + r + '" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - f)).toFixed(1) + '"/></svg>' +
-    '<div class="meio"><div><b>' + valor + '</b><br>' + (passou ? '<span class="batida"><span>meta</span> <span>batida</span></span>' : '<span>de ' + total + '<br>itens</span>') + '</div></div></div>';
+// Anel do destaque de Hoje (12/2026): o número de itens do dia em cima e a unidade numa linha menor embaixo. A meta é a
+// da dose: o anel enche com a dose feita (ou com DOSE_N itens no dia), e então mostra "18 itens", sem "18 de 20" com a
+// dose já fechada. Antes disso, "5 de 15". O tamanho do anel é em em, para crescer junto com o texto (tamanho de fonte
+// maior no iPhone) e o número nunca vazar da borda.
+function anel(valor, total, cheio) {
+  const r = 36, circ = 2 * Math.PI * r, completo = !!cheio || (total && valor >= total), f = completo ? 1 : Math.min(1, total ? valor / total : 0);
+  const unidade = completo ? (valor === 1 ? 'item' : 'itens') : 'de ' + total;
+  const rotulo = completo ? pl(valor, 'item', 'itens') + ' hoje' + (cheio ? ', dose feita' : '') : valor + ' de ' + total + ' itens da dose de hoje';
+  return '<div class="anel' + (String(valor).length > 3 ? ' longo' : '') + '" role="img" aria-label="' + rotulo + '"><svg viewBox="0 0 86 86" aria-hidden="true"><circle class="trilho" cx="43" cy="43" r="' + r + '"/>' +
+    '<circle class="valor' + (completo ? ' cheio' : '') + '" cx="43" cy="43" r="' + r + '" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - f)).toFixed(1) + '"/></svg>' +
+    '<div class="meio" aria-hidden="true"><b>' + valor + '</b><span>' + unidade + '</span></div></div>';
 }
 function barra(f, cls, estilo) { return '<div class="barra' + (cls ? ' ' + cls : '') + '"' + (estilo ? ' style="' + estilo + '"' : '') + '><i style="width:' + Math.round(Math.max(0, Math.min(1, f)) * 100) + '%"></i></div>'; }
 function voltarMais() { return '<button class="btn pequeno voltar" data-acao="mais" data-sub="menu">← Mais</button>'; }
@@ -4030,7 +4071,7 @@ function renderTopo() {
   const nv = nivelDe(S.perfil.xp);
   const seq = sequencia();
   document.getElementById('topo').innerHTML =
-    '<div class="marca"><b>Painel ANPD</b><span>Especialista em Regulação de Proteção de Dados · Nível ' + nv.n + '</span></div>' +
+    '<div class="marca"><b>Painel ANPD</b><span title="Especialista em Regulação de Proteção de Dados, cargo 3 · nível ' + nv.n + '">Especialista · Cargo 3</span></div>' +
     '<div class="status"><span class="pilula fogo' + (seq ? '' : ' apagado') + '" title="Dias seguidos de estudo (domingo, uma folga por semana e dia do plano recuperado não quebram)">' + iconeFogo() + seq + '</span>' +
     '<span class="pilula xp" title="Pontos de experiência">' + fmtNum(S.perfil.xp) + ' XP</span>' +
     '<button class="icone-btn" data-acao="tema-alternar" aria-label="' + (temaEscuroAtivo() ? 'Usar tema claro' : 'Usar modo noturno') + '" title="' + (temaEscuroAtivo() ? 'Tema claro' : 'Modo noturno') + '">' + (temaEscuroAtivo() ? iconeSol() : iconeLua()) + '</button>' +
@@ -4777,7 +4818,7 @@ function daFolhaParaSessao(abrir) {
 function refazerPonto(k) {
   const p = pontos().get(k);
   if (!p) { fecharFolha(); return; }
-  daFolhaParaSessao(() => iniciarSessao({ modo: 'treino', ids: embaralhar(p.itens.slice()), gemeos: true, titulo: 'Refazer · ' + p.titulo, chave: 'ponto:' + k }));
+  daFolhaParaSessao(() => iniciarSessao({ modo: 'treino', ids: embaralhar(p.itens.slice()), gemeos: true, titulo: 'Refazer · ' + p.titulo.replace(/^Art\. (\S+) d[aoe]s? (.+)$/, '$2, art. $1'), chave: 'ponto:' + k }));
 }
 // Nota depois de errar um item crônico ainda não lido: ele sai da revisão até a leitura
 function notaPadrao(q) {
@@ -4939,9 +4980,10 @@ function areaDose(at) {
   const nota = feita && noite ? '<span class="dose-sub"><b>Hoje já valeu</b>' + (resumo ? ' · ' + resumo : '') + '. Parar aqui também está ótimo.</span>'
     : feita ? '<span class="dose-sub">Dose feita' + (resumo ? ' · ' + resumo : '') + '.</span>'
     : noite && at.id !== 'dose-min' && at.id !== 'dose' ? '<span class="dose-sub"><b>O dia já rendeu</b>' + (resumo ? ' · ' + resumo : '') + '. Parar aqui também está ótimo; amanhã cedo, a dose inteira.</span>' : '';
+  // Ordem (12/2026, print do iPhone): o rótulo diz o que é; o título e o tempo vêm antes do botão, que só inicia
   return '<div class="dose agora' + (feita ? ' feita' : '') + '"><span class="rotulo">' + esc(at.kicker) + '</span>' +
-    '<button class="btn primario dose-btn estudar" data-acao="' + at.acao + '"' + dadosAttr(at.dados) + '>Estudar agora</button>' +
-    '<span class="dose-sub agora-o-que"><b>' + esc(at.titulo) + '</b> · ' + at.min + ' min</span>' + (at.sub ? '<span class="dose-sub agora-sub">' + esc(at.sub) + '</span>' : '') + nota + alt + cards + '</div>';
+    '<span class="dose-sub agora-o-que"><b>' + esc(at.titulo) + '</b> · ' + at.min + ' min</span>' + (at.sub ? '<span class="dose-sub agora-sub">' + esc(at.sub) + '</span>' : '') +
+    '<button class="btn primario dose-btn estudar" data-acao="' + at.acao + '"' + dadosAttr(at.dados) + '>Estudar agora</button>' + nota + alt + cards + '</div>';
 }
 
 // "Mais do dia" aberto ou recolhido: escolha deste aparelho (fica no armazenamento local, não na conta); sem escolha,
@@ -5480,7 +5522,7 @@ function proximaAtividade(opts) {
   }
   // O artigo crônico (item errado 3 vezes ou mais) que espera leitura: dois minutos antes de seguir
   const p = [...pontos().values()].filter((x) => x.estado === 'ler' && x.cron > 0 && !x.k.startsWith('tm:') && ARTI.get(x.k)).sort((a, b) => b.cron - a.cron || errosRecentes(b) - errosRecentes(a) || b.erroT - a.erroT)[0];
-  if (p) return { id: 'ponto', titulo: 'Ler o ' + p.titulo.charAt(0).toLowerCase() + p.titulo.slice(1), sub: 'Padrão detectado: ' + resumoPonto(p), min: 2, acao: 'ponto-ler', dados: { k: p.k }, kicker: 'Antes de seguir' };
+  if (p) return { id: 'ponto', titulo: 'Ler o ' + p.titulo.charAt(0).toLowerCase() + p.titulo.slice(1), sub: 'Padrão detectado: ' + resumoPonto(p), min: 2, acao: 'ponto-ler', dados: { k: p.k }, kicker: 'Erro que se repete' };
   const rt = roteiroHoje(), i = rt.passos.findIndex((x) => !x.feito && x.go && !pular.includes(x.go.acao));
   if (i >= 0) {
     const x = rt.passos[i], g = x.go, h = hojeISO();
@@ -5543,7 +5585,7 @@ function htmlRoteiroHoje() {
   });
   html += '</div><p class="pequeno mudo">' + (stDoDia(rt.dia) ? 'Matéria nova: revisão do que venceu, pré-teste, lei, aula e questões do mesmo tema, nessa ordem; depois as intercaladas e as lacunas.' : 'A ordem é o método: revisão primeiro, depois questão, depois a lei onde você errou, depois a memorização com lacunas.') + ' <button class="linkish" data-acao="mais" data-sub="metodo">Entenda o método</button></p>';
   return '<div class="folha-cab"><div><span class="rotulo">Hoje · ' + feitos + ' de ' + rt.passos.length + '</span><h2>Roteiro de hoje</h2></div><button class="btn pequeno" data-acao="fechar-folha">Fechar</button></div>' +
-    '<div class="roteiro-folha" data-roteiro="1">' + curto + html + '</div>';
+    '<div class="roteiro-folha" data-roteiro="1">' + (doseFeita() ? '<p class="pequeno mudo nota-dose">A dose já feita não entra nesta conta: os passos são do plano do dia, à parte da dose.</p>' : '') + curto + html + '</div>';
 }
 function abrirRoteiroHoje() { abrirFolha(htmlRoteiroHoje(), 'Roteiro de hoje'); }
 // A folha do roteiro acompanha o estado: se algo muda com ela aberta, ela é redesenhada no lugar
@@ -5627,11 +5669,11 @@ function renderHoje() {
   // abaixo do destaque, só o que pede ação: sessões guardadas, o recomeço depois de muitos dias fora, a carta e o padrão
   // detectado. O secundário (semana, atraso curto, tempo, Jornada, modos, edital) fica em "Explorar", recolhido no celular.
   // Fluxo guiado (12/2026): o destaque tem um botão só, "Estudar agora", e a lista inteira fica como link secundário
-  const botaoRoteiro = prova || !rt.passos.length ? '' : '<button class="linkish ver-roteiro" data-acao="abrir-roteiro-hoje">Ver roteiro · ' + feitos + ' de ' + rt.passos.length + '</button>';
+  const botaoRoteiro = prova || !rt.passos.length ? '' : '<button class="linkish ver-roteiro" data-acao="abrir-roteiro-hoje">Ver roteiro do plano · ' + feitos + ' de ' + rt.passos.length + '</button>';
   const retorno = !prova && doseFeita() && at ? blocoMais15(at) : '';
   const heroi = '<div class="cartao destaque hero"><div class="heroi">' +
-    '<div><div class="dia saudacao">' + esc(prova ? 'Dia da prova' : saudacao()) + '</div><div class="data">' + esc(inicial(fmtData(h, { weekday: 'long', day: '2-digit', month: 'long' }))) +
-    (prova ? '' : ctx.tipo === 'dia' ? ' · meta ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (prova ? '' : anel(d.r, metaDia())) + areaDose(at) + (prova ? '' : semanaHero()) +
+    '<div><div class="dia saudacao">' + esc(prova ? 'Dia da prova' : saudacao()) + '</div><div class="data"><span>' + esc(inicial(fmtData(h, { weekday: 'long', day: '2-digit', month: 'long' }))) + '</span>' +
+    (prova ? '' : ctx.tipo === 'dia' ? '<span class="meta-chip">meta ' + esc(ctx.dia.duracao) + '</span>' : '') + '</div></div>' + (prova ? '' : anel(d.r || 0, DOSE_N, doseFeita())) + areaDose(at) + (prova ? '' : semanaHero()) +
     (retorno || botaoRoteiro ? '<div class="hero-rodape">' + retorno + botaoRoteiro + '</div>' : '') + '</div></div>';
   const topo = '<div class="cartao proximo-passo">' + linhaProntidao() +
     '<p class="atividade">' + (prova ? 'Dia da prova: nada a estudar hoje.' : ctx.tipo === 'dia' ? esc(ctx.dia.atividade) : ctx.tipo === 'folga' ? '<span class="mudo">Dia livre por padrão. Próxima sessão, ' + esc(fmtData(ctx.prox.data, { weekday: 'short', day: '2-digit', month: '2-digit' })) + ':</span> ' + esc(ctx.prox.atividade) : 'Cronograma concluído: recomece pelos blocos mais fracos e pelo conteúdo do edital.') + '</p></div>';
@@ -5958,7 +6000,7 @@ function renderSessao() {
   if (comTempoItem() && sessao.itemDe !== sessao.ids[sessao.i]) { sessao.itemDe = sessao.ids[sessao.i]; sessao.itemIni = Date.now(); }
   const relogio = sessao.limite ? fmtTempo(sessao.limite - decorrido()) : fmtTempo(decorrido());
   let html = '<div class="sessao-corpo"><div class="sessao-topo"><button class="icone-btn" data-acao="sair-sessao" aria-label="Sair da sessão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
-    '<div class="tit"><b>' + esc(sessao.titulo) + '</b><span>' + (total ? (sessao.modo === 'cards' ? 'Card ' : 'Item ') + ((sessao.feitasAntes || 0) + sessao.i + 1) + ' de ' + (sessao.totalOrig || total) : 'Item ' + (sessao.i + 1)) + (sessao.xp ? ' · +' + sessao.xp + ' XP' : '') + '</span></div>' +
+    '<div class="tit"><b title="' + esc(sessao.titulo) + '">' + esc(sessao.titulo).replace(/^(Refazer · )/, '<small class="tit-pre">$1</small>') + '</b><span>' + (total ? (sessao.modo === 'cards' ? 'Card ' : 'Item ') + ((sessao.feitasAntes || 0) + sessao.i + 1) + ' de ' + (sessao.totalOrig || total) : 'Item ' + (sessao.i + 1)) + (sessao.xp ? ' · +' + sessao.xp + ' XP' : '') + '</span></div>' +
     (!UI.foco && sessao.modo !== 'simulado' && sessao.modo !== 'cards' && sessao.combo >= 2 ? '<span class="combo' + (sessao.revelado || sessao.flash ? ' pulso' : '') + '">combo ×' + sessao.combo + '</span>' : '') +
     '<button class="icone-btn" data-acao="foco" aria-pressed="' + !!UI.foco + '" aria-label="' + (UI.foco ? 'Mostrar a arena' : 'Modo foco: esconder a arena e o combo') + '" title="' + (UI.foco ? 'Modo foco ligado' : 'Modo foco desligado') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></button>' +
     '<button class="icone-btn som" data-acao="som" aria-pressed="' + !!UI.som + '" aria-label="' + (UI.som ? 'Desligar o som' : 'Ligar o som') + '" title="' + (UI.som ? 'Som ligado' : 'Som desligado') + '">' + iconeSom(!!UI.som) + '</button>' +
@@ -6450,7 +6492,7 @@ function htmlArtInline(k, qid, lista, box, remissao) {
   const nav = (x, t) => '<button class="btn pequeno" data-acao="art-inline" data-art="' + esc(x) + '" data-box="' + box + '">' + t + '</button>';
   return '<div class="art-inline-cab"><b>' + esc(L.curto + ' · ' + rotuloArt(k)) + '</b>' + (a.estrutura.length ? '<span class="pequeno mudo">' + esc(a.estrutura.join(' · ')) + '</span>' : '') + '</div>' +
     (L.aviso ? '<p class="aviso-conferir">' + esc(L.aviso) + '</p>' : '') + htmlClaro(a, remissao) + '<div class="texto-lei">' + textoLei(a, qid ? [qid] : []) + '</div>' + (remissao ? '' : caixaJuridiques(a)) +
-    (remissao ? '' : '<p class="pequeno mudo legenda-fixa">Grifos: <span class="g-cai">o que cai</span> · <span class="g-num">prazos e números</span> · <span class="g-alerta">alerta</span> · <span class="g-verbo">deve × pode</span> · <span class="g-erro">seus erros</span></p>') +
+    (remissao ? '' : '<p class="pequeno mudo legenda-fixa"><span class="g-erro">onde você erra</span><span class="g-alerta">palavra-chave</span>' + (UI.camadas.cai ? '<span class="g-cai">o que cai</span>' : '') + '</p>') +
     (i >= 0 ? '<div class="linha-btns">' + (i > 0 ? nav(lista[i - 1], '← ' + esc(nomeArt(lista[i - 1]))) : '') + (i < lista.length - 1 ? nav(lista[i + 1], esc(nomeArt(lista[i + 1])) + ' →') : '') + '</div>' : '');
 }
 function abrirArtInline(alvo) {
@@ -6911,9 +6953,9 @@ function legendaCamadas(soTexto) {
   const cam = UI.camadas;
   const item = (k, t, estilo) => '<button class="camada" data-acao="camada" data-c="' + k + '" aria-pressed="' + !!cam[k] + '"><i style="' + estilo + '"></i>' + t + '</button>';
   return '<div class="camadas" aria-label="Grifos">' +
-    (soTexto ? '' : item('cai', 'O que cai', 'background:var(--mark)')) + item('num', 'Prazos e números', 'background:var(--accent)') +
-    item('alerta', 'Palavras de alerta', 'background:var(--errado)') + item('verbo', 'Deve × pode', 'border:1.5px dotted var(--ink)') +
-    (soTexto ? '' : item('erro', 'Meus erros', 'background:var(--errado-bg);box-shadow:inset 0 -2px 0 var(--errado)')) +
+    (soTexto ? '' : item('cai', 'O que cai', 'background:var(--mark)')) + item('num', 'Prazos e números', 'background:var(--ink)') +
+    item('alerta', 'Palavras de alerta', 'background:var(--ink)') + item('verbo', 'Deve × pode', 'background:var(--ink)') +
+    (soTexto ? '' : item('erro', 'Meus erros', 'background:none;box-shadow:inset 0 -2px 0 var(--errado)')) +
     item('teste', soTexto ? 'Testar: esconder prazos e deve × pode' : 'Testar: esconder prazos, deve × pode e lacunas', 'background:var(--surface-2);border:1px solid var(--line)') + '</div>';
 }
 function seletorLei() {
@@ -8733,6 +8775,21 @@ function alvenaria(v) {
 const emOrdem = (v) => v === 'lei' || (v === 'mais' && UI.mais === 'glossario');
 for (const v of VISTAS) { const el = document.getElementById('vista-' + v); if (el) new MutationObserver(() => alvenaria(v)).observe(el, { childList: true }); }
 let alvenariaTimer = null;
+// Respiro embaixo do conteúdo do tamanho real da barra de abas (ela cresce com a fonte maior do iPhone): --abas-h passa
+// a ser a altura medida da barra mais a distância dela até a borda, e o .app soma o safe-area por cima disso
+(function medirAbas() {
+  const abas = document.getElementById('abas');
+  if (!abas || typeof ResizeObserver !== 'function') return;
+  const aplicar = () => {
+    const r = abas.getBoundingClientRect();
+    if (!r.height) return;
+    const ate = Math.max(0, window.innerHeight - r.bottom);
+    document.documentElement.style.setProperty('--abas-h', Math.ceil(r.height + ate) + 'px');
+  };
+  new ResizeObserver(aplicar).observe(abas);
+  window.addEventListener('resize', aplicar);
+  aplicar();
+})();
 window.addEventListener('resize', () => { clearTimeout(alvenariaTimer); alvenariaTimer = setTimeout(() => alvenaria(UI.vista), 150); });
 // Tabelas largas em fichas no celular (12/2026): cada célula leva o rótulo da coluna (data-c), e abaixo de 600 px o CSS
 // mostra cada linha como um cartão, com a primeira célula como título e os rótulos como legenda. No monitor, a tabela
