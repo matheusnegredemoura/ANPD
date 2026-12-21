@@ -257,9 +257,9 @@ function legendaCamadas(soTexto) {
   const cam = UI.camadas;
   const item = (k, t, estilo) => '<button class="camada" data-acao="camada" data-c="' + k + '" aria-pressed="' + !!cam[k] + '"><i style="' + estilo + '"></i>' + t + '</button>';
   return '<div class="camadas" aria-label="Grifos">' +
-    (soTexto ? '' : item('cai', 'O que cai', 'background:var(--mark)')) + item('num', 'Prazos e números', 'background:var(--accent)') +
-    item('alerta', 'Palavras de alerta', 'background:var(--errado)') + item('verbo', 'Deve × pode', 'border:1.5px dotted var(--ink)') +
-    (soTexto ? '' : item('erro', 'Meus erros', 'background:var(--errado-bg);box-shadow:inset 0 -2px 0 var(--errado)')) +
+    (soTexto ? '' : item('cai', 'O que cai', 'background:var(--mark)')) + item('num', 'Prazos e números', 'background:var(--ink)') +
+    item('alerta', 'Palavras de alerta', 'background:var(--ink)') + item('verbo', 'Deve × pode', 'background:var(--ink)') +
+    (soTexto ? '' : item('erro', 'Meus erros', 'background:none;box-shadow:inset 0 -2px 0 var(--errado)')) +
     item('teste', soTexto ? 'Testar: esconder prazos e deve × pode' : 'Testar: esconder prazos, deve × pode e lacunas', 'background:var(--surface-2);border:1px solid var(--line)') + '</div>';
 }
 function seletorLei() {

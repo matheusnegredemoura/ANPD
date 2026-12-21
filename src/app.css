@@ -211,15 +211,16 @@ p{margin:0}
 .heroi .dia{font-family:var(--f-titulo);font-size:1.5rem;font-weight:600}
 .heroi .data{font-family:var(--f-mono);color:var(--ink-2);font-size:.85rem}
 .heroi .atividade{grid-column:1 / -1;font-size:1.02rem;line-height:1.5}
-.anel{width:86px;height:86px;position:relative;flex-shrink:0}
+.anel{font-size:16px;width:5.375em;height:5.375em;position:relative;flex-shrink:0}
 .anel svg{width:100%;height:100%;transform:rotate(-90deg)}
 .anel circle{fill:none;stroke-width:8}
 .anel .trilho{stroke:var(--surface-2)}
 .anel .valor{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .6s ease}
 .anel .valor.cheio{stroke:var(--gold)}
-.anel .meio{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.05}
-.anel .meio b{font-family:var(--f-mono);font-size:1.15rem}
-.anel .meio span{font-size:12px;color:var(--ink-2)}
+.anel .meio{position:absolute;inset:.75em;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.anel .meio b{font-family:var(--f-mono);font-size:1.375em;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.anel.longo .meio b{font-size:1.05em}
+.anel .meio span{font-size:.6875em;line-height:1.15;margin-top:.15em;color:var(--ink-2);white-space:nowrap}
 .nota-aguardando{font-size:.86rem;color:var(--gold);background:var(--gold-bg);padding:8px 10px;border-radius:8px}
 
 .barra{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden}
@@ -272,8 +273,10 @@ p{margin:0}
 .tira i.E{background:var(--errado)}
 .tira i.B{background:var(--ink-3)}
 .tira i.R{background:var(--accent)}
-/* Depois das cores de estado: o item atual fica mais alto e contornado, mesmo já respondido */
-.tira i.atual{height:12px;border-radius:3px;box-shadow:0 0 0 2px var(--accent)}
+/* Depois das cores de estado: o item atual fica só mais alto, sem moldura (moldura grossa parecia botão); ainda sem
+   resposta, ganha a cor de destaque */
+.tira i.atual{height:10px;border-radius:5px}
+.tira i.atual:not(.C):not(.E):not(.B):not(.R){background:var(--accent)}
 .tira button{appearance:none;border:0;padding:8px 0;background:none;cursor:pointer}
 
 .item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px}
@@ -1091,6 +1094,9 @@ h1,h2,h3{letter-spacing:-.015em}
 .cartao.hero :is(.data,.mudo,.rotulo,p.pequeno,span.pequeno){color:rgba(255,255,255,.9)}
 .cartao.hero .anel .meio span{color:rgba(255,255,255,.9)}
 .cartao.hero .data{font-family:var(--f-corpo);font-weight:500}
+/* A data e a meta do dia: sem separador que possa abrir a linha de baixo; a meta é uma pílula que desce inteira */
+.heroi .data{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.meta-chip{display:inline-block;white-space:nowrap;font-size:.8em;font-weight:600;padding:1px 8px;border-radius:var(--r-pill);background:rgba(255,255,255,.16);color:#FFFFFF}
 .cartao.hero .rotulo{font-family:var(--f-corpo);font-weight:700}
 .cartao.hero .anel .trilho{stroke:rgba(255,255,255,.2)}
 .cartao.hero .anel .valor{stroke:#FFFFFF}
@@ -1282,12 +1288,10 @@ h1,h2,h3{letter-spacing:-.015em}
 .roteiro-folha{display:flex;flex-direction:column;gap:12px}
 
 /* ================= Fluxo guiado (12/2026): um botão, a fila do dia e o "Seguir" ================= */
-/* Anel: "meta batida" em duas linhas curtas, dentro do círculo com folga */
-.anel .meio span.batida{display:block;font-size:10.5px;line-height:1.12;letter-spacing:.01em}
-.anel .meio span.batida span{display:block;font-size:inherit;color:inherit}
 /* Destaque: o que vem agora (kicker, como o "Agora no seu roteiro" do painel irmão), o botão e o quê + tempo */
 .dose.agora .rotulo{color:rgba(255,255,255,.82);font-family:var(--f-corpo);font-weight:700;letter-spacing:.06em}
-.dose.agora .agora-o-que{font-size:1rem;color:#FFFFFF}
+.dose.agora .agora-o-que{font-size:1.06rem;color:#FFFFFF;margin-top:-2px}
+.dose.agora .dose-btn{margin-top:4px}
 .dose.agora .agora-o-que b{font-weight:700}
 .dose.agora .agora-sub{font-size:.86rem;opacity:.9;margin-top:-4px}
 .cartao.hero .linkish.ver-roteiro{color:#FFFFFF;opacity:.92;font-size:.92rem;text-underline-offset:3px}
@@ -1531,3 +1535,31 @@ details.doc>.doc-corpo{padding-bottom:14px;display:flex;flex-direction:column;ga
 .passo-sub{display:block;font-size:.9rem;color:var(--ink-2);margin-top:2px;line-height:1.35}
 .grupo-disc{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .grupo-disc>.pequeno{margin:-4px 2px 0}
+
+/* ===== iPhone (12/2026): leitura do enunciado, cabeçalho da sessão e lei seca com dois sinais ===== */
+/* Enunciado: justificado sempre, mas sem rios. Tamanho de leitura no celular, entrelinha 1,5 e quebra "pretty" (onde houver),
+   com hifenização só em palavras de 6+ letras para não cortar quase toda linha */
+:is(.enunciado,.texto-lei p,.texto-aula p,.explica){text-wrap:pretty;hyphenate-limit-chars:6 3 3;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3}
+@media (max-width:599px){
+  .enunciado{font-size:1.0625rem;line-height:1.5;word-spacing:-.02em}
+  .sessao .item{padding:16px}
+  /* Título da sessão numa linha só, com reticências; o completo fica no title */
+  .sessao-topo .tit b{display:block;white-space:nowrap;text-overflow:ellipsis;-webkit-line-clamp:none;font-size:.98rem}
+  .texto-lei,.art-inline .texto-lei{font-size:1.0625rem;line-height:1.6}
+  /* "Refazer · " sai do título no celular (fica no title) para o artigo caber inteiro */
+  .sessao-topo .tit-pre{display:none}
+  /* Recuo menor dos incisos e alíneas: a coluna estreita abria rios no justificado */
+  .texto-lei p.inc{padding-left:12px}
+  .texto-lei p.ali{padding-left:24px}
+}
+/* Lei seca: dois sinais. Onde você erra = sublinhado vermelho fino; palavra-chave (prazos, alerta, deve × pode) = seminegrito,
+   no mesmo tamanho e cor, sem itálico. Sem fundos de bloco (quebravam a justificação); "o que cai", se ligado, é um tom
+   contínuo e sem recuo */
+.texto-lei p.caput{font-weight:400}
+.g-erro,.texto-lei mark.erro{background:none;box-shadow:none;border-radius:0;text-decoration:underline;text-decoration-color:var(--errado);text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-skip-ink:auto}
+:is(.g-num,.g-alerta,.g-verbo){font-weight:600;font-style:normal;color:inherit;text-decoration:none;font-size:inherit}
+.g-erro :is(.g-num,.g-alerta,.g-verbo),:is(.g-num,.g-alerta,.g-verbo).g-erro{text-decoration:underline;text-decoration-color:var(--errado);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.g-cai,.texto-lei mark{background:var(--mark);border-radius:0;padding:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.g-cai.g-alerta,.g-cai .g-alerta,.g-alerta .g-cai{text-decoration:none}
+.legenda-fixa{display:flex;flex-wrap:nowrap;gap:14px;line-height:1.4;white-space:nowrap;overflow:hidden}
+.legenda-fixa>span{flex:none}

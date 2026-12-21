@@ -94,6 +94,13 @@ await passo('ler o artigo devolve o crônico à revisão; depois dela, só as re
   }
   await p.waitForSelector('#folha:not([hidden]) .texto-lei');
   conferir('a folha traz o artigo e o botão de refazer', /Li\. Refazer os 2 itens/.test(await p.textContent('#folha')));
+  // Lei seca com dois sinais: onde você erra (sublinhado, sem fundo) e palavra-chave; a legenda cabe numa linha
+  const lei = await p.evaluate(() => {
+    const erro = document.querySelector('#folha .texto-lei .g-erro'), leg = document.querySelector('#folha .legenda-fixa');
+    const cs = erro && getComputedStyle(erro);
+    return { erro: !!erro, fundo: cs && cs.backgroundColor, sub: cs && cs.textDecorationLine, leg: leg && leg.textContent, linha: leg && leg.scrollWidth <= leg.clientWidth + 1 && leg.getBoundingClientRect().height < 30 };
+  });
+  conferir('erro sublinhado sem fundo e legenda de dois sinais numa linha', lei.erro && /rgba\(0, 0, 0, 0\)|transparent/.test(lei.fundo) && /underline/.test(lei.sub) && /onde você erra.*palavra-chave/.test(lei.leg) && lei.linha, JSON.stringify(lei));
   await p.click('#folha [data-acao="fechar-folha"]');
   const li = await folhaPontos();
   conferir('art. 2º passa a Refazer, sem os erros antigos no título, e o art. 3º entra para ler', li.length === 3 && /Art\. 2º.*lido, falta refazer.*Refazer/.test(doArt2(li)) && li.some((x) => /Art\. 3º.*Ler/.test(x)), li.join(' / '));
@@ -132,7 +139,7 @@ await passo('refazer um ponto lido abre uma sessão só com os itens dele', asyn
   await p.click('#folha [data-acao="ponto-refazer"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   const cab = (await p.textContent('#sessao .sessao-topo')).replace(/\s+/g, ' '), cont = (await p.textContent('#sessao .sessao-topo .tit span')).trim();
-  conferir('sessão Refazer · Art. 6º com 2 itens', /Refazer · Art\. 6º da LGPD/.test(cab) && /^Item 1 de 2$/.test(cont), cab.slice(0, 120));
+  conferir('sessão Refazer · LGPD, art. 6º com 2 itens', /Refazer · LGPD, art\. 6º/.test(cab) && /^Item 1 de 2$/.test(cont), cab.slice(0, 120));
   const ids = [];
   for (let i = 0; i < 2; i++) { ids.push(await responderItem(p, true)); await p.click('#sessao [data-acao="proximo"]'); }
   conferir('os itens são os do ponto (ou gêmeos do mesmo artigo)', ids.every((id) => [D, E].includes(id) || /^lgpd2?-6-/.test(id)), ids.join(','));

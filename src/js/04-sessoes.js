@@ -578,13 +578,17 @@ function iconeSom(ligado) { return '<svg viewBox="0 0 24 24" aria-hidden="true">
 function iconeLua() { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'; }
 function iconeSol() { return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'; }
 function iconeEngrenagem() { return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'; }
-function anel(valor, total) {
-  const r = 36, circ = 2 * Math.PI * r, f = Math.min(1, total ? valor / total : 0);
-  // Passada a meta (num sábado de simulado, 120 itens), o anel diz "meta batida" em vez de "120 de 20"
-  const passou = total && valor > total;
-  return '<div class="anel" role="img" aria-label="' + (passou ? valor + ' itens hoje, meta de ' + total + ' batida' : valor + ' de ' + total + ' itens hoje') + '"><svg viewBox="0 0 86 86"><circle class="trilho" cx="43" cy="43" r="' + r + '"/>' +
-    '<circle class="valor' + (f >= 1 ? ' cheio' : '') + '" cx="43" cy="43" r="' + r + '" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - f)).toFixed(1) + '"/></svg>' +
-    '<div class="meio"><div><b>' + valor + '</b><br>' + (passou ? '<span class="batida"><span>meta</span> <span>batida</span></span>' : '<span>de ' + total + '<br>itens</span>') + '</div></div></div>';
+// Anel do destaque de Hoje (12/2026): o número de itens do dia em cima e a unidade numa linha menor embaixo. A meta é a
+// da dose: o anel enche com a dose feita (ou com DOSE_N itens no dia), e então mostra "18 itens", sem "18 de 20" com a
+// dose já fechada. Antes disso, "5 de 15". O tamanho do anel é em em, para crescer junto com o texto (tamanho de fonte
+// maior no iPhone) e o número nunca vazar da borda.
+function anel(valor, total, cheio) {
+  const r = 36, circ = 2 * Math.PI * r, completo = !!cheio || (total && valor >= total), f = completo ? 1 : Math.min(1, total ? valor / total : 0);
+  const unidade = completo ? (valor === 1 ? 'item' : 'itens') : 'de ' + total;
+  const rotulo = completo ? pl(valor, 'item', 'itens') + ' hoje' + (cheio ? ', dose feita' : '') : valor + ' de ' + total + ' itens da dose de hoje';
+  return '<div class="anel' + (String(valor).length > 3 ? ' longo' : '') + '" role="img" aria-label="' + rotulo + '"><svg viewBox="0 0 86 86" aria-hidden="true"><circle class="trilho" cx="43" cy="43" r="' + r + '"/>' +
+    '<circle class="valor' + (completo ? ' cheio' : '') + '" cx="43" cy="43" r="' + r + '" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - f)).toFixed(1) + '"/></svg>' +
+    '<div class="meio" aria-hidden="true"><b>' + valor + '</b><span>' + unidade + '</span></div></div>';
 }
 function barra(f, cls, estilo) { return '<div class="barra' + (cls ? ' ' + cls : '') + '"' + (estilo ? ' style="' + estilo + '"' : '') + '><i style="width:' + Math.round(Math.max(0, Math.min(1, f)) * 100) + '%"></i></div>'; }
 function voltarMais() { return '<button class="btn pequeno voltar" data-acao="mais" data-sub="menu">← Mais</button>'; }
@@ -594,7 +598,7 @@ function renderTopo() {
   const nv = nivelDe(S.perfil.xp);
   const seq = sequencia();
   document.getElementById('topo').innerHTML =
-    '<div class="marca"><b>Painel ANPD</b><span>Especialista em Regulação de Proteção de Dados · Nível ' + nv.n + '</span></div>' +
+    '<div class="marca"><b>Painel ANPD</b><span title="Especialista em Regulação de Proteção de Dados, cargo 3 · nível ' + nv.n + '">Especialista · Cargo 3</span></div>' +
     '<div class="status"><span class="pilula fogo' + (seq ? '' : ' apagado') + '" title="Dias seguidos de estudo (domingo, uma folga por semana e dia do plano recuperado não quebram)">' + iconeFogo() + seq + '</span>' +
     '<span class="pilula xp" title="Pontos de experiência">' + fmtNum(S.perfil.xp) + ' XP</span>' +
     '<button class="icone-btn" data-acao="tema-alternar" aria-label="' + (temaEscuroAtivo() ? 'Usar tema claro' : 'Usar modo noturno') + '" title="' + (temaEscuroAtivo() ? 'Tema claro' : 'Modo noturno') + '">' + (temaEscuroAtivo() ? iconeSol() : iconeLua()) + '</button>' +

@@ -256,7 +256,7 @@ function daFolhaParaSessao(abrir) {
 function refazerPonto(k) {
   const p = pontos().get(k);
   if (!p) { fecharFolha(); return; }
-  daFolhaParaSessao(() => iniciarSessao({ modo: 'treino', ids: embaralhar(p.itens.slice()), gemeos: true, titulo: 'Refazer · ' + p.titulo, chave: 'ponto:' + k }));
+  daFolhaParaSessao(() => iniciarSessao({ modo: 'treino', ids: embaralhar(p.itens.slice()), gemeos: true, titulo: 'Refazer · ' + p.titulo.replace(/^Art\. (\S+) d[aoe]s? (.+)$/, '$2, art. $1'), chave: 'ponto:' + k }));
 }
 // Nota depois de errar um item crônico ainda não lido: ele sai da revisão até a leitura
 function notaPadrao(q) {
@@ -418,9 +418,10 @@ function areaDose(at) {
   const nota = feita && noite ? '<span class="dose-sub"><b>Hoje já valeu</b>' + (resumo ? ' · ' + resumo : '') + '. Parar aqui também está ótimo.</span>'
     : feita ? '<span class="dose-sub">Dose feita' + (resumo ? ' · ' + resumo : '') + '.</span>'
     : noite && at.id !== 'dose-min' && at.id !== 'dose' ? '<span class="dose-sub"><b>O dia já rendeu</b>' + (resumo ? ' · ' + resumo : '') + '. Parar aqui também está ótimo; amanhã cedo, a dose inteira.</span>' : '';
+  // Ordem (12/2026, print do iPhone): o rótulo diz o que é; o título e o tempo vêm antes do botão, que só inicia
   return '<div class="dose agora' + (feita ? ' feita' : '') + '"><span class="rotulo">' + esc(at.kicker) + '</span>' +
-    '<button class="btn primario dose-btn estudar" data-acao="' + at.acao + '"' + dadosAttr(at.dados) + '>Estudar agora</button>' +
-    '<span class="dose-sub agora-o-que"><b>' + esc(at.titulo) + '</b> · ' + at.min + ' min</span>' + (at.sub ? '<span class="dose-sub agora-sub">' + esc(at.sub) + '</span>' : '') + nota + alt + cards + '</div>';
+    '<span class="dose-sub agora-o-que"><b>' + esc(at.titulo) + '</b> · ' + at.min + ' min</span>' + (at.sub ? '<span class="dose-sub agora-sub">' + esc(at.sub) + '</span>' : '') +
+    '<button class="btn primario dose-btn estudar" data-acao="' + at.acao + '"' + dadosAttr(at.dados) + '>Estudar agora</button>' + nota + alt + cards + '</div>';
 }
 
 // "Mais do dia" aberto ou recolhido: escolha deste aparelho (fica no armazenamento local, não na conta); sem escolha,

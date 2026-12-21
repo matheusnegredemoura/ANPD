@@ -5,10 +5,14 @@ function perfilPadrao() {
 const S = { perfil: perfilPadrao(), itens: {}, cards: {}, simulados: [], pesquisa: {}, disc: {} };
 // Último golpe no chefão (a tela da resposta anima o dano) e pendências do plano já calculadas neste desenho da tela
 let golpeRecente = null, pendCache = null;
-const UI = Object.assign({ lei: 'lgpd', vista: 'hoje', modo: 'treino', n: 20, filtro: 'mistas', prova: 'blocos', blocos: FOCO_EDITAL.slice(), blocosCards: [], faseAberta: null, camadas: { cai: true, num: true, alerta: true, verbo: true, erro: true } }, lerLS(CHAVE_UI) || {});
+const UI = Object.assign({ lei: 'lgpd', vista: 'hoje', modo: 'treino', n: 20, filtro: 'mistas', prova: 'blocos', blocos: FOCO_EDITAL.slice(), blocosCards: [], faseAberta: null, camadas: { cai: false, num: true, alerta: true, verbo: true, erro: true, v: 2 } }, lerLS(CHAVE_UI) || {});
 UI.discTema = null; UI.discFase = null; UI.discAval = {}; UI.discNE = 0; UI.det = {};
 UI.artSel = null; UI.busca = ''; UI.mais = 'menu'; UI.leiFila = null; UI.ranking = false; UI.filtroPesq = 'pendentes'; UI.buscaGloss = ''; UI.buscaQ = ''; UI.artInline = null;
 if (!UI.camadas) UI.camadas = { cai: true, num: true, alerta: true, verbo: true, erro: true };
+// Lei seca com dois sinais só (onde você erra e palavra-chave): "o que cai" passou a vir desligado; quem já tinha as
+// camadas gravadas recebe o novo padrão uma vez (a marca v vai junto com as camadas para a conta)
+function migrarCamadas() { if (UI.camadas && UI.camadas.v !== 2) { UI.camadas.cai = false; UI.camadas.v = 2; } }
+migrarCamadas();
 let sessao = null;
 // Preferências que acompanham a conta (vão no documento do perfil), para não se perderem quando o navegador
 // ou o app do Claude limpam o armazenamento local. A aba aberta (vista) fica só neste aparelho.
@@ -31,6 +35,7 @@ function aplicarPrefs() {
   for (const k of CAMPOS_UI) if (p[k] !== undefined) UI[k] = Array.isArray(p[k]) ? p[k].slice() : p[k] && typeof p[k] === 'object' ? Object.assign({}, p[k]) : p[k];
   UI.blocos = (UI.blocos || []).filter((b) => BI.has(b));
   UI.blocosCards = (UI.blocosCards || []).filter((b) => BI.has(b));
+  migrarCamadas();
   if (!LEIS[UI.lei]) UI.lei = 'lgpd';
   if (!TEMAS.some(([v]) => v === UI.tema)) UI.tema = 'auto';
   gravarLS(CHAVE_UI, Object.assign(locaisUI(), prefsUI()));

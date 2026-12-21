@@ -98,13 +98,15 @@ await passo('à noite, sem a dose: a dose mínima traz 5 erradas', async () => {
   await ctx.close();
 });
 
-await passo('à noite, sem a dose mas depois do simulado: o dia já rendeu e o anel diz meta batida', async () => {
+await passo('à noite, sem a dose mas depois do simulado: o dia já rendeu e o anel fecha com o total do dia', async () => {
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 20, itens, perfilExtra: { dias: { hoje: { r: 120, c: 90, e: 30, b: 0, xp: 0, k: 0, nc: 0, a: [], t: {} } } } });
   const hero = (await p.textContent('#vista-hoje .cartao.hero')).replace(/\s+/g, ' ');
   conferir('o dia já rendeu, com o resumo', /O dia já rendeu/.test(hero) && /120 itens hoje · 75% de acerto/.test(hero) && !/Cansado/.test(hero), hero.slice(0, 200));
   conferir('a dose mínima fica como opção', (await p.locator('.cartao.hero [data-acao="dose-minima"]').count()) === 1);
   const anel = (await p.textContent('#vista-hoje .anel .meio')).replace(/\s+/g, ' ').trim();
-  conferir('anel: 120 e meta batida, sem "120 de 20"', /^120\s*meta batida$/.test(anel), anel);
+  conferir('anel: 120 itens, fechado, sem "120 de 15"', /^120\s*itens$/.test(anel) && (await p.locator('#vista-hoje .anel circle.cheio').count()) === 1, anel);
+  const caixa = await p.evaluate(() => { const m = document.querySelector('#vista-hoje .anel .meio'); return [m.scrollWidth <= m.clientWidth + 1, m.scrollHeight <= m.clientHeight + 1]; });
+  conferir('o número cabe dentro do anel', caixa[0] && caixa[1], JSON.stringify(caixa));
   todosErros.push(...erros);
   await ctx.close();
 });

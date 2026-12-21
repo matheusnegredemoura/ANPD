@@ -496,7 +496,7 @@ function proximaAtividade(opts) {
   }
   // O artigo crônico (item errado 3 vezes ou mais) que espera leitura: dois minutos antes de seguir
   const p = [...pontos().values()].filter((x) => x.estado === 'ler' && x.cron > 0 && !x.k.startsWith('tm:') && ARTI.get(x.k)).sort((a, b) => b.cron - a.cron || errosRecentes(b) - errosRecentes(a) || b.erroT - a.erroT)[0];
-  if (p) return { id: 'ponto', titulo: 'Ler o ' + p.titulo.charAt(0).toLowerCase() + p.titulo.slice(1), sub: 'Padrão detectado: ' + resumoPonto(p), min: 2, acao: 'ponto-ler', dados: { k: p.k }, kicker: 'Antes de seguir' };
+  if (p) return { id: 'ponto', titulo: 'Ler o ' + p.titulo.charAt(0).toLowerCase() + p.titulo.slice(1), sub: 'Padrão detectado: ' + resumoPonto(p), min: 2, acao: 'ponto-ler', dados: { k: p.k }, kicker: 'Erro que se repete' };
   const rt = roteiroHoje(), i = rt.passos.findIndex((x) => !x.feito && x.go && !pular.includes(x.go.acao));
   if (i >= 0) {
     const x = rt.passos[i], g = x.go, h = hojeISO();
@@ -559,7 +559,7 @@ function htmlRoteiroHoje() {
   });
   html += '</div><p class="pequeno mudo">' + (stDoDia(rt.dia) ? 'Matéria nova: revisão do que venceu, pré-teste, lei, aula e questões do mesmo tema, nessa ordem; depois as intercaladas e as lacunas.' : 'A ordem é o método: revisão primeiro, depois questão, depois a lei onde você errou, depois a memorização com lacunas.') + ' <button class="linkish" data-acao="mais" data-sub="metodo">Entenda o método</button></p>';
   return '<div class="folha-cab"><div><span class="rotulo">Hoje · ' + feitos + ' de ' + rt.passos.length + '</span><h2>Roteiro de hoje</h2></div><button class="btn pequeno" data-acao="fechar-folha">Fechar</button></div>' +
-    '<div class="roteiro-folha" data-roteiro="1">' + curto + html + '</div>';
+    '<div class="roteiro-folha" data-roteiro="1">' + (doseFeita() ? '<p class="pequeno mudo nota-dose">A dose já feita não entra nesta conta: os passos são do plano do dia, à parte da dose.</p>' : '') + curto + html + '</div>';
 }
 function abrirRoteiroHoje() { abrirFolha(htmlRoteiroHoje(), 'Roteiro de hoje'); }
 // A folha do roteiro acompanha o estado: se algo muda com ela aberta, ela é redesenhada no lugar
@@ -643,11 +643,11 @@ function renderHoje() {
   // abaixo do destaque, só o que pede ação: sessões guardadas, o recomeço depois de muitos dias fora, a carta e o padrão
   // detectado. O secundário (semana, atraso curto, tempo, Jornada, modos, edital) fica em "Explorar", recolhido no celular.
   // Fluxo guiado (12/2026): o destaque tem um botão só, "Estudar agora", e a lista inteira fica como link secundário
-  const botaoRoteiro = prova || !rt.passos.length ? '' : '<button class="linkish ver-roteiro" data-acao="abrir-roteiro-hoje">Ver roteiro · ' + feitos + ' de ' + rt.passos.length + '</button>';
+  const botaoRoteiro = prova || !rt.passos.length ? '' : '<button class="linkish ver-roteiro" data-acao="abrir-roteiro-hoje">Ver roteiro do plano · ' + feitos + ' de ' + rt.passos.length + '</button>';
   const retorno = !prova && doseFeita() && at ? blocoMais15(at) : '';
   const heroi = '<div class="cartao destaque hero"><div class="heroi">' +
-    '<div><div class="dia saudacao">' + esc(prova ? 'Dia da prova' : saudacao()) + '</div><div class="data">' + esc(inicial(fmtData(h, { weekday: 'long', day: '2-digit', month: 'long' }))) +
-    (prova ? '' : ctx.tipo === 'dia' ? ' · meta ' + esc(ctx.dia.duracao) : '') + '</div></div>' + (prova ? '' : anel(d.r, metaDia())) + areaDose(at) + (prova ? '' : semanaHero()) +
+    '<div><div class="dia saudacao">' + esc(prova ? 'Dia da prova' : saudacao()) + '</div><div class="data"><span>' + esc(inicial(fmtData(h, { weekday: 'long', day: '2-digit', month: 'long' }))) + '</span>' +
+    (prova ? '' : ctx.tipo === 'dia' ? '<span class="meta-chip">meta ' + esc(ctx.dia.duracao) + '</span>' : '') + '</div></div>' + (prova ? '' : anel(d.r || 0, DOSE_N, doseFeita())) + areaDose(at) + (prova ? '' : semanaHero()) +
     (retorno || botaoRoteiro ? '<div class="hero-rodape">' + retorno + botaoRoteiro + '</div>' : '') + '</div></div>';
   const topo = '<div class="cartao proximo-passo">' + linhaProntidao() +
     '<p class="atividade">' + (prova ? 'Dia da prova: nada a estudar hoje.' : ctx.tipo === 'dia' ? esc(ctx.dia.atividade) : ctx.tipo === 'folga' ? '<span class="mudo">Dia livre por padrão. Próxima sessão, ' + esc(fmtData(ctx.prox.data, { weekday: 'short', day: '2-digit', month: '2-digit' })) + ':</span> ' + esc(ctx.prox.atividade) : 'Cronograma concluído: recomece pelos blocos mais fracos e pelo conteúdo do edital.') + '</p></div>';

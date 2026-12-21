@@ -119,6 +119,21 @@ function alvenaria(v) {
 const emOrdem = (v) => v === 'lei' || (v === 'mais' && UI.mais === 'glossario');
 for (const v of VISTAS) { const el = document.getElementById('vista-' + v); if (el) new MutationObserver(() => alvenaria(v)).observe(el, { childList: true }); }
 let alvenariaTimer = null;
+// Respiro embaixo do conteúdo do tamanho real da barra de abas (ela cresce com a fonte maior do iPhone): --abas-h passa
+// a ser a altura medida da barra mais a distância dela até a borda, e o .app soma o safe-area por cima disso
+(function medirAbas() {
+  const abas = document.getElementById('abas');
+  if (!abas || typeof ResizeObserver !== 'function') return;
+  const aplicar = () => {
+    const r = abas.getBoundingClientRect();
+    if (!r.height) return;
+    const ate = Math.max(0, window.innerHeight - r.bottom);
+    document.documentElement.style.setProperty('--abas-h', Math.ceil(r.height + ate) + 'px');
+  };
+  new ResizeObserver(aplicar).observe(abas);
+  window.addEventListener('resize', aplicar);
+  aplicar();
+})();
 window.addEventListener('resize', () => { clearTimeout(alvenariaTimer); alvenariaTimer = setTimeout(() => alvenaria(UI.vista), 150); });
 // Tabelas largas em fichas no celular (12/2026): cada célula leva o rótulo da coluna (data-c), e abaixo de 600 px o CSS
 // mostra cada linha como um cartão, com a primeira célula como título e os rótulos como legenda. No monitor, a tabela

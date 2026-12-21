@@ -20,7 +20,7 @@ await passo('antes da dose: saudação, dose no destaque e "Ver roteiro", sem a 
   conferir('dose no destaque', (await p.locator('.cartao.hero [data-acao="dose"]').count()) === 1);
   conferir('sem "mais 15 min" antes da dose', (await p.locator('.cartao.hero .mais15').count()) === 0);
   const btn = ((await p.textContent('.cartao.hero [data-acao="abrir-roteiro-hoje"]')) || '').trim();
-  const m = /^Ver roteiro · (\d+) de (\d+)$/.exec(btn);
+  const m = /^Ver roteiro do plano · (\d+) de (\d+)$/.exec(btn);
   conferir('botão Ver roteiro com feitos/total', !!m, btn);
   conferir('o roteiro não fica na tela', (await p.locator('#vista-hoje [data-roteiro], #vista-hoje .passo.atual').count()) === 0);
   await p.click('.cartao.hero [data-acao="abrir-roteiro-hoje"]');
@@ -58,6 +58,12 @@ await passo('dose feita: próximo passo opcional, maior retorno e Ver roteiro', 
   conferir('bloco "Se tiver mais 15 min", sem pontos prometidos', /^Se tiver mais 15 min/.test(bloco.trim()) && !/\d+[,.]?\d*\s*(pts|pontos)/.test(bloco), bloco);
   const op = p.locator('.cartao.hero .mais15 [data-acao="treinar-disciplina"]');
   conferir('a matéria que mais tira pontos está no bloco', (await op.count()) === 1, bloco);
+  // A dose não conta como passo do plano: a folha diz isso, para "0 de N" com a dose feita não parecer erro
+  await p.click('.cartao.hero [data-acao="abrir-roteiro-hoje"]');
+  await p.waitForSelector('#folha:not([hidden]) [data-roteiro]');
+  conferir('a folha explica que a dose fica fora da conta', /dose já feita não entra nesta conta/.test(await p.textContent('#folha .nota-dose').catch(() => '')));
+  await p.click('#folha [data-acao="fechar-folha"]');
+  await p.waitForSelector('#folha', { state: 'hidden' }).catch(() => {});
   const nome = ((await op.locator('b').textContent()) || '').trim();
   conferir('inglês não é empurrado', !/ingl/i.test(nome), nome);
   await op.click();
