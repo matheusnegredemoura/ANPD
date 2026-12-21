@@ -202,7 +202,10 @@ function prontidao() {
 function frasePior(pr) {
   const l = pr.pior;
   if (!l || pr.nota == null || l.perde < 1) return '';
-  const pouco = l.p == null ? ', ainda sem respostas' : l.conf < 1 ? ', pouco vista (' + Math.round(l.cobre * 100) + '% do banco)' : '';
+  // Com um bloco dominado fora (inglês), a parte vista é a dos blocos que ficam (português), não a da disciplina inteira
+  const bs = BLOCOS.filter((b) => b.disciplina === l.d && !blocoDominado(b.id)).flatMap((b) => (POR_BLOCO.get(b.id) || []).filter((q) => !q.al));
+  const cobre = bs.length && nomeFoco(l.d) !== (DI.get(l.d) || {}).nome ? bs.filter((q) => { const r = rec(q.id); return r && r[0] >= 0; }).length / bs.length : l.cobre;
+  const pouco = l.p == null ? ', ainda sem respostas' : l.conf < 1 ? ', pouco vista (' + Math.round(cobre * 100) + '% do banco)' : '';
   return 'Mais tira pontos: ' + nomeFoco(l.d) + ', cerca de ' + Math.round(l.perde) + ' dos ' + PONTOS_DISC[l.d] + pouco;
 }
 // Mistura praticada nos últimos 14 dias × peso de cada disciplina na prova: as intercaladas cobrem o que falta

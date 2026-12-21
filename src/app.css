@@ -1517,3 +1517,5 @@ details.doc>.doc-corpo{padding-bottom:14px;display:flex;flex-direction:column;ga
 .semana-pontos .sp.hoje i{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
 .semana-pontos .sp.futuro{opacity:.45}
 .semana-pontos .sp-txt{margin-left:auto;font-size:.8rem;color:rgba(255,255,255,.88)}
+/* Ciclo 4: atalhos de teclado só onde há teclado (no toque eram ruído embaixo do item) */
+@media (hover:none) and (pointer:coarse){.resp-rodape .atalhos{display:none}}
