@@ -1345,3 +1345,22 @@ details.como-funciona summary::after{content:"›";margin-left:6px;transition:tr
 details.como-funciona[open] summary::after{transform:rotate(90deg)}
 details.como-funciona p{margin:0 0 8px}
 @media (prefers-reduced-motion:reduce){details.como-funciona summary::after{transition:none}}
+
+/* ===== Página 1 · Hoje (auditoria por página) ===== */
+.contagem .grande{color:var(--ink)}
+.passo-min{display:block;font-size:.8rem;color:var(--ink-3);margin-top:1px}
+.passo-mais summary{min-height:44px;display:flex;align-items:center;font-size:.85rem;padding:0 12px 0 0}
+.pront-topo{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:.92rem;line-height:1.45}
+.pront-topo .pront-tit{flex-basis:100%;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.pront-topo .pront-num{font-size:1rem}
+.pront-topo .pront-num b{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pront-topo .pront-faixa{color:var(--ink-2)}
+.pront-topo .pront-pior{flex-basis:100%;margin-top:2px}
+.pront-topo>.linkish{flex-basis:100%;text-align:left;min-height:44px;display:flex;align-items:center}
+.cartao.proximo-passo .atividade{border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+.passo-mais summary{list-style:none;color:var(--accent)}
+.passo-mais summary::-webkit-details-marker{display:none}
+.passo-mais summary::after{content:"›";margin-left:6px;transition:transform .15s}
+.passo-mais[open] summary::after{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.passo-mais summary::after{transition:none}}
+.pront-topo .pront-faixa{flex-basis:100%}

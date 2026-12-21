@@ -31,8 +31,8 @@ await passo('prontidão no topo com a faixa provável', async () => {
   await p.goto(APP);
   await p.waitForTimeout(600);
   const t = (await p.textContent('.pront-topo')).replace(/\s+/g, ' ');
-  conferir('faixa provável no topo', /provavelmente entre -?\d+ e -?\d+/.test(t), t.slice(0, 200));
-  const m = /Prontidão: (-?\d+) de 120 pontos líquidos \(provavelmente entre (-?\d+) e (-?\d+)\)/.exec(t);
+  conferir('faixa provável no topo', /provavelmente entre -?\d+ e -?\d+/i.test(t), t.slice(0, 200));
+  const m = /Prontidão (-?\d+) de 120 pontos Provavelmente entre (-?\d+) e (-?\d+)\./.exec(t);
   conferir('a nota fica dentro da faixa', m && +m[2] <= +m[1] && +m[1] <= +m[3], m ? m.slice(1).join(' ') : t.slice(0, 120));
   await ctx.close();
 });

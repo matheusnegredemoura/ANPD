@@ -1,4 +1,4 @@
-// Hoje com o roteiro numa folha (12/2026): o destaque traz "Ver roteiro (feitos/total)", que abre o roteiro inteiro por
+// Hoje com o roteiro numa folha (12/2026): o destaque traz "Ver roteiro · feitos de total", que abre o roteiro inteiro por
 // cima da tela; um botão do roteiro fecha a folha e segue para a ação (sem sair do app pelo histórico). Feita a dose, a
 // linha "Maior retorno agora" abre questões da disciplina que mais tira pontos; com a dose e o roteiro feitos, o destaque
 // diz "Dia completo. Descanse." sem oferecer outra tarefa. A saudação segue a hora.
@@ -19,7 +19,7 @@ await passo('antes da dose: saudação, dose no destaque e "Ver roteiro", sem a 
   conferir('dose no destaque', (await p.locator('.cartao.hero [data-acao="dose"]').count()) === 1);
   conferir('sem maior retorno antes da dose', (await p.locator('.cartao.hero .maior-retorno').count()) === 0);
   const btn = ((await p.textContent('.cartao.hero [data-acao="abrir-roteiro-hoje"]')) || '').trim();
-  const m = /^Ver roteiro \((\d+)\/(\d+)\)$/.exec(btn);
+  const m = /^Ver roteiro · (\d+) de (\d+)$/.exec(btn);
   conferir('botão Ver roteiro com feitos/total', !!m, btn);
   conferir('o roteiro não fica na tela', (await p.locator('#vista-hoje [data-roteiro], #vista-hoje .passo.atual').count()) === 0);
   await p.click('.cartao.hero [data-acao="abrir-roteiro-hoje"]');

@@ -26,7 +26,7 @@ const titulos = async () => { await abrirRoteiro(p); return (await p.locator('.r
 await passo('o roteiro de ' + dia.data + ' traz questões, lei e aula do mesmo subtema, nessa ordem', async () => {
   const t = await titulos();
   const i = (re) => t.findIndex((x) => re.test(x));
-  const ordem = [i(/^2\. Questões do tema/), i(/^3\. Lei seca/), i(/^4\. Aula/)];
+  const ordem = [i(/^Questões do tema/), i(/^Lei seca/), i(/^Aula/)];
   if (ordem.some((x) => x < 0) || ordem.some((x, k) => k && x <= ordem[k - 1])) throw new Error(t.join(' | '));
   if (t.some((x) => /^Lei seca grifada$/.test(x))) throw new Error('lei seca repetida no roteiro');
 });
@@ -50,10 +50,10 @@ await passo('a aula dá baixa no passo do roteiro', async () => {
   await p.waitForTimeout(200);
   await p.click('.aba[data-vista="hoje"]');
   await abrirRoteiro(p);
-  const feito = await p.locator('.roteiro .passo.feito', { hasText: '4. Aula' }).count();
+  const feito = await p.locator('.roteiro .passo.feito', { hasText: 'Aula da trilha' }).count();
   if (!feito) throw new Error('passo da aula sem baixa');
   await abrirRoteiro(p);
-  const lei = await p.locator('.roteiro .passo.feito', { hasText: '3. Lei seca' }).count();
+  const lei = await p.locator('.roteiro .passo.feito', { hasText: 'Lei seca com grifos' }).count();
   conferir('a lei do dia também ficou feita (art. 6º lido)', lei === 1);
 });
 

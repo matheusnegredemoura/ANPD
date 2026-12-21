@@ -67,7 +67,7 @@ const nota = async (its) => {
   const t = (await r.p.textContent('#vista-hoje .pront-topo')).replace(/\s+/g, ' ');
   erros.push(...r.erros);
   await r.ctx.close();
-  const m = /Prontidão: (-?\d+) de \d+ pontos líquidos \(provavelmente entre (-?\d+) e (-?\d+)\)/.exec(t);
+  const m = /Prontidão (-?\d+) de \d+ pontos Provavelmente entre (-?\d+) e (-?\d+)\./.exec(t);
   return { t, n: m && Number(m[1]), larg: m && Number(m[3]) - Number(m[2]) };
 };
 await passo('com o mesmo acerto, pouca cobertura baixa a nota e alarga a faixa', async () => {

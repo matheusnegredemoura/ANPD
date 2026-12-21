@@ -29,7 +29,7 @@ await p.waitForTimeout(600);
 await passo('Hoje: prontidão no topo, Jornada recolhida e cartão da semana', async () => {
   conferir('prontidão no topo', /Prontidão/.test(await p.textContent('#vista-hoje .pront-topo')));
   conferir('Jornada recolhida', (await p.locator('details[data-det="jornada"][open]').count()) === 0);
-  conferir('resumo da Jornada com nível e missões', /nível \d+ · \d+\/\d+ missões/.test(await p.textContent('.jornada-resumo')));
+  conferir('resumo da Jornada com nível e missões', /nível \d+ · missões \d+ de \d+/.test(await p.textContent('.jornada-resumo')));
   const sem = (await p.textContent('.cartao.semana')).replace(/\s+/g, ' ');
   conferir('a discursiva sugerida é de tema com espelho oficial', oficiais.some((t) => sem.includes(t)), sem.slice(0, 200));
   conferir('discursiva e simulado da semana pendentes', /0 de 2/.test(sem) && /Discursiva da semana/.test(sem) && /Simulado da semana \(30 itens\)/.test(sem), sem.slice(0, 120));
