@@ -1,96 +1,100 @@
 bloco: lai
 // Decreto nº 7.845/2012 (credenciamento de segurança e tratamento de informação classificada), cobrado no item 10 de
 // Direito Administrativo do edital do cargo 3, ao lado da LAI e do Decreto nº 7.724/2012. Conferidos com fontes/dec7845.txt.
+// Lote revisado em 21/12/2026 (passada cega, conferência item a item e endurecimento): d78-01 a d78-44 reescritos no
+// mesmo dispositivo de origem; d78-45 a d78-56 cobrem pontos que faltavam (quem habilita posto de controle, ajustes do
+// art. 14, TCI, arquivamento, gráfica, guarda permanente, transferência de custódia, áreas, material, CIDIC antigo).
 
 === d78-01
-gab: C
+gab: E
 tema: adm-lai
 ref: dec7845 2
 trecho: credencial de segurança - certificado que autoriza pessoa para o tratamento de informação classificada
 armadilha: conceito
 dif: 2
-enunciado: Para o decreto que regula o tratamento de informação classificada no Executivo federal, a credencial de segurança é o certificado que habilita uma pessoa a tratar informação classificada, enquanto o credenciamento de segurança é o processo que habilita órgãos e entidades e credencia pessoas.
-comentario: Certo. Art. 2º, VI e VII, do Decreto nº 7.845/2012. Credencial é o documento; credenciamento é o processo.
+enunciado: Para os efeitos do Decreto nº 7.845/2012, credencial de segurança é o processo utilizado para habilitar órgão ou entidade, pública ou privada, e para credenciar pessoa para o tratamento de informação classificada, ao passo que credenciamento de segurança é o certificado que autoriza a pessoa a realizar esse tratamento.
+comentario: Errado. As definições estão trocadas. Credenciamento de segurança é o processo que habilita órgão ou entidade e credencia pessoa; credencial de segurança é o certificado que autoriza a pessoa ao tratamento de informação classificada (art. 2º, VI e VII).
 
 === d78-02
-gab: E
-tema: adm-lai
-ref: dec7845 2
-trecho: comprometimento - perda de segurança resultante do acesso não autorizado
-armadilha: conceito
-dif: 3
-enunciado: No Decreto nº 7.845/2012, comprometimento e quebra de segurança são sinônimos, ambos definidos como a ação ou omissão que gera risco à informação classificada, ainda que nenhum acesso indevido ocorra.
-comentario: Errado. Art. 2º, IV e XVI. Comprometimento é a perda de segurança resultante do acesso não autorizado; quebra de segurança é a ação ou omissão que implica comprometimento ou risco de comprometimento.
-
-=== d78-03
 gab: C
 tema: adm-lai
 ref: dec7845 2
-trecho: contrato sigiloso - ajuste, convênio ou termo de cooperação cujo objeto ou execução implique tratamento de informação classificada
-armadilha: conceito
-dif: 2
-enunciado: Um termo de cooperação entre órgãos públicos pode ser contrato sigiloso, nos termos do Decreto nº 7.845/2012, se a sua execução exigir o tratamento de informação classificada, mesmo que o objeto em si não seja sigiloso.
-comentario: Certo. Art. 2º, V. Basta que o objeto ou a execução implique tratamento de informação classificada.
+trecho: quebra de segurança - ação ou omissão que implica comprometimento ou risco de comprometimento de informação classificada em qualquer grau de sigilo
+trecho: comprometimento - perda de segurança resultante do acesso não autorizado
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: ao fim do expediente, um servidor deixou destrancado o cofre em que se guardava documento secreto, e não se apurou acesso de pessoa não autorizada ao documento. Assertiva: para os efeitos do Decreto nº 7.845/2012, a omissão do servidor caracteriza quebra de segurança, ainda que não se possa afirmar o comprometimento da informação.
+comentario: Certo. Quebra de segurança é a ação ou omissão que implica comprometimento ou simples risco de comprometimento (art. 2º, XVI): o cofre aberto já gera o risco. Comprometimento é a perda de segurança resultante de acesso não autorizado (art. 2º, IV), que no caso não foi apurado.
 
-=== d78-04
+=== d78-03
 gab: E
 tema: adm-lai
 ref: dec7845 2
-trecho: algoritmo de Estado - função matemática utilizada na cifração e na decifração, desenvolvido pelo Estado, para uso exclusivo em interesse do serviço de órgãos ou entidades do Poder Executivo federal
-armadilha: extrapolacao
+trecho: contrato sigiloso - ajuste, convênio ou termo de cooperação cujo objeto ou execução implique tratamento de informação classificada
+armadilha: caso
 dif: 3
-enunciado: Algoritmo de Estado, no Decreto nº 7.845/2012, é a função matemática de cifração desenvolvida pelo Estado e disponibilizada também a empresas privadas que contratem com a administração, para uso em seus próprios sistemas.
-comentario: Errado. Art. 2º, I. O algoritmo de Estado é para uso exclusivo em interesse do serviço de órgãos ou entidades do Poder Executivo federal.
+enunciado: Situação hipotética: uma autarquia firmou termo de cooperação com universidade federal para o desenvolvimento de sistema de uso geral, e, durante a execução, a equipe da universidade terá de operar base de dados com informação classificada como reservada. Assertiva: por não ser sigiloso o objeto do termo, o instrumento não se enquadra como contrato sigiloso para os efeitos do Decreto nº 7.845/2012.
+comentario: Errado. É contrato sigiloso o ajuste, convênio ou termo de cooperação cujo objeto ou cuja execução implique tratamento de informação classificada (art. 2º, V). No caso, a execução exige esse tratamento, o que é suficiente para o enquadramento.
+
+=== d78-04
+gab: C
+tema: adm-lai
+ref: dec7845 2
+trecho: para uso exclusivo em interesse do serviço de órgãos ou entidades do Poder Executivo federal
+armadilha: conceito
+dif: 2
+enunciado: No Decreto nº 7.845/2012, o algoritmo de Estado é a função matemática desenvolvida pelo próprio Estado e reservada, com exclusividade, ao interesse do serviço de órgãos ou entidades do Poder Executivo federal, enquanto recurso criptográfico é o sistema, programa, processo ou equipamento que emprega algoritmo simétrico ou assimétrico para cifrar ou decifrar.
+comentario: Certo. Art. 2º, I e XVII. O algoritmo de Estado é a função matemática; o recurso criptográfico é o meio (sistema, programa, processo ou equipamento, isolado ou em rede) que usa algoritmo para cifrar ou decifrar. A restrição de uso ao serviço do Executivo federal consta da própria definição.
 
 === d78-05
 gab: C
 tema: adm-lai
 ref: dec7845 2
 trecho: órgão de registro nível 2 - órgão ou entidade pública vinculada a órgão de registro nível 1 e por este habilitado
-armadilha: conceito
+armadilha: caso
 dif: 3
-enunciado: Uma autarquia vinculada a um ministério pode atuar como órgão de registro nível 2, desde que habilitada pelo próprio ministério, que, por sua vez, é órgão de registro nível 1 habilitado pelo Núcleo de Segurança e Credenciamento.
-comentario: Certo. Art. 2º, XIII e XIV. A cadeia de habilitação é: Núcleo habilita o nível 1 (ministério ou equivalente), e este habilita o nível 2 a ele vinculado.
+enunciado: Situação hipotética: uma autarquia federal, vinculada a ministério já habilitado pelo Núcleo de Segurança e Credenciamento como órgão de registro nível 1, pretende credenciar os próprios servidores para o tratamento de informação classificada. Assertiva: a autarquia poderá fazê-lo como órgão de registro nível 2, se habilitada pelo ministério a que se vincula, sem necessidade de habilitação pelo Núcleo.
+comentario: Certo. O órgão de registro nível 2 é o órgão ou a entidade pública vinculada a órgão de registro nível 1 e por este habilitado (art. 2º, XIV, e art. 7º, I). Habilitado, credencia as pessoas que com ele mantenham vínculo (art. 8º). O Núcleo habilita os órgãos de nível 1 (art. 3º, I).
 
 === d78-06
-gab: E
+gab: C
 tema: adm-lai
 ref: dec7845 2
 trecho: posto de controle - unidade de órgão ou entidade pública ou privada, habilitada, responsável pelo armazenamento de informação classificada em qualquer grau de sigilo
-armadilha: sujeito
-dif: 2
-enunciado: O posto de controle, no Decreto nº 7.845/2012, é unidade exclusivamente pública, não podendo entidade privada ser habilitada para armazenar informação classificada.
-comentario: Errado. Art. 2º, XV, e art. 11. O posto de controle pode ser unidade de órgão ou entidade pública ou privada, desde que habilitada.
+armadilha: comparacao
+dif: 3
+enunciado: Uma entidade privada pode abrigar posto de controle, unidade habilitada responsável pelo armazenamento de informação classificada, mas não pode ser órgão de registro, qualidade que o Decreto nº 7.845/2012 reserva apenas a ministérios ou órgãos de nível equivalente e a órgãos ou entidades públicas a eles vinculados.
+comentario: Certo. O posto de controle é unidade de órgão ou entidade pública ou privada (art. 2º, XV, e art. 11). Já o órgão de registro nível 1 é ministério ou órgão de nível equivalente, e o de nível 2 é órgão ou entidade pública vinculada ao de nível 1 (art. 2º, XIII e XIV).
 
 === d78-07
 gab: C
 tema: adm-lai
 ref: dec7845 3
-trecho: órgão central de credenciamento de segurança, instituído no âmbito do Gabinete de Segurança Institucional da Presidência da República
+trecho: credenciar pessoa que mantenha vínculo de qualquer natureza com o Gabinete de Segurança Institucional da Presidência da República para o tratamento de informação classificada
 armadilha: sujeito
-dif: 2
-enunciado: O Núcleo de Segurança e Credenciamento, que funciona no Gabinete de Segurança Institucional da Presidência da República, é o órgão central de credenciamento de segurança e habilita os órgãos de registro nível 1.
-comentario: Certo. Art. 3º, caput e I, do Decreto nº 7.845/2012, que remete ao art. 37 da LAI.
+dif: 3
+enunciado: O Núcleo de Segurança e Credenciamento habilita os órgãos de registro nível 1 e os postos de controle desses órgãos, e a competência que o Decreto nº 7.845/2012 lhe atribui para credenciar pessoas refere-se às que mantenham vínculo, de qualquer natureza, com o Gabinete de Segurança Institucional da Presidência da República.
+comentario: Certo. Art. 3º, I, II e IV. As pessoas vinculadas a órgão de registro nível 1 são credenciadas por esse órgão (art. 7º, III), e as vinculadas a órgão de nível 2, por este (art. 8º). O Núcleo também habilita entidade privada vinculada ao GSI e fiscaliza o cumprimento das normas de credenciamento.
 
 === d78-08
 gab: E
 tema: adm-lai
 ref: dec7845 7
-trecho: habilitar órgão de registro nível 2 para credenciar pessoa para o tratamento de informação classificada
+trecho: credenciar pessoa que com ele mantenha vínculo de qualquer natureza para o tratamento de informação classificada
 armadilha: sujeito
 dif: 3
-enunciado: Compete ao Núcleo de Segurança e Credenciamento habilitar diretamente os órgãos de registro nível 2, sem participação dos órgãos de registro nível 1.
-comentario: Errado. Art. 7º, I. Quem habilita o órgão de registro nível 2 é o órgão de registro nível 1. O Núcleo habilita os de nível 1 (art. 3º, I).
+enunciado: Compete ao órgão de registro nível 1 habilitar órgão de registro nível 2 e os postos de controle dos órgãos e entidades que com ele mantenham vínculo, ao passo que o credenciamento das pessoas a ele vinculadas, para o tratamento de informação classificada, é atribuição do Núcleo de Segurança e Credenciamento.
+comentario: Errado. O órgão de registro nível 1 também credencia a pessoa que com ele mantenha vínculo de qualquer natureza e realiza a inspeção e a investigação necessárias (art. 7º, III e IV). O Núcleo credencia as pessoas vinculadas ao Gabinete de Segurança Institucional (art. 3º, IV).
 
 === d78-09
 gab: C
 tema: adm-lai
 ref: dec7845 8
-trecho: Compete ao órgão de registro nível 2 realizar investigação e credenciar pessoa que com ele mantenha vínculo de qualquer natureza
-armadilha: literal
-dif: 2
-enunciado: O órgão de registro nível 2 pode investigar e credenciar, para o tratamento de informação classificada, as pessoas que com ele tenham vínculo de qualquer natureza.
-comentario: Certo. Art. 8º, caput. O parágrafo único admite ainda que o nível 1 lhe delegue a inspeção e a investigação do art. 7º, IV.
+trecho: poderá ser delegada a órgão de registro nível 2
+armadilha: sujeito
+dif: 3
+enunciado: A inspeção e a investigação para credenciamento de segurança que competem ao órgão de registro nível 1 podem ser delegadas a órgão de registro nível 2, o qual, independentemente dessa delegação, já investiga e credencia as pessoas que com ele mantenham vínculo de qualquer natureza.
+comentario: Certo. O órgão de registro nível 2 tem competência própria para investigar e credenciar quem com ele mantenha vínculo (art. 8º, caput). Além disso, pode receber, por delegação, a inspeção e a investigação que o art. 7º, IV, atribui ao órgão de nível 1 (art. 8º, parágrafo único).
 
 === d78-10
 gab: E
@@ -99,258 +103,258 @@ ref: dec7845 5
 trecho: Compete ao Comitê Gestor da Segurança da Informação instituído pelo Decreto nº 9.637, de 26 de dezembro de 2018
 armadilha: revogado
 dif: 3
-enunciado: Cabe ao Comitê Gestor de Credenciamento de Segurança, coordenado pelo GSI e composto por representantes de ministérios, propor as diretrizes gerais de credenciamento de segurança para tratamento de informação classificada.
-comentario: Errado. O art. 4º, que criava o Comitê Gestor de Credenciamento de Segurança, foi revogado pelo Decreto nº 9.832/2019. Pela redação atual do art. 5º, essa competência é do Comitê Gestor da Segurança da Informação, instituído pelo Decreto nº 9.637/2018.
+enunciado: Na redação vigente do Decreto nº 7.845/2012, cabe ao Comitê Gestor de Credenciamento de Segurança, colegiado coordenado pelo Gabinete de Segurança Institucional da Presidência da República, propor as diretrizes gerais de credenciamento de segurança para o tratamento de informação classificada.
+comentario: Errado. O art. 4º, que criava o Comitê Gestor de Credenciamento de Segurança, foi revogado pelo Decreto nº 9.832/2019. Na redação atual do art. 5º, propor essas diretrizes compete ao Comitê Gestor da Segurança da Informação, instituído pelo Decreto nº 9.637/2018.
 
 === d78-11
 gab: C
 tema: adm-lai
 ref: dec7845 5
-trecho: definir parâmetros e requisitos mínimos para
-armadilha: literal
+trecho: avaliar periodicamente o cumprimento do disposto neste Decreto
+armadilha: sujeito
 dif: 3
-enunciado: Compete ao Comitê Gestor da Segurança da Informação definir os parâmetros e requisitos mínimos tanto para a qualificação técnica de órgãos e entidades a serem credenciados quanto para a concessão de credencial de segurança a pessoas.
-comentario: Certo. Art. 5º, II, “a” e “b”, na redação dada pelo Decreto nº 9.832/2019.
+enunciado: Ao Comitê Gestor da Segurança da Informação compete avaliar periodicamente o cumprimento do Decreto nº 7.845/2012, ao passo que a fiscalização do cumprimento das normas e dos procedimentos de credenciamento cabe ao Núcleo de Segurança e Credenciamento e, no âmbito de suas competências, ao órgão de registro nível 1.
+comentario: Certo. Avaliar periodicamente o cumprimento do decreto é competência do Comitê, ao lado da proposição de diretrizes gerais (art. 5º, I e III). Fiscalizar o cumprimento das normas e procedimentos de credenciamento e de tratamento de informação classificada é competência do Núcleo (art. 3º, VI) e do órgão de registro nível 1 (art. 7º, V).
 
 === d78-12
-gab: C
+gab: E
 tema: adm-lai
 ref: dec7845 6
 trecho: exercerá as funções de autoridade nacional de segurança para tratamento de informação classificada decorrente de tratados, acordos ou atos internacionais
 armadilha: sujeito
 dif: 3
-enunciado: O Gabinete de Segurança Institucional da Presidência da República exerce as funções de autoridade nacional de segurança para o tratamento de informação classificada que decorra de tratados, acordos ou atos internacionais.
-comentario: Certo. Art. 6º, parágrafo único. O GSI também participa das negociações desses atos em articulação com o Ministério das Relações Exteriores (art. 6º, II).
+enunciado: Quanto à informação classificada decorrente de tratados, acordos ou atos internacionais, o Gabinete de Segurança Institucional da Presidência da República participa das negociações desses atos, mas as funções de autoridade nacional de segurança para o tratamento dessa informação são exercidas pelo Ministério das Relações Exteriores.
+comentario: Errado. É o próprio GSI que exerce as funções de autoridade nacional de segurança para o tratamento de informação classificada decorrente de tratados, acordos ou atos internacionais (art. 6º, parágrafo único). Ele participa das negociações em articulação com o Ministério das Relações Exteriores (art. 6º, II).
 
 === d78-13
-gab: E
+gab: C
 tema: adm-lai
 ref: dec7845 6
 trecho: informar sobre eventuais danos referidos no inciso III do caput ao país ou à organização internacional de origem, sempre que necessário, pela via diplomática
-armadilha: extrapolacao
-dif: 3
-enunciado: Ocorrida quebra de segurança que afete informação recebida de país estrangeiro, o GSI deve comunicar os danos diretamente ao governo estrangeiro, sendo vedado o uso da via diplomática para esse fim.
-comentario: Errado. Art. 6º, IV. O GSI informa os danos ao país ou à organização de origem, sempre que necessário, justamente pela via diplomática.
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: apurou-se quebra de segurança que causou dano a informação classificada recebida pelo Brasil de organização internacional. Assertiva: compete ao Gabinete de Segurança Institucional da Presidência da República acompanhar as averiguações e o processo de avaliação e recuperação dos danos e, sempre que necessário, informá-los à organização de origem pela via diplomática.
+comentario: Certo. Art. 6º, III e IV. O GSI acompanha as averiguações e os processos de avaliação e recuperação dos danos decorrentes de quebra de segurança e, sempre que necessário, informa o país ou a organização internacional de origem, pela via diplomática.
 
 === d78-14
-gab: C
+gab: E
 tema: adm-lai
 ref: dec7845 9
 trecho: realizar o controle das credenciais de segurança das pessoas que com ele mantenham vínculo de qualquer natureza
 armadilha: sujeito
 dif: 2
-enunciado: Ao posto de controle cabe controlar as credenciais de segurança das pessoas que a ele estejam vinculadas e garantir a segurança da informação classificada sob sua responsabilidade.
-comentario: Certo. Art. 9º, I e II, do Decreto nº 7.845/2012.
+enunciado: Ao posto de controle, unidade habilitada responsável pelo armazenamento de informação classificada, compete garantir a segurança da informação sob sua responsabilidade e conceder credencial de segurança às pessoas que com ele mantenham vínculo de qualquer natureza.
+comentario: Errado. O posto de controle realiza o controle das credenciais de segurança das pessoas a ele vinculadas e garante a segurança da informação sob sua responsabilidade (art. 9º), mas não concede credencial. Credenciar pessoa é competência do Núcleo e dos órgãos de registro (arts. 3º, IV, 7º, III, e 8º).
 
 === d78-15
-gab: E
+gab: C
 tema: adm-lai
 ref: dec7845 10
 trecho: designação de gestor de segurança e credenciamento, e de seu substituto
-armadilha: rol
+armadilha: comparacao
 dif: 3
-enunciado: A habilitação de órgão público para o credenciamento de segurança depende apenas da comprovação de qualificação técnica, dispensada a indicação de responsável específico pela segurança da informação classificada.
-comentario: Errado. Art. 10. Além da qualificação técnica, exige-se a designação de gestor de segurança e credenciamento e de seu substituto.
+enunciado: Ao contrário do que se exige da entidade privada que pretenda ser posto de controle, a habilitação de órgão ou entidade pública para o credenciamento de segurança não depende de regularidade fiscal nem de aprovação em inspeção, mas apenas de qualificação técnica comprovada e da designação de gestor de segurança e credenciamento e de seu substituto.
+comentario: Certo. O art. 10 condiciona a habilitação de órgãos e entidades públicas à qualificação técnica comprovada e à designação de gestor de segurança e credenciamento, com substituto. Regularidade fiscal, expectativa de contrato sigiloso e aprovação em inspeção são exigidas da entidade privada que pretenda ser posto de controle (art. 11).
 
 === d78-16
-gab: C
+gab: E
 tema: adm-lai
 ref: dec7845 11
 trecho: expectativa de assinatura de contrato sigiloso
-armadilha: rol
+armadilha: caso
 dif: 3
-enunciado: Para ser habilitada como posto de controle, a entidade privada precisa, entre outros requisitos, estar em situação fiscal regular, ter expectativa de assinar contrato sigiloso e ser aprovada em inspeção para habilitação de segurança.
-comentario: Certo. Art. 11, I, III e V. Também se exigem qualificação técnica e a designação de gestor de segurança e credenciamento com substituto.
+enunciado: Situação hipotética: empresa privada com regularidade fiscal, qualificação técnica comprovada, gestor de segurança e credenciamento e substituto designados e aprovação em inspeção requereu habilitação como posto de controle, por ter a expectativa de firmar contrato sigiloso com um ministério. Assertiva: impõe-se o indeferimento do pedido, pois a habilitação de entidade privada pressupõe contrato sigiloso já celebrado.
+comentario: Errado. O art. 11, III, exige a expectativa de assinatura de contrato sigiloso, e não contrato já celebrado, ao lado da regularidade fiscal, da qualificação técnica, da designação de gestor e substituto e da aprovação em inspeção para habilitação de segurança. A empresa do caso atende aos requisitos.
 
 === d78-17
-gab: E
+gab: C
 tema: adm-lai
 ref: dec7845 12
 trecho: solicitação do órgão ou entidade pública ou privada em que a pessoa exerce atividade
-armadilha: sujeito
+armadilha: caso
 dif: 3
-enunciado: Situação hipotética: um analista, por iniciativa própria, requereu credencial de segurança para tratar informação classificada de seu interesse acadêmico. Assertiva: o pedido pessoal do interessado atende ao requisito de solicitação previsto no Decreto nº 7.845/2012.
-comentario: Errado. Art. 12, I. A credencial depende de solicitação do órgão ou entidade em que a pessoa exerce atividade, além do formulário com autorização para investigação, da aptidão verificada e da declaração de conhecimento das normas.
+enunciado: Situação hipotética: empregado de empresa privada habilitada como posto de controle precisa tratar informação classificada na execução de contrato sigiloso e requereu, em nome próprio, credencial de segurança. Assertiva: o requerimento do empregado não basta, pois a concessão da credencial depende de solicitação da entidade em que ele exerce atividade, ainda que privada.
+comentario: Certo. Art. 12, I. A credencial depende de solicitação do órgão ou da entidade, pública ou privada, em que a pessoa exerce atividade. Exigem-se ainda o formulário com dados pessoais e autorização para investigação, a aptidão verificada na investigação e a declaração de conhecimento das normas.
 
 === d78-18
-gab: C
+gab: E
 tema: adm-lai
 ref: dec7845 12
-trecho: aptidão para o tratamento da informação classificada, verificada na investigação
-armadilha: rol
-dif: 2
-enunciado: A concessão de credencial de segurança exige que a pessoa preencha formulário com seus dados e autorize a investigação, na qual será verificada sua aptidão para tratar informação classificada.
-comentario: Certo. Art. 12, II e III. A decisão resulta de análise objetiva dos requisitos (art. 13).
+trecho: preenchimento de formulário com dados pessoais e autorização para investigação
+armadilha: extrapolacao
+dif: 3
+enunciado: A concessão de credencial de segurança exige que a pessoa preencha formulário com seus dados pessoais e declare conhecer as normas e os procedimentos de credenciamento e de tratamento de informação classificada, e a investigação em que se verifica sua aptidão independe de autorização do investigado.
+comentario: Errado. O formulário preenchido pelo interessado contém, além dos dados pessoais, a autorização para a investigação (art. 12, II), na qual se verifica a aptidão para o tratamento de informação classificada (art. 12, III). A investigação, portanto, é autorizada pelo próprio investigado.
 
 === d78-19
-gab: E
+gab: C
 tema: adm-lai
 ref: dec7845 13
 trecho: resultarão da análise objetiva dos requisitos previstos neste Decreto
-armadilha: conceito
+armadilha: caso
 dif: 2
-enunciado: A concessão de credencial de segurança é ato discricionário, baseado em juízo subjetivo de confiança da autoridade, que pode negá-la mesmo quando todos os requisitos estão preenchidos.
-comentario: Errado. Art. 13. A habilitação e a concessão de credencial resultam da análise objetiva dos requisitos do decreto.
+enunciado: Situação hipotética: servidor indicado por seu órgão preencheu todos os requisitos do Decreto nº 7.845/2012 para receber credencial de segurança, mas a autoridade competente negou a concessão por não ter confiança pessoal nele. Assertiva: a negativa contraria o decreto, segundo o qual a concessão de credencial de segurança resulta da análise objetiva dos requisitos nele previstos.
+comentario: Certo. Art. 13. Tanto a habilitação para credenciamento quanto a concessão de credencial resultam da análise objetiva dos requisitos do decreto; a aptidão é verificada na investigação (art. 12, III), e não por juízo pessoal de confiança da autoridade.
 
 === d78-20
-gab: C
+gab: E
 tema: adm-lai
 ref: dec7845 15
 trecho: Cada órgão de registro terá no mínimo um posto de controle, habilitado
-armadilha: numero
-dif: 2
-enunciado: Todo órgão de registro deve contar com pelo menos um posto de controle habilitado.
-comentario: Certo. Art. 15 do Decreto nº 7.845/2012.
+armadilha: extrapolacao
+dif: 3
+enunciado: A exigência, feita pelo Decreto nº 7.845/2012, de ao menos um posto de controle habilitado alcança somente os órgãos de registro nível 1, pois os órgãos de registro nível 2, por serem habilitados por aqueles, se valem do posto de controle do órgão que os habilitou.
+comentario: Errado. O art. 15 determina que cada órgão de registro tenha no mínimo um posto de controle habilitado, sem distinguir o nível. A regra vale, portanto, também para o órgão de registro nível 2.
 
 === d78-21
-gab: E
+gab: C
 tema: adm-lai
 ref: dec7845 16
-trecho: o credenciamento de segurança no território nacional se dará somente se houver tratado, acordo, memorando de entendimento ou ajuste técnico
-armadilha: excecao
-dif: 3
-enunciado: Para a troca de informação classificada com organização estrangeira, o credenciamento de segurança no território nacional pode ser feito independentemente de instrumento firmado com a República Federativa do Brasil, bastando a reciprocidade de fato.
-comentario: Errado. Art. 16. O credenciamento só se dará se houver tratado, acordo, memorando de entendimento ou ajuste técnico entre o país ou a organização e o Brasil.
+trecho: se dará somente se houver tratado, acordo, memorando de entendimento ou ajuste técnico
+armadilha: absoluto
+dif: 2
+enunciado: Para a troca e o tratamento de informação classificada com organização estrangeira, o credenciamento de segurança no território nacional só ocorre quando há instrumento firmado entre ela e o Brasil, admitindo-se para tanto, além de tratado ou acordo, o memorando de entendimento e o ajuste técnico.
+comentario: Certo. Art. 16. O credenciamento de segurança no território nacional se dá somente se houver tratado, acordo, memorando de entendimento ou ajuste técnico firmado entre o país ou a organização estrangeira e a República Federativa do Brasil.
 
 === d78-22
 gab: C
 tema: adm-lai
 ref: dec7845 18
-trecho: restritos a pessoas com necessidade de conhecê-la e que sejam credenciadas
-armadilha: conceito
-dif: 2
-enunciado: O acesso à informação classificada exige, como regra, que a pessoa esteja credenciada e tenha necessidade de conhecer a informação, sem prejuízo das atribuições dos agentes públicos autorizados por lei.
-comentario: Certo. Art. 18, caput. Credencial sozinha não basta: é preciso também a necessidade de conhecer.
+trecho: sem prejuízo das atribuições dos agentes públicos autorizados na legislação
+armadilha: excecao
+dif: 3
+enunciado: A regra que restringe o acesso a informação classificada às pessoas credenciadas e com necessidade de conhecê-la não afasta as atribuições dos agentes públicos autorizados na legislação, de modo que a credencial de segurança não é o único título de acesso admitido pelo Decreto nº 7.845/2012.
+comentario: Certo. O art. 18, caput, exige credenciamento e necessidade de conhecer, mas ressalva as atribuições dos agentes públicos autorizados na legislação. O parágrafo único admite ainda, excepcionalmente, o acesso de pessoa não credenciada mediante assinatura do Termo de Compromisso de Manutenção de Sigilo.
 
 === d78-23
 gab: E
 tema: adm-lai
 ref: dec7845 18
-trecho: poderá, excepcionalmente, ser permitido mediante assinatura de Termo de Compromisso de Manutenção de Sigilo - TCMS
-armadilha: absoluto
+trecho: O acesso à informação classificada em qualquer grau de sigilo a pessoa não credenciada ou não autorizada por legislação poderá, excepcionalmente, ser permitido mediante assinatura de Termo de Compromisso de Manutenção de Sigilo - TCMS
+armadilha: fecho
 dif: 3
-enunciado: Pessoa não credenciada nem autorizada por lei nunca pode ter acesso a informação classificada, ainda que assine compromisso de manter o sigilo.
-comentario: Errado. Art. 18, parágrafo único. Excepcionalmente, o acesso pode ser permitido mediante assinatura do TCMS, sob pena de responsabilidade penal, civil e administrativa.
+enunciado: Situação hipotética: perito externo, sem credencial de segurança nem autorização legal, precisa examinar documento de uma autarquia que contém informação classificada. Assertiva: o acesso poderá ser permitido, em caráter excepcional, mediante assinatura do Termo de Compromisso de Manutenção de Sigilo, desde que a informação esteja classificada no grau reservado.
+comentario: Errado. O art. 18, parágrafo único, admite o acesso excepcional de pessoa não credenciada, mediante assinatura do TCMS, a informação classificada em qualquer grau de sigilo, e não só no reservado. Pelo termo, a pessoa se obriga a manter o sigilo, sob pena de responsabilidade penal, civil e administrativa.
 
 === d78-24
-gab: C
+gab: E
 tema: adm-lai
 ref: dec7845 20
 trecho: poderá limitar-se, quando necessário, aos seus respectivos números, datas de expedição e ementas
-armadilha: literal
+armadilha: absoluto
 dif: 3
-enunciado: Atos normativos sobre informação classificada podem ter a publicação restrita ao número, à data de expedição e à ementa, redigida de forma a preservar o sigilo.
-comentario: Certo. Art. 20. A regra vale também para atos sobre informação protegida por sigilo legal ou judicial.
+enunciado: Os atos normativos relativos a informação classificada em qualquer grau de sigilo ou protegida por sigilo legal ou judicial são publicados, obrigatoriamente, apenas por seus números, datas de expedição e ementas, redigidas de modo a não comprometer o sigilo.
+comentario: Errado. O art. 20 prevê faculdade: a publicação poderá limitar-se, quando necessário, aos números, às datas de expedição e às ementas. A restrição não é obrigatória em todos os casos. A parte sobre o sigilo legal ou judicial está correta.
 
 === d78-25
-gab: E
+gab: C
 tema: adm-lai
 ref: dec7845 22
 trecho: O documento ultrassecreto é considerado DC desde sua classificação ou reclassificação
 armadilha: excecao
-dif: 2
-enunciado: O documento ultrassecreto só passa a ser considerado Documento Controlado (DC) se a autoridade, após a classificação, optar expressamente pelos procedimentos adicionais de controle.
-comentario: Errado. Art. 22. O ultrassecreto é DC desde a classificação ou reclassificação; para os demais, os controles adicionais do art. 21 são faculdade do órgão.
+dif: 3
+enunciado: Os procedimentos adicionais de controle próprios do Documento Controlado (DC) são de adoção facultativa pelo órgão ou entidade, e somente o documento ultrassecreto é DC por força do próprio decreto, a partir de sua classificação ou reclassificação.
+comentario: Certo. O art. 21 dispõe que o órgão ou entidade poderá adotar os procedimentos adicionais de controle, caso em que o documento se denomina DC. Já o ultrassecreto é considerado DC desde a classificação ou reclassificação (art. 22), sem depender dessa opção.
 
 === d78-26
-gab: C
+gab: E
 tema: adm-lai
 ref: dec7845 21
 trecho: lavratura anual de termo de inventário, pelo órgão ou entidade expedidor e pelo órgão ou entidade receptor
-armadilha: numero
-dif: 3
-enunciado: Entre os procedimentos adicionais de controle do Documento Controlado está o termo de inventário, lavrado anualmente tanto pelo órgão expedidor quanto pelo receptor.
-comentario: Certo. Art. 21, III. Os outros são a identificação dos destinatários em protocolo e recibo, o termo de custódia e o termo de transferência de custódia ou guarda.
-
-=== d78-27
-gab: E
-tema: adm-lai
-ref: dec7845 24
-trecho: a expressão em diagonal "Documento Controlado (DC)" e o número de controle, que indicará o agente público custodiante
 armadilha: sujeito
 dif: 3
-enunciado: O número de controle aposto em todas as páginas do Documento Controlado identifica a autoridade classificadora que o produziu.
-comentario: Errado. Art. 24. O número de controle indica o agente público custodiante, e a expressão “Documento Controlado (DC)” vai em diagonal na capa e em todas as páginas.
+enunciado: Entre os procedimentos adicionais de controle do Documento Controlado, que incluem a identificação dos destinatários em protocolo e recibo específicos, o termo de inventário é lavrado anualmente apenas pelo órgão ou entidade expedidor, e o termo de transferência de custódia ou guarda identifica os agentes públicos substituto e substituído.
+comentario: Errado. O termo de inventário é lavrado anualmente pelo órgão ou entidade expedidor e também pelo receptor (art. 21, III). A parte final está correta: o termo de transferência identifica os agentes públicos substituto e substituído (art. 21, § 3º, II).
 
-=== d78-28
+=== d78-27
 gab: C
 tema: adm-lai
-ref: dec7845 23
-trecho: As páginas serão numeradas seguidamente, devendo cada uma conter indicação do total de páginas que compõe o documento
+ref: dec7845 24
+trecho: o número de controle, que indicará o agente público custodiante
 armadilha: literal
 dif: 2
-enunciado: Em documento com informação classificada, a marcação do grau de sigilo vai no cabeçalho e no rodapé das páginas e nas capas, e cada página traz sua numeração e o total de páginas do documento.
-comentario: Certo. Art. 23, caput e § 1º. A marcação não pode prejudicar a compreensão da informação (§ 2º).
+enunciado: Além da marcação do grau de sigilo, o Documento Controlado traz, na capa e em todas as páginas, a expressão “Documento Controlado (DC)” em diagonal e um número de controle, pelo qual se identifica o agente público que tem a custódia do documento, e não a autoridade que o classificou.
+comentario: Certo. Art. 24. O DC recebe a marcação do art. 23 e, na capa e em todas as páginas, a expressão em diagonal e o número de controle, que indica o agente público custodiante.
+
+=== d78-28
+gab: E
+tema: adm-lai
+ref: dec7845 23
+trecho: A marcação será feita nos cabeçalhos e rodapés das páginas que contiverem informação classificada e nas capas do documento
+armadilha: extrapolacao
+dif: 3
+enunciado: A marcação do grau de sigilo é aposta nas capas e nos cabeçalhos e rodapés de todas as páginas do documento, contenham ou não informação classificada, e cada página, numerada seguidamente, indica o total de páginas que compõem o documento.
+comentario: Errado. A marcação vai nas capas e nos cabeçalhos e rodapés das páginas que contiverem informação classificada (art. 23, caput), e não em todas. A parte final está correta: as páginas são numeradas seguidamente, com indicação do total (art. 23, § 1º).
 
 === d78-29
-gab: E
+gab: C
 tema: adm-lai
 ref: dec7845 26
 trecho: no envelope externo não constará indicação do grau de sigilo ou do teor do documento
-armadilha: comparacao
-dif: 2
-enunciado: Na expedição de documento classificado em envelopes duplos, o grau de sigilo deve constar do envelope externo, para que os responsáveis pelo transporte adotem os cuidados devidos.
-comentario: Errado. Art. 26, II e III. O envelope externo não indica grau de sigilo nem teor; destinatário e grau de sigilo vão no envelope interno.
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: para expedir documento reservado de interesse exclusivo do destinatário, um servidor usou envelopes duplos, registrou no envelope interno o destinatário, o grau de sigilo e a palavra “PESSOAL” e nada indicou, no envelope externo, quanto ao sigilo ou ao teor do documento. Assertiva: nesses pontos, o servidor observou o Decreto nº 7.845/2012.
+comentario: Certo. Art. 26, I a III e V. Os documentos classificados seguem em envelopes duplos; o externo não indica grau de sigilo nem teor; o interno traz o destinatário e o grau de sigilo, e recebe a palavra “PESSOAL” quando o documento é de interesse exclusivo do destinatário (ver também o art. 29, § 2º).
 
 === d78-30
-gab: C
+gab: E
 tema: adm-lai
 ref: dec7845 29
 trecho: Envelopes internos contendo a marca “PESSOAL” somente poderão ser abertos pelo destinatário
 armadilha: excecao
 dif: 3
-enunciado: O envelope interno marcado como “PESSOAL” só pode ser aberto pelo próprio destinatário, ao passo que os demais envelopes internos podem ser abertos também por representante autorizado ou por autoridade hierarquicamente superior.
-comentario: Certo. Art. 29, §§ 1º e 2º, e art. 26, V.
+enunciado: Situação hipotética: chegou a um ministério, por correspondência, documento secreto cujo envelope interno trazia a marca “PESSOAL”, e, ausente o destinatário, a autoridade a que ele se subordina abriu o envelope. Assertiva: a abertura foi regular, pois o envelope interno pode ser aberto pelo destinatário, por seu representante autorizado ou por autoridade hierarquicamente superior.
+comentario: Errado. A regra invocada é a do art. 29, § 1º, que vale para os envelopes internos em geral. O envelope interno com a marca “PESSOAL” somente pode ser aberto pelo destinatário (art. 29, § 2º), de modo que a abertura pelo superior foi irregular.
 
 === d78-31
-gab: E
+gab: C
 tema: adm-lai
 ref: dec7845 27
 trecho: vedada sua postagem
 armadilha: excecao
 dif: 2
-enunciado: O documento ultrassecreto pode ser enviado pelos Correios, desde que em envelopes duplos lacrados e com aviso de recebimento.
-comentario: Errado. Art. 27. O ultrassecreto é entregue pessoalmente por agente público autorizado ou transmitido por meio eletrônico com criptografia compatível; a postagem é vedada.
+enunciado: O documento com informação classificada no grau ultrassecreto pode ser transmitido por meio eletrônico, desde que com recursos de criptografia compatíveis com o grau de classificação, mas não pode ser postado, e a entrega física deve ser feita pessoalmente por agente público autorizado.
+comentario: Certo. Art. 27. A expedição, a condução e a entrega do documento ultrassecreto são feitas pessoalmente, por agente público autorizado, ou por transmissão eletrônica com criptografia compatível com o grau de classificação; a postagem é vedada.
 
 === d78-32
-gab: C
+gab: E
 tema: adm-lai
 ref: dec7845 28
-trecho: será feita pelos meios de comunicação disponíveis, com recursos de criptografia compatíveis com o grau de sigilo ou, se for o caso, por via diplomática
+trecho: será feita pelos meios de comunicação disponíveis, com recursos de criptografia compatíveis com o grau de sigilo ou, se for o caso, por via diplomática, sem prejuízo da entrega pessoal
 armadilha: comparacao
 dif: 3
-enunciado: Diferentemente do ultrassecreto, o documento secreto ou reservado pode ser expedido pelos meios de comunicação disponíveis, com criptografia compatível ou, se for o caso, pela via diplomática, sem prejuízo da entrega pessoal.
-comentario: Certo. Art. 28, em contraste com o art. 27.
+enunciado: Situação hipotética: um órgão sediado em Brasília precisa remeter documento classificado como secreto a unidade situada em outro estado. Assertiva: nos termos do Decreto nº 7.845/2012, a remessa só poderá ser feita por entrega pessoal, a cargo de agente público autorizado, ou por transmissão eletrônica criptografada, vedada a postagem.
+comentario: Errado. O regime descrito é o do documento ultrassecreto (art. 27). O documento secreto ou reservado é expedido pelos meios de comunicação disponíveis, com recursos de criptografia compatíveis com o grau de sigilo, ou, se for o caso, por via diplomática, sem prejuízo da entrega pessoal (art. 28).
 
 === d78-33
 gab: E
 tema: adm-lai
 ref: dec7845 29
-trecho: verificar a integridade do meio de recebimento e registrar indícios de violação ou de irregularidade, comunicando ao destinatário, que informará imediatamente ao remetente
+trecho: comunicando ao destinatário, que informará imediatamente ao remetente
 armadilha: sujeito
-dif: 3
-enunciado: Verificado indício de violação no recebimento de documento classificado, o responsável pelo recebimento deve comunicá-lo diretamente ao GSI, que informará o remetente.
-comentario: Errado. Art. 29, II. O responsável comunica ao destinatário, e este informa imediatamente o remetente.
+dif: 2
+enunciado: O responsável pelo recebimento de documento com informação classificada deve registrar o recebimento, informá-lo ao remetente no prazo mais curto possível e verificar a integridade do meio de recebimento; havendo indício de violação, cabe-lhe registrá-lo e comunicá-lo imediatamente ao remetente, que informará o destinatário.
+comentario: Errado. A ordem da comunicação do indício está invertida. O responsável pelo recebimento registra o indício de violação ou de irregularidade e o comunica ao destinatário, e este informa imediatamente o remetente (art. 29, II). Os demais deveres descritos constam dos incisos I a III.
 
 === d78-34
-gab: C
-tema: adm-lai
-ref: dec7845 33
-trecho: A reprodução do todo ou de parte de documento com informação classificada em qualquer grau de sigilo terá o mesmo grau de sigilo do documento
-armadilha: conceito
-dif: 2
-enunciado: A cópia de apenas um trecho de documento secreto continua secreta, e a reprodução depende de autorização expressa da autoridade classificadora ou de autoridade superior com igual prerrogativa.
-comentario: Certo. Art. 33, caput e § 1º. As cópias são autenticadas por essas mesmas autoridades (§ 2º).
-
-=== d78-35
 gab: E
 tema: adm-lai
 ref: dec7845 33
-trecho: condiciona-se à autorização expressa da autoridade classificadora ou autoridade hierarquicamente superior com igual prerrogativa
-armadilha: sujeito
+trecho: A reprodução do todo ou de parte de documento com informação classificada em qualquer grau de sigilo terá o mesmo grau de sigilo do documento
+armadilha: extrapolacao
 dif: 3
-enunciado: A reprodução parcial de documento classificado pode ser autorizada pelo agente público custodiante do documento, que também autentica as cópias.
-comentario: Errado. Art. 33, §§ 1º e 2º. Autorizar a reprodução e autenticar as cópias cabe à autoridade classificadora ou à autoridade hierarquicamente superior com igual prerrogativa.
+enunciado: A cópia de parte de documento classificado como secreto, cuja reprodução depende de autorização expressa da autoridade classificadora ou de autoridade hierarquicamente superior com igual prerrogativa, pode receber grau de sigilo inferior ao do original quando o trecho reproduzido, isoladamente considerado, não contiver a informação que motivou a classificação.
+comentario: Errado. A reprodução do todo ou de parte do documento tem o mesmo grau de sigilo do documento (art. 33, caput), sem exceção para trechos isolados. A parte sobre a autorização está correta (§ 1º).
+
+=== d78-35
+gab: C
+tema: adm-lai
+ref: dec7845 33
+trecho: As cópias serão autenticadas pela autoridade classificadora ou autoridade hierarquicamente superior com igual prerrogativa
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: o chefe de uma divisão, custodiante de documento reservado classificado por outra autoridade, pretende distribuir cópia de um capítulo a servidores credenciados que necessitam conhecê-lo. Assertiva: a reprodução depende de autorização expressa da autoridade classificadora ou de autoridade hierarquicamente superior com igual prerrogativa, e a cópia, que será por uma delas autenticada, manterá o grau reservado.
+comentario: Certo. Art. 33. A reprodução, total ou parcial, tem o mesmo grau de sigilo do documento (caput), depende de autorização expressa da autoridade classificadora ou de autoridade hierarquicamente superior com igual prerrogativa (§ 1º) e é autenticada por uma dessas autoridades (§ 2º). A condição de custodiante não confere essa competência.
 
 === d78-36
 gab: C
@@ -359,38 +363,39 @@ ref: dec7845 30
 trecho: As mídias para armazenamento poderão estar integradas a equipamentos conectados à internet, desde que por canal seguro
 armadilha: excecao
 dif: 3
-enunciado: Mídias que armazenam informação classificada podem estar integradas a equipamentos conectados à internet, desde que por canal seguro e com controle de acesso adequado.
-comentario: Certo. Art. 30, § 3º. Admite-se também a conexão a redes internas, desde que seguras e controladas.
+enunciado: O Decreto nº 7.845/2012 não proíbe que as mídias de armazenamento de informação classificada estejam integradas a equipamentos ligados à internet, contanto que por canal seguro e com controle de acesso adequado, e os meios eletrônicos de armazenamento, inclusive os dispositivos móveis, devem usar recursos criptográficos adequados ao grau de sigilo.
+comentario: Certo. Art. 30, § 3º, e art. 31. Admite-se também a conexão a redes de computadores internas, desde que seguras e controladas.
 
 === d78-37
-gab: E
+gab: C
 tema: adm-lai
 ref: dec7845 38
 trecho: A autenticidade da identidade do usuário da rede deverá ser garantida, no mínimo, pelo uso de certificado digital
-armadilha: absoluto
+trecho: por prazo igual ou superior ao de restrição de acesso à informação
+armadilha: literal
 dif: 3
-enunciado: Nos sistemas de informação que tratam informação classificada, a identidade do usuário da rede pode ser garantida apenas por login e senha, sendo o certificado digital mera recomendação.
-comentario: Errado. Art. 38, § 2º. O certificado digital é o mínimo exigido para garantir a autenticidade da identidade do usuário.
+enunciado: Nos sistemas de informação usados no tratamento de informação classificada, o certificado digital é o requisito mínimo para garantir a autenticidade da identidade do usuário da rede, e o registro dos acessos, inclusive dos não autorizados, deve ser mantido por prazo não inferior ao de restrição de acesso à informação.
+comentario: Certo. Art. 38, §§ 2º e 4º. Os sistemas devem manter controle e registro dos acessos autorizados e não autorizados e das transações por prazo igual ou superior ao de restrição de acesso, além de ter níveis diversos de controle de acesso e recursos criptográficos adequados aos graus de sigilo (§ 3º).
 
 === d78-38
-gab: C
+gab: E
 tema: adm-lai
 ref: dec7845 40
-trecho: deverão utilizar recurso criptográfico baseado em algoritmo de Estado
-armadilha: literal
-dif: 2
-enunciado: A cifração e a decifração de informação classificada, em qualquer grau de sigilo, devem usar recurso criptográfico baseado em algoritmo de Estado.
-comentario: Certo. Art. 40. Os parâmetros e padrões desses recursos são estabelecidos pelo GSI (parágrafo único).
+trecho: Compete ao Gabinete de Segurança Institucional da Presidência da República estabelecer parâmetros e padrões para os recursos criptográficos baseados em algoritmo de Estado
+armadilha: sujeito
+dif: 3
+enunciado: A cifração e a decifração de informação classificada em qualquer grau de sigilo devem empregar recurso criptográfico baseado em algoritmo de Estado, cujos parâmetros e padrões são estabelecidos pelo Comitê Gestor de Segurança da Informação, ouvido o Gabinete de Segurança Institucional da Presidência da República.
+comentario: Errado. Os papéis estão invertidos. Quem estabelece os parâmetros e padrões dos recursos criptográficos baseados em algoritmo de Estado é o Gabinete de Segurança Institucional da Presidência da República, ouvido o Comitê Gestor de Segurança da Informação (art. 40, parágrafo único). A primeira parte reproduz o caput.
 
 === d78-39
 gab: E
 tema: adm-lai
 ref: dec7845 48
-trecho: é condicionada à assinatura de TCMS e ao estabelecimento de cláusulas contratuais
+trecho: identificação, para fins de concessão de credencial de segurança e assinatura do TCMS, das pessoas que poderão ter acesso a informação classificada em qualquer grau de sigilo e material de acesso restrito
 armadilha: rol
 dif: 3
-enunciado: O contrato cuja execução envolva informação classificada pode ser celebrado com simples cláusula genérica de confidencialidade, sendo dispensável a assinatura de TCMS pela contratada.
-comentario: Errado. Art. 48. A celebração depende de TCMS e de cláusulas que prevejam, entre outros pontos, o dever de sigilo, a identificação das pessoas com acesso, a obrigação de receber inspeções e a responsabilidade na subcontratação.
+enunciado: Na celebração de contrato cuja execução envolva informação classificada, a assinatura do Termo de Compromisso de Manutenção de Sigilo e a cláusula que obrigue a contratada a manter sigilo sobre o objeto e sua execução tornam desnecessário identificar, no instrumento, as pessoas que poderão ter acesso a essa informação.
+comentario: Errado. Além do TCMS e da cláusula de sigilo, o contrato deve conter cláusula que identifique, para fins de concessão de credencial de segurança e de assinatura do TCMS, as pessoas que poderão ter acesso a informação classificada e a material de acesso restrito (art. 48, IV).
 
 === d78-40
 gab: C
@@ -399,45 +404,165 @@ ref: dec7845 48
 trecho: responsabilidade em relação aos procedimentos de segurança, relativa à subcontratação, no todo ou em parte
 armadilha: caso
 dif: 3
-enunciado: Situação hipotética: empresa contratada para manter sistema que processa informação classificada pretende subcontratar parte do serviço. Assertiva: o contrato sigiloso deve prever a responsabilidade da contratada pelos procedimentos de segurança também na parte subcontratada.
-comentario: Certo. Art. 48, VI. Cabe ainda aos órgãos com que os contratantes têm vínculo adotar procedimentos de segurança sobre a informação em poder de contratados e subcontratados (art. 49).
+enunciado: Situação hipotética: empresa contratada por um ministério para manter sistema que processa informação classificada subcontratou parte do serviço. Assertiva: o contrato deve conter cláusula sobre a responsabilidade pelos procedimentos de segurança relativa à subcontratação, e ao ministério cabe adotar procedimentos de segurança da informação classificada que esteja em poder da contratada e da subcontratada.
+comentario: Certo. A responsabilidade pelos procedimentos de segurança na subcontratação, total ou parcial, é cláusula obrigatória (art. 48, VI). Cabe ainda ao órgão ou à entidade pública adotar procedimentos de segurança da informação classificada ou do material de acesso restrito em poder de contratados ou subcontratados (art. 49).
 
 === d78-41
-gab: E
+gab: C
 tema: adm-lai
 ref: dec7845 50
 trecho: será estruturado em duas partes
 armadilha: numero
 dif: 2
-enunciado: O Código de Indexação de Documento que contém Informação Classificada (CIDIC) é estruturado em três partes: número de protocolo, grau de sigilo e categoria.
-comentario: Errado. Art. 50, parágrafo único. O CIDIC tem duas partes: a primeira é o NUP (art. 51); a segunda reúne grau de sigilo, categoria, datas e indicações de reclassificação e prorrogação (art. 52).
+enunciado: O CIDIC é atribuído à informação classificada em qualquer grau de sigilo ou ao documento que a contenha e se estrutura em duas partes, a primeira das quais é o Número Único de Protocolo originalmente cadastrado conforme a legislação de gestão documental.
+comentario: Certo. Arts. 50 e 51. A segunda parte reúne grau de sigilo, categoria, datas de produção e de potencial desclassificação e as indicações de reclassificação e de prorrogação (art. 52).
 
 === d78-42
-gab: C
+gab: E
 tema: adm-lai
 ref: dec7845 51
 trecho: quando de sua desclassificação, manterá apenas o NUP
-armadilha: conceito
+armadilha: caso
 dif: 3
-enunciado: Quando a informação é desclassificada, o documento passa a manter apenas a primeira parte do CIDIC, isto é, o Número Único de Protocolo.
-comentario: Certo. Art. 51, § 1º. A primeira parte é o NUP; a segunda, com os elementos de sigilo, deixa de existir com a desclassificação.
+enunciado: Situação hipotética: findo o prazo de sigilo, foi desclassificado documento que continha informação reservada. Assertiva: o documento conservará as duas partes do CIDIC, com o registro da data em que ocorreu a desclassificação, a fim de preservar o histórico da classificação.
+comentario: Errado. Com a desclassificação, a informação ou o documento mantém apenas o Número Único de Protocolo, que é a primeira parte do CIDIC (art. 51, § 1º). O histórico das alterações do CIDIC é guardado para fins de gestão documental (art. 53), mas o código não permanece inteiro no documento.
 
 === d78-43
-gab: E
-tema: adm-lai
-ref: dec7845 52
-trecho: indicação, exclusivamente, para informação classificada no grau de sigilo ultrassecreto
-armadilha: extrapolacao
-dif: 3
-enunciado: Na segunda parte do CIDIC, a data de prorrogação da manutenção da classificação é registrada para informações em qualquer grau de sigilo, inclusive a reservada.
-comentario: Errado. Art. 52, VI. Esse elemento vale exclusivamente para informação ultrassecreta, cujo prazo é o único que admite prorrogação.
-
-=== d78-44
 gab: C
 tema: adm-lai
 ref: dec7845 52
-trecho: grau de sigilo: indicação do grau de sigilo, ultrassecreto (U), secreto (S) ou reservado (R)
+trecho: indicação, exclusivamente, para informação classificada no grau de sigilo ultrassecreto
+armadilha: absoluto
+dif: 3
+enunciado: Na segunda parte do CIDIC, a data potencial de desclassificação é registrada, no ato da classificação, para informação em qualquer grau de sigilo, ao passo que a data de prorrogação da manutenção da classificação é indicada exclusivamente para informação classificada no grau ultrassecreto.
+comentario: Certo. Art. 52, IV e VI. A potencial data de desclassificação é registrada no ato da classificação, qualquer que seja o grau; a data de prorrogação da manutenção da classificação é elemento exclusivo da informação ultrassecreta.
+
+=== d78-44
+gab: E
+tema: adm-lai
+ref: dec7845 52
+trecho: indicação, com dois dígitos, da categoria relativa, exclusivamente, ao primeiro nível do Vocabulário Controlado do Governo Eletrônico (VCGE)
+armadilha: extrapolacao
+dif: 3
+enunciado: Na segunda parte do CIDIC, o grau de sigilo é indicado pelas iniciais U, S ou R, em vermelho quando possível, e a categoria, por dois dígitos correspondentes a qualquer nível do Vocabulário Controlado do Governo Eletrônico, conforme o detalhamento do assunto.
+comentario: Errado. A categoria é indicada com dois dígitos e se refere exclusivamente ao primeiro nível do Vocabulário Controlado do Governo Eletrônico, conforme o Anexo II (art. 52, II). A parte sobre as iniciais do grau de sigilo está correta (art. 52, I).
+
+=== d78-45
+gab: C
+tema: adm-lai
+ref: dec7845 7
+trecho: habilitar posto de controle dos órgãos e entidades públicas ou privadas que com ele mantenham vínculo de qualquer natureza
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: empresa privada que presta serviços a ministério habilitado como órgão de registro nível 1 requereu a habilitação de unidade sua como posto de controle, por ter a expectativa de firmar com ele contrato sigiloso. Assertiva: a habilitação compete ao próprio ministério, e não ao Núcleo de Segurança e Credenciamento.
+comentario: Certo. O órgão de registro nível 1 habilita o posto de controle dos órgãos e das entidades, públicas ou privadas, que com ele mantenham vínculo de qualquer natureza (art. 7º, II). O Núcleo habilita os postos de controle dos próprios órgãos de registro nível 1 e as entidades privadas vinculadas ao Gabinete de Segurança Institucional (art. 3º, II e III).
+
+=== d78-46
+gab: E
+tema: adm-lai
+ref: dec7845 14
+trecho: com outros órgãos ou entidades públicas, habilitados
+armadilha: extrapolacao
+dif: 2
+enunciado: Os órgãos de registro nível 1 e nível 2 podem firmar ajustes, convênios ou termos de cooperação para o credenciamento de segurança e para a realização de inspeção e investigação com outros órgãos ou entidades públicas, ainda que estes não sejam habilitados.
+comentario: Errado. O art. 14 admite esses ajustes, convênios ou termos de cooperação, mas somente com outros órgãos ou entidades públicas habilitados. O restante do item está de acordo com o artigo.
+
+=== d78-47
+gab: E
+tema: adm-lai
+ref: dec7845 19
+trecho: deverá ser formalizada em decisão consubstanciada em Termo de Classificação de Informação
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: a autoridade competente decidiu reduzir o prazo de sigilo de informação classificada como secreta, mantendo o grau de sigilo. Assertiva: por não se tratar de nova classificação nem de reclassificação, a decisão não precisa ser formalizada em Termo de Classificação de Informação.
+comentario: Errado. A decisão de classificação, desclassificação, reclassificação ou redução do prazo de sigilo observa os procedimentos dos arts. 31 e 32 do Decreto nº 7.724/2012 e deve ser formalizada em decisão consubstanciada em Termo de Classificação de Informação (art. 19).
+
+=== d78-48
+gab: C
+tema: adm-lai
+ref: dec7845 30
+trecho: Para manutenção e arquivamento de informação classificada no grau de sigilo ultrassecreto e secreto é obrigatório o uso de equipamento, ambiente ou estrutura que ofereça segurança compatível com o grau de sigilo
+armadilha: comparacao
+dif: 3
+enunciado: A informação classificada em qualquer grau de sigilo deve ser mantida ou arquivada em condições especiais de segurança, mas a obrigatoriedade de usar equipamento, ambiente ou estrutura com segurança compatível com o grau de sigilo é prevista no Decreto nº 7.845/2012 para os graus ultrassecreto e secreto.
+comentario: Certo. Art. 30, caput e § 1º. A regra geral das condições especiais de segurança vale para todos os graus; a exigência específica de equipamento, ambiente ou estrutura compatível é dirigida à informação ultrassecreta e à secreta.
+
+=== d78-49
+gab: E
+tema: adm-lai
+ref: dec7845 34
+trecho: essa operação será acompanhada por pessoa oficialmente designada, responsável pela garantia do sigilo durante a confecção do documento
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um órgão encaminhou a oficina gráfica, para impressão, relatório com informação classificada no grau reservado. Assertiva: o acompanhamento da impressão por pessoa oficialmente designada, responsável pela garantia do sigilo, é exigido apenas para informação secreta ou ultrassecreta, razão pela qual é dispensável no caso.
+comentario: Errado. O art. 34 exige o acompanhamento por pessoa oficialmente designada sempre que a preparação, a impressão ou a reprodução de informação classificada em qualquer grau de sigilo ocorrer em tipografia, impressora, oficina gráfica ou similar. A exigência alcança, portanto, o relatório reservado.
+
+=== d78-50
+gab: E
+tema: adm-lai
+ref: dec7845 36
+trecho: será encaminhado, em caso de desclassificação, ao Arquivo Nacional ou ao arquivo permanente do órgão público, da entidade pública ou da instituição de caráter público
+armadilha: extrapolacao
+dif: 3
+enunciado: O documento de guarda permanente que contiver informação classificada, cuja destruição gera responsabilidade penal, civil e administrativa, é encaminhado ao Arquivo Nacional ou ao arquivo permanente do órgão ou entidade tão logo classificado, para fins de organização e preservação, ficando o acesso condicionado à posterior desclassificação.
+comentario: Errado. O encaminhamento ao Arquivo Nacional ou ao arquivo permanente do órgão, da entidade ou da instituição de caráter público ocorre em caso de desclassificação, para fins de organização, preservação e acesso (art. 36), e não logo após a classificação. A referência à responsabilidade por destruição está correta (art. 37).
+
+=== d78-51
+gab: E
+tema: adm-lai
+ref: dec7845 32
+trecho: o transmitirá a seus substitutos, devidamente conferido, quando da passagem ou transferência de responsabilidade
+armadilha: sujeito
+dif: 3
+enunciado: Na passagem ou transferência de responsabilidade, o agente encarregado da guarda ou custódia de documento controlado deve restituí-lo, devidamente conferido, à autoridade classificadora, a quem cabe entregá-lo ao novo custodiante, procedimento que se estende aos responsáveis pela guarda ou custódia de material de acesso restrito.
+comentario: Errado. O agente responsável pela guarda ou custódia transmite o documento controlado, devidamente conferido, a seus substitutos (art. 32), sem intermediação da autoridade classificadora. A extensão da regra aos responsáveis por material de acesso restrito está correta (parágrafo único).
+
+=== d78-52
+gab: C
+tema: adm-lai
+ref: dec7845 43
+trecho: As visitas a áreas ou instalações de acesso restrito serão disciplinadas pelo órgão ou entidade responsável pela sua segurança
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: uma autarquia mantém sala em que são guardados documentos com informação classificada e recebeu pedido de visita de comitiva de outro órgão. Assertiva: cabe à própria autarquia, como responsável pela segurança da instalação, disciplinar a visita, e o acesso à sala fica restrito às pessoas que ela autorizar.
+comentario: Certo. As áreas e instalações que contenham documento com informação classificada têm acesso restrito às pessoas autorizadas pelo órgão ou entidade (art. 42), e as visitas são disciplinadas pelo órgão ou entidade responsável pela segurança do local (art. 43, parágrafo único).
+
+=== d78-53
+gab: E
+tema: adm-lai
+ref: dec7845 47
+trecho: O material de acesso restrito poderá ser transportado por empresas contratadas, adotadas as medidas necessárias à manutenção do sigilo das informações
+armadilha: fecho
+dif: 2
+enunciado: O meio de transporte usado no deslocamento de material de acesso restrito é de responsabilidade do custodiante e leva em conta o grau de sigilo das informações, razão pela qual o decreto veda que o transporte seja confiado a empresas contratadas.
+comentario: Errado. O material de acesso restrito pode ser transportado por empresas contratadas, adotadas as medidas necessárias à manutenção do sigilo (art. 47, § 1º), que devem ser prévia e explicitamente estabelecidas em contrato (§ 2º). A primeira parte reproduz o caput.
+
+=== d78-54
+gab: E
+tema: adm-lai
+ref: dec7845 48
+trecho: possibilidade de alteração do objeto para inclusão ou alteração de cláusula de segurança não estipulada previamente
+armadilha: rol
+dif: 3
+enunciado: O contrato cujo objeto contenha informação classificada deve prever a obrigação de a contratada manter sigilo sobre o objeto e sua execução e de receber inspeções para habilitação de segurança e sua manutenção, mas não pode admitir a alteração do objeto para incluir cláusula de segurança não estipulada previamente.
+comentario: Errado. Entre as cláusulas exigidas está justamente a que prevê a possibilidade de alteração do objeto para inclusão ou alteração de cláusula de segurança não estipulada previamente (art. 48, II). As obrigações de manter sigilo e de receber inspeções também são cláusulas obrigatórias (art. 48, I e V).
+
+=== d78-55
+gab: C
+tema: adm-lai
+ref: dec7845 51
+trecho: Não serão usadas tabelas de classificação de assunto ou de natureza do documento
+armadilha: literal
+dif: 3
+enunciado: Ao tratar do CIDIC, o Decreto nº 7.845/2012 determina que não sejam usadas tabelas de classificação de assunto ou de natureza do documento, sob pena de pôr em risco a proteção e a confidencialidade da informação classificada, embora a segunda parte do código indique a categoria em que se enquadra a informação.
+comentario: Certo. Art. 51, § 2º. A vedação decorre da exigência de restrição temporária de acesso. A categoria que compõe a segunda parte do CIDIC limita-se ao primeiro nível do Vocabulário Controlado do Governo Eletrônico (art. 52, II, e Anexo II).
+
+=== d78-56
+gab: C
+tema: adm-lai
+ref: dec7845 55
+trecho: produzido antes da vigência da Lei nº 12.527, de 2011, receberá o CIDIC
 armadilha: literal
 dif: 2
-enunciado: Na segunda parte do CIDIC, o grau de sigilo é indicado pelas iniciais U, S ou R, em vermelho quando possível, e a categoria, por dois dígitos referentes ao primeiro nível do Vocabulário Controlado do Governo Eletrônico.
-comentario: Certo. Art. 52, I e II, e Anexo II do Decreto nº 7.845/2012.
+enunciado: Também o documento com informação classificada produzido antes da vigência da Lei de Acesso à Informação recebe o CIDIC, o que permite incluí-lo no rol de informações classificadas que a autoridade máxima de cada órgão ou entidade publica anualmente na internet.
+comentario: Certo. Art. 55. O documento anterior à Lei nº 12.527/2011 recebe o CIDIC para os fins do art. 45 do Decreto nº 7.724/2012, que manda publicar anualmente o rol das informações classificadas em cada grau de sigilo, com o respectivo código de indexação.
