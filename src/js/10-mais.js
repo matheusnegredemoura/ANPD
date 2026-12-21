@@ -203,7 +203,7 @@ function frasePior(pr) {
   const l = pr.pior;
   if (!l || pr.nota == null || l.perde < 1) return '';
   // Com um bloco dominado fora (inglês), a parte vista é a dos blocos que ficam (português), não a da disciplina inteira
-  const bs = BLOCOS.filter((b) => b.disciplina === l.d && !blocoDominado(b.id)).flatMap((b) => (POR_BLOCO.get(b.id) || []).filter((q) => !q.al));
+  const bs = BLOCOS.filter((b) => b.disciplina === l.d && !blocoForaDoFoco(b.id)).flatMap((b) => (POR_BLOCO.get(b.id) || []).filter((q) => !q.al));
   const cobre = bs.length && nomeFoco(l.d) !== (DI.get(l.d) || {}).nome ? bs.filter((q) => { const r = rec(q.id); return r && r[0] >= 0; }).length / bs.length : l.cobre;
   const pouco = l.p == null ? ', ainda sem respostas' : l.conf < 1 ? ', pouco vista (' + Math.round(cobre * 100) + '% do banco)' : '';
   return 'Mais tira pontos: ' + nomeFoco(l.d) + ', cerca de ' + Math.round(l.perde) + ' dos ' + PONTOS_DISC[l.d] + pouco;
@@ -288,7 +288,7 @@ function renderProgresso() {
   const doms = BLOCOS.filter((b) => (POR_BLOCO.get(b.id) || []).length).map((b) => ({ b, d: dominioBloco(b.id) || 0, resp: POR_BLOCO.get(b.id).filter((q) => { const r = rec(q.id); return r && r[0] >= 0; }).length }));
   // Os praticados vêm pelo que mais rende treinar: o que falta de domínio, pesado pela prioridade do bloco (1 = cai mais).
   // Bloco dominado (inglês) vai para o fim, sem empurrão
-  const ganho = (x) => blocoDominado(x.b.id) ? -1 : (1 - x.d) * (4 - (x.b.prioridade || 3));
+  const ganho = (x) => blocoForaDoFoco(x.b.id) ? -1 : (1 - x.d) * (4 - (x.b.prioridade || 3));
   const prat = doms.filter((x) => x.resp).sort((a, b) => ganho(b) - ganho(a) || a.d - b.d), nprat = doms.filter((x) => !x.resp).sort((a, b) => a.b.prioridade - b.b.prioridade);
   const linhaDom = (x) => '<button class="dom-linha" data-acao="treinar-bloco" data-bloco="' + esc(x.b.id) + '"><span class="nome">' + esc(x.b.nome) + (x.resp ? ' · ' + pl(x.resp, 'respondida', 'respondidas') : '') + '</span>' + barra(x.d) + '<span class="val">' + Math.round(x.d * 100) + '%</span></button>';
   let dominios = '<div class="cartao"><div class="secao-cab"><h2>Domínio por bloco</h2><span class="mudo pequeno">' + pl(prat.length, 'bloco praticado', 'blocos praticados') + '</span></div>' +
@@ -401,8 +401,8 @@ function cartaoPlanoEncolhe() {
   if (S.perfil.edital && S.perfil.edital.prova) return '';
   const b = encaixarPlano(PLANO_B, hojeISO());
   if (!b) return '';
-  return '<details class="cartao det-lista" data-det="plano-b"' + (UI.det['plano-b'] ? ' open' : '') + '><summary><b>Plano B: prova em ' + fmtA(PLANO_B) + '</b></summary><p class="pequeno">Se o concurso for antecipado, o plano encaixado em ' + fmt(PLANO_B) + ' tira ' + pl(b.cortadas.length, 'semana', 'semanas') + (b.novo ? '' : ' de revisão') + ((m) => (m.length ? ' e mantém ' + m.join(' e ') : ''))([!b.novo && 'toda a primeira volta do conteúdo', !b.simulados && 'os simulados'].filter(Boolean)) + (b.simulados ? '; ' + pl(b.simulados, 'simulado sai', 'simulados saem') + ' junto' : '') + ':</p>' + lista(b) +
-    '<p class="pequeno mudo">Um clique troca o plano e a contagem até a prova; dá para voltar ao original quando quiser. Quando o edital sair, informe a data em Ajustes → Edital e prova e encaixe o plano nela.</p><div class="linha-btns"><button class="btn" data-acao="plano-b">Usar o plano B</button></div></details>';
+  return '<details class="cartao det-lista" data-det="plano-b"' + (UI.det['plano-b'] ? ' open' : '') + '><summary><b>Plano B: prova em ' + fmtA(PLANO_B) + '</b></summary><p class="pequeno">Se a prova for antecipada (o Anexo I diz que as datas podem mudar), o plano encaixado em ' + fmt(PLANO_B) + ' tira ' + pl(b.cortadas.length, 'semana', 'semanas') + (b.novo ? '' : ' de revisão') + ((m) => (m.length ? ' e mantém ' + m.join(' e ') : ''))([!b.novo && 'toda a primeira volta do conteúdo', !b.simulados && 'os simulados'].filter(Boolean)) + (b.simulados ? '; ' + pl(b.simulados, 'simulado sai', 'simulados saem') + ' junto' : '') + ':</p>' + lista(b) +
+    '<p class="pequeno mudo">Um clique troca o plano e a contagem até a prova; dá para voltar ao original quando quiser. Se um edital de retificação mudar a data, informe-a em Ajustes → Edital e prova e encaixe o plano nela.</p><div class="linha-btns"><button class="btn" data-acao="plano-b">Usar o plano B</button></div></details>';
 }
 function renderPlano() {
   const h = hojeISO(), ctx = contextoHoje();
@@ -428,7 +428,7 @@ function renderPlano() {
     }
     html += '</div>';
   }
-  html += '</div><div class="cartao"><h2>Peso por disciplina</h2><div class="tabela-env"><table class="tabela"><thead><tr><th>Disciplina</th><th>Na nota</th><th>Prioridade</th></tr></thead><tbody>' + DISC.slice().sort((a, b) => (PONTOS_DISC[b.id] || 0) - (PONTOS_DISC[a.id] || 0)).map((d) => '<tr><td>' + esc(d.nome) + '</td><td class="num">' + (PONTOS_DISC[d.id] ? (Math.round((PONTOS_DISC[d.id] / PONTOS_PROVA) * 1000) / 10).toLocaleString('pt-BR') + '%' : '—') + '</td><td style="text-align:right"><span class="selo' + (d.peso === 'MÁXIMO' ? ' p1' : d.peso === 'ALTO' ? ' p2' : '') + '">' + esc(d.peso) + '</span></td></tr>').join('') + '</tbody></table></div><p class="pequeno mudo">Na nota: quanto a disciplina vale numa prova de ' + PONTOS_PROVA + ' pontos, em que cada item básico vale ' + PESO_BASICA + ' e cada específico vale ' + PESO_ESPECIFICA + (S.perfil.edital ? ' (edital informado em Ajustes).' : ' (projeção da Anatel 2024 até sair o edital).') + ' Prioridade: ordem de estudo do guia do cargo. Português e inglês entram um pouco todo dia, nas questões intercaladas.</p></div>';
+  html += '</div><div class="cartao"><h2>Peso por disciplina</h2><div class="tabela-env"><table class="tabela"><thead><tr><th>Disciplina</th><th>Na nota</th><th>Prioridade</th></tr></thead><tbody>' + DISC.slice().sort((a, b) => (PONTOS_DISC[b.id] || 0) - (PONTOS_DISC[a.id] || 0)).map((d) => '<tr><td>' + esc(d.nome) + '</td><td class="num">' + (PONTOS_DISC[d.id] ? (Math.round((PONTOS_DISC[d.id] / PONTOS_PROVA) * 1000) / 10).toLocaleString('pt-BR') + '%' : '—') + '</td><td style="text-align:right"><span class="selo' + (d.peso === 'MÁXIMO' ? ' p1' : d.peso === 'ALTO' ? ' p2' : '') + '">' + esc(d.peso) + '</span></td></tr>').join('') + '</tbody></table></div><p class="pequeno mudo">Na nota: quanto a disciplina vale numa prova de ' + PONTOS_PROVA + ' pontos, em que cada item básico vale ' + PESO_BASICA + ' e cada específico vale ' + PESO_ESPECIFICA + (editalProprio() ? ' (números informados em Ajustes).' : ' (edital do cargo 3, itens 7.1 e 8.11.2; a divisão por disciplina é estimativa, com a faixa no Raio-X).') + ' Prioridade: o peso na nota pela estimativa; FORA marca o que não está no conteúdo do cargo 3. Português entra um pouco todo dia, nas questões intercaladas.</p></div>';
   // Status dos blocos recolhido (12/2026): são todos os blocos do banco, quase 8.000 px no celular; o resumo diz o placar
   const nConc = BLOCOS.filter((b) => S.perfil.status[b.id] === 'concluido').length, nAnd = BLOCOS.filter((b) => S.perfil.status[b.id] === 'andamento').length;
   html += '<div class="cartao"><details class="det-lista" data-det="status-blocos"' + (UI.det['status-blocos'] ? ' open' : '') + '><summary><b>Status dos blocos</b> <span class="mudo pequeno">' + nConc + ' concluídos · ' + nAnd + ' em andamento · ' + BLOCOS.length + ' no total</span></summary><p class="pequeno mudo">Toque no status para mudar.</p><div class="tabela-env"><table class="tabela"><thead><tr><th>Bloco</th><th>Domínio</th><th>Status</th></tr></thead><tbody>';
@@ -715,19 +715,46 @@ function renderMetodo() {
   return html;
 }
 
+// A prova do cargo 3 pelo edital (itens 7, 8, 9 e 10), com a citação de cada regra
+function cartaoProvaEdital() {
+  const linha = (a, b, c) => '<tr><td><b>' + a + '</b></td><td>' + b + '</td><td class="pequeno mudo">' + c + '</td></tr>';
+  return '<div class="cartao"><div class="secao-cab"><h2>A prova do cargo 3</h2><span class="selo mono">18/04/2027 · 5 horas</span></div>' +
+    '<div class="tabela-env"><table class="tabela"><thead><tr><th>Parte</th><th>Como é</th><th>Edital</th></tr></thead><tbody>' +
+    linha('P1 · Conhecimentos básicos', somaItens(PROVA_BASICA) + ' itens certo ou errado; elimina abaixo de ' + CORTES.p1 + ' pontos', 'itens 7.1 e 8.11.4') +
+    linha('P2 · Conhecimentos específicos', somaItens(PROVA_ESPECIFICA) + ' itens; elimina abaixo de ' + CORTES.p2 + ' pontos', 'itens 7.1 e 8.11.4') +
+    linha('Objetivas juntas', 'item certo +1, errado −1, em branco 0; elimina abaixo de ' + CORTES.total + ' de ' + PONTOS_PROVA, 'itens 8.11.2 e 8.11.4') +
+    linha('P3 · Discursiva', 'redação sobre os básicos e questão (situação-problema) sobre os específicos, até ' + DISCURSIVA_EDITAL.linhas + ' linhas e 20 pontos cada; nota = conteúdo − 4 × erros ÷ linhas; elimina abaixo de ' + DISCURSIVA_EDITAL.corte + ' de ' + DISCURSIVA_EDITAL.pontos, 'item 9') +
+    linha('Quem tem a discursiva corrigida', 'no cargo 3, os ' + DISCURSIVA_CORRIGIDAS + ' primeiros de cada lista (ampla concorrência, PCD, negros, indígenas e quilombolas)', 'item 8.11.5') +
+    linha('Classificação', 'objetivas + ' + DISCURSIVA_EDITAL.fator + ' × discursiva (até ' + (PONTOS_PROVA + DISCURSIVA_EDITAL.fator * DISCURSIVA_EDITAL.pontos) + ' pontos), mais títulos; no empate, depois da idade (60 anos ou mais), vale a maior nota na P2', 'itens 10.1, 13.1 e 13.8.1') +
+    '</tbody></table></div><p class="pequeno mudo">Com o peso 3, a discursiva vale tanto quanto as duas objetivas juntas: por isso o plano tem discursiva toda semana. Vagas do cargo 3: 10 imediatas (5 de ampla concorrência) e 62 aprovados no limite (item 4.1).</p></div>';
+}
+// Itens por disciplina do edital: valor adotado, faixa e, a um toque, como chegamos a ele (dados/estimativa-itens.md)
+function cartaoEstimativaItens() {
+  const tr = (e) => '<tr><td>' + esc(e.nome) + '</td><td class="num"><b>' + e.n + '</b></td><td class="num">' + e.min + '–' + e.max + '</td></tr>';
+  const parte = (p, tot) => '<tr><td colspan="3" class="pequeno mudo"><b>' + p + '</b> · ' + tot + ' itens</td></tr>' + ESTIMATIVA_ITENS.filter((e) => e.parte === p).map(tr).join('');
+  return '<div class="cartao" id="estimativa-itens"><div class="secao-cab"><h2>Itens por disciplina</h2><span class="selo">Estimativa</span></div>' +
+    '<p class="pequeno">O edital fixa ' + somaItens(PROVA_BASICA) + ' itens na P1 e ' + somaItens(PROVA_ESPECIFICA) + ' na P2, mas não quantos de cada disciplina: isso só aparece no caderno, no dia da prova. O painel usa o valor adotado e mostra a faixa provável.</p>' +
+    '<div class="tabela-env"><table class="tabela"><thead><tr><th>Disciplina do edital</th><th>Adotado</th><th>Faixa</th></tr></thead><tbody>' + parte('P1', 50) + parte('P2', 70) + '</tbody></table></div>' +
+    '<details class="como-funciona" data-det="como-estimativa"' + (UI.det['como-estimativa'] ? ' open' : '') + '><summary>Como chegamos a esse número</summary>' +
+    '<p class="pequeno">Três réguas, depois a média, arredondada para fechar 50 e 70. <b>1. Provas do Cebraspe no mesmo formato</b>, contadas item por item nos cadernos do banco: Anatel 2024 (Português 15 de 50; regulação 6 a 10; direito administrativo 9; nos específicos, um bloco de gestão com ~31 de 70), ANAC 2024 (ética e improbidade 4 a 8) e ANSA 2026 (Português metade do caderno). <b>2. Tamanho do programa</b>: os subtópicos de cada disciplina no item 17.2.2 e no cargo 3, e as palavras do programa. <b>3. Blocos parecidos</b>, a regra prática do Cebraspe: 10 por disciplina na P1 e 14 na P2. A faixa vai do menor ao maior valor que as réguas deram.</p>' +
+    '<ul class="pequeno">' + ESTIMATIVA_ITENS.map((e) => '<li><b>' + esc(e.nome) + '</b>: ' + esc(e.base) + '.</li>').join('') + '</ul>' +
+    '<p class="pequeno"><b>Muda o plano?</b> Dentro das faixas, os extremos ficam: gestão (pública, riscos e políticas) é a maior disciplina da prova em qualquer cenário, e direito comparado e ética, as menores. O meio (direito, regulação, português e metodologia) troca de ordem por 2 a 4 itens, por isso o plano reparte o tempo pelo peso em vez de seguir uma ordem rígida. O que não depende da estimativa: LGPD saiu dos específicos do cargo 3 e ficou só nos básicos.</p>' +
+    '<p class="pequeno mudo">Evidência fraca: metodologia, políticas digitais e gestão de riscos não têm prova anterior com o mesmo recorte; proteção de dados nunca esteve nos básicos de uma agência; os cadernos do banco foram filtrados, e as posições que faltam foram reconstruídas pelos números dos itens. Método completo, tabelas e sensibilidade no arquivo dados/estimativa-itens.md do repositório. Quando sair o caderno, troque os números em Ajustes → Edital e prova.</p></details></div>';
+}
 function renderRaioXANPD() {
   const rx = (D.mentor && D.mentor.raiox) || {};
   if (!rx.veredito) return '<div class="prosa"><h2>Raio-X ANPD</h2><p>Carregando Raio-X...</p></div>';
-  let html = '<div class="prosa"><h2>Raio-X — Especialista em Regulação de Proteção de Dados (ANPD)</h2><p class="pequeno mudo">Atualizado em ' + esc(rx.atualizadoEm) + ' · Diagnóstico do cargo, banca Cebraspe, histórico e sinergia com TCU</p></div>';
+  let html = '<div class="prosa"><h2>Raio-X — Especialista em Regulação de Proteção de Dados, cargo 3</h2><p class="pequeno mudo">Atualizado em ' + esc(rx.atualizadoEm) + ' · Edital nº 1 – ANPD, de 18/12/2026 (DOU de 21/12/2026), Cebraspe</p></div>';
   html += '<div class="cartao destaque"><span class="rotulo">Veredito do mentor</span>' +
     rx.veredito.map((p, i) => '<p' + (i === 0 || i === rx.veredito.length - 1 ? ' style="font-weight:600"' : ' class="pequeno"') + '>' + esc(p) + '</p>').join('') +
     '</div>';
 
-  html += '<div class="cartao"><div class="secao-cab"><h2>Situação atual (' + esc(rx.atualizadoEm) + ')</h2><span class="selo p1">Concurso efetivo · pré-edital</span></div>' +
+  html += cartaoProvaEdital() + cartaoEstimativaItens();
+  html += '<div class="cartao"><div class="secao-cab"><h2>Situação atual (' + esc(rx.atualizadoEm) + ')</h2><span class="selo p1">Edital publicado</span></div>' +
     '<div class="tabela-env"><table class="tabela"><thead><tr><th>Item</th><th>Situação</th></tr></thead><tbody>' +
     rx.situacao.map((s) => '<tr><td><b>' + esc(s.item) + '</b></td><td>' + esc(s.valor) + '</td></tr>').join('') +
     '</tbody></table></div>' +
-    '<h3>Sinais a monitorar, nesta ordem</h3><ol class="lista-cb">' + rx.sinais.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ol></div>';
+    '<h3>Próximas datas (Anexo I do edital)</h3><ol class="lista-cb">' + rx.sinais.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ol></div>';
 
   html += '<div class="cartao"><div class="secao-cab"><h2>O cargo e a carreira (Lei nº 15.352/2026)</h2><span class="selo mono">40h · Brasília</span></div>' +
     '<div class="tabela-env"><table class="tabela"><thead><tr><th>Componente</th><th>Valor ou regra</th></tr></thead><tbody>' +
@@ -756,21 +783,16 @@ function renderEditalANPD() {
   const ed = (D.mentor && D.mentor.edital) || {};
   const fPrio = UI.edPrio || 'todas';
   const busca = semAcento((UI.edBusca || '').trim());
-  let html = '<div class="prosa"><h2>Edital verticalizado (projeção)</h2>' +
-    '<p>Estrutura projetada para Especialista em Regulação com base na Lei 15.352/2026, Decreto 12.881/2026 e no padrão das agências federais no Cebraspe (Anatel, ANAC e BACEN). Toque em <b>Treinar</b> em qualquer tópico para abrir uma bateria direta com questões do bloco.</p></div>';
+  let html = '<div class="prosa"><h2>Edital verticalizado · cargo 3</h2>' +
+    '<p>O conteúdo programático do Edital nº 1 – ANPD, de 18/12/2026: conhecimentos básicos (item 17.2.2) e específicos do cargo 3, qualquer formação. A prioridade segue a estimativa de itens de cada disciplina (Raio-X). Toque em <b>Treinar</b> para abrir uma bateria com as questões do bloco mais próximo do tópico.</p></div>';
 
-  if (ed.pesosProjetados && ed.pesosProjetados.length) {
-    html += '<div class="cartao"><div class="secao-cab"><h2>Pesos projetados das 10 disciplinas</h2><span class="selo mono">Básicos vs. Específicos</span></div>' +
-      '<div class="tabela-env"><table class="tabela"><thead><tr><th>Disciplina</th><th>Peso projetado</th><th>Bloco de prova</th><th>Justificativa</th></tr></thead><tbody>' +
-      ed.pesosProjetados.map((p) => '<tr><td><b>' + esc(p.mat) + '</b></td><td class="mono"><b>' + esc(p.faixa) + '</b></td><td>' + esc(p.bloco) + '</td><td class="pequeno">' + esc(p.motivo) + '</td></tr>').join('') +
-      '</tbody></table></div></div>';
-  }
+  html += cartaoProvaEdital();
 
   const topicos = ed.topicos || [];
   html += '<div class="cartao"><div class="campo"><span class="rot">Filtrar por prioridade</span><div class="chips">' +
     [['todas', 'Todas (' + topicos.length + ')'], ...['A', 'B', 'C'].map((v) => [v, ({ A: 'Prioridade alta', B: 'Prioridade média', C: 'Prioridade baixa' })[v] + ' (' + topicos.filter((t) => t.prio === v).length + ')'])].map(([v, t]) => '<button class="chip" data-acao="ed-prio" data-v="' + v + '" aria-pressed="' + (fPrio === v) + '">' + t + '</button>').join('') +
     '</div></div>' +
-    '<input class="busca" aria-keyshortcuts="/" id="busca-edital" type="search" placeholder="Filtrar tópico, norma ou conceito" title="Ex.: legítimo interesse, encarregado, AIR, NIST, DPO" value="' + esc(UI.edBusca || '') + '"></div>';
+    '<input class="busca" aria-keyshortcuts="/" id="busca-edital" type="search" placeholder="Filtrar tópico, norma ou conceito" title="Ex.: riscos, BPMN, regressão, encarregado, AIR" value="' + esc(UI.edBusca || '') + '"></div>';
 
   const porMat = new Map();
   for (const t of topicos) {

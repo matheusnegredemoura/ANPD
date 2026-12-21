@@ -9,8 +9,11 @@ const plano = dados.cronograma.fases.flatMap((f) => f.semanas.flatMap((s) => s.d
 const porData = new Map(plano.map((d) => [d.data, d]));
 const iso = (t) => new Date(t).toISOString().slice(0, 10);
 const num = (s) => Date.parse(s + 'T12:00:00Z');
-// Segunda e terça de questões (sem discursiva), com uma semana de plano antes e a quinta seguinte também no plano
+// Segunda e terça de questões (sem discursiva), com uma semana de plano antes e a quinta seguinte também no plano, depois
+// do piso do atraso (o plano refeito pelo edital não herda o atraso do antigo)
+const piso = dados.cronograma.atrasoDesde || '';
 const m1 = plano.find((d) => {
+  if (iso(num(d.data) - 7 * 864e5) < piso) return false;
   const t = num(d.data), d2 = porData.get(iso(t + 864e5));
   return new Date(t).getUTCDay() === 1 && d.modo !== 'revisao' && !d.disc && d2 && d2.modo !== 'revisao' && !d2.disc && porData.has(iso(t - 7 * 864e5)) && porData.has(iso(t + 3 * 864e5));
 }).data;

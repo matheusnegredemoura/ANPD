@@ -75,7 +75,7 @@ await passo('com o mesmo acerto, pouca cobertura baixa a nota e alarga a faixa',
   conferir('as duas notas aparecem', amplo.n != null && estreito.n != null, amplo.t.slice(0, 120) + ' | ' + estreito.t.slice(0, 120));
   conferir('nota menor com pouca cobertura', estreito.n < amplo.n - 10, amplo.n + ' contra ' + estreito.n);
   conferir('faixa mais larga com pouca cobertura', estreito.larg > amplo.larg, amplo.larg + ' contra ' + estreito.larg);
-  conferir('uma linha com a disciplina que mais tira pontos', /Mais tira pontos: [^,]+, cerca de \d+ dos \d+/.test(estreito.t) && /pouco vista/.test(estreito.t), estreito.t);
+  conferir('uma linha com a disciplina que mais tira pontos', /Mais tira pontos: .+?, cerca de \d+ dos \d+/.test(estreito.t) && /pouco vista/.test(estreito.t), estreito.t);
 });
 
 await browser.close();

@@ -113,7 +113,7 @@ function renderCebraspe() {
   const li = (t) => '<li>' + esc(t) + '</li>';
   const nC = REAIS.filter((q) => !q.al && q.g === 'C').length, nMc = REAIS.filter((q) => q.al).length;
   const chip = (id) => { const q = QI.get(id); return q ? '<button class="chip item-real" data-acao="revisar-item" data-q="' + esc(id) + '" title="' + esc(q.pv || '') + '">' + esc(numItem(q)) + ' · ' + nomeGab(q) + '</button>' : ''; };
-  let html = '<div class="prosa"><h2>Como o Cebraspe cobra</h2><p>O painel projeta a prova da ANPD no modelo da Anatel 2024: certo ou errado, e cada erro anula um acerto. Aqui estão a prova, o padrão por disciplina, os itens reais e a discursiva.</p><details class="como-funciona"><summary>De onde vêm os dados</summary><p class="pequeno mudo">' + esc(cb.fonte) + '</p></details></div>';
+  let html = '<div class="prosa"><h2>Como o Cebraspe cobra</h2><p>A prova da ANPD (Edital nº 1, de 18/12/2026, cargo 3) é do Cebraspe: certo ou errado, e cada erro anula um acerto. Aqui estão a prova pelo edital, o padrão por disciplina nas provas anteriores, os itens reais e a discursiva.</p><details class="como-funciona"><summary>De onde vêm os dados</summary><p class="pequeno mudo">' + esc(cb.fonte) + '</p></details></div>';
   html += '<div class="chips cb-nav">' + cb.disciplinas.map((d) => { const x = DISC.find((y) => y.id === d.id); return x ? '<button class="chip" data-acao="rolar" data-alvo="cb-' + esc(d.id) + '">' + esc(x.nome) + '</button>' : ''; }).join('') + '<button class="chip" data-acao="rolar" data-alvo="cb-construcao">Como o item é feito</button><button class="chip" data-acao="rolar" data-alvo="cb-raiox">O que a banca repete</button><button class="chip" data-acao="rolar" data-alvo="cb-discursiva">Discursiva</button><button class="chip" data-acao="rolar" data-alvo="cb-provas">Provas para mandar</button></div>';
   html += '<div class="cartao"><h2>A prova e a pontuação</h2><div class="tabela-env"><table class="tabela cb-tabela"><thead><tr><th>Prova</th><th>Tamanho</th><th>Corte</th></tr></thead><tbody>' +
     cb.estrutura.map((e) => '<tr><td>' + esc(e.prova) + '</td><td>' + esc(e.itens) + '</td><td>' + esc(e.corte) + '</td></tr>').join('') + '</tbody></table></div>' +
@@ -126,7 +126,7 @@ function renderCebraspe() {
     if (!x) continue;
     const nReais = reaisDaDisc(d.id).length;
     html += '<div class="cartao cb-disc" id="cb-' + esc(d.id) + '"><div class="secao-cab"><h2>' + esc(x.nome) + '</h2><span class="selo">peso ' + esc(x.peso.toLowerCase()) + '</span></div>' +
-      '<p><b>Na Anatel 2024.</b> ' + esc(d.anatel) + '</p>' +
+      '<p><b>Na Anatel 2024</b> (referência de banca). ' + esc(d.anatel) + '</p>' +
       (d.como.length ? '<h3>Como a banca cobrou</h3><ul class="lista-cb">' + d.como.map(li).join('') + '</ul>' : '') +
       (d.inferencia ? '<p class="inferencia"><b>Aposta para a ANPD</b> (inferência, sem prova anterior). ' + esc(d.inferencia) + '</p>' : '') +
       '<p><b>Como treinar.</b> ' + esc(d.treino) + '</p>' +
@@ -162,20 +162,21 @@ function renderRaioX(cb, chip) {
   }
   return html + '</div>';
 }
-// Edital e prova: quando o edital sair, a pessoa troca a projeção (Anatel 2024) pelos números oficiais
+// Edital e prova: totais, pesos e cortes do edital do cargo 3 vêm de fábrica; a divisão por disciplina é estimativa
+// (dados/estimativa-itens.md) e a pessoa pode trocá-la, por exemplo pelo caderno da prova
 function cartaoEdital() {
-  const ed = S.perfil.edital || {}, n = (v) => (v == null ? '' : esc(String(v)));
+  const ed = editalSalvo() || {}, n = (v) => (v == null ? '' : esc(String(v)));
   const campo = (id, rot, v, extra) => '<label class="ed-campo"><span>' + rot + '</span><input id="' + id + '" type="number" min="0" step="' + (extra || 1) + '" inputmode="decimal" value="' + n(v) + '"></label>';
   const linhas = DISC.map((d) => '<tr><td>' + esc(d.nome) + '</td><td><input class="ed-n" data-parte="b" data-d="' + d.id + '" type="number" min="0" step="1" inputmode="numeric" value="' + (PROVA_BASICA[d.id] || '') + '" aria-label="' + esc(d.nome) + ', básica"></td><td><input class="ed-n" data-parte="e" data-d="' + d.id + '" type="number" min="0" step="1" inputmode="numeric" value="' + (PROVA_ESPECIFICA[d.id] || '') + '" aria-label="' + esc(d.nome) + ', específica"></td></tr>').join('');
   return '<div class="cartao" id="cartao-edital"><h2>Edital e prova</h2>' +
-    '<p class="pequeno">' + (S.perfil.edital ? 'Valendo os números que você informou. O simulado da prova inteira, a régua de corte, a prontidão e a contagem até a prova seguem estes números.' : 'Valendo a projeção (estrutura da Anatel 2024 e prova provável em ' + fmtData(D.cronograma.prova, { day: '2-digit', month: '2-digit', year: 'numeric' }) + ')' + (encaixeValido(S.perfil.encaixe) ? ', com o plano encaixado na prova de ' + fmtData(S.perfil.encaixe.prova, { day: '2-digit', month: '2-digit', year: 'numeric' }) + ', que vale para a contagem' : '') + '. Quando o edital da ANPD sair, troque aqui: o simulado, a régua de corte, a prontidão e a contagem passam a seguir o edital.') + '</p>' +
+    '<p class="pequeno">' + (editalProprio() ? 'Valendo os números que você informou. O simulado da prova inteira, a régua de corte, a prontidão e a contagem até a prova seguem estes números.' : 'Valendo o edital do cargo 3: ' + somaItens(PROVA_BASICA) + ' itens básicos e ' + somaItens(PROVA_ESPECIFICA) + ' específicos (item 8), cortes do item 8.11.4 e prova em ' + fmtData(dataProva(), { day: '2-digit', month: '2-digit', year: 'numeric' }) + ' (Anexo I). O edital não diz quantos itens cada disciplina terá: a divisão abaixo é estimativa (Raio-X mostra a faixa e o método). Quando sair o caderno, troque aqui.') + '</p>' +
     '<div class="ed-grade"><label class="ed-campo"><span>Data da prova</span><input id="ed-prova" type="date" value="' + n(ed.prova || '') + '"></label>' +
     campo('ed-pesob', 'Peso do item básico', PESO_BASICA, '0.5') + campo('ed-pesoe', 'Peso do item específico', PESO_ESPECIFICA, '0.5') +
     campo('ed-c1', 'Corte na básica (P1)', CORTES.p1) + campo('ed-c2', 'Corte na específica (P2)', CORTES.p2) + campo('ed-ct', 'Corte no conjunto', CORTES.total) + '</div>' +
     '<div class="tabela-env"><table class="tabela ed-tabela"><thead><tr><th>Disciplina</th><th>Itens na básica</th><th>Itens na específica</th></tr></thead><tbody>' + linhas + '</tbody></table></div>' +
-    '<p class="pequeno mudo">Cortes em nota líquida (certas menos erradas, já com os pesos). Cada disciplina fica numa parte só; só a Regulação pode ir às duas (Lei 13.848 e Lei 9.784 na básica, o resto na específica). O cronograma não é refeito sozinho: se a data mudar muito, peça um plano novo.</p>' +
+    '<p class="pequeno mudo">Cortes em nota líquida (certas menos erradas, já com os pesos). Uma disciplina do painel pode ir às duas partes; os blocos seguem o edital (direito administrativo, ética e LAI nos básicos, constitucional nos específicos; ECA Digital e Marco Civil nos básicos, IA nos específicos). O cronograma não é refeito sozinho: se a data mudar muito, peça um plano novo.</p>' +
     '<p class="pequeno" id="ed-msg" role="status"></p>' +
-    '<div class="linha-btns"><button class="btn primario" data-acao="edital-salvar">Salvar edital</button>' + (S.perfil.edital ? '<button class="btn" data-acao="edital-padrao">Voltar à projeção</button>' : '') + '</div></div>';
+    '<div class="linha-btns"><button class="btn primario" data-acao="edital-salvar">Salvar edital</button>' + (editalSalvo() ? '<button class="btn" data-acao="edital-padrao">Voltar à estimativa</button>' : '') + '</div></div>';
 }
 // Lê o cartão: devolve o edital ou uma mensagem do que está errado
 function lerEdital() {
@@ -187,8 +188,6 @@ function lerEdital() {
     if (!Number.isInteger(k) || k < 0) return { erro: 'Itens por disciplina: use números inteiros (0 ou mais).' };
     if (k) (el.dataset.parte === 'b' ? basica : especifica)[el.dataset.d] = k;
   }
-  const dupla = Object.keys(basica).find((d) => especifica[d] && d !== 'regulacao');
-  if (dupla) return { erro: DI.get(dupla).nome + ' está nas duas partes. Ponha cada disciplina numa parte só (só a Regulação se divide).' };
   if (!Object.keys(basica).length || !Object.keys(especifica).length) return { erro: 'Ponha itens nas duas partes da prova.' };
   const pesoB = num('ed-pesob'), pesoE = num('ed-pesoe');
   if (!(pesoB > 0) || !(pesoE > 0)) return { erro: 'Os pesos precisam ser maiores que zero.' };
@@ -196,7 +195,7 @@ function lerEdital() {
   if (Object.values(cortes).some((c) => !(c >= 0))) return { erro: 'Os cortes precisam ser números (0 ou mais).' };
   const prova = v('ed-prova');
   if (prova && !/^\d{4}-\d{2}-\d{2}$/.test(prova)) return { erro: 'Data da prova inválida.' };
-  const ed = { basica, especifica, pesoB, pesoE, cortes };
+  const ed = { v: VERSAO_EDITAL, basica, especifica, pesoB, pesoE, cortes };
   if (prova) ed.prova = prova;
   return { ed };
 }

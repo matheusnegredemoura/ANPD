@@ -236,7 +236,7 @@ const MANUTENCAO_DIA = 10;
 // Leitura do dia: acima deste número de artigos, o app escolhe os que você errou, os ainda não lidos e os mais cobrados
 const LEITURA_MAX = 25;
 // Intercalação: matérias básicas, treinadas todo dia, e blocos já estudados no cronograma, misturados na mesma sessão
-const BLOCOS_BASICOS = ['portugues', 'ingles', 'constitucional', 'administrativo', 'lai', 'etica-improbidade', 'lei-9784'];
+const BLOCOS_BASICOS = ['portugues', 'lei-13848', 'constitucional', 'administrativo', 'lai', 'etica-improbidade', 'lei-9784'];
 // Dia que conta para a sequência: 5 itens (o mínimo da noite do mentor), com card valendo meio item
 const MIN_DIA_ATIVO = 5;
 // O histórico das questões vai em quatro documentos (itens0 a itens3): cada documento da conta aceita até 256 KiB, e um
@@ -254,23 +254,61 @@ const LIMITE_DOC = 240000;
 const CHAVE_LOCAL = 'painel-anpd-v3';
 const CHAVE_UI = 'painel-anpd-ui';
 const P1 = ['lgpd-17-22', 'lgpd-52-54', 'lgpd-55', 'lgpd-33-36', 'lgpd-5-11'];
-// Prova completa simulada: itens por disciplina numa prova de 120 (50 básicos + 70 específicos), estimativa para
-// Especialista em Regulação feita sobre a estrutura da Anatel 2024 e da ANAC 2024 até sair o edital. Gestão fica em 6
-// (o guia do cargo dá 4% do estudo): o terço de gestão do processo seletivo da ANPD (2025) veio do cargo gerencial, e
-// o específico do especialista deve concentrar-se na LGPD e nas normas da ANPD. Contabilidade e finanças públicas
-// (orçamento, Lei 4.320, LRF e contabilidade geral) ficam com 2, peso BAIXO no guia.
-// Cada item vale 1 ponto, básico ou específico, como no edital da Anatel 2024 (item 8.11.2): é a hipótese do plano até sair o edital.
-// Regulação aparece nas duas partes: Lei 13.848 e Lei 9.784 na básica, teoria da regulação na específica.
-// Quando o edital sair, a pessoa troca itens, pesos, régua de corte e data da prova em Mais → Ajustes → Edital e prova
-// (perfil.edital); o padrão é esta projeção. aplicarEdital refaz as tabelas derivadas a cada desenho da tela.
+// Os blocos que mais pesam no cargo 3 pela estimativa (gestão, riscos, metodologia, direito administrativo, regulação
+// e ética): padrão de Questões, do Relâmpago e da revisão sem plano
+const FOCO_EDITAL = ['gestao-publica', 'riscos', 'economia', 'administrativo', 'regulacao-teoria', 'etica-improbidade'];
+// Prova completa simulada, cargo 3 do Edital nº 1 – ANPD, de 18/12/2026 (Especialista em Regulação de Proteção de
+// Dados, qualquer formação): P1 com 50 itens de conhecimentos básicos e P2 com 70 de específicos (quadro do item 8),
+// cada item +1 certo, −1 errado, 0 em branco (item 8.11.2). Os totais por parte são do edital; os ITENS POR
+// DISCIPLINA SÃO ESTIMATIVA, porque o edital não os fixa: método, tabela, faixas e sensibilidade em
+// dados/estimativa-itens.md (resumo em ESTIMATIVA_ITENS, abaixo, que o Raio-X mostra).
+// Inglês, segurança da informação, contabilidade e orçamento e a Lei 13.460 não estão no conteúdo do cargo 3
+// (item 17.2.2 e cargo 3): ficam com 0 item e fora do plano (BLOCOS_FORA_EDITAL), mas os itens continuam no banco.
+// Quem tiver o caderno da prova troca os números em Mais → Ajustes → Edital e prova (perfil.edital).
+// aplicarEdital refaz as tabelas derivadas a cada desenho da tela.
 const PADRAO_EDITAL = {
-  basica: { linguas: 21, direito: 19, regulacao: 10 },
-  especifica: { regulacao: 4, lgpd: 36, eca: 8, seginfo: 8, gestao: 6, contabil: 2, comparado: 3, economia: 3 },
+  basica: { linguas: 11, direito: 13, regulacao: 12, lgpd: 8, eca: 6 },
+  especifica: { gestao: 39, economia: 18, direito: 8, comparado: 3, eca: 2 },
   pesoB: 1, pesoE: 1,
-  // Régua do edital da Anatel 2024: líquida mínima na básica, na específica e no conjunto
+  // Eliminação do edital (item 8.11.4): NP1 < 10, NP2 < 21 ou NFPO < 36
   cortes: { p1: 10, p2: 21, total: 36 },
 };
-const REG_NA_BASICA = new Set(['lei-13848', 'lei-9784']);
+// Versão dos números padrão: um edital salvo em Ajustes antes do edital oficial (sem "v") não manda mais nos itens,
+// pesos e cortes, só na data da prova (ver editalSalvo)
+const VERSAO_EDITAL = 2;
+// Discursiva (item 9 do edital): redação sobre os básicos e questão sobre os específicos do cargo, até 20 linhas e
+// 20 pontos cada; nota = NC − 4 × NE/TL; elimina NFPD < 20 (9.7.7). Classificação: NFPO + 3 × NFPD (10.1).
+const DISCURSIVA_EDITAL = { pontos: 40, corte: 20, fator: 3, linhas: 20 };
+// Discursivas corrigidas no cargo 3, ampla concorrência (item 8.11.5): os demais ficam eliminados
+const DISCURSIVA_CORRIGIDAS = 50;
+// Estimativa de itens por disciplina do edital (dados/estimativa-itens.md): adotado e faixa (mín.–máx.)
+const ESTIMATIVA_ITENS = [
+  { parte: 'P1', nome: 'Língua Portuguesa', n: 11, min: 9, max: 15, base: 'Anatel 2024 deu 15; extensão do programa dá 9 a 11' },
+  { parte: 'P1', nome: 'Ética pública e responsabilidade profissional', n: 6, min: 2, max: 10, base: 'programa curto (4 unidades); ANAC 2024 deu 4 a 8' },
+  { parte: 'P1', nome: 'Noções de regulação e agências reguladoras', n: 9, min: 6, max: 10, base: 'Anatel 2024 deu 6 a 10' },
+  { parte: 'P1', nome: 'Noções de direito administrativo', n: 10, min: 9, max: 12, base: 'Anatel 2024 deu 9' },
+  { parte: 'P1', nome: 'Proteção de dados, crianças e plataformas', n: 14, min: 10, max: 18, base: 'maior programa dos básicos; sem precedente' },
+  { parte: 'P2', nome: 'Gestão de riscos, governança e conformidade', n: 13, min: 11, max: 14, base: 'só a extensão do programa' },
+  { parte: 'P2', nome: 'Metodologia de pesquisa e produção de conhecimento', n: 18, min: 14, max: 25, base: 'só a extensão do programa' },
+  { parte: 'P2', nome: 'Políticas públicas digitais', n: 11, min: 6, max: 14, base: 'só a extensão do programa' },
+  { parte: 'P2', nome: 'Gestão pública', n: 20, min: 14, max: 28, base: 'maior programa; Anatel 2024 deu ~31 a gestão' },
+  { parte: 'P2', nome: 'Direito constitucional e administrativo', n: 8, min: 4, max: 14, base: 'programa curto; sem precedente' },
+];
+// Blocos que vão para a P1 quando a disciplina do painel aparece nas duas partes: direito (administrativo, ética e
+// LAI na P1, constitucional na P2), eca (ECA Digital e Marco Civil na P1, IA na P2) e regulação
+const REG_NA_BASICA = new Set(['lei-13848', 'lei-9784', 'regulacao-teoria', 'administrativo', 'etica-improbidade', 'lai', 'eca-digital', 'marco-civil']);
+// Fora do conteúdo do cargo 3: 0 item na prova, fora do plano, dos simulados, da dose e das listas automáticas;
+// treináveis à mão
+const BLOCOS_FORA_EDITAL = new Set(['ingles', 'seginfo', 'contabilidade', 'orcamento', 'lei-13460']);
+function foraDoEdital(b) { return BLOCOS_FORA_EDITAL.has(b); }
+// O edital salvo em Ajustes: sem a marca de versão, é da época da projeção e só a data da prova vale
+function editalSalvo() {
+  const ed = S.perfil.edital;
+  if (!ed || typeof ed !== 'object') return null;
+  return ed.v >= VERSAO_EDITAL ? ed : (ed.prova ? { prova: ed.prova } : null);
+}
+// Números de itens informados pela pessoa (o caderno da prova, por exemplo) em vez da estimativa
+function editalProprio() { const ed = editalSalvo(); return !!(ed && ed.basica); }
 const PROVA_BASICA = {}, PROVA_ESPECIFICA = {}, ITENS_PROVA = {}, PONTOS_DISC = {}, CORTES = {};
 let PESO_BASICA = 1, PESO_ESPECIFICA = 1, TOTAL_PROVA = 0, PONTOS_PROVA = 0;
 // Só disciplinas conhecidas e números positivos: o edital também chega por backup e pela conta, e vai para o HTML
@@ -327,7 +365,8 @@ function dataProva() {
   const p = S.perfil.edital && S.perfil.edital.prova, e = encaixeValido(S.perfil.encaixe);
   return typeof p === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p) ? p : e ? e.prova : D.cronograma.prova;
 }
-// Simulado da prova inteira: 1,75 min por item (os 120 da Anatel 2024 em 3h30)
+// Simulado da prova objetiva: 1,75 min por item (120 itens em 3h30), deixando 1h30 das 5 horas da prova (edital,
+// item 8) para a discursiva
 const RITMO_PROVA_MIN = 1.75;
 function minutosProva() { return Math.round(TOTAL_PROVA * RITMO_PROVA_MIN); }
 function duracaoProva() { const m = minutosProva(); return Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0'); }

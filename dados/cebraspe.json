@@ -1,33 +1,38 @@
 {
-  "fonte": "Concurso Anatel 2024 (Edital nº 1 – Anatel, de 19 de janeiro de 2024; aplicação em 15/09/2024), cargo 6, Especialista em Regulação, especialidade Geral: cadernos de Conhecimentos Básicos e Específicos, gabaritos definitivos e padrão definitivo da discursiva. Depois entraram no banco itens reais, com gabarito definitivo, de outras cinco provas do Cebraspe (ANAC 2024, TRF 6ª Região 2025, Polícia Federal 2025, ANSA 2026 e Instituto Rio Branco 2026), só dos assuntos que podem cair na ANPD. Por último, 201 itens avulsos de LGPD, LAI e regulação, de mais de 40 provas do Cebraspe de 2021 a 2026 (ANM, ANTT, Anatel, TELEBRAS, Câmara dos Deputados, TCU, FUNPRESP, DATAPREV e outras): vieram sem gabarito, que foi conferido no texto da lei, e o item diz isso. A estrutura e a pontuação descritas aqui seguem o edital da Anatel 2024. Por fim, entrou a única prova já aplicada pela própria ANPD, o processo seletivo de temporários de 2025 (banca IADES, múltipla escolha): 54 questões com gabarito definitivo e 86 itens certo/errado escritos a partir delas.",
+  "fonte": "Concurso Anatel 2024 (Edital nº 1 – Anatel, de 19 de janeiro de 2024; aplicação em 15/09/2024), cargo 6, Especialista em Regulação, especialidade Geral: cadernos de Conhecimentos Básicos e Específicos, gabaritos definitivos e padrão definitivo da discursiva. Depois entraram no banco itens reais, com gabarito definitivo, de outras cinco provas do Cebraspe (ANAC 2024, TRF 6ª Região 2025, Polícia Federal 2025, ANSA 2026 e Instituto Rio Branco 2026), só dos assuntos que podem cair na ANPD. Por último, 201 itens avulsos de LGPD, LAI e regulação, de mais de 40 provas do Cebraspe de 2021 a 2026 (ANM, ANTT, Anatel, TELEBRAS, Câmara dos Deputados, TCU, FUNPRESP, DATAPREV e outras): vieram sem gabarito, que foi conferido no texto da lei, e o item diz isso. A estrutura e a pontuação descritas aqui seguem o Edital nº 1 – ANPD, de 18/12/2026 (cargo 3, qualquer formação; trechos em fontes/edital-anpd-2026.txt); os padrões por disciplina vêm das provas anteriores do Cebraspe. Por fim, entrou a única prova já aplicada pela própria ANPD, o processo seletivo de temporários de 2025 (banca IADES, múltipla escolha): 54 questões com gabarito definitivo e 86 itens certo/errado escritos a partir delas.",
   "estrutura": [
     {
       "prova": "P1 · Objetiva · Conhecimentos básicos",
       "itens": "50 itens",
-      "corte": "mínimo de 10 pontos"
+      "corte": "mínimo de 10 pontos (item 8.11.4)"
     },
     {
-      "prova": "P2 · Objetiva · Conhecimentos específicos",
+      "prova": "P2 · Objetiva · Conhecimentos específicos do cargo 3",
       "itens": "70 itens",
-      "corte": "mínimo de 21 pontos"
+      "corte": "mínimo de 21 pontos (item 8.11.4)"
     },
     {
       "prova": "P1 + P2",
       "itens": "120 itens",
-      "corte": "mínimo de 36 pontos no conjunto"
+      "corte": "mínimo de 36 pontos no conjunto (item 8.11.4)"
     },
     {
       "prova": "P3 · Discursiva",
-      "itens": "2 questões (30 pontos)",
-      "corte": "mínimo de 15 pontos"
+      "itens": "redação (básicos) e questão (específicos), até 20 linhas e 20 pontos cada",
+      "corte": "mínimo de 20 de 40 pontos (item 9.7.7)"
+    },
+    {
+      "prova": "Classificação",
+      "itens": "objetivas + 3 × discursiva, mais títulos",
+      "corte": "itens 10.1 e 13.1"
     }
   ],
   "regras": [
     "Cada item vale 1 ponto se a marcação concordar com o gabarito definitivo, menos 1 ponto se discordar, e zero em branco ou com marcação dupla (edital, subitem 8.11.2).",
-    "O painel conta os pesos como hipótese de trabalho: {regraPesos} ({itens} itens, {pontos} pontos). Assim a LGPD responde por cerca de {peso:lgpd} da nota. Na Anatel 2024, todo item valia 1; quando sair o edital da ANPD, os pesos passam a ser os dele.",
+    "Todo item vale 1 na P1 e na P2 (edital, item 8.11.2): {itens} itens, {pontos} pontos. Pela estimativa de itens por disciplina (Raio-X), gestão pública, riscos e políticas digitais respondem por cerca de {peso:gestao} da nota das objetivas e LGPD por {peso:lgpd}.",
     "Com chance de acerto p, o valor esperado de marcar é 2p − 1: só compensa marcar quando p passa de 50%. A taxa de acerto das suas dúvidas, na aba Progresso, diz se o seu chute passa disso.",
     "Os itens vêm agrupados sob um comando (“Julgue os itens a seguir, à luz da Lei…”, “Com relação ao texto…”). O comando delimita o que se julga: leia-o antes do item.",
-    "Só se corrigem as discursivas dos mais bem classificados nas objetivas, em número fixado no edital. Quem fica fora dessa lista está eliminado: passar no corte mínimo das objetivas não basta.",
+    "Só se corrigem as discursivas dos mais bem classificados nas objetivas: no cargo 3, os 50 primeiros de cada lista (item 8.11.5). Quem fica fora dessa lista está eliminado: passar no corte mínimo das objetivas não basta.",
     "Item incompleto não é item errado. Na Anatel 2024, o item 38 omitiu parte do art. 36 da Lei 9.784 e foi dado como certo. Marque errado quando o item contradiz a norma ou restringe o que ela diz (“apenas”, “circunscrevem-se”, item 120).",
     "Nos itens reais com gabarito oficial deste banco, o resultado ficou exatamente meio a meio; nos 201 avulsos conferidos na lei, 46% certos. Não existe tendência a certo ou a errado que valha como estratégia. Nos itens escritos para o painel, que tendiam ao certo (56%), entraram itens errados com armadilha até a proporção ficar perto da banca (54%), para o treino não ensinar a chutar certo."
   ],
@@ -202,9 +207,10 @@
   ],
   "discursiva": {
     "formato": [
-      "Anatel 2024: 30 pontos em duas questões. Questão 1, até 30 linhas e 20 pontos, sobre tema dos conhecimentos específicos. Questão 2, até 15 linhas e 10 pontos, sobre telecomunicações, conectividade e comunicações digitais. Aprovação com 15 pontos no total.",
-      "Nota de cada questão: conteúdo menos o desconto de português, NQ1 = NC − 4 × NE ÷ TL e NQ2 = NC − 2 × NE ÷ TL, em que NE é o número de erros e TL o número de linhas escritas. O mesmo número de erros pesa mais num texto curto.",
-      "Texto fora do espaço ou além do limite de linhas é desconsiderado. Fuga ao tema, texto em branco ou marca identificadora dão nota zero."
+      "ANPD 2026, cargo 3 (edital, item 9): duas peças na mesma prova. Redação de até 20 linhas sobre os conhecimentos básicos, valendo 20 pontos e comum a todos os cargos, e questão discursiva de até 20 linhas, no formato de situação-problema, sobre os específicos do cargo, valendo 20 pontos. Aprovação com 20 dos 40 pontos (item 9.7.7); na classificação, a discursiva vale 3 vezes (item 10.1).",
+      "Nota de cada peça: conteúdo menos o desconto de português, NC − 4 × NE ÷ TL, em que NE é o número de erros e TL o número de linhas escritas. Com 20 linhas no máximo, cada erro pesa mais que nas peças de 30 linhas da Anatel 2024.",
+      "Texto fora do espaço ou além do limite de linhas é desconsiderado. Fuga ao tema, texto em branco ou marca identificadora dão nota zero.",
+      "Como referência, a Anatel 2024 teve 30 pontos em duas questões: uma de até 30 linhas e 20 pontos e outra de até 15 linhas e 10 pontos."
     ],
     "caiu": [
       "Questão 1: projeto, com três quesitos: conceito de projeto (conceitos de 0 a 3), escopo (0 a 3) e fases do ciclo de vida (0 a 4: mencionar sem descrever vale 1; cada fase descrita corretamente sobe um conceito, até três fases).",
@@ -214,9 +220,9 @@
       "Cada pedido do comando vira um quesito com escada de conceitos. Responda cada pedido em parágrafo próprio, na ordem do comando.",
       "Mencionar não basta: o conceito máximo exige descrever ou justificar.",
       "Quando o quesito conta elementos (“citou 3 dos itens”), escreva todos os que souber, cada um com uma frase de explicação.",
-      "Treine em Mais → Treino de discursiva: cinco temas da ANPD com quesitos nesse formato, contador de linhas e nota estimada com o desconto de português."
+      "Treine em Mais → Treino de discursiva: temas no formato do edital da ANPD, com quesitos, contador de linhas e nota estimada com o desconto de português."
     ],
-    "inferencia": "Para a ANPD, a aposta é uma questão longa sobre tema central do cargo (processo sancionador e dosimetria, incidente de segurança, transferência internacional ou relatório de impacto) e uma curta sobre sociedade digital (ECA Digital, inteligência artificial ou plataformas)."
+    "inferencia": "Para o cargo 3, a aposta é uma redação sobre tema dos básicos que todos os cargos dominam (proteção de dados e direitos fundamentais, ECA Digital e plataformas, agências reguladoras e governança regulatória, ética e transparência) e uma situação-problema dos específicos (gestão de riscos de um órgão, desenho e avaliação de uma política pública digital, plano estratégico com indicadores ou uma pesquisa para fundamentar uma decisão regulatória)."
   },
   "provas": [
     "TCU 2025, Auditor (prova em 22/02/2026): a prova federal mais recente do Cebraspe, com economia, estatística, contabilidade e administração pública. Os 36 itens da orientação Auditoria de TI que caem na ANPD (governança de dados, segurança, IA e LGPD) já estão no banco.",

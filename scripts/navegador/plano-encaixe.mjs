@@ -20,6 +20,7 @@ const abrirPlano = async () => {
   if (await p.locator('#vista-mais [data-acao="mais-voltar"]').count()) await p.click('#vista-mais [data-acao="mais-voltar"]');
   await p.click('#vista-mais [data-acao="mais"][data-sub="plano"]');
 };
+const ultimaFase = async () => (await p.$$eval('[data-acao="fase"]', (bs) => bs.map((b) => b.dataset.fase))).at(-1);
 const textoFase = async (f) => {
   if ((await p.getAttribute('[data-acao="fase"][data-fase="' + f + '"]', 'aria-expanded')) !== 'true') await p.click('[data-acao="fase"][data-fase="' + f + '"]');
   return (await p.textContent('#vista-mais .fase-corpo')).replace(/\s+/g, ' ');
@@ -37,10 +38,10 @@ if (hoje < '2027-02-01') {
     await p.click('[data-acao="plano-b"]');
     const e = (await perfil()).encaixe;
     conferir('encaixe gravado com as semanas cortadas', e && e.prova === '2027-03-21' && e.desde === hoje && e.cortes.length === 4, JSON.stringify(e));
-    const f6 = await textoFase('f6');
+    const f6 = await textoFase(await ultimaFase());
     conferir('prova no dia 21/03', /Prova \(domingo, 21\/03\)/.test(f6), f6.match(/Prova \([^)]*\)/)?.[0]);
     conferir('nada depois de 21/03', !/2[2-9]\/03|3[01]\/03|\d\d\/04/.test(f6), f6.match(/\d\d\/0[34][^ ]*/)?.[0]);
-    conferir('semanas renumeradas, sem a 27', !/Semana 2[4-7]/.test(f6) && /Semana 23/.test(f6));
+    conferir('semanas renumeradas, sem a 26', !/Semana 2[3-6]/.test(f6) && /Semana 22/.test(f6));
     const c = (await p.textContent('#vista-mais')).replace(/\s+/g, ' ');
     conferir('cartão do plano encaixado', /Plano encaixado na prova de 21\/03\/2027/.test(c) && /4 semanas saíram/.test(c), c.match(/Plano encaixado[^:]{0,160}/)?.[0]);
     await p.click('.aba[data-vista="hoje"]');
@@ -52,8 +53,8 @@ if (hoje < '2027-02-01') {
     await abrirPlano();
     await p.click('[data-acao="plano-original"]');
     conferir('encaixe apagado', (await perfil()).encaixe === null);
-    const f6 = await textoFase('f6');
-    conferir('prova de volta a 18/04', /Prova \(domingo\): objetiva e discursiva/.test(f6) && /18\/04/.test(f6));
+    const f6 = await textoFase(await ultimaFase());
+    conferir('prova de volta a 18/04', /Prova \(domingo, à tarde, 5 horas\): objetivas P1 e P2 e discursiva/.test(f6) && /18\/04/.test(f6));
   });
 }
 

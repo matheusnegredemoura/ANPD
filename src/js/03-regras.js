@@ -9,10 +9,14 @@ function rec(id) { return S.itens[id]; }
 const DOMINADOS_PADRAO = ['ingles'];
 function blocosDominados() { const l = S.perfil.dominados; return Array.isArray(l) ? l : DOMINADOS_PADRAO; }
 function blocoDominado(b) { return blocosDominados().includes(b); }
+// Fora do foco: dominado ou fora do conteúdo do edital do cargo 3 (BLOCOS_FORA_EDITAL). O painel não empurra esses
+// blocos (dose, intercaladas, simulado, revisão, cards, "maior retorno"), mas eles seguem no banco e no treino à mão
+function blocoForaDoFoco(b) { return blocoDominado(b) || foraDoEdital(b); }
+function itemNoEdital(q) { return !foraDoEdital(q.b); }
 // Nome da disciplina sem os blocos já dominados: "Português e inglês" vira "Português" quando inglês está dominado
 function nomeFoco(d) {
   const nome = (DI.get(d) || { nome: d }).nome, bs = BLOCOS.filter((b) => b.disciplina === d && (POR_BLOCO.get(b.id) || []).length);
-  const vivos = bs.filter((b) => !blocoDominado(b.id));
+  const vivos = bs.filter((b) => !blocoForaDoFoco(b.id));
   return vivos.length && vivos.length < bs.length && vivos.length === 1 ? (d === 'linguas' && vivos[0].id === 'portugues' ? 'Português' : vivos[0].nome) : nome;
 }
 function emRevisao(id) { const r = rec(id); return !!r && r[0] >= 0 && r[0] < 3 && !SEM_REPETICAO.has(id); }
@@ -47,7 +51,7 @@ function tetoManutencao() {
 function manutencaoHoje() {
   const resta = Math.max(0, tetoManutencao() - manutencaoFeitaHoje());
   // Os que já foram errados ou respondidos com dúvida vêm antes dos sempre certos (12/2026)
-  return resta ? Q.filter((q) => dominadoVencido(q.id)).sort((a, b) => prioritario(b) - prioritario(a) || rec(a.id)[1] - rec(b.id)[1]).slice(0, resta) : [];
+  return resta ? Q.filter((q) => itemNoEdital(q) && dominadoVencido(q.id)).sort((a, b) => prioritario(b) - prioritario(a) || rec(a.id)[1] - rec(b.id)[1]).slice(0, resta) : [];
 }
 // Ordem da fila (11/2026): primeiro o que está mais fresco em relação ao intervalo do nível (dias desde a última
 // resposta ÷ 1, 2 ou 4 nos níveis 0, 1 e 2), e não o vencido há mais tempo. Com fila maior que a sessão, o mais antigo
@@ -60,7 +64,8 @@ function porFrescor(a, b) {
   const h = HOJE(), f = (r) => (h - r[4]) / [1, 2, 4][Math.max(0, Math.min(2, r[0]))], x = rec(a.id), y = rec(b.id);
   return f(x) - f(y) || x[1] - y[1];
 }
-function listaVencida() { return Q.filter((q) => vencida(q.id)).sort(porFrescor); }
+// Itens de blocos fora do edital não voltam na revisão: não caem na prova do cargo 3
+function listaVencida() { return Q.filter((q) => itemNoEdital(q) && vencida(q.id)).sort(porFrescor); }
 function nivelDe(xp) {
   let i = 0;
   while (i + 1 < NIVEIS.length && xp >= NIVEIS[i + 1][0]) i++;
@@ -611,12 +616,12 @@ function cardsVencidos(blocos) {
   const set = blocos && blocos.length ? new Set(blocos) : null;
   // Revisão percorre todos os cards: os literais que a pessoa já começou seguem vencendo na aba Cards; novos só vêm
   // do baralho com contexto (cardsNovos)
-  return TODOS_CARDS.filter((c) => (!set || set.has(c.nota.b)) && cardVencido(c.id)).sort((a, b) => S.cards[a.id][0] - S.cards[b.id][0]);
+  return TODOS_CARDS.filter((c) => (set ? set.has(c.nota.b) : !foraDoEdital(c.nota.b)) && cardVencido(c.id)).sort((a, b) => S.cards[a.id][0] - S.cards[b.id][0]);
 }
 function cardsNovos(blocos) {
   const set = blocos && blocos.length ? new Set(blocos) : null;
   // Prazos, números e quóruns entram antes: é o dado arbitrário que o card fixa melhor; conceito se treina com questão
-  return CARDS.filter((c) => (!set || set.has(c.nota.b)) && cardNovo(c.id)).sort((a, b) => (b.nota.nu || 0) - (a.nota.nu || 0));
+  return CARDS.filter((c) => (set ? set.has(c.nota.b) : !foraDoEdital(c.nota.b)) && cardNovo(c.id)).sort((a, b) => (b.nota.nu || 0) - (a.nota.nu || 0));
 }
 const REV_MAX = 60;
 // Itens por sessão de revisão de questões (cerca de 10 minutos no ritmo de prova)
@@ -680,7 +685,7 @@ const FILTROS_BANCA = {
 function poolDe(blocos, banca) {
   const disp = (blocos || []).filter((b) => (POR_BLOCO.get(b) || []).length);
   const set = disp.length ? new Set(disp) : null;
-  const base = set ? Q.filter((q) => set.has(q.b)) : Q.slice();
+  const base = set ? Q.filter((q) => set.has(q.b)) : Q.filter(itemNoEdital);
   const f = FILTROS_BANCA[banca];
   const filtrada = f ? base.filter(f) : base;
   return filtrada.length ? filtrada : base;
@@ -799,7 +804,7 @@ function selecionarProva(n, blocos) {
   const usados = new Set();
   const so = blocos && blocos.length ? new Set(blocos) : null;
   for (const [parte, disc, k] of cotasProva(n, so)) {
-    const pool = Q.filter((q) => { const b = BI.get(q.b); return b && b.disciplina === disc && parteProva(q) === parte && !q.al && (!so || so.has(q.b)); });
+    const pool = Q.filter((q) => { const b = BI.get(q.b); return b && b.disciplina === disc && parteProva(q) === parte && !q.al && (so ? so.has(q.b) : itemNoEdital(q)); });
     // Metade da fatia vem de itens reais inéditos, que medem o nível da banca melhor que os escritos para o banco.
     // Depois agrupa por texto dentro da fatia: os irmãos do mesmo texto são da mesma disciplina, e a cota não muda; como
     // os irmãos de um item real também são reais, a parte real pode passar da metade.
@@ -807,14 +812,14 @@ function selecionarProva(n, blocos) {
     const sorteio = reais.concat(selecionar(pool.filter((q) => !reais.includes(q)), Math.min(pool.length, k) - reais.length, 'novas'));
     emBlocosDeTexto(sorteio, true, so).forEach((q) => { if (!usados.has(q.id)) { escolhidos.push(q); usados.add(q.id); } });
   }
-  if (escolhidos.length < n) selecionar(Q.filter((q) => !usados.has(q.id) && !q.al && (!so || so.has(q.b))), n - escolhidos.length, 'novas').forEach((q) => escolhidos.push(q));
+  if (escolhidos.length < n) selecionar(Q.filter((q) => !usados.has(q.id) && !q.al && (so ? so.has(q.b) : itemNoEdital(q))), n - escolhidos.length, 'novas').forEach((q) => escolhidos.push(q));
   return embaralhar(escolhidos.slice(0, n));
 }
 
 function inedito(q) { const r = rec(q.id); return !r || r[0] < 0; }
 // Itens reais certo/errado ainda não respondidos, repartidos pelo peso de cada disciplina na nota
 function selecionarReais(n) {
-  const livres = embaralhar(REAIS.filter((q) => !q.al && inedito(q)));
+  const livres = embaralhar(REAIS.filter((q) => !q.al && inedito(q) && itemNoEdital(q)));
   const porD = new Map();
   for (const q of livres) { const d = (BI.get(q.b) || {}).disciplina; if (!porD.has(d)) porD.set(d, []); porD.get(d).push(q); }
   const out = [];
@@ -826,7 +831,7 @@ function selecionarReais(n) {
 // Blocos já vistos no cronograma (dias anteriores a hoje), fora as básicas
 function blocosEstudados() {
   const h = hojeISO();
-  return [...new Set(DIAS.filter((d) => d.data < h).flatMap((d) => d.blocos || []))].filter((b) => !BLOCOS_BASICOS.includes(b) && (POR_BLOCO.get(b) || []).length);
+  return [...new Set(DIAS.filter((d) => d.data < h).flatMap((d) => d.blocos || []))].filter((b) => !BLOCOS_BASICOS.includes(b) && !foraDoEdital(b) && (POR_BLOCO.get(b) || []).length);
 }
 // Acerto e prática recente (itens respondidos nos últimos 14 dias) por disciplina
 function estatDisciplinas() {
@@ -897,14 +902,14 @@ function selecionarIntercaladas(n) {
     [q].concat(irmaos).slice(0, k).forEach((x) => { usados.add(x.id); escolhidos.push(x); });
     if (escolhidos.filter((x) => x.b === bloco).length < k) pega(POR_BLOCO.get(bloco) || [], k - escolhidos.filter((x) => x.b === bloco).length);
   };
-  if (blocoDominado('ingles')) doTexto('portugues', nL);
+  if (blocoForaDoFoco('ingles')) doTexto('portugues', nL);
   else { doTexto('portugues', Math.ceil(nL / 2)); doTexto('ingles', nL - Math.ceil(nL / 2)); }
   // Cada disciplina tira dos blocos já estudados e dos básicos dela; sem nenhum, de todos os seus blocos
   const estudados = blocosEstudados();
-  const daDisc = (d) => { const de = (b) => (BI.get(b) || {}).disciplina === d, bs = estudados.concat(BLOCOS_BASICOS).filter(de); return (bs.length ? bs : BLOCOS.map((b) => b.id).filter(de)).flatMap((b) => POR_BLOCO.get(b) || []); };
+  const daDisc = (d) => { const de = (b) => (BI.get(b) || {}).disciplina === d, bs = estudados.concat(BLOCOS_BASICOS).filter(de); return (bs.length ? bs : BLOCOS.map((b) => b.id).filter((b) => de(b) && !foraDoEdital(b))).flatMap((b) => POR_BLOCO.get(b) || []); };
   if (rf) pega(daDisc(rf.d), nRf);
   for (const [d, k] of Object.entries(cotas)) if (d !== 'linguas') pega(daDisc(d), k);
-  const resto = n - escolhidos.length, basicas = BLOCOS_BASICOS.filter((b) => b !== 'portugues' && b !== 'ingles');
+  const resto = n - escolhidos.length, basicas = BLOCOS_BASICOS.filter((b) => b !== 'portugues');
   const poolE = estudados.flatMap((b) => POR_BLOCO.get(b) || []);
   pega(basicas.flatMap((b) => POR_BLOCO.get(b) || []), poolE.length ? Math.ceil(resto / 2) : resto);
   pega(poolE, n - escolhidos.length);

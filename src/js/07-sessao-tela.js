@@ -78,8 +78,8 @@ function renderQuestoes() {
     html += '<details class="mais-opcoes" data-grupos="qGrupos" data-disc="_opcoes"' + (opAberto ? ' open' : '') + '><summary><b>Mais opções</b><span class="pequeno mudo">' + esc(modo === 'simulado' ? 'Prova completa, provas recentes, formato e blocos' : modo === 'treino' ? 'Formato, quais itens e blocos' : 'Blocos') + '</span></summary>';
     if (modo === 'simulado') {
       html += '<div class="cartao anpd-sim-banner">' +
-        '<div class="secao-cab"><h2>Simulado no formato ' + (S.perfil.edital ? 'do edital' : 'projetado da ANPD') + '</h2><span class="selo">' + TOTAL_PROVA + ' itens · ' + duracaoProva() + '</span></div>' +
-        '<p class="pequeno"><b>' + somaItens(PROVA_BASICA) + ' itens de conhecimentos básicos</b> e <b>' + somaItens(PROVA_ESPECIFICA) + ' de específicos</b>' + (S.perfil.edital ? ', como no edital informado em Ajustes' : ', como na Anatel 2024') + '. No fim, a régua de eliminação (nota mínima de ' + CORTES.p1 + ' nos básicos, ' + CORTES.p2 + ' nos específicos e ' + CORTES.total + ' no conjunto).' + (S.perfil.edital ? '' : ' O edital da ANPD ainda não saiu: estrutura e cortes são projeção; troque em Ajustes → Edital e prova quando sair.') + '</p>' +
+        '<div class="secao-cab"><h2>Simulado no formato do edital</h2><span class="selo">' + TOTAL_PROVA + ' itens · ' + duracaoProva() + '</span></div>' +
+        '<p class="pequeno"><b>' + somaItens(PROVA_BASICA) + ' itens de conhecimentos básicos</b> e <b>' + somaItens(PROVA_ESPECIFICA) + ' de específicos</b>' + (editalProprio() ? ', com os números que você informou em Ajustes' : ', como no edital do cargo 3 (item 8); a divisão por disciplina é estimativa') + '. No fim, a régua de eliminação do item 8.11.4 (nota mínima de ' + CORTES.p1 + ' nos básicos, ' + CORTES.p2 + ' nos específicos e ' + CORTES.total + ' no conjunto).</p>' +
         '<div class="linha-btns"><button class="btn" data-acao="simulado-oficial-120">' + esc(rotuloPausa('sim:prova', 'Fazer a prova inteira (' + TOTAL_PROVA + ' itens · ' + duracaoProva() + ')')) + '</button></div>' +
         '</div>' +
         '<div class="cartao">' +
@@ -91,14 +91,14 @@ function renderQuestoes() {
       html += '<div class="campo"><span class="rot">Composição</span><div class="chips">' +
         '<button class="chip" data-acao="set-prova" data-prova="prova" aria-pressed="' + usarProva + '">Prova completa (básicos + específicos)</button>' +
         '<button class="chip" data-acao="set-prova" data-prova="blocos" aria-pressed="' + !usarProva + '">Só os blocos marcados</button></div>' +
-        (usarProva ? '<p class="pequeno mudo">Numa prova de ' + TOTAL_PROVA + ' itens e ' + PONTOS_PROVA + ' pontos. Básica: ' + Object.entries(PROVA_BASICA).map(([d, k]) => esc(DI.get(d).nome) + ' ' + k).join(' · ') + '. Específica: ' + Object.entries(PROVA_ESPECIFICA).map(([d, k]) => esc(DI.get(d).nome) + ' ' + k).join(' · ') + '. ' + (S.perfil.edital ? 'Conforme o edital informado em Ajustes.' : 'Estimativa para Especialista em Regulação, sobre as provas da Anatel e da ANAC de 2024; muda quando sair o edital.') + '</p>' : '') + '</div>';
+        (usarProva ? '<p class="pequeno mudo">Numa prova de ' + TOTAL_PROVA + ' itens e ' + PONTOS_PROVA + ' pontos. Básica: ' + Object.entries(PROVA_BASICA).map(([d, k]) => esc(DI.get(d).nome) + ' ' + k).join(' · ') + '. Específica: ' + Object.entries(PROVA_ESPECIFICA).map(([d, k]) => esc(DI.get(d).nome) + ' ' + k).join(' · ') + '. ' + (editalProprio() ? 'Conforme os números informados em Ajustes.' : 'Totais por parte do edital; por disciplina, estimativa (Mais → Raio-X mostra a faixa e como chegamos a ela).') + '</p>' : '') + '</div>';
     }
     if (modo !== 'relampago') html += '<div class="campo"><span class="rot">Banca e formato</span><div class="chips">' +
       [['todas', 'Todos (' + fmtNum(Q.length) + ')'], ['cebraspe', 'Só certo ou errado'], ['reais', 'Só itens de prova'], ['ineditas', 'Só itens do painel'], ['multipla', 'Só múltipla escolha']].map(([v, t]) => '<button class="chip" data-acao="set-banca" data-banca="' + v + '" aria-pressed="' + ((UI.filtroBanca || 'todas') === v) + '">' + t + '</button>').join('') + '</div></div>';
     if (modo === 'treino') html += '<div class="campo"><span class="rot">Quais itens</span><div class="chips">' + [['mistas', 'Vencidas + inéditas'], ['novas', 'Só inéditas'], ['erradas', 'Só as que já errei']].map(([v, t]) => '<button class="chip" data-acao="set-filtro" data-filtro="' + v + '" aria-pressed="' + (UI.filtro === v) + '">' + t + '</button>').join('') + '</div></div>';
     if (!usarProva) {
       html += '<div class="campo blocos-q"><div class="secao-cab"><span class="rot">Blocos</span><span class="mudo pequeno">' + (UI.blocos.length ? pl(pool.length, 'item disponível', 'itens disponíveis') : 'nenhum marcado: vale o banco inteiro') + '</span></div>' +
-        '<div class="chips"><button class="chip" data-acao="preset" data-preset="p1" title="Os blocos de prioridade 1: os que mais caem e mais pesam">Os que mais caem</button><button class="chip" data-acao="preset" data-preset="lgpd">LGPD inteira</button><button class="chip" data-acao="preset" data-preset="tudo">Tudo</button><button class="chip" data-acao="preset" data-preset="nada">Limpar</button></div>';
+        '<div class="chips"><button class="chip" data-acao="preset" data-preset="p1" title="Gestão, riscos, metodologia, direito administrativo, regulação e ética: os que mais pesam no cargo 3">Os que mais pesam</button><button class="chip" data-acao="preset" data-preset="lgpd">LGPD inteira</button><button class="chip" data-acao="preset" data-preset="tudo" title="Todos os blocos do conteúdo do cargo 3">Todo o edital</button><button class="chip" data-acao="preset" data-preset="nada">Limpar</button></div>';
       html += listaBlocos(sel, 'toggle-bloco', (b) => POR_BLOCO.get(b.id) || [], (b) => dominioBloco(b.id), { recolher: true }) + NOTA_DOMINIO + '</div>';
     }
     html += '</details>';
@@ -566,7 +566,7 @@ function passariaHoje(ids, porDisc, pt, ptMax) {
   const pior = piores[0];
   const veredito = sim ? (perto ? 'Por pouco' : 'Sim') : perto ? 'Quase' : 'Ainda não';
   return '<div class="cartao passaria ' + (sim ? 'sim' : 'nao') + '"><span class="rotulo">Passaria hoje?</span><b class="passaria-tit">' + veredito + '</b>' +
-    '<p class="pequeno">' + (ids.length >= TOTAL_PROVA ? 'Na prova inteira' : 'Projetando estes ' + ids.length + ' itens para a prova inteira') + ', cerca de <b>' + Math.round(proj) + ' de ' + PONTOS_PROVA + ' pontos</b>; o corte do conjunto é ' + CORTES.total + (S.perfil.edital && S.perfil.edital.cortes ? '' : ' (projeção da Anatel 2024)') + '.</p>' +
+    '<p class="pequeno">' + (ids.length >= TOTAL_PROVA ? 'Na prova inteira' : 'Projetando estes ' + ids.length + ' itens para a prova inteira') + ', cerca de <b>' + Math.round(proj) + ' de ' + PONTOS_PROVA + ' pontos</b>; o corte do conjunto é ' + CORTES.total + ' (edital, item 8.11.4)'  + '.</p>' +
     (piores.length ? '<p class="pequeno">Mais derrubaram: ' + piores.map((x) => '<b>' + esc(nomeFoco(x.d)) + '</b>').join(' e ') + '.</p>' : '') +
     (pior ? '<div class="linha-btns"><button class="btn pequeno" data-acao="treinar-disciplina" data-d="' + esc(pior.d) + '">Treinar ' + esc(nomeFoco(pior.d)) + ' (20 itens)</button></div>' : '') + '</div>';
 }
@@ -597,7 +597,7 @@ function renderResultado() {
   const soMe = ids.length && ids.every((id) => QI.get(id).al);
   html += '<div class="cartao destaque"><span class="rotulo">' + (soMe ? 'Acertos (na múltipla escolha, o erro não desconta)' : 'Nota no critério Cebraspe: cada erro anula um acerto') + '</span><div class="nota-final"><span class="grande">' + liq + '</span><span class="mudo">de ' + n + ' possíveis · ' + (n ? Math.round((liq / n) * 100) : 0) + '%</span></div>' +
     '<div class="placar"><div class="C"><b>' + c + '</b><span>certas</span></div><div class="E"><b>' + e + '</b><span>erradas</span></div><div><b>' + b + '</b><span>em branco</span></div></div>';
-  // Régua de eliminação (a do edital informado ou, como projeção, a da Anatel 2024): só faz sentido na prova inteira
+  // Régua de eliminação do edital (item 8.11.4) ou a informada em Ajustes: só faz sentido na prova inteira
   if (sessao.modo === 'simulado' && sessao.prova && ids.length >= TOTAL_PROVA) {
     // Nota líquida com os pesos, como a do edital: o erro desconta o peso do item (na múltipla escolha, não desconta)
     let c1 = 0, e1 = 0, b1 = 0, c2 = 0, e2 = 0, b2 = 0, liq1 = 0, liq2 = 0;
@@ -612,13 +612,13 @@ function renderResultado() {
     const faixaCorte = !aprovado ? 'Eliminado pela régua de nota mínima' : (liqTot >= alta ? 'Nota alta (60% ou mais da prova)' : liqTot >= media ? 'Nota intermediária (45% a 59%)' : 'Nota baixa (menos de 45%)');
     const badgeCls = !aprovado ? 'eliminado' : (liqTot >= alta ? 'aprovado' : 'alerta');
     html += '<div class="cartao" style="border-left:4px solid var(--accent);margin-top:10px">' +
-      '<div class="secao-cab"><h2>Régua de eliminação (' + (S.perfil.edital && S.perfil.edital.cortes ? 'do edital' : 'Anatel 2024, como projeção') + ')</h2><span class="corte-badge ' + badgeCls + '">' + (aprovado ? 'Passaria do corte' : 'Abaixo do corte') + '</span></div>' +
+      '<div class="secao-cab"><h2>Régua de eliminação (' + (editalProprio() ? 'informada em Ajustes' : 'edital, item 8.11.4') + ')</h2><span class="corte-badge ' + badgeCls + '">' + (aprovado ? 'Passaria do corte' : 'Abaixo do corte') + '</span></div>' +
       '<div class="corte-grid">' +
         '<div class="corte-kpi"><b>Básicos (' + ids.filter((x) => parteProva(QI.get(x)) === 'b').length + ' itens)</b><span>Nota <b>' + fmtPt(liq1) + '</b> · ' + c1 + ' certos, ' + e1 + ' errados, ' + b1 + ' em branco</span><span class="corte-badge ' + (okP1 ? 'aprovado' : 'eliminado') + '" style="margin-top:4px">' + (okP1 ? 'Mínimo atingido (≥ ' + CORTES.p1 + ')' : 'Abaixo do mínimo (< ' + CORTES.p1 + ')') + '</span></div>' +
         '<div class="corte-kpi"><b>Específicos (' + ids.filter((x) => parteProva(QI.get(x)) !== 'b').length + ' itens)</b><span>Nota <b>' + fmtPt(liq2) + '</b> · ' + c2 + ' certos, ' + e2 + ' errados, ' + b2 + ' em branco</span><span class="corte-badge ' + (okP2 ? 'aprovado' : 'eliminado') + '" style="margin-top:4px">' + (okP2 ? 'Mínimo atingido (≥ ' + CORTES.p2 + ')' : 'Abaixo do mínimo (< ' + CORTES.p2 + ')') + '</span></div>' +
         '<div class="corte-kpi"><b>As duas partes juntas</b><span>Nota <b>' + fmtPt(liqTot) + '</b> pts</span><span class="corte-badge ' + (okTot ? 'aprovado' : 'eliminado') + '" style="margin-top:4px">' + (okTot ? 'Corrigiria a discursiva (≥ ' + CORTES.total + ')' : 'Eliminaria (< ' + CORTES.total + ')') + '</span></div>' +
       '</div>' +
-      '<p class="pequeno"><b>Faixa:</b> <span class="corte-badge ' + badgeCls + '">' + faixaCorte + '</span> <span class="mudo">Nenhuma nota de corte da ANPD existe ainda; as faixas são só referência.</span></p>' +
+      '<p class="pequeno"><b>Faixa:</b> <span class="corte-badge ' + badgeCls + '">' + faixaCorte + '</span> <span class="mudo">Passar do corte não basta: no cargo 3, só a discursiva dos ' + DISCURSIVA_CORRIGIDAS + ' primeiros da ampla concorrência é corrigida (item 8.11.5), e na classificação a discursiva vale ' + DISCURSIVA_EDITAL.fator + ' vezes (item 10.1). As faixas são só referência.</span></p>' +
       '</div>';
   }
   if (sessao.modo === 'relampago') html += '<p>' + (sessao.recorde ? '<b>Novo recorde!</b> ' : '') + 'Recorde pessoal: ' + (S.perfil.recordes.relampago || 0) + '.</p>';
@@ -649,7 +649,7 @@ function renderResultado() {
   if (sessao.modo === 'simulado' && Object.keys(porDisc).length > 1) {
     html += '<div class="cartao"><h2>Por disciplina</h2><div class="tabela-env"><table class="tabela"><thead><tr><th>Disciplina</th><th>C</th><th>E</th><th>B</th><th>Líquida</th><th>Pontos</th></tr></thead><tbody>' +
       Object.entries(porDisc).sort((a, b) => b[1].ptMax - a[1].ptMax).map(([dd, v]) => { const t = v.c + v.e + v.b; return '<tr><td>' + esc((DI.get(dd) || { nome: dd }).nome) + '</td><td class="num">' + v.c + '</td><td class="num">' + v.e + '</td><td class="num">' + v.b + '</td><td class="num">' + (v.c - v.e + v.eMc) + ' (' + pct(v.c - v.e + v.eMc, t) + '%)</td><td class="num">' + v.pt + ' de ' + v.ptMax + '</td></tr>'; }).join('') + '</tbody></table></div>' +
-      '<p class="pequeno mudo">' + comNumeros('Pontos: {regraPesos}' + (PESO_BASICA === 1 && PESO_ESPECIFICA === 1 ? ', como na Anatel 2024' : '')) + '. A ordem segue o que cada disciplina pesa na nota.</p></div>';
+      '<p class="pequeno mudo">' + comNumeros('Pontos: {regraPesos}' + (PESO_BASICA === 1 && PESO_ESPECIFICA === 1 ? ', como no edital (item 8.11.2)' : '')) + '. A ordem segue o que cada disciplina pesa na nota.</p></div>';
   }
   const nd = dc + de;
   if (nd) {

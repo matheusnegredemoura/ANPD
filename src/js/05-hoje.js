@@ -9,12 +9,12 @@ function contextoHoje() {
 }
 function blocosDoDia(dia) { return dia && dia.blocos ? dia.blocos : []; }
 // Blocos dos dias de questões da semana do plano (segunda até o dia): é o que a revisão do dia treina quando não há
-// nada vencido, como no começo do estudo; sem nenhum, a prioridade 1
+// nada vencido, como no começo do estudo; sem nenhum, os blocos que mais pesam no cargo 3
 function blocosDaSemana(dia) {
   const seg = isoDeNum(diaNum(dia.data) - ((diaSemana(dia.data) + 6) % 7));
   const bs = [];
   for (const d of DIAS) if (d.data >= seg && d.data <= dia.data && d.modo === 'treino') for (const b of d.blocos) if (!bs.includes(b)) bs.push(b);
-  return bs.length ? bs : P1.slice();
+  return bs.length ? bs : FOCO_EDITAL.slice();
 }
 // Vivo: algum dispositivo não vetado nem revogado. Caput vetado com parágrafo em vigor (Lei 9.507, art. 1º; LAI, art. 35) continua
 // vivo; caput revogado leva o artigo inteiro, porque revogar "o art. X" alcança os parágrafos, mesmo sem nota neles.
@@ -343,8 +343,11 @@ function pendencias() {
   return pendCache || [];
 }
 // O atraso conta a partir da criação do perfil (quem começa no meio do plano não herda semanas de atraso), ou do
-// início do plano, se a pessoa pedir para incluir os dias anteriores (S.perfil.atrasoDesde)
-function inicioAtraso() { return S.perfil.atrasoDesde || S.perfil.criado || hojeISO(); }
+// início do plano, se a pessoa pedir para incluir os dias anteriores (S.perfil.atrasoDesde). Um plano refeito do zero
+// (D.cronograma.atrasoDesde: o replanejamento pelo edital, em 21/12/2026) não herda o atraso do plano antigo. O piso só
+// vale a partir dessa data: antes dela (relógio atrasado, testes), o plano antigo segue como era
+function pisoPlano() { const c = D.cronograma.atrasoDesde || ''; return c && hojeISO() >= c ? c : ''; }
+function inicioAtraso() { const p = S.perfil.atrasoDesde || S.perfil.criado || hojeISO(), c = pisoPlano(); return p > c ? p : c; }
 // Dias dispensados: os marcados um a um e os que um recomeço depois de muitos dias fora deixou para a revisão (ficam no
 // próprio recomeço, e desfazer o recomeço os traz de volta)
 function dispensadosTodos() {
@@ -366,7 +369,8 @@ function diasFora() {
 // atraso): ficam de fora até a pessoa incluí-los
 function diasAntesDoAtraso() {
   const ini = inicioAtraso(), disp = dispensadosTodos();
-  return DIAS.filter((d) => d.data < ini && d.data < hojeISO() && !disp[d.data] && (d.modo !== 'revisao' || d.disc));
+  const piso = pisoPlano();
+  return DIAS.filter((d) => d.data >= piso && d.data < ini && d.data < hojeISO() && !disp[d.data] && (d.modo !== 'revisao' || d.disc));
 }
 function calcularPendencias() {
   const h = hojeISO(), ini = inicioAtraso();

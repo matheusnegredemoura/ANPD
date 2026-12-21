@@ -113,13 +113,16 @@ await passo('cards vencidos viram um passo do roteiro', async () => {
   await ctx.close();
 });
 
-// Ciclo 8: no dia sem sessão do plano (domingo), quem já tem medida treina a disciplina que mais tira pontos, não o
-// pré-teste geral
-await passo('domingo sem plano: questões da disciplina que mais tira pontos', async () => {
+// Ciclo 8: no dia sem sessão do plano, quem já tem medida treina a disciplina que mais tira pontos, não o pré-teste
+// geral. Desde o replanejamento pelo edital (21/12/2026), todo dia até a prova tem sessão; o primeiro dia sem plano é o
+// primeiro depois do fim do cronograma (ou uma folga, se o plano tiver)
+await passo('dia sem plano: questões da disciplina que mais tira pontos', async () => {
   const { Q, disc } = banco();
   const its = {};
   Q.filter((q) => !q.al && disc(q) === 'regulacao').slice(0, 30).forEach((q, i) => { its[q.id] = [0, 1, i % 3 ? 0 : 1, i % 3 ? 1 : 0, -1, 0, 0, i % 3 ? 0 : 1]; });
-  const ate = (7 - new Date().getDay()) % 7 || 7;
+  const noPlano = new Set(montarDados().cronograma.fases.flatMap((f) => f.semanas.flatMap((x) => x.dias)).map((x) => x.data));
+  let ate = 1;
+  while (noPlano.has(iso(ate))) ate++;
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 9, itens: its, diasAFrente: ate, perfilExtra: { criado: iso(-1) } });
   await p.click('.cartao.hero [data-acao="abrir-roteiro-hoje"]');
   await p.waitForSelector('#folha:not([hidden]) [data-roteiro]');
@@ -131,7 +134,7 @@ await passo('domingo sem plano: questões da disciplina que mais tira pontos', a
     await btn.click();
     await p.waitForSelector('#sessao:not([hidden])');
     conferir('a sessão é da disciplina', /^Treino · /.test((await p.textContent('.sessao-topo .tit b')).trim()), await p.textContent('.sessao-topo .tit b'));
-  } else conferir('domingo sem sessão do plano', false, t.slice(0, 200));
+  } else conferir('dia sem sessão do plano', false, t.slice(0, 200));
   todos.push(...erros);
   await ctx.close();
 });

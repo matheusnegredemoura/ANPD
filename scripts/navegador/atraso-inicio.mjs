@@ -5,10 +5,13 @@ import { readFileSync } from 'node:fs';
 
 const plano = JSON.parse(readFileSync(new URL('../../dados/cronograma.json', import.meta.url), 'utf8'));
 const dias = plano.fases.flatMap((f) => f.semanas.flatMap((s) => s.dias));
-// Um dia de revisão sem discursiva que não seja o primeiro do plano: o perfil nasce nele, e o teste olha o dia seguinte
-const i = dias.findIndex((d, k) => k > 3 && d.modo === 'revisao' && !d.disc);
+// Um dia de revisão sem discursiva que não seja o primeiro do plano: o perfil nasce nele, e o teste olha o dia seguinte.
+// O plano refeito pelo edital não herda o atraso do antigo (atrasoDesde): só contam os dias desde então
+const piso = plano.atrasoDesde || '';
+const i0 = dias.findIndex((d) => d.data >= piso);
+const i = dias.findIndex((d, k) => k > i0 + 3 && d.modo === 'revisao' && !d.disc);
 const criado = dias[i].data, hoje = new Date(Date.parse(criado + 'T10:00:00') + 864e5);
-const antes = dias.slice(0, i).filter((d) => d.modo !== 'revisao' || d.disc).length;
+const antes = dias.slice(i0, i).filter((d) => d.modo !== 'revisao' || d.disc).length;
 
 const browser = await abrirNavegador();
 const { conferir, fim } = placar();

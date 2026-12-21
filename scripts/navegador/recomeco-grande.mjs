@@ -2,6 +2,7 @@
 // dias fora...") com o botão de recomeçar, no lugar da lista de dias. Recomeçar zera o atraso (os dias pendentes de antes
 // das três semanas ficam dispensados no próprio recomeço) e o Desfazer fica à vista; desfazer traz a linha de volta.
 // Abaixo de 7 dias, o cartão com a lista curta continua em Explorar.
+import { readFileSync } from 'node:fs';
 import { abrirNavegador, placar } from './comum.mjs';
 import { abrirSemeado } from './semente.mjs';
 
@@ -9,10 +10,15 @@ const browser = await abrirNavegador();
 const { conferir, passo, fim } = placar();
 const todos = [];
 const iso = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+// O plano refeito pelo edital não herda o atraso de antes (cronograma.atrasoDesde): o relógio anda o bastante para os
+// dias fora caírem todos no plano novo
+const plano = JSON.parse(readFileSync(new URL('../../dados/cronograma.json', import.meta.url), 'utf8'));
+const aFrente = (n) => Math.max(0, Math.round((Date.parse(plano.atrasoDesde || '2000-01-01') - Date.parse(iso(0))) / 86400000) + n);
+const F = aFrente(31), F3 = aFrente(3);
 const texto = async (p, sel) => ((await p.textContent(sel).catch(() => '')) || '').replace(/\s+/g, ' ').trim();
 
 await passo('30 dias fora: uma linha de recomeço, sem lista', async () => {
-  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 8, maisDia: true, perfilExtra: { criado: iso(-31) } });
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 8, maisDia: true, diasAFrente: F, perfilExtra: { criado: iso(F - 31) } });
   const linha = await texto(p, '#vista-hoje .cartao.recomeco-grande');
   conferir('a linha diz quantos dias fora', /Você ficou 31 dias fora\./.test(linha), linha);
   conferir('o plano recomeça e o atrasado volta pela revisão', /O plano recomeça (hoje|amanhã); o que ficou para trás volta pela revisão e pelas cotas do edital\./.test(linha), linha);
@@ -27,7 +33,7 @@ await passo('30 dias fora: uma linha de recomeço, sem lista', async () => {
   await p.click('.recomeco-grande [data-acao="recomecar"]');
   await p.waitForTimeout(500);
   const rc = await p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).perfil.recomecos || []);
-  conferir('o recomeço fica gravado', rc.length === 1 && rc[0].para >= iso(0), JSON.stringify(rc));
+  conferir('o recomeço fica gravado', rc.length === 1 && rc[0].para >= iso(F), JSON.stringify(rc));
   conferir('a linha some: o atraso zerou', (await p.locator('#vista-hoje .recomeco-grande').count()) === 0);
   const feito = await texto(p, '#vista-hoje .cartao.recomeco-hoje');
   conferir('o recomeço de hoje fica à vista, com Desfazer', /Atraso do plano\s*0/.test(feito) && /Plano recomeçado em/.test(feito) && (await p.locator('#vista-hoje .recomeco-hoje [data-acao="recomeco-desfazer"]').count()) === 1, feito.slice(0, 200));
@@ -40,7 +46,7 @@ await passo('30 dias fora: uma linha de recomeço, sem lista', async () => {
 });
 
 await passo('poucos dias: a lista curta continua em Explorar', async () => {
-  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 8, maisDia: true, perfilExtra: { criado: iso(-3) } });
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 8, maisDia: true, diasAFrente: F3, perfilExtra: { criado: iso(F3 - 3) } });
   const n = await p.locator('#vista-hoje .cartao.pendencias').count();
   if (n) {
     const t = await texto(p, '#vista-hoje .cartao.pendencias');

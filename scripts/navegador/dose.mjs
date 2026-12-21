@@ -49,9 +49,11 @@ await passo('de manhã, Hoje mostra a dose e recolhe o resto', async () => {
     await p.click('#sessao [data-acao="proximo"]');
   }
   const ds = ids.map((id) => disc(QI.get(id)));
-  // Sem prática recente que conte (menos de 20 itens), vale o peso do edital: LGPD tem uns 35% da prova fora línguas
-  const nL = ds.filter((d) => d === 'lgpd').length;
-  conferir('LGPD no peso do edital (3 a 5 das 11 fora línguas)', nL >= 3 && nL <= 5, ds.join(','));
+  // Sem prática recente que conte (menos de 20 itens), vale o peso do edital: gestão pública, riscos e políticas
+  // digitais tem uns 36% da prova fora português (39 de 109 itens, estimativa do cargo 3)
+  const nL = ds.filter((d) => d === 'gestao').length;
+  conferir('gestão no peso do edital (3 a 5 das 11 fora português)', nL >= 3 && nL <= 5, ds.join(','));
+  conferir('nada fora do edital do cargo 3', ids.every((id) => !['ingles', 'seginfo', 'contabilidade', 'orcamento', 'lei-13460'].includes(QI.get(id).b)), ids.join(','));
   const blocos = ids.map((id) => QI.get(id).b);
   // Inglês vem marcado como dominado (Ajustes): as quatro de línguas são de português
   conferir('4 de português e nenhuma de inglês', blocos.filter((b) => b === 'portugues').length >= 4 && !blocos.includes('ingles'), blocos.join(','));

@@ -85,7 +85,7 @@ async function executar(a, alvo) {
     case 'intercaladas': if (retomarPausa('i:' + hojeISO())) break; iniciarSessao({ modo: 'treino', intercalado: true, n: nIntercaladas(), titulo: 'Questões intercaladas', dia: 'i:' + hojeISO() }); break;
     case 'treino-rapido': {
       // Com data-d (o dia sem plano de quem já tem histórico), só os blocos da disciplina, sem os dominados
-      const dd = alvo.dataset.d, bs = dd ? BLOCOS.filter((b) => b.disciplina === dd && !blocoDominado(b.id) && (POR_BLOCO.get(b.id) || []).length).map((b) => b.id) : [];
+      const dd = alvo.dataset.d, bs = dd ? BLOCOS.filter((b) => b.disciplina === dd && !blocoForaDoFoco(b.id) && (POR_BLOCO.get(b.id) || []).length).map((b) => b.id) : [];
       iniciarSessao({ modo: 'treino', n: Number(alvo.dataset.n) || 20, blocos: bs, filtro: 'mistas', titulo: dd && bs.length ? 'Treino · ' + nomeFoco(dd) : undefined, chave: dd ? 'rapido:' + dd : 'rapido', dia: alvo.dataset.pre ? 'r:' + hojeISO() : undefined });
       break;
     }
@@ -113,7 +113,7 @@ async function executar(a, alvo) {
     case 'ed-prio': UI.edPrio = alvo.dataset.v; renderMais(); break;
     case 'preset': {
       const p = alvo.dataset.preset, comQ = BLOCOS.filter((b) => (POR_BLOCO.get(b.id) || []).length);
-      UI.blocos = p === 'p1' ? P1.slice() : p === 'lgpd' ? comQ.filter((b) => b.disciplina === 'lgpd').map((b) => b.id) : p === 'tudo' ? comQ.map((b) => b.id) : [];
+      UI.blocos = p === 'p1' ? FOCO_EDITAL.slice() : p === 'lgpd' ? comQ.filter((b) => b.disciplina === 'lgpd').map((b) => b.id) : p === 'tudo' ? comQ.filter((b) => !foraDoEdital(b.id)).map((b) => b.id) : [];
       salvarUI(); renderQuestoes(); break;
     }
     case 'comecar': comecarConfigurado(); break;
@@ -135,7 +135,7 @@ async function executar(a, alvo) {
     // Lei seca: todos os capítulos abertos (escolha deste aparelho, para todas as normas) ou de volta ao padrão
     case 'capitulos-todos': UI.lCaps = UI.lCaps && UI.lCaps.todas ? {} : { todas: true }; gravarLocais(); renderLei(); break;
     case 'treinar-disciplina': {
-      const dd = alvo.dataset.d, todos = BLOCOS.filter((b) => b.disciplina === dd && (POR_BLOCO.get(b.id) || []).length).map((b) => b.id), foco = todos.filter((b) => !blocoDominado(b)), bs = foco.length ? foco : todos;
+      const dd = alvo.dataset.d, todos = BLOCOS.filter((b) => b.disciplina === dd && (POR_BLOCO.get(b.id) || []).length).map((b) => b.id), foco = todos.filter((b) => !blocoForaDoFoco(b)), bs = foco.length ? foco : todos;
       if (!bs.length) break;
       if (retomarPausa('disc:' + dd)) break;
       iniciarSessao({ modo: 'treino', n: 20, blocos: bs, filtro: 'mistas', titulo: 'Treino · ' + nomeFoco(dd), chave: 'disc:' + dd });
@@ -375,7 +375,8 @@ async function executar(a, alvo) {
       break;
     }
     // null, não delete: a junção de perfis (mesclarDoc) traria de volta o edital do outro aparelho
-    case 'edital-padrao': S.perfil.edital = null; Store.salvar('perfil'); renderTudo(); document.getElementById('ed-msg').textContent = 'De volta à projeção da Anatel 2024.'; break;
+    case 'inscricao': S.perfil.inscricao = alvo.dataset.st === 'paga' ? 'paga' : 'feita'; Store.salvar('perfil'); renderTudo(); break;
+    case 'edital-padrao': S.perfil.edital = null; Store.salvar('perfil'); renderTudo(); document.getElementById('ed-msg').textContent = 'De volta à estimativa do edital do cargo 3.'; break;
     // Encaixe do plano numa prova antes do fim do cronograma (a do edital) ou no plano B; as semanas cortadas ficam
     // gravadas, para o plano não mudar depois com o tempo nem com os pesos
     case 'plano-encaixar': case 'plano-b': {
@@ -409,7 +410,7 @@ async function executar(a, alvo) {
       break;
     }
     case 'recomeco-desfazer': (S.perfil.recomecos || []).pop(); Store.salvar('perfil'); aplicarPlano(); pendCache = null; renderTudo(); avisar('✓', 'Recomeço desfeito', 'O plano voltou às datas anteriores.'); break;
-    case 'plano-original': S.perfil.encaixe = null; Store.salvar('perfil'); renderTudo(); avisar('✓', 'Plano original', 'O cronograma voltou a ser o da projeção.'); break;
+    case 'plano-original': S.perfil.encaixe = null; Store.salvar('perfil'); renderTudo(); avisar('✓', 'Plano original', 'O cronograma voltou a ser o do edital, com a prova em 18/04/2027.'); break;
     case 'backup-baixar': {
       const r = await salvarArquivo('painel-anpd-backup-' + hojeISO() + '.json', backupTexto());
       if (r === true) marcarBackup();

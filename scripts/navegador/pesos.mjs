@@ -1,5 +1,5 @@
-// Pesos da prova: o simulado de prova completa mostra os pontos (cada item vale 1, como na Anatel 2024) e o
-// plano mostra quanto cada disciplina vale na nota.
+// Pesos da prova: o simulado de prova completa mostra os pontos (cada item vale 1, edital da ANPD, item 8.11.2) e o
+// plano mostra quanto cada disciplina vale na nota, pela estimativa de itens do cargo 3.
 import { APP, abrirNavegador, foto, placar, responder, vigiarErros } from './comum.mjs';
 
 const browser = await abrirNavegador();
@@ -33,7 +33,7 @@ await p.click('[data-acao="entregar"]');
 await p.click('[data-acao="confirmar-entrega"]');
 await p.waitForSelector('.placar');
 const res = (await p.textContent('#sessao')).replace(/\s+/g, ' ');
-// Todo item vale 1 (Anatel 2024): a nota é a líquida e não há linha de nota ponderada
+// Todo item vale 1 (edital, item 8.11.2): a nota é a líquida e não há linha de nota ponderada
 conferir('sem nota ponderada quando todo item vale 1', !/Nota com os pesos da prova/.test(res), res.slice(0, 200));
 const m = [null, null, '30'];
 const cab = await p.locator('#sessao table.tabela thead').first().textContent();
@@ -50,7 +50,8 @@ await p.click('.menu-mais [data-sub="plano"]');
 await p.waitForTimeout(200);
 const peso = p.locator('.cartao', { hasText: 'Peso por disciplina' }).first();
 const tab = await peso.locator('tbody tr').evaluateAll((trs) => trs.map((tr) => [...tr.cells].map((c) => c.textContent.trim())));
-conferir('LGPD vem primeiro e vale 30% da nota (36 de 120 itens)', /^LGPD/.test(tab[0][0]) && tab[0][1] === '30%', tab[0].join(' | '));
+conferir('gestão vem primeiro e vale 32,5% da nota (39 de 120 itens, estimativa)', /^Gestão pública/.test(tab[0][0]) && tab[0][1] === '32,5%', tab[0].join(' | '));
+conferir('fora do edital vale 0 e vem por último', /FORA/.test(tab.at(-1)[2]) && tab.at(-1)[1] === '—', tab.at(-1).join(' | '));
 const total = tab.reduce((a, l) => a + (parseFloat((l[1] || '0').replace(',', '.')) || 0), 0);
 conferir('as fatias da nota somam 100%', Math.abs(total - 100) < 0.3, total.toFixed(1));
 await peso.screenshot({ path: foto('pesos-plano.png') });

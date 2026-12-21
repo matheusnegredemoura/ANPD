@@ -287,11 +287,11 @@ function chefeDaSemana() {
   const r = rpg(), sem = semanaAtual();
   if (!r.chefe || r.chefe.sem !== sem) {
     const anterior = r.chefe && r.chefe.bloco;
-    const cand = BLOCOS.filter((b) => (POR_BLOCO.get(b.id) || []).length >= 20 && b.id !== anterior).map((b) => ({
+    const cand = BLOCOS.filter((b) => (POR_BLOCO.get(b.id) || []).length >= 20 && b.id !== anterior && !foraDoEdital(b.id)).map((b) => ({
       b, dom: dominioBloco(b.id) || 0, resp: POR_BLOCO.get(b.id).filter((q) => { const x = rec(q.id); return x && x[0] >= 0; }).length,
     }));
     const praticados = cand.filter((x) => x.resp >= 5);
-    const alvo = (praticados.length ? praticados : cand.filter((x) => P1.includes(x.b.id))).sort((a, b) => a.dom - b.dom || P1.includes(b.b.id) - P1.includes(a.b.id))[0] || cand[0];
+    const alvo = (praticados.length ? praticados : cand.filter((x) => FOCO_EDITAL.includes(x.b.id))).sort((a, b) => a.dom - b.dom || FOCO_EDITAL.includes(b.b.id) - FOCO_EDITAL.includes(a.b.id))[0] || cand[0];
     // Chefão que surge no meio da semana vem com menos vida: com o teto diário, quem abre o painel só na quinta teria
     // quatro dias para tirar 1.500 e nunca venceria. A vida acompanha os dias que restam até domingo (até CHEFE_DIAS)
     const dias = Math.min(CHEFE_DIAS, 7 - ((diaSemana(hojeISO()) + 6) % 7)), vida = Math.round((CHEFE_VIDA * dias) / CHEFE_DIAS);
@@ -490,7 +490,7 @@ function proximaAtividade(opts) {
   const hora = new Date().getHours(), d = S.perfil.dias[hojeISO()] || {};
   if (!doseFeita()) {
     const pDose = pausaDe(chaveDose()), pMin = pausaDe(chaveDoseMin());
-    if (hora < HORA_NOITE || pDose) return { id: 'dose', titulo: hora < 12 ? 'Dose da manhã' : 'Dose de hoje', sub: pDose ? 'Continuar · ' + resumoPausa(pDose) : '1 artigo, ' + DOSE_N + ' questões e ' + (blocoDominado('ingles') ? 'português' : 'línguas'), min: 20, acao: 'dose', kicker: 'O essencial de hoje' };
+    if (hora < HORA_NOITE || pDose) return { id: 'dose', titulo: hora < 12 ? 'Dose da manhã' : 'Dose de hoje', sub: pDose ? 'Continuar · ' + resumoPausa(pDose) : '1 artigo, ' + DOSE_N + ' questões e ' + (blocoForaDoFoco('ingles') ? 'português' : 'línguas'), min: 20, acao: 'dose', kicker: 'O essencial de hoje' };
     // À noite, cinco dos erros bastam; num dia que já rendeu (o simulado do sábado), nem isso: a dose fica como opção
     if (pMin || (d.r || 0) < DOSE_N) return { id: 'dose-min', titulo: 'Dose mínima', sub: pMin ? 'Continuar · ' + resumoPausa(pMin) : 'Só ' + DOSE_MIN + ' dos que você errou', min: 5, acao: 'dose-minima', kicker: 'Noite · cinco itens bastam' };
   }
@@ -603,6 +603,34 @@ function semanaHero() {
   const passados = h - ini + 1;
   return '<div class="semana-pontos" role="img" aria-label="Estudou em ' + feitos + ' de ' + passados + ' dias desta semana">' + pts + '<span class="sp-txt">' + feitos + ' de ' + passados + (passados === 1 ? ' dia' : ' dias') + '</span></div>';
 }
+// Inscrição (Anexo I do edital): de 28/12/2026, 10h, a 25/1/2027, 18h (horário de Brasília), no site do Cebraspe, e
+// taxa até 19/2/2027. O lembrete sai da tela quando a pessoa marca a inscrição e a taxa, ou quando o prazo passa
+function etapaInscricao() {
+  const ins = D.cronograma.inscricoes, h = hojeISO(), st = S.perfil.inscricao || '';
+  if (!ins || st === 'paga') return null;
+  if (h < ins.inicio) return { fase: 'antes', ins };
+  if (h <= ins.fim && !st) return { fase: 'aberta', ins };
+  if (h <= ins.taxa && st === 'feita') return { fase: 'taxa', ins };
+  return null;
+}
+function contagemInscricao(contagem, dataCurta) {
+  const e = etapaInscricao();
+  if (!e) return '';
+  const alvo = e.fase === 'antes' ? e.ins.inicio : e.fase === 'aberta' ? e.ins.fim : e.ins.taxa, n = diaNum(alvo) - HOJE();
+  return contagem(n, e.fase === 'antes' ? 'dias até abrirem as inscrições, ' + dataCurta(e.ins.inicio) + ' às 10h (Anexo I do edital).' : e.fase === 'aberta' ? (n ? 'dias até fecharem as inscrições, ' : 'Hoje fecham as inscrições, ') + dataCurta(e.ins.fim) + ' às 18h.' : (n ? 'dias até o fim do prazo da taxa, ' : 'Hoje é o último dia da taxa, ') + dataCurta(e.ins.taxa) + '.');
+}
+// Lembrete no topo de Hoje: uma linha, um link e um botão
+function cartaoInscricao() {
+  const e = etapaInscricao();
+  if (!e) return '';
+  const dm = (iso) => fmtData(iso, { day: 'numeric', month: 'numeric' });
+  const link = '<a href="' + esc(e.ins.link) + '" target="_blank" rel="noopener">site do Cebraspe ↗</a>';
+  const txt = e.fase === 'antes' ? 'Inscrições de <b>' + dm(e.ins.inicio) + ' (10h) a ' + dm(e.ins.fim) + ' (18h)</b>, no ' + link + '. Taxa de R$ ' + esc(e.ins.valor) + ' até ' + dm(e.ins.taxa) + '; cargo 3, qualquer formação.'
+    : e.fase === 'aberta' ? '<b>Inscrições abertas até ' + dm(e.ins.fim) + ', às 18h</b>, no ' + link + '. Cargo 3, qualquer formação; taxa de R$ ' + esc(e.ins.valor) + ' até ' + dm(e.ins.taxa) + '.'
+      : '<b>Falta pagar a taxa</b> de R$ ' + esc(e.ins.valor) + ': o prazo vai até ' + dm(e.ins.taxa) + ' (Anexo I do edital).';
+  const btn = e.fase === 'aberta' ? '<button class="btn pequeno" data-acao="inscricao" data-st="feita">Já me inscrevi</button>' : e.fase === 'taxa' ? '<button class="btn pequeno" data-acao="inscricao" data-st="paga">Taxa paga</button>' : '';
+  return '<div class="cartao lembrete-inscricao" role="note"><p class="pequeno">' + txt + '</p>' + (btn ? '<div class="linha-btns">' + btn + '</div>' : '') + '</div>';
+}
 function renderHoje() {
   const ctx = contextoHoje();
   const d = diaLog();
@@ -627,17 +655,18 @@ function renderHoje() {
   const notaAguard = aguard.length ? '<p class="nota-aguardando">' + esc(aguard.map(nomeBloco).join('; ')) + ': ainda sem questões. A sessão usa os blocos ligados ao tema. Cole o texto na conversa com o Claude para ganhar questões próprias.</p>' : '';
   const modos = '<section class="grupo-explorar" aria-label="Jornada e modos"><h2 class="grupo-tit">Jornada e modos</h2>' + cartaoJornada() + '<div class="grade-modos">' +
     '<button class="modo" data-acao="abrir-modo" data-modo="simulado"><b>Simulado Cebraspe</b><span>Uma errada anula uma certa. Prova inteira ou só os seus blocos.</span><span class="num">' + pl(S.simulados.length, 'simulado feito', 'simulados feitos') + '</span></button>' +
-    '<button class="modo" data-acao="relampago" data-blocos="' + P1.join(',') + '"><b>Relâmpago 90 s</b><span>Os temas que mais caem, contra o relógio.</span><span class="num">Recorde: ' + (S.perfil.recordes.relampago || 0) + '</span></button>' +
+    '<button class="modo" data-acao="relampago" data-blocos="' + FOCO_EDITAL.join(',') + '"><b>Relâmpago 90 s</b><span>Os temas que mais pesam no cargo 3, contra o relógio.</span><span class="num">Recorde: ' + (S.perfil.recordes.relampago || 0) + '</span></button>' +
     '<button class="modo" data-acao="mais" data-sub="discursiva"><b>Discursiva</b><span>Limite de linhas e correção por quesitos.</span><span class="num">' + pl(TEMAS_DISC.length, 'tema', 'temas') + '</span></button>' +
     '<button class="modo" data-acao="abrir-modo" data-modo="treino"><b>Treino livre</b><span>Escolha os blocos; gabarito comentado a cada item.</span><span class="num">' + fmtNum(Q.length) + ' questões</span></button></div></section>';
-  // Duas contagens: o prazo legal do edital e a prova estimada (domingo cerca de três meses depois)
-  const cr = D.cronograma, faltaEd = diaNum(cr.edital) - HOJE(), dProva = dataProva(), oficial = !!(S.perfil.edital && S.perfil.edital.prova), faltaPr = diaNum(dProva) - HOJE();
+  // Duas contagens: as inscrições (Anexo I do edital) e a prova; a data é a do edital, salvo outra informada em Ajustes
+  // ou o plano encaixado
+  const cr = D.cronograma, dProva = dataProva(), oficial = dProva === cr.prova || !!(S.perfil.edital && S.perfil.edital.prova), faltaPr = diaNum(dProva) - HOJE();
   const dataCurta = (iso) => fmtData(iso, { day: '2-digit', month: '2-digit', year: 'numeric' });
   const contagem = (n, txt) => '<div class="contagem">' + (n > 0 ? '<span class="grande">' + n + '</span>' : '') + '<span>' + txt + '</span></div>';
   const previa = faltaPr > RETA_FINAL_DIAS ? '<div class="linha-btns"><button class="linkish pequeno" data-acao="toggle-tapering" aria-pressed="' + !!UI.tapering + '">' + (UI.tapering ? 'Fechar a prévia da reta final' : 'Prévia da reta final') + '</button></div>' : '';
   const edital = '<div class="cartao">' +
-    contagem(faltaEd, faltaEd > 0 ? 'dias até ' + dataCurta(cr.edital) + ', prazo legal máximo para o edital.' : faltaEd === 0 ? 'Hoje vence o prazo legal máximo para o edital (' + dataCurta(cr.edital) + ').' : 'O prazo legal do edital (' + dataCurta(cr.edital) + ') passou: acompanhe as notícias.') +
-    contagem(faltaPr, faltaPr > 0 ? (oficial ? 'dias até a prova, ' + dataCurta(dProva) + '.' : encaixeValido(S.perfil.encaixe) ? 'dias até a prova do plano encaixado, ' + dataCurta(dProva) + ' (troque pela data oficial em Ajustes → Edital e prova quando o edital sair).' : 'dias até a prova provável, domingo ' + dataCurta(dProva) + ' (três meses depois do edital; troque pela data oficial em Ajustes → Edital e prova).') : faltaPr === 0 ? 'Hoje é o dia da prova. Boa prova!' : 'A data ' + (oficial ? '' : 'estimada ') + 'da prova (' + dataCurta(dProva) + ') passou.') + previa + '</div>';
+    contagemInscricao(contagem, dataCurta) +
+    contagem(faltaPr, faltaPr > 0 ? (oficial ? 'dias até a prova, ' + dataCurta(dProva) + '.' : encaixeValido(S.perfil.encaixe) ? 'dias até a prova do plano encaixado, ' + dataCurta(dProva) + ' (a do edital é ' + dataCurta(cr.prova) + '; volte ao plano original em Mais → Plano).' : 'dias até a prova provável, domingo ' + dataCurta(dProva) + ' (três meses depois do edital; troque pela data oficial em Ajustes → Edital e prova).') : faltaPr === 0 ? 'Hoje é o dia da prova. Boa prova!' : 'A data ' + (oficial ? '' : 'estimada ') + 'da prova (' + dataCurta(dProva) + ') passou.') + previa + '</div>';
   // Sessões guardadas que não têm botão próprio no roteiro (o dia, as intercaladas e a trilha de hoje já mostram Continuar)
   const fora = new Set(['i:' + h, chaveDose(h), chaveDoseMin(h)]);
   if (ctx.tipo === 'dia') fora.add(ctx.dia.data);
@@ -659,7 +688,7 @@ function renderHoje() {
   // a prontidão e a prova (contagem e estratégia); o atraso, se houver; Jornada e modos de jogo no fim
   const grupo = (t, corpo) => '<section class="grupo-explorar" aria-label="' + t + '"><h2 class="grupo-tit">' + t + '</h2>' + corpo + '</section>';
   const mais = aberto ? grupo('Semana', cartaoSemana() + cartaoTempo() + cartaoTaticoMentorando()) + grupo('Prontidão', topo + notaAguard) + grupo('Prova', edital + (reta ? '' : estrategia)) + (atrasoNaTela ? '' : atraso) + modos : '';
-  document.getElementById('vista-hoje').innerHTML = heroi + (localTopo ? local : '') + (atrasoNaTela ? atraso : '') + pausas + cartaMentor() + cartaoPadrao(at) + (reta ? estrategia : '') + cabMais + mais + (localTopo ? '' : local) + '<p class="sync" id="sync"></p>';
+  document.getElementById('vista-hoje').innerHTML = heroi + (localTopo ? local : '') + cartaoInscricao() + (atrasoNaTela ? atraso : '') + pausas + cartaMentor() + cartaoPadrao(at) + (reta ? estrategia : '') + cabMais + mais + (localTopo ? '' : local) + '<p class="sync" id="sync"></p>';
   atualizarRodapeSync();
   atualizarFolhaRoteiro();
 }

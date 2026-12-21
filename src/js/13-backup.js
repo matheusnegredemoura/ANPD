@@ -53,7 +53,7 @@ function ir(v, rolar = 0) {
   window.scrollTo(0, rolar);
 }
 function renderTudo() {
-  aplicarEdital(S.perfil.edital);
+  aplicarEdital(editalSalvo());
   aplicarPlano();
   marcarRecuperados();
   document.documentElement.classList.toggle('lei-teste', !!UI.camadas.teste);

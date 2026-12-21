@@ -281,12 +281,12 @@ function chaveDose(h) { return 'dose:' + (h || hojeISO()); }
 function chaveDoseMin(h) { return 'dose-min:' + (h || hojeISO()); }
 function doseFeita() { return !!(S.perfil.feitos[chaveDose()] || S.perfil.feitos[chaveDoseMin()]); }
 function discDe(q) { return (BI.get(q.b) || {}).disciplina; }
-function livreParaDose(q) { const r = rec(q.id); return (!r || r[0] < 0) && !RESERVA_MEDIDA.has(q.id) && !q.al; }
+function livreParaDose(q) { const r = rec(q.id); return (!r || r[0] < 0) && !RESERVA_MEDIDA.has(q.id) && !q.al && itemNoEdital(q); }
 function errosParaDose(n, usados, soVencidos, d) {
   const hoje = HOJE();
   return Q.filter((q) => {
     const r = rec(q.id);
-    if (!r || usados.has(q.id) || SEM_REPETICAO.has(q.id) || !(r[3] > 0 || r[5] > 0 || r[6] > 0) || foraAteLer(q.id)) return false;
+    if (!r || usados.has(q.id) || SEM_REPETICAO.has(q.id) || !itemNoEdital(q) || !(r[3] > 0 || r[5] > 0 || r[6] > 0) || foraAteLer(q.id)) return false;
     return (!d || discDe(q) === d) && (!soVencidos || r[1] <= hoje);
   }).sort((a, b) => rec(b.id)[3] - rec(a.id)[3] || rec(b.id)[4] - rec(a.id)[4]).slice(0, n);
 }
@@ -310,13 +310,13 @@ function pesosDose() {
 }
 function selecionarDose() {
   const usados = new Set(), erros = [], ineditos = [];
-  const linguas = blocoDominado('ingles') ? textoDaDose('portugues', DOSE_LINGUAS, usados) : textoDaDose('portugues', DOSE_LINGUAS / 2, usados).concat(textoDaDose('ingles', DOSE_LINGUAS / 2, usados));
+  const linguas = blocoForaDoFoco('ingles') ? textoDaDose('portugues', DOSE_LINGUAS, usados) : textoDaDose('portugues', DOSE_LINGUAS / 2, usados).concat(textoDaDose('ingles', DOSE_LINGUAS / 2, usados));
   const fila = manutencaoHoje(), nManut = fila.length >= tetoManutencao() ? DOSE_MANUT + 1 : DOSE_MANUT;
   const manut = fila.filter((q) => !usados.has(q.id)).slice(0, nManut);
   manut.forEach((q) => usados.add(q.id));
   const pesos = pesosDose(), cotas = repartir(DOSE_N - linguas.length - manut.length, pesos);
   const estudados = blocosEstudados();
-  const daDisc = (d) => { const de = (b) => (BI.get(b) || {}).disciplina === d, bs = estudados.concat(BLOCOS_BASICOS).filter(de); return [...new Set(bs.length ? bs : BLOCOS.map((b) => b.id).filter(de))].flatMap((b) => POR_BLOCO.get(b) || []); };
+  const daDisc = (d) => { const de = (b) => (BI.get(b) || {}).disciplina === d, bs = estudados.concat(BLOCOS_BASICOS).filter(de); return [...new Set(bs.length ? bs : BLOCOS.map((b) => b.id).filter((b) => de(b) && !foraDoEdital(b)))].flatMap((b) => POR_BLOCO.get(b) || []); };
   const ineditosDe = (d, k) => {
     let pool = daDisc(d).filter((q) => livreParaDose(q) && !usados.has(q.id));
     if (pool.length < k) pool = pool.concat(Q.filter((q) => discDe(q) === d && livreParaDose(q) && !usados.has(q.id) && !pool.includes(q)));
@@ -341,12 +341,12 @@ function selecionarDose() {
 }
 // Artigo da dose: o do ponto mais urgente com artigo; senão, o do erro mais recente
 function artigoDaDose() {
-  const p = [...pontos().values()].filter((x) => x.estado === 'ler' && !x.k.startsWith('tm:')).sort((a, b) => b.cron - a.cron || b.erros - a.erros || b.erroT - a.erroT)[0];
+  const p = [...pontos().values()].filter((x) => x.estado === 'ler' && !x.k.startsWith('tm:') && x.itens.some((id) => { const q = QI.get(id); return q && itemNoEdital(q); })).sort((a, b) => b.cron - a.cron || b.erros - a.erros || b.erroT - a.erroT)[0];
   if (p) return { k: p.k, q: p.itens[0], motivo: frasePonto(p) };
   let melhor = null;
   for (const [id, r] of Object.entries(S.itens)) {
     if (!r || !(r[3] > 0) || r[0] !== 0) continue;
-    const q = QI.get(id), k = q && pontoDe(q);
+    const q = QI.get(id), k = q && itemNoEdital(q) && pontoDe(q);
     if (k && !k.startsWith('tm:') && (!melhor || r[4] > melhor.d)) melhor = { k, q: id, d: r[4] };
   }
   return melhor ? { k: melhor.k, q: melhor.q, motivo: 'Seu erro mais recente' } : null;
