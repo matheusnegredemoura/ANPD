@@ -1,6 +1,6 @@
 // Hoje com o roteiro numa folha (12/2026): o destaque traz "Ver roteiro · feitos de total", que abre o roteiro inteiro por
-// cima da tela; um botão do roteiro fecha a folha e segue para a ação (sem sair do app pelo histórico). Feita a dose, a
-// linha "Maior retorno agora" abre questões da disciplina que mais tira pontos; com a dose e o roteiro feitos, o destaque
+// cima da tela; um botão do roteiro fecha a folha e segue para a ação (sem sair do app pelo histórico). Feita a dose, o
+// bloco "Se tiver mais 15 min" abre questões da disciplina que mais tira pontos (sem inglês, que a pessoa já domina); com a dose e o roteiro feitos, o destaque
 // diz "Dia completo. Descanse." sem oferecer outra tarefa. A saudação segue a hora.
 import { abrirNavegador, placar, sairDaSessao } from './comum.mjs';
 import { abrirSemeado } from './semente.mjs';
@@ -17,7 +17,7 @@ await passo('antes da dose: saudação, dose no destaque e "Ver roteiro", sem a 
   const t = await hero(p);
   conferir('saudação da manhã', /^Bom dia/.test(t.trim()), t.slice(0, 60));
   conferir('dose no destaque', (await p.locator('.cartao.hero [data-acao="dose"]').count()) === 1);
-  conferir('sem maior retorno antes da dose', (await p.locator('.cartao.hero .maior-retorno').count()) === 0);
+  conferir('sem "mais 15 min" antes da dose', (await p.locator('.cartao.hero .mais15').count()) === 0);
   const btn = ((await p.textContent('.cartao.hero [data-acao="abrir-roteiro-hoje"]')) || '').trim();
   const m = /^Ver roteiro · (\d+) de (\d+)$/.exec(btn);
   conferir('botão Ver roteiro com feitos/total', !!m, btn);
@@ -49,10 +49,13 @@ await passo('dose feita: próximo passo opcional, maior retorno e Ver roteiro', 
   const t = await hero(p);
   // Fluxo guiado: feita a dose, o mesmo botão "Estudar agora" passa ao próximo passo do roteiro
   conferir('dose feita e o próximo passo no botão', /Dose feita/.test(t) && /Passo \d de \d/.test(t) && (await p.locator('.cartao.hero .estudar').count()) === 1, t.slice(0, 200));
-  const linha = ((await p.textContent('.cartao.hero .maior-retorno').catch(() => '')) || '').replace(/\s+/g, ' ');
-  conferir('linha do maior retorno, sem pontos prometidos', /^Maior retorno agora: .+\./.test(linha.trim()) && !/\d+[,.]?\d*\s*(pts|pontos)/.test(linha), linha);
-  const nome = ((await p.textContent('.cartao.hero .maior-retorno b')) || '').trim();
-  await p.click('.cartao.hero .maior-retorno');
+  const bloco = ((await p.textContent('.cartao.hero .mais15').catch(() => '')) || '').replace(/\s+/g, ' ');
+  conferir('bloco "Se tiver mais 15 min", sem pontos prometidos', /^Se tiver mais 15 min/.test(bloco.trim()) && !/\d+[,.]?\d*\s*(pts|pontos)/.test(bloco), bloco);
+  const op = p.locator('.cartao.hero .mais15 [data-acao="treinar-disciplina"]');
+  conferir('a matéria que mais tira pontos está no bloco', (await op.count()) === 1, bloco);
+  const nome = ((await op.locator('b').textContent()) || '').trim();
+  conferir('inglês não é empurrado', !/ingl/i.test(nome), nome);
+  await op.click();
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   const tit = ((await p.textContent('.sessao-topo .tit b')) || '').trim();
   conferir('o toque abre questões da disciplina', tit === 'Treino · ' + nome, tit + ' / ' + nome);

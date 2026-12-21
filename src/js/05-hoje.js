@@ -198,7 +198,7 @@ function roteiroHoje() {
 
   // Treino intercalado: todo dia, com o que falta para a prática chegar ao peso de cada matéria na prova
   const intFeita = !!S.perfil.feitos[chaveInt], nInt = nIntercaladas(), ci = cotasIntercaladas(nInt, estatDisciplinas()), rf = ci.rf;
-  const maiores = Object.entries(ci.cotas).filter(([, k]) => k > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([d, k]) => (d === 'linguas' ? 'português e inglês' : DI.get(d).nome) + ' (' + k + ')');
+  const maiores = Object.entries(ci.cotas).filter(([, k]) => k > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([d, k]) => (d === 'linguas' ? nomeFoco('linguas').toLowerCase() : DI.get(d).nome) + ' (' + k + ')');
   passos.push({
     titulo: 'Treino intercalado (~' + Math.round(nInt) + ' min)',
     feito: intFeita,

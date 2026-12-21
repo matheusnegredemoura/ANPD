@@ -155,7 +155,7 @@ function frasePior(pr) {
   const l = pr.pior;
   if (!l || pr.nota == null || l.perde < 1) return '';
   const pouco = l.p == null ? ', ainda sem respostas' : l.conf < 1 ? ', pouco vista (' + Math.round(l.cobre * 100) + '% do banco)' : '';
-  return 'Mais tira pontos: ' + (DI.get(l.d) || { nome: l.d }).nome + ', cerca de ' + Math.round(l.perde) + ' dos ' + PONTOS_DISC[l.d] + pouco;
+  return 'Mais tira pontos: ' + nomeFoco(l.d) + ', cerca de ' + Math.round(l.perde) + ' dos ' + PONTOS_DISC[l.d] + pouco;
 }
 // Mistura praticada nos últimos 14 dias × peso de cada disciplina na prova: as intercaladas cobrem o que falta
 function cartaoMistura() {

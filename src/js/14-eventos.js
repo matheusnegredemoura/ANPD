@@ -115,11 +115,16 @@ async function executar(a, alvo) {
     case 'limpar-busca-q': UI.buscaQ = ''; renderQuestoes(); break;
     case 'limpar-busca-mais': UI.maisFiltro = ''; renderMais(); break;
     case 'abrir-roteiro-hoje': abrirRoteiroHoje(); break;
+    case 'dominado': {
+      const b = alvo.dataset.bloco, l = blocosDominados().slice(), i = l.indexOf(b);
+      if (i >= 0) l.splice(i, 1); else l.push(b);
+      S.perfil.dominados = l; Store.salvar('perfil'); renderMais(); break;
+    }
     case 'treinar-disciplina': {
-      const dd = alvo.dataset.d, bs = BLOCOS.filter((b) => b.disciplina === dd && (POR_BLOCO.get(b.id) || []).length).map((b) => b.id);
+      const dd = alvo.dataset.d, todos = BLOCOS.filter((b) => b.disciplina === dd && (POR_BLOCO.get(b.id) || []).length).map((b) => b.id), foco = todos.filter((b) => !blocoDominado(b)), bs = foco.length ? foco : todos;
       if (!bs.length) break;
       if (retomarPausa('disc:' + dd)) break;
-      iniciarSessao({ modo: 'treino', n: 20, blocos: bs, filtro: 'mistas', titulo: 'Treino · ' + (DI.get(dd) || { nome: dd }).nome, chave: 'disc:' + dd });
+      iniciarSessao({ modo: 'treino', n: 20, blocos: bs, filtro: 'mistas', titulo: 'Treino · ' + nomeFoco(dd), chave: 'disc:' + dd });
       break;
     }
     case 'simulado-semana': iniciarSessao({ modo: 'simulado', n: SIM_SEMANA_N, prova: true, minutos: Math.round(SIM_SEMANA_N * RITMO_PROVA_S / 60), titulo: 'Simulado da semana', chave: 'sim:' + semanaAtual() }); break;

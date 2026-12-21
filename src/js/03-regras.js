@@ -3,6 +3,18 @@
 // não a leitura. No lugar deles, as sessões trazem textos inéditos. O erro continua contando nas estatísticas.
 const SEM_REPETICAO = new Set(Q.filter((q) => q.ap != null && (BI.get(q.b) || {}).disciplina === 'linguas').map((q) => q.id));
 function rec(id) { return S.itens[id]; }
+// Blocos que a pessoa já domina (12/2026: inglês). Continuam no banco, no simulado e no treino escolhido à mão, mas o
+// painel não os empurra: saem da dose, das intercaladas, do "maior retorno" e dos alertas de perda. A escolha fica no
+// perfil (Ajustes → Matérias que você já domina); sem escolha, vale inglês
+const DOMINADOS_PADRAO = ['ingles'];
+function blocosDominados() { const l = S.perfil.dominados; return Array.isArray(l) ? l : DOMINADOS_PADRAO; }
+function blocoDominado(b) { return blocosDominados().includes(b); }
+// Nome da disciplina sem os blocos já dominados: "Português e inglês" vira "Português" quando inglês está dominado
+function nomeFoco(d) {
+  const nome = (DI.get(d) || { nome: d }).nome, bs = BLOCOS.filter((b) => b.disciplina === d && (POR_BLOCO.get(b.id) || []).length);
+  const vivos = bs.filter((b) => !blocoDominado(b.id));
+  return vivos.length && vivos.length < bs.length && vivos.length === 1 ? (d === 'linguas' && vivos[0].id === 'portugues' ? 'Português' : vivos[0].nome) : nome;
+}
 function emRevisao(id) { const r = rec(id); return !!r && r[0] >= 0 && r[0] < 3 && !SEM_REPETICAO.has(id); }
 // Item crônico de ponto ainda não lido depois do último erro fica fora até a leitura (padrão detectado, 05b-mentor.js)
 function vencida(id) { const r = rec(id); return emRevisao(id) && r[1] <= HOJE() && !foraAteLer(id); }
@@ -881,8 +893,8 @@ function selecionarIntercaladas(n) {
     [q].concat(irmaos).slice(0, k).forEach((x) => { usados.add(x.id); escolhidos.push(x); });
     if (escolhidos.filter((x) => x.b === bloco).length < k) pega(POR_BLOCO.get(bloco) || [], k - escolhidos.filter((x) => x.b === bloco).length);
   };
-  doTexto('portugues', Math.ceil(nL / 2));
-  doTexto('ingles', nL - Math.ceil(nL / 2));
+  if (blocoDominado('ingles')) doTexto('portugues', nL);
+  else { doTexto('portugues', Math.ceil(nL / 2)); doTexto('ingles', nL - Math.ceil(nL / 2)); }
   // Cada disciplina tira dos blocos já estudados e dos básicos dela; sem nenhum, de todos os seus blocos
   const estudados = blocosEstudados();
   const daDisc = (d) => { const de = (b) => (BI.get(b) || {}).disciplina === d, bs = estudados.concat(BLOCOS_BASICOS).filter(de); return (bs.length ? bs : BLOCOS.map((b) => b.id).filter(de)).flatMap((b) => POR_BLOCO.get(b) || []); };

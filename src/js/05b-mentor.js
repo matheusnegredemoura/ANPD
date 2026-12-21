@@ -308,7 +308,7 @@ function pesosDose() {
 }
 function selecionarDose() {
   const usados = new Set(), erros = [], ineditos = [];
-  const linguas = textoDaDose('portugues', DOSE_LINGUAS / 2, usados).concat(textoDaDose('ingles', DOSE_LINGUAS / 2, usados));
+  const linguas = blocoDominado('ingles') ? textoDaDose('portugues', DOSE_LINGUAS, usados) : textoDaDose('portugues', DOSE_LINGUAS / 2, usados).concat(textoDaDose('ingles', DOSE_LINGUAS / 2, usados));
   const fila = manutencaoHoje(), nManut = fila.length >= tetoManutencao() ? DOSE_MANUT + 1 : DOSE_MANUT;
   const manut = fila.filter((q) => !usados.has(q.id)).slice(0, nManut);
   manut.forEach((q) => usados.add(q.id));

@@ -211,6 +211,7 @@ function renderAjustes() {
       metas.map((m) => '<button class="chip" data-acao="meta" data-meta="' + m + '" aria-pressed="' + (!!S.perfil.metaFixa && S.perfil.meta === m) + '">' + m + '</button>').join('') + '</div>' +
       '<p class="pequeno mudo">Pelo meu ritmo: 90% da mediana de itens por dia de estudo nas duas últimas semanas (com estudo espaçado, nos 5 últimos dias de estudo), recalculada a cada dia' + (auto ? '' : ' (começa depois de 3 dias de estudo; até lá vale ' + metaDia() + ')') + '. As missões do dia e a leitura do roteiro também seguem o seu ritmo.</p></div>' +
     '<div class="campo"><span class="rot">Cards novos por sessão</span><div class="chips">' + novos.map((m) => '<button class="chip" data-acao="novos-cards" data-n="' + m + '" aria-pressed="' + ((S.perfil.novosCards || 20) === m) + '">' + m + '</button>').join('') + '</div><p class="pequeno mudo">Cada card novo volta várias vezes nos dias seguintes. Entram primeiro os de prazo, número e quórum; com mais de 60 revisões vencidas, os novos esperam a fila baixar.</p></div></div>' +
+    cartaoDominados() +
     cartaoEdital() +
     '<div class="cartao"><h2>Backup do progresso</h2><p class="pequeno">Salve um arquivo com todo o seu progresso. Se a gravação na conta falhar, ou se você trocar de aparelho, é só restaurar.</p>' +
     '<div class="linha-btns"><button class="btn primario" data-acao="backup-baixar">Baixar backup (.json)</button><button class="btn" data-acao="backup-mostrar">Copiar como texto</button></div>' +
@@ -231,6 +232,15 @@ function renderAjustes() {
     '<div class="linha-btns"><button class="btn" data-acao="permissoes">Abrir permissões do app</button><button class="btn" data-acao="tentar-gravar">Tentar gravar de novo</button>' + (ERROS.length ? '<button class="btn" data-acao="copiar-erros">Copiar os erros</button>' : '') + '</div></div>' +
     '<div class="cartao"><h2>Banco de conteúdo</h2><p class="pequeno mudo">' + Q.length + ' questões · ' + CARDS.length + ' cards cloze · ' + GLOSS.length + ' termos · versão ' + esc(D.versao) + '</p></div>' +
     '<div class="cartao"><h2>Recomeçar do zero</h2><p class="pequeno mudo">Apaga XP, respostas, cards, sequência, simulados, discursivas e lista de pesquisa.</p><div id="zona-zerar"><button class="btn" data-acao="zerar">Zerar progresso</button></div></div>';
+}
+
+// Matérias que a pessoa já domina: continuam no simulado e no treino escolhido, mas o painel não as empurra
+function cartaoDominados() {
+  const bs = ['ingles', 'portugues'].filter((b) => BI.get(b) && (POR_BLOCO.get(b) || []).length);
+  if (!bs.length) return '';
+  return '<div class="cartao"><div class="campo"><span class="rot">Matérias que você já domina</span><div class="chips">' +
+    bs.map((b) => '<button class="chip" data-acao="dominado" data-bloco="' + b + '" aria-pressed="' + blocoDominado(b) + '">' + esc(nomeBloco(b)) + '</button>').join('') + '</div>' +
+    '<p class="pequeno mudo">Marcada, a matéria sai da dose, do treino intercalado, do “maior retorno” e dos alertas de perda. Continua no banco, no simulado e no treino que você escolher.</p></div></div>';
 }
 
 /* ================= Fase, degrau e checklist do mentor ================= */
