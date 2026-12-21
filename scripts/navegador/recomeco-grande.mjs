@@ -19,6 +19,11 @@ await passo('30 dias fora: uma linha de recomeço, sem lista', async () => {
   conferir('sem lista de dias nem chips de matérias', (await p.locator('#vista-hoje details[data-det="atraso"], #vista-hoje .chip-atraso, #vista-hoje .cartao.pendencias .pend').count()) === 0);
   conferir('a linha fica fora de Explorar, logo abaixo do destaque', await p.evaluate(() => { const h = document.querySelector('#vista-hoje .cartao.hero'), r = document.querySelector('#vista-hoje .recomeco-grande'), m = document.querySelector('#vista-hoje .mais-do-dia'); return !!(h && r && m) && (h.compareDocumentPosition(r) & 4) && (r.compareDocumentPosition(m) & 4); }));
   conferir('um cartão de atraso só', (await p.locator('#vista-hoje .cartao.pendencias').count()) === 1);
+  // Ciclo 7: com o recomeço à vista, o roteiro não manda recuperar dia por dia
+  await p.click('#vista-hoje [data-acao="abrir-roteiro-hoje"]');
+  await p.waitForSelector('#folha:not([hidden]) [data-roteiro]');
+  conferir('roteiro sem o passo de recuperar o atraso', (await p.locator('#folha .roteiro .passo', { hasText: 'Recuperar o atraso' }).count()) === 0);
+  await p.click('#folha [data-acao="fechar-folha"]');
   await p.click('.recomeco-grande [data-acao="recomecar"]');
   await p.waitForTimeout(500);
   const rc = await p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).perfil.recomecos || []);

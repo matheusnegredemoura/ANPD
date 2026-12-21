@@ -147,7 +147,10 @@ function roteiroHoje() {
   });
 
   // Dias perdidos do plano: a recuperação entra logo depois das questões do dia
-  const rec = proximaRecuperacao(), atrasados = blocosAtrasados();
+  // Atraso grande: o cartão de recomeço resolve o atraso de uma vez; o roteiro não manda recuperar dia por dia (eram
+  // semanas de sessões de recuperação na frente do estudo do dia)
+  const grande = pendencias().length >= ATRASO_GRANDE;
+  const rec = grande ? null : proximaRecuperacao(), atrasados = blocosAtrasados();
   if (rec) passos.push({ titulo: 'Recuperar o atraso', semNumero: true, feito: !!S.perfil.feitos['rec:' + hojeISO()],
     go: { acao: 'recuperar' }, min: minItens(rec.falta.reduce((a, f) => a + (f.falta || 0), 0) || 10),
     texto: rec.falta.map((f) => nomeBloco(f.b)).join(', ') + (atrasados.length > rec.falta.length ? ' (depois, mais ' + pl(atrasados.length - rec.falta.length, 'matéria', 'matérias') + ')' : '') + '.',

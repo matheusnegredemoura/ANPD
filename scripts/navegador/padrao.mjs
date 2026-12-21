@@ -48,7 +48,9 @@ await passo('o cartão aponta o artigo com mais erros', async () => {
   const t = (await p.textContent('.cartao.padrao')).replace(/\s+/g, ' ');
   conferir('título com artigo, erros e itens', /Padrão detectado/.test(t) && /Art\. 2º da LGPD: 5 erros em 2 itens/.test(t), t.slice(0, 160));
   conferir('pede leitura antes de repetir', /Repetir não está resolvendo: leia antes de refazer\./.test(t), t);
-  conferir('botão Ler o artigo (2 min) e link para os 2 pontos', (await p.locator('.cartao.padrao [data-acao="ponto-ler"]').count()) === 1 && /Ler o artigo · 2 min/.test(t) && /Ver os 2 pontos/.test(t));
+  // Ciclo 7: quando a dose do destaque abre com este mesmo artigo, o cartão diz isso em vez de repetir o botão de leitura
+  const naDose = /dose (da manhã|de hoje) começa por este artigo/.test(t);
+  conferir('leitura a um toque (botão, ou a dose que começa por ele) e link para os 2 pontos', (naDose ? (await p.locator('.cartao.padrao [data-acao="ponto-ler"]').count()) === 0 : (await p.locator('.cartao.padrao [data-acao="ponto-ler"]').count()) === 1 && /Ler o artigo · 2 min/.test(t)) && /Ver os 2 pontos/.test(t), t);
   const ordem = await p.locator('#vista-hoje > *').evaluateAll((els) => els.map((e) => e.className));
   conferir('o padrão vem antes de Mais do dia', ordem.findIndex((c) => /padrao/.test(c)) < ordem.findIndex((c) => /mais-do-dia/.test(c)), ordem.join(' | '));
 });
@@ -83,7 +85,13 @@ async function refazer(k, certos) {
 const doArt2 = (li) => li.find((x) => /Art\. 2º/.test(x)) || '';
 
 await passo('ler o artigo devolve o crônico à revisão; depois dela, só as respostas novas contam', async () => {
-  await p.click('.cartao.padrao [data-acao="ponto-ler"]');
+  // Com a dose começando por este artigo, o cartão não repete o botão: a leitura sai da lista de pontos
+  if (await p.locator('.cartao.padrao [data-acao="ponto-ler"]').count()) await p.click('.cartao.padrao [data-acao="ponto-ler"]');
+  else {
+    await p.click('.cartao.padrao [data-acao="pontos-folha"]');
+    await p.waitForSelector('#folha:not([hidden]) .lista-pontos');
+    await p.locator('#folha .lista-pontos li', { hasText: 'Art. 2º' }).locator('[data-acao="ponto-ler"]').click();
+  }
   await p.waitForSelector('#folha:not([hidden]) .texto-lei');
   conferir('a folha traz o artigo e o botão de refazer', /Li\. Refazer os 2 itens/.test(await p.textContent('#folha')));
   await p.click('#folha [data-acao="fechar-folha"]');

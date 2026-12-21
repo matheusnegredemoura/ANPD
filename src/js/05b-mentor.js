@@ -202,12 +202,14 @@ function cartaoPadrao(at) {
   if (!p) return '';
   // A leitura que já é o "Estudar agora" do destaque não ganha um segundo botão aqui
   const naFila = !!at && at.id === 'ponto' && at.dados && at.dados.k === p.k;
+  // A dose abre com a leitura deste mesmo artigo: o cartão não oferece a leitura de novo
+  const naDose = !naFila && !!at && at.id === 'dose' && !pausaDe(chaveDose()) && (artigoDaDose() || {}).k === p.k;
   const abertos = [...pontos().values()].filter((x) => x.estado !== 'resolvido').length, total = pontos().size;
   const ler = p.estado === 'ler';
   return '<div class="cartao padrao compacto" data-ponto="' + esc(p.k) + '"><div class="padrao-linha"><span class="rotulo">Padrão detectado</span>' +
     '<p><b>' + esc(p.titulo) + '</b>: ' + esc(resumoPonto(p)) + '. ' + (ler ? (p.desde ? 'Os erros voltaram depois da leitura.' : 'Repetir não está resolvendo: leia antes de refazer.')
       : 'Já lido: refaça; ' + Math.round(PONTO_ACERTO * 100) + '% em ' + PONTO_MIN + ' respostas ou mais resolve.') + (abertos > 1 ? ' <span class="mudo">' + pl(abertos - 1, 'outro ponto espera', 'outros pontos esperam') + '.</span>' : '') + '</p></div>' +
-    '<div class="linha-btns">' + (naFila ? '<span class="pequeno mudo">A leitura é o próximo passo do Estudar agora.</span>' : ler
+    '<div class="linha-btns">' + (naFila ? '<span class="pequeno mudo">A leitura é o próximo passo do Estudar agora.</span>' : naDose ? '<span class="pequeno mudo">A ' + esc(at.titulo.charAt(0).toLowerCase() + at.titulo.slice(1)) + ' começa por este artigo.</span>' : ler
       ? '<button class="btn pequeno" data-acao="ponto-ler" data-k="' + esc(p.k) + '">' + (p.k.startsWith('tm:') ? 'Ler a aula' : 'Ler o artigo') + ' · 2 min</button>'
       : '<button class="btn pequeno" data-acao="ponto-refazer" data-k="' + esc(p.k) + '">' + esc(rotuloPausa('ponto:' + p.k, 'Refazer · ' + pl(p.n, 'item', 'itens'))) + '</button>') +
     (total > 1 ? '<button class="linkish pequeno" data-acao="pontos-folha">Ver os ' + total + ' pontos</button>' : '') + '</div></div>';
