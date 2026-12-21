@@ -1,0 +1,148 @@
+bloco: etica-improbidade
+// Lei nº 12.813/2013 (conflito de interesses no Poder Executivo federal), segunda leva, para o edital do cargo 3
+// (Ética pública): alcance, situações durante e depois do cargo, quarentena, competências da CEP e da CGU, deveres
+// de declaração e comunicação, agenda pública e sanções. Conferidas com fontes/lei12813.txt.
+
+=== ci-01
+gab: C
+ref: lei12813 2
+trecho: Grupo-Direção e Assessoramento Superiores - DAS, níveis 6 e 5 ou equivalentes
+armadilha: rol
+dif: 1
+enunciado: Estão sujeitos à Lei de Conflito de Interesses, entre outros, os ministros de Estado, os ocupantes de cargos de natureza especial e os de DAS 6 e 5 ou equivalentes.
+comentario: Certo. Art. 2º, I, II e IV. O inciso III inclui presidentes, vice-presidentes e diretores de autarquias, fundações, empresas públicas e sociedades de economia mista, como os diretores de agências reguladoras.
+
+=== ci-02
+gab: E
+ref: lei12813 2
+trecho: os ocupantes de cargos ou empregos cujo exercício proporcione acesso a informação privilegiada capaz de trazer vantagem econômica ou financeira
+armadilha: rol
+dif: 2
+enunciado: O regime da Lei de Conflito de Interesses alcança somente a alta direção do Executivo federal, como ministros, dirigentes de entidades da administração indireta e ocupantes de DAS 5 e 6.
+comentario: Errado. O parágrafo único do art. 2º inclui também quem, em razão do cargo ou emprego, tenha acesso a informação privilegiada capaz de trazer vantagem econômica ou financeira, conforme regulamento. Além disso, os arts. 4º, 5º e 6º, I, valem para todos os agentes do Executivo federal (art. 10).
+
+=== ci-03
+gab: C
+ref: lei12813 10
+trecho: As disposições contidas nos arts. 4º e 5º e no inciso I do art. 6º estendem-se a todos os agentes públicos no âmbito do Poder Executivo federal.
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: analista sem cargo em comissão de uma agência reguladora federal passou a prestar consultoria, nas horas vagas, a uma empresa fiscalizada pela própria agência. Assertiva: embora ele não esteja no rol do art. 2º da Lei 12.813/2013, a conduta configura conflito de interesses.
+comentario: Certo. O art. 5º, que inclui prestar serviços, ainda que eventuais, a empresa controlada, fiscalizada ou regulada pelo ente a que o agente está vinculado (inciso VII), estende-se a todos os agentes do Executivo federal (art. 10). Já a quarentena do art. 6º, II, só alcança os agentes do art. 2º.
+
+=== ci-04
+gab: E
+ref: lei12813 10
+trecho: estendem-se a todos os agentes públicos no âmbito do Poder Executivo federal
+armadilha: extrapolacao
+dif: 3
+enunciado: Situação hipotética: técnico administrativo sem função comissionada pediu exoneração de autarquia federal e, um mês depois, foi contratado por empresa com a qual se relacionava no cargo. Assertiva: a contratação viola a quarentena de seis meses da Lei 12.813/2013.
+comentario: Errado. A quarentena do art. 6º, II, aplica-se aos agentes do art. 2º. Para os demais agentes, a lei estende só os arts. 4º e 5º e o inciso I do art. 6º, que proíbe, a qualquer tempo, divulgar ou usar informação privilegiada (art. 10).
+
+=== ci-05
+gab: C
+ref: lei12813 5
+trecho: atuar, ainda que informalmente, como procurador, consultor, assessor ou intermediário de interesses privados
+armadilha: conceito
+dif: 2
+enunciado: Configura conflito de interesses o agente do Executivo federal atuar, mesmo informalmente, como intermediário de interesses privados perante órgãos de qualquer dos Poderes da União, dos estados, do DF ou dos municípios.
+comentario: Certo. Art. 5º, IV. Não é preciso mandato formal nem que a atuação ocorra perante o próprio órgão do agente.
+
+=== ci-06
+gab: E
+ref: lei12813 5
+trecho: em linha reta ou colateral, até o terceiro grau
+armadilha: numero
+dif: 2
+enunciado: Configura conflito de interesses praticar ato em benefício de pessoa jurídica de que participem o agente, seu cônjuge ou parentes em linha reta ou colateral até o segundo grau.
+comentario: Errado. O limite é o terceiro grau, consanguíneos ou afins (art. 5º, V). O mesmo grau aparece na declaração anual do art. 9º, I.
+
+=== ci-07
+gab: C
+ref: lei12813 5
+trecho: aplicam-se aos ocupantes dos cargos ou empregos mencionados no art. 2º ainda que em gozo de licença ou em período de afastamento
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: diretor de agência reguladora, em licença, aceitou prestar serviço a empresa regulada pela agência. Assertiva: a licença não afasta o conflito de interesses.
+comentario: Certo. Art. 5º, parágrafo único, combinado com o inciso VII.
+
+=== ci-08
+gab: E
+ref: lei12813 6
+trecho: celebrar com órgãos ou entidades do Poder Executivo federal contratos de serviço, consultoria, assessoramento ou atividades similares, vinculados, ainda que indiretamente, ao órgão ou entidade em que tenha ocupado o cargo
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: ex-diretor de autarquia federal, três meses depois da exoneração e sem autorização da Comissão de Ética Pública, firmou contrato de consultoria com o Executivo federal, vinculado indiretamente à autarquia. Assertiva: não há conflito, porque o contrato é com a própria administração, e não com interesse privado.
+comentario: Errado. Nos seis meses seguintes ao desligamento, celebrar contrato de serviço ou consultoria com órgãos do Executivo federal vinculados, ainda que indiretamente, ao órgão de origem configura conflito (art. 6º, II, c), salvo autorização expressa da CEP ou da CGU.
+
+=== ci-09
+gab: C
+ref: lei12813 6
+trecho: aceitar cargo de administrador ou conselheiro ou estabelecer vínculo profissional com pessoa física ou jurídica que desempenhe atividade relacionada à área de competência do cargo ou emprego ocupado
+armadilha: rol
+dif: 2
+enunciado: Durante os seis meses posteriores à exoneração, configura conflito de interesses o ex-ocupante de cargo do art. 2º aceitar assento em conselho de empresa cuja atividade se relacione com a área de competência do cargo, salvo autorização expressa.
+comentario: Certo. Art. 6º, II, b. O prazo conta da dispensa, exoneração, destituição, demissão ou aposentadoria.
+
+=== ci-10
+gab: E
+ref: lei12813 8
+trecho: A Comissão de Ética Pública atuará nos casos que envolvam os agentes públicos mencionados nos incisos I a IV do art. 2º e a Controladoria-Geral da União, nos casos que envolvam os demais agentes
+armadilha: sujeito
+dif: 2
+enunciado: Na fiscalização do conflito de interesses, cabe à Controladoria-Geral da União atuar nos casos de ministros de Estado e de dirigentes de autarquias, e à Comissão de Ética Pública, nos casos dos demais agentes.
+comentario: Errado. A divisão é a inversa: a CEP atua nos casos dos agentes dos incisos I a IV do art. 2º, e a CGU, nos dos demais (art. 8º, parágrafo único).
+
+=== ci-11
+gab: C
+ref: lei12813 8
+trecho: dispensar a quem haja ocupado cargo ou emprego no âmbito do Poder Executivo federal de cumprir o período de impedimento
+armadilha: conceito
+dif: 2
+enunciado: A CEP e a CGU, conforme o caso, podem dispensar o ex-ocupante de cargo do período de impedimento posterior à exoneração quando verificarem que o conflito de interesses não existe ou é irrelevante.
+comentario: Certo. Art. 8º, VI. Pelo mesmo critério, podem autorizar o agente em exercício a desempenhar atividade privada (inciso V).
+
+=== ci-12
+gab: E
+ref: lei12813 9
+trecho: anualmente, declaração com informações sobre situação patrimonial, participações societárias, atividades econômicas ou profissionais
+armadilha: excecao
+dif: 2
+enunciado: Os agentes do art. 2º da Lei de Conflito de Interesses ficam dispensados da declaração anual de situação patrimonial e de participações societárias enquanto estiverem em licença ou afastados.
+comentario: Errado. O dever de enviar a declaração anual alcança inclusive os agentes em licença ou afastamento (art. 9º, caput e I).
+
+=== ci-13
+gab: C
+ref: lei12813 9
+trecho: ainda que não vedadas pelas normas vigentes, estendendo-se esta obrigação ao período a que se refere o inciso II do art. 6º
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: diretor de autarquia federal recebeu proposta de emprego de empresa privada que não atua em sua área e, por isso, a vaga não seria vedada. Assertiva: ainda assim, ele deve comunicar a proposta por escrito, e esse dever persiste nos seis meses seguintes ao seu desligamento.
+comentario: Certo. Art. 9º, II: a comunicação vale ainda que a atividade não seja vedada e se estende ao período de impedimento do art. 6º, II.
+
+=== ci-14
+gab: E
+ref: lei12813 11
+trecho: deverão, ainda, divulgar, diariamente, por meio da rede mundial de computadores - internet, sua agenda de compromissos públicos
+armadilha: numero
+dif: 1
+enunciado: Os agentes dos incisos I a IV do art. 2º da Lei de Conflito de Interesses devem divulgar na internet, semanalmente, sua agenda de compromissos públicos.
+comentario: Errado. A divulgação é diária (art. 11). A fiscalização dessa divulgação cabe à CEP e à CGU (art. 8º, VIII).
+
+=== ci-15
+gab: C
+ref: lei12813 12
+trecho: fica o agente público que se encontrar em situação de conflito de interesses sujeito à aplicação da penalidade disciplinar de demissão
+armadilha: conceito
+dif: 2
+enunciado: O agente em conflito de interesses pode, além de responder por improbidade, sofrer a pena disciplinar de demissão prevista na Lei 8.112/1990 ou medida equivalente.
+comentario: Certo. Art. 12, parágrafo único. A improbidade é a do art. 11 da Lei 8.429/1992 quando não configuradas as dos arts. 9º e 10 (caput), e a Lei 8.112 continua aplicável à apuração (art. 13).
+
+=== ci-16
+gab: E
+ref: lei12813 4
+trecho: o agente público deverá consultar a Comissão de Ética Pública, criada no âmbito do Poder Executivo federal, ou a Controladoria-Geral da União
+armadilha: sujeito
+dif: 2
+enunciado: Em caso de dúvida sobre como prevenir conflito de interesses, o agente público federal deve consultar a comissão de ética setorial de seu órgão, que decide em caráter definitivo.
+comentario: Errado. A consulta é à Comissão de Ética Pública ou à CGU, conforme o agente (art. 4º, § 1º, e art. 8º, parágrafo único), às quais cabe manifestar-se sobre a existência ou não de conflito nas consultas (art. 8º, IV).
