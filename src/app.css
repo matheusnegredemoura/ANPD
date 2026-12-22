@@ -1662,12 +1662,11 @@ html:has(.folha:not([hidden])){overflow:hidden;scrollbar-gutter:stable}
 
 /* ===== Partes de aula com modelo, contraste e treino (12/2026, src/js/11b-partes-aula.js) =====
    Par "assim não / assim sim", documento-modelo anotado (e o exercício "ache o erro") e itens respondidos na aula. */
-.par-aula{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 14px}
+.par-aula{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 20px}
 .par-cx{border-radius:10px;padding:10px 14px;min-width:0;overflow-wrap:anywhere}
 .par-nao{background:var(--errado-bg)}.par-nao .rotulo{color:var(--errado)}
 .par-sim{background:var(--certo-bg)}.par-sim .rotulo{color:var(--certo)}
 .texto-aula .par-cx p{margin:4px 0 0;line-height:1.5;text-align:left;hyphens:manual;-webkit-hyphens:manual}
-.par-nao p{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--errado) 45%,transparent);text-decoration-thickness:1px}
 .texto-aula .par-porque{margin:0;font-size:.94rem;line-height:1.5;color:var(--ink-2)}
 @media (min-width:640px){
   .par-aula{grid-template-columns:1fr 1fr}
@@ -1696,7 +1695,7 @@ button.mod-linha:focus-visible{outline:2px solid var(--accent);outline-offset:1p
 .modelo.ache .mod-linha.al-centro{padding-right:12px}
 .modelo.ache .folha-of{padding-left:6px;padding-right:6px}
 .modelo.ache .mod-nota{margin-left:12px}
-@media (hover:hover){.modelo.ache button.mod-linha:hover{background:var(--accent-2)}}
+@media (hover:hover){.modelo.ache button.mod-linha:not(.achado):not(.conferida):hover{background:var(--accent-2)}}
 .modelo.ache .mod-linha.conferida{background:var(--certo-bg)}
 .modelo.ache .mod-linha.achado{background:var(--errado-bg);box-shadow:inset 3px 0 0 var(--errado)}
 .mod-nota.eh-erro{background:var(--errado-bg)}.mod-nota.eh-erro b{color:var(--errado)}
