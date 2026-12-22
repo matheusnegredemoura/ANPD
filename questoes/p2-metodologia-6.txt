@@ -4,22 +4,22 @@ bloco: economia
 // Itens revistos e reescritos como aplicação (caso em que se julga o indicador, a técnica ou a comunicação adotada).
 
 === mp6-01
-gab: C
-tema: mp-avaliacao
-ref: doutrina Indicadores de desempenho no setor público
-armadilha: conceito
-dif: 2
-enunciado: Situação hipotética: programa de capacitação em proteção de dados previa vinte oficinas para órgãos públicos; relatório de gestão apontou, como evidência de que o programa alcançou seu objetivo de reduzir incidentes, a realização de todas as oficinas previstas. Assertiva: o indicador invocado é de produto e, sozinho, não informa se houve mudança nos órgãos atendidos, o que caberia a indicadores de resultado.
-comentario: Certo. Oficinas realizadas são entregas do programa, isto é, produto. Resultado é a mudança provocada no público-alvo (práticas adotadas pelos órgãos), e impacto, o efeito final sobre o problema (menos incidentes). Cumprir todas as entregas mostra execução, não alcance do objetivo.
-
-=== mp6-02
 gab: E
 tema: mp-avaliacao
 ref: doutrina Indicadores de desempenho no setor público
-armadilha: causalidade
+armadilha: conceito
 dif: 3
-enunciado: Situação hipotética: depois de campanha de divulgação dos direitos dos titulares, o número de reclamações recebidas por uma autoridade de proteção de dados cresceu 40%, e um diretor concluiu que a proteção de dados no país piorou. Assertiva: a conclusão é segura, pois o número de reclamações é indicador de impacto, que mede diretamente a situação da proteção de dados na sociedade.
-comentario: Errado. O número de reclamações depende tanto da ocorrência de violações quanto do conhecimento dos direitos e do acesso ao canal de reclamação. Depois de uma campanha, o aumento pode refletir titulares mais informados, e não mais violações. O indicador tem validade limitada como medida do problema e precisa ser lido com outros dados.
+enunciado: Situação hipotética: programa de orientação previa distribuir cartilha sobre proteção de dados de alunos a 5.000 escolas; relatório de gestão apontou, como evidência de que o programa alcançou seu objetivo de reduzir a exposição indevida de dados de alunos, o fato de todas as 5.000 escolas terem recebido a cartilha. Assertiva: o indicador invocado é de resultado, e não de impacto, razão pela qual, sozinho, não demonstra a redução pretendida pelo programa.
+comentario: Errado. A conclusão procede, mas a classificação não: cartilhas entregues são produto do programa. Resultado seria a mudança provocada no público-alvo (escolas que passam a adotar as práticas recomendadas), e impacto, o efeito final sobre o problema (menos exposição de dados). Cumprir todas as entregas mostra execução, e não alcance do objetivo.
+
+=== mp6-02
+gab: C
+tema: mp-avaliacao
+ref: doutrina Indicadores de desempenho no setor público
+armadilha: interpretacao
+dif: 3
+enunciado: Situação hipotética: depois de campanha de divulgação dos direitos dos titulares, o número de reclamações recebidas por uma autoridade de proteção de dados cresceu 40%, e um diretor concluiu que a proteção de dados no país piorou. Assertiva: o aumento é compatível até com melhora da proteção de dados, pois o número de reclamações depende não só da ocorrência de violações, mas também do conhecimento dos direitos e do acesso ao canal, que a campanha ampliou.
+comentario: Certo. O número de reclamações reflete tanto as violações quanto a disposição e a capacidade dos titulares de reclamar. Depois de uma campanha, o crescimento pode vir de titulares mais informados, sem que haja mais violações, e até com menos. O indicador tem validade limitada como medida do problema e precisa ser lido com outros dados, como pesquisas com titulares e resultados de fiscalização.
 
 === mp6-03
 gab: C
@@ -34,28 +34,28 @@ comentario: Certo. Eficácia é o alcance da meta: B a superou, e A ficou abaixo
 gab: E
 tema: mp-avaliacao
 ref: doutrina Indicadores de desempenho no setor público
-armadilha: causalidade
-dif: 2
-enunciado: Situação hipotética: para acompanhar a qualidade do atendimento aos titulares, uma agência adotou o indicador “número de atendimentos encerrados por mês”, extraído automaticamente do sistema, e a área técnica sustentou que o baixo custo e a facilidade de obtenção bastavam para justificar a escolha. Assertiva: a posição da área técnica é correta, pois, sendo o indicador simples, barato e tempestivo, sua capacidade de representar a qualidade do atendimento é propriedade secundária.
-comentario: Errado. A propriedade essencial de um indicador é a validade: representar de fato o fenômeno que se quer acompanhar. Atendimentos encerrados medem volume, não qualidade; um atendimento pode ser encerrado sem resolver o problema do titular. Simplicidade e economicidade são desejáveis, mas não compensam medir a coisa errada.
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: para acompanhar a qualidade do atendimento aos titulares, uma agência adotou o indicador “número de atendimentos encerrados por mês”, extraído automaticamente do sistema, e a área técnica sustentou que o baixo custo e a facilidade de obtenção bastavam para justificar a escolha. Assertiva: a posição da área técnica não procede: simplicidade e economicidade são propriedades desejáveis, mas falta ao indicador confiabilidade, que é a capacidade de representar o conceito que se quer acompanhar, no caso, a qualidade do atendimento.
+comentario: Errado. A crítica à área técnica procede, mas a propriedade que falta é a validade, e não a confiabilidade. Validade é a capacidade de o indicador representar o fenômeno de interesse; atendimentos encerrados medem volume, e um atendimento pode ser encerrado sem resolver o problema do titular. Confiabilidade diz respeito à qualidade e à consistência do dado, que aqui, extraído automaticamente do sistema, não está em questão.
 
 === mp6-05
+gab: E
+tema: mp-avaliacao
+ref: doutrina Indicadores de desempenho no setor público
+armadilha: fecho
+dif: 3
+enunciado: Situação hipotética: uma agência fixou como meta das unidades a redução do tempo médio de análise de processos; no ano seguinte, o indicador caiu 30%, e verificou-se que as unidades haviam passado a priorizar os casos simples e a arquivar por questões formais os mais complexos. Assertiva: o caso ilustra o risco de um indicador, quando convertido em meta, induzir condutas que melhoram o número sem melhorar o resultado, o que recomenda substituí-lo pelo número de processos concluídos, medida que não se presta a esse tipo de distorção.
+comentario: Errado. O diagnóstico está certo: quando se premia o número, os agentes passam a otimizar o número. A solução apontada, porém, repete o problema, pois a contagem de processos concluídos também melhora quando se priorizam casos simples e se arquivam os complexos. Nenhum indicador isolado está livre desse efeito; o que o reduz é combinar medidas de tempo, de volume e de qualidade das decisões e acompanhar o estoque de casos complexos.
+
+=== mp6-06
 gab: C
 tema: mp-avaliacao
 ref: doutrina Indicadores de desempenho no setor público
 armadilha: caso
 dif: 3
-enunciado: Situação hipotética: uma agência fixou como meta das unidades a redução do tempo médio de análise de processos; no ano seguinte, o indicador caiu 30%, e verificou-se que as unidades haviam passado a priorizar os casos simples e a arquivar por questões formais os mais complexos. Assertiva: o caso ilustra o risco de um indicador, quando convertido em meta, induzir condutas que melhoram o número sem melhorar o resultado, o que recomenda combiná-lo com indicadores de qualidade.
-comentario: Certo. Quando se premia o número, os agentes passam a otimizar o número, e a medida deixa de refletir o desempenho que se queria conhecer. A queda de 30% não corresponde a ganho equivalente na análise dos processos. Combinar indicadores (tempo, qualidade das decisões, estoque de casos complexos) e acompanhar efeitos indesejados reduz o problema.
-
-=== mp6-06
-gab: E
-tema: mp-avaliacao
-ref: doutrina Indicadores de desempenho no setor público
-armadilha: causalidade
-dif: 2
-enunciado: Situação hipotética: duas unidades de um órgão informam mensalmente a “taxa de resolução de reclamações”: a primeira divide as reclamações resolvidas pelas recebidas no mês, e a segunda, pelas analisadas no mês. Assertiva: por terem a mesma denominação e a mesma unidade de medida, as taxas das duas unidades são comparáveis entre si.
-comentario: Errado. Os denominadores são diferentes, e as taxas medem coisas distintas: uma unidade com muito estoque sem análise parecerá melhor pela segunda fórmula. É para evitar isso que cada indicador tem ficha técnica, que fixa definição, fórmula de cálculo, fonte dos dados e periodicidade. Sem padronização, o mesmo nome esconde medidas diferentes.
+enunciado: Situação hipotética: duas unidades de um órgão informam mensalmente a “taxa de resolução de reclamações”: a primeira divide as reclamações resolvidas pelas recebidas no mês, e a segunda, pelas analisadas no mês. Em certo mês, cada unidade recebeu 1.000 reclamações, analisou 500 e resolveu 400. Assertiva: nesse mês, as taxas informadas foram de 40% e de 80%, embora o desempenho das duas unidades tenha sido idêntico, o que mostra que indicadores de mesmo nome só são comparáveis quando têm a mesma fórmula de cálculo.
+comentario: Certo. A primeira unidade informa 400 ÷ 1.000 = 40%, e a segunda, 400 ÷ 500 = 80%, com números idênticos de reclamações recebidas, analisadas e resolvidas. A diferença vem só do denominador. É para evitar isso que cada indicador tem ficha técnica, que fixa definição, fórmula de cálculo, fonte dos dados e periodicidade.
 
 === mp6-07
 gab: E
@@ -71,7 +71,7 @@ gab: E
 tema: mp-avaliacao
 ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
 armadilha: conceito
-dif: 3
+dif: 2
 enunciado: A avaliação de implementação, por examinar a execução da política e os obstáculos operacionais, é modalidade de avaliação ex ante, concluída antes do início das atividades, e seus achados servem para corrigir o desenho da política antes que ela chegue ao público-alvo.
 comentario: Errado. A avaliação de implementação ocorre com a política em execução, pois examina como ela está sendo executada na prática: entregas, público alcançado, gargalos. É avaliação posterior ao início da política e serve para corrigir rumos durante a execução. A avaliação ex ante é a que analisa o desenho antes de a política começar.
 
@@ -80,7 +80,7 @@ gab: C
 tema: mp-avaliacao
 ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
 armadilha: caso
-dif: 2
+dif: 3
 enunciado: Situação hipotética: o modelo lógico de um programa previa oficinas (atividade), servidores capacitados (produto), adoção de práticas de segurança pelos órgãos (resultado) e redução de incidentes (impacto); a avaliação constatou que os servidores foram capacitados como previsto, mas os órgãos mantiveram as práticas antigas. Assertiva: a cadeia causal rompeu-se entre o produto e o resultado, o que orienta a avaliação a examinar a hipótese de que a capacitação basta para a adoção das práticas.
 comentario: Certo. O modelo lógico explicita as hipóteses que ligam cada elo ao seguinte. Se o produto foi entregue e o resultado não apareceu, a hipótese em questão é a que une os dois: talvez faltem recursos, apoio da chefia ou autonomia para aplicar o que foi aprendido. A teoria do programa serve justamente para localizar onde a cadeia falha.
 
@@ -98,7 +98,7 @@ gab: C
 tema: mp-avaliacao
 ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
 armadilha: conceito
-dif: 2
+dif: 3
 enunciado: A análise de efetividade regulatória não se esgota em verificar se os objetivos declarados da norma foram atingidos: os efeitos não previstos sobre os regulados e a sociedade, positivos ou negativos, integram o objeto da análise, ainda que a norma tenha alcançado tudo o que pretendia.
 comentario: Certo. Avaliar a efetividade é verificar o alcance dos objetivos pretendidos e os demais efeitos observados em decorrência da norma. Uma regra pode cumprir seu objetivo e, ao mesmo tempo, elevar custos, reduzir a concorrência ou deslocar o problema para outro lugar. Sem esses efeitos, o balanço da norma fica incompleto.
 
@@ -134,7 +134,7 @@ gab: E
 tema: mp-prospeccao
 ref: doutrina Prospecção e estudos de futuro
 armadilha: conceito
-dif: 3
+dif: 2
 enunciado: Situação hipotética: equipe de planejamento construiu três cenários para a regulação de dados em 2035, elegeu o que considerou mais provável, baseou nele todo o plano estratégico e arquivou os demais. Assertiva: o uso dado aos cenários é coerente com a técnica, cuja finalidade é identificar o futuro mais provável para nele concentrar o planejamento.
 comentario: Errado. Cenários não são previsões: são descrições plausíveis e coerentes de futuros alternativos, construídas justamente porque não se sabe qual ocorrerá. Seu uso típico é testar a estratégia diante de todos eles e preparar respostas para cada um. Apostar em um só cenário reproduz a previsão única que a técnica procura superar.
 
@@ -157,13 +157,13 @@ enunciado: Situação hipotética: ao preparar a construção de cenários, uma 
 comentario: Certo. A PESTEL organiza a leitura do macroambiente em dimensões política, econômica, social, tecnológica, ambiental e legal, todas externas à organização. Capacidades e deficiências internas são objeto de outras ferramentas, como a parte de forças e fraquezas da SWOT. Na dimensão tecnológica entraria, por exemplo, a difusão de novas técnicas de tratamento de dados.
 
 === mp6-18
-gab: C
+gab: E
 tema: mp-prospeccao
 ref: doutrina Prospecção e estudos de futuro
 armadilha: conceito
-dif: 2
-enunciado: Situação hipotética: uma equipe definiu a situação desejada para 2035, em que todos os órgãos federais teriam programa de governança em privacidade, e, a partir dela, identificou de trás para a frente as etapas e os marcos necessários até o presente. Assertiva: a técnica empregada é o backcasting, de caráter normativo, que se distingue da projeção de tendências por partir do futuro desejado, e não da extrapolação do presente.
-comentario: Certo. No backcasting, fixa-se primeiro o futuro que se quer alcançar e depois se reconstrói o caminho até ele. A projeção de tendências (forecasting) faz o percurso inverso: parte dos dados atuais para estimar o futuro provável. Um método responde ao que fazer para chegar lá; o outro, a onde se chegará se nada mudar.
+dif: 3
+enunciado: Situação hipotética: uma equipe definiu a situação desejada para 2035, em que todos os órgãos federais teriam programa de governança em privacidade, e, a partir dela, identificou de trás para a frente as etapas e os marcos necessários até o presente. Assertiva: a técnica empregada é o backcasting, de caráter exploratório, que se distingue da projeção de tendências por partir do futuro desejado, e não da extrapolação do presente.
+comentario: Errado. A técnica é o backcasting, e a distinção em relação à projeção de tendências está correta. Seu caráter, porém, é normativo, e não exploratório: parte de um futuro escolhido como desejável e pergunta o que fazer para alcançá-lo. Exploratórias são as técnicas que partem do presente para mapear futuros possíveis, sem eleger um deles como meta.
 
 === mp6-19
 gab: E
@@ -175,13 +175,13 @@ enunciado: Situação hipotética: em estudo de futuro, uma agência testou seu 
 comentario: Errado. Evento de baixa probabilidade e alto impacto, usado para testar a robustez da estratégia, é carta curinga (wild card). Sinal fraco é outra coisa: informação incipiente e ambígua que pode anunciar uma mudança, como as primeiras notícias de avanço em laboratório. Sinais fracos podem alertar para a aproximação de uma carta curinga, mas os conceitos não se confundem.
 
 === mp6-20
-gab: C
+gab: E
 tema: mp-prospeccao
 ref: doutrina Prospecção e estudos de futuro
-armadilha: caso
+armadilha: fecho
 dif: 3
-enunciado: Situação hipotética: ao encontrar dois relatos isolados de uso de óculos com câmera para identificar desconhecidos na rua, um analista propôs à diretoria a edição imediata de norma proibitiva, afirmando que a tendência estava comprovada. Assertiva: os relatos constituem sinal fraco, que justifica registrar o tema e intensificar o monitoramento, mas não comprova tendência nem basta, por si só, para fundamentar a norma proposta.
-comentario: Certo. Sinal fraco é informação incipiente e ambígua sobre possível mudança: serve de alerta e de hipótese a acompanhar. Muitos sinais não se confirmam, e por isso não equivalem a tendência consolidada. Entre ignorá-lo e tratá-lo como fato há o caminho próprio do monitoramento: registrar, buscar novos indícios e reavaliar.
+enunciado: Situação hipotética: ao encontrar dois relatos isolados de uso de óculos com câmera para identificar desconhecidos na rua, um analista propôs à diretoria a edição imediata de norma proibitiva, afirmando que a tendência estava comprovada. Assertiva: os relatos constituem sinal fraco, que não comprova tendência nem basta, por si só, para fundamentar a norma proposta, razão pela qual o tema só deve ser registrado e passar a ser monitorado quando novos casos confirmarem a tendência.
+comentario: Errado. Os relatos são mesmo sinal fraco, informação incipiente e ambígua que não equivale a tendência consolidada nem sustenta, sozinha, a norma. O erro está na consequência: é justamente nessa fase que o tema deve ser registrado e acompanhado, com busca de novos indícios e reavaliação periódica. Esperar a confirmação para começar a monitorar anula a utilidade do sinal, que é permitir a antecipação.
 
 === mp6-21
 gab: C
@@ -198,26 +198,26 @@ tema: mp-prospeccao
 ref: doutrina Prospecção e estudos de futuro
 armadilha: conceito
 dif: 3
-enunciado: Situação hipotética: para estimar quando certa tecnologia chegará ao mercado, uma agência reuniu doze especialistas em sessão presencial de um dia; depois de debate aberto, em que os mais experientes falaram primeiro, colheu-se a opinião final por votação nominal, e o relatório informou ter sido aplicado o método Delphi. Assertiva: a designação é correta, pois o procedimento contém os elementos essenciais do método: consulta a especialistas e busca de convergência de opiniões.
-comentario: Errado. Faltam ao procedimento os traços que definem o Delphi: anonimato das respostas, rodadas sucessivas de questionário e retorno das respostas do grupo entre as rodadas. Debate presencial com votação nominal expõe os participantes à influência dos mais experientes, exatamente o que o método foi desenhado para evitar. O que se fez foi um painel de especialistas.
+enunciado: Situação hipotética: para estimar quando certa tecnologia chegará ao mercado, uma agência reuniu doze especialistas em sessão presencial de um dia; depois de debate aberto, em que os mais experientes falaram primeiro, colheu-se a opinião final por votação nominal, e o relatório informou ter sido aplicado o método Delphi. Assertiva: a designação é incorreta apenas porque a consulta se fez em rodada única: o debate aberto e a votação nominal seriam compatíveis com o método, desde que as rodadas se repetissem até a estabilização das respostas.
+comentario: Errado. A falta de rodadas sucessivas é um dos traços ausentes, mas o Delphi define-se também pelo anonimato das respostas e pelo retorno controlado das respostas do grupo entre as rodadas, justamente para afastar a influência dos participantes mais experientes ou mais assertivos. Debate aberto com votação nominal, mesmo repetido, continuaria sendo painel de especialistas, e não Delphi.
 
 === mp6-23
-gab: C
+gab: E
 tema: mp-prospeccao
 ref: doutrina Prospecção e estudos de futuro
-armadilha: caso
-dif: 2
-enunciado: Situação hipotética: em prospecção tecnológica, uma agência verificou que os depósitos de patentes relativas a reconhecimento de emoções triplicaram em três anos, embora ainda haja poucos produtos no mercado. Assertiva: o dado serve de indicador antecedente do desenvolvimento da tecnologia, com a ressalva de que nem toda patente resulta em produto e de que a publicação dos pedidos ocorre com defasagem em relação ao depósito.
-comentario: Certo. Patentes e publicações científicas registram o esforço de pesquisa antes que os produtos apareçam e, por isso, ajudam a antecipar tecnologias. O dado tem limites: muitas patentes nunca são exploradas, os pedidos ficam um período em sigilo e parte das inovações, como muito do que se faz em software, não é patenteada.
+armadilha: fecho
+dif: 3
+enunciado: Situação hipotética: em prospecção tecnológica, uma agência verificou que os depósitos de patentes relativas a reconhecimento de emoções triplicaram em três anos, embora ainda haja poucos produtos no mercado. Assertiva: o dado serve de indicador antecedente do desenvolvimento da tecnologia, com a ressalva de que nem toda patente resulta em produto; em compensação, como os pedidos se tornam públicos no ato do depósito, a contagem reflete sem defasagem a atividade inventiva mais recente.
+comentario: Errado. Patentes registram o esforço de pesquisa antes que os produtos apareçam e, por isso, ajudam a antecipar tecnologias, com a ressalva de que muitas nunca são exploradas. A parte final, porém, está errada: os pedidos ficam um período em sigilo antes da publicação, de modo que as bases de patentes mostram a atividade inventiva com defasagem. Além disso, parte das inovações, como muito do que se faz em software, não é patenteada.
 
 === mp6-24
 gab: E
 tema: mp-prospeccao
 ref: doutrina Prospecção e estudos de futuro
-armadilha: conceito
+armadilha: comparacao
 dif: 3
-enunciado: O roadmap tecnológico, instrumento de prospecção tecnológica, distingue-se por descrever múltiplos futuros alternativos e igualmente plausíveis, sem ordená-los no tempo nem vinculá-los a objetivos, o que o torna adequado a ambientes de alta incerteza.
-comentario: Errado. A descrição corresponde à técnica de cenários. O roadmap tecnológico é mapa orientado no tempo: relaciona, em uma linha temporal, objetivos, produtos ou serviços, tecnologias necessárias e etapas para obtê-las. Seu traço próprio é justamente a dimensão temporal e a ligação entre tecnologia e objetivos.
+enunciado: O roadmap tecnológico, instrumento de prospecção tecnológica, relaciona, em linha do tempo, objetivos, produtos e as tecnologias necessárias para alcançá-los, e tem em comum com a técnica de cenários a finalidade de descrever futuros alternativos e igualmente plausíveis, sem eleger uma trajetória a ser perseguida.
+comentario: Errado. A primeira parte descreve bem o roadmap: mapa orientado no tempo que liga objetivos, produtos e tecnologias. Justamente por isso ele traça uma trajetória pretendida, com etapas e marcos, ao contrário do que diz a parte final. Descrever futuros alternativos e plausíveis, sem escolher um deles, é próprio da técnica de cenários.
 
 === mp6-25
 gab: C
@@ -229,13 +229,13 @@ enunciado: Situação hipotética: a unidade de monitoramento de uma autoridade 
 comentario: Certo. A varredura de horizonte é busca sistemática e ampla de sinais de mudança, e seu valor está em captar o que ainda não entrou no radar do próprio setor. Quando um tema chega às publicações das autoridades congêneres, já deixou de ser novidade. Diversificar as fontes é parte do método.
 
 === mp6-26
-gab: E
+gab: C
 tema: mp-prospeccao
 ref: doutrina Prospecção e estudos de futuro
-armadilha: conceito
+armadilha: caso
 dif: 3
-enunciado: Situação hipotética: uma agência identificou possíveis danos decorrentes de agentes autônomos de inteligência artificial que contratam serviços em nome do usuário, e sua área de riscos recusou-se a registrar o tema, por não haver série histórica que permita estimar a probabilidade de ocorrência. Assertiva: a recusa é tecnicamente correta, pois riscos emergentes são, por definição, aqueles cuja probabilidade e cujo impacto já podem ser estimados a partir de dados históricos.
-comentario: Errado. O que caracteriza o risco emergente é justamente o contrário: é risco novo ou em transformação, com pouca ou nenhuma série histórica e alta incerteza sobre probabilidade e impacto. Essa incerteza não é motivo para ignorá-lo; pede registro, avaliação qualitativa, cenários e monitoramento, até que haja dados para quantificar.
+enunciado: Situação hipotética: uma agência identificou possíveis danos decorrentes de agentes autônomos de inteligência artificial que contratam serviços em nome do usuário, e sua área de riscos recusou-se a registrar o tema, por não haver série histórica que permita estimar a probabilidade de ocorrência. Assertiva: a falta de série histórica é traço típico dos riscos emergentes e não justifica a recusa: o registro deve ser feito desde logo, com avaliação qualitativa, e independe de o dano já ter ocorrido alguma vez.
+comentario: Certo. Risco emergente é risco novo ou em transformação, com pouca ou nenhuma série histórica e alta incerteza sobre probabilidade e impacto. Risco é evento possível, e não evento ocorrido; esperar o primeiro dano para registrá-lo anularia a função preventiva da gestão de riscos. O indicado é registrar, avaliar de modo qualitativo, com cenários e consulta a especialistas, e monitorar até que haja dados para quantificar.
 
 === mp6-27
 gab: C
@@ -251,7 +251,7 @@ gab: C
 tema: mp-prospeccao
 ref: doutrina Prospecção e estudos de futuro
 armadilha: causalidade
-dif: 2
+dif: 3
 enunciado: Em estudos de futuro, a extrapolação de tendências é técnica aceitável para horizontes curtos e ambientes estáveis, mas, por projetar o passado recente, é incapaz de antecipar rupturas, razão pela qual não corrige, e antes reforça, a ancoragem das análises no presente.
 comentario: Certo. Extrapolar supõe que as forças que moldaram o passado continuarão a atuar do mesmo modo. Isso funciona enquanto nada de estrutural muda, o que é mais plausível em prazos curtos. Para horizontes longos, técnicas como cenários e cartas curingas servem justamente para tirar a análise do prolongamento automático do presente.
 
@@ -259,10 +259,10 @@ comentario: Certo. Extrapolar supõe que as forças que moldaram o passado conti
 gab: E
 tema: mp-prospeccao
 ref: doutrina Prospecção e estudos de futuro
-armadilha: extrapolacao
+armadilha: causalidade
 dif: 3
-enunciado: Situação hipotética: a unidade de monitoramento de tendências regulatórias de uma agência registrou que três autoridades estrangeiras proibiram certa prática de tratamento de dados, e um diretor propôs editar proibição idêntica de imediato, sem análise adicional. Assertiva: a proposta é coerente com a função do monitoramento de tendências regulatórias, que consiste em incorporar ao ordenamento nacional as soluções que se consolidam no exterior.
-comentario: Errado. O monitoramento de tendências serve para antecipar temas, alimentar a agenda regulatória e reunir experiências a considerar. Ele informa a análise, não a substitui: adotar uma solução estrangeira exige examinar se o problema existe no país, em que extensão, e se a medida funcionaria no contexto local.
+enunciado: Situação hipotética: a unidade de monitoramento de tendências regulatórias de uma agência registrou que três autoridades estrangeiras proibiram certa prática de tratamento de dados, e um diretor propôs editar proibição idêntica de imediato, sem análise adicional. Assertiva: a proposta do diretor desvirtua o monitoramento de tendências regulatórias, cujos registros têm finalidade apenas informativa e não devem servir de insumo à agenda regulatória nem à análise de alternativas da agência.
+comentario: Errado. Copiar a proibição sem análise é mesmo indevido, mas não porque o monitoramento seja apenas informativo. Ele serve precisamente para antecipar temas, alimentar a agenda regulatória e reunir experiências a considerar na análise de alternativas. O que ele não faz é substituir essa análise: adotar solução estrangeira exige verificar se o problema existe no país, em que extensão, e se a medida funcionaria no contexto local.
 
 === mp6-30
 gab: C
@@ -274,13 +274,13 @@ enunciado: Situação hipotética: concluído exercício com quatro cenários, a
 comentario: Certo. Como não se sabe qual cenário se realizará, valoriza-se a estratégia que funciona razoavelmente em todos, em vez da que seria ótima em um só. As apostas específicas de cada cenário ficam como contingência, acionadas conforme os sinais de que aquele futuro se aproxima. É assim que os estudos de futuro alimentam as decisões do presente.
 
 === mp6-31
-gab: E
+gab: C
 tema: mp-comunicacao
 ref: doutrina Visualização de dados e comunicação de evidências
 armadilha: comparacao
-dif: 2
-enunciado: Situação hipotética: relatório apresentou em gráfico de pizza a participação de doze setores econômicos no total de reclamações, vários deles com participações próximas (7%, 8% e 9%). Assertiva: a escolha favorece a leitura, pois a comparação entre fatias de tamanho próximo é mais precisa do que a comparação entre barras, já que o olho avalia ângulos e áreas com mais exatidão do que comprimentos.
-comentario: Errado. É o contrário: comprimentos alinhados em uma base comum são comparados com mais exatidão do que ângulos e áreas. Com doze fatias e valores próximos, o leitor não consegue ordenar os setores pela pizza. O gráfico de barras ordenadas mostra as mesmas participações com leitura mais precisa.
+dif: 3
+enunciado: Situação hipotética: relatório apresentou em gráfico de pizza a participação de doze setores econômicos no total de reclamações, vários deles com participações próximas (7%, 8% e 9%), e, em outro gráfico de pizza, a divisão das reclamações entre procedentes (75%) e improcedentes (25%). Assertiva: a dificuldade de leitura apontada pela literatura, a de comparar fatias de tamanho próximo, está presente no primeiro gráfico, mas não no segundo, em que há apenas duas partes de um todo, com proporções bem distintas.
+comentario: Certo. Ângulos e áreas são comparados com menos exatidão do que comprimentos alinhados, de modo que doze fatias de valores próximos não se deixam ordenar; ali, barras ordenadas seriam a melhor escolha. Com duas partes que somam o todo, uma de três quartos e outra de um quarto, a leitura é imediata. A crítica ao gráfico de pizza diz respeito ao número de categorias e à proximidade dos valores, e não a todo e qualquer uso dele.
 
 === mp6-32
 gab: C
@@ -355,13 +355,13 @@ enunciado: Situação hipotética: pesquisa por amostra, com margem de erro de 4
 comentario: Errado. Com margem de 4 pontos, a preferência por A pode estar entre 48% e 56%, e a por B, entre 44% e 52%: os intervalos se sobrepõem, e a pesquisa não permite dizer qual modelo é preferido pela maioria. A comunicação fiel informaria o empate dentro da margem de erro. Omitir a incerteza leva o leitor a superestimar a precisão do achado.
 
 === mp6-40
-gab: C
+gab: E
 tema: mp-comunicacao
 ref: doutrina Visualização de dados e comunicação de evidências
-armadilha: caso
+armadilha: absoluto
 dif: 2
-enunciado: Situação hipotética: nota técnica destinada à diretoria de uma agência dedicou as doze primeiras páginas à metodologia e apresentou a recomendação apenas no último parágrafo. Assertiva: na comunicação de resultados a quem decide, a ordem recomendada é a inversa, com a conclusão e a recomendação no início, sem que o deslocamento do detalhe metodológico para o corpo ou para anexos prejudique a transparência do trabalho.
-comentario: Certo. Quem decide precisa saber primeiro o que se concluiu, o que se recomenda e com que grau de segurança; daí o sumário executivo no início. A metodologia continua disponível, no corpo ou em anexo, para quem quiser verificar. Transparência depende de o método estar acessível, e não de vir antes da conclusão.
+enunciado: Situação hipotética: nota técnica destinada à diretoria de uma agência dedicou as doze primeiras páginas à metodologia e apresentou a recomendação apenas no último parágrafo. Assertiva: na comunicação de resultados a quem decide, a ordem recomendada é a inversa, com a conclusão e a recomendação no início; a transparência do trabalho, contudo, fica prejudicada sempre que o detalhe metodológico é deslocado para anexos, razão pela qual ele deve permanecer no corpo da nota.
+comentario: Errado. A primeira parte está certa: quem decide precisa saber primeiro o que se concluiu, o que se recomenda e com que grau de segurança; daí o sumário executivo no início. A metodologia pode ir para o corpo ou para anexo sem prejuízo da transparência, que depende de o método estar acessível a quem queira verificá-lo, e não de vir antes da conclusão nem de ocupar o corpo do texto.
 
 === mp6-41
 gab: C
@@ -412,17 +412,17 @@ comentario: Errado. As duas versões trazem exatamente a mesma informação; o q
 gab: E
 tema: mp-comunicacao
 ref: doutrina Visualização de dados e comunicação de evidências
-armadilha: causalidade
+armadilha: fecho
 dif: 3
-enunciado: Situação hipotética: duas unidades de um órgão apresentaram à direção mapas de calor de riscos; a primeira classifica como alto o impacto de eventos que afetem mais de mil titulares, e a segunda, mais de cem mil, sem que os mapas informem esses critérios. Assertiva: embora os critérios não constem dos mapas, riscos de mesma cor nas duas unidades têm o mesmo nível e podem ser priorizados em conjunto, pois a matriz de probabilidade e impacto é a mesma.
-comentario: Errado. A cor resume a posição do risco em escalas de probabilidade e de impacto, e essas escalas diferem entre as unidades: um risco vermelho da primeira pode ser menos grave que um amarelo da segunda. Sem a explicitação dos critérios, os mapas não são comparáveis nem permitem priorização conjunta. Explicar os critérios é parte da comunicação, e não detalhe acessório.
+enunciado: Situação hipotética: duas unidades de um órgão apresentaram à direção mapas de calor de riscos; a primeira classifica como alto o impacto de eventos que afetem mais de mil titulares, e a segunda, mais de cem mil, sem que os mapas informem esses critérios. Assertiva: do modo como foram apresentados, os mapas não permitem a priorização conjunta dos riscos, o que se resolveria com a inclusão dos critérios de cada unidade na legenda, caso em que riscos de mesma cor passariam a ter o mesmo nível nas duas unidades.
+comentario: Errado. O diagnóstico está certo: a cor resume a posição do risco em escalas que diferem entre as unidades, e um risco vermelho da primeira pode ser menos grave que um amarelo da segunda. Informar os critérios torna a diferença visível, mas não a elimina. Para que a mesma cor signifique o mesmo nível e os riscos possam ser priorizados em conjunto, é preciso que as unidades adotem a mesma escala.
 
 === mp6-47
 gab: E
 tema: mp-comunicacao
 ref: doutrina Visualização de dados e comunicação de evidências
 armadilha: extrapolacao
-dif: 3
+dif: 2
 enunciado: Situação hipotética: relatório de pesquisa baseado em questionário respondido por 300 empresas do setor financeiro de uma capital teve por título “O que pensam as empresas brasileiras sobre a LGPD” e registrou a composição da amostra em nota de rodapé do anexo metodológico. Assertiva: a comunicação dos resultados foi adequada, pois, uma vez registradas as limitações do estudo em alguma parte do relatório, título e sumário podem generalizar as conclusões.
 comentario: Errado. As limitações definem até onde as conclusões valem e precisam acompanhar a mensagem principal, que é o que a maioria dos leitores verá. Título e sumário que falam em empresas brasileiras prometem mais do que uma amostra de um setor e de uma cidade sustenta. Registrar a limitação onde poucos leem não corrige a generalização indevida.
 
@@ -439,10 +439,10 @@ comentario: Certo. O leitor compara primeiro as alturas e só depois, se o fizer
 gab: E
 tema: mp-comunicacao
 ref: doutrina Visualização de dados e comunicação de evidências
-armadilha: extrapolacao
+armadilha: interpretacao
 dif: 3
-enunciado: Situação hipotética: painel público de uma agência permite cruzar as reclamações por município, faixa etária e assunto; em município de 800 habitantes, o painel exibe uma única reclamação de pessoa com mais de 90 anos sobre dado de saúde. Assertiva: como o painel não exibe nome, CPF nem outro identificador direto, a divulgação não oferece risco de reidentificação do reclamante.
-comentario: Errado. A combinação de município pequeno, idade muito avançada e assunto pode apontar uma única pessoa, ainda que sem identificador direto, e revelar informação sensível sobre ela. Por isso, na divulgação de dados sobre pessoas, agregam-se categorias e suprimem-se células com poucos casos. Retirar nome e CPF não basta para afastar a reidentificação.
+enunciado: Situação hipotética: painel público de uma agência permite cruzar as reclamações por município, faixa etária e assunto; em município de 800 habitantes, o painel exibe uma única reclamação de pessoa com mais de 90 anos sobre dado de saúde. Assertiva: a combinação dos filtros pode levar à identificação do reclamante, mas, como o painel não exibe nome, CPF nem outro identificador direto, a informação divulgada não chega a constituir dado pessoal.
+comentario: Errado. A primeira parte está certa: município pequeno, idade muito avançada e assunto podem apontar uma única pessoa. Justamente por isso a informação é dado pessoal, conceito que abrange a pessoa natural identificável, e não só a identificada. Retirar nome e CPF não basta; na divulgação de dados sobre pessoas, agregam-se categorias e suprimem-se células com poucos casos.
 
 === mp6-50
 gab: C
