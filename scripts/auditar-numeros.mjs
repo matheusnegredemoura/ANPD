@@ -47,6 +47,8 @@ const COMENTARIOS_CONFERIDOS = {
   'lu-27': 'vacância escalonada da Lei 13.460, art. 25 (360, 540 e 720 dias)',
   'us3-12': 'vacância escalonada da Lei 13.460, art. 25 (360, 540 e 720 dias)',
   'cs-inc-04': '72 horas do GDPR, art. 33, para comparação',
+  'ec26-01': '42 horas da transição da EC 141/2026, art. 6º, I (texto da emenda, fora do corpo permanente da CF)',
+  'tce-rn-2026-029': '44 horas da redação anterior do art. 7º, XIII, e 42 horas da transição da EC 141/2026, art. 6º, I',
 };
 const UNIDADE = { dia: 'dia', dias: 'dia', mes: 'mes', meses: 'mes', ano: 'ano', anos: 'ano', hora: 'hora', horas: 'hora', '%': '%', 'por cento': '%' };
 const semAcento = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
