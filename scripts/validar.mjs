@@ -10,7 +10,7 @@ import { lacunas, lerCloze, lerGlossario, refsResumo, semMarcas } from './lib/cl
 import { numerosDe } from './lib/numeros.mjs';
 
 // Refs que não apontam para norma anexada (doutrina, jurisprudência, textos de apoio). Qualquer outro id fora de leis.mjs é erro de digitação.
-const REFS_SEM_TEXTO = new Set(['doutrina', 'stf', 'stj', 'tjue', 'texto', 'eciber', 'mrpr', 'lei13303']);
+const REFS_SEM_TEXTO = new Set(['doutrina', 'stf', 'stj', 'tjue', 'texto', 'eciber', 'lei13303']);
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 
