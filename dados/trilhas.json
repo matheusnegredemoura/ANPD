@@ -7390,6 +7390,10 @@
             "missão",
             "visão de futuro",
             "indicador"
+          ],
+          "excluir": [
+            "\\bESG\\b",
+            "Agenda 2030"
           ]
         },
         {
@@ -7749,13 +7753,13 @@
             "partes": [
               {
                 "t": "Por que medir",
-                "texto": "Sem medida, o gestor não sabe se a estratégia funciona, e o cidadão não tem como cobrar. Por isso a política de governança federal manda **monitorar o desempenho e avaliar** a concepção, a implementação e os resultados das políticas (Decreto 9.203/2017, art. 4º, III).",
+                "texto": "Sem medida, o gestor não sabe se a estratégia funciona, e o cidadão não tem como cobrar. Por isso a política de governança federal manda **monitorar o desempenho e avaliar** a concepção, a implementação e os resultados das políticas (Decreto 9.203/2017, art. 4º, III). A governança de cada órgão deve ter, no mínimo, três coisas (art. 6º, parágrafo único):",
                 "lista": [
                   "**formas de acompanhamento de resultados**",
                   "**soluções para melhoria do desempenho** das organizações",
                   "**instrumentos de promoção do processo decisório fundamentado em evidências**"
                 ],
-                "depois": "Esses três itens são o mínimo que a governança de cada órgão deve ter (art. 6º, parágrafo único). Na Constituição, o controle interno avalia os resultados quanto à **eficácia e eficiência** (art. 74, II), e o controle externo fiscaliza a **economicidade** (art. 70)."
+                "depois": "Na Constituição, o controle interno avalia os resultados quanto à **eficácia e eficiência** (art. 74, II), e a fiscalização do art. 70, externa e interna, alcança a **economicidade**."
               },
               {
                 "t": "Indicador, índice e meta",
@@ -7855,7 +7859,13 @@
               },
               {
                 "t": "BSC público × OKRs",
-                "texto": "O **Balanced Scorecard** (Kaplan e Norton) traduz a estratégia em objetivos, indicadores, metas e iniciativas, em quatro perspectivas ligadas por causa e efeito. Combina indicadores de **resultado**, que mostram o que já ocorreu, com indicadores de **tendência**, que antecipam o desempenho. No setor público, a **sociedade** vai para o topo do mapa, e o orçamento é meio, não fim.",
+                "texto": "O **Balanced Scorecard** (Kaplan e Norton) traduz a estratégia em objetivos, indicadores, metas e iniciativas, em **quatro perspectivas** ligadas por causa e efeito:",
+                "lista": [
+                  "**Financeira**: o resultado econômico; no setor público, orçamento e recursos",
+                  "**Clientes**: o que se entrega a quem usa o serviço",
+                  "**Processos internos**: em que o órgão precisa ser excelente para entregar",
+                  "**Aprendizado e crescimento**: pessoas, sistemas e cultura, a base das demais"
+                ],
                 "tabela": {
                   "cab": [
                     "",
@@ -7880,6 +7890,7 @@
                     ]
                   ]
                 },
+                "depois": "O BSC **não substitui** os indicadores financeiros: equilibra-os com os não financeiros. Combina indicadores de **resultado**, que mostram o que já ocorreu, com indicadores de **tendência**, que antecipam o desempenho. No setor público, a **sociedade** vai para o topo do mapa, e o orçamento é meio, não fim.",
                 "atencao": "Resultado-chave mede **resultado**, não tarefa: \"publicar o guia\" é tarefa; \"reduzir de 40 para 25 dias o prazo de resposta\" é resultado-chave. BSC e OKRs **não se excluem**: o OKR pode dar ritmo trimestral aos objetivos do mapa."
               },
               {
@@ -7934,7 +7945,8 @@
             "A banca diz que eficácia é a relação entre recursos e produtos; o certo é que isso é eficiência, e eficácia é o alcance das metas.",
             "A banca diz que cumprir todas as metas prova efetividade; o certo é que efetividade exige mudança na realidade do público-alvo.",
             "A banca chama de indicador de resultado o número de fiscalizações feitas; o certo é que isso é produto.",
-            "A banca diz que o resultado-chave do OKR é qualitativo e o objetivo é numérico; o certo é o inverso."
+            "A banca diz que o resultado-chave do OKR é qualitativo e o objetivo é numérico; o certo é o inverso.",
+            "A banca diz que o BSC foi criado para substituir os indicadores financeiros; o certo é que ele os mantém e os equilibra com indicadores não financeiros."
           ]
         },
         {
@@ -8000,60 +8012,38 @@
             },
             "partes": [
               {
-                "t": "Projeto × processo",
+                "t": "Processo × projeto × programa × portfólio",
                 "tabela": {
                   "cab": [
-                    "",
-                    "Projeto",
-                    "Processo (operação)"
+                    "Conceito",
+                    "O que é",
+                    "Exemplo"
                   ],
                   "linhas": [
                     [
-                      "Duração",
-                      "**temporário**: tem início e fim definidos",
-                      "contínuo"
+                      "**Processo** (operação)",
+                      "trabalho **contínuo e repetitivo**: o mesmo produto, sempre",
+                      "atender os pedidos que chegam pelo sistema de protocolo"
                     ],
-                    [
-                      "Entrega",
-                      "**única**: um produto, serviço ou resultado novo",
-                      "repetitiva: o mesmo produto, sempre"
-                    ],
-                    [
-                      "Exemplo",
-                      "implantar o sistema de protocolo eletrônico",
-                      "atender os pedidos que chegam pelo sistema"
-                    ]
-                  ]
-                },
-                "atencao": "**Temporário não quer dizer curto**: um projeto pode durar anos. Temporário é o esforço, não o produto, que em geral fica depois que o projeto acaba."
-              },
-              {
-                "t": "Projeto × programa × portfólio",
-                "tabela": {
-                  "cab": [
-                    "Nível",
-                    "O que reúne",
-                    "Para quê"
-                  ],
-                  "linhas": [
                     [
                       "**Projeto**",
-                      "atividades",
-                      "gerar uma entrega única"
+                      "esforço **temporário**, com início e fim definidos, para gerar uma entrega **única**",
+                      "implantar o sistema de protocolo eletrônico"
                     ],
                     [
                       "**Programa**",
-                      "projetos **relacionados entre si**, gerenciados de forma coordenada",
-                      "obter benefícios que os projetos, separados, não dariam"
+                      "projetos **relacionados entre si**, gerenciados de forma coordenada para obter benefícios que, separados, não dariam",
+                      "os projetos que, juntos, levam o atendimento do órgão para o meio digital"
                     ],
                     [
                       "**Portfólio**",
-                      "projetos, programas e operações, **relacionados ou não**",
-                      "alcançar os objetivos estratégicos e priorizar o uso dos recursos"
+                      "projetos, programas e operações, **relacionados ou não**, reunidos para alcançar os objetivos estratégicos e priorizar recursos",
+                      "tudo o que o órgão decidiu executar no ano"
                     ]
                   ]
                 },
-                "mnemo": "No programa os projetos **dependem uns dos outros**; no portfólio basta servirem à mesma estratégia."
+                "mnemo": "No programa os projetos **dependem uns dos outros**; no portfólio basta servirem à mesma estratégia.",
+                "atencao": "**Temporário não quer dizer curto**: um projeto pode durar anos. Temporário é o esforço, não o produto, que em geral fica depois que o projeto acaba."
               },
               {
                 "t": "Elaboração e análise: da ideia à autorização",
@@ -8063,7 +8053,7 @@
                   "Montar o **business case** (caso de negócio): a justificativa, com custos, benefícios e alternativas.",
                   "Emitir o **termo de abertura**, que **autoriza formalmente** o projeto e dá ao gerente autoridade para usar os recursos."
                 ],
-                "atencao": "Quem emite o termo de abertura é o **patrocinador** (ou quem inicia o projeto), não o gerente: o gerente recebe a autoridade, não a concede a si mesmo."
+                "atencao": "Quem emite o termo de abertura é o **patrocinador** (ou quem inicia o projeto), não o gerente. E o termo traz informações de **alto nível**: o escopo detalhado e a EAP vêm depois, no planejamento."
               },
               {
                 "t": "Avaliação econômica: VPL, TIR, payback e custo-benefício",
@@ -8101,7 +8091,7 @@
               },
               {
                 "t": "Ciclo de vida e grupos de processos",
-                "texto": "O **ciclo de vida** é a série de fases por que o projeto passa. No modelo genérico do Guia PMBOK são quatro: **início**, **organização e preparação**, **execução do trabalho** e **encerramento**.",
+                "texto": "O **ciclo de vida** é a série de fases por que o projeto passa. No modelo genérico do Guia PMBOK são quatro: início, organização e preparação, execução do trabalho e encerramento. Já os **grupos de processos** do gerenciamento são cinco:",
                 "tabela": {
                   "cab": [
                     "Grupo de processos",
@@ -8171,14 +8161,37 @@
                     ]
                   ]
                 },
-                "lista": [
-                  "**Scrum, pilares**: transparência, inspeção e adaptação",
-                  "**Papéis**: Product Owner (ordena o backlog), Scrum Master (cuida do método) e Desenvolvedores",
-                  "**Eventos**: Sprint (**um mês ou menos**), planejamento, reunião diária (**15 minutos**), revisão e retrospectiva",
-                  "**Artefatos**: backlog do produto, backlog da Sprint e incremento"
-                ],
-                "depois": "A abordagem **híbrida** combina as duas no mesmo projeto.",
-                "atencao": "O Scrum Master **não é chefe** da equipe, que se autogerencia. A revisão da Sprint inspeciona o **produto**; a retrospectiva, a **forma de trabalhar**."
+                "depois": "A abordagem **híbrida** combina as duas no mesmo projeto: por exemplo, planejamento preditivo para os marcos e iterações ágeis para o desenvolvimento.",
+                "porque": "Quando não se sabe ao certo o que o usuário precisa, entregar aos poucos permite corrigir o rumo antes de gastar tudo."
+              },
+              {
+                "t": "Scrum: pilares, papéis, eventos e artefatos",
+                "texto": "O **Scrum** é o arcabouço ágil mais cobrado. O trabalho corre em ciclos de duração fixa, as **Sprints**, e cada uma termina com um incremento utilizável do produto.",
+                "tabela": {
+                  "cab": [
+                    "Elemento",
+                    "Quais são"
+                  ],
+                  "linhas": [
+                    [
+                      "**Pilares**",
+                      "transparência, inspeção e adaptação"
+                    ],
+                    [
+                      "**Papéis**",
+                      "**Product Owner** (ordena o backlog do produto e responde pelo valor), **Scrum Master** (cuida do método e remove impedimentos) e Desenvolvedores"
+                    ],
+                    [
+                      "**Eventos**",
+                      "Sprint (**um mês ou menos**), planejamento da Sprint, reunião diária (**15 minutos**), revisão e retrospectiva"
+                    ],
+                    [
+                      "**Artefatos**",
+                      "backlog do produto, backlog da Sprint e incremento"
+                    ]
+                  ]
+                },
+                "atencao": "O Scrum Master **não é chefe** da equipe, que se autogerencia. A Sprint **não é esticada** para terminar o que faltou: o item volta ao backlog do produto. A revisão inspeciona o **produto**; a retrospectiva, a **forma de trabalhar**."
               }
             ]
           },
@@ -8190,8 +8203,9 @@
             "TIR é a taxa que zera o VPL; aceita-se o projeto com VPL positivo."
           ],
           "armadilhas": [
+            "A banca diz que a gestão de projetos envolve atividades continuadas, como o atendimento ao público; o certo é que isso é processo, e o projeto é temporário e único.",
             "A banca diz que os projetos de um portfólio precisam ser relacionados entre si; o certo é que isso vale para o programa.",
-            "A banca diz que o gerente do projeto emite o termo de abertura; o certo é o patrocinador.",
+            "A banca diz que o termo de abertura detalha o escopo completo ou que é emitido pelo gerente; o certo é que ele autoriza o projeto, em alto nível, e vem do patrocinador.",
             "A banca diz que os grupos de processos são as fases do projeto; o certo é que eles se repetem em cada fase.",
             "A banca diz que o caminho crítico é o mais curto ou o de maior folga; o certo é o mais longo, com folga zero.",
             "A banca diz que a EAP mostra a sequência das atividades; o certo é que ela decompõe entregas, e a sequência está no cronograma."
@@ -8302,12 +8316,14 @@
               },
               {
                 "t": "Excelência na gestão e valor público",
-                "texto": "**Valor público**, no Decreto 9.203/2017 (art. 2º, II), são os produtos e resultados gerados, preservados ou entregues pela organização que representem **respostas efetivas e úteis** às necessidades de interesse público e **modifiquem aspectos** da sociedade ou de grupos destinatários. **Excelência** é a gestão que entrega esse valor de modo consistente.",
+                "texto": "**Valor público**, no Decreto 9.203/2017 (art. 2º, II), são os produtos e resultados gerados, preservados ou entregues pela organização que representem **respostas efetivas e úteis** às necessidades de interesse público e **modifiquem aspectos** da sociedade ou de grupos destinatários. **Excelência** é a gestão que entrega esse valor de modo consistente. Os modelos de excelência repetem três ideias:",
                 "lista": [
                   "foco no **cidadão** e nos **resultados**, não nas rotinas internas",
                   "decisão baseada em **fatos e dados** e visão do órgão como sistema",
                   "**melhoria contínua**, aprendizado e inovação"
-                ]
+                ],
+                "depois": "No Brasil, a referência foi o **Modelo de Excelência em Gestão Pública (MEGP)**, do programa GesPública: une fundamentos de excelência gerencial aos princípios constitucionais da administração.",
+                "atencao": "O órgão deve ser excelente **sem deixar de ser público**: busca valor para a sociedade, não lucro, e não pode escolher atender só os destinatários mais vantajosos."
               },
               {
                 "t": "Gestão por processos (BPM)",
@@ -8332,15 +8348,8 @@
                     ]
                   ]
                 },
-                "passos": [
-                  "**Planejamento**: alinhar os processos à estratégia.",
-                  "**Análise**: entender o processo atual (**AS-IS**).",
-                  "**Desenho**: projetar o processo futuro (**TO-BE**).",
-                  "**Implementação** do novo desenho.",
-                  "**Monitoramento e controle** do desempenho.",
-                  "**Refinamento**: ajustar e melhorar."
-                ],
-                "atencao": "**BPM** é a disciplina; **BPMN** é a notação para desenhar; **BPMS** é o software que executa e monitora. A banca troca as três siglas."
+                "depois": "O ciclo de vida do BPM tem seis fases: planejamento; análise do processo atual (**AS-IS**); desenho do processo futuro (**TO-BE**); implementação; monitoramento e controle; e refinamento.",
+                "atencao": "**BPM** é a disciplina; **BPMN** é a notação para desenhar; **BPMS** é o software que executa e monitora. A banca troca as três siglas. E BPM **não se confunde** com automação, mas pode usá-la."
               },
               {
                 "t": "BPMN: como ler o diagrama",
@@ -8364,7 +8373,7 @@
                     [
                       "**Gateway**",
                       "losango",
-                      "ponto em que o fluxo se divide ou se junta"
+                      "ponto em que o fluxo se divide ou se junta: **exclusivo** (X), segue **um só** caminho; **paralelo** (+), segue **todos** ao mesmo tempo; **inclusivo** (O), segue **um ou mais**"
                     ],
                     [
                       "**Piscina** (pool)",
@@ -8378,11 +8387,6 @@
                     ]
                   ]
                 },
-                "lista": [
-                  "Gateway **exclusivo** (X): segue **um só** caminho",
-                  "Gateway **paralelo** (+): segue **todos** os caminhos ao mesmo tempo",
-                  "Gateway **inclusivo** (O): segue **um ou mais** caminhos"
-                ],
                 "atencao": "O **fluxo de sequência** (linha contínua) liga elementos **dentro** da mesma piscina; entre piscinas diferentes usa-se o **fluxo de mensagem** (linha tracejada)."
               },
               {
@@ -8446,7 +8450,8 @@
             "A banca diz que BPM é uma tecnologia ou um software; o certo é que é disciplina gerencial, e o software é o BPMS.",
             "A banca diz que o gateway paralelo escolhe um entre vários caminhos; o certo é que esse é o exclusivo, e o paralelo ativa todos.",
             "A banca diz que o Lean busca a produção empurrada, por previsão; o certo é a produção puxada pela demanda.",
-            "A banca diz que o RPA exige reescrever os sistemas legados ou que aprende sozinho; o certo é que atua pela interface e segue regras."
+            "A banca diz que o RPA exige reescrever os sistemas legados ou que aprende sozinho; o certo é que atua pela interface e segue regras.",
+            "A banca diz que a gestão de processos não envolve automação; o certo é que a automação é um dos meios do BPM, sem se confundir com ele."
           ]
         },
         {
@@ -8607,7 +8612,7 @@
               {
                 "t": "A fase preparatória: planejar antes de comprar (art. 18)",
                 "passos": [
-                  "**Plano de contratações anual** (art. 12, VII): alinha as contratações ao planejamento estratégico e subsidia as leis orçamentárias.",
+                  "**Plano de contratações anual** (art. 12, VII), quando o órgão o elabora: alinha as contratações ao planejamento estratégico e subsidia as leis orçamentárias.",
                   "**Estudo técnico preliminar (ETP)**: primeira etapa do planejamento; evidencia o **problema** e a **melhor solução**.",
                   "**Termo de referência** (bens e serviços) ou projeto básico: define o objeto.",
                   "**Orçamento estimado** e **análise de riscos**.",
@@ -9109,7 +9114,7 @@
                 "porque": "Quem gasta não deve ser o único a conferir o gasto: somar olhares de dentro, de outro Poder e da sociedade reduz a chance de o desvio passar."
               },
               {
-                "t": "O que o controle externo fiscaliza (art. 70)",
+                "t": "O que se fiscaliza e quem presta contas (art. 70)",
                 "tabela": {
                   "cab": [
                     "Pergunta",
@@ -9130,6 +9135,7 @@
                     ]
                   ]
                 },
+                "depois": "Quem fiscaliza: o **Congresso Nacional**, mediante controle externo, e o **sistema de controle interno** de cada Poder.",
                 "atencao": "O dever de prestar contas segue o **dinheiro público**, não a natureza de quem o recebe: a entidade privada que recebe recursos da União também presta contas."
               },
               {
@@ -9166,7 +9172,7 @@
                     ]
                   ]
                 },
-                "mnemo": "Presidente: o TCU **aprecia** e o Congresso julga. Gestores: o TCU **julga**. Ato: o TCU susta. Contrato: o Congresso susta.",
+                "mnemo": "Contas do Presidente: o TCU **aprecia** e o Congresso julga; contas dos gestores: o TCU **julga**. Ato ilegal: o TCU susta; contrato ilegal: o Congresso susta.",
                 "atencao": "O controle externo é **do Congresso**; o TCU o **auxilia**, mas não é subordinado a ele nem integra o Poder Judiciário."
               },
               {
@@ -9215,7 +9221,7 @@
               },
               {
                 "t": "Accountability: vertical × horizontal × societal",
-                "texto": "**Accountability** reúne dois deveres do agente público: **informar e justificar** o que fez e **responder** por isso, com possibilidade de sanção. A classificação mais cobrada vem de Guillermo O'Donnell.",
+                "texto": "**Accountability** reúne dois deveres do agente público: **informar e justificar** o que fez e **responder** por isso, com possibilidade de sanção. A distinção entre vertical e horizontal vem de Guillermo O'Donnell; a societal foi acrescentada depois, por Smulovitz e Peruzzotti.",
                 "tabela": {
                   "cab": [
                     "Tipo",
@@ -9244,13 +9250,13 @@
               },
               {
                 "t": "Responsabilização e prestação de contas no Decreto 9.203/2017",
-                "texto": "**Prestação de contas e responsabilidade** é um dos seis princípios da governança pública (art. 3º, V). O **controle** é um dos três mecanismos de governança, ao lado da liderança e da estratégia (art. 5º).",
+                "texto": "**Prestação de contas e responsabilidade** é um dos seis princípios da governança pública (art. 3º, V). O **controle** é um dos três mecanismos de governança, ao lado da liderança e da estratégia (art. 5º). Três regras do decreto dão corpo à responsabilização:",
                 "lista": [
                   "controles internos que privilegiem a **prevenção antes de processos sancionadores** (art. 4º, VI)",
                   "definição formal de **funções, competências e responsabilidades** (art. 4º, X)",
                   "**programa de integridade** para prevenir, detectar, punir e remediar fraudes e corrupção (art. 19)"
                 ],
-                "depois": "Os quatro eixos do programa: apoio da **alta administração**; **unidade responsável**; **gestão dos riscos** de integridade; **monitoramento contínuo**."
+                "depois": "Os quatro eixos do programa de integridade: apoio da **alta administração**; **unidade responsável**; **gestão dos riscos** de integridade; **monitoramento contínuo**."
               }
             ]
           },
@@ -9264,7 +9270,7 @@
             "A banca diz que o TCU julga as contas do Presidente da República; o certo é que ele as aprecia mediante parecer prévio, e o Congresso julga.",
             "A banca diz que o controle externo é exercido pelo TCU; o certo é pelo Congresso Nacional, com o auxílio do TCU.",
             "A banca diz que o TCU susta diretamente o contrato ilegal; o certo é que a sustação é do Congresso, e o Tribunal só decide após noventa dias sem providências.",
-            "A banca chama o controle do TCU de accountability vertical; o certo é horizontal, e vertical é a cobrança feita pelos cidadãos."
+            "A banca define accountability horizontal como o controle da sociedade por eleições e protestos; o certo é que isso é a vertical, e a horizontal é a de órgãos do Estado, como o TCU, sobre outros."
           ]
         },
         {
@@ -9285,7 +9291,7 @@
             "lei14133:32"
           ],
           "licao": {
-            "ideia": "**Inovação** é a novidade **implementada** que gera **valor**; no setor público, valor público. Ela pede método (como o **design thinking**), espaço para experimentar (os **laboratórios de inovação**) e regras que aceitem o risco de testar (o **CPSI** e o **sandbox regulatório** da LC 182/2021).",
+            "ideia": "**Inovação** é a novidade **implementada** que gera valor; no setor público, valor público. Ela pede método (como o **design thinking**), espaço para experimentar (os **laboratórios de inovação**) e regras que aceitem o risco de testar (o CPSI e o **sandbox regulatório** da LC 182/2021).",
             "mapa": {
               "centro": "Inovação na gestão pública",
               "ramos": [
@@ -9801,12 +9807,13 @@
             "lgpd:47",
             "lai:4",
             "lai:6",
+            "lai:22",
             "lai:25",
             "lai:31",
             "lai:32"
           ],
           "licao": {
-            "ideia": "A **IA generativa** produz conteúdo **provável**, não necessariamente **verdadeiro**. No serviço público ela **apoia** o trabalho, mas não substitui o agente: há sempre **supervisão humana**, **verificação** do que foi gerado e proteção dos **dados pessoais** (LGPD) e das **informações sigilosas** (LAI).",
+            "ideia": "A **IA generativa** produz conteúdo provável, não necessariamente verdadeiro. No serviço público ela apoia o trabalho, mas não substitui o agente: há sempre **supervisão humana**, **verificação** do que foi gerado e proteção dos **dados pessoais** (LGPD) e das **informações sigilosas** (LAI).",
             "mapa": {
               "centro": "IA no setor público",
               "ramos": [
@@ -10030,6 +10037,7 @@
                     ]
                   ]
                 },
+                "depois": "Além da informação classificada, continuam protegidas as **demais hipóteses legais de sigilo**, o segredo de justiça e o segredo industrial (art. 22).",
                 "atencao": "**Divulgar ou permitir acesso indevido** a informação sigilosa ou pessoal é conduta ilícita do agente público (art. 32, IV), punida no mínimo com **suspensão** no regime da Lei 8.112/1990 (art. 32, § 1º, II). Colar esse conteúdo em ferramenta externa não autorizada é expô-lo a terceiro."
               }
             ]
