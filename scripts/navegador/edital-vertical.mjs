@@ -83,8 +83,8 @@ await passo('filtros e busca', async () => {
   const bs = await p.$$eval('#vista-mais .ed-item', (xs) => xs.map((x) => x.dataset.k));
   conferir('busca acha o item', bs.join(',') === 'LP 5.7', bs.join(','));
   await p.fill('#busca-edital', '');
-  const topo = await texto(p, '#vista-mais .ed-lacunas summary');
-  conferir('no topo, só as normas fora da Lei seca (nenhuma lacuna nem item com pouco material)', /Normas fora da Lei seca/.test(topo) && !/sem material|menos de 5/.test(topo), topo);
+  const topo = (await p.locator('#vista-mais .ed-lacunas summary').count()) ? await texto(p, '#vista-mais .ed-lacunas summary') : '';
+  conferir('no topo, nenhuma lacuna nem item com pouco material (o cartão some quando toda norma está na Lei seca)', !/sem material|menos de 5/.test(topo), topo);
 });
 
 await passo('marca manual de estudado conta como iniciado e fica no perfil', async () => {
