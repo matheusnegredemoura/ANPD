@@ -1,0 +1,388 @@
+bloco: dados-bi
+// Decreto nº 13.201/2026 (Política de Governança de Dados do Poder Executivo federal: modelo interno de governança,
+// Programa de Governança de Dados, interoperabilidade e compartilhamento, registros de referência e dados em ambiente
+// externo), a partir do texto do Planalto obtido em 22/12/2026 (fontes/dec13201.txt). Parte dos itens errados afirma
+// regra do Decreto nº 10.046/2019, revogado, como se valesse (fontes/dec10046.txt). Itens escritos para o banco.
+
+
+=== d132-01
+gab: C
+tema: gp-dados
+ref: dec13201 1, § 2º
+trecho: observarão o disposto no Capítulo IV quanto à execução do serviço público ou da política pública
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma empresa pública federal operacionaliza o pagamento de um benefício social e também explora atividade econômica em regime de concorrência. Assertiva: nos termos do Decreto nº 13.201/2026, as regras de interoperabilidade e compartilhamento de dados alcançam a empresa no que se refere à execução dessa política pública, preservada a proteção legal do sigilo industrial e de mercado.
+comentario: Certo: art. 1º, § 2º. As estatais federais que prestam serviço público ou operacionalizam políticas públicas seguem o Capítulo IV (interoperabilidade e compartilhamento) quanto a essa execução. O restante do decreto se dirige à administração direta, autárquica e fundacional (§ 1º).
+
+=== d132-02
+gab: E
+tema: gp-dados
+ref: dec13201 1, § 2º
+trecho: observarão o disposto no Capítulo IV quanto à execução do serviço público ou da política pública
+trecho: aplica-se aos órgãos e às entidades da administração pública federal direta, autárquica e fundacional
+armadilha: extrapolacao
+dif: 3
+enunciado: Por prestar serviço público, uma sociedade de economia mista federal fica sujeita à íntegra do Decreto nº 13.201/2026, o que inclui o dever de implantar o modelo interno de governança de dados e de designar executivo de dados.
+comentario: Errado. O decreto se aplica à administração direta, autárquica e fundacional (art. 1º, § 1º). Das estatais que prestam serviço público ou operacionalizam políticas públicas exige-se apenas a observância do Capítulo IV, sobre interoperabilidade e compartilhamento, quanto a essa execução (§ 2º). O modelo interno e o executivo de dados são deveres dos órgãos e entidades do § 1º (arts. 9º e 10).
+
+=== d132-03
+gab: C
+tema: gp-dados
+ref: dec13201 2, VII
+trecho: das pessoas jurídicas de direito privado que possuam capital integralmente constituído pelo Poder Público federal
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um ministério hospeda suas bases de dados no centro de dados de uma empresa pública cujo capital pertence integralmente à União. Assertiva: para o Decreto nº 13.201/2026, essa infraestrutura não constitui ambiente externo.
+comentario: Certo: art. 2º, VII. Ambiente externo é a infraestrutura situada fora dos limites organizacionais da administração direta, autárquica e fundacional e também das pessoas jurídicas de direito privado de capital integralmente público federal. A restrição do art. 44 à hospedagem em ambiente externo, portanto, não alcança esse caso.
+
+=== d132-04
+gab: E
+tema: gp-dados
+ref: dec13201 2, VIII
+trecho: situada fora do território brasileiro ou submetida a jurisdição diversa da brasileira
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: uma autarquia federal contratou serviço de nuvem cujos servidores ficam em território nacional, mas que se submete à jurisdição de outro país. Assertiva: para o Decreto nº 13.201/2026, essa infraestrutura não é ambiente internacional, porque o conceito adota apenas o critério territorial.
+comentario: Errado. O conceito tem dois critérios alternativos: infraestrutura fora do território brasileiro ou submetida a jurisdição diversa da brasileira (art. 2º, VIII). O servidor no Brasil, sob jurisdição estrangeira, é ambiente internacional.
+
+=== d132-05
+gab: E
+tema: gp-dados
+ref: dec13201 2, VI
+trecho: cedente de dados - órgão ou entidade ao qual compete a decisão sobre o pedido
+armadilha: revogado
+dif: 3
+enunciado: No Decreto nº 13.201/2026, a decisão sobre o pedido de compartilhamento cabe ao custodiante de dados, entendido como o órgão que zela pelo armazenamento, pela operação e pela preservação dos dados, ainda que eles pertençam a outro órgão.
+comentario: Errado. Custodiante e gestor de dados eram figuras do Decreto nº 10.046/2019, revogado (art. 54, II). O decreto atual trabalha com o cedente, órgão ou entidade a quem compete decidir o pedido de compartilhamento dos dados sob sua gestão (art. 2º, VI), e com o recebedor, que acessa ou utiliza os dados depois da decisão favorável (V).
+
+=== d132-06
+gab: C
+tema: gp-dados
+ref: dec13201 4, VII
+trecho: promover a estruturação e a qualificação de dados para o uso responsável por sistemas de inteligência artificial
+trecho: de interferências que afetem a soberania nacional
+armadilha: conceito
+dif: 2
+enunciado: Entre os objetivos da Política de Governança de Dados do Poder Executivo federal estão a preparação dos dados para que sistemas de inteligência artificial os utilizem de modo responsável e a proteção dos dados governamentais contra interferências que atinjam a soberania nacional.
+comentario: Certo: art. 4º, VI e VII. Os princípios seguem a mesma linha: os dados são ativos estratégicos, inclusive de soberania nacional, e a governança de dados é a base estruturante para a adoção e o uso responsável da inteligência artificial (art. 5º, I e II).
+
+=== d132-07
+gab: E
+tema: gp-dados
+ref: dec13201 8
+trecho: órgão colegiado de caráter deliberativo, com funcionamento independente e plural
+armadilha: conceito
+dif: 2
+enunciado: O Comitê Central de Governança de Dados de que trata o Decreto nº 13.201/2026, a ser instituído por ato da Ministra de Estado da Gestão e da Inovação em Serviços Públicos, é órgão colegiado de caráter consultivo, ao qual cabe opinar sobre as normas de interoperabilidade editadas pela Secretaria de Governo Digital.
+comentario: Errado. O Comitê é deliberativo (art. 8º, caput), e é ele que estabelece normas, padrões e procedimentos de governança, interoperabilidade e compartilhamento de dados e institui os registros de referência (§ 1º, I e II). A Secretaria de Governo Digital propõe ao Comitê a edição desses atos (art. 7º, VII).
+
+=== d132-08
+gab: E
+tema: gp-dados
+ref: dec13201 8, § 2º
+trecho: três representantes de organizações da sociedade civil
+armadilha: revogado
+dif: 3
+enunciado: Segundo o Decreto nº 13.201/2026, o Comitê Central de Governança de Dados conta com doze representantes de órgãos ou entidades da administração pública federal e com dois representantes de organizações da sociedade com atuação comprovada em proteção de dados pessoais.
+comentario: Errado. São doze representantes da administração pública federal e três de organizações da sociedade civil (art. 8º, § 2º). Dois representantes da sociedade era a regra do art. 22, IX, do Decreto nº 10.046/2019, revogado. Dos representantes da sociedade civil exige-se agora conhecimento comprovado em governança e gestão de dados, inclusive de tratamento de dados pessoais (§ 6º).
+
+=== d132-09
+gab: C
+tema: gp-dados
+ref: dec13201 8, § 5º
+trecho: ocorrerá por meio de processo seletivo público realizado pelo Comitê Central de Governança de Dados
+armadilha: sujeito
+dif: 2
+enunciado: Os representantes da sociedade civil no Comitê Central de Governança de Dados são escolhidos em processo seletivo público conduzido pelo próprio Comitê e devem comprovar conhecimento em governança e gestão de dados, incluído o tratamento de dados pessoais.
+comentario: Certo: art. 8º, §§ 5º e 6º. A composição e o funcionamento do Comitê são definidos no ato da Ministra de Estado da Gestão e da Inovação em Serviços Públicos que o instituir (§ 4º), e a presidência cabe a representante desse ministério (§ 10).
+
+=== d132-10
+gab: C
+tema: gp-dados
+ref: dec13201 8, § 8º
+trecho: terão direito a voto exclusivamente nas deliberações relativas à gestão e ao tratamento de dados pessoais
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: o representante do Comitê Gestor da Internet no Brasil, convidado a participar do Comitê Central de Governança de Dados, compareceu a uma reunião em que se votaram uma norma sobre catalogação de metadados e outra sobre o tratamento de dados pessoais em registros de referência. Assertiva: ele só poderia votar na segunda deliberação.
+comentario: Certo: art. 8º, §§ 7º e 8º. São convidados um titular e um suplente do Conselho Nacional de Justiça, do Senado Federal, da Câmara dos Deputados e do Comitê Gestor da Internet no Brasil, e o voto deles se limita às deliberações sobre gestão e tratamento de dados pessoais.
+
+=== d132-11
+gab: E
+tema: gp-dados
+ref: dec13201 10
+trecho: I - instância estratégica;
+armadilha: rol
+dif: 2
+enunciado: O modelo interno de governança de dados exigido pelo Decreto nº 13.201/2026 tem como componentes mínimos a instância estratégica, o executivo de dados, os curadores corporativos e o encarregado pelo tratamento de dados pessoais.
+comentario: Errado. Os quatro componentes mínimos são a instância estratégica, o executivo de dados, os curadores corporativos e os curadores de dados (art. 10). O encarregado não é componente do modelo: atua de forma coordenada com eles (art. 21), integra a instância estratégica sem direito a voto (art. 12, parágrafo único) e não pode acumular as atribuições de executivo de dados ou de curador (art. 20).
+
+=== d132-12
+gab: E
+tema: gp-dados
+ref: dec13201 11, parágrafo único
+trecho: será a ele atribuída, preferencialmente, a função de instância estratégica
+armadilha: absoluto
+dif: 3
+enunciado: Situação hipotética: uma fundação pública federal que já possui Comitê de Governança Digital criou, em sua Política Interna de Governança de Dados, outro comitê de nível estratégico para servir de instância estratégica. Assertiva: a solução contraria o Decreto nº 13.201/2026, que atribui necessariamente essa função ao Comitê de Governança Digital onde ele existir.
+comentario: Errado. A atribuição ao Comitê de Governança Digital é preferencial, não obrigatória (art. 11, parágrafo único). A instância estratégica é um comitê de nível estratégico instituído no âmbito da Política Interna de Governança de Dados (caput).
+
+=== d132-13
+gab: C
+tema: gp-dados
+ref: dec13201 12, parágrafo único
+trecho: não terá direito a voto nas deliberações da instância estratégica
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: na reunião da instância estratégica de um ministério que deliberou sobre a política interna de anonimização, o encarregado pelo tratamento de dados pessoais apresentou parecer técnico, mas seu voto não foi colhido. Assertiva: o procedimento está de acordo com o Decreto nº 13.201/2026.
+comentario: Certo: art. 12, V e parágrafo único. O encarregado compõe a instância estratégica, orienta e presta apoio técnico nas deliberações ligadas ao tratamento de dados pessoais, mas não vota. A coordenação da instância cabe ao representante da Secretaria-Executiva ou da unidade decisória estratégica equivalente (inciso I).
+
+=== d132-14
+gab: C
+tema: gp-dados
+ref: dec13201 15, IV
+trecho: submetê-la à aprovação da instância estratégica
+armadilha: sujeito
+dif: 3
+enunciado: Situação hipotética: em uma agência reguladora, o executivo de dados coordenou a elaboração da Estratégia de Dados e a levou à instância estratégica, que a aprovou junto com o Plano de Implementação do Programa de Governança de Dados. Assertiva: a divisão de papéis observou o Decreto nº 13.201/2026.
+comentario: Certo. O executivo de dados coordena a elaboração da Estratégia de Dados e a submete à instância estratégica (art. 15, IV), a quem compete aprová-la, assim como o Plano de Implementação (art. 13, VI). Depois, o executivo acompanha a implementação e envia relatórios periódicos à instância (art. 15, V).
+
+=== d132-15
+gab: E
+tema: gp-dados
+ref: dec13201 14, § 1º
+trecho: não estar vinculado à unidade de administração dos recursos de tecnologia da informação e comunicação
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: o presidente de uma autarquia federal designou como executivo de dados um servidor de carreira que ocupa Função Comissionada Executiva de nível 10 na coordenação-geral de tecnologia da informação da entidade. Assertiva: a designação atende ao Decreto nº 13.201/2026, pois, para entidades, basta função de nível 10 ou superior.
+comentario: Errado. O nível 10 de fato basta para entidades (para órgãos, exige-se nível 13 ou superior), e a designação pela autoridade máxima está correta. O detalhe que invalida a escolha é o vínculo com a área de tecnologia da informação: o executivo de dados não pode estar vinculado à unidade de administração dos recursos de tecnologia da informação e comunicação (art. 14, § 1º, V).
+
+=== d132-16
+gab: C
+tema: gp-dados
+ref: dec13201 14, § 1º
+trecho: de nível 13 ou superior, ou equivalente, para órgãos
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: o ministro de Estado designou como executiva de dados do ministério uma empregada pública de carreira, ocupante de Cargo Comissionado Executivo de nível 13 em unidade sem vínculo com a área de tecnologia da informação e com acesso à alta administração. Assertiva: a designação cumpre os requisitos do Decreto nº 13.201/2026.
+comentario: Certo: art. 14, § 1º. A escolha recai sobre servidor, empregado público ou militar de carreira, com cargo ou função de nível 13 ou superior nos órgãos (10 nas entidades), designado pela autoridade máxima, com acesso à alta administração e às unidades organizacionais e sem vínculo com a unidade de tecnologia da informação e comunicação.
+
+=== d132-17
+gab: E
+tema: gp-dados
+ref: dec13201 20
+trecho: não poderá exercer cumulativamente as atribuições do executivo de dados, dos curadores corporativos e dos curadores de dados
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: uma autarquia de pequeno porte, com quadro reduzido, atribuiu ao seu encarregado pelo tratamento de dados pessoais também a função de executivo de dados, em ato fundamentado. Assertiva: o Decreto nº 13.201/2026 admite a acumulação nessa hipótese, desde que a justificativa conste da Política Interna de Governança de Dados.
+comentario: Errado. A vedação do art. 20 não traz exceção: o encarregado não pode acumular as atribuições de executivo de dados, de curador corporativo ou de curador de dados. O que o art. 22 permite, de forma fundamentada, é ampliar o modelo interno com novas atribuições a componentes existentes ou com novos componentes, sempre observado o decreto.
+
+=== d132-18
+gab: C
+tema: gp-dados
+ref: dec13201 22
+trecho: poderão ampliar o modelo interno de governança de dados
+armadilha: conceito
+dif: 2
+enunciado: O Decreto nº 13.201/2026 permite que órgãos e entidades, de forma fundamentada e em suas políticas internas de governança de dados, acrescentem atribuições aos componentes do modelo interno ou criem outros componentes, conforme suas necessidades específicas.
+comentario: Certo: art. 22. O modelo do art. 10 é o mínimo. O decreto também faculta a criação de um fórum de curadores de dados, para compartilhar boas práticas e unificar entendimentos (art. 18, parágrafo único).
+
+=== d132-19
+gab: E
+tema: gp-dados
+ref: dec13201 25
+trecho: instrumento que definirá as ações, o cronograma e os responsáveis pela execução da Estratégia de Dados
+armadilha: conceito
+dif: 2
+enunciado: No Programa de Governança de Dados, a Estratégia de Dados é o instrumento que define as ações, o cronograma e os responsáveis, ao passo que o Plano de Implementação é o instrumento de planejamento em nível estratégico alinhado aos objetivos e às metas institucionais.
+comentario: Errado: os conceitos estão trocados. A Estratégia de Dados é o planejamento em nível estratégico, alinhado aos objetivos e às metas institucionais (art. 25, II); o Plano de Implementação define ações, cronograma e responsáveis pela execução da Estratégia (III). O terceiro instrumento é a Política Interna de Governança de Dados, ato normativo (I). Os três são divulgados em transparência ativa (parágrafo único).
+
+=== d132-20
+gab: E
+tema: gp-dados
+ref: dec13201 54
+trecho: o Decreto nº 10.046, de 9 de outubro de 2019
+armadilha: revogado
+dif: 3
+enunciado: O Decreto nº 13.201/2026 manteve a categorização do compartilhamento de dados em três níveis de confidencialidade (amplo, restrito e específico), a ser feita pelo cedente de dados e revista a cada cinco anos.
+comentario: Errado. Os três níveis e a revisão quinquenal eram do art. 4º do Decreto nº 10.046/2019, revogado pelo art. 54, II. O decreto atual não categoriza o compartilhamento em níveis: manda que ele ocorra da forma mais ampla possível, de preferência por interoperabilidade (art. 26, II e parágrafo único), e que o cedente decida fundamentadamente cada solicitação, segundo as normas do Comitê Central, a LGPD e a legislação de sigilo (art. 33, IV).
+
+=== d132-21
+gab: E
+tema: gp-dados
+ref: dec13201 1, § 3º
+trecho: protegidos por hipótese de sigilo ou com restrição de operação com dados previstos em legislação específica
+armadilha: revogado
+dif: 3
+enunciado: Situação hipotética: um ministério solicitou à Secretaria Especial da Receita Federal do Brasil, por mecanismo de interoperabilidade, dados protegidos por sigilo fiscal necessários à verificação de um benefício. Assertiva: o pedido não pode se apoiar no Decreto nº 13.201/2026, que exclui de seu âmbito os dados protegidos por sigilo fiscal sob gestão da Receita.
+comentario: Errado. Essa exclusão constava do art. 1º, § 2º, do Decreto nº 10.046/2019, revogado. O decreto atual abrange também os dados protegidos por sigilo, resguardadas as disposições legais específicas de cada categoria (art. 1º, § 3º), e exige meios técnicos concretos, acessíveis e auditáveis quando o compartilhamento envolver dados pessoais ou sob sigilo legal, como o fiscal e o bancário (art. 27, § 2º). O cedente decide o pedido conforme a legislação de sigilo (art. 33, IV, c).
+
+=== d132-22
+gab: E
+tema: gp-dados
+ref: dec13201 27, § 3º
+trecho: sempre que possível, mediante a aplicação prévia de técnicas de anonimização ou pseudonimização
+armadilha: absoluto
+dif: 3
+enunciado: De acordo com o Decreto nº 13.201/2026, a interoperabilidade e o compartilhamento de dados pessoais entre órgãos federais limitam-se aos dados minimamente necessários à finalidade e dependem, em qualquer caso, da aplicação prévia de técnicas de anonimização ou pseudonimização.
+comentario: Errado. A limitação ao mínimo necessário está no art. 27, § 1º, mas a anonimização ou pseudonimização prévia é exigida sempre que possível, e não em qualquer caso (§ 3º). Muitos compartilhamentos precisam do dado identificado, como a conferência de requisitos de um benefício.
+
+=== d132-23
+gab: C
+tema: gp-dados
+ref: dec13201 27, § 2º
+trecho: adotarão meios técnicos concretos, acessíveis e auditáveis
+armadilha: conceito
+dif: 3
+enunciado: Quando a interoperabilidade envolver dados pessoais ou dados sob sigilo legal específico, como o bancário, os órgãos e as entidades federais devem empregar meios técnicos concretos, acessíveis e passíveis de auditoria que assegurem, entre outros pontos, o respeito aos princípios da LGPD e o exercício dos direitos dos titulares.
+comentario: Certo: art. 27, § 2º, combinado com o § 1º, que manda observar os princípios e os parâmetros da LGPD (em especial o art. 6º e o Capítulo IV), assegurar os direitos dos titulares, seguir as regulações e os padrões de interoperabilidade da ANPD e os requisitos de segurança do Gabinete de Segurança Institucional.
+
+=== d132-24
+gab: C
+tema: gp-dados
+ref: dec13201 30
+trecho: Fica dispensada a celebração de convênio, acordo de cooperação técnica ou instrumentos congêneres
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: para atender a pedido de interoperabilidade de um ministério, uma autarquia federal condicionou o acesso à assinatura prévia de acordo de cooperação técnica com o ministério. Assertiva: a exigência não encontra amparo no Decreto nº 13.201/2026, que dispensa esse tipo de instrumento no compartilhamento entre órgãos e entidades da administração federal direta, autárquica e fundacional.
+comentario: Certo: art. 30. A dispensa não afasta as condições materiais: seguem valendo os sigilos e as restrições legais (art. 1º, § 3º), as regras de proteção de dados do art. 27 e as normas do Comitê Central (art. 29). O cedente decide o pedido de forma fundamentada (art. 33, IV).
+
+=== d132-25
+gab: E
+tema: gp-dados
+ref: dec13201 32, parágrafo único
+trecho: exceto mediante autorização prévia e expressa do cedente de dados
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um órgão federal recebeu, por interoperabilidade, dados com restrição de acesso geridos por uma autarquia e os repassou a outro ministério, comunicando o fato à autarquia na semana seguinte. Assertiva: o repasse foi regular, pois o Decreto nº 13.201/2026 exige apenas que o recebedor informe o cedente sobre novos compartilhamentos entre órgãos federais.
+comentario: Errado. O recebedor não pode compartilhar com outros órgãos ou entidades os dados não acessíveis ao público a que teve acesso, salvo com autorização do cedente, que deve ser prévia e expressa (art. 32, parágrafo único). A comunicação posterior não supre a autorização.
+
+=== d132-26
+gab: C
+tema: gp-dados
+ref: dec13201 32, III
+trecho: notificar o cedente de dados sobre a ocorrência de incidente de segurança
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: dados pessoais que um ministério recebera de outro órgão por interoperabilidade foram expostos em incidente de segurança capaz de causar dano relevante aos titulares, e o ministério fez a comunicação prevista na LGPD à ANPD. Assertiva: essa comunicação não dispensa o ministério de notificar o órgão cedente sobre o incidente.
+comentario: Certo: art. 32, III. O recebedor notifica o cedente do incidente que possa acarretar risco ou dano relevante aos dados recebidos, sem prejuízo do art. 48 da LGPD e da regulamentação da ANPD. Também deve avisá-lo de indícios de problemas de qualidade dos dados (inciso IV).
+
+=== d132-27
+gab: E
+tema: gp-dados
+ref: dec13201 33, I
+trecho: suas respectivas decisões de deferimento ou indeferimento
+armadilha: extrapolacao
+dif: 3
+enunciado: O cedente de dados deve divulgar, em transparência ativa, os mecanismos de interoperabilidade que disponibiliza, os registros de referência sob sua responsabilidade e, quanto às solicitações de compartilhamento recebidas, apenas as que tiverem sido deferidas.
+comentario: Errado. A divulgação alcança as solicitações recebidas e as respectivas decisões, de deferimento ou de indeferimento, depois de concluída a avaliação (art. 33, I, b). O cedente também mantém canal eletrônico específico, simplificado e gratuito, para o interessado pedir informações sobre solicitações e decisões e a correção de dados dos registros de referência (inciso VII).
+
+=== d132-28
+gab: C
+tema: gp-dados
+ref: dec13201 35
+trecho: É admitida apenas a cobrança dos custos necessários para a operacionalização e a manutenção dos mecanismos de interoperabilidade utilizados
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma autarquia cedente de dados cobra dos órgãos recebedores valor que cobre somente o custo de operar e manter a interface de programação usada na interoperabilidade. Assertiva: a cobrança é compatível com o Decreto nº 13.201/2026, que não admite vantagem financeira ou econômica para o cedente.
+comentario: Certo: art. 35, caput e parágrafo único. A interoperabilidade entre órgãos e entidades federais não pode gerar vantagem financeira ou econômica para o cedente; admite-se só o ressarcimento dos custos de operacionalização e manutenção dos mecanismos utilizados.
+
+=== d132-29
+gab: E
+tema: gp-dados
+ref: dec13201 36, § 5º
+trecho: no prazo de sessenta dias, contado da data de sua divulgação pelo Ministério
+armadilha: revogado
+dif: 3
+enunciado: Atendidos os critérios necessários ao compartilhamento, o Decreto nº 13.201/2026 determina que o acesso do recebedor aos dados ocorra em trinta dias, contados da data da solicitação, qualquer que seja o compartilhamento.
+comentario: Errado. O prazo de trinta dias contado da solicitação era do art. 9º do Decreto nº 10.046/2019, revogado. O decreto atual só fixa prazo para as interoperabilidades e os compartilhamentos estratégicos: sessenta dias, contados da divulgação da relação pelo Ministério da Gestão e da Inovação em Serviços Públicos, prorrogáveis por igual período mediante justificativa à Secretaria de Governo Digital (art. 36, § 5º).
+
+=== d132-30
+gab: C
+tema: gp-dados
+ref: dec13201 36, § 5º
+trecho: admitida a prorrogação por igual período, mediante justificativa apresentada à Secretaria de Governo Digital
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um compartilhamento de dados de uma autarquia foi incluído na relação de interoperabilidades e compartilhamentos estratégicos divulgada pelo Ministério da Gestão e da Inovação em Serviços Públicos, e a autarquia não conseguirá disponibilizar o mecanismo em sessenta dias. Assertiva: ela pode obter mais sessenta dias, desde que apresente justificativa à Secretaria de Governo Digital.
+comentario: Certo: art. 36, § 5º. São estratégicos os compartilhamentos de alto impacto na execução, na qualificação e nos resultados de políticas ou serviços públicos (§ 1º). O ministério estabelece a relação e a informa ao Comitê Executivo do Comitê Interministerial para Transformação Digital, que monitora a implementação (caput e § 4º).
+
+=== d132-31
+gab: E
+tema: gp-dados
+ref: dec13201 39
+trecho: constituem a fonte de dados padronizada a ser utilizada, obrigatoriamente
+armadilha: revogado
+dif: 3
+enunciado: O Decreto nº 13.201/2026 disciplina o Cadastro Base do Cidadão, formado pela base integradora e pelos componentes de interoperabilidade com as bases temáticas, como a fonte de dados de uso obrigatório na prestação de serviços públicos federais.
+comentario: Errado. O Cadastro Base do Cidadão, a base integradora e as bases temáticas eram disciplinados nos arts. 16 a 20 do Decreto nº 10.046/2019, revogado, e o decreto atual não trata deles. A fonte padronizada de uso obrigatório na prestação de serviços e na gestão de políticas públicas são os registros de referência da Lei nº 14.129/2021, acessados por interoperabilidade (art. 39).
+
+=== d132-32
+gab: C
+tema: gp-dados
+ref: dec13201 8, § 1º
+trecho: em comum acordo com os respectivos cedentes de dados
+armadilha: sujeito
+dif: 3
+enunciado: Situação hipotética: a Secretaria de Governo Digital recebeu proposta de criação de um registro de referência com dados geridos por uma autarquia, analisou-a e a encaminhou ao Comitê Central de Governança de Dados. Assertiva: a instituição do registro cabe ao Comitê e depende de comum acordo com a autarquia cedente.
+comentario: Certo. A Secretaria de Governo Digital recebe e analisa as propostas e as submete ao Comitê (art. 42, II; art. 7º, VIII). O Comitê institui os registros de referência, em comum acordo com os cedentes, e fixa as regras de utilização (art. 8º, § 1º, II). O cedente continua responsável pela qualidade e pela integridade dos dados incluídos no registro (art. 41).
+
+=== d132-33
+gab: C
+tema: gp-dados
+ref: dec13201 40, III
+trecho: seja considerado suficiente e equivalente à apresentação de documentos físicos
+armadilha: conceito
+dif: 2
+enunciado: Um dos objetivos dos registros de referência é fazer que o acesso digital a eles valha como a apresentação de documentos físicos, sempre que aplicável, de modo que o cidadão não tenha de fornecer de novo as mesmas informações a cada serviço público que solicitar.
+comentario: Certo: art. 40, III. Os demais objetivos são oferecer fonte íntegra, precisa e reutilizável, aumentar a eficiência e reduzir custos dos sistemas, dar transparência aos dados usados como referência e reduzir erros e fraudes.
+
+=== d132-34
+gab: E
+tema: gp-dados
+ref: dec13201 44, parágrafo único
+trecho: I - os dados não possuírem restrição de acesso;
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um ministério pretende hospedar em nuvem situada no exterior uma base de dados pessoais com restrição de acesso; o Comitê de Governança Digital do órgão aprovou a medida em decisão fundamentada, acompanhada de análise de riscos, e haverá cópias de segurança em território nacional. Assertiva: estão atendidas as condições do Decreto nº 13.201/2026 para a hospedagem em ambiente externo.
+comentario: Errado. As três condições do art. 44, parágrafo único, são cumulativas: dados sem restrição de acesso, decisão fundamentada do Comitê de Governança Digital com análise de riscos (inclusive quanto à soberania nacional e à segurança da informação) e cópias de segurança no território nacional. A base do caso tem restrição de acesso, o que basta para impedir a hospedagem.
+
+=== d132-35
+gab: C
+tema: gp-dados
+ref: dec13201 44, parágrafo único
+trecho: existirem cópias de segurança no território nacional
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma autarquia federal decidiu processar em nuvem estrangeira dados sem restrição de acesso, com base em decisão fundamentada de seu Comitê de Governança Digital, acompanhada de análise de riscos, e mantém cópias de segurança no Brasil. Assertiva: o Decreto nº 13.201/2026 admite esse processamento, embora a regra seja a de que os dados governamentais não fiquem em ambiente externo.
+comentario: Certo: art. 44. A regra do caput é não hospedar dados governamentais em ambiente externo; o parágrafo único admite a hospedagem e o processamento, inclusive em ambiente internacional, quando presentes as três condições. Ato do Secretário de Governo Digital disporá sobre o tema e sobre as regras de transição (art. 45).
+
+=== d132-36
+gab: E
+tema: gp-dados
+ref: dec13201 47
+trecho: aplica-se aos contratos firmados após cento e oitenta dias da data de publicação deste Decreto
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: trinta dias depois de publicado o Decreto nº 13.201/2026, um órgão federal firmou contrato de hospedagem de dados em ambiente externo. Assertiva: como o decreto entrou em vigor na data de sua publicação, a restrição à hospedagem de dados governamentais em ambiente externo alcança esse contrato.
+comentario: Errado. O decreto entrou em vigor na publicação (art. 55), mas a restrição do art. 44 só se aplica aos contratos firmados depois de cento e oitenta dias da publicação, prazo que a Secretaria de Governo Digital pode prorrogar (art. 47).
+
+=== d132-37
+gab: C
+tema: gp-dados
+ref: dec13201 48, parágrafo único
+trecho: permanecerá em funcionamento até a instituição do Comitê referido no caput, quando será extinto
+armadilha: excecao
+dif: 3
+enunciado: Embora o Decreto nº 13.201/2026 tenha revogado o decreto que criara o Comitê Central de Governança de Dados anterior, esse colegiado continua a funcionar até que seja instituído o novo Comitê, momento em que se extingue.
+comentario: Certo: art. 48, parágrafo único. O novo Comitê deve ser instituído por ato da Ministra de Estado da Gestão e da Inovação em Serviços Públicos em sessenta dias, contados da entrada em vigor do decreto (caput).
+
+=== d132-38
+gab: E
+tema: gp-dados
+ref: dec13201 49
+trecho: até cento e vinte dias para a autoridade máxima publicar a respectiva Política Interna de Governança de Dados
+armadilha: sujeito
+dif: 3
+enunciado: Para iniciar o Programa de Governança de Dados, cada órgão ou entidade tem até trinta dias, contados da entrada em vigor do Decreto nº 13.201/2026, para designar o executivo de dados, a quem cabe publicar a Política Interna de Governança de Dados em até cento e vinte dias.
+comentario: Errado. Os prazos estão certos (trinta dias para designar o executivo de dados, noventa para instituir o grupo de trabalho técnico multidisciplinar e cento e vinte para a Política Interna), mas quem publica a Política Interna é a autoridade máxima do órgão ou da entidade (art. 49, III). O executivo de dados monitora e zela pelo cumprimento dela (art. 15, X). Os prazos podem ser prorrogados por igual período, a critério da Secretaria de Governo Digital (parágrafo único).

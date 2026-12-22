@@ -137,7 +137,7 @@ export const MAPA = {
   'PD 4.3': { s: ['mc-deveres'], n: ['dec12976:4..8', 'dec8771:16-A', 'dec8771:16-C', 'dec8771:16-D', 'dec8771:16-E', 'dec8771:16-F', 'dec8771:16-H', 'dec8771:16-M', 'dec8771:20-A'], b: ['marco-civil'], t: ['transpar[êe]ncia|presta[çc][ãa]o de contas|den[úu]ncia|riscos? sist[êe]mic|dever de cuidado|relat[óo]rio|mitiga'] },
   'PD 5': { s: ['pd-anpd'], b: ['lgpd-55'] },
   'PD 5.1': { n: ['lgpd:55..55', 'estrutura:1..2', 'lei15352'], s: ['pd-anpd'], t: ['compet[êe]n|atribui|cabe à ANPD|natureza|autarquia'] },
-  'PD 5.2': { n: ['res1', 'res30', 'res31', 'dec12622', 'lei15211:34'], s: ['an-fisc-dosimetria', 'an-planejamento', 'an-guias-orientativos'] },
+  'PD 5.2': { n: ['res1', 'res30', 'res31', 'res37', 'res38', 'dec12622', 'lei15211:34'], s: ['an-fisc-dosimetria', 'an-planejamento', 'an-guias-orientativos'] },
   'PD 5.3': { n: ['regimento', 'res36', 'estrutura:3..31', 'dec12881'] },
 
   // ---------- Gestão de riscos, governança e conformidade ----------
@@ -199,7 +199,7 @@ export const MAPA = {
   'PP 2': { s: ['pp-governo-digital'], b: ['gestao-publica', 'ia'], t: ['transforma[çc][ãa]o digital|governo digital|governo eletr[ôo]nico|e-gov|digitaliza'] },
   'PP 2.1': { s: ['pp-governo-digital'], n: ['lei14129'] },
   'PP 3': { s: ['pp-internet'], n: ['mci:24'], b: ['marco-civil', 'gestao-publica'], t: ['governan[çc]a da internet|multissetorial|multiparticipativ|multistakeholder|CGI\\.br|Comit[êe] Gestor da Internet'] },
-  'PP 4': { s: ['pp-setoriais'], n: ['dec12880:3..8', 'res30', 'res31'], b: ['gestao-publica', 'ia', 'lgpd-55', 'eca-digital'], t: ['pol[íi]tica nacional|pol[íi]ticas? p[úu]blicas?|EBIA|PBIA|Estrat[ée]gia Brasileira de Intelig|Plano Brasileiro de Intelig'] },
+  'PP 4': { s: ['pp-setoriais'], n: ['dec12880:3..8', 'res30', 'res31', 'res37'], b: ['gestao-publica', 'ia', 'lgpd-55', 'eca-digital'], t: ['pol[íi]tica nacional|pol[íi]ticas? p[úu]blicas?|EBIA|PBIA|Estrat[ée]gia Brasileira de Intelig|Plano Brasileiro de Intelig'] },
   'PP 5': { s: ['pp-cidadania'], n: ['mci:26..27'], b: ['gestao-publica', 'eca-digital', 'marco-civil', 'ia'], t: ['cidadania digital|inclus[ãa]o digital|exclus[ãa]o digital|letramento digital|educa[çc][ãa]o digital|alfabetiza[çc][ãa]o digital|acessibilidade digital'] },
   'PP 6': { s: ['cp-gdpr', 'pp-plataformas'], n: ['gdpr'], b: ['ia', 'marco-civil', 'gestao-publica'], t: ['Digital Services Act|\\bDSA\\b|AI Act|Regulamento (?:europeu )?(?:de|da|sobre) (?:IA|Intelig)|Online Safety|Reino Unido|Austr[áa]lia|Uni[ãa]o Europeia|europe|GDPR|RGPD'] },
   'PP 7': { s: ['ec-avaliacao', 'gp-politicas', 'pp-avaliacao'], b: ['gestao-publica'], t: ['monitoramento|avalia[çc][ãa]o'] },
@@ -227,7 +227,7 @@ export const MAPA = {
   'GP 6': { s: ['ge-digital'], b: ['gestao-publica'], t: ['mentalidade digital|cultura digital'] },
   'GP 6.1': { s: ['ge-digital'], b: ['gestao-publica', 'ia'], t: ['tecnologias? digita|transforma[çc][ãa]o digital', 'gest[ãa]o|decis|servi[çc]o|usu[áa]rio|cidad[ãa]o'] },
   'GP 6.2': { s: ['ge-digital'], b: ['gestao-publica'], n: ['lei14129:18..19'], t: ['usu[áa]rio|design de servi[çc]o|jornada|experi[êe]ncia do usu|\\bUX\\b|acessibilidade|linguagem simples'] },
-  'GP 6.3': { s: ['gp-dados'], b: ['dados-bi'], n: ['lei14129:29..41'], t: ['dado|interoperab|evid[êe]ncia|governan[çc]a de dados|qualidade de dados'] },
+  'GP 6.3': { s: ['gp-dados'], b: ['dados-bi'], n: ['lei14129:29..41', 'dec13201'], t: ['dado|interoperab|evid[êe]ncia|governan[çc]a de dados|qualidade de dados'] },
   'GP 6.4': { s: ['ge-digital'], b: ['gestao-publica'], t: ['digitaliza|automa[çc][ãa]o|redesenho|\\bRPA\\b|processo eletr[ôo]nico'] },
   'GP 6.5': { b: ['ia'], s: ['dados-ia', 'ge-ia'], t: ['IA generativa|generativ|supervis[ãa]o humana|alucina|verifica[çc][ãa]o|setor p[úu]blico|administra[çc][ãa]o p[úu]blica|sigil|\\bLLM|modelos? de linguagem|prompt'] },
 

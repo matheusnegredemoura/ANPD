@@ -111,6 +111,19 @@ export const LEIS = {
     nome: 'Resolução CD/ANPD nº 31/2025 — Agenda Regulatória 2025-2026',
     curto: 'Res. 31/2025',
     url: 'https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd',
+    aviso: 'Agenda do biênio 2025-2026. A Resolução CD/ANPD nº 37, de 21/12/2026, aprovou a Agenda Regulatória 2027-2028; ela não revoga expressamente esta resolução nem a Resolução nº 23/2024, que valem para o biênio que termina em 2026.',
+  },
+  res37: {
+    arquivo: 'res37.txt',
+    nome: 'Resolução CD/ANPD nº 37/2026 — Agenda Regulatória 2027-2028',
+    curto: 'Res. 37/2026',
+    url: 'https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=22/12/2026&jornal=515&pagina=196',
+  },
+  res38: {
+    arquivo: 'res38.txt',
+    nome: 'Resolução CD/ANPD nº 38/2026 — Agenda de Avaliação de Resultado Regulatório 2027-2030',
+    curto: 'Res. 38/2026',
+    url: 'https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=22/12/2026&jornal=515&pagina=199',
   },
   enun1: {
     arquivo: 'enunciado1.txt',
@@ -378,6 +391,12 @@ export const LEIS = {
     url: 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/decreto/D10046.htm',
     aviso: 'Revogado pelo Decreto nº 13.201, de 9/12/2026 (Política de Governança de Dados do Poder Executivo federal). O texto fica só para consulta; os itens dele saíram do estudo.',
   },
+  dec13201: {
+    arquivo: 'dec13201.txt',
+    nome: 'Decreto nº 13.201/2026 — Política de Governança de Dados do Poder Executivo federal',
+    curto: 'Dec. 13.201',
+    url: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13201.htm',
+  },
   dec9203: {
     arquivo: 'dec9203.txt',
     nome: 'Decreto nº 9.203/2017 — Política de governança',
@@ -412,10 +431,10 @@ export const LEIS = {
 
 // Grupos do seletor da lei seca, na ordem em que aparecem. Toda norma de LEIS entra em exatamente um grupo.
 export const GRUPOS_LEIS = [
-  ['LGPD e normas da ANPD', ['lgpd', 'lei15352', 'estrutura', 'dec12881', 'regimento', 'res36', 'guias', 'res1', 'res2', 'res4', 'res4ap', 'res15', 'res18', 'res19r', 'res19', 'res19c', 'res30', 'res31', 'res32', 'enun1']],
+  ['LGPD e normas da ANPD', ['lgpd', 'lei15352', 'estrutura', 'dec12881', 'regimento', 'res36', 'guias', 'res1', 'res2', 'res4', 'res4ap', 'res15', 'res18', 'res19r', 'res19', 'res19c', 'res30', 'res31', 'res37', 'res38', 'res32', 'enun1']],
   ['ECA Digital, internet e plataformas', ['lei15211', 'dec12880', 'dec12622', 'eca', 'mci', 'dec8771', 'dec12976', 'lei14852']],
   ['Regulação, agências e carreira', ['lei13848', 'lei9986', 'lei10871', 'dec10411', 'lei13874', 'lc182', 'lei9873']],
-  ['Governança e gestão pública', ['dec9203', 'inmpcgu1']],
+  ['Governança e gestão pública', ['dec9203', 'inmpcgu1', 'dec13201']],
   ['Constituição', ['cf88']],
   ['Direito administrativo', ['lei9784', 'lindb', 'dec9830', 'lai', 'dec7724', 'dec7845', 'lei8429', 'lei12846', 'lei12813', 'lei8112', 'dec1171', 'lei9507', 'dl200', 'lei14133', 'lei8987', 'lei14129']],
   ['Direito comparado (Europa)', ['gdpr']],
