@@ -193,13 +193,13 @@ export const MAPA = {
 
   // ---------- Políticas públicas digitais ----------
   'PP 1': { s: ['gp-politicas'], b: ['gestao-publica'], t: ['pol[íi]ticas? p[úu]blicas?|ciclo|agenda|formula[çc][ãa]o|implementa[çc][ãa]o|atores|instrumentos'] },
-  'PP 2': { b: ['gestao-publica', 'ia'], t: ['transforma[çc][ãa]o digital|governo digital|governo eletr[ôo]nico|e-gov|digitaliza'] },
-  'PP 2.1': { n: ['lei14129'] },
-  'PP 3': { n: ['mci:24'], b: ['marco-civil', 'gestao-publica'], t: ['governan[çc]a da internet|multissetorial|multiparticipativ|multistakeholder|CGI\\.br|Comit[êe] Gestor da Internet'] },
-  'PP 4': { n: ['dec12880:3..8', 'res30', 'res31'], b: ['gestao-publica', 'ia', 'lgpd-55', 'eca-digital'], t: ['pol[íi]tica nacional|pol[íi]ticas? p[úu]blicas?|EBIA|PBIA|Estrat[ée]gia Brasileira de Intelig|Plano Brasileiro de Intelig'] },
-  'PP 5': { n: ['mci:26..27'], b: ['gestao-publica', 'eca-digital', 'marco-civil', 'ia'], t: ['cidadania digital|inclus[ãa]o digital|exclus[ãa]o digital|letramento digital|educa[çc][ãa]o digital|alfabetiza[çc][ãa]o digital|acessibilidade digital'] },
-  'PP 6': { s: ['cp-gdpr'], n: ['gdpr'], b: ['ia', 'marco-civil', 'gestao-publica'], t: ['Digital Services Act|\\bDSA\\b|AI Act|Regulamento (?:europeu )?(?:de|da|sobre) (?:IA|Intelig)|Online Safety|Reino Unido|Austr[áa]lia|Uni[ãa]o Europeia|europe|GDPR|RGPD'] },
-  'PP 7': { s: ['ec-avaliacao', 'gp-politicas'], b: ['gestao-publica'], t: ['monitoramento|avalia[çc][ãa]o'] },
+  'PP 2': { s: ['pp-governo-digital'], b: ['gestao-publica', 'ia'], t: ['transforma[çc][ãa]o digital|governo digital|governo eletr[ôo]nico|e-gov|digitaliza'] },
+  'PP 2.1': { s: ['pp-governo-digital'], n: ['lei14129'] },
+  'PP 3': { s: ['pp-internet'], n: ['mci:24'], b: ['marco-civil', 'gestao-publica'], t: ['governan[çc]a da internet|multissetorial|multiparticipativ|multistakeholder|CGI\\.br|Comit[êe] Gestor da Internet'] },
+  'PP 4': { s: ['pp-setoriais'], n: ['dec12880:3..8', 'res30', 'res31'], b: ['gestao-publica', 'ia', 'lgpd-55', 'eca-digital'], t: ['pol[íi]tica nacional|pol[íi]ticas? p[úu]blicas?|EBIA|PBIA|Estrat[ée]gia Brasileira de Intelig|Plano Brasileiro de Intelig'] },
+  'PP 5': { s: ['pp-cidadania'], n: ['mci:26..27'], b: ['gestao-publica', 'eca-digital', 'marco-civil', 'ia'], t: ['cidadania digital|inclus[ãa]o digital|exclus[ãa]o digital|letramento digital|educa[çc][ãa]o digital|alfabetiza[çc][ãa]o digital|acessibilidade digital'] },
+  'PP 6': { s: ['cp-gdpr', 'pp-plataformas'], n: ['gdpr'], b: ['ia', 'marco-civil', 'gestao-publica'], t: ['Digital Services Act|\\bDSA\\b|AI Act|Regulamento (?:europeu )?(?:de|da|sobre) (?:IA|Intelig)|Online Safety|Reino Unido|Austr[áa]lia|Uni[ãa]o Europeia|europe|GDPR|RGPD'] },
+  'PP 7': { s: ['ec-avaliacao', 'gp-politicas', 'pp-avaliacao'], b: ['gestao-publica'], t: ['monitoramento|avalia[çc][ãa]o'] },
 
   // ---------- Gestão pública ----------
   'GP 1': { s: ['gp-estrategia'] },
