@@ -5755,43 +5755,52 @@
         {
           "id": "mp-pesquisa",
           "nome": "Metodologia científica: problema, hipóteses, desenho e métodos qualitativos e mistos",
-          "resumo": "Problema e hipótese, variáveis, desenho de pesquisa, validade, métodos qualitativos e mistos, estudo de caso, revisão sistemática e ética.",
-          "simples": "Pesquisar começa por uma pergunta delimitada e por uma hipótese que os dados possam contrariar. O desenho diz como a pergunta será respondida: medir muitos casos (quantitativo), entender poucos em profundidade (qualitativo) ou combinar os dois (misto). Bons resultados são válidos, confiáveis e podem ser repetidos por outros.",
+          "resumo": "Método científico, problema, hipótese e variáveis, desenhos de pesquisa, abordagens quantitativa, qualitativa e mista, validade, confiabilidade, replicabilidade e ética.",
+          "simples": "Pesquisar é responder a uma pergunta de um jeito que outra pessoa possa conferir. Começa-se por um problema bem delimitado, propõe-se uma resposta provisória (a hipótese) e escolhe-se o desenho: o que medir, quem comparar e como observar. Números servem para medir e generalizar; entrevistas e casos, para entender o porquê; juntar os dois é o método misto. O resultado merece confiança se mede a coisa certa (validade), de modo consistente (confiabilidade), e se outro pesquisador consegue refazer o caminho. E há limites éticos: consentimento, sigilo e nenhum dado inventado.",
           "artigos": [],
           "licao": {
-            "ideia": "Toda pesquisa parte de um **problema delimitado** e de **hipóteses testáveis** (falseáveis). O **desenho** escolhe as variáveis, a forma de coleta e o método. **Validade** é medir o que se pretende; **confiabilidade** é medir de modo consistente. Métodos **qualitativos** buscam profundidade, **quantitativos** buscam generalização e **mistos** integram os dois.",
+            "ideia": "Ciência é conhecimento obtido por **método**: um caminho explícito, que outros podem conferir. A pesquisa parte de um **problema** delimitado, propõe uma **hipótese** testável, define **variáveis** e escolhe um **desenho**. O resultado vale pelo que resiste à verificação: **validade**, **confiabilidade** e **replicabilidade**.",
             "mapa": {
               "centro": "Pesquisa científica",
               "ramos": [
                 {
-                  "t": "Começo",
+                  "t": "Ponto de partida",
                   "f": [
-                    "problema delimitado",
-                    "hipótese falseável",
+                    "tema → problema",
+                    "hipótese testável",
                     "variáveis"
                   ]
                 },
                 {
                   "t": "Raciocínio",
                   "f": [
-                    "dedutivo: do geral ao particular",
-                    "indutivo: do particular ao geral"
+                    "dedutivo: geral → particular",
+                    "indutivo: casos → regra",
+                    "hipotético-dedutivo: testar"
                   ]
                 },
                 {
-                  "t": "Abordagens",
+                  "t": "Desenho",
                   "f": [
-                    "quantitativa: medir e generalizar",
+                    "experimental: com sorteio",
+                    "quase-experimental: sem sorteio",
+                    "observacional: sem intervenção"
+                  ]
+                },
+                {
+                  "t": "Abordagem",
+                  "f": [
+                    "quantitativa: medir",
                     "qualitativa: compreender",
                     "mista: integrar"
                   ]
                 },
                 {
-                  "t": "Rigor",
+                  "t": "Validação",
                   "f": [
-                    "validade",
+                    "validade interna × externa",
                     "confiabilidade",
-                    "replicação",
+                    "replicabilidade",
                     "triangulação"
                   ]
                 },
@@ -5799,187 +5808,527 @@
                   "t": "Ética",
                   "f": [
                     "consentimento esclarecido",
-                    "direito de desistir",
-                    "sem omitir resultados"
+                    "sigilo",
+                    "sem fabricar, falsificar ou plagiar"
                   ]
                 }
               ]
             },
             "partes": [
               {
-                "t": "Variáveis e hipóteses",
+                "t": "Por que existe método",
+                "texto": "O que separa a ciência do senso comum não é o assunto nem o acerto: é o **caminho explícito**, que outros podem verificar e criticar. O senso comum também acerta, mas não mostra como chegou à conclusão.",
+                "tabela": {
+                  "cab": [
+                    "Raciocínio",
+                    "Caminho",
+                    "Força da conclusão"
+                  ],
+                  "linhas": [
+                    [
+                      "**dedutivo**",
+                      "do geral para o particular",
+                      "se as premissas são verdadeiras, a conclusão é garantida"
+                    ],
+                    [
+                      "**indutivo**",
+                      "de casos observados para a regra geral",
+                      "a conclusão é apenas provável: um caso novo pode contrariá-la"
+                    ],
+                    [
+                      "**hipotético-dedutivo**",
+                      "da hipótese se deduz uma consequência observável, que é posta à prova",
+                      "a observação contrária refuta a hipótese; a favorável só a corrobora"
+                    ]
+                  ]
+                },
+                "porque": "Na ANPD, uma nota técnica sustenta norma, sanção ou guia. Se o caminho não estiver à vista, ninguém consegue conferir nem contestar a conclusão."
+              },
+              {
+                "t": "Do tema ao problema de pesquisa",
+                "passos": [
+                  "**Tema**: o assunto amplo (incidentes de segurança no setor público).",
+                  "**Problema**: uma pergunta clara, delimitada no tempo e no espaço, que os dados possam responder.",
+                  "**Objetivos**: o geral diz aonde a pesquisa quer chegar; os específicos são as etapas.",
+                  "**Hipótese**: a resposta provisória ao problema.",
+                  "**Variáveis e desenho**: o que será medido e como."
+                ],
+                "ex": "Tema: capacitação em proteção de dados. Problema: “A capacitação dos encarregados reduziu o número de incidentes nos órgãos federais entre 2024 e 2026?”.",
+                "atencao": "Juízo de valor (“a lei é boa?”) e pergunta ampla demais (“como anda a privacidade?”) não são problemas de pesquisa. Pergunta descritiva (“quantos?”) pede medição; pergunta causal (“reduziu?”) pede comparação com o que ocorreria sem a medida."
+              },
+              {
+                "t": "Hipótese e variáveis",
                 "tabela": {
                   "cab": [
                     "Termo",
-                    "O que é"
+                    "O que é",
+                    "No exemplo"
                   ],
                   "linhas": [
                     [
+                      "**hipótese**",
+                      "resposta provisória e testável: deve ser possível imaginar um resultado que a contrarie",
+                      "órgãos capacitados têm menos incidentes"
+                    ],
+                    [
                       "**variável independente**",
-                      "a causa suposta (a política, a multa)"
+                      "a causa suposta; o que se manipula ou se compara",
+                      "capacitação"
                     ],
                     [
                       "**variável dependente**",
-                      "o resultado observado (incidentes, reclamações)"
+                      "o efeito que se observa",
+                      "número de incidentes"
+                    ],
+                    [
+                      "**variável de controle**",
+                      "mantida constante ou levada em conta para não atrapalhar a comparação",
+                      "porte do órgão"
+                    ],
+                    [
+                      "**variável de confusão**",
+                      "ligada à causa e ao efeito ao mesmo tempo; cria relação aparente",
+                      "orçamento de tecnologia"
                     ],
                     [
                       "**moderadora**",
-                      "muda a força ou o sentido da relação (porte da empresa)"
+                      "muda a força ou o sentido da relação",
+                      "maturidade digital do órgão"
                     ],
                     [
                       "**mediadora**",
-                      "o mecanismo pelo qual a causa age (mudança de processos)"
-                    ],
-                    [
-                      "**hipótese**",
-                      "resposta provisória que os dados podem contrariar"
+                      "o mecanismo pelo qual a causa age",
+                      "mudança nas rotinas de trabalho"
                     ]
                   ]
-                }
+                },
+                "atencao": "Hipótese compatível com qualquer resultado não é forte, é vazia. E hipótese que passou em um teste não está provada para sempre: apenas resistiu àquele teste."
               },
               {
-                "t": "Qualitativo e misto",
+                "t": "Desenhos de pesquisa",
+                "texto": "O **desenho** é o plano que liga a pergunta aos dados: quem será observado, quando e com que comparação.",
                 "tabela": {
                   "cab": [
-                    "Técnica",
-                    "Ponto cobrado"
+                    "Desenho",
+                    "O que o define",
+                    "Serve para"
                   ],
                   "linhas": [
                     [
-                      "**amostra intencional**",
-                      "escolhe casos ricos em informação; não generaliza estatisticamente"
+                      "**experimental**",
+                      "o pesquisador aplica a intervenção e **sorteia** quem a recebe (grupo de tratamento × grupo de controle)",
+                      "testar causa e efeito com mais segurança"
                     ],
                     [
-                      "**saturação**",
-                      "para quando novas entrevistas não trazem nada novo"
+                      "**quase-experimental**",
+                      "há intervenção e grupo de comparação, mas **sem sorteio**",
+                      "avaliar políticas que já estão em curso"
                     ],
                     [
-                      "**grupo focal**",
-                      "discussão em grupo; revela percepções, não proporções"
+                      "**não experimental** (observacional)",
+                      "o pesquisador só observa: levantamento, estudo de caso, pesquisa documental",
+                      "descrever e relacionar variáveis"
                     ],
                     [
-                      "**observação participante**",
-                      "o pesquisador entra no grupo e participa"
+                      "**transversal**",
+                      "dados de um único momento",
+                      "tirar um retrato"
                     ],
                     [
-                      "**estudo de caso**",
-                      "fenômeno atual no contexto real, várias fontes; generalização analítica"
+                      "**longitudinal**",
+                      "as mesmas unidades acompanhadas ao longo do tempo",
+                      "ver a mudança"
+                    ]
+                  ]
+                },
+                "depois": "Quanto aos objetivos, a pesquisa é **exploratória** (aproxima de um problema pouco conhecido e gera hipóteses), **descritiva** (descreve características ou relações entre variáveis) ou **explicativa** (busca os fatores que causam o fenômeno)."
+              },
+              {
+                "t": "Quantitativo × qualitativo × misto",
+                "tabela": {
+                  "cab": [
+                    "Abordagem",
+                    "Pergunta típica",
+                    "Dados e amostra",
+                    "Generalização"
+                  ],
+                  "linhas": [
+                    [
+                      "**quantitativa**",
+                      "quanto? com que frequência? há relação?",
+                      "números; amostra grande, de preferência sorteada",
+                      "estatística: da amostra para a população"
                     ],
                     [
-                      "**misto sequencial explicativo**",
-                      "quanti primeiro, quali explica depois"
+                      "**qualitativa**",
+                      "como? por quê? que sentido as pessoas dão?",
+                      "falas, documentos, observação; poucos casos, escolhidos de propósito",
+                      "analítica: do caso para a teoria, não para proporções"
                     ],
                     [
-                      "**misto sequencial exploratório**",
-                      "quali primeiro, constrói o instrumento quanti"
-                    ],
-                    [
-                      "**misto convergente**",
-                      "os dois ao mesmo tempo, integrados na interpretação"
+                      "**mista**",
+                      "as duas, na mesma pesquisa",
+                      "os dois tipos",
+                      "cada parte com seus limites"
                     ]
                   ]
                 }
               },
               {
-                "t": "Revisões e ética",
-                "texto": "A **revisão sistemática** segue protocolo explícito (pergunta, busca, critérios de inclusão, avaliação de qualidade) e pode ser reproduzida; a **meta-análise** é a síntese estatística, possível só quando os estudos são comparáveis. O **viés de publicação** infla efeitos porque resultados nulos são menos publicados. Na ética, o consentimento só é **esclarecido** se informa riscos e benefícios, e o participante pode desistir a qualquer momento.",
-                "ex": "Uma pesquisa sobre como as empresas leem os guias da ANPD pode começar com um questionário a 500 encarregados (quanti) e depois entrevistar 15 deles para entender os resultados (misto sequencial explicativo)."
+                "t": "Técnicas qualitativas e desenhos mistos",
+                "lista": [
+                  "**entrevista**: estruturada (roteiro fixo), semiestruturada (roteiro flexível) ou aberta",
+                  "**grupo focal**: discussão em grupo conduzida por moderador; revela percepções, não proporções",
+                  "**observação participante**: o pesquisador convive com o grupo que estuda",
+                  "**estudo de caso**: exame aprofundado de um ou poucos casos no contexto real, com várias fontes de evidência",
+                  "**análise de conteúdo**: classificação sistemática de textos e falas em categorias",
+                  "**amostra intencional** e **saturação**: os casos são escolhidos pela riqueza de informação, e a coleta termina quando novas entrevistas nada acrescentam"
+                ],
+                "tabela": {
+                  "cab": [
+                    "Desenho misto",
+                    "Ordem"
+                  ],
+                  "linhas": [
+                    [
+                      "**sequencial explicativo**",
+                      "quantitativo primeiro; a etapa qualitativa explica os números"
+                    ],
+                    [
+                      "**sequencial exploratório**",
+                      "qualitativo primeiro; serve para construir o questionário ou as hipóteses da etapa quantitativa"
+                    ],
+                    [
+                      "**convergente** (paralelo)",
+                      "os dois ao mesmo tempo, confrontados na interpretação"
+                    ]
+                  ]
+                },
+                "mnemo": "Explicativo: o qualitativo **explica depois**. Exploratório: o qualitativo **explora antes**."
+              },
+              {
+                "t": "Validação: quando confiar no resultado",
+                "tabela": {
+                  "cab": [
+                    "Critério",
+                    "Pergunta"
+                  ],
+                  "linhas": [
+                    [
+                      "**validade interna**",
+                      "a relação de causa e efeito vale **dentro do estudo**, ou há explicação alternativa (confusão, seleção)?"
+                    ],
+                    [
+                      "**validade externa**",
+                      "o resultado vale **fora do estudo**, para outras pessoas, lugares e épocas?"
+                    ],
+                    [
+                      "**validade de medida** (de construto)",
+                      "o instrumento mede de fato o conceito que se quer medir?"
+                    ],
+                    [
+                      "**confiabilidade**",
+                      "a medida dá resultados consistentes quando repetida?"
+                    ],
+                    [
+                      "**reprodutibilidade**",
+                      "outro pesquisador, com os **mesmos dados e métodos**, chega ao mesmo resultado?"
+                    ],
+                    [
+                      "**replicabilidade**",
+                      "um **novo estudo**, com novos dados, encontra resultado compatível?"
+                    ],
+                    [
+                      "**triangulação**",
+                      "fontes, métodos ou pesquisadores diferentes apontam para a mesma conclusão?"
+                    ]
+                  ]
+                },
+                "depois": "Um estudo isolado pesa menos que o conjunto: a **revisão sistemática** reúne os estudos por protocolo explícito, e a **meta-análise** combina estatisticamente os resultados, quando são comparáveis.",
+                "atencao": "Confiabilidade não garante validade: a balança desregulada erra sempre igual. E as duas validades competem: o experimento controlado ganha validade interna e se afasta das condições reais."
+              },
+              {
+                "t": "Ética e integridade na pesquisa",
+                "lista": [
+                  "**consentimento livre e esclarecido**: o participante conhece objetivos, riscos e benefícios e pode **desistir a qualquer momento**, sem prejuízo",
+                  "**confidencialidade**: a identidade e os dados dos participantes são protegidos",
+                  "**má conduta científica**: **fabricação** (inventar dados), **falsificação** (alterar dados ou resultados) e **plágio** (apresentar como seu o que é de outro)",
+                  "**conflito de interesses**: declara-se, não se esconde",
+                  "**relato completo**: resultados contrários à hipótese e limitações também são divulgados"
+                ]
               }
             ]
           },
           "chave": [
-            "Hipótese boa é falseável: dá para imaginar dados que a contrariem.",
-            "Validade: mede o que se pretende; confiabilidade: mede sempre igual.",
-            "Qualitativo não generaliza estatisticamente; generaliza analiticamente.",
-            "Misto exige integração, não só justaposição.",
-            "Revisão sistemática tem protocolo reproduzível; meta-análise é a síntese estatística."
+            "Ciência se distingue pelo **método** verificável, não pelo assunto nem pelo acerto.",
+            "Hipótese precisa ser **testável**: deve existir resultado capaz de contrariá-la.",
+            "Experimento tem **sorteio**; quase-experimento tem comparação sem sorteio.",
+            "Validade interna: causa dentro do estudo. Validade externa: generalização para fora dele.",
+            "Confiabilidade é consistência da medida; não garante validade.",
+            "Qualitativo generaliza para a teoria, não para proporções; saturação não é tamanho estatístico.",
+            "Má conduta: fabricação, falsificação e plágio."
           ],
           "armadilhas": [
-            "Trocar sequencial explicativo (quanti antes) por exploratório (quali antes).",
-            "Dizer que saturação é atingir tamanho estatisticamente representativo.",
-            "Tratar confiabilidade como garantia de validade.",
-            "Dizer que estudo de caso não admite nenhuma generalização.",
-            "Tomar indutivo por dedutivo."
+            "A banca diz que partir de casos observados para a regra geral é dedução; o certo é indução, e a conclusão é só provável.",
+            "A banca diz que a hipótese que nenhum dado pode contrariar é a mais sólida; o certo é que hipótese não testável não é científica.",
+            "A banca chama de experimental o estudo sem sorteio; o certo é quase-experimental.",
+            "A banca troca validade interna (causa dentro do estudo) por externa (generalização).",
+            "A banca diz que medida consistente é medida válida; o certo é que confiabilidade não garante validade.",
+            "A banca diz que o sequencial explicativo começa pelo qualitativo; o certo é que começa pelo quantitativo.",
+            "A banca diz que saturação é atingir amostra estatisticamente representativa; o certo é parar quando nada de novo aparece."
           ]
         },
         {
           "id": "mp-juridica",
           "nome": "Pesquisa jurídica: normativa, jurisprudencial e doutrinária",
-          "resumo": "Texto vigente e hierarquia, busca reproduzível de decisões, razão de decidir, mapa da doutrina e jurimetria.",
-          "simples": "Pesquisa jurídica tem três fontes: a norma (sempre no texto vigente), as decisões dos tribunais (lidas no inteiro teor, escolhidas com critério que outro possa repetir) e a doutrina (mais de um autor, com as divergências). A jurimetria trata processos e decisões como dados.",
-          "artigos": [],
+          "resumo": "Fontes primárias e secundárias, pesquisa normativa (texto vigente, hierarquia e revogação), jurisprudencial (busca reproduzível, razão de decidir) e doutrinária (correntes, citação e revisão de literatura).",
+          "simples": "Pesquisa jurídica responde a uma pergunta de direito mostrando o caminho. São três frentes: a norma, lida sempre na redação que está em vigor; as decisões dos tribunais, escolhidas com critérios que outra pessoa possa repetir e lidas por inteiro, porque o resumo não mostra o fundamento; e a doutrina, com mais de um autor e as divergências. Norma e decisão são fontes primárias; o que se escreve sobre elas é fonte secundária, que ajuda a entender, mas não substitui a leitura do original.",
+          "artigos": [
+            "lindb:1",
+            "lindb:2",
+            "cf88:103-A"
+          ],
           "licao": {
-            "ideia": "A **pesquisa normativa** confere o **texto vigente**, as alterações, as revogações e a hierarquia. A **jurisprudencial** define **critérios de busca reproduzíveis** e lê o **inteiro teor**, porque a ementa é só resumo. A **doutrinária** mapeia vários autores e as divergências. A **jurimetria** aplica estatística ao direito, com os mesmos cuidados de correlação e causalidade.",
+            "ideia": "A pesquisa jurídica tem três frentes: **normativa** (o texto vigente e seu lugar na hierarquia), **jurisprudencial** (decisões escolhidas por critérios declarados e lidas no inteiro teor) e **doutrinária** (vários autores e as divergências). Em todas, o método é o mesmo: **mostrar o caminho** e não escolher só o que confirma a tese.",
             "mapa": {
               "centro": "Pesquisa jurídica",
               "ramos": [
                 {
+                  "t": "Fontes",
+                  "f": [
+                    "primária: norma e decisão",
+                    "secundária: doutrina, resumos, notícias"
+                  ]
+                },
+                {
                   "t": "Normativa",
                   "f": [
-                    "texto vigente",
-                    "alterações e revogações",
-                    "hierarquia e regulamentos"
+                    "redação vigente",
+                    "vigência e revogação",
+                    "hierarquia e remissões"
                   ]
                 },
                 {
                   "t": "Jurisprudencial",
                   "f": [
-                    "recorte de tempo e tribunais",
-                    "termos de busca",
-                    "inteiro teor, não só ementa"
+                    "recorte e termos de busca",
+                    "critérios de seleção",
+                    "inteiro teor"
+                  ]
+                },
+                {
+                  "t": "Na decisão",
+                  "f": [
+                    "ratio decidendi: fundamento",
+                    "obiter dictum: de passagem",
+                    "ementa: resumo"
                   ]
                 },
                 {
                   "t": "Doutrinária",
                   "f": [
-                    "vários autores",
-                    "registrar divergências"
+                    "várias correntes",
+                    "citação conferível",
+                    "revisão narrativa × sistemática"
                   ]
                 },
                 {
-                  "t": "Jurimetria",
+                  "t": "Tipos",
                   "f": [
-                    "decisões como dados",
-                    "tempo de tramitação",
-                    "correlação não é causa"
+                    "dogmática: o que a norma diz",
+                    "empírica: o que acontece",
+                    "jurimetria: decisões como dados"
                   ]
                 }
               ]
             },
             "partes": [
               {
-                "t": "Os erros mais cobrados",
+                "t": "Por que pesquisar direito com método",
+                "texto": "Uma resposta jurídica só convence se o leitor puder conferi-la: qual norma, em que redação, quais decisões, quais autores. O erro mais comum é juntar só o que **confirma a tese** e calar sobre o resto.",
                 "tabela": {
                   "cab": [
-                    "Fonte",
-                    "Erro",
-                    "Correto"
+                    "Tipo de pesquisa",
+                    "O que faz",
+                    "Pergunta"
                   ],
                   "linhas": [
                     [
-                      "norma",
-                      "usar texto desatualizado",
-                      "conferir a redação vigente e a regulamentação"
+                      "**dogmática**",
+                      "interpreta e sistematiza o direito posto",
+                      "o que a norma determina?"
                     ],
                     [
-                      "jurisprudência",
-                      "ler só a ementa",
-                      "achar a razão de decidir nos votos"
+                      "**empírica em direito**",
+                      "observa, com dados, como o direito funciona na prática (decisões contadas, entrevistas)",
+                      "o que de fato acontece?"
+                    ]
+                  ]
+                },
+                "depois": "**Jurimetria** é a estatística aplicada ao direito: trata processos e decisões como dados, com os mesmos cuidados de amostra e de causalidade das outras pesquisas empíricas."
+              },
+              {
+                "t": "Fontes primárias × secundárias",
+                "tabela": {
+                  "cab": [
+                    "Fonte",
+                    "O que é",
+                    "Uso"
+                  ],
+                  "linhas": [
+                    [
+                      "**primária**",
+                      "o próprio direito: Constituição, leis, decretos e resoluções, na publicação oficial, e decisões, no inteiro teor",
+                      "é o que se cita como fundamento"
                     ],
                     [
-                      "jurisprudência",
-                      "escolher decisões que confirmam a tese",
-                      "critérios explícitos de busca e seleção"
+                      "**secundária**",
+                      "o que se escreve sobre o direito: doutrina, manuais, comentários, resumos, informativos e notícias de julgamento",
+                      "ajuda a localizar e a entender a fonte primária; não a substitui"
+                    ]
+                  ]
+                },
+                "atencao": "O texto compilado (com as alterações já inseridas) é a melhor ferramenta para ler a redação atual, mas a prova do que foi publicado é a publicação oficial. Notícia sobre julgamento não é a decisão: confira o original."
+              },
+              {
+                "t": "Pesquisa normativa",
+                "passos": [
+                  "Localize a norma em fonte oficial e leia o texto compilado.",
+                  "Confira a **redação vigente** de cada dispositivo: alterações, inclusões e revogações.",
+                  "Verifique a **vigência**: salvo disposição contrária, a lei começa a vigorar **45 dias** depois de oficialmente publicada (LINDB, art. 1º).",
+                  "Situe a norma na **hierarquia**: Constituição, leis, decretos regulamentares, atos do órgão ou da agência.",
+                  "Siga as **remissões** e a regulamentação: muitas vezes o prazo e o procedimento estão no regulamento.",
+                  "Registre a data da consulta: a norma pode mudar depois."
+                ],
+                "tabela": {
+                  "cab": [
+                    "Situação (LINDB, art. 2º)",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "revogação **expressa**",
+                      "a lei posterior declara que revoga a anterior (§ 1º)"
                     ],
                     [
-                      "doutrina",
-                      "um autor famoso = posição pacífica",
-                      "mapear autores e divergências"
+                      "revogação **tácita**",
+                      "a lei posterior é incompatível com a anterior ou regula inteiramente a matéria (§ 1º)"
                     ],
                     [
-                      "jurimetria",
-                      "associação = causa",
-                      "considerar seleção de casos e outras variáveis"
+                      "lei nova **a par** das existentes",
+                      "disposições gerais ou especiais ao lado das já existentes não revogam nem modificam a lei anterior (§ 2º)"
+                    ],
+                    [
+                      "lei revogadora perde a vigência",
+                      "salvo disposição em contrário, a lei revogada **não se restaura** (§ 3º)"
+                    ]
+                  ]
+                },
+                "atencao": "Sem prazo de vigência temporária, a lei vigora até que outra a modifique ou revogue (art. 2º, caput): desuso não revoga lei."
+              },
+              {
+                "t": "Pesquisa jurisprudencial: busca que outro possa repetir",
+                "passos": [
+                  "Formule a pergunta (como os tribunais decidem X?).",
+                  "Defina o **recorte**: tribunais, órgãos julgadores e período.",
+                  "Escolha e registre os **termos de busca**, com sinônimos.",
+                  "Fixe os **critérios de inclusão e de exclusão** antes de ler os resultados.",
+                  "Leia o **inteiro teor** das decisões selecionadas.",
+                  "Relate quantas decisões apareceram, quantas ficaram e por quê."
+                ],
+                "ex": "Pergunta: como o tribunal trata o pedido de indenização por vazamento de dados? Recorte: acórdãos de 2021 a 2025. Termos: “vazamento de dados” e “incidente de segurança”. Resultado relatado: 140 decisões encontradas, 92 pertinentes, 60 negam a indenização sem prova de dano.",
+                "porque": "Com critérios declarados, outro pesquisador refaz a busca e chega ao mesmo conjunto. Sem eles, o leitor não sabe se as decisões citadas representam o tribunal ou só a tese de quem escreveu."
+              },
+              {
+                "t": "Dentro da decisão: ratio decidendi × obiter dictum",
+                "tabela": {
+                  "cab": [
+                    "Elemento",
+                    "O que é",
+                    "Peso"
+                  ],
+                  "linhas": [
+                    [
+                      "**ratio decidendi** (razão de decidir)",
+                      "o fundamento **necessário** para a conclusão do julgamento",
+                      "é o que serve de precedente para casos semelhantes"
+                    ],
+                    [
+                      "**obiter dictum** (dito de passagem)",
+                      "comentário lateral, dispensável para decidir o caso",
+                      "não vincula; vale como argumento"
+                    ],
+                    [
+                      "**ementa**",
+                      "resumo do julgado",
+                      "serve para localizar; não substitui a leitura dos votos"
+                    ],
+                    [
+                      "**voto vencido**",
+                      "posição que perdeu no colegiado",
+                      "não expressa o entendimento do tribunal"
+                    ]
+                  ]
+                },
+                "mnemo": "Teste da retirada: se, tirando o trecho, a conclusão do julgamento continua de pé, o trecho era **obiter dictum**."
+              },
+              {
+                "t": "Decisão isolada, jurisprudência e súmula",
+                "tabela": {
+                  "cab": [
+                    "Termo",
+                    "Sentido"
+                  ],
+                  "linhas": [
+                    [
+                      "**decisão isolada**",
+                      "um julgado; sozinho, não prova o entendimento do tribunal"
+                    ],
+                    [
+                      "**jurisprudência**",
+                      "decisões reiteradas no mesmo sentido"
+                    ],
+                    [
+                      "**precedente**",
+                      "decisão cujo fundamento serve de parâmetro para casos futuros semelhantes"
+                    ],
+                    [
+                      "**súmula**",
+                      "enunciado que resume entendimento consolidado do tribunal"
+                    ],
+                    [
+                      "**súmula vinculante**",
+                      "aprovada pelo STF por **dois terços** dos membros, após reiteradas decisões sobre matéria constitucional; vincula os demais órgãos do Judiciário e a administração pública direta e indireta, em todas as esferas (CF, art. 103-A)"
+                    ]
+                  ]
+                },
+                "atencao": "Antes de citar, verifique se o entendimento continua atual (pode ter sido superado) e de quem é a decisão: a de um relator sozinho (monocrática) pesa menos que a do colegiado."
+              },
+              {
+                "t": "Pesquisa doutrinária e revisão de literatura",
+                "lista": [
+                  "mapeie **vários autores** e registre as correntes: a majoritária, a minoritária e os pontos de divergência",
+                  "o prestígio de um autor não torna a posição pacífica: vale o fundamento, não o nome",
+                  "cite de modo conferível: citação **direta** (transcrição, entre aspas) ou **indireta** (paráfrase), sempre com a fonte",
+                  "**apud**: citação de obra a que não se teve acesso, feita por intermédio de outro autor e declarada como tal"
+                ],
+                "tabela": {
+                  "cab": [
+                    "Revisão",
+                    "Como é feita"
+                  ],
+                  "linhas": [
+                    [
+                      "**narrativa**",
+                      "o autor escolhe livremente o que ler; boa para apresentar o tema; não pode ser refeita por outro"
+                    ],
+                    [
+                      "**sistemática**",
+                      "segue **protocolo explícito**: pergunta, bases e termos de busca, critérios de inclusão e avaliação da qualidade dos estudos"
+                    ],
+                    [
+                      "**meta-análise**",
+                      "síntese **estatística** dos resultados de vários estudos; só cabe quando eles são comparáveis"
                     ]
                   ]
                 }
@@ -5987,210 +6336,525 @@
             ]
           },
           "chave": [
-            "Norma: sempre o texto vigente, com alterações e hierarquia.",
-            "Jurisprudência: critérios de busca explícitos e inteiro teor.",
-            "Doutrina: mais de um autor e as divergências.",
-            "Jurimetria: estatística aplicada a processos e decisões."
+            "Norma e decisão são fontes **primárias**; doutrina, resumos e notícias são **secundárias**.",
+            "Lei começa a vigorar 45 dias depois de publicada, salvo disposição contrária (LINDB, art. 1º).",
+            "Lei revogada não se restaura quando a revogadora perde a vigência, salvo disposição em contrário.",
+            "Pesquisa jurisprudencial: recorte, termos e critérios declarados; leitura do inteiro teor.",
+            "**Ratio decidendi** é o fundamento necessário; **obiter dictum** é dito de passagem e não vincula.",
+            "Súmula vinculante: STF, dois terços, matéria constitucional; alcança Judiciário e administração pública.",
+            "Doutrina: mais de um autor, com as divergências; revisão sistemática tem protocolo."
           ],
           "armadilhas": [
-            "Dizer que a ementa basta para conhecer a razão de decidir.",
-            "Tomar um único autor como prova de posição pacífica.",
-            "Ler associação jurimétrica como causa."
+            "A banca diz que a ementa basta para conhecer o fundamento; o certo é ler o inteiro teor.",
+            "A banca diz que todo trecho do voto vincula casos futuros; o certo é que só a ratio decidendi serve de precedente.",
+            "A banca chama de jurisprudência uma decisão isolada; o certo é que jurisprudência supõe decisões reiteradas.",
+            "A banca diz que a publicação original de 2019 prova o texto vigente; o certo é conferir alterações e revogações posteriores.",
+            "A banca diz que a lei revogada volta a valer quando a revogadora é revogada; o certo é que não, salvo disposição em contrário.",
+            "A banca diz que lei nova com disposições especiais revoga a lei geral anterior; o certo é que, a par das existentes, não revoga nem modifica.",
+            "A banca diz que selecionar as decisões favoráveis é recorte legítimo; o certo é fixar critérios antes de ler os resultados."
           ]
         },
         {
           "id": "mp-comparado",
           "nome": "Direito comparado e análise comparativa de marcos regulatórios",
-          "resumo": "Método funcional, seleção justificada dos casos, contexto institucional e transplantes jurídicos.",
-          "simples": "Comparar leis de países diferentes não é comparar nomes de institutos, e sim como cada país resolve o mesmo problema. Textos parecidos podem funcionar de modo diferente, porque autoridades, tribunais e cultura jurídica mudam o resultado.",
-          "artigos": [],
+          "resumo": "Direito comparado como método, macro e microcomparação, famílias jurídicas, método funcional, seleção de ordenamentos, transplante jurídico e a experiência internacional na AIR.",
+          "simples": "Comparar o direito de países diferentes não é pôr duas leis lado a lado e procurar palavras iguais. A pergunta certa é: como cada país resolve o mesmo problema? Um país pode não ter o instituto com aquele nome e resolver a questão por outro caminho. Também não basta ler o texto: autoridades, tribunais e costumes mudam o efeito da mesma regra. Por isso, trazer uma solução de fora (o transplante jurídico) exige ver que problema ela resolvia lá e adaptá-la ao lugar de destino.",
+          "artigos": [
+            "dec10411:6",
+            "lgpd:7",
+            "lgpd:52",
+            "gdpr:6",
+            "gdpr:83"
+          ],
           "licao": {
-            "ideia": "O **método funcional** compara como ordenamentos resolvem o **mesmo problema prático**. A escolha dos países deve ser **justificada** pelo objetivo do estudo. Textos semelhantes (LGPD e GDPR) não garantem efeitos iguais: o **contexto institucional** pesa. Importar uma solução estrangeira (**transplante**) exige adaptá-la.",
+            "ideia": "Direito comparado é, antes de tudo, um **método**: confrontar ordenamentos para explicar semelhanças e diferenças. O **método funcional** parte do **problema**, não do nome do instituto, e olha a regra em seu **contexto**. Importar uma solução (**transplante jurídico**) pede adaptação, porque a regra viaja e o contexto fica.",
             "mapa": {
-              "centro": "Comparar marcos",
+              "centro": "Direito comparado",
               "ramos": [
                 {
-                  "t": "Método",
+                  "t": "Para quê",
                   "f": [
-                    "funcional: mesmo problema",
-                    "não comparar só nomes"
+                    "conhecer o próprio direito",
+                    "subsidiar lei e regulação",
+                    "harmonizar regras"
                   ]
                 },
                 {
-                  "t": "Casos",
+                  "t": "Escala",
                   "f": [
-                    "seleção justificada",
-                    "semelhantes ou contrastantes"
+                    "macro: sistemas e famílias",
+                    "micro: institutos e problemas"
                   ]
                 },
                 {
-                  "t": "Contexto",
+                  "t": "Método funcional",
                   "f": [
-                    "capacidade da autoridade",
-                    "tribunais",
-                    "cultura jurídica"
+                    "mesmo problema",
+                    "equivalentes funcionais",
+                    "contexto de aplicação"
+                  ]
+                },
+                {
+                  "t": "Seleção",
+                  "f": [
+                    "critério declarado",
+                    "casos semelhantes ou contrastantes"
                   ]
                 },
                 {
                   "t": "Transplante",
                   "f": [
-                    "adaptar ao local",
-                    "mesma regra, efeito diferente"
+                    "regra importada",
+                    "adaptar ao destino",
+                    "efeito pode mudar"
+                  ]
+                },
+                {
+                  "t": "Regulação",
+                  "f": [
+                    "experiência internacional na AIR",
+                    "LGPD × GDPR"
                   ]
                 }
               ]
             },
             "partes": [
               {
-                "t": "Na prática regulatória",
-                "texto": "O Decreto 10.411/2020 pede, no relatório de AIR, o **mapeamento da experiência internacional** sobre o problema regulatório (art. 6º, IX). É a análise comparada a serviço da decisão: o que outros países fizeram, com que resultado e em que contexto.",
-                "ex": "Antes de regular a verificação de idade, a ANPD pode comparar o modelo europeu (DSA), o britânico (Online Safety Act) e o australiano, olhando o problema que cada um quis resolver e como foi aplicado."
+                "t": "Para que comparar",
+                "texto": "Direito comparado não é um ramo do direito, como o civil ou o penal: é um **método** de estudo, que confronta ordenamentos diferentes.",
+                "lista": [
+                  "conhecer melhor o **próprio direito**, vendo que há outras soluções possíveis",
+                  "buscar soluções já testadas antes de **legislar ou regular**",
+                  "**harmonizar** regras entre países (fluxo internacional de dados, por exemplo)",
+                  "interpretar normas inspiradas em modelo estrangeiro, como a LGPD em relação ao GDPR"
+                ],
+                "atencao": "Direito comparado não é direito estrangeiro. Descrever a lei de outro país é só o primeiro passo; comparar é confrontar e explicar as diferenças."
+              },
+              {
+                "t": "Macrocomparação × microcomparação",
+                "tabela": {
+                  "cab": [
+                    "Escala",
+                    "O que compara",
+                    "Exemplo"
+                  ],
+                  "linhas": [
+                    [
+                      "**macrocomparação**",
+                      "sistemas ou famílias jurídicas inteiras: fontes, estrutura, modo de raciocinar",
+                      "civil law × common law"
+                    ],
+                    [
+                      "**microcomparação**",
+                      "institutos ou problemas específicos",
+                      "como cada país trata a comunicação de incidentes de segurança"
+                    ]
+                  ]
+                },
+                "depois": "Nas duas grandes famílias: na **civil law** (romano-germânica, a do Brasil), a fonte principal é a lei escrita; na **common law** (Inglaterra, Estados Unidos), o precedente judicial tem papel central.",
+                "atencao": "A diferença é de ênfase, não absoluta: países de common law têm muitas leis escritas, e o Brasil adota precedentes vinculantes."
+              },
+              {
+                "t": "Método funcional",
+                "texto": "A pergunta não é “que país tem o instituto X?”, e sim “como cada ordenamento resolve o **problema** Y?”. Comparam-se soluções que cumprem a mesma **função**, ainda que tenham nomes e formas diferentes: os **equivalentes funcionais**.",
+                "passos": [
+                  "Formule o problema em termos neutros, sem os conceitos do seu próprio direito.",
+                  "Escolha os ordenamentos e **justifique** a escolha.",
+                  "Descreva cada solução em seu contexto: lei, decisões e prática das autoridades.",
+                  "Confronte semelhanças e diferenças.",
+                  "Explique as diferenças: história, instituições, cultura jurídica.",
+                  "Avalie qual solução serve ao objetivo do estudo."
+                ],
+                "ex": "Um país pode não ter a figura do “encarregado” e, mesmo assim, garantir um canal de contato com o titular por outro mecanismo. Quem compara nomes conclui que há lacuna; quem compara funções vê que o problema foi resolvido de outro modo."
+              },
+              {
+                "t": "Seleção dos ordenamentos e erros de comparação",
+                "tabela": {
+                  "cab": [
+                    "Erro",
+                    "Por que engana"
+                  ],
+                  "linhas": [
+                    [
+                      "comparar **nomes**",
+                      "o mesmo nome pode designar coisas diferentes, e nomes diferentes, a mesma função"
+                    ],
+                    [
+                      "ler só o **texto da lei**",
+                      "a aplicação por autoridades e tribunais pode ser outra (direito nos livros × direito em ação)"
+                    ],
+                    [
+                      "escolher países por conveniência",
+                      "idioma e acesso fácil não são critério; a seleção sem justificativa enviesa a conclusão"
+                    ],
+                    [
+                      "escolher só os que confirmam a tese",
+                      "é seleção tendenciosa, como na pesquisa de jurisprudência"
+                    ],
+                    [
+                      "ignorar o **contexto**",
+                      "capacidade da autoridade, tribunais e cultura jurídica mudam o efeito da mesma regra"
+                    ],
+                    [
+                      "traduzir termo a termo",
+                      "conceitos jurídicos raramente têm correspondência exata"
+                    ]
+                  ]
+                },
+                "porque": "A escolha dos países depende do objetivo: casos parecidos ajudam a isolar o efeito de uma regra; casos contrastantes mostram o leque de soluções. Nos dois casos, o critério precisa estar escrito."
+              },
+              {
+                "t": "Transplante jurídico",
+                "texto": "**Transplante jurídico** é a adoção, por um ordenamento, de regra ou instituto criado em outro; a expressão foi difundida por Alan Watson. A crítica clássica é que a regra viaja, mas o contexto não: no destino, ela pode funcionar de outro modo, ficar sem uso ou gerar efeitos inesperados.",
+                "lista": [
+                  "identificar o **problema** que o instituto resolve na origem",
+                  "verificar se esse problema existe, do mesmo modo, no destino",
+                  "**adaptar** às instituições locais (quem aplica, com que recursos, com que controle)",
+                  "acompanhar os efeitos depois da adoção"
+                ],
+                "atencao": "Transplante não é cópia que garante o mesmo resultado, e também não é proibido: é prática comum, que exige adaptação."
+              },
+              {
+                "t": "Análise comparativa de marcos regulatórios",
+                "texto": "Comparar marcos regulatórios é aplicar o método a leis de regulação: o que cada um exige, quem fiscaliza e com que resultado. O Decreto 10.411/2020 pede esse olhar no relatório de AIR: o **mapeamento da experiência internacional** quanto às medidas adotadas para resolver o problema regulatório (art. 6º, IX).",
+                "tabela": {
+                  "cab": [
+                    "Ponto",
+                    "LGPD",
+                    "GDPR"
+                  ],
+                  "linhas": [
+                    [
+                      "hipóteses que autorizam o tratamento",
+                      "**dez** (art. 7º)",
+                      "**seis** (art. 6º)"
+                    ],
+                    [
+                      "teto da multa",
+                      "até **2%** do faturamento no Brasil, limitada a **R$ 50 milhões** por infração (art. 52, II)",
+                      "no patamar mais alto, até **20 milhões de euros** ou **4%** do faturamento anual mundial, o que for maior (art. 83)"
+                    ]
+                  ]
+                },
+                "atencao": "A tabela é só a etapa de descrição. Texto parecido não garante efeito igual: falta explicar por que as diferenças existem e como cada autoridade aplica a regra."
               }
             ]
           },
           "chave": [
-            "Método funcional: compara soluções para o mesmo problema.",
-            "Seleção dos países precisa de critério.",
-            "Texto parecido não garante resultado parecido.",
-            "AIR inclui o mapeamento da experiência internacional."
+            "Direito comparado é método de confronto entre ordenamentos; não se confunde com direito estrangeiro.",
+            "Macrocomparação: sistemas e famílias. Microcomparação: institutos e problemas.",
+            "**Método funcional**: parte do problema e procura equivalentes funcionais.",
+            "A escolha dos ordenamentos precisa de critério declarado.",
+            "Texto semelhante não garante efeito semelhante: o contexto de aplicação pesa.",
+            "**Transplante jurídico**: importar regra ou instituto; exige adaptação ao destino.",
+            "O relatório de AIR traz o mapeamento da experiência internacional (Decreto 10.411, art. 6º, IX)."
           ],
           "armadilhas": [
-            "Dizer que a semelhança de texto dispensa o exame do contexto.",
-            "Dizer que a escolha dos países é irrelevante.",
-            "Comparar apenas os nomes dos institutos."
+            "A banca diz que comparar é descrever a lei estrangeira; o certo é confrontar e explicar as diferenças.",
+            "A banca diz que o método funcional parte do nome do instituto; o certo é partir do problema.",
+            "A banca diz que a falta de instituto com o mesmo nome revela lacuna; o certo é procurar o equivalente funcional.",
+            "A banca diz que a semelhança de texto dispensa o exame do contexto; o certo é que a aplicação pode ser diferente.",
+            "A banca diz que a escolha dos países é livre e não precisa de justificativa; o certo é declarar o critério.",
+            "A banca diz que o instituto transplantado produz o mesmo efeito da origem; o certo é que depende do contexto de destino.",
+            "A banca chama de microcomparação o confronto entre famílias jurídicas; o certo é macrocomparação.",
+            "A banca diz que a experiência internacional é facultativa no relatório de AIR; o certo é que o art. 6º, IX, a inclui."
           ]
         },
         {
           "id": "mp-dados",
           "nome": "Métodos quantitativos: medida, amostragem, coleta e tratamento de dados",
-          "resumo": "Escalas de medida, medidas de posição e dispersão, amostragem, questionários, erros não amostrais, tratamento e integração de bases.",
-          "simples": "Antes de analisar, é preciso medir bem e escolher bem quem entra na amostra. A escala da variável diz que contas fazem sentido; a amostra probabilística permite generalizar; o questionário precisa de perguntas simples e neutras; e os dados faltantes, duplicados ou de bases diferentes precisam de tratamento antes do cruzamento.",
+          "resumo": "Dados primários e secundários, técnicas de coleta, escalas de medida, amostragem probabilística e não probabilística, erro amostral e viés, tratamento de dados, correlação e causalidade, tendências e limitações.",
+          "simples": "Toda conclusão com números depende de três coisas: de onde vieram os dados, quem entrou na amostra e como os dados foram arrumados. Só a amostra sorteada permite falar da população inteira com margem de erro. Aumentar a amostra diminui o erro do acaso, mas não conserta amostra torta: se só responde quem quer, o resultado continua desviado, com mil ou com um milhão de respostas. Na análise, duas coisas que andam juntas não provam que uma causa a outra. E todo relatório honesto diz o que os dados não permitem concluir.",
           "artigos": [],
           "licao": {
-            "ideia": "A **escala** da variável (nominal, ordinal, intervalar, razão) define as operações possíveis. **Média, mediana e moda** resumem a posição; **desvio padrão** e **coeficiente de variação**, a dispersão. Só a **amostra probabilística** permite generalização estatística. Aumentar a amostra reduz o **erro amostral**, mas não corrige **erros não amostrais** (pergunta ruim, não resposta, registro).",
+            "ideia": "O caminho é **coletar, tratar, analisar e interpretar**. Só a **amostra probabilística** (por sorteio) permite generalizar com margem de erro. O **erro amostral** cai quando a amostra cresce; o **viés** não. Na análise, **correlação não é causalidade**, e as **limitações** são declaradas.",
             "mapa": {
-              "centro": "Dados quantitativos",
+              "centro": "Dados e evidências",
               "ramos": [
                 {
-                  "t": "Escalas",
+                  "t": "Coleta",
                   "f": [
-                    "nominal",
-                    "ordinal",
-                    "intervalar (zero arbitrário)",
-                    "razão (zero absoluto)"
+                    "dados primários × secundários",
+                    "questionário, entrevista, observação",
+                    "registros administrativos"
                   ]
                 },
                 {
-                  "t": "Resumo",
+                  "t": "Medida",
                   "f": [
-                    "média, mediana, moda",
-                    "desvio padrão, CV",
-                    "assimetria"
+                    "nominal",
+                    "ordinal",
+                    "intervalar",
+                    "de razão"
                   ]
                 },
                 {
                   "t": "Amostragem",
                   "f": [
-                    "aleatória, estratificada, conglomerados, sistemática",
-                    "conveniência, bola de neve, cotas"
+                    "probabilística: sorteio",
+                    "não probabilística: sem sorteio"
                   ]
                 },
                 {
-                  "t": "Coleta",
+                  "t": "Erros",
                   "f": [
-                    "pergunta simples e neutra",
-                    "Likert é ordinal",
-                    "desejabilidade social"
+                    "amostral: acaso, cai com n",
+                    "viés: sistemático, não cai"
                   ]
                 },
                 {
                   "t": "Tratamento",
                   "f": [
-                    "faltantes e imputação",
-                    "harmonizar códigos",
-                    "pseudonimizar"
+                    "limpeza e padronização",
+                    "faltantes e extremos",
+                    "documentar"
+                  ]
+                },
+                {
+                  "t": "Análise",
+                  "f": [
+                    "correlação ≠ causa",
+                    "tendência e sazonalidade",
+                    "limitações declaradas"
                   ]
                 }
               ]
             },
             "partes": [
               {
-                "t": "Medidas que o Cebraspe troca",
-                "tabela": {
-                  "cab": [
-                    "Medida",
-                    "O que diz"
-                  ],
-                  "linhas": [
-                    [
-                      "**mediana**",
-                      "valor central; resiste a extremos"
-                    ],
-                    [
-                      "**moda**",
-                      "valor mais frequente; serve até para nominais"
-                    ],
-                    [
-                      "**desvio padrão**",
-                      "dispersão na unidade da variável; raiz da variância"
-                    ],
-                    [
-                      "**coeficiente de variação**",
-                      "desvio ÷ média; compara dispersões de escalas diferentes"
-                    ],
-                    [
-                      "**assimetria à direita**",
-                      "cauda longa de valores altos; média > mediana"
-                    ]
-                  ]
-                }
+                "t": "Por que começar pelos dados",
+                "texto": "Nenhuma técnica de análise conserta dado mal coletado. Por isso a banca pergunta menos pela fórmula e mais pelo julgamento: essa amostra permite essa conclusão?",
+                "passos": [
+                  "**Coleta**: de quem e como os dados são obtidos.",
+                  "**Tratamento**: limpeza, padronização e documentação.",
+                  "**Análise**: resumo, relações entre variáveis, tendências.",
+                  "**Interpretação**: o que os dados permitem, e o que não permitem, concluir."
+                ]
               },
               {
-                "t": "Amostra e erros",
+                "t": "De onde vêm os dados",
                 "tabela": {
                   "cab": [
-                    "Situação",
-                    "Consequência"
+                    "Tipo",
+                    "O que é",
+                    "Cuidado"
                   ],
                   "linhas": [
                     [
-                      "amostra por conveniência ou bola de neve",
-                      "não probabilística; não generaliza"
+                      "**dados primários**",
+                      "coletados pelo pesquisador para aquela pesquisa: questionário (survey), entrevista, observação, experimento",
+                      "sob medida, mas caros e demorados"
                     ],
                     [
-                      "sistemática com lista periódica",
-                      "pode pegar sempre o mesmo tipo de elemento"
-                    ],
-                    [
-                      "população muito maior",
-                      "o tamanho da amostra quase não muda"
-                    ],
-                    [
-                      "não resposta diferente entre grupos",
-                      "viés, qualquer que seja a taxa de resposta"
-                    ],
-                    [
-                      "imputação pela média",
-                      "reduz artificialmente a variabilidade"
+                      "**dados secundários**",
+                      "já existem e foram produzidos para outra finalidade: registros administrativos, estatísticas oficiais, processos",
+                      "baratos; é preciso saber o que de fato medem e como foram registrados"
                     ]
                   ]
-                }
+                },
+                "lista": [
+                  "pergunta de questionário: simples, **uma ideia por pergunta** e sem induzir a resposta",
+                  "**pré-teste**: aplicar a poucas pessoas antes, para achar perguntas ambíguas",
+                  "**desejabilidade social**: o respondente tende a dar a resposta bem-vista, não a verdadeira"
+                ],
+                "ex": "O número de incidentes comunicados à ANPD é dado secundário. Se ele sobe depois de uma regra que facilita a comunicação, pode ter subido o registro, e não a quantidade de incidentes."
+              },
+              {
+                "t": "Escalas de medida",
+                "tabela": {
+                  "cab": [
+                    "Escala",
+                    "O que permite",
+                    "Exemplo"
+                  ],
+                  "linhas": [
+                    [
+                      "**nominal**",
+                      "classificar e contar",
+                      "setor da empresa"
+                    ],
+                    [
+                      "**ordinal**",
+                      "ordenar, sem distância fixa entre os níveis",
+                      "grau de concordância (escala Likert)"
+                    ],
+                    [
+                      "**intervalar**",
+                      "medir diferenças; o zero é arbitrário",
+                      "temperatura em graus Celsius"
+                    ],
+                    [
+                      "**de razão**",
+                      "medir proporções; o zero é ausência",
+                      "faturamento, número de incidentes"
+                    ]
+                  ]
+                },
+                "atencao": "Só na escala de razão faz sentido dizer “o dobro”: 20 °C não é o dobro de 10 °C. A escala define a conta possível: moda serve a qualquer escala; mediana exige ordem; média exige distância entre os valores."
+              },
+              {
+                "t": "Amostragem probabilística × não probabilística",
+                "texto": "**População** é o conjunto que interessa; **amostra**, a parte observada; **censo**, a observação de todos. Na amostra **probabilística**, cada elemento tem probabilidade conhecida, e maior que zero, de ser sorteado: só ela permite calcular margem de erro e generalizar para a população.",
+                "tabela": {
+                  "cab": [
+                    "Família",
+                    "Tipo",
+                    "Como escolhe"
+                  ],
+                  "linhas": [
+                    [
+                      "probabilística",
+                      "**aleatória simples**",
+                      "sorteio direto em uma lista; todos com a mesma chance"
+                    ],
+                    [
+                      "probabilística",
+                      "**sistemática**",
+                      "um a cada k elementos da lista, com início sorteado"
+                    ],
+                    [
+                      "probabilística",
+                      "**estratificada**",
+                      "divide a população em grupos homogêneos (estratos) e sorteia dentro de **todos** eles"
+                    ],
+                    [
+                      "probabilística",
+                      "**por conglomerados**",
+                      "sorteia **grupos inteiros** (municípios, escolas) e pesquisa dentro dos sorteados"
+                    ],
+                    [
+                      "não probabilística",
+                      "**por conveniência**",
+                      "entra quem está à mão"
+                    ],
+                    [
+                      "não probabilística",
+                      "**intencional** (por julgamento)",
+                      "o pesquisador escolhe os casos"
+                    ],
+                    [
+                      "não probabilística",
+                      "**por cotas**",
+                      "preenche proporções (sexo, idade) sem sorteio"
+                    ],
+                    [
+                      "não probabilística",
+                      "**bola de neve**",
+                      "um participante indica o seguinte"
+                    ]
+                  ]
+                },
+                "mnemo": "Estratos: sorteio **em todos** os grupos. Conglomerados: sorteio **de** grupos."
+              },
+              {
+                "t": "Erro amostral × viés",
+                "tabela": {
+                  "cab": [
+                    "Ponto",
+                    "Erro amostral",
+                    "Viés (erro sistemático)"
+                  ],
+                  "linhas": [
+                    [
+                      "origem",
+                      "o acaso do sorteio: cada amostra dá um valor um pouco diferente",
+                      "defeito do desenho: cobertura, seleção, não resposta, pergunta mal feita"
+                    ],
+                    [
+                      "direção",
+                      "para mais ou para menos",
+                      "sempre para o mesmo lado"
+                    ],
+                    [
+                      "aumentar a amostra",
+                      "**reduz**",
+                      "**não corrige**"
+                    ],
+                    [
+                      "onde aparece",
+                      "na margem de erro e no intervalo de confiança",
+                      "fora da margem de erro; precisa ser investigado e declarado"
+                    ]
+                  ]
+                },
+                "lista": [
+                  "**viés de cobertura**: o cadastro usado deixa parte da população de fora",
+                  "**viés de seleção** (autosseleção): só entra quem quis responder",
+                  "**viés de não resposta**: quem não responde é diferente de quem responde",
+                  "**viés de medida**: pergunta indutora, desejabilidade social, registro errado"
+                ],
+                "atencao": "Enquete aberta com 100 mil respostas voluntárias não vale mais que amostra sorteada de mil pessoas, e não tem margem de erro. Em população grande, o tamanho necessário da amostra quase não cresce com o tamanho da população."
+              },
+              {
+                "t": "Tratamento dos dados",
+                "passos": [
+                  "**Limpar**: retirar duplicatas, corrigir erros de digitação, padronizar códigos e unidades.",
+                  "**Dados faltantes**: entender por que faltam; excluir ou preencher (imputar) muda o resultado, e imputar pela média reduz artificialmente a variação.",
+                  "**Valores extremos** (outliers): investigar antes de excluir; pode ser erro ou o caso mais importante.",
+                  "**Integrar bases**: conferir se as chaves e as definições são compatíveis.",
+                  "**Proteger dados pessoais**: usar o mínimo necessário e pseudonimizar.",
+                  "**Documentar** cada decisão, para que outro possa refazer o tratamento."
+                ]
+              },
+              {
+                "t": "Correlação × causalidade",
+                "texto": "**Correlação** é duas variáveis andarem juntas; **causalidade** é uma provocar a outra. Antes de afirmar causa, é preciso afastar as explicações alternativas.",
+                "tabela": {
+                  "cab": [
+                    "Explicação alternativa",
+                    "Exemplo"
+                  ],
+                  "linhas": [
+                    [
+                      "**acaso**",
+                      "a diferença apareceu em amostra pequena e some em outra"
+                    ],
+                    [
+                      "**causalidade reversa**",
+                      "empresas que sofrem mais incidentes investem mais em segurança, e não o contrário"
+                    ],
+                    [
+                      "**variável de confusão** (omitida)",
+                      "o porte da empresa explica o investimento e os incidentes"
+                    ],
+                    [
+                      "**tendência comum** (correlação espúria)",
+                      "duas séries que crescem com o tempo parecem ligadas"
+                    ]
+                  ]
+                },
+                "depois": "Afirmar causa pede um **contrafactual**: o que teria ocorrido sem a suposta causa (aulas de avaliação). A **regressão** estima quanto uma variável muda quando outra muda, e a **inferência** leva o resultado da amostra à população, com margem de incerteza (aula de estatística)."
+              },
+              {
+                "t": "Padrões, tendências e limitações",
+                "lista": [
+                  "**série temporal**: tem tendência (direção de longo prazo), sazonalidade (padrão que se repete em período fixo), ciclo e variação aleatória; a média móvel suaviza a série para mostrar a tendência",
+                  "**significância estatística ≠ relevância prática**: com amostra enorme, diferença minúscula passa no teste",
+                  "**falácia ecológica**: relação vista entre grupos (estados, setores) não vale automaticamente para os indivíduos",
+                  "**limitações declaradas**: o relatório diz o que os dados não permitem concluir, qualquer que seja o resultado"
+                ],
+                "atencao": "Resultado estatisticamente significativo afasta o acaso, não as explicações alternativas que o desenho deixou abertas."
               }
             ]
           },
           "chave": [
-            "Celsius é intervalar: 20 °C não é o dobro de 10 °C.",
-            "Mediana resiste a extremos; moda serve para nominais.",
-            "CV compara dispersões de escalas diferentes.",
-            "Só amostra probabilística generaliza.",
-            "Amostra maior não corrige erro não amostral."
+            "Dado secundário foi produzido para outro fim: confira o que ele mede de fato.",
+            "Escalas: nominal, ordinal, intervalar (zero arbitrário) e de razão (zero absoluto).",
+            "Só a amostra **probabilística** permite margem de erro e generalização estatística.",
+            "Estratificada sorteia dentro de todos os estratos; conglomerados sorteia grupos inteiros.",
+            "Amostra maior reduz o **erro amostral**, não o **viés**.",
+            "Correlação não prova causa: acaso, causalidade reversa, confusão e tendência comum.",
+            "Significância estatística não é relevância prática."
           ],
           "armadilhas": [
-            "Dizer que temperatura em Celsius é escala de razão.",
-            "Dizer que, na assimetria à direita, a média fica abaixo da mediana.",
-            "Tratar conveniência como amostragem probabilística.",
-            "Dizer que a amostra cresce na proporção da população.",
-            "Dizer que dado pessoal público dispensa proteção."
+            "A banca diz que aumentar a amostra elimina o viés; o certo é que só reduz o erro amostral.",
+            "A banca atribui margem de erro a enquete de resposta voluntária; o certo é que margem de erro supõe amostra probabilística.",
+            "A banca troca estratificada (sorteio em todos os grupos) por conglomerados (sorteio de grupos).",
+            "A banca diz que a amostra deve crescer na proporção da população; o certo é que, em população grande, o tamanho quase não muda.",
+            "A banca diz que temperatura em Celsius é escala de razão; o certo é intervalar.",
+            "A banca diz que correlação forte comprova causa; o certo é afastar antes as explicações alternativas.",
+            "A banca diz que p-valor baixo mostra efeito grande; o certo é que significância não mede o tamanho do efeito.",
+            "A banca diz que a relação entre estados vale para cada indivíduo; o certo é que isso é falácia ecológica."
           ]
         },
         {
@@ -6356,105 +7020,269 @@
         {
           "id": "mp-avaliacao",
           "nome": "Indicadores, avaliação de implementação e efetividade regulatória",
-          "resumo": "Cadeia de valor e tipos de indicador, eficiência, eficácia e efetividade, modelo lógico, avaliação executiva e de implementação, AIR e ARR.",
-          "simples": "Para saber se uma política funciona, é preciso medir em cada elo: recursos, entregas, resultados e impacto. A avaliação de implementação olha se a política está sendo feita como planejado; a de efetividade, se ela resolveu o problema. A AIR pensa antes de regular; a ARR confere depois.",
-          "artigos": [],
+          "resumo": "Avaliação ex ante e ex post, modelo lógico, indicadores (eficiência, eficácia, efetividade), avaliação de implementação, resultados e impacto, e a AIR e a ARR no Decreto 10.411/2020.",
+          "simples": "Avaliar uma política é perguntar, em cada etapa, se ela vale a pena. Antes de agir: há problema e qual é a melhor alternativa? Durante: está sendo executada como planejado? Depois: o problema diminuiu por causa dela? Para medir, usam-se indicadores ao longo do caminho que vai dos recursos gastos às mudanças na vida das pessoas. Na regulação federal, o exame de antes se chama AIR (análise de impacto regulatório) e o de depois, ARR (avaliação de resultado regulatório), os dois regulados pelo Decreto 10.411/2020.",
+          "artigos": [
+            "dec10411:1",
+            "dec10411:2",
+            "dec10411:3",
+            "dec10411:4",
+            "dec10411:6",
+            "dec10411:7",
+            "dec10411:12",
+            "dec10411:13",
+            "dec10411:14",
+            "dec10411:15",
+            "dec10411:21"
+          ],
           "licao": {
-            "ideia": "Indicadores seguem a **cadeia de valor**: **insumo** (recursos), **produto** (entregas), **resultado** (mudança no público) e **impacto** (mudança de longo prazo). O **modelo lógico** liga esses elos. A **avaliação de implementação** examina a execução; a de **efetividade regulatória** verifica se a norma alcançou os objetivos. A **AIR** (Decreto 10.411) é ex ante; a **ARR**, ex post.",
+            "ideia": "A política é avaliada **antes** (vale a pena? qual alternativa?), **durante** (está sendo executada como previsto?) e **depois** (funcionou?). O **modelo lógico** liga insumos, atividades, produtos, resultados e impactos, e cada elo tem seus **indicadores**. Na regulação, a **AIR** vem antes da norma e a **ARR**, depois (Decreto 10.411/2020).",
             "mapa": {
-              "centro": "Avaliar a política",
+              "centro": "Avaliar políticas e regulação",
               "ramos": [
+                {
+                  "t": "Momento",
+                  "f": [
+                    "ex ante",
+                    "monitoramento",
+                    "ex post"
+                  ]
+                },
+                {
+                  "t": "Modelo lógico",
+                  "f": [
+                    "insumos e atividades",
+                    "produtos",
+                    "resultados e impactos"
+                  ]
+                },
                 {
                   "t": "Indicadores",
                   "f": [
-                    "insumo",
-                    "produto",
-                    "resultado",
-                    "impacto"
-                  ]
-                },
-                {
-                  "t": "Dimensões",
-                  "f": [
                     "eficiência: recursos",
                     "eficácia: metas",
-                    "efetividade: realidade"
+                    "efetividade: mudança real"
                   ]
                 },
                 {
-                  "t": "Avaliações",
+                  "t": "Implementação",
                   "f": [
-                    "executiva",
-                    "de implementação",
-                    "de resultados e impacto"
+                    "executada como planejado?",
+                    "falha de implementação × de teoria"
                   ]
                 },
                 {
-                  "t": "Regulação",
+                  "t": "Impacto",
                   "f": [
-                    "AIR ex ante",
-                    "ARR ex post",
-                    "metodologias do art. 7º"
+                    "contrafactual",
+                    "resultado observado ≠ impacto"
+                  ]
+                },
+                {
+                  "t": "Decreto 10.411",
+                  "f": [
+                    "AIR: antes da norma",
+                    "dispensa com nota técnica",
+                    "ARR: depois; 3 anos se urgência"
                   ]
                 }
               ]
             },
             "partes": [
               {
-                "t": "Relatório de AIR (Decreto 10.411, art. 6º)",
+                "t": "Por que e quando avaliar",
                 "tabela": {
                   "cab": [
-                    "Elemento",
-                    "Ponto cobrado"
+                    "Momento",
+                    "Pergunta",
+                    "Exemplos"
                   ],
                   "linhas": [
                     [
-                      "sumário executivo",
-                      "linguagem simples e acessível ao público em geral"
+                      "**ex ante** (antes de implementar)",
+                      "há problema? qual a melhor alternativa? vale o custo?",
+                      "AIR, análise de custo-benefício"
                     ],
                     [
-                      "problema regulatório",
-                      "causas e extensão"
+                      "**ex post** (política já iniciada, em execução ou encerrada)",
+                      "está sendo executada como previsto? funcionou?",
+                      "avaliação de implementação, de resultados e de impacto; ARR"
+                    ]
+                  ]
+                },
+                "atencao": "**Monitoramento** é o acompanhamento contínuo de indicadores; **avaliação** é o exame pontual e aprofundado do desenho, da execução ou dos efeitos. O que define a avaliação ex post é vir depois do início da política, não depois do seu fim."
+              },
+              {
+                "t": "Modelo lógico: da verba à mudança",
+                "passos": [
+                  "**Insumos**: os recursos (orçamento, servidores, sistemas).",
+                  "**Atividades**: o que se faz com eles (fiscalizar, capacitar).",
+                  "**Produtos**: as entregas (fiscalizações concluídas, turmas formadas).",
+                  "**Resultados**: a mudança no público atendido (empresas adotam medidas de segurança).",
+                  "**Impactos**: a mudança final que justifica a política (menos danos aos titulares)."
+                ],
+                "ex": "Em um programa de capacitação: orçamento é insumo; turmas realizadas, produto; mudança de prática nos órgãos capacitados, resultado; queda dos incidentes que atingem os cidadãos, impacto.",
+                "atencao": "Fiscalizações realizadas e cartilhas distribuídas são **produtos**. Chamá-las de resultado ou de impacto é a troca preferida da banca."
+              },
+              {
+                "t": "Indicadores e métricas de desempenho",
+                "tabela": {
+                  "cab": [
+                    "Dimensão",
+                    "Pergunta",
+                    "Relaciona"
+                  ],
+                  "linhas": [
+                    [
+                      "**economicidade**",
+                      "os insumos foram obtidos ao menor custo, sem perder qualidade?",
+                      "custo dos insumos"
                     ],
                     [
-                      "alternativas",
-                      "inclui não ação, soluções normativas e, se possível, não normativas"
+                      "**eficiência**",
+                      "os recursos foram bem usados?",
+                      "insumos × produtos"
                     ],
                     [
-                      "experiência internacional",
-                      "mapeamento das medidas adotadas lá fora"
+                      "**eficácia**",
+                      "as metas de entrega foram atingidas?",
+                      "produtos × metas"
                     ],
                     [
-                      "microempresas e EPP",
-                      "impactos e medidas para minimizá-los"
+                      "**efetividade**",
+                      "a realidade mudou?",
+                      "resultados e impactos × objetivos"
+                    ]
+                  ]
+                },
+                "lista": [
+                  "bom indicador é, antes de tudo, **válido**: representa o fenômeno que se quer acompanhar",
+                  "também se pede que seja confiável, simples, sensível a mudanças e de obtenção econômica"
+                ],
+                "atencao": "Quando o indicador vira meta, tende a ser manipulado e deixa de medir bem (lei de Goodhart). Medir atendimentos encerrados pode levar a encerrar sem resolver."
+              },
+              {
+                "t": "Avaliação de implementação",
+                "texto": "A **avaliação de implementação** (ou de processo) verifica se a política é executada como desenhada, se chega ao público previsto e que obstáculos encontra. Feita com a política em andamento, tem caráter **formativo**: serve para corrigir a execução.",
+                "tabela": {
+                  "cab": [
+                    "Diagnóstico",
+                    "O que houve",
+                    "Conclusão"
+                  ],
+                  "linhas": [
+                    [
+                      "**falha de implementação**",
+                      "a política não foi entregue como previsto (cobertura baixa, atraso)",
+                      "a ideia nem chegou a ser testada"
                     ],
                     [
-                      "implementação",
-                      "estratégia, monitoramento e avaliação"
+                      "**falha de teoria**",
+                      "a política foi entregue, e o resultado esperado não veio",
+                      "a hipótese de como a política funcionaria estava errada"
                     ]
                   ]
                 }
               },
               {
-                "t": "Metodologias (art. 7º)",
-                "texto": "Uma entre **multicritério, custo-benefício, custo-efetividade, custo, risco ou risco-risco**, com escolha **justificada** e comparativo entre alternativas; outra metodologia é possível se o órgão justificar que é a mais adequada.",
-                "ex": "O número de fiscalizações concluídas é produto; a queda nos incidentes comunicados por falha de segurança, resultado. Se a agência fiscaliza muito e nada muda, foi eficaz nas metas sem ser efetiva."
+                "t": "Avaliação de resultados e de impacto",
+                "texto": "**Resultado observado** é o que mudou; **impacto** é a parte da mudança que se deve à política. Para separá-los é preciso o **contrafactual**: o que teria acontecido sem a política, estimado por um grupo de comparação.",
+                "ex": "As reclamações caíram 25% no setor alcançado pela norma e 20% nos setores não alcançados. O resultado observado é 25%; a estimativa de impacto, 5 pontos percentuais, se os setores evoluiriam de modo parecido sem a norma.",
+                "atencao": "Comparar o antes e o depois do mesmo grupo não isola o impacto: outras coisas mudaram no período. Os métodos que constroem o grupo de comparação (sorteio, diferenças em diferenças, pareamento, regressão descontínua) estão na aula de avaliação de impacto."
+              },
+              {
+                "t": "AIR: o que é e quando se faz (Decreto 10.411/2020)",
+                "texto": "A **AIR** é o procedimento de **avaliação prévia** à edição do ato normativo, feito a partir da definição do problema regulatório, com dados sobre os prováveis efeitos, para verificar a razoabilidade do impacto e subsidiar a decisão (art. 2º, I). Precede a **edição, a alteração ou a revogação** de atos normativos de interesse geral de agentes econômicos ou de usuários dos serviços, na administração federal direta, autárquica e fundacional (art. 3º).",
+                "tabela": {
+                  "cab": [
+                    "Situação",
+                    "Hipóteses",
+                    "Consequência"
+                  ],
+                  "linhas": [
+                    [
+                      "**fora do alcance** (art. 1º, § 3º; art. 3º, § 2º)",
+                      "propostas de decreto e atos a submeter ao Congresso; atos de natureza administrativa com efeitos internos; de efeitos concretos; sobre execução orçamentária e financeira; estritamente sobre política cambial e monetária; sobre segurança nacional; consolidação sem alteração de mérito",
+                      "a exigência de AIR não se aplica"
+                    ],
+                    [
+                      "**dispensa possível** (art. 4º)",
+                      "urgência; norma superior que não admite alternativas; **baixo impacto**; atualização ou revogação de normas obsoletas, sem alteração de mérito; preservação de liquidez, solvência ou higidez de mercados; convergência a padrões internacionais; redução de exigências para diminuir custos regulatórios; adequação ao desenvolvimento tecnológico consolidado internacionalmente",
+                      "exige **decisão fundamentada** e **nota técnica** ou documento equivalente (§ 1º)"
+                    ]
+                  ]
+                },
+                "atencao": "Na dispensa por **urgência**, a nota técnica identifica o problema e os objetivos (art. 4º, § 2º), e o ato passa por **ARR em três anos**, contados da entrada em vigor (art. 12). **Baixo impacto** (art. 2º, II) exige os três requisitos: sem aumento expressivo de custos para agentes ou usuários, sem aumento expressivo de despesa e sem repercussão substancial em políticas públicas de saúde, de segurança, ambientais, econômicas ou sociais."
+              },
+              {
+                "t": "Relatório de AIR, metodologias e decisão",
+                "lista": [
+                  "**sumário executivo** objetivo e conciso, em linguagem simples e acessível ao público em geral (art. 6º, I)",
+                  "**problema regulatório**, com causas e extensão; afetados; fundamentação legal; objetivos (II a V)",
+                  "**alternativas**: a **não ação**, soluções normativas e, sempre que possível, **não normativas** (VI)",
+                  "impactos das alternativas, inclusive **custos regulatórios** (VII), e impactos sobre **microempresas e empresas de pequeno porte**, com medidas para minimizá-los (VII-A e § 2º)",
+                  "manifestações recebidas em participação social (VIII) e **experiência internacional** (IX)",
+                  "efeitos e riscos (X); **comparação das alternativas**, com a metodologia escolhida e a alternativa sugerida (XI); estratégia de implementação, monitoramento e avaliação (XII)"
+                ],
+                "depois": "Metodologias do art. 7º: **multicritério, custo-benefício, custo-efetividade, custo, risco ou risco-risco**. A escolha é justificada, e cabe outra metodologia se o órgão justificar que é a mais adequada ao caso (§§ 1º e 2º).",
+                "atencao": "O relatório **não vincula** a autoridade: ela pode adotar a alternativa sugerida, pedir complementação ou decidir em sentido contrário, inclusive pela não ação, **fundamentando** a decisão contrária (art. 15, §§ 2º e 3º). E descumprir o decreto **não invalida** a norma editada nem serve de escusa para descumpri-la (art. 21)."
+              },
+              {
+                "t": "ARR e efetividade regulatória",
+                "tabela": {
+                  "cab": [
+                    "Ponto",
+                    "Regra do Decreto 10.411/2020"
+                  ],
+                  "linhas": [
+                    [
+                      "o que é (art. 2º, III)",
+                      "verificação dos **efeitos** do ato já editado: alcance dos objetivos pretendidos e demais impactos sobre o mercado e a sociedade"
+                    ],
+                    [
+                      "prazo certo (art. 12)",
+                      "ato com AIR dispensada por **urgência**: ARR em **três anos** da entrada em vigor"
+                    ],
+                    [
+                      "agenda de ARR (art. 13, §§ 2º e 4º)",
+                      "inclui **no mínimo um** ato do estoque regulatório; divulgada no **primeiro ano de cada mandato presidencial** e concluída até o último ano"
+                    ],
+                    [
+                      "escolha dos atos (art. 13, § 3º)",
+                      "preferencialmente, um ou mais critérios: ampla repercussão; problemas na aplicação; impacto significativo em grupos específicos; matéria relevante para a agenda estratégica; vigência há no mínimo **cinco anos**"
+                    ],
+                    [
+                      "alcance (art. 13, § 1º)",
+                      "pode ser temática e recair sobre partes de um ou mais atos"
+                    ],
+                    [
+                      "estoque regulatório (art. 2º, VI; art. 14)",
+                      "exame periódico dos atos, para manter, alterar ou revogar; o relatório de AIR registra o prazo máximo para essa verificação"
+                    ]
+                  ]
+                },
+                "mnemo": "A**I**R: **i**nício, antes da norma. A**R**R: **r**etrovisor, depois dela."
               }
             ]
           },
           "chave": [
-            "Fiscalizações realizadas = produto, não impacto.",
-            "Indicador que vira meta tende a ser manipulado (Goodhart).",
-            "Avaliação de implementação ocorre durante a execução.",
-            "Cumprimento formal não prova efetividade.",
-            "O rol de metodologias da AIR admite outra, justificada."
+            "Cadeia: insumos → atividades → produtos → resultados → impactos.",
+            "Eficiência: uso dos recursos. Eficácia: metas. Efetividade: mudança na realidade.",
+            "Impacto = resultado observado menos o contrafactual.",
+            "AIR é **prévia** e parte do problema regulatório; alcança edição, alteração e revogação de atos normativos.",
+            "Dispensa de AIR pede decisão fundamentada e nota técnica; por urgência, ARR em **três anos**.",
+            "Alternativas na AIR: não ação, normativas e, sempre que possível, não normativas.",
+            "O relatório de AIR **não vincula**; decisão contrária é fundamentada."
           ],
           "armadilhas": [
-            "Chamar indicador de produto de indicador de impacto.",
-            "Trocar eficácia por efetividade.",
-            "Dizer que a AIR só considera soluções normativas.",
-            "Tomar o rol de metodologias como taxativo.",
-            "Dizer que avaliação de implementação depende dos impactos de longo prazo."
+            "A banca chama fiscalizações realizadas de indicador de impacto; o certo é produto.",
+            "A banca troca eficácia (metas) por efetividade (mudança na realidade).",
+            "A banca diz que a AIR só é exigida para editar atos; o certo é editar, alterar ou revogar.",
+            "A banca diz que a AIR considera só soluções normativas; o certo é incluir a não ação e, sempre que possível, as não normativas.",
+            "A banca diz que o rol de metodologias do art. 7º é fechado; o certo é que outra pode ser usada, com justificativa.",
+            "A banca diz que o relatório de AIR vincula a autoridade; o certo é que não vincula, mas a decisão contrária é fundamentada.",
+            "A banca diz que a norma editada sem AIR é inválida; o certo é que a inobservância não acarreta invalidade.",
+            "A banca diz que a ARR por urgência vem em cinco anos; o certo é três (cinco anos de vigência é critério da agenda)."
           ]
         },
         {
@@ -6625,52 +7453,152 @@
         {
           "id": "mp-prospeccao",
           "nome": "Prospecção, cenários e riscos emergentes",
-          "resumo": "Cenários e incertezas críticas, PESTEL, backcasting, Delphi, sinais fracos, horizon scanning, prospecção tecnológica e riscos emergentes.",
-          "simples": "Estudos de futuro não adivinham o que vai acontecer: desenham futuros possíveis para que a decisão de hoje funcione em vários deles. Começam mapeando forças externas, escolhem as incertezas mais importantes e acompanham sinais fracos de mudança.",
+          "resumo": "Previsão e prospectiva, tendências, incertezas críticas e sinais fracos, construção de cenários, Delphi e outras técnicas, prospecção tecnológica, monitoramento de tendências e riscos emergentes.",
+          "simples": "Ninguém prevê o futuro com certeza, e os estudos de futuro não tentam fazer isso. Eles imaginam, com método, alguns futuros possíveis, para que a decisão de hoje funcione bem em mais de um. O que é quase certo entra como pano de fundo de todos os cenários; o que é importante e incerto vira o eixo que os diferencia. Para colher a opinião de especialistas sem que um domine os outros, usa-se o Delphi: rodadas de perguntas, com respostas anônimas. E a organização vigia os primeiros sinais de mudança, para não ser surpreendida por um risco novo.",
           "artigos": [],
           "licao": {
-            "ideia": "**Cenários** são futuros **plausíveis e consistentes**, não previsões. Os eixos são as **incertezas críticas** (alto impacto e alta incerteza). O **PESTEL** mapeia forças externas; o **Delphi** consulta especialistas em rodadas anônimas; o **backcasting** parte do futuro desejado; o **horizon scanning** busca **sinais fracos**. **Riscos emergentes** têm pouca informação e alta incerteza.",
+            "ideia": "Prospecção não é adivinhar: é explorar **futuros plausíveis** para decidir melhor hoje. **Cenários** se constroem sobre as **incertezas críticas** (alto impacto e alta incerteza). O **Delphi** colhe a opinião de especialistas em **rodadas anônimas**. O monitoramento busca **sinais fracos**, e os **riscos emergentes** são acompanhados mesmo sem dados históricos.",
             "mapa": {
               "centro": "Estudos de futuro",
               "ramos": [
                 {
+                  "t": "Atitude",
+                  "f": [
+                    "previsão: um futuro",
+                    "prospectiva: vários futuros"
+                  ]
+                },
+                {
+                  "t": "Vocabulário",
+                  "f": [
+                    "tendência e megatendência",
+                    "incerteza crítica",
+                    "sinal fraco",
+                    "carta curinga"
+                  ]
+                },
+                {
                   "t": "Cenários",
                   "f": [
-                    "plausíveis, não previsões",
+                    "plausíveis e coerentes",
                     "eixos: incertezas críticas",
-                    "cartas curingas"
+                    "testar a estratégia"
                   ]
                 },
                 {
                   "t": "Técnicas",
                   "f": [
-                    "PESTEL",
                     "Delphi",
                     "backcasting × forecasting",
+                    "varredura de horizonte",
                     "roadmap"
                   ]
                 },
                 {
-                  "t": "Monitoramento",
+                  "t": "Tecnologia",
                   "f": [
-                    "sinais fracos",
-                    "horizon scanning",
-                    "patentes e publicações"
+                    "patentes e publicações",
+                    "maturidade",
+                    "tendências regulatórias"
                   ]
                 },
                 {
                   "t": "Riscos emergentes",
                   "f": [
                     "pouca informação",
-                    "sandbox regulatório",
-                    "agenda regulatória"
+                    "avaliação provisória",
+                    "monitoramento"
                   ]
                 }
               ]
             },
             "partes": [
               {
-                "t": "Técnicas que o Cebraspe troca",
+                "t": "Por que estudar o futuro",
+                "texto": "A regulação decide hoje sobre tecnologias que mudam amanhã. Como o futuro não pode ser conhecido, o objetivo é **preparar-se para mais de um desfecho**, e não acertar qual virá.",
+                "tabela": {
+                  "cab": [
+                    "Abordagem",
+                    "Como pensa o futuro",
+                    "Produto"
+                  ],
+                  "linhas": [
+                    [
+                      "**previsão** (forecasting)",
+                      "projeta o futuro a partir das tendências do passado",
+                      "uma estimativa, em geral numérica"
+                    ],
+                    [
+                      "**prospectiva** (foresight)",
+                      "explora vários futuros possíveis, inclusive rupturas",
+                      "cenários alternativos e estratégias"
+                    ]
+                  ]
+                },
+                "atencao": "Cenário não é previsão nem aposta no futuro mais provável: é um conjunto de futuros plausíveis, para testar decisões."
+              },
+              {
+                "t": "Vocabulário que a banca troca",
+                "tabela": {
+                  "cab": [
+                    "Termo",
+                    "O que é"
+                  ],
+                  "linhas": [
+                    [
+                      "**tendência**",
+                      "direção de mudança já observável, que se espera continuar"
+                    ],
+                    [
+                      "**megatendência**",
+                      "tendência ampla e duradoura, de alcance global (envelhecimento, digitalização); o ritmo e os efeitos variam por setor e país"
+                    ],
+                    [
+                      "**tendência de peso**",
+                      "alto impacto e **baixa** incerteza: entra em todos os cenários"
+                    ],
+                    [
+                      "**incerteza crítica**",
+                      "alto impacto e **alta** incerteza: forma os eixos dos cenários"
+                    ],
+                    [
+                      "**sinal fraco**",
+                      "indício inicial e ambíguo de possível mudança"
+                    ],
+                    [
+                      "**carta curinga** (wild card)",
+                      "evento de **baixa probabilidade e alto impacto**, usado para testar a robustez da estratégia"
+                    ]
+                  ]
+                },
+                "ex": "Em um estudo sobre dados de crianças: o aumento do uso de dispositivos conectados é tendência de peso; a adoção de um padrão internacional de verificação de idade é incerteza crítica."
+              },
+              {
+                "t": "Construção de cenários",
+                "passos": [
+                  "Defina a **questão focal** e o horizonte de tempo (que decisão o estudo vai apoiar?).",
+                  "Liste as **forças motrizes** do ambiente: políticas, econômicas, sociais, tecnológicas, ambientais e legais (análise PESTEL).",
+                  "Classifique cada força por **impacto** e por **incerteza**.",
+                  "Escolha como eixos duas **incertezas críticas**, independentes entre si; o cruzamento gera quatro cenários.",
+                  "Escreva a narrativa de cada cenário, **plausível** e coerente por dentro.",
+                  "Teste as estratégias em todos os cenários e defina indicadores para acompanhar qual deles se aproxima."
+                ],
+                "porque": "A estratégia **robusta** é a que funciona razoavelmente em vários cenários, ainda que não seja a melhor em nenhum. Planejar só para o cenário “mais provável” desperdiça o exercício.",
+                "atencao": "Eixos fortemente dependentes entre si estragam a matriz: alguns dos quatro cruzamentos ficam implausíveis."
+              },
+              {
+                "t": "Método Delphi",
+                "lista": [
+                  "**especialistas** consultados por questionário, sem reunião presencial",
+                  "**anonimato** das respostas: evita que cargo ou prestígio dominem o grupo",
+                  "**rodadas sucessivas**: a cada rodada, o grupo recebe o resumo das respostas anteriores (retorno controlado)",
+                  "cada um pode **rever** sua resposta à luz do resumo",
+                  "busca a **convergência** das opiniões; a divergência que permanece também é resultado"
+                ],
+                "atencao": "A banca descreve o Delphi como debate presencial, com participantes identificados, em sessão única. São três erros: ele é a distância, anônimo e em rodadas."
+              },
+              {
+                "t": "Outras técnicas",
                 "tabela": {
                   "cab": [
                     "Técnica",
@@ -6678,59 +7606,112 @@
                   ],
                   "linhas": [
                     [
-                      "**Delphi**",
-                      "rodadas sucessivas, respostas anônimas, retorno do grupo entre rodadas"
+                      "**extrapolação de tendências**",
+                      "prolonga para o futuro o comportamento da série histórica; falha quando há ruptura"
                     ],
                     [
                       "**backcasting**",
-                      "define o futuro desejado e volta até hoje"
+                      "parte do **futuro desejado** e volta até o presente, definindo os passos necessários"
                     ],
                     [
-                      "**forecasting**",
-                      "projeta o futuro a partir das tendências atuais"
+                      "**varredura de horizonte** (horizon scanning)",
+                      "busca sistemática e ampla de sinais de mudança, em fontes diversas, inclusive fora do próprio setor"
                     ],
                     [
-                      "**PESTEL**",
-                      "político, econômico, social, tecnológico, ambiental, legal"
+                      "**roadmap tecnológico**",
+                      "dispõe no tempo, em camadas, necessidades, produtos e tecnologias, ligados a objetivos"
                     ],
                     [
-                      "**roadmap**",
-                      "tecnologias organizadas no tempo e ligadas a objetivos"
-                    ],
-                    [
-                      "**carta curinga**",
-                      "evento de baixa probabilidade e alto impacto"
+                      "**painel de especialistas**",
+                      "discussão estruturada entre especialistas, identificados e em contato direto"
                     ]
                   ]
-                }
+                },
+                "mnemo": "Fore**casting**: do presente **para a frente**. **Back**casting: do futuro desejado **para trás**."
+              },
+              {
+                "t": "Prospecção tecnológica e monitoramento de tendências",
+                "texto": "**Prospecção tecnológica** é o estudo sistemático de tecnologias em desenvolvimento, para antecipar oportunidades e riscos e orientar decisões. Combina indicadores com a opinião de especialistas.",
+                "tabela": {
+                  "cab": [
+                    "Tendência",
+                    "Onde se monitora"
+                  ],
+                  "linhas": [
+                    [
+                      "**científica**",
+                      "publicações e citações (bibliometria)"
+                    ],
+                    [
+                      "**tecnológica**",
+                      "depósitos de patentes, investimentos, produtos em teste"
+                    ],
+                    [
+                      "**regulatória**",
+                      "agendas regulatórias, projetos de lei, consultas públicas e decisões de outras autoridades"
+                    ]
+                  ]
+                },
+                "atencao": "Quando um tema já está nas publicações das autoridades congêneres, deixou de ser sinal fraco. A varredura vale pela diversidade das fontes."
+              },
+              {
+                "t": "Riscos emergentes",
+                "texto": "**Risco emergente** é o risco novo, ou conhecido em contexto novo, sobre o qual há **pouca informação**: faltam séries históricas, e a probabilidade não pode ser calculada com segurança.",
+                "passos": [
+                  "Identificar cedo, com varredura de horizonte e consulta a especialistas.",
+                  "Registrar com avaliação **qualitativa e provisória**, sinalizada como tal.",
+                  "Definir indicadores e sinais de alerta e acompanhar.",
+                  "Rever a avaliação à medida que a informação melhora."
+                ],
+                "porque": "No início de uma tecnologia é fácil mudar o rumo, mas falta informação sobre os efeitos; quando os efeitos ficam claros, a tecnologia já está difundida e mudar custa caro (dilema de Collingridge). Esperar a certeza é esperar o dano."
               }
             ]
           },
           "chave": [
-            "Cenário não é previsão.",
-            "Eixos: incertezas críticas, não tendências certas.",
-            "Delphi é anônimo e em rodadas.",
-            "Backcasting parte do futuro desejado.",
-            "Sinais fracos são indícios iniciais e ambíguos."
+            "Prospectiva explora vários futuros; previsão projeta um só.",
+            "Cenários são futuros **plausíveis**, não previsões nem o futuro mais provável.",
+            "Eixos dos cenários: **incertezas críticas** (alto impacto e alta incerteza), independentes entre si.",
+            "Tendência de peso (baixa incerteza) é pano de fundo de todos os cenários.",
+            "Delphi: especialistas, anonimato, rodadas com retorno do grupo, busca de convergência.",
+            "Backcasting parte do futuro desejado; forecasting, do presente.",
+            "Sinal fraco é indício inicial e ambíguo; carta curinga é evento de baixa probabilidade e alto impacto.",
+            "Risco emergente entra no registro com avaliação qualitativa e provisória."
           ],
           "armadilhas": [
-            "Dizer que os eixos são variáveis de baixa incerteza.",
-            "Trocar backcasting por forecasting.",
-            "Descrever Delphi como debate presencial identificado.",
-            "Dizer que riscos emergentes têm séries históricas longas."
+            "A banca diz que o cenário serve para apontar o futuro mais provável; o certo é explorar futuros plausíveis.",
+            "A banca diz que os eixos são as forças de menor incerteza; o certo é alto impacto e alta incerteza.",
+            "A banca descreve o Delphi como debate presencial e identificado; o certo é anônimo, a distância e em rodadas.",
+            "A banca troca backcasting (do futuro para trás) por forecasting (do presente para a frente).",
+            "A banca chama de sinal fraco o evento de baixa probabilidade e alto impacto; o certo é carta curinga.",
+            "A banca diz que megatendência tem efeitos iguais em todos os setores; o certo é que o ritmo e os efeitos variam.",
+            "A banca diz que risco sem série histórica fica fora do registro; o certo é registrar com avaliação provisória e monitorar.",
+            "A banca diz que a melhor estratégia é a ótima no cenário mais provável; o certo é preferir a robusta em vários cenários.",
+            "A banca atribui ao Delphi a representação de tecnologias no tempo; o certo é roadmap tecnológico."
           ]
         },
         {
           "id": "mp-comunicacao",
           "nome": "Visualização de dados e comunicação de resultados e de riscos",
-          "resumo": "Escolha do gráfico, eixo e escala, painéis, acessibilidade, incerteza, comunicação para gestores e público e comunicação de riscos.",
-          "simples": "Um gráfico bom responde a uma pergunta: barras comparam categorias, linhas mostram o tempo, dispersão mostra relação. Para comunicar resultados, comece pela mensagem e mostre a incerteza. Para comunicar riscos, diga o risco absoluto, use frequências simples e ouça o público.",
-          "artigos": [],
+          "resumo": "Público e formato (nota técnica, sumário executivo, relatório), escolha e leitura de gráficos, painéis e indicadores, comunicação da incerteza e das limitações e comunicação de riscos.",
+          "simples": "Pesquisa que ninguém entende não muda decisão nenhuma. Comunicar bem é começar pela conclusão, em linguagem simples, e adaptar o texto a quem vai ler: o dirigente quer a resposta em uma página; o técnico quer o método. O gráfico certo responde a uma pergunta: barras comparam, linhas mostram o tempo, pontos mostram relação. O gráfico errado engana, mesmo com dados verdadeiros. E é obrigação dizer o quanto o resultado é incerto e o que ele não permite concluir. Ao falar de riscos, dá-se o número absoluto, e não só “dobrou”.",
+          "artigos": [
+            "dec10411:4",
+            "dec10411:6",
+            "lei13460:5"
+          ],
           "licao": {
-            "ideia": "O **gráfico** segue a pergunta: **barras** comparam categorias, **linhas** mostram o tempo, **dispersão** relaciona variáveis, **histograma** mostra distribuição e **boxplot** compara distribuições. Barras começam no **zero**. Painéis priorizam **poucos indicadores-chave**. Na **comunicação de riscos**: risco **absoluto** além do relativo, **frequências naturais**, transparência sobre a incerteza e diálogo nos dois sentidos.",
+            "ideia": "Comunicar resultados é adaptar a mensagem ao **público**: conclusão primeiro, linguagem simples, método à disposição. O **gráfico** segue a pergunta e não pode distorcer. A **incerteza** e as **limitações** fazem parte do resultado. Em riscos, informa-se o **risco absoluto** e ouve-se o público.",
             "mapa": {
-              "centro": "Comunicar",
+              "centro": "Comunicar resultados",
               "ramos": [
+                {
+                  "t": "Público e formato",
+                  "f": [
+                    "decisor: sumário executivo",
+                    "técnico: nota técnica e relatório",
+                    "cidadão: linguagem simples"
+                  ]
+                },
                 {
                   "t": "Gráficos",
                   "f": [
@@ -6741,20 +7722,26 @@
                   ]
                 },
                 {
-                  "t": "Cuidados",
+                  "t": "Não distorcer",
                   "f": [
-                    "barras começam no zero",
+                    "barras a partir do zero",
                     "sem 3D",
-                    "mesma escala para comparar",
-                    "não só vermelho e verde"
+                    "mesma escala"
                   ]
                 },
                 {
-                  "t": "Resultados",
+                  "t": "Painéis",
                   "f": [
-                    "mensagem primeiro",
-                    "incerteza visível",
-                    "limitações explícitas"
+                    "poucos indicadores-chave",
+                    "meta e série histórica"
+                  ]
+                },
+                {
+                  "t": "Incerteza",
+                  "f": [
+                    "intervalo, não só o ponto",
+                    "limitações explícitas",
+                    "sem falsa precisão"
                   ]
                 },
                 {
@@ -6762,15 +7749,71 @@
                   "f": [
                     "absoluto e relativo",
                     "frequências naturais",
-                    "enquadramento",
-                    "bidirecional"
+                    "mão dupla"
                   ]
                 }
               ]
             },
             "partes": [
               {
-                "t": "Qual gráfico",
+                "t": "Por que comunicar bem: público e mensagem",
+                "texto": "O resultado só produz efeito se quem decide o entende. A primeira pergunta é **para quem** se escreve; a segunda, **qual é a mensagem principal**, que vem no início.",
+                "tabela": {
+                  "cab": [
+                    "Público",
+                    "O que quer saber",
+                    "Formato"
+                  ],
+                  "linhas": [
+                    [
+                      "dirigente que decide",
+                      "a conclusão, as opções e os riscos",
+                      "sumário executivo"
+                    ],
+                    [
+                      "equipe técnica e órgãos de controle",
+                      "os dados, o método e os limites",
+                      "nota técnica, relatório completo, anexos"
+                    ],
+                    [
+                      "cidadãos e regulados",
+                      "o que muda para eles",
+                      "texto em linguagem simples, gráficos diretos"
+                    ]
+                  ]
+                },
+                "porque": "Linguagem simples é diretriz legal do atendimento ao usuário de serviços públicos: linguagem simples e compreensível, evitando siglas, jargões e estrangeirismos (Lei 13.460/2017, art. 5º, XIV)."
+              },
+              {
+                "t": "Nota técnica × sumário executivo × relatório",
+                "tabela": {
+                  "cab": [
+                    "Documento",
+                    "Função",
+                    "Marca"
+                  ],
+                  "linhas": [
+                    [
+                      "**nota técnica**",
+                      "analisa uma questão e fundamenta tecnicamente uma decisão",
+                      "contexto, análise, conclusão e encaminhamento; é a que fundamenta o ato quando a AIR é dispensada (Decreto 10.411/2020, art. 4º, § 1º)"
+                    ],
+                    [
+                      "**sumário executivo**",
+                      "resume um documento maior para quem decide",
+                      "curto e autossuficiente: lê-se sem o resto; no relatório de AIR, é objetivo, conciso e em linguagem simples e acessível ao público em geral (art. 6º, I)"
+                    ],
+                    [
+                      "**relatório de pesquisa**",
+                      "registra tudo: pergunta, método, dados, resultados, limitações",
+                      "permite que outro confira e refaça"
+                    ]
+                  ]
+                },
+                "atencao": "Sumário executivo não é introdução nem índice comentado: traz a conclusão e a recomendação. E não pode dizer mais do que o relatório sustenta."
+              },
+              {
+                "t": "Qual gráfico para qual pergunta",
                 "tabela": {
                   "cab": [
                     "Pergunta",
@@ -6779,47 +7822,144 @@
                   "linhas": [
                     [
                       "comparar categorias",
-                      "barras (melhor que pizza)"
+                      "**barras** (ordenadas, facilitam a leitura)"
                     ],
                     [
                       "evolução no tempo",
-                      "linhas"
+                      "**linhas**"
                     ],
                     [
-                      "relação entre duas variáveis quantitativas",
-                      "dispersão"
+                      "relação entre duas variáveis numéricas",
+                      "**dispersão**"
                     ],
                     [
-                      "distribuição de uma variável",
-                      "histograma"
+                      "distribuição de uma variável numérica",
+                      "**histograma**"
                     ],
                     [
                       "comparar distribuições entre grupos",
-                      "boxplot"
+                      "**boxplot** (mediana, quartis e valores extremos)"
+                    ],
+                    [
+                      "partes de um todo, com poucas categorias",
+                      "**pizza** (setores); com muitas fatias ou valores próximos, barras"
+                    ],
+                    [
+                      "valores exatos, para consulta",
+                      "**tabela**"
                     ]
                   ]
-                }
+                },
+                "atencao": "Histograma não é gráfico de barras: ele representa faixas de uma variável numérica, e as barras ficam coladas. Linha entre categorias sem ordem sugere uma trajetória que não existe."
               },
               {
-                "t": "Dados sobre pessoas",
-                "texto": "Painéis públicos com dados pessoais agregam e suprimem células com poucos casos, para reduzir o risco de reidentificação.",
-                "ex": "“O risco dobrou” assusta; “passou de 1 para 2 em cada 100 mil usuários” informa. A segunda forma dá o risco absoluto em frequência natural."
+                "t": "Gráficos que enganam",
+                "lista": [
+                  "**eixo cortado em barras**: o comprimento da barra é a informação; começar acima do zero exagera a diferença",
+                  "**efeito 3D** e perspectiva: distorcem áreas e ângulos, sem acrescentar informação",
+                  "**escalas diferentes** em gráficos lado a lado: impedem a comparação",
+                  "**dois eixos verticais**: a escolha das escalas fabrica a coincidência entre as séries",
+                  "**cores**: informação que depende só de vermelho e verde exclui pessoas com daltonismo",
+                  "**excesso**: muitas séries, rótulos e enfeites escondem a mensagem"
+                ],
+                "depois": "Todo gráfico traz título que diz o que se vê, eixos com unidade, fonte dos dados e período.",
+                "porque": "O olho compara melhor **comprimentos** em uma base comum do que ângulos e áreas. Por isso barras costumam ser lidas com mais exatidão do que pizza."
+              },
+              {
+                "t": "Painéis e indicadores",
+                "lista": [
+                  "o painel (dashboard) existe para **apoiar decisão**, não para mostrar tudo o que o sistema registra",
+                  "**poucos indicadores-chave**, ligados aos objetivos",
+                  "cada indicador com **contexto**: meta, série histórica ou referência de comparação",
+                  "a **média** esconde a distribuição: para meta de prazo, mostre também o percentual cumprido dentro do prazo",
+                  "dados sobre pessoas: **agregar** e **suprimir células com poucos casos**, porque retirar nome e CPF não impede a reidentificação"
+                ],
+                "ex": "Um painel de fiscalização que mostra só “tempo médio de 40 dias” parece bom. Com o percentual de processos acima de 90 dias, aparece a fila que a média escondia."
+              },
+              {
+                "t": "Incerteza e limitações",
+                "tabela": {
+                  "cab": [
+                    "Em vez de",
+                    "Escreva"
+                  ],
+                  "linhas": [
+                    [
+                      "“a taxa é de 37,42%”",
+                      "“cerca de 37%, com margem de erro de 3 pontos percentuais”"
+                    ],
+                    [
+                      "“a norma reduziu os incidentes”",
+                      "“os incidentes caíram depois da norma; o estudo não isola outras causas”"
+                    ],
+                    [
+                      "“os regulados aprovam a medida”",
+                      "“entre os que responderam à consulta, a maioria aprova; a amostra não é representativa”"
+                    ],
+                    [
+                      "silêncio sobre o resultado contrário",
+                      "o resultado contrário, com o mesmo destaque"
+                    ]
+                  ]
+                },
+                "texto": "A estimativa vem com seu **intervalo** (margem de erro, intervalo de confiança), e o relatório declara as **limitações**: o que os dados e o método não permitem concluir.",
+                "atencao": "Casas decimais demais dão **falsa precisão**. E admitir incerteza não enfraquece o trabalho: esconder a incerteza é que compromete a confiança quando o erro aparece."
+              },
+              {
+                "t": "Comunicação de riscos",
+                "tabela": {
+                  "cab": [
+                    "Cuidado",
+                    "Como fazer"
+                  ],
+                  "linhas": [
+                    [
+                      "**risco absoluto × relativo**",
+                      "“dobrou” é risco relativo; diga também de quanto para quanto (de 1 para 2 em cada 100 mil)"
+                    ],
+                    [
+                      "**frequências naturais**",
+                      "“3 em cada 1.000 pessoas” é mais bem compreendido do que “0,3%”"
+                    ],
+                    [
+                      "**enquadramento**",
+                      "“90% sem incidente” e “10% com incidente” informam o mesmo e causam reações diferentes; apresente os dois lados"
+                    ],
+                    [
+                      "**mão dupla**",
+                      "além de informar, ouvir as dúvidas e preocupações do público"
+                    ],
+                    [
+                      "**o que fazer**",
+                      "dizer o que se sabe, o que não se sabe e que medida a pessoa pode tomar"
+                    ]
+                  ]
+                },
+                "depois": "Na gestão de riscos, **comunicação e consulta** acompanham todas as etapas do processo, e não só o final (aula de gestão de riscos)."
               }
             ]
           },
           "chave": [
-            "Barras: eixo começa no zero.",
-            "Histograma é para variável quantitativa; barras, para categorias.",
-            "Comunicar a incerteza evita falsa precisão.",
-            "Risco relativo sozinho engana; informe o absoluto.",
-            "Comunicação de risco eficaz é bidirecional."
+            "Mensagem principal primeiro; o formato depende do público.",
+            "Sumário executivo é curto, autossuficiente e traz a conclusão.",
+            "Dispensa de AIR exige nota técnica ou documento equivalente (Decreto 10.411, art. 4º, § 1º).",
+            "Barras: categorias. Linhas: tempo. Dispersão: relação. Histograma e boxplot: distribuição.",
+            "Barras começam no **zero**; 3D e eixos duplos distorcem.",
+            "Painel: poucos indicadores, com meta e série histórica.",
+            "Estimativa vem com intervalo; limitações são declaradas.",
+            "Risco relativo sozinho engana: informe o **risco absoluto**.",
+            "Comunicação de riscos é via de **mão dupla**."
           ],
           "armadilhas": [
-            "Dizer que cortar o eixo das barras é sempre recomendável.",
-            "Usar histograma para categorias nominais.",
-            "Dizer que 3D aumenta a precisão.",
-            "Dizer que admitir incerteza sempre reduz a confiança.",
-            "Omitir resultados contrários no resumo para leigos."
+            "A banca diz que cortar o eixo das barras melhora a leitura; o certo é que exagera as diferenças.",
+            "A banca indica histograma para categorias nominais; o certo é gráfico de barras.",
+            "A banca diz que o efeito 3D torna o gráfico mais preciso; o certo é que distorce.",
+            "A banca diz que pizza compara melhor muitas categorias de valores próximos; o certo é barras ordenadas.",
+            "A banca diz que o bom painel mostra todos os dados disponíveis; o certo é poucos indicadores com contexto.",
+            "A banca diz que admitir incerteza reduz a credibilidade e deve ser evitado; o certo é comunicar a incerteza e os limites.",
+            "A banca diz que “o risco triplicou” basta para informar; o certo é dar também o risco absoluto.",
+            "A banca diz que comunicar riscos é só transmitir a informação técnica; o certo é que inclui ouvir o público.",
+            "A banca diz que retirar nome e CPF torna a base anônima; o certo é que a combinação de campos pode reidentificar."
           ]
         }
       ]
