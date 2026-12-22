@@ -41,9 +41,9 @@ gab: E
 tema: ge-processos
 ref: doutrina Gestão da qualidade (eras da qualidade, Garvin)
 armadilha: comparacao
-dif: 2
-enunciado: Na evolução da gestão da qualidade, a era do controle estatístico distingue-se da era da inspeção porque as técnicas estatísticas permitiram abandonar a amostragem e verificar, com menor custo, a totalidade dos itens produzidos.
-comentario: Errado. Ocorreu o inverso: a era da inspeção examinava os produtos um a um, e o controle estatístico introduziu a amostragem e as cartas de controle, o que barateou a verificação. A prevenção ao longo de toda a cadeia só ganha centralidade na era seguinte, a da garantia da qualidade.
+dif: 3
+enunciado: Na evolução da gestão da qualidade descrita por Garvin, o controle estatístico continuou a cargo de departamentos especializados, mas tornou a verificação mais econômica ao substituir o exame de cada item pela amostragem; a coordenação das diversas áreas para prevenir falhas, desde o projeto do produto, só ganha centralidade na era seguinte, a da gestão estratégica da qualidade.
+comentario: Errado. A descrição do controle estatístico está correta: ele introduziu a amostragem e as cartas de controle, sem tirar a qualidade das mãos dos especialistas. A era que vem logo depois, porém, é a da garantia da qualidade, e é nela que a prevenção e a coordenação de toda a cadeia, do projeto ao mercado, ganham centralidade. A gestão estratégica da qualidade é a era posterior, em que a qualidade passa a ser tratada como fator de competitividade, sob liderança da alta direção.
 
 === gpb-05
 gab: C
@@ -58,10 +58,10 @@ comentario: Certo. Deming sustenta que cobrar zero defeito ou cotas de quem exec
 gab: E
 tema: ge-processos
 ref: doutrina Gestão da qualidade total (TQM)
-armadilha: conceito
-dif: 2
-enunciado: O órgão que cria unidade especializada e lhe atribui, com exclusividade, a responsabilidade de conferir os processos concluídos e corrigir os erros antes do envio ao cidadão adota arranjo típico da gestão da qualidade total, que se distingue das abordagens anteriores por garantir a verificação de todas as saídas antes da entrega.
-comentario: Errado. Concentrar a qualidade em uma unidade que inspeciona o produto final é traço da era da inspeção. Na qualidade total, a qualidade é responsabilidade de todas as áreas e níveis, com liderança da alta administração, foco no cliente e prevenção ao longo do processo, em vez de detecção ao final.
+armadilha: absoluto
+dif: 3
+enunciado: Situação hipotética: para reduzir erros em certidões, um órgão envolveu as suas diversas unidades na prevenção de falhas, capacitou as equipes para analisar as causas dos problemas e, com patrocínio da direção, adotou a satisfação do usuário como critério de qualidade; manteve, porém, a conferência por amostragem das certidões antes da entrega. Assertiva: a manutenção da conferência descaracteriza a gestão da qualidade total, abordagem incompatível com qualquer forma de inspeção das saídas.
+comentario: Errado. A qualidade total desloca a ênfase da detecção para a prevenção e distribui a responsabilidade pela qualidade por todas as áreas e níveis, com liderança da alta administração e foco no usuário, traços presentes no caso. Ela não elimina a inspeção: as abordagens da qualidade são cumulativas, e a verificação das saídas permanece como instrumento, sem ser o meio principal de obter qualidade. O que a qualidade total rejeita é a dependência da inspeção final.
 
 === gpb-07
 gab: C
@@ -76,10 +76,10 @@ comentario: Certo. Para Moore, a estratégia do gestor público precisa, ao mesm
 gab: E
 tema: ge-processos
 ref: doutrina Valor público (Mark Moore)
-armadilha: conceito
+armadilha: fecho
 dif: 3
-enunciado: Na concepção de Mark Moore, o valor público criado por uma organização é aferido pela satisfação individual dos usuários diretos de seus serviços, de modo análogo ao valor para o cliente nas empresas, e não por preferências coletivas formadas no processo político.
-comentario: Errado. Para Moore, quem arbitra o valor público é a coletividade, por meio dos processos democráticos de deliberação e autorização, e não só quem consome o serviço. A satisfação do usuário importa, mas é insuficiente: cidadãos que não usam o serviço também o financiam e têm expectativas legítimas sobre ele. O item inverte a relação.
+enunciado: Na concepção de Mark Moore, a satisfação dos usuários diretos de um serviço integra o valor público, mas não o esgota, porque os cidadãos que autorizam e financiam a atividade também têm aspirações legítimas sobre ela; em razão disso, o autor sustenta que o gestor público deve limitar-se a cumprir o mandato recebido, sem procurar influir no ambiente político que define esse valor.
+comentario: Errado. A primeira parte está correta: para Moore, quem arbitra o valor público é a coletividade, por meio dos processos democráticos, e não só quem consome o serviço. O erro está na conclusão. O autor propõe um gestor estrategista, que busca oportunidades de criar valor e atua junto ao ambiente autorizador para obter legitimidade e apoio, em vez de apenas executar o mandato.
 
 === gpb-09
 gab: E
@@ -207,8 +207,8 @@ tema: ge-processos
 ref: doutrina Mineração de processos (process mining, log de eventos)
 armadilha: rol
 dif: 3
-enunciado: Para a mineração de processos, basta que o log de eventos registre a atividade executada e o momento em que ocorreu, sendo dispensável o identificador do caso, pois o algoritmo de descoberta reconstrói a sequência das atividades a partir da ordem cronológica dos registros.
-comentario: Errado. O log de eventos precisa relacionar cada evento a um caso e a uma atividade, em ordem, em regra com o carimbo de tempo. Sem saber a que caso pertence cada evento, não há como reconstruir o percurso de cada processo: a ordem cronológica geral mistura eventos de casos diferentes que tramitam ao mesmo tempo.
+enunciado: Situação hipotética: o log extraído do sistema de um órgão registra, para cada evento, a atividade realizada, o servidor que a executou e a data e a hora, mas não o número do processo administrativo a que o evento se refere. Assertiva: esse log basta para a descoberta do fluxo percorrido pelos processos, pois o identificador do caso, a exemplo do executor, é atributo opcional, e a sequência das atividades pode ser reconstruída a partir da ordem cronológica dos registros.
+comentario: Errado. O log de eventos precisa relacionar cada evento a um caso e a uma atividade, em ordem, em regra com o carimbo de tempo; o executor, esse sim, é atributo opcional. Sem saber a que caso pertence cada evento, não há como reconstruir o percurso de cada processo: a ordem cronológica geral mistura eventos de casos diferentes que tramitam ao mesmo tempo.
 
 === gpb-23
 gab: E
@@ -240,22 +240,22 @@ enunciado: Situação hipotética: um ministério adquiriu um software de gerenc
 comentario: Certo. O BPMS é a plataforma que apoia a modelagem, a execução e o monitoramento dos processos. O BPM é a disciplina de gestão que identifica, desenha, executa, mede e melhora os processos de ponta a ponta, com papéis e governança definidos. A ferramenta apoia a disciplina, mas não a substitui.
 
 === gpb-26
-gab: E
-tema: ge-processos
-ref: doutrina Ferramentas de gerenciamento de processos (plataformas low-code)
-armadilha: causalidade
-dif: 2
-enunciado: As plataformas de desenvolvimento com pouco código (low-code) permitem que servidores das áreas de negócio automatizem processos de trabalho por meio de componentes visuais e, por dispensarem a programação tradicional, as soluções assim criadas ficam fora do alcance da governança de tecnologia da informação e das regras de segurança do órgão.
-comentario: Errado. A primeira parte descreve bem a ferramenta. A facilidade de criação, porém, não retira as soluções da governança: sem inventário, padrões de segurança, proteção de dados e sustentação, multiplicam-se aplicações sem controle. O uso de low-code pelas áreas de negócio pede regras e apoio da área de tecnologia.
-
-=== gpb-27
 gab: C
 tema: ge-processos
-ref: doutrina Ferramentas de automação de processos (RPA e inteligência artificial)
+ref: doutrina Ferramentas de gerenciamento de processos (plataformas low-code)
 armadilha: extrapolacao
-dif: 2
-enunciado: A combinação de RPA com componentes de inteligência artificial, como o reconhecimento de caracteres e a classificação de textos, estende a automação de processos a documentos não estruturados, que a ferramenta baseada só em regras não trata, mas não dispensa a supervisão humana sobre as exceções e os resultados.
-comentario: Certo. A RPA convencional segue regras fixas sobre dados estruturados. Ao receber de modelos de inteligência artificial a leitura e a classificação de documentos, a automação alcança mais etapas do processo. Como esses modelos erram e os casos fora do padrão persistem, mantêm-se a revisão humana e o monitoramento.
+dif: 3
+enunciado: As plataformas de desenvolvimento com pouco código (low-code) permitem que servidores das áreas de negócio automatizem processos de trabalho por meio de componentes visuais, o que reduz a dependência das equipes de desenvolvimento; como a solução criada continua a tratar dados e a integrar-se a sistemas do órgão, a dispensa de programação tradicional não a retira do alcance da governança de tecnologia da informação nem das regras de segurança.
+comentario: Certo. A facilidade de criação é a vantagem da ferramenta e também o seu risco: sem inventário, padrões de segurança, proteção de dados e sustentação, multiplicam-se aplicações sem controle. Por isso o uso de low-code pelas áreas de negócio pede regras e apoio da área de tecnologia, e não autonomia irrestrita.
+
+=== gpb-27
+gab: E
+tema: ge-processos
+ref: doutrina Ferramentas de automação de processos (RPA e inteligência artificial)
+armadilha: comparacao
+dif: 3
+enunciado: A combinação de RPA com componentes de inteligência artificial estende a automação de processos a documentos não estruturados, que a ferramenta baseada só em regras não trata; nesse arranjo, cabe ao robô de RPA interpretar e classificar o conteúdo dos documentos, e ao componente de inteligência artificial, reproduzir na interface dos sistemas as ações que o usuário faria, sem que se dispense a supervisão humana sobre as exceções.
+comentario: Errado. Os papéis estão trocados. O reconhecimento de caracteres e a classificação de textos, feitos pelos modelos de inteligência artificial, é que leem e interpretam o documento; o robô de RPA segue regras fixas sobre dados estruturados e reproduz, na interface dos sistemas, as ações do usuário. O restante está correto: a combinação alcança mais etapas do processo e mantém a revisão humana, pois os modelos erram e os casos fora do padrão persistem.
 
 === gpb-28
 gab: E
@@ -303,8 +303,8 @@ ref: lei14129 9
 trecho: poderá ocorrer por intermédio da disponibilização de sistema informatizado de gestão ou por acesso à cópia do documento, preferencialmente em meio eletrônico
 armadilha: extrapolacao
 dif: 2
-enunciado: No processo administrativo eletrônico regido pela Lei do Governo Digital, a vista pessoal da íntegra dos autos pelo interessado ocorre por acesso à cópia dos documentos, de preferência em meio eletrônico, não se admitindo que seja feita pela disponibilização do sistema informatizado de gestão, cuja consulta a lei reserva aos servidores autorizados.
-comentario: Errado. O art. 9º da Lei nº 14.129/2021 prevê que o acesso à íntegra do processo para vista pessoal do interessado ocorra tanto pela disponibilização de sistema informatizado de gestão quanto por acesso à cópia do documento, preferencialmente em meio eletrônico. A lei não reserva a consulta ao sistema aos servidores.
+enunciado: Situação hipotética: o interessado pediu vista pessoal da íntegra de processo administrativo eletrônico, e a autarquia federal, em vez de lhe entregar cópia dos documentos, liberou-lhe o acesso ao sistema informatizado de gestão. Assertiva: a autarquia contrariou a Lei do Governo Digital, que assegura a vista por acesso à cópia dos documentos, de preferência em meio eletrônico, e reserva a consulta direta ao sistema aos servidores autorizados.
+comentario: Errado. O art. 9º da Lei nº 14.129/2021 prevê que o acesso à íntegra do processo para vista pessoal do interessado ocorra tanto pela disponibilização de sistema informatizado de gestão quanto por acesso à cópia do documento, preferencialmente em meio eletrônico. A lei não reserva a consulta ao sistema aos servidores, de modo que a autarquia agiu de acordo com ela.
 
 // ---------- GP 4: eficácia, efetividade e mensuração do desempenho governamental ----------
 
@@ -356,13 +356,13 @@ enunciado: Situação hipotética: para ganhar eficiência, a secretaria de um m
 comentario: Errado. O art. 37, § 8º, da Constituição admite a ampliação da autonomia gerencial, orçamentária e financeira, mediante contrato com metas de desempenho, tanto para órgãos quanto para entidades, da administração direta e da indireta. Cabe à lei dispor sobre o prazo do contrato, os controles e critérios de avaliação de desempenho e a remuneração do pessoal.
 
 === gpb-38
-gab: E
+gab: C
 tema: ge-desempenho
-ref: doutrina Avaliação do desempenho governamental (eficácia e execução orçamentária)
-armadilha: conceito
-dif: 2
-enunciado: Situação hipotética: no relatório de gestão, um órgão informou ter empenhado e pago a totalidade da dotação de seu programa de fiscalização; no mesmo exercício, realizou 300 das 500 fiscalizações fixadas como meta. Assertiva: a execução integral do orçamento demonstra a eficácia do programa no exercício.
-comentario: Errado. Eficácia é o grau de alcance das metas de entrega, e o órgão realizou 300 das 500 fiscalizações previstas. Gastar toda a dotação mede o esforço financeiro, e não o resultado; neste caso, gastou-se tudo para entregar menos que o planejado.
+ref: doutrina Avaliação do desempenho governamental (eficácia, eficiência e execução orçamentária)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: no relatório de gestão, um órgão informou ter empenhado e pago a totalidade da dotação prevista para as 500 fiscalizações fixadas como meta de seu programa; no exercício, realizou 300 delas. Assertiva: os dados indicam que o programa não foi eficaz no exercício e que o custo por fiscalização superou o planejado, embora, por si sós, nada informem sobre a efetividade da ação fiscalizadora.
+comentario: Certo. Eficácia é o grau de alcance das metas de entrega, e o órgão ficou abaixo da meta. Como gastou toda a dotação para entregar menos, o custo unitário foi maior que o previsto, sinal de perda de eficiência. Gastar o orçamento mede o esforço financeiro, e não o resultado; e a efetividade depende de saber se as fiscalizações mudaram o comportamento dos fiscalizados, o que os dados não mostram.
 
 === gpb-39
 gab: C
@@ -388,22 +388,22 @@ comentario: Certo. O art. 22 da Lei nº 14.129/2021 lista o conteúdo mínimo do
 === gpb-41
 gab: E
 tema: ge-controle
-ref: cf88 71, II
-trecho: julgar as contas dos administradores e demais responsáveis por dinheiros, bens e valores públicos da administração direta e indireta
-armadilha: sujeito
+ref: cf88 71, § 3º
+trecho: As decisões do Tribunal de que resulte imputação de débito ou multa terão eficácia de título executivo
+armadilha: fecho
 dif: 3
-enunciado: Situação hipotética: ao examinar as contas anuais do diretor-presidente de uma agência reguladora federal, autarquia de regime especial cujos dirigentes têm mandato fixo, o Tribunal de Contas da União constatou irregularidades. Assertiva: dada a autonomia reforçada da entidade, cabe ao Tribunal apenas emitir parecer prévio sobre essas contas, competindo o julgamento ao Congresso Nacional, titular do controle externo.
-comentario: Errado. O parecer prévio é reservado às contas prestadas anualmente pelo Presidente da República, julgadas pelo Congresso Nacional. As contas dos administradores e demais responsáveis por dinheiros, bens e valores públicos da administração direta e indireta, autarquias incluídas, são julgadas pelo próprio TCU (art. 71, II). O regime especial da agência não altera essa competência.
+enunciado: Situação hipotética: ao examinar as contas anuais do diretor-presidente de uma agência reguladora federal, autarquia de regime especial cujos dirigentes têm mandato fixo, o Tribunal de Contas da União constatou irregularidades. Assertiva: cabe ao próprio Tribunal julgar essas contas, e não apenas emitir parecer prévio, e aplicar ao responsável as sanções previstas em lei; a decisão de que resulte multa, porém, só adquire eficácia de título executivo depois de confirmada pelo Congresso Nacional, titular do controle externo.
+comentario: Errado. A primeira parte está correta: o parecer prévio é reservado às contas prestadas anualmente pelo Presidente da República, e as contas dos administradores da administração direta e indireta, autarquias incluídas, são julgadas pelo próprio TCU (art. 71, II), que aplica as sanções legais (art. 71, VIII). O erro está no final: pelo art. 71, § 3º, as decisões do Tribunal de que resulte imputação de débito ou multa têm eficácia de título executivo por si mesmas, sem confirmação do Congresso.
 
 === gpb-42
-gab: C
+gab: E
 tema: ge-controle
 ref: cf88 70, parágrafo único
 trecho: Prestará contas qualquer pessoa física ou jurídica, pública ou privada, que utilize, arrecade, guarde, gerencie ou administre dinheiros, bens e valores públicos
-armadilha: caso
-dif: 2
-enunciado: Situação hipotética: um pesquisador sem vínculo com a administração recebeu de fundação pública federal auxílio financeiro para um projeto e mantém sob sua guarda os equipamentos comprados com esses recursos. Assertiva: ele está sujeito ao dever constitucional de prestar contas, que independe da condição de agente público e alcança a pessoa física que utilize ou guarde dinheiros, bens ou valores públicos.
-comentario: Certo. O parágrafo único do art. 70 da Constituição impõe o dever de prestar contas a qualquer pessoa física ou jurídica, pública ou privada, que utilize, arrecade, guarde, gerencie ou administre dinheiros, bens e valores públicos. O critério é a origem pública dos recursos, e não o vínculo de quem os recebe.
+armadilha: rol
+dif: 3
+enunciado: Situação hipotética: um pesquisador sem vínculo com a administração recebeu de fundação pública federal auxílio financeiro para um projeto e mantém sob sua guarda os equipamentos comprados com esses recursos, que pertencem à fundação. Assertiva: embora não seja agente público, ele está obrigado a prestar contas do auxílio que utilizou, mas não dos equipamentos, pois o dever constitucional alcança quem utilize ou administre dinheiros públicos, e não quem apenas guarde bens.
+comentario: Errado. O parágrafo único do art. 70 da Constituição impõe o dever de prestar contas a qualquer pessoa física ou jurídica, pública ou privada, que utilize, arrecade, guarde, gerencie ou administre dinheiros, bens e valores públicos. A guarda de bens públicos está no dispositivo, de modo que o pesquisador responde também pelos equipamentos. O critério é a natureza pública dos recursos e dos bens, e não o vínculo de quem os detém.
 
 === gpb-43
 gab: C
@@ -438,12 +438,12 @@ comentario: Certo. O art. 71, VI, da Constituição dá ao TCU competência para
 === gpb-46
 gab: E
 tema: ge-controle
-ref: cf88 74, IV
-trecho: apoiar o controle externo no exercício de sua missão institucional
-armadilha: extrapolacao
+ref: cf88 74, § 1º
+trecho: dela darão ciência ao Tribunal de Contas da União, sob pena de responsabilidade solidária
+armadilha: causalidade
 dif: 3
-enunciado: Na Constituição, o sistema de controle interno tem, entre suas finalidades, a de apoiar o controle externo no exercício de sua missão institucional, razão pela qual os órgãos de controle interno do Poder Executivo se subordinam hierarquicamente ao Tribunal de Contas da União e devem cumprir as ordens de serviço que dele recebam.
-comentario: Errado. O art. 74, IV, prevê apoio, e não subordinação. O controle interno integra a estrutura do próprio Poder controlado e não tem vínculo hierárquico com o TCU. A ligação entre os dois está no dever de dar ciência ao Tribunal das irregularidades de que os responsáveis pelo controle interno tomarem conhecimento, sob pena de responsabilidade solidária (art. 74, § 1º).
+enunciado: Situação hipotética: o responsável pelo controle interno de um ministério tomou conhecimento de ilegalidade em um contrato e a comunicou somente ao ministro, que determinou a correção. Assertiva: como o sistema de controle interno apoia o controle externo, mas integra a estrutura do próprio Poder e não se subordina ao Tribunal de Contas da União, a comunicação à autoridade superior esgota o dever constitucional do responsável, sem necessidade de ciência ao Tribunal.
+comentario: Errado. É verdade que o art. 74, IV, prevê apoio, e não subordinação, e que o controle interno não tem vínculo hierárquico com o TCU. Disso não decorre, porém, a dispensa de comunicação: pelo art. 74, § 1º, os responsáveis pelo controle interno, ao tomarem conhecimento de qualquer irregularidade ou ilegalidade, dela darão ciência ao Tribunal de Contas da União, sob pena de responsabilidade solidária.
 
 === gpb-47
 gab: E
@@ -472,7 +472,7 @@ tema: ge-controle
 ref: cf88 75, parágrafo único
 trecho: As Constituições estaduais disporão sobre os Tribunais de Contas respectivos, que serão integrados por sete Conselheiros
 armadilha: numero
-dif: 3
+dif: 2
 enunciado: As normas constitucionais sobre a fiscalização contábil, financeira e orçamentária da União aplicam-se, no que couber, aos Tribunais de Contas dos Estados, cabendo às Constituições estaduais dispor sobre esses tribunais e fixar o número de seus Conselheiros, que pode chegar a nove, por simetria com o Tribunal de Contas da União.
 comentario: Errado. O art. 75 manda aplicar as normas da seção, no que couber, aos Tribunais de Contas dos Estados e do Distrito Federal, e seu parágrafo único atribui às Constituições estaduais dispor sobre eles, mas já fixa a composição: sete Conselheiros. O erro está no número, que a Constituição não deixa à escolha do Estado.
 
@@ -540,7 +540,7 @@ tema: ge-controle
 ref: dec9203 4, VII
 trecho: avaliar as propostas de criação, expansão ou aperfeiçoamento de políticas públicas e de concessão de incentivos fiscais e aferir, sempre que possível, seus custos e benefícios
 armadilha: rol
-dif: 3
+dif: 2
 enunciado: Entre as diretrizes da governança pública que favorecem a responsabilização pelos resultados está a de avaliar as propostas de criação, expansão ou aperfeiçoamento de políticas públicas, com aferição de custos e benefícios sempre que possível, diretriz que, por tratar de gasto direto, não alcança as propostas de concessão de incentivos fiscais.
 comentario: Errado. O art. 4º, VII, do Decreto nº 9.203/2017 manda avaliar as propostas de criação, expansão ou aperfeiçoamento de políticas públicas e também as de concessão de incentivos fiscais, aferindo, sempre que possível, seus custos e benefícios. A renúncia de receita também consome recursos públicos e, por isso, entra na diretriz.
 
@@ -579,7 +579,8 @@ gab: E
 tema: ge-controle
 ref: cf88 71, § 4º
 trecho: O Tribunal encaminhará ao Congresso Nacional, trimestral e anualmente, relatório de suas atividades
-armadilha: extrapolacao
+armadilha: numero
 dif: 2
-enunciado: Por ter competências próprias de controle externo e autonomia em relação aos órgãos que fiscaliza, o Tribunal de Contas da União não está sujeito, pela Constituição, a dever periódico de prestação de contas ou de informação sobre as próprias atividades, limitando-se a atender às solicitações específicas que o Congresso Nacional lhe dirigir.
-comentario: Errado. Quem controla também presta contas. O art. 71, § 4º, da Constituição manda o Tribunal encaminhar ao Congresso Nacional, trimestral e anualmente, relatório de suas atividades. Isso se soma ao dever de prestar as informações solicitadas pelo Congresso, por suas Casas ou comissões (art. 71, VII).
+enunciado: Quem controla também presta contas: além de prestar as informações solicitadas pelo Congresso Nacional, por qualquer de suas Casas ou das respectivas comissões, o Tribunal de Contas da União encaminha ao Congresso, independentemente de solicitação, relatório de suas atividades, obrigação que a Constituição fixa com periodicidade apenas anual.
+comentario: Errado. O dever de informar a pedido está no art. 71, VII, e o de encaminhar relatório de atividades, no art. 71, § 4º. O erro está na periodicidade: o Tribunal encaminhará ao Congresso Nacional, trimestral e anualmente, relatório de suas atividades.
+
