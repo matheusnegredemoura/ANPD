@@ -50,10 +50,22 @@ export async function abrirNavegador() {
     // A folha do roteiro (aberta por abrirRoteiro) é modal: um clique fora dela, numa aba ou num cartão de Hoje, primeiro
     // a fecha, como a pessoa faria. Cliques no próprio roteiro seguem direto
     const novaPagina = ctx.newPage.bind(ctx);
-    ctx.newPage = async (...a) => { const p = await novaPagina(...a); soltarRoteiroAoClicar(p); return p; };
+    ctx.newPage = async (...a) => { const p = await novaPagina(...a); soltarRoteiroAoClicar(p); esperarTextosAoAbrir(p); return p; };
     return ctx;
   };
   return browser;
+}
+// Abertura rápida: o app desenha a primeira tela só com o núcleo dos dados e lê os textos (enunciados, artigos, aulas)
+// logo depois; até lá, os toques ficam guardados (src/js/01-dados.js). Os testes abrem a página e já saem clicando com
+// prazos curtos: aqui, abrir ou recarregar só termina com os textos no lugar (data-textos="ok" no <html>). O intervalo
+// entre a primeira tela e os textos é conferido por abertura.mjs, que abre com gotoSemEsperar.
+function esperarTextosAoAbrir(p) {
+  const pronto = () => p.waitForFunction(() => document.documentElement.dataset.textos === 'ok', null, { timeout: 60000 }).catch(() => {});
+  p.gotoSemEsperar = p.goto.bind(p);
+  for (const m of ['goto', 'reload', 'goBack']) {
+    const orig = p[m].bind(p);
+    p[m] = async (...a) => { const r = await orig(...a); if (p.url() !== 'about:blank') await pronto(); return r; };
+  }
 }
 const NO_ROTEIRO = /roteiro|descartar-pausa|#folha|fechar-folha|\.passo|iniciar-dia|iniciar-revisao|intercaladas|st-lei|st-aula|recuperar|ler-dia|dia-curto|disc-dia|aula-folha|trilha-sessao|metodo/;
 async function soltarRoteiro(page, sel) {

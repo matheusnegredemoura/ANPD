@@ -2,7 +2,10 @@
 // Cada subtema reúne aula, pontos-chave, armadilhas e as questões marcadas com o mesmo tema.
 // Domínio: respondeu ao menos 70% dos itens (mínimo de 10, ou todos se houver menos) e acerta hoje 80% ou mais deles.
 const TRILHAS = (D.trilhas || []).filter((t) => t.subtemas && t.subtemas.length);
-const SUBTEMAS = new Map(TRILHAS.flatMap((t) => t.subtemas.map((st) => [st.id, Object.assign({ trilha: t.id }, st)])));
+// A lição de cada subtema chega com os textos (01-dados.js): a cópia daqui a recebe na mesma hora (AO_JUNTAR) e, até
+// lá, ler a lição dela também é erro, como no original
+const SUBTEMAS = new Map(TRILHAS.flatMap((t) => t.subtemas.map((st) => [st.id, Object.setPrototypeOf(Object.assign({ trilha: t.id }, st), Object.getPrototypeOf(st))])));
+AO_JUNTAR.push(() => { for (const t of TRILHAS) for (const st of t.subtemas) if (st.licao) SUBTEMAS.get(st.id).licao = st.licao; });
 // O que não cai no cargo 3 (campo fora) sai das listas de trilhas; o subtema continua existindo para o histórico e o plano antigo
 const TRILHAS_VIS = TRILHAS.map((t) => Object.assign({}, t, { subtemas: t.subtemas.filter((st) => !st.fora) })).filter((t) => t.subtemas.length);
 const POR_TEMA = agrupar(Q.filter((q) => q.tm), (q) => q.tm);

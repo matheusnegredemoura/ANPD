@@ -368,6 +368,35 @@ export function empacotar(d) {
   return { ...d, lei, questoes, cloze, tab };
 }
 
+// Abertura rápida: o pacote vai em dois blocos. O núcleo (o que a primeira tela usa) é lido antes de o app desenhar; os
+// textos longos (enunciado e comentário de cada questão, trecho citado, texto dos artigos, artigos em português claro,
+// textos de apoio e lições das trilhas) ficam num segundo bloco, depois do código no arquivo, que o app lê com a tela
+// já desenhada e junta de volta (src/js/01-dados.js, juntarTextos). "mortos" são os artigos sem dispositivo em vigor:
+// a leitura do dia precisa disso antes de ter o texto, e a conta é a do próprio app (linhaRevogada, em 05-hoje.js)
+export function dividir(p) {
+  const js = jsDoApp(RAIZ), ini = js.indexOf('const RE_ROTULO = ');
+  const iniF = js.indexOf('function linhaRevogada(', ini), fimF = js.indexOf('\n}\n', iniF) + 3;
+  if (ini < 0 || iniF < ini || fimF < iniF) throw new Error('build: não achei linhaRevogada em src/js/05-hoje.js');
+  const linhaRevogada = new Function(js.slice(ini, js.indexOf('\n', ini)) + '\n' + js.slice(iniF, fimF) + 'return linhaRevogada;')();
+  const mortos = [], lei = {}, textoLei = {};
+  for (const [id, l] of Object.entries(p.lei)) {
+    textoLei[id] = l.artigos.map((a) => a.texto);
+    lei[id] = { ...l, artigos: l.artigos.map(({ texto, ...a }) => {
+      const linhas = texto.split('\n');
+      if (!(!linhaRevogada(linhas[0]) && linhas.some((x) => x.trim() && !linhaRevogada(x) && !/\(VETADO\)/.test(x)))) mortos.push(id + ':' + a.id);
+      return a;
+    }) };
+  }
+  const licao = {};
+  const trilhas = p.trilhas.map((t) => ({ ...t, subtemas: t.subtemas.map(({ licao: li, ...st }) => { if (li) licao[st.id] = li; return st; }) }));
+  const { claro, apoios, ...resto } = p;
+  return {
+    nucleo: { ...resto, lei, trilhas, mortos, questoes: p.questoes.map(({ e, c, t, ...q }) => q) },
+    // null marca o campo ausente (comentário ou trecho que a questão não tem)
+    textos: { e: p.questoes.map((q) => q.e), c: p.questoes.map((q) => q.c ?? null), t: p.questoes.map((q) => q.t ?? null), lei: textoLei, claro, apoios, licao },
+  };
+}
+
 const RE_DADO = /\d|%|\b(uma?|dois|duas|tr[eê]s|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|quinze|vinte|trinta|quarenta|sessenta|noventa|cem|cento|mil|milh\w*|bilh\w*|metade|ter[cç]o|dobro|dias?|horas?|meses|m[eê]s|anos?|semestr\w*|anual|mensal|qu[oó]rum|maioria|unanimidade|percent\w*)\b/i;
 
 function build() {
@@ -375,9 +404,12 @@ function build() {
   const css = ler('src', 'app.css');
   const js = jsDoApp(RAIZ);
   const corpo = ler('src', 'app.html');
+  const { nucleo, textos } = dividir(empacotar(dados));
+  const gz = (o) => gzipSync(Buffer.from(JSON.stringify(o)), { level: 9 }).toString('base64');
   const pagina = corpo
     .replace('/*__CSS__*/', () => css)
-    .replace('/*__DADOS__*/', () => gzipSync(Buffer.from(JSON.stringify(empacotar(dados))), { level: 9 }).toString('base64'))
+    .replace('/*__DADOS__*/', () => gz(nucleo))
+    .replace('/*__TEXTOS__*/', () => gz(textos))
     .replace('/*__JS__*/', () => js);
   mkdirSync(join(RAIZ, 'dist'), { recursive: true });
   writeFileSync(join(RAIZ, 'dist', 'artifact.html'), pagina);

@@ -129,14 +129,14 @@ function respiro(texto, grifar) {
   if (cur) blocos.push('<p>' + g(cur) + '</p>');
   return blocos.join('');
 }
-const CLARO = D.claro || {};
 // Explicações geradas ficam no navegador: o mesmo artigo não volta a gastar o uso da conta. Guarda o tamanho do texto
 // explicado para descartar a explicação se o artigo mudar numa versão nova do painel.
 const CLARO_IA = new Map(Object.entries(lerLS('painel-anpd-claro-ia') || {}));
 function claroIA(a) { const v = CLARO_IA.get(a.k); return v && v[0] === textoVigente(a).length ? v[1] : null; }
 function htmlClaro(a, enxuto) {
   if (!artigoVivo(a.k)) return '';
-  if (CLARO[a.k]) return '<div class="claro"><span class="rotulo">Em português claro</span>' + respiro(CLARO[a.k], grifarProsa) + '</div>';
+  const claro = (D.claro || {})[a.k];
+  if (claro) return '<div class="claro"><span class="rotulo">Em português claro</span>' + respiro(claro, grifarProsa) + '</div>';
   if (enxuto) return '';
   const ia = claroIA(a);
   if (ia) return '<div class="claro ia"><span class="rotulo">Em português claro · gerado pelo Claude, confira no texto</span>' + respiro(ia) + '</div>';

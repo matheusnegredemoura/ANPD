@@ -93,6 +93,12 @@ npm run test:navegador   # clica no app num Chromium de verdade (veja abaixo)
 
 Validar, testar e gerar o app não exigem dependências externas: só Node 18 ou mais novo.
 
+### Abertura do app
+
+O arquivo único leva os dados em dois blocos comprimidos (`scripts/build.mjs`, `dividir`). O **núcleo** (plano, blocos, o cadastro das questões sem os textos, cards, glossário) vem antes do código e é o que a primeira tela usa. Os **textos** (enunciado, comentário e trecho de cada questão, texto dos artigos, português claro, textos de apoio e lições das trilhas, cerca de 80% do pacote) vêm depois do código e são lidos com a tela já desenhada; `juntarTextos` (`src/js/01-dados.js`) os põe de volta nos mesmos objetos. Nesse intervalo, toques e teclas ficam guardados e valem quando os textos chegam, e ler um texto antes da hora é erro no console (os testes de navegador falham com ele), nunca `undefined` na tela. Quem abre na lei seca espera os textos, como antes.
+
+Regras para quem mexe: nada que rode antes da primeira tela (início dos módulos, `renderHoje`, `Store.pronto`) pode ler `q.e`, `q.c`, `q.t`, `artigo.texto`, `subtema.licao`, `D.claro` ou `D.apoios`; o que a primeira tela precisar saber do texto entra no núcleo já calculado pelo build (como `mortos`, os artigos sem dispositivo em vigor). Quem guarda cópia de um objeto com texto registra em `AO_JUNTAR` a função que leva o texto para a cópia. O app marca `painel:nucleo`, `painel:primeira-tela` e `painel:textos` (`performance.getEntriesByType('mark')`) para medir a abertura e põe `data-textos="ok"` no `<html>` quando os textos entram (os testes de navegador esperam por isso ao abrir a página); `scripts/navegador/abertura.mjs` confere o intervalo.
+
 Os testes de navegador (`scripts/navegador/`) percorrem as telas no celular e no computador, nos dois temas, e conferem a sincronização entre a conta e o navegador (com um banco simulado), a retomada de sessões interrompidas (treino, simulado com marcações e tempo, itens reais, e a troca de aparelho), o Investigar e a correção da discursiva com um Claude simulado, a múltipla escolha, os cards, a calibração da revisão adaptativa e o treino por armadilha. Eles precisam do Playwright, que o projeto não instala: rode `npm install --no-save playwright` uma vez. `CHROMIUM` aponta para um Chromium já instalado, `APP` troca o arquivo testado (para comparar com uma versão antiga) e `FOTOS` escolhe a pasta das capturas de tela.
 
 ## Textos que ainda faltam
