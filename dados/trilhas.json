@@ -6563,11 +6563,11 @@
         {
           "id": "mp-dados",
           "nome": "Métodos quantitativos: medida, amostragem, coleta e tratamento de dados",
-          "resumo": "Dados primários e secundários, técnicas de coleta, escalas de medida, amostragem probabilística e não probabilística, erro amostral e viés, tratamento de dados, correlação e causalidade, tendências e limitações.",
-          "simples": "Toda conclusão com números depende de três coisas: de onde vieram os dados, quem entrou na amostra e como os dados foram arrumados. Só a amostra sorteada permite falar da população inteira com margem de erro. Aumentar a amostra diminui o erro do acaso, mas não conserta amostra torta: se só responde quem quer, o resultado continua desviado, com mil ou com um milhão de respostas. Na análise, duas coisas que andam juntas não provam que uma causa a outra. E todo relatório honesto diz o que os dados não permitem concluir.",
+          "resumo": "Dados primários e secundários, técnicas de coleta, escalas de medida, amostragem probabilística e não probabilística, erro amostral e viés, tratamento de dados, inferência (intervalo de confiança, valor-p, erros tipo I e II), correlação, regressão e causalidade, tendências e limitações.",
+          "simples": "Toda conclusão com números depende de três coisas: de onde vieram os dados, quem entrou na amostra e como os dados foram arrumados. Só a amostra sorteada permite falar da população inteira com margem de erro. Aumentar a amostra diminui o erro do acaso, mas não conserta amostra torta: se só responde quem quer, o resultado continua desviado, com mil ou com um milhão de respostas. Na análise, duas coisas que andam juntas não provam que uma causa a outra, e um valor-p baixo só diz que o acaso explica mal o resultado, não que o efeito é grande. E todo relatório honesto diz o que os dados não permitem concluir.",
           "artigos": [],
           "licao": {
-            "ideia": "O caminho é **coletar, tratar, analisar e interpretar**. Só a **amostra probabilística** (por sorteio) permite generalizar com margem de erro. O **erro amostral** cai quando a amostra cresce; o **viés** não. Na análise, **correlação não é causalidade**, e as **limitações** são declaradas.",
+            "ideia": "O caminho é **coletar, tratar, analisar e interpretar**. Só a **amostra probabilística** (por sorteio) permite generalizar com margem de erro. O **erro amostral** cai quando a amostra cresce; o **viés** não. Na análise, a **inferência** diz o tamanho da incerteza, **correlação não é causalidade**, e as **limitações** são declaradas.",
             "mapa": {
               "centro": "Dados e evidências",
               "ramos": [
@@ -6613,6 +6613,7 @@
                 {
                   "t": "Análise",
                   "f": [
+                    "intervalo de confiança e valor-p",
                     "correlação ≠ causa",
                     "tendência e sazonalidade",
                     "limitações declaradas"
@@ -6622,17 +6623,8 @@
             },
             "partes": [
               {
-                "t": "Por que começar pelos dados",
+                "t": "Por que começar pelos dados: de onde eles vêm",
                 "texto": "Nenhuma técnica de análise conserta dado mal coletado. Por isso a banca pergunta menos pela fórmula e mais pelo julgamento: essa amostra permite essa conclusão?",
-                "passos": [
-                  "**Coleta**: de quem e como os dados são obtidos.",
-                  "**Tratamento**: limpeza, padronização e documentação.",
-                  "**Análise**: resumo, relações entre variáveis, tendências.",
-                  "**Interpretação**: o que os dados permitem, e o que não permitem, concluir."
-                ]
-              },
-              {
-                "t": "De onde vêm os dados",
                 "tabela": {
                   "cab": [
                     "Tipo",
@@ -6781,7 +6773,7 @@
                   "**viés de cobertura**: o cadastro usado deixa parte da população de fora",
                   "**viés de seleção** (autosseleção): só entra quem quis responder",
                   "**viés de não resposta**: quem não responde é diferente de quem responde",
-                  "**viés de medida**: pergunta indutora, desejabilidade social, registro errado"
+                  "**viés de medida**: pergunta indutora, desejabilidade social, registro errado, ou comportamento que muda porque a pessoa sabe que é observada (efeito Hawthorne)"
                 ],
                 "atencao": "Enquete aberta com 100 mil respostas voluntárias não vale mais que amostra sorteada de mil pessoas, e não tem margem de erro. Em população grande, o tamanho necessário da amostra quase não cresce com o tamanho da população."
               },
@@ -6797,8 +6789,59 @@
                 ]
               },
               {
-                "t": "Correlação × causalidade",
-                "texto": "**Correlação** é duas variáveis andarem juntas; **causalidade** é uma provocar a outra. Antes de afirmar causa, é preciso afastar as explicações alternativas.",
+                "t": "Inferência: intervalo de confiança e teste de hipótese",
+                "texto": "**Inferência** é concluir sobre a população a partir de uma amostra sorteada, dizendo o tamanho da incerteza. São duas ferramentas: o **intervalo de confiança**, que dá uma faixa para o valor procurado, e o **teste de hipótese**, que pergunta se o resultado observado seria comum caso não houvesse efeito algum.",
+                "tabela": {
+                  "cab": [
+                    "Conceito",
+                    "Sentido"
+                  ],
+                  "linhas": [
+                    [
+                      "**intervalo de confiança** de 95%",
+                      "faixa em torno da estimativa, obtida por um método que, repetido em muitas amostras, contém o valor verdadeiro em 95% delas; a **margem de erro** é a metade da largura da faixa"
+                    ],
+                    [
+                      "**hipótese nula** (H0)",
+                      "a afirmação posta à prova; em geral, “não há efeito” ou “não há diferença”"
+                    ],
+                    [
+                      "**nível de significância** (α)",
+                      "limite fixado **antes** do teste, em geral 5%: é a probabilidade máxima aceita de erro tipo I"
+                    ],
+                    [
+                      "**valor-p**",
+                      "probabilidade de obter resultado igual ao observado, ou mais extremo, **supondo H0 verdadeira**; se for menor que α, rejeita-se H0"
+                    ],
+                    [
+                      "**erro tipo I**",
+                      "rejeitar H0 **verdadeira**: falso positivo (ver efeito onde não há)"
+                    ],
+                    [
+                      "**erro tipo II**",
+                      "não rejeitar H0 **falsa**: falso negativo (deixar passar o efeito que existe); sua probabilidade é β"
+                    ],
+                    [
+                      "**poder do teste**",
+                      "probabilidade de detectar o efeito que existe (1 − β); cresce com o tamanho da amostra e com o tamanho do efeito"
+                    ]
+                  ]
+                },
+                "depois": "Com a mesma amostra, pedir mais confiança (99% em vez de 95%) alarga o intervalo, e reduzir α de 5% para 1% diminui o erro tipo I à custa de aumentar o tipo II. Amostra maior estreita o intervalo e aumenta o poder.",
+                "mnemo": "Tipo **I**: condenar o **i**nocente (falso positivo). Tipo II: absolver o culpado (falso negativo).",
+                "ex": "Uma pesquisa estima em 40% a proporção de empresas com encarregado, com intervalo de 95% de 37% a 43%: a margem de erro é de 3 pontos percentuais. Se a pesquisa do ano anterior deu 38% (de 35% a 41%), as faixas se sobrepõem em grande parte, e os dados não permitem afirmar que a proporção subiu.",
+                "atencao": "O valor-p **não** é a probabilidade de H0 ser verdadeira, nem a de o resultado ter vindo do acaso, e não mede o tamanho do efeito. Não rejeitar H0 também não prova que o efeito não existe: a amostra pode ter sido pequena demais para detectá-lo."
+              },
+              {
+                "t": "Correlação, regressão e causalidade",
+                "texto": "**Correlação** é duas variáveis andarem juntas; **causalidade** é uma provocar a outra. As ferramentas da lista medem **associação**; para afirmar causa, é preciso antes afastar as explicações alternativas da tabela.",
+                "lista": [
+                  "**coeficiente de correlação**: vai de −1 a 1 e mede a força da relação **linear**; perto de zero, ainda pode haver relação de outro formato",
+                  "**regressão**: estima quanto a variável dependente muda, **em média**, quando a independente aumenta uma unidade, mantidas constantes as demais variáveis do modelo",
+                  "**coeficiente estatisticamente significativo**: o acaso é explicação pouco provável para ele; continua sendo associação, não prova de causa",
+                  "**R²**: fração da variação da variável dependente que o modelo explica; R² baixo não anula um coeficiente significativo, e R² alto não prova causa",
+                  "**extrapolação**: a reta estimada vale para a faixa de valores observada; prever fora dela pede ressalva"
+                ],
                 "tabela": {
                   "cab": [
                     "Explicação alternativa",
@@ -6823,7 +6866,7 @@
                     ]
                   ]
                 },
-                "depois": "Afirmar causa pede um **contrafactual**: o que teria ocorrido sem a suposta causa (aulas de avaliação). A **regressão** estima quanto uma variável muda quando outra muda, e a **inferência** leva o resultado da amostra à população, com margem de incerteza (aula de estatística)."
+                "depois": "Afirmar causa pede um **contrafactual**: o que teria ocorrido sem a suposta causa. Os métodos que o estimam estão nas aulas de avaliação; as medidas de resumo (média, mediana, desvio padrão), na aula de estatística."
               },
               {
                 "t": "Padrões, tendências e limitações",
@@ -6831,9 +6874,10 @@
                   "**série temporal**: tem tendência (direção de longo prazo), sazonalidade (padrão que se repete em período fixo), ciclo e variação aleatória; a média móvel suaviza a série para mostrar a tendência",
                   "**significância estatística ≠ relevância prática**: com amostra enorme, diferença minúscula passa no teste",
                   "**falácia ecológica**: relação vista entre grupos (estados, setores) não vale automaticamente para os indivíduos",
+                  "**comparações múltiplas**: quem testa muitos indicadores a 5% encontra alguns “significativos” só por acaso (cerca de 2 em 40 testes); relatar apenas esses engana",
                   "**limitações declaradas**: o relatório diz o que os dados não permitem concluir, qualquer que seja o resultado"
                 ],
-                "atencao": "Resultado estatisticamente significativo afasta o acaso, não as explicações alternativas que o desenho deixou abertas."
+                "atencao": "Resultado estatisticamente significativo torna o acaso uma explicação pouco provável, sem eliminá-lo. E nada diz sobre as explicações alternativas que o desenho deixou abertas, como a falta de grupo de comparação."
               }
             ]
           },
@@ -6843,6 +6887,9 @@
             "Só a amostra **probabilística** permite margem de erro e generalização estatística.",
             "Estratificada sorteia dentro de todos os estratos; conglomerados sorteia grupos inteiros.",
             "Amostra maior reduz o **erro amostral**, não o **viés**.",
+            "**Valor-p**: probabilidade do resultado observado, ou mais extremo, supondo H0 verdadeira; não é a probabilidade de H0.",
+            "Erro tipo I: rejeitar H0 verdadeira. Erro tipo II: não rejeitar H0 falsa.",
+            "Mais confiança, com a mesma amostra, dá intervalo mais largo; amostra maior dá intervalo mais estreito.",
             "Correlação não prova causa: acaso, causalidade reversa, confusão e tendência comum.",
             "Significância estatística não é relevância prática."
           ],
@@ -6853,7 +6900,10 @@
             "A banca diz que a amostra deve crescer na proporção da população; o certo é que, em população grande, o tamanho quase não muda.",
             "A banca diz que temperatura em Celsius é escala de razão; o certo é intervalar.",
             "A banca diz que correlação forte comprova causa; o certo é afastar antes as explicações alternativas.",
-            "A banca diz que p-valor baixo mostra efeito grande; o certo é que significância não mede o tamanho do efeito.",
+            "A banca diz que o valor-p é a probabilidade de a hipótese nula ser verdadeira; o certo é a probabilidade do resultado, supondo H0 verdadeira.",
+            "A banca troca erro tipo I (rejeitar H0 verdadeira) por tipo II (não rejeitar H0 falsa).",
+            "A banca diz que não rejeitar H0 prova que não há efeito; o certo é que apenas faltou evidência para rejeitá-la.",
+            "A banca diz que valor-p baixo mostra efeito grande; o certo é que significância não mede o tamanho do efeito.",
             "A banca diz que a relação entre estados vale para cada indivíduo; o certo é que isso é falácia ecológica."
           ]
         },
@@ -7257,7 +7307,7 @@
                     ],
                     [
                       "estoque regulatório (art. 2º, VI; art. 14)",
-                      "exame periódico dos atos, para manter, alterar ou revogar; o relatório de AIR registra o prazo máximo para essa verificação"
+                      "exame periódico dos atos, para manter, alterar ou revogar; quando se opta por editar ou alterar ato normativo, o relatório de AIR (ou a nota técnica, na dispensa) registra o prazo máximo para essa verificação"
                     ]
                   ]
                 },
