@@ -216,7 +216,7 @@ export const MAPA = {
   'GP 3.2': { b: ['gestao-publica'], t: ['\\bBPMN?\\b|\\bLean\\b|Process Mining|minera[çc][ãa]o de processos|\\bRPA\\b|automa[çc][ãa]o rob[óo]tica|gest[ãa]o (?:de|por) processos'] },
   'GP 3.3': { b: ['gestao-publica'], t: ['processo', 'digital|ferramenta|software|automa[çc]|plataforma|sistema eletr'] },
   'GP 4': { b: ['gestao-publica'], s: ['ec-avaliacao'], t: ['efic[áa]cia|efetividade|efici[êe]ncia|desempenho governamental|economicidade'] },
-  'GP 4.1': { s: ['adm-licitacoes'], n: ['lei14133:1..88'] },
+  'GP 4.1': { s: ['adm-licitacoes', 'ge-compras'], n: ['lei14133:1..88'] },
   'GP 4.2': { n: ['lei14133:89..154'], s: ['adm-licitacoes'], t: ['contrat'] },
   'GP 4.3': { s: ['adm-controle', 'const-legislativo', 'ge-controle'], n: ['cf88:70..75'], t: ['controle interno|controle externo|\\bTCU\\b|Tribunal de Contas|auditoria'] },
   'GP 4.4': { b: ['gestao-publica', 'administrativo'], n: ['dec9203:4'], t: ['accountability|presta[çc][ãa]o de contas|responsabiliza'] },
