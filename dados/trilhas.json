@@ -4728,6 +4728,69 @@
                 "atencao": "A ISO 31000 traz **diretrizes**, serve a qualquer organização, pública ou privada, e **não é certificável**."
               },
               {
+                "t": "Do que é feito um risco: fonte, evento, consequência e probabilidade",
+                "texto": "Na ISO 31000, o risco costuma ser **expresso em termos de fontes de risco, eventos potenciais, suas consequências e suas probabilidades**. São quatro elementos, e a banca troca um deles.",
+                "tabela": {
+                  "cab": [
+                    "Elemento",
+                    "O que é",
+                    "Exemplo"
+                  ],
+                  "linhas": [
+                    [
+                      "**Fonte de risco**",
+                      "aquilo que, sozinho ou combinado, pode dar origem ao risco",
+                      "base de dados sem cifração; lei nova"
+                    ],
+                    [
+                      "**Evento**",
+                      "ocorrência ou mudança de um conjunto de circunstâncias; pode ter várias causas e várias consequências",
+                      "acesso indevido à base"
+                    ],
+                    [
+                      "**Consequência**",
+                      "resultado do evento que afeta os objetivos; positiva ou negativa",
+                      "exposição de titulares, sanção, perda de confiança"
+                    ],
+                    [
+                      "**Probabilidade**",
+                      "chance de algo acontecer",
+                      "provável, com o controle de acesso que existe hoje"
+                    ]
+                  ]
+                },
+                "atencao": "A fonte de risco pode ser **interna ou externa** e estar ou não sob controle da organização: a aprovação de uma lei é fonte externa. E evento também é o **esperado que não acontece**, não só o inesperado que acontece."
+              },
+              {
+                "t": "Ameaça × vulnerabilidade × risco",
+                "tabela": {
+                  "cab": [
+                    "Conceito",
+                    "Definição",
+                    "Exemplo"
+                  ],
+                  "linhas": [
+                    [
+                      "**Ameaça**",
+                      "causa potencial de um evento indesejado, que pode resultar em dano",
+                      "invasor, enchente, erro de operação"
+                    ],
+                    [
+                      "**Vulnerabilidade**",
+                      "**fraqueza** de um ativo, processo ou controle que uma ameaça pode explorar",
+                      "senha fraca, sistema desatualizado, falta de cópia de segurança"
+                    ],
+                    [
+                      "**Risco**",
+                      "efeito da incerteza nos objetivos: o que pode resultar de a ameaça explorar a vulnerabilidade, medido por probabilidade e impacto",
+                      "vazamento da base por invasão"
+                    ]
+                  ]
+                },
+                "depois": "Ameaça e vulnerabilidade são vocabulário de segurança da informação (família ISO 27000). Na ISO 31000, o lado negativo do risco é a ameaça e o positivo, a **oportunidade**.",
+                "atencao": "A banca define vulnerabilidade como \"causa potencial de incidente\" (isso é **ameaça**) e chama de risco a simples existência da fraqueza. A ameaça age; a vulnerabilidade é a brecha; o risco é a combinação das duas com o que está em jogo."
+              },
+              {
                 "t": "ISO 31000 em três blocos",
                 "tabela": {
                   "cab": [
@@ -4756,6 +4819,50 @@
                 "atencao": "São **oito** princípios. A banca inverte os sentidos: personalizada é o contrário de padronizada; dinâmica, de estática; integrada, de isolada."
               },
               {
+                "t": "Os oito princípios, um a um",
+                "tabela": {
+                  "cab": [
+                    "Princípio",
+                    "O que quer dizer"
+                  ],
+                  "linhas": [
+                    [
+                      "**Integrada**",
+                      "faz parte de todas as atividades da organização; não é tarefa à parte"
+                    ],
+                    [
+                      "**Estruturada e abrangente**",
+                      "abordagem organizada, que gera resultados consistentes e comparáveis"
+                    ],
+                    [
+                      "**Personalizada**",
+                      "sob medida: proporcional aos contextos externo e interno e ligada aos objetivos"
+                    ],
+                    [
+                      "**Inclusiva**",
+                      "envolve as partes interessadas, de modo apropriado e oportuno, com seus conhecimentos e percepções"
+                    ],
+                    [
+                      "**Dinâmica**",
+                      "riscos surgem, mudam e desaparecem; a gestão antecipa, detecta e responde às mudanças"
+                    ],
+                    [
+                      "**Melhor informação disponível**",
+                      "usa dados históricos e atuais e expectativas futuras, admitindo limitações e incertezas"
+                    ],
+                    [
+                      "**Fatores humanos e culturais**",
+                      "comportamento e cultura influenciam a gestão de riscos em todos os níveis e estágios"
+                    ],
+                    [
+                      "**Melhoria contínua**",
+                      "aperfeiçoa-se pelo aprendizado e pela experiência"
+                    ]
+                  ]
+                },
+                "atencao": "**Criar e proteger valor** é o propósito, no centro; não é um nono princípio. A banca troca os conteúdos: envolver partes interessadas é **inclusiva** (não integrada); sob medida é **personalizada** (não abrangente). E melhor informação disponível não é informação completa ou certa."
+              },
+              {
                 "t": "O processo, etapa por etapa",
                 "passos": [
                   "**Escopo, contexto e critérios**: onde o processo se aplica, o ambiente externo e interno e os **critérios de risco**, a régua que dirá se um risco é aceitável.",
@@ -4766,6 +4873,28 @@
                 ],
                 "depois": "Identificação, análise e avaliação formam, juntas, o **processo de avaliação de riscos**.",
                 "atencao": "A banca troca **análise** (entender e medir) por **avaliação** (comparar com os critérios e decidir)."
+              },
+              {
+                "t": "Contexto externo × contexto interno",
+                "texto": "Estabelecer o contexto é entender o ambiente em que a organização busca seus objetivos. O que está **fora** dela é contexto externo, mesmo quando faz parte da rotina.",
+                "tabela": {
+                  "cab": [
+                    "Contexto",
+                    "O que reúne"
+                  ],
+                  "linhas": [
+                    [
+                      "**Externo**",
+                      "fatores sociais, culturais, políticos, econômicos, tecnológicos e ambientais; **marco legal e regulatório**; relações com partes interessadas externas: **clientes, fornecedores**, reguladores, parceiros"
+                    ],
+                    [
+                      "**Interno**",
+                      "visão, missão e valores; governança, estrutura e papéis; estratégia e políticas; **cultura**; pessoas, processos, sistemas e recursos; normas adotadas pela própria organização"
+                    ]
+                  ]
+                },
+                "depois": "Na IN, o componente **ambiente interno** reúne integridade, valores éticos, competência das pessoas, delegação de autoridade, estrutura de governança e políticas de recursos humanos (art. 16, I).",
+                "atencao": "A banca põe **clientes, fornecedores e marco regulatório** no contexto interno. São externos. O inverso também aparece: cultura e estrutura organizacional apresentadas como externas."
               },
               {
                 "t": "As três atividades que correm o tempo todo",
@@ -4844,6 +4973,30 @@
                 "depois": "No vocabulário ISO, quem tem a responsabilidade e a autoridade para gerenciar um risco é o **proprietário do risco**."
               },
               {
+                "t": "Quem gerencia e quem supervisiona (ISO 31000)",
+                "tabela": {
+                  "cab": [
+                    "Quem",
+                    "Verbo",
+                    "O que faz"
+                  ],
+                  "linhas": [
+                    [
+                      "**Alta direção**",
+                      "**gerencia** os riscos",
+                      "personaliza e implementa os componentes da estrutura, emite a política, **assegura os recursos** e atribui autoridade e responsabilidade"
+                    ],
+                    [
+                      "**Órgãos de supervisão**",
+                      "**supervisionam** a gestão de riscos",
+                      "asseguram que os riscos sejam considerados na definição dos objetivos, compreendem os riscos enfrentados e verificam se os sistemas para gerenciá-los funcionam"
+                    ]
+                  ]
+                },
+                "depois": "Na IN, o desenho é parecido: o dirigente máximo é o principal responsável (art. 19) e o Comitê de Governança, Riscos e Controles **lidera e supervisiona** a institucionalização da gestão de riscos (art. 23, § 2º, IX).",
+                "atencao": "A inversão já foi cobrada: \"a alta direção supervisiona e os órgãos de supervisão gerenciam e asseguram recursos\". Está errado: quem **gerencia** e provê recursos é a alta direção."
+              },
+              {
                 "t": "Decreto 9.203/2017: riscos dentro da governança",
                 "lista": [
                   "**governança pública**: mecanismos de **liderança, estratégia e controle** para avaliar, direcionar e monitorar a gestão (arts. 2º, I, e 5º)",
@@ -4874,13 +5027,19 @@
             "ISO 31000: oito princípios, estrutura com liderança no centro e processo. É diretriz, não certifica.",
             "Processo: escopo, contexto e critérios; identificação, análise e avaliação; tratamento. Comunicação, monitoramento e registro acompanham tudo.",
             "IN 1/2016: política em até doze meses; oito componentes; dirigente máximo é o principal responsável; cada risco tem gestor com alçada.",
-            "Decreto 9.203: gestão de riscos é processo permanente da alta administração e dá segurança razoável."
+            "Decreto 9.203: gestão de riscos é processo permanente da alta administração e dá segurança razoável.",
+            "O risco se expressa em fontes de risco, eventos potenciais, consequências e probabilidades. Ameaça é a causa potencial; vulnerabilidade é a fraqueza explorável.",
+            "Contexto externo: clientes, fornecedores, marco regulatório. Interno: cultura, estrutura, estratégia, pessoas, processos.",
+            "ISO 31000: a alta direção gerencia os riscos; os órgãos de supervisão supervisionam."
           ],
           "armadilhas": [
             "A banca diz que risco é sempre desvio negativo; o certo é que o efeito pode ser positivo, negativo ou ambos.",
             "A banca diz que a ISO 31000 é certificável; o certo é que ela traz diretrizes e não certifica.",
             "A banca diz que comunicação e monitoramento vêm depois do tratamento; o certo é que acompanham todas as etapas.",
-            "A banca diz que a CGU fixa os limites de exposição do órgão; o certo é o Comitê de Governança, Riscos e Controles do próprio órgão."
+            "A banca diz que a CGU fixa os limites de exposição do órgão; o certo é o Comitê de Governança, Riscos e Controles do próprio órgão.",
+            "A banca diz que clientes, fornecedores e marco regulatório compõem o contexto interno; o certo é que são contexto externo.",
+            "A banca diz que cabe à alta direção supervisionar e aos órgãos de supervisão gerenciar os riscos; o certo é o inverso.",
+            "A banca diz que vulnerabilidade é a causa potencial de um incidente; o certo é que essa é a ameaça, e a vulnerabilidade é a fraqueza que ela explora."
           ]
         },
         {
@@ -5320,6 +5479,28 @@
                 "atencao": "Apetite e tolerância **não** são sinônimos, e apetite não é capacidade. Residual acima do apetite não prova erro de cálculo: indica que é preciso tratar mais."
               },
               {
+                "t": "Apetite e tolerância também se comunicam para fora",
+                "texto": "No componente **informação e comunicação**, a comunicação é **interna e externa**. Apetite e tolerância não ficam guardados na cúpula.",
+                "tabela": {
+                  "cab": [
+                    "Para quem",
+                    "Para quê"
+                  ],
+                  "linhas": [
+                    [
+                      "**Dentro**: todos os níveis",
+                      "alinhar as decisões do dia a dia aos limites fixados"
+                    ],
+                    [
+                      "**Fora**: reguladores, órgãos de controle, parceiros, fornecedores, sociedade",
+                      "dar transparência e permitir que terceiros conheçam os limites com que a organização opera"
+                    ]
+                  ]
+                },
+                "depois": "Na IN, a comunicação deve atingir todos os níveis, por canais que permitam que a informação flua **em todos os sentidos**, e considera também eventos e condições externas (art. 16, VII).",
+                "atencao": "A banca afirma que informações sobre apetite e tolerância a riscos devem ficar **restritas ao ambiente interno**. Errado: comunicam-se também a partes externas, quando relevante."
+              },
+              {
                 "t": "Limites jurídicos do apetite",
                 "lista": [
                   "o apetite se define **dentro da lei**: não se aceita o risco de descumprir obrigação legal",
@@ -5341,7 +5522,8 @@
             "A banca diz que o relatório de impacto é elaborado pelo operador ou pelo encarregado; o certo é pelo controlador.",
             "A banca diz que a LGPD veda qualquer tratamento diferenciado; o certo é que veda fins discriminatórios ilícitos ou abusivos.",
             "A banca diz que apetite e tolerância são sinônimos; o certo é nível geral aceito e variação aceitável por objetivo.",
-            "A banca diz que o órgão pode aceitar risco de descumprir a lei se o controle for caro; o certo é que o apetite tem limite jurídico."
+            "A banca diz que o órgão pode aceitar risco de descumprir a lei se o controle for caro; o certo é que o apetite tem limite jurídico.",
+            "A banca diz que apetite e tolerância a riscos são informação restrita ao ambiente interno; o certo é que a comunicação é interna e externa."
           ]
         },
         {
@@ -5489,6 +5671,36 @@
                 "atencao": "A banca troca **ambiente de controle** (ética, valores, estrutura) por **atividades de controle** (procedimentos), e diz que a base é o monitoramento."
               },
               {
+                "t": "Avaliação de riscos × resposta a riscos × atividades de controle",
+                "texto": "São três componentes vizinhos na IN (art. 16, IV a VI), e a banca descreve um com o nome do outro.",
+                "tabela": {
+                  "cab": [
+                    "Componente",
+                    "Verbo",
+                    "Conteúdo"
+                  ],
+                  "linhas": [
+                    [
+                      "**Avaliação de riscos** (IV)",
+                      "**medir**",
+                      "os eventos são avaliados por **probabilidade e impacto**, em análise qualitativa, quantitativa ou combinada, na condição de inerentes e residuais"
+                    ],
+                    [
+                      "**Resposta a riscos** (V)",
+                      "**decidir**",
+                      "escolher a estratégia (**evitar, transferir, aceitar ou tratar**), confrontando o nível de exposição fixado com a avaliação feita"
+                    ],
+                    [
+                      "**Atividades de controle** (VI)",
+                      "**executar**",
+                      "políticas e procedimentos que mitigam os riscos que se optou por tratar: controles **preventivos e detectivos** e **planos de contingência**"
+                    ]
+                  ]
+                },
+                "depois": "No modelo de cinco componentes, a resposta não aparece em separado: fica dentro da avaliação de riscos. No de oito (COSO de 2004 e IN, art. 16), é componente próprio.",
+                "atencao": "Item que fala em controles preventivos e planos de contingência descreve **atividades de controle**, ainda que o chame de resposta a riscos. E nenhum controle é \"definitivo\": o risco muda e o controle é revisto."
+              },
+              {
                 "t": "COSO: as versões que a banca compara",
                 "tabela": {
                   "cab": [
@@ -5550,6 +5762,30 @@
                 },
                 "depois": "A versão de 2020 deixou de falar em linhas **de defesa**, e as linhas se comunicam: independência não é isolamento.",
                 "atencao": "Auditoria externa e órgãos de controle externo ficam **fora** das linhas. A auditoria interna pode **assessorar** a gestão, mas não a substitui nem se torna dona do risco."
+              },
+              {
+                "t": "Independência da função de riscos",
+                "texto": "A segunda linha faz parte da gestão, mas não pode responder à área cujos riscos ela monitora: quem é avaliado não manda em quem avalia.",
+                "tabela": {
+                  "cab": [
+                    "Linha",
+                    "A quem se reporta",
+                    "Grau de independência"
+                  ],
+                  "linhas": [
+                    [
+                      "**Segunda** (riscos, conformidade, integridade)",
+                      "à alta administração, com acesso ao órgão de governança",
+                      "independente **das áreas de negócio** que monitora; não é independente da gestão, pois faz parte dela"
+                    ],
+                    [
+                      "**Terceira** (auditoria interna)",
+                      "ao **órgão de governança**",
+                      "independente **da gestão** como um todo"
+                    ]
+                  ]
+                },
+                "atencao": "Dois erros opostos: subordinar a função de riscos à área de negócio que ela monitora, e dar à segunda linha a mesma independência da auditoria interna."
               },
               {
                 "t": "As linhas nas normas brasileiras",
@@ -5655,7 +5891,9 @@
             "A banca diz que conciliação é controle preventivo; o certo é detectivo.",
             "A banca diz que o monitoramento é a base dos componentes; o certo é o ambiente de controle.",
             "A banca diz que o COSO de 2013 tem vinte princípios; o certo é dezessete.",
-            "A banca diz que os auditores externos integram a terceira linha do modelo do IIA; o certo é que ficam fora das linhas."
+            "A banca diz que os auditores externos integram a terceira linha do modelo do IIA; o certo é que ficam fora das linhas.",
+            "A banca descreve controles preventivos e planos de contingência e chama isso de resposta a riscos; o certo é atividades de controle, e a resposta é a escolha entre evitar, transferir, aceitar ou tratar.",
+            "A banca diz que a função de riscos se subordina à área de negócio que monitora; o certo é que ela se reporta à alta administração, com acesso ao órgão de governança."
           ]
         },
         {
@@ -5796,6 +6034,16 @@
                 "atencao": "Seguro **não reduz a probabilidade** do evento nem afasta a responsabilidade. Aceitar **não é ignorar**: pede decisão fundamentada, registro e monitoramento. Na aceitação ativa, reserva-se contingência; na passiva, só se revê o risco."
               },
               {
+                "t": "Seguro e terceirização: transferir ou compartilhar",
+                "texto": "**Seguro** e **terceirização** são os exemplos clássicos de transferir ou compartilhar: por contrato, um terceiro passa a arcar com parte das consequências.",
+                "lista": [
+                  "o **seguro** repassa a consequência financeira; a probabilidade do evento continua a mesma",
+                  "a **terceirização** repassa a execução; o órgão segue responsável pelo resultado e por fiscalizar o contrato",
+                  "o risco transferido **continua no registro e segue acompanhado**, e a resposta cria riscos novos: a seguradora negar a cobertura, o fornecedor falhar"
+                ],
+                "atencao": "Em sentido amplo, o seguro \"mitiga\" o impacto financeiro, e há item de prova que já aceitou essa leitura. Regra prática: se o item **contrapõe as estratégias**, seguro e terceirização são transferir ou compartilhar; mitigar é reduzir probabilidade ou impacto **ficando com o risco**."
+              },
+              {
                 "t": "Plano de tratamento",
                 "texto": "O plano especifica **como** as opções escolhidas serão implementadas, para que os envolvidos compreendam os arranjos e o progresso possa ser monitorado.",
                 "lista": [
@@ -5806,6 +6054,16 @@
                   "**prazos**: quando as ações devem ser tomadas e concluídas"
                 ],
                 "atencao": "O tratamento pode **introduzir novos riscos**, que também têm de ser geridos. E o residual continua existindo: se ainda for inaceitável, trata-se de novo."
+              },
+              {
+                "t": "Como escolher a opção: benefícios × custo e esforço",
+                "texto": "Selecionar a opção de tratamento é **balancear os benefícios potenciais**, quanto ao alcance dos objetivos, **contra os custos, o esforço ou as desvantagens** da implementação.",
+                "lista": [
+                  "a conta não é só econômica: pesam as obrigações da organização, os compromissos voluntários e a visão das partes interessadas",
+                  "as opções **não são mutuamente exclusivas**: podem ser combinadas",
+                  "se não houver opção viável, ou se o tratamento não bastar, o risco é registrado e mantido sob análise crítica"
+                ],
+                "atencao": "Esse balanceamento pertence ao **tratamento**. A banca o apresenta como a primeira etapa do processo; a primeira é escopo, contexto e critérios."
               },
               {
                 "t": "Correção × ação corretiva × ação preventiva",
@@ -5866,6 +6124,17 @@
                 },
                 "atencao": "Uma não substitui a outra: regularizar não apaga o dever de reparar nem impede a sanção. Mas a **cooperação** e a **pronta adoção de medidas corretivas** são critérios na aplicação das sanções (LGPD, art. 52, § 1º, VII e X).",
                 "depois": "O programa de integridade dos órgãos federais reúne medidas de **prevenção, detecção, punição e remediação** de fraudes e atos de corrupção (Decreto 9.203, art. 19). Na Lei Anticorrupção, a existência de mecanismos internos de integridade é levada em consideração na aplicação das sanções (Lei 12.846, art. 7º, VIII)."
+              },
+              {
+                "t": "Compliance e programa de integridade (Decreto 9.203, art. 19)",
+                "texto": "**Compliance** (conformidade) é atuar de acordo com as leis, as normas e as regras internas. O **programa de integridade** dá estrutura a isso contra fraudes e corrupção. Os órgãos e entidades da administração direta, autárquica e fundacional **instituirão** o seu, em **quatro eixos**.",
+                "passos": [
+                  "**comprometimento e apoio da alta administração**",
+                  "existência de **unidade responsável** pela implementação no órgão ou na entidade",
+                  "**análise, avaliação e gestão dos riscos** associados ao tema da integridade",
+                  "**monitoramento contínuo** dos atributos do programa de integridade"
+                ],
+                "atencao": "O quarto eixo é o **monitoramento contínuo**; a banca põe no lugar auditoria externa periódica, canal de denúncias ou aplicação de sanções. A unidade responsável é **do próprio órgão**, não a CGU. E o verbo é \"instituirão\": o programa é obrigatório."
               },
               {
                 "t": "A lógica na fiscalização da ANPD (Resolução 1/2021)",
@@ -5961,7 +6230,9 @@
             "Mitigar reduz probabilidade, impacto ou ambos; seguro compartilha o risco, mas não reduz a probabilidade.",
             "Correção elimina o efeito; ação corretiva, a causa do que ocorreu; ação preventiva, a causa do que poderia ocorrer.",
             "ANPD: medidas preventivas (divulgação, aviso, solicitação de regularização ou informe, plano de conformidade) não são sanção; o agente comprova o resultado do plano.",
-            "Efetividade se afere reavaliando o risco residual, e não só conferindo a execução."
+            "Efetividade se afere reavaliando o risco residual, e não só conferindo a execução.",
+            "Escolher o tratamento é balancear benefícios potenciais contra custo, esforço ou desvantagens.",
+            "Programa de integridade (Decreto 9.203, art. 19): alta administração; unidade responsável; gestão dos riscos de integridade; monitoramento contínuo."
           ],
           "armadilhas": [
             "A banca diz que a IN prevê só evitar, transferir e aceitar; o certo é que tratar também é estratégia de resposta.",
@@ -5969,7 +6240,9 @@
             "A banca diz que ação corretiva elimina o efeito; o certo é que elimina a causa, e a correção é que elimina o efeito.",
             "A banca diz que o plano de conformidade é sanção; o certo é que é medida preventiva.",
             "A banca diz que monitorar o risco ao longo do tempo cabe à auditoria interna; o certo é que cabe ao gestor do risco, e a auditoria avalia o processo.",
-            "A banca diz que assinar o plano de conformidade suspende o processo sancionador; o certo é que esse efeito é do termo de ajustamento de conduta."
+            "A banca diz que assinar o plano de conformidade suspende o processo sancionador; o certo é que esse efeito é do termo de ajustamento de conduta.",
+            "A banca diz que balancear benefícios e esforços é a primeira etapa do processo; o certo é que isso se faz ao selecionar as opções de tratamento.",
+            "A banca diz que o risco transferido deixa de exigir acompanhamento; o certo é que a organização continua a monitorá-lo."
           ]
         }
       ]
@@ -9738,6 +10011,57 @@
                 "atencao": "O ciclo é um modelo didático: na prática as fases se sobrepõem e voltam. A banca gosta de dizer que o ciclo é rígido e sequencial; não é."
               },
               {
+                "t": "Quem faz política pública: estatista × multicêntrica",
+                "tabela": {
+                  "cab": [
+                    "Abordagem",
+                    "O que torna a política \"pública\"",
+                    "Consequência"
+                  ],
+                  "linhas": [
+                    [
+                      "**Estatista** (estadocêntrica)",
+                      "**quem decide**: só é pública a política que emana de ator estatal",
+                      "empresas e organizações da sociedade influenciam, mas não protagonizam"
+                    ],
+                    [
+                      "**Multicêntrica** (policêntrica)",
+                      "**o problema**: é pública a política que enfrenta um problema público",
+                      "Estado, organizações privadas, entidades da sociedade civil e organismos internacionais podem protagonizar"
+                    ]
+                  ]
+                },
+                "atencao": "A banca inverte os rótulos, ou diz que na visão estatista os atores não estatais não participam. Participam e influenciam; o que a visão estatista lhes nega é o **protagonismo**."
+              },
+              {
+                "t": "Atores",
+                "tabela": {
+                  "cab": [
+                    "Grupo",
+                    "Quem",
+                    "Papel típico"
+                  ],
+                  "linhas": [
+                    [
+                      "**Governamentais**",
+                      "políticos eleitos (Executivo e **Congresso**), dirigentes nomeados, **burocracia**, juízes",
+                      "decidem, formulam, executam e controlam"
+                    ],
+                    [
+                      "**Não governamentais**",
+                      "grupos de interesse, partidos, mídia, especialistas e centros de pesquisa, organizações da sociedade civil, destinatários, organismos internacionais",
+                      "pressionam, propõem, informam e fiscalizam"
+                    ]
+                  ]
+                },
+                "lista": [
+                  "**Congresso**: leva temas à agenda, formula (leis e orçamento) e controla a execução",
+                  "**Burocracia**: tem conhecimento técnico e permanência; influencia a formulação e, pela discricionariedade, a implementação"
+                ],
+                "depois": "Em Kingdon, os atores **visíveis** (presidente, parlamentares, mídia) pesam mais na definição da agenda; os **invisíveis** (servidores de carreira, acadêmicos, consultores), na elaboração das alternativas.",
+                "atencao": "A banca trata a burocracia como executora neutra, sem influência no conteúdo da política. Ela é ator, com interesses e recursos próprios."
+              },
+              {
                 "t": "Como um tema entra na agenda (Kingdon)",
                 "texto": "Três fluxos correm separados: **problemas** (indicadores, crises), **soluções** (propostas prontas de especialistas) e **política** (humor nacional, eleições, grupos de pressão). Quando eles convergem, abre-se uma **janela de oportunidade**, e o **empreendedor de políticas** aproveita para emplacar sua proposta.",
                 "ex": "Grandes vazamentos de dados (problema), propostas de lei de proteção de dados já discutidas (solução) e pressão internacional e eleitoral (política) abriram a janela para a LGPD em 2018."
@@ -9773,6 +10097,69 @@
                   ]
                 },
                 "depois": "Na tipologia de Lowi, as políticas são **distributivas** (benefícios concentrados, custos difusos), **redistributivas** (transferem de um grupo para outro), **regulatórias** (regras de conduta, como a LGPD) e **constitutivas** (regras sobre as próprias regras e instituições)."
+              },
+              {
+                "t": "Implementação: de cima para baixo × de baixo para cima",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Top-down",
+                    "Bottom-up"
+                  ],
+                  "linhas": [
+                    [
+                      "Ponto de partida",
+                      "a decisão tomada no topo",
+                      "quem executa na ponta e o público atendido"
+                    ],
+                    [
+                      "Implementar é",
+                      "cumprir o que foi decidido; formulação e execução são fases separadas",
+                      "adaptar e, na prática, continuar formulando"
+                    ],
+                    [
+                      "Discricionariedade",
+                      "desvio a controlar",
+                      "inevitável e, em parte, desejável"
+                    ],
+                    [
+                      "Falha se explica por",
+                      "defeito de comando, de recursos ou de obediência",
+                      "desenho que ignorou a realidade local"
+                    ]
+                  ]
+                },
+                "texto": "**Burocratas de nível de rua** (Lipsky) são os servidores que atendem diretamente o cidadão e decidem caso a caso: professor, policial, fiscal, atendente. Com demanda alta e recursos curtos, criam rotinas e simplificações, e a soma dessas decisões vira a política que o cidadão de fato recebe.",
+                "atencao": "Lipsky é referência da visão **bottom-up**. E discricionariedade não é ilegalidade: é o espaço de decisão que a regra geral deixa a quem a aplica."
+              },
+              {
+                "t": "Instituições, redes e arranjos de implementação",
+                "tabela": {
+                  "cab": [
+                    "Conceito",
+                    "Ideia",
+                    "O que a banca troca"
+                  ],
+                  "linhas": [
+                    [
+                      "**Neoinstitucionalismo**",
+                      "instituições são as **regras do jogo**, **formais** (constituição, leis, regulamentos) e **informais** (costumes, convenções, práticas); elas moldam o comportamento dos atores e o resultado das políticas",
+                      "reduz instituição a órgão, ou só à regra escrita"
+                    ],
+                    [
+                      "**Redes de políticas públicas**",
+                      "conjuntos de atores públicos e privados ligados por um tema; marcas: **heterogeneidade** (atores e recursos diferentes), **horizontalidade** (sem comando único; coordena-se por negociação) e **interdependência** (ninguém tem sozinho os recursos necessários)",
+                      "põe hierarquia, homogeneidade ou autossuficiência"
+                    ],
+                    [
+                      "**Arranjos institucionais de implementação**",
+                      "regras, mecanismos e processos que definem **como os atores se coordenam** para executar uma política específica",
+                      "trata arranjo como sinônimo de órgão executor"
+                    ]
+                  ]
+                },
+                "depois": "O neoinstitucionalismo tem três vertentes: a **histórica** (decisões passadas condicionam as seguintes: dependência da trajetória), a da **escolha racional** (os atores calculam dentro das regras) e a **sociológica** (normas culturais e busca de legitimidade). Um bom arranjo dá ao Estado capacidade **técnico-administrativa** (burocracia, recursos, coordenação) e **político-relacional** (participação, negociação, controle).",
+                "atencao": "Rede não é ausência de Estado: ele participa, mas como um ator entre outros, sem mandar sozinho."
               }
             ]
           },
@@ -9781,13 +10168,19 @@
             "O ciclo é didático; as fases se sobrepõem.",
             "Kingdon: fluxos de problemas, soluções e política convergem numa janela de oportunidade.",
             "Incrementalismo: ajustes marginais sobre o existente.",
-            "Lowi: distributivas, redistributivas, regulatórias e constitutivas."
+            "Lowi: distributivas, redistributivas, regulatórias e constitutivas.",
+            "Estatista: a política é pública pelo ator estatal. Multicêntrica: é pública pelo problema que enfrenta.",
+            "Redes: heterogeneidade, horizontalidade e interdependência. Instituições: regras formais e informais.",
+            "Burocrata de nível de rua (Lipsky): decide caso a caso, com discricionariedade; é a base da visão bottom-up."
           ],
           "armadilhas": [
             "Dizer que o ciclo de políticas é rígido e sempre sequencial.",
             "Atribuir a Kingdon o modelo incremental.",
             "Trocar top-down por bottom-up.",
-            "Classificar a LGPD como política redistributiva."
+            "Classificar a LGPD como política redistributiva.",
+            "Dizer que, na abordagem multicêntrica, só o Estado protagoniza políticas públicas.",
+            "Descrever as redes de políticas como hierárquicas e formadas por atores homogêneos.",
+            "Reduzir instituição à regra escrita, esquecendo as regras informais."
           ],
           "blocos": [
             "gestao-publica"
@@ -9802,7 +10195,16 @@
             "Secchi",
             "Kingdon",
             "incremental",
-            "Lowi"
+            "Lowi",
+            "Lipsky",
+            "nível de rua",
+            "top-down",
+            "bottom-up",
+            "redes de políticas",
+            "multicêntric",
+            "estatista",
+            "neoinstitucional",
+            "arranjos? institucionais? de implementação"
           ],
           "excluir": [
             "PDCA",
@@ -9912,6 +10314,147 @@
                   "**transparência**"
                 ],
                 "mnemo": "Governança **dirige e monitora**; gestão **executa**. A banca troca os papéis."
+              },
+              {
+                "t": "Governabilidade × governança",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Governabilidade",
+                    "Governança"
+                  ],
+                  "linhas": [
+                    [
+                      "Pergunta",
+                      "o governo tem **apoio e legitimidade** para governar?",
+                      "o governo tem **capacidade de formular e implementar** o que decidiu?"
+                    ],
+                    [
+                      "Natureza",
+                      "política: relação com a sociedade, o Legislativo e os grupos de interesse",
+                      "administrativa, técnica e financeira: os meios de ação do Estado"
+                    ],
+                    [
+                      "Falta quando",
+                      "o governo perde sustentação",
+                      "o governo decide, mas não consegue executar"
+                    ]
+                  ]
+                },
+                "depois": "**Ingovernabilidade** é a crise da primeira: sobrecarga de demandas sobre o Estado, crise fiscal e crise de legitimidade.",
+                "atencao": "A banca troca os dois. Um governo pode ter apoio político e pouca capacidade de entrega (governabilidade sem governança), e o contrário."
+              },
+              {
+                "t": "Governança × gestão",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Governança",
+                    "Gestão"
+                  ],
+                  "linhas": [
+                    [
+                      "Funções",
+                      "**avaliar, direcionar e monitorar**",
+                      "**planejar, executar e controlar**"
+                    ],
+                    [
+                      "Cuida de",
+                      "direção: o rumo está certo e gera valor para a sociedade?",
+                      "meios: recursos e processos para cumprir o rumo dado"
+                    ],
+                    [
+                      "Quem",
+                      "alta administração e instâncias de governança",
+                      "gestores em todos os níveis"
+                    ]
+                  ]
+                },
+                "depois": "É a distinção do Referencial Básico de Governança do TCU, e a definição do Decreto 9.203 usa os mesmos três verbos: mecanismos postos em prática para **avaliar, direcionar e monitorar a gestão** (art. 2º, I).",
+                "atencao": "O **controlar** da gestão é o controle operacional do dia a dia; o **monitorar** da governança é acompanhar se a gestão cumpre a direção dada. A banca entrega \"planejar e executar\" à governança."
+              },
+              {
+                "t": "Por que governança: a teoria da agência",
+                "texto": "Quem é dono delega a outro o poder de agir em seu nome. O dono é o **principal**; quem age é o **agente**. O agente sabe mais sobre o que faz do que o principal consegue ver (**assimetria de informação**) e pode perseguir interesses próprios.",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Empresa",
+                    "Setor público"
+                  ],
+                  "linhas": [
+                    [
+                      "**Principal**",
+                      "acionistas (proprietários)",
+                      "a **sociedade**"
+                    ],
+                    [
+                      "**Agente**",
+                      "executivos",
+                      "os **agentes públicos**: autoridades eleitas, dirigentes e gestores"
+                    ]
+                  ]
+                },
+                "depois": "A **governança corporativa** nasceu daí, da separação entre **propriedade e controle** nas grandes empresas. Seus princípios clássicos são **transparência, equidade, prestação de contas e responsabilidade corporativa**; a edição de 2023 do código do IBGC reformulou a lista (integridade, transparência, equidade, responsabilização e sustentabilidade).",
+                "atencao": "No setor público, o principal é a **sociedade**, não o governante. A banca inverte os papéis ou atribui a assimetria de informação ao principal: quem tem a informação a mais é o agente."
+              },
+              {
+                "t": "Decreto 9.203: mecanismos, princípios e diretrizes",
+                "tabela": {
+                  "cab": [
+                    "Mecanismo (art. 5º)",
+                    "O que compreende"
+                  ],
+                  "linhas": [
+                    [
+                      "**Liderança**",
+                      "práticas de natureza **humana ou comportamental**, exercidas nos principais cargos, para assegurar as condições mínimas da boa governança: **integridade, competência, responsabilidade e motivação**"
+                    ],
+                    [
+                      "**Estratégia**",
+                      "definição de diretrizes, objetivos, planos e ações, e de critérios de priorização e alinhamento entre organizações e partes interessadas"
+                    ],
+                    [
+                      "**Controle**",
+                      "processos estruturados para **mitigar os possíveis riscos** e garantir a execução ordenada, ética, econômica, eficiente e eficaz das atividades"
+                    ]
+                  ]
+                },
+                "lista": [
+                  "**Princípios** (art. 3º): seis, os da parte anterior",
+                  "**Diretrizes** (art. 4º): onze, redigidas com verbo: direcionar ações para **resultados para a sociedade** (I); avaliar propostas de políticas e de incentivos fiscais, aferindo, **sempre que possível**, custos e benefícios (VII); manter processo decisório **orientado pelas evidências** (VIII); definir formalmente funções, competências e responsabilidades (X)",
+                  "**Alta administração** (art. 6º): implementa e mantém mecanismos, instâncias e práticas de governança, que incluem, no mínimo, acompanhamento de resultados, soluções para melhoria do desempenho e instrumentos de decisão fundamentada em evidências"
+                ],
+                "atencao": "São três listas, e a banca as mistura: põe **motivação** (condição da liderança) entre os princípios, ou **transparência** (princípio) entre as condições da liderança. O decreto vale para a administração federal **direta, autárquica e fundacional** (art. 1º)."
+              },
+              {
+                "t": "Comitê Interministerial × comitês internos de governança",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Comitê Interministerial de Governança (CIG)",
+                    "Comitês internos de governança"
+                  ],
+                  "linhas": [
+                    [
+                      "Para quê",
+                      "**assessorar o Presidente da República** na condução da política de governança (art. 7º-A)",
+                      "**auxiliar a alta administração** do órgão a incorporar os princípios e as diretrizes (art. 15-A, I)"
+                    ],
+                    [
+                      "O que faz",
+                      "propõe medidas, aprova manuais e guias, incentiva e monitora as melhores práticas e edita resoluções (art. 9º-A)",
+                      "promove e acompanha a implementação do que o CIG definiu e elabora manifestação técnica (art. 15-A, III e IV)"
+                    ],
+                    [
+                      "Detalhe",
+                      "coordenado pelo Ministro Chefe da **Casa Civil** (art. 8º-A, I); reunião ordinária **trimestral** (art. 8º-B)",
+                      "publicam atas e resoluções em sítio eletrônico, ressalvado o conteúdo sujeito a sigilo (art. 16)"
+                    ]
+                  ]
+                },
+                "depois": "Aos órgãos e entidades cabe **executar** a política de governança (art. 13-A, I). Os manuais e guias do CIG devem ser observados pelos comitês internos (art. 9º-A, § 1º, II).",
+                "atencao": "O CIG **assessora**; não executa a política nem fiscaliza os órgãos. A banca também troca a coordenação, atribuindo-a à CGU."
               }
             ]
           },
@@ -9920,13 +10463,20 @@
             "BSC: financeira, clientes, processos internos, aprendizado e crescimento.",
             "Setor público: sociedade no topo do mapa estratégico.",
             "Decreto 9.203: capacidade de resposta, integridade, confiabilidade, melhoria regulatória, prestação de contas e transparência.",
-            "Governança avalia, direciona e monitora; gestão executa."
+            "Governança avalia, direciona e monitora; gestão executa.",
+            "Governabilidade: apoio político e legitimidade. Governança: capacidade de formular e implementar.",
+            "Governança avalia, direciona e monitora; gestão planeja, executa e controla.",
+            "Teoria da agência: a sociedade é o principal; os agentes públicos, os agentes; a assimetria de informação favorece o agente.",
+            "Decreto 9.203, art. 5º: liderança (integridade, competência, responsabilidade e motivação), estratégia e controle."
           ],
           "armadilhas": [
             "Classificar mudança na lei, externa, como força.",
             "Incluir eficiência entre os princípios de governança do Decreto 9.203.",
             "Dizer que o BSC usa só indicadores financeiros.",
-            "Confundir governança com gestão."
+            "Confundir governança com gestão.",
+            "Trocar governabilidade (legitimidade e apoio político) por governança (capacidade de implementar).",
+            "Pôr motivação ou competência entre os princípios da governança: são condições mínimas da liderança.",
+            "Dizer que o Comitê Interministerial de Governança executa a política de governança: ele assessora o Presidente da República."
           ],
           "blocos": [
             "gestao-publica"
@@ -16253,6 +16803,45 @@
                 "porque": "Avaliar antes custa menos que corrigir depois: a política mal desenhada consome orçamento por anos até alguém mostrar que não atacava a causa do problema."
               },
               {
+                "t": "Tipos de avaliação pelo objeto",
+                "tabela": {
+                  "cab": [
+                    "Avaliação de",
+                    "Pergunta",
+                    "Olha para"
+                  ],
+                  "linhas": [
+                    [
+                      "**Desenho**",
+                      "a política foi bem concebida?",
+                      "o diagnóstico e a **teoria do programa**: as ações previstas levam mesmo ao objetivo?"
+                    ],
+                    [
+                      "**Implementação** (ou de processo)",
+                      "está sendo executada como foi desenhada?",
+                      "insumos, atividades e produtos; gargalos de execução"
+                    ],
+                    [
+                      "**Resultados**",
+                      "os objetivos junto ao público foram alcançados?",
+                      "mudanças observadas no público-alvo"
+                    ],
+                    [
+                      "**Impacto**",
+                      "a mudança se deve à política?",
+                      "comparação com o que teria ocorrido sem ela (contrafactual)"
+                    ],
+                    [
+                      "**Econômica**",
+                      "valeu o que custou?",
+                      "**custo-benefício**: custos e benefícios em dinheiro; **custo-efetividade**: custo por unidade de resultado, quando o benefício não se converte bem em dinheiro"
+                    ]
+                  ]
+                },
+                "depois": "Quem divide o tempo em três chama de **in itinere** (intermediária) a avaliação feita durante a execução e reserva ex post para a que vem depois; na divisão em dois do quadro anterior, ex post cobre as duas. **Teoria do programa** é o nome que parte da literatura dá à teoria da mudança, tratada a seguir.",
+                "atencao": "Medir resultado não é medir **impacto**: impacto exige atribuir a mudança à política. E contar entregas é avaliar implementação, não resultado. Custo-efetividade **não** monetiza o benefício; a banca troca com custo-benefício."
+              },
+              {
                 "t": "Teoria da mudança e modelo lógico",
                 "texto": "A **teoria da mudança** explica por que se espera que a política produza o efeito desejado: quais são as hipóteses que ligam cada passo ao seguinte. O **modelo lógico** é a representação organizada desse caminho, em cinco elos.",
                 "passos": [
@@ -16371,7 +16960,8 @@
             "Modelo lógico: insumos, atividades, produtos, resultados e impactos; a teoria da mudança explica as hipóteses que ligam os elos.",
             "Eficiência: custo da entrega; eficácia: metas; efetividade: mudança no problema.",
             "Painel de governo digital (Lei 14.129, art. 22): quantidade de solicitações, tempo médio de atendimento e satisfação dos usuários.",
-            "A Constituição manda avaliar as políticas públicas e divulgar o objeto e os resultados (art. 37, § 16)."
+            "A Constituição manda avaliar as políticas públicas e divulgar o objeto e os resultados (art. 37, § 16).",
+            "Pelo objeto: desenho (teoria do programa), implementação ou processo, resultados, impacto (atribuição causal) e avaliação econômica (custo-benefício × custo-efetividade)."
           ],
           "armadilhas": [
             "A banca diz que monitoramento e avaliação são a mesma atividade; o certo é que o monitoramento é contínuo e a avaliação é pontual e emite juízo.",
@@ -16381,7 +16971,9 @@
             "A banca diz que a avaliação formativa ocorre ao final do programa; o certo é que ocorre durante a implementação.",
             "A banca diz que o painel da Lei 14.129 traz só o número de acessos; o certo é solicitações, tempo médio de atendimento e satisfação.",
             "A banca diz que a divulgação dos resultados da avaliação é facultativa; o certo é que a Constituição a inclui no dever de avaliar.",
-            "A banca diz que política baseada em evidências é decisão técnica e neutra; o certo é que a evidência informa, mas a escolha envolve valores."
+            "A banca diz que política baseada em evidências é decisão técnica e neutra; o certo é que a evidência informa, mas a escolha envolve valores.",
+            "A banca diz que qualquer medição de resultados é avaliação de impacto; o certo é que o impacto exige atribuir a mudança à política, por comparação com o contrafactual.",
+            "A banca diz que a análise de custo-efetividade converte os benefícios em dinheiro; o certo é que essa é a de custo-benefício."
           ]
         }
       ]
@@ -18606,6 +19198,40 @@
                 "porque": "O item IV dá a razão: a remuneração do servidor é paga pelos tributos de todos, e a contrapartida é a moralidade."
               },
               {
+                "t": "Ética × moral, valores e virtudes",
+                "tabela": {
+                  "cab": [
+                    "Conceito",
+                    "O que é",
+                    "Marca"
+                  ],
+                  "linhas": [
+                    [
+                      "**Moral**",
+                      "conjunto de costumes, regras e valores que um grupo aceita, em certo tempo e lugar",
+                      "prática; varia com a cultura e a época"
+                    ],
+                    [
+                      "**Ética**",
+                      "reflexão crítica sobre a moral: pergunta pelos fundamentos do que se considera certo",
+                      "teórica; busca princípios gerais"
+                    ],
+                    [
+                      "**Valores**",
+                      "aquilo que se considera bom e orienta a escolha",
+                      "honestidade, justiça, dignidade"
+                    ],
+                    [
+                      "**Virtudes**",
+                      "disposições de caráter, formadas pelo **hábito** de agir bem",
+                      "prudência, justiça, coragem, temperança"
+                    ]
+                  ]
+                },
+                "depois": "O Código usa as duas palavras sem separá-las com rigor (\"elemento ético\", \"princípios morais\"). A distinção é de doutrina; a regra própria do Código é a do item III: a moralidade da Administração não se limita à distinção entre o bem e o mal, pois **o fim é sempre o bem comum**.",
+                "atencao": "A banca inverte o par: apresenta a moral como reflexão teórica e universal e a ética como costume local. Valor é o que se preza; virtude é o valor **praticado até virar hábito**."
+              },
+              {
                 "t": "Os quatro valores que o edital nomeia",
                 "tabela": {
                   "cab": [
@@ -18738,6 +19364,93 @@
                 "atencao": "A vedação da alínea “n” alcança apresentar-se embriagado no serviço **ou, habitualmente, fora dele**: mais um reflexo de que o Código vale fora do cargo."
               },
               {
+                "t": "Vedações menos lembradas (XV)",
+                "tabela": {
+                  "cab": [
+                    "Alínea",
+                    "É vedado",
+                    "Como a banca troca"
+                  ],
+                  "linhas": [
+                    [
+                      "“c”",
+                      "ser **conivente** com erro ou infração ao Código ou ao código de ética da sua profissão, em função de seu **espírito de solidariedade**",
+                      "trata o silêncio para proteger o colega como lealdade"
+                    ],
+                    [
+                      "“e”",
+                      "deixar de utilizar os **avanços técnicos e científicos** ao seu alcance ou do seu conhecimento",
+                      "chama de mera recomendação; é vedação"
+                    ],
+                    [
+                      "“j”",
+                      "**desviar servidor público** para atendimento a interesse particular",
+                      "restringe ao desvio de bens"
+                    ],
+                    [
+                      "“l”",
+                      "retirar da repartição, **sem estar legalmente autorizado**, documento, livro ou bem do patrimônio público",
+                      "apaga a ressalva e proíbe toda retirada"
+                    ]
+                  ]
+                },
+                "atencao": "Em todas, o erro típico é abrandar (\"pode, se houver boa-fé\") ou endurecer (\"em nenhuma hipótese\"). Leia a alínea até o fim: a “l” só alcança a retirada **sem autorização legal**."
+              },
+              {
+                "t": "Dano moral e atendimento: os quatro pontos do Código",
+                "tabela": {
+                  "cab": [
+                    "Onde",
+                    "O que diz"
+                  ],
+                  "linhas": [
+                    [
+                      "Item IX",
+                      "**tratar mal** uma pessoa que paga seus tributos, direta ou indiretamente, é causar-lhe **dano moral**"
+                    ],
+                    [
+                      "Item X",
+                      "deixar a pessoa à espera, permitindo **longas filas** ou qualquer outro atraso, não é apenas atitude contra a ética ou ato de desumanidade, mas principalmente **grave dano moral**"
+                    ],
+                    [
+                      "Item XIV, “b”",
+                      "dever de exercer as atribuições com **rapidez, perfeição e rendimento**, pondo fim a situações procrastinatórias, **com o fim de evitar dano moral** ao usuário"
+                    ],
+                    [
+                      "Item XV, “d”",
+                      "vedado usar de artifícios para procrastinar ou dificultar o exercício regular de direito, causando **dano moral ou material**"
+                    ]
+                  ]
+                },
+                "atencao": "Rapidez, perfeição e rendimento vêm **juntos** na alínea “b”: o Código não põe um acima do outro, e a banca diz que a pressa justifica o serviço malfeito, ou o inverso. Outra troca: a fila como \"mero aborrecimento\"; no item X é **grave** dano moral."
+              },
+              {
+                "t": "Boa intenção não exclui a falta",
+                "texto": "O Código não pergunta pelo motivo nem pelo tamanho da vantagem. Três situações em que a banca apresenta a conduta como desculpável:",
+                "tabela": {
+                  "cab": [
+                    "Situação",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "**Mentira piedosa**: esconder a verdade para poupar o cidadão ou o órgão",
+                      "toda pessoa tem direito à verdade; o servidor não pode omiti-la ou falseá-la, **ainda que contrária aos interesses da própria pessoa interessada** ou da Administração (VIII)"
+                    ],
+                    [
+                      "**Presente modesto**: agrado de pequeno valor por um serviço bem prestado",
+                      "é vedado pleitear, solicitar, provocar, sugerir ou receber **qualquer tipo** de ajuda financeira, gratificação, prêmio, comissão, doação ou **vantagem de qualquer espécie**, para o cumprimento da sua missão (XV, “g”)"
+                    ],
+                    [
+                      "**Coleguismo**: calar o erro do colega",
+                      "conivência por espírito de solidariedade é vedada (XV, “c”)"
+                    ]
+                  ]
+                },
+                "ex": "Um servidor sabe que o pedido será indeferido, mas diz ao cidadão que \"está tudo certo\" para não o aborrecer. Falseou a verdade (VIII), ainda que por gentileza.",
+                "atencao": "A alínea “g” não traz limite de valor e alcança a vantagem **para si, familiares ou qualquer pessoa**. Também não exige o recebimento: **solicitar ou sugerir** já basta."
+              },
+              {
                 "t": "Comissões de ética",
                 "texto": "Deve existir uma em todos os órgãos e entidades da Administração Pública Federal direta, indireta autárquica e fundacional (XVI).",
                 "lista": [
@@ -18749,6 +19462,35 @@
                 ],
                 "atencao": "Os itens XVII, XIX, XX, XXI, XXIII e XXV foram **revogados** pelo Decreto 6.029/2007. Continuam em vigor os itens XVI, XVIII, XXII e XXIV.",
                 "porque": "A comissão cuida do comportamento e orienta; advertência, suspensão e demissão ficam com o processo disciplinar da Lei 8.112."
+              },
+              {
+                "t": "Quem é servidor para o Código (XXIV) e onde há comissão (XVI)",
+                "tabela": {
+                  "cab": [
+                    "Elemento do conceito",
+                    "O que o item XXIV diz"
+                  ],
+                  "linhas": [
+                    [
+                      "Vínculo",
+                      "por força de **lei, contrato ou qualquer ato jurídico**"
+                    ],
+                    [
+                      "Duração",
+                      "serviço de natureza **permanente, temporária ou excepcional**"
+                    ],
+                    [
+                      "Remuneração",
+                      "**ainda que sem retribuição financeira**"
+                    ],
+                    [
+                      "Onde",
+                      "ligado **direta ou indiretamente** a qualquer órgão do poder estatal, como autarquias, fundações públicas, **entidades paraestatais**, empresas públicas e sociedades de economia mista, ou em qualquer setor onde prevaleça o interesse do Estado"
+                    ]
+                  ]
+                },
+                "depois": "A comissão de ética deve existir na administração direta, indireta autárquica e fundacional **e em qualquer órgão ou entidade que exerça atribuições delegadas pelo poder público** (XVI).",
+                "atencao": "O conceito amplo vale **para fins de apuração do comprometimento ético**: o estagiário não remunerado e o contratado temporário respondem perante a comissão, mas não viram servidores estatutários por isso."
               }
             ]
           },
@@ -18756,13 +19498,19 @@
             "O servidor decide principalmente entre o **honesto e o desonesto**; o fim é sempre o **bem comum** (itens II e III).",
             "O Código vale **no exercício do cargo ou fora dele**: a vida privada pode acrescer ou diminuir o bom conceito funcional (itens I e VI).",
             "Comissão de ética: três integrantes; orienta, aconselha e aplica só **censura**, em parecer assinado por todos, com ciência do faltoso.",
-            "Conceito amplo de servidor: vínculo permanente, temporário ou excepcional, **ainda que sem retribuição financeira** (item XXIV)."
+            "Conceito amplo de servidor: vínculo permanente, temporário ou excepcional, **ainda que sem retribuição financeira** (item XXIV).",
+            "Moral é o costume aceito pelo grupo; ética é a reflexão sobre ele. Virtude é disposição de caráter formada pelo hábito.",
+            "Tratar mal o usuário é dano moral (IX); longas filas e atrasos são grave dano moral (X); rapidez, perfeição e rendimento servem para evitá-lo (XIV, “b”).",
+            "Boa intenção não afasta a falta: não se omite nem se falseia a verdade (VIII) e não se recebe vantagem de qualquer espécie (XV, “g”)."
           ],
           "armadilhas": [
             "A banca diz que o Código só alcança a conduta durante o expediente; o certo é que vale no exercício do cargo ou fora dele.",
             "A banca diz que a comissão de ética aplica advertência, suspensão ou demissão; o certo é que só aplica censura (ANAC 2024, item 21).",
             "A banca diz que a censura dispensa fundamentação; o certo é que a fundamentação consta de parecer assinado por todos os integrantes, com ciência do faltoso.",
-            "A banca diz que servidor, para o Código, é só o estatutário remunerado; o certo é o conceito amplo, que inclui vínculo temporário e sem retribuição financeira."
+            "A banca diz que servidor, para o Código, é só o estatutário remunerado; o certo é o conceito amplo, que inclui vínculo temporário e sem retribuição financeira.",
+            "A banca diz que o servidor pode omitir a verdade para poupar o cidadão; o certo é que não pode omiti-la nem falseá-la, ainda que contrária aos interesses da própria pessoa.",
+            "A banca diz que a vedação de receber vantagem só alcança valores expressivos; o certo é que a alínea “g” fala em vantagem de qualquer espécie e alcança até o ato de solicitar ou sugerir.",
+            "A banca diz que a ética é o conjunto de costumes de um grupo e a moral, a reflexão sobre eles; o certo é o inverso."
           ]
         },
         {
@@ -19023,6 +19771,73 @@
                   ]
                 },
                 "mnemo": "No art. 117, o começo (I a VIII) e o último inciso (XIX) dão **advertência**; o miolo (IX a XVI), **demissão**; o resto (XVII e XVIII), **suspensão**."
+              },
+              {
+                "t": "Falta ética × infração disciplinar",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Falta ética",
+                    "Infração disciplinar"
+                  ],
+                  "linhas": [
+                    [
+                      "Norma",
+                      "Código de Ética (Decreto 1.171/1994)",
+                      "Lei 8.112/1990"
+                    ],
+                    [
+                      "Quem apura",
+                      "**comissão de ética**",
+                      "sindicância ou **processo administrativo disciplinar**"
+                    ],
+                    [
+                      "Consequência",
+                      "**censura** (item XXII do Código)",
+                      "advertência, suspensão, demissão e as demais penas do art. 127"
+                    ]
+                  ]
+                },
+                "depois": "As esferas **correm em paralelo**: a mesma conduta pode ser falta ética e infração disciplinar, e uma apuração não substitui a outra. Quando a comissão de ética vê indício de infração disciplinar, remete cópia dos autos à autoridade competente, sem prejuízo das medidas da sua própria alçada (Decreto 6.029/2007, art. 17).",
+                "atencao": "**Censura não está no art. 127** da Lei 8.112, e a comissão de ética não aplica advertência nem suspensão. A banca mistura as duas listas nos dois sentidos."
+              },
+              {
+                "t": "O mesmo assunto no Código de Ética e na Lei 8.112",
+                "texto": "Os dois textos tratam dos mesmos temas com palavras diferentes. A banca cobra a redação de um com o rótulo do outro.",
+                "tabela": {
+                  "cab": [
+                    "Assunto",
+                    "Decreto 1.171",
+                    "Lei 8.112"
+                  ],
+                  "linhas": [
+                    [
+                      "Empenho no serviço",
+                      "**rapidez, perfeição e rendimento** (XIV, “b”)",
+                      "**zelo e dedicação** (art. 116, I)"
+                    ],
+                    [
+                      "Presentes e vantagens",
+                      "vantagem de qualquer espécie, para si, familiares ou qualquer pessoa (XV, “g”)",
+                      "propina, comissão, presente ou vantagem **em razão de suas atribuições** (art. 117, XII)"
+                    ],
+                    [
+                      "Retirar documento ou bem",
+                      "**sem estar legalmente autorizado** (XV, “l”)",
+                      "**sem prévia anuência da autoridade competente** (art. 117, II)"
+                    ],
+                    [
+                      "Pessoal em interesse particular",
+                      "desviar servidor para atendimento a interesse particular (XV, “j”)",
+                      "utilizar pessoal ou recursos materiais da repartição em serviços particulares (art. 117, XVI)"
+                    ],
+                    [
+                      "Erro alheio",
+                      "vedada a conivência por espírito de solidariedade (XV, “c”)",
+                      "dever de levar as irregularidades ao conhecimento da autoridade (art. 116, VI)"
+                    ]
+                  ]
+                }
               }
             ]
           },
@@ -19032,7 +19847,8 @@
             "Responsabilidades civil, penal e administrativa: independentes e cumuláveis; a absolvição criminal só afasta a administrativa se negar o **fato ou a autoria**.",
             "Parente sob chefia imediata em cargo ou função de confiança: proibido até o **2º grau** civil (art. 117, VIII).",
             "Exceções expressas: acionista, cotista ou comanditário (X); benefício previdenciário ou assistencial de parente até o 2º grau, cônjuge ou companheiro (XI); emergência e transitoriedade (XVII).",
-            "Art. 117: incisos I a VIII e XIX, advertência; IX a XVI, demissão; XVII e XVIII, suspensão (até 90 dias)."
+            "Art. 117: incisos I a VIII e XIX, advertência; IX a XVI, demissão; XVII e XVIII, suspensão (até 90 dias).",
+            "Falta ética leva à censura, pela comissão de ética; infração disciplinar leva às penas do art. 127, em processo disciplinar. As duas apurações correm em paralelo."
           ],
           "armadilhas": [
             "A banca diz que o servidor deve cumprir toda ordem superior; o certo é que não cumpre a manifestamente ilegal.",
@@ -19040,7 +19856,8 @@
             "A banca diz que valer-se do cargo para proveito pessoal dá suspensão; o certo é demissão (art. 117, IX, e art. 132, XIII).",
             "A banca diz que a absolvição criminal por falta de provas afasta a responsabilidade administrativa; o certo é que só a negativa do fato ou da autoria a afasta.",
             "A banca diz que o parentesco vedado sob chefia imediata vai até o terceiro grau; na Lei 8.112 é até o segundo grau.",
-            "A banca diz que o servidor pode ser procurador de parente em qualquer assunto junto a repartições; o certo é que a ressalva só cobre benefício previdenciário ou assistencial."
+            "A banca diz que o servidor pode ser procurador de parente em qualquer assunto junto a repartições; o certo é que a ressalva só cobre benefício previdenciário ou assistencial.",
+            "A banca inclui a censura entre as penalidades disciplinares da Lei 8.112; o certo é que o art. 127 não a prevê, e ela é a pena da comissão de ética."
           ]
         },
         {
