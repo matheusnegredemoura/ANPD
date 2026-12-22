@@ -130,6 +130,8 @@ export function soEdital(d) {
   // O pacote leva só a régua (ids, faixas e expressões); os motivos e os itens do edital ficam no arquivo
   const { nota, mantidosNaDuvida, termos, aulas: _a, discursivas: _d, ...regua } = FORA;
   const fora = JSON.parse(JSON.stringify(regua, (k, v) => (k === 'motivo' || k === 'edital' ? undefined : v)));
+  // aplicada: tudo o que vai no pacote já passou pela régua, e o app não precisa (nem pode, antes de os textos chegarem) reaplicá-la item a item
+  fora.aplicada = true;
   return {
     ...d, questoes, apoios, cloze, trilhas, lei, claro, blocos, glossario, discursivas, cebraspe, armadilhasANPD, mentor, respostasContest, editalVertical,
     disciplinas: d.disciplinas.filter((x) => discs.has(x.id)),
