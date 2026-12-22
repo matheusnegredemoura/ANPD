@@ -1,0 +1,575 @@
+bloco: riscos
+// Gestão de riscos, governança e conformidade, lote A (disciplina GR do edital do cargo 3): riscos inerentes e residuais
+// (1.3), riscos individuais, coletivos e sistêmicos (1.4), riscos aos direitos e liberdades fundamentais, com relatório de
+// impacto e alto risco (2.1), igualdade, não discriminação e grupos vulneráveis (2.2), apetite, tolerância e limites
+// jurídicos (2.3). Itens autorais. Os de norma foram conferidos com fontes/ (IN Conjunta MP/CGU 1/2016, Decreto
+// 9.203/2017, LGPD, Lei 14.129/2021, ECA Digital e seu decreto, Resoluções CD/ANPD 1, 2, 4 e 15, regulamento do Marco
+// Civil e RGPD); os de doutrina ficam no núcleo da ABNT NBR ISO 31000:2018, do ABNT ISO Guia 73, do COSO ERM e do
+// Referencial básico de gestão de riscos do TCU.
+
+=== gra-01
+gab: C
+tema: gr-niveis
+ref: doutrina Risco inerente e risco residual (ABNT ISO Guia 73:2009, vocabulário de gestão de riscos)
+armadilha: conceito
+dif: 3
+enunciado: No vocabulário da ABNT ISO Guia 73, o risco residual, também chamado de risco retido, é o que remanesce depois do tratamento e pode conter riscos que a organização nem chegou a identificar, de modo que vai além da parcela conhecida e aceita do risco.
+comentario: Certo. No vocabulário ISO, risco residual é o risco remanescente após o tratamento, e as notas da definição registram que ele pode conter risco não identificado e que também é conhecido como risco retido. Tratar um risco não autoriza supor que tudo o que sobrou foi mapeado.
+
+=== gra-02
+gab: E
+tema: gr-niveis
+ref: inmpcgu1 2
+trecho: risco inerente: risco a que uma organização está exposta sem considerar quaisquer ações gerenciais que possam reduzir a probabilidade de sua ocorrência ou seu impacto
+armadilha: extrapolacao
+dif: 3
+enunciado: Para a IN Conjunta MP/CGU 1/2016, o risco inerente é apurado sem considerar as ações gerenciais capazes de reduzir a probabilidade do evento; já as ações que apenas atenuam o impacto, por atuarem depois da ocorrência, são computadas no nível inerente, e não no residual.
+comentario: Errado. O risco inerente desconsidera quaisquer ações gerenciais que possam reduzir a probabilidade ou o impacto (art. 2º, XIV). O plano de contingência que limita o dano também é ação gerencial: seu efeito aparece no risco residual (art. 2º, XV), e não no inerente.
+
+=== gra-03
+gab: C
+tema: gr-niveis
+ref: doutrina Risco inerente e risco residual, com probabilidade e impacto (ABNT NBR ISO 31000:2018; IN Conjunta MP/CGU 1/2016)
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: uma autarquia mede o nível de risco pelo produto de probabilidade e impacto, em escalas de 1 a 5. O risco de exposição de sua base de usuários foi avaliado, sem controles, com probabilidade 4 e impacto 5; depois de cifrada a base, a equipe manteve a probabilidade e reduziu o impacto para 2. Assertiva: o nível residual do risco é 8, e a queda em relação ao nível inerente decorreu de mudança nas consequências do evento, sem alteração em sua chance de ocorrer.
+comentario: Certo. Nível inerente: 4 × 5 = 20; nível residual: 4 × 2 = 8. A cifração não impede a exposição da base, mas torna os dados ininteligíveis a quem os obtiver, isto é, atua sobre o impacto. Um controle pode reduzir a probabilidade, o impacto ou os dois.
+
+=== gra-04
+gab: E
+tema: gr-niveis
+ref: doutrina Risco inerente e risco residual diante do limite de exposição (ABNT NBR ISO 31000:2018; IN Conjunta MP/CGU 1/2016)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: no registro de riscos de uma agência, o risco de pagamento indevido de diárias tem nível 20 sem controles e nível 10 depois da conferência automática implantada no sistema; o limite de exposição fixado pelo comitê de governança para riscos dessa categoria é 12. Assertiva: a agência deve adotar tratamento adicional, porque o nível a confrontar com o limite de exposição é o do risco inerente, e não o do residual, por ser aquele o que mede a exposição real da organização.
+comentario: Errado. O que se confronta com o limite de exposição, para decidir sobre tratamento adicional, é o risco que remanesce depois dos controles: o residual (10), abaixo do limite (12). O inerente (20) mostra a exposição a que a agência voltaria se a conferência falhasse e serve para dimensionar a importância do controle.
+
+=== gra-05
+gab: E
+tema: gr-niveis
+ref: doutrina Risco residual e riscos introduzidos pelo tratamento (ABNT NBR ISO 31000:2018; Guia PMBOK)
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: para reduzir o risco de perda de documentos digitais, um ministério passou a guardar cópias em serviço de nuvem contratado. A reavaliação mostrou que a probabilidade de perda caiu, mas apontou um evento que não existia antes: o acesso indevido às cópias por pessoal do fornecedor. Assertiva: o acesso indevido por pessoal do fornecedor é o risco residual do risco de perda de documentos, por ser o que remanesceu depois do tratamento aplicado.
+comentario: Errado. Risco residual é o que sobra do próprio risco tratado: aqui, a chance menor de perder documentos. O acesso indevido pelo fornecedor é risco novo, criado pela resposta (no Guia PMBOK, risco secundário). A ISO 31000 adverte que o tratamento pode introduzir riscos, que precisam ser identificados, avaliados e geridos por si.
+
+=== gra-06
+gab: C
+tema: gr-niveis
+ref: doutrina Risco inerente e risco residual: eficácia dos controles (ABNT NBR ISO 31000:2018)
+armadilha: interpretacao
+dif: 3
+enunciado: A previsão formal de um controle não basta para que se registre nível residual inferior ao inerente: como os controles nem sempre exercem o efeito modificador pretendido, o risco residual de um processo cujo controle não opera pode permanecer igual ao inerente.
+comentario: Certo. A ISO 31000 define controle como medida que mantém ou modifica o risco e ressalva que ele pode não produzir o efeito pretendido ou presumido. O residual é estimado a partir do controle como ele funciona, e não como está descrito na norma interna.
+
+=== gra-07
+gab: E
+tema: gr-niveis
+ref: inmpcgu1 16
+trecho: Os gestores são os responsáveis pela avaliação dos riscos no âmbito das unidades, processos e atividades que lhes são afetos
+armadilha: sujeito
+dif: 2
+enunciado: Na IN Conjunta MP/CGU 1/2016, a avaliação dos riscos, que considera sua condição de inerentes e residuais, cabe à alta administração no âmbito de cada unidade, processo e atividade, ao passo que os gestores respondem por avaliar os riscos da organização e por desenvolver a visão consolidada deles.
+comentario: Errado. Os papéis estão invertidos: os gestores avaliam os riscos das unidades, processos e atividades que lhes são afetos, e a alta administração avalia os riscos no âmbito da organização, com visão consolidada (art. 16, parágrafo único). A avaliação quanto à condição inerente e residual está no inciso IV do mesmo artigo.
+
+=== gra-08
+gab: C
+tema: gr-niveis
+ref: doutrina Risco inerente, risco residual-alvo e risco residual real (COSO ERM, 2017)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: o plano de tratamento de uma empresa estatal previa que, implantados os controles, o risco de fraude em cadastros ficaria em nível baixo; concluída a implantação, a reavaliação apurou nível médio. Assertiva: na terminologia do COSO ERM de 2017, o nível baixo era o risco residual-alvo, o nível médio é o risco residual real, e a diferença entre eles indica a necessidade de ações adicionais sobre a severidade do risco.
+comentario: Certo. Para o COSO ERM de 2017, o residual-alvo é o risco que a entidade prefere assumir sabendo que agirá sobre sua severidade, e o residual real é o que permanece depois da ação da administração. O real deve ficar igual ao alvo ou abaixo dele; se o supera, cabem novas medidas.
+
+=== gra-09
+gab: C
+tema: gr-niveis
+ref: doutrina Risco inerente e risco residual: fator de avaliação dos controles (metodologias de gestão de riscos do setor público)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: a metodologia de um tribunal calcula o risco residual multiplicando o nível inerente por um fator de avaliação do controle, que vai de 1,0, para controle inexistente, a 0,2, para controle forte. Um risco de nível inerente 15 conta com controle avaliado como forte. Assertiva: o nível residual é 3, mas, se o controle deixar de funcionar, a exposição do tribunal volta ao nível 15.
+comentario: Certo. 15 × 0,2 = 3. O risco inerente não desaparece com o controle: ele indica a exposição a que a organização retorna se o controle falhar. Por isso, riscos de nível inerente alto e residual baixo dependem de controles que merecem monitoramento mais atento.
+
+=== gra-10
+gab: E
+tema: gr-niveis
+ref: doutrina Risco inerente e risco residual: reavaliação depois de falha de controle (ABNT NBR ISO 31000:2018; IN Conjunta MP/CGU 1/2016)
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: a auditoria interna de uma fundação pública concluiu que os controles de acesso ao sistema de folha de pagamento não funcionam como descritos. O gestor do risco de fraude na folha sustentou que o registro de riscos não precisava ser alterado. Assertiva: o gestor tem razão, pois a constatação da auditoria recai sobre os controles e, por isso, não repercute nos níveis de risco registrados.
+comentario: Errado. A falha dos controles não altera o risco inerente, mas altera o residual, que é estimado com base na eficácia real das ações gerenciais. Cabe ao gestor do risco reavaliá-lo e verificar se ele continua em nível adequado, como exige o dever de monitorar o risco ao longo do tempo (IN Conjunta MP/CGU 1/2016, art. 20, § 2º, II).
+
+=== gra-11
+gab: C
+tema: gr-niveis
+ref: inmpcgu1 16
+trecho: o órgão/entidade deve identificar qual estratégia seguir (evitar, transferir, aceitar ou tratar) em relação aos riscos mapeados e avaliados
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: ao mapear o risco de extravio de crachás de visitantes, a unidade de uma agência constatou que nenhuma ação gerencial incide sobre ele e que seu nível, baixo, está dentro do limite de exposição fixado pela organização. A unidade decidiu aceitar o risco e registrou a decisão. Assertiva: nesse caso, os níveis inerente e residual do risco coincidem, e a resposta escolhida é compatível com a IN Conjunta MP/CGU 1/2016.
+comentario: Certo. Sem ação gerencial que reduza probabilidade ou impacto, o risco residual é igual ao inerente (art. 2º, XIV e XV). Aceitar é uma das estratégias do art. 16, V, e a escolha depende do confronto entre a avaliação do risco e o nível de exposição previamente estabelecido.
+
+=== gra-12
+gab: E
+tema: gr-niveis
+ref: doutrina Risco inerente e risco residual: dependência em relação aos controles (COSO ERM; ABNT NBR ISO 31000:2018)
+armadilha: comparacao
+dif: 2
+enunciado: A comparação entre os níveis inerente e residual de um mesmo risco, avaliados na forma da IN Conjunta MP/CGU 1/2016, permite identificar os controles de que a organização mais depende: quanto maior a distância entre os dois níveis, menor é a dependência em relação aos controles que atuam sobre aquele risco.
+comentario: Errado. A relação é a inversa: distância grande entre inerente e residual significa que o nível aceitável só se sustenta graças aos controles. São esses os controles-chave, cujo funcionamento pede monitoramento mais atento, porque sua falha devolve a organização ao nível inerente.
+
+=== gra-13
+gab: E
+tema: gr-niveis
+ref: doutrina Riscos individuais e risco agregado: visão de portfólio (COSO ERM, 2017)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: cada uma das seis superintendências de uma agência reguladora mantém seus riscos dentro dos limites de alçada que lhe foram fixados. Com base nisso, o comitê de governança registrou em ata que a exposição da agência em seu conjunto está dentro do apetite a risco institucional. Assertiva: a conclusão do comitê é tecnicamente correta, pois o respeito aos limites de cada unidade assegura que a exposição conjunta não ultrapasse o apetite da organização.
+comentario: Errado. Riscos que, isoladamente, cabem nos limites de cada unidade podem, combinados, superar o apetite da organização, sobretudo quando se concentram no mesmo evento ou se reforçam mutuamente. Por isso o COSO ERM pede a visão de portfólio, e a IN Conjunta MP/CGU 1/2016 atribui à alta administração a visão consolidada dos riscos.
+
+=== gra-14
+gab: C
+tema: gr-niveis
+ref: doutrina Riscos individuais e risco agregado: critérios de risco (ABNT NBR ISO 31000:2018)
+armadilha: interpretacao
+dif: 2
+enunciado: Ao tratar da definição dos critérios de risco, a ABNT NBR ISO 31000:2018 recomenda considerar o modo como combinações e sequências de múltiplos riscos serão levadas em conta, o que permite concluir que riscos aceitáveis quando vistos um a um podem exigir tratamento quando avaliados em conjunto.
+comentario: Certo. Entre os pontos a considerar na definição dos critérios, a norma inclui a forma de levar em conta combinações e sequências de múltiplos riscos, ao lado da capacidade da organização. A avaliação risco a risco pode esconder exposição conjunta relevante, como a de vários riscos pequenos ligados à mesma causa.
+
+=== gra-15
+gab: C
+tema: gr-niveis
+ref: doutrina Riscos individuais, coletivos e sistêmicos: concentração e interdependência
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: dezenas de órgãos federais contrataram, cada qual depois de análise de riscos própria que apontou nível baixo, o mesmo provedor para hospedar seus serviços digitais essenciais. Assertiva: ainda que cada análise esteja correta do ponto de vista do órgão que a fez, a concentração em um único fornecedor pode constituir risco sistêmico, que escapa às avaliações isoladas e cuja gestão demanda coordenação acima do nível de cada órgão.
+comentario: Certo. O risco sistêmico nasce das interconexões: a falha de um ponto de que muitos dependem propaga-se ao conjunto. Como cada órgão enxerga só a própria exposição, a soma das análises individuais não o revela; identificá-lo e tratá-lo exige visão do sistema, em regra a de um regulador ou órgão central.
+
+=== gra-16
+gab: E
+tema: gr-niveis
+ref: doutrina Riscos individuais, coletivos e sistêmicos: dimensão coletiva do dano
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um sistema automatizado de concessão de benefício assistencial passou a indeferir pedidos de moradores de áreas rurais em proporção muito superior à dos demais requerentes, por erro em uma das regras de cruzamento de cadastros. Assertiva: como cada indeferimento pode ser revisto em recurso do próprio interessado, o evento se esgota na esfera dos riscos individuais, não havendo dimensão de risco coletivo a ser gerida pelo órgão.
+comentario: Errado. A existência de remédio individual não elimina a dimensão coletiva: o erro atinge de forma desproporcional uma categoria de pessoas, e o dano ao grupo persiste mesmo que alguns recorram com êxito. Cabe ao órgão tratar a causa comum, corrigindo a regra, além de rever os casos.
+
+=== gra-17
+gab: C
+tema: gr-niveis
+ref: doutrina Riscos individuais e riscos coletivos no tratamento de dados pessoais: alcance do consentimento (LGPD, art. 5º, XII)
+armadilha: interpretacao
+dif: 3
+enunciado: O consentimento é instrumento ligado ao risco individual: por ele o titular concorda com o tratamento dos próprios dados, de modo que a concordância de uma pessoa com o tratamento de seu dado genético deixa intactos os riscos que esse tratamento projeta sobre os familiares, alheios a essa concordância e cujas características o mesmo dado pode revelar.
+comentario: Certo. Na LGPD, o consentimento é a manifestação pela qual o titular concorda com o tratamento de seus dados pessoais. Ele não alcança terceiros: quando o dado de um revela informação de um grupo, como ocorre com o dado genético, o risco ultrapassa a esfera de quem consentiu e precisa ser avaliado à parte.
+
+=== gra-18
+gab: C
+tema: gr-niveis
+ref: res1 26
+trecho: considerando as circunstâncias relevantes do caso e sua potencial repercussão sobre interesses coletivos e difusos
+armadilha: excecao
+dif: 3
+enunciado: No regulamento de fiscalização da ANPD, os requerimentos são analisados de forma agregada, o que privilegia a visão dos riscos coletivos sobre a do caso isolado; ainda assim, a análise individualizada de um requerimento pode ser determinada, em caráter excepcional e por decisão motivada, justamente em razão do reflexo que o caso possa ter sobre interesses coletivos e difusos.
+comentario: Certo. A regra é a análise agregada, com providências padronizadas (art. 26, caput). A análise individualizada é excepcional, depende de decisão motivada e leva em conta as circunstâncias do caso e sua repercussão potencial sobre interesses coletivos e difusos (§ 1º): o caso é examinado sozinho quando importa para muitos.
+
+=== gra-19
+gab: E
+tema: gr-niveis
+ref: dec8771 16-C
+trecho: monitorar, identificar, avaliar e gerir, de forma diligente, os riscos sistêmicos criados ou potencializados pelas suas atividades
+armadilha: extrapolacao
+dif: 3
+enunciado: No regulamento do Marco Civil da Internet, o dever dos provedores de aplicações de gerir os riscos sistêmicos alcança os riscos criados ou potencializados por suas atividades, mas só se torna exigível depois de notificado o conteúdo ilícito pelo canal de denúncia, pois antes disso o risco é tratado como individual.
+comentario: Errado. O art. 16-C manda monitorar, identificar, avaliar e gerir de forma diligente os riscos sistêmicos, sem condicionar o dever a notificação. A notificação importa para o conteúdo isolado, que não caracteriza, por si só, falha sistêmica (art. 16-B, § 3º).
+
+=== gra-20
+gab: E
+tema: gr-niveis
+ref: doutrina Riscos individuais, coletivos e sistêmicos: critério da propagação
+armadilha: conceito
+dif: 3
+enunciado: O que distingue o risco sistêmico do risco individual é a magnitude do evento inicial: somente falhas de grande porte em um dos participantes podem comprometer o funcionamento do sistema, razão pela qual eventos pequenos e localizados são tratados como riscos individuais de cada agente.
+comentario: Errado. O critério é a propagação, e não o tamanho do evento inicial: uma falha pequena em ponto muito conectado pode espalhar-se em cadeia e comprometer o conjunto. Já um evento grande que fica contido em um agente é risco individual desse agente.
+
+=== gra-21
+gab: C
+tema: gr-niveis
+ref: doutrina Riscos individuais e riscos coletivos: dados anonimizados e perfis de grupo (LGPD, art. 12)
+armadilha: absoluto
+dif: 3
+enunciado: A anonimização retira os dados do conceito de dado pessoal enquanto o processo não puder ser revertido com esforços razoáveis, e com isso reduz o risco individual de identificação; não afasta, porém, todo risco coletivo, pois conclusões extraídas de dados agregados sobre um bairro ou uma categoria profissional podem embasar decisões que prejudiquem os integrantes do grupo.
+comentario: Certo. O art. 12 da LGPD exclui o dado anonimizado do conceito de dado pessoal, salvo reversão do processo. Isso resolve a identificação do indivíduo, não o uso de padrões de grupo: decisões tomadas com base em perfis coletivos podem atingir pessoas que nunca foram identificadas na base.
+
+=== gra-22
+gab: E
+tema: gr-niveis
+ref: doutrina Riscos individuais, coletivos e sistêmicos: classificação
+armadilha: comparacao
+dif: 2
+enunciado: Classifica-se como sistêmico o risco que atinge um grupo de pessoas ligadas por característica comum, como os usuários idosos de um aplicativo bancário, e como coletivo o risco que compromete o funcionamento de toda uma infraestrutura, alcançando inclusive pessoas e organizações sem relação com o evento inicial.
+comentario: Errado. As definições estão trocadas. Coletivo é o risco que recai sobre um grupo ou categoria de pessoas com característica comum; sistêmico é o que se propaga pelas interconexões e compromete o funcionamento do conjunto, alcançando quem não tinha relação com o evento inicial.
+
+=== gra-23
+gab: E
+tema: gr-niveis
+ref: lgpd 48
+trecho: poderá, caso necessário para a salvaguarda dos direitos dos titulares, determinar ao controlador a adoção de providências
+armadilha: absoluto
+dif: 2
+enunciado: Na disciplina dos incidentes de segurança, a LGPD combina respostas ao risco individual e ao risco coletivo: o controlador comunica o fato ao titular, que pode então proteger-se, e a autoridade nacional, verificada a gravidade do incidente, deve determinar, em todos os casos comunicados, a ampla divulgação do fato em meios de comunicação.
+comentario: Errado. A autoridade nacional verifica a gravidade do incidente e poderá, caso necessário para a salvaguarda dos direitos dos titulares, determinar providências como a ampla divulgação do fato (art. 48, § 2º, I). É faculdade condicionada à necessidade, e não consequência automática de toda comunicação.
+
+=== gra-24
+gab: C
+tema: gr-niveis
+ref: doutrina Riscos individuais e riscos coletivos: escala como dimensão do impacto (Resoluções CD/ANPD 2/2022 e 15/2024)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: ao avaliar o impacto de eventual exposição de endereços de correio eletrônico, a equipe de um órgão atribuiu nota baixa, porque o dano a cada titular seria pequeno, e manteve a nota ao constatar que a base reúne 40 milhões de pessoas. Assertiva: o procedimento é inadequado, pois o número de pessoas atingidas compõe a avaliação do impacto, e um dano individual pequeno pode representar risco coletivo relevante quando alcança titulares em larga escala.
+comentario: Certo. A escala é dimensão do impacto: dano pequeno multiplicado por muitos titulares pode ser relevante do ponto de vista coletivo. As normas da ANPD tratam a larga escala, aferida pelo número de titulares, pelo volume de dados, pela duração, pela frequência e pela extensão geográfica, como critério de alto risco e de relevância de incidentes.
+
+=== gra-25
+gab: C
+tema: gr-direitos
+ref: lgpd 4
+trecho: deverá solicitar aos responsáveis relatórios de impacto à proteção de dados pessoais
+armadilha: comparacao
+dif: 3
+enunciado: A LGPD trata como faculdade a atuação da autoridade nacional quanto ao relatório de impacto no tratamento fundado em legítimo interesse e na determinação dirigida ao controlador em geral, mas usa comando de dever em hipótese excluída do âmbito de aplicação da própria lei: a dos fins exclusivos de segurança pública, defesa nacional, segurança do Estado e persecução penal, em que a autoridade deverá solicitar o relatório aos responsáveis.
+comentario: Certo. No legítimo interesse, a autoridade poderá solicitar o relatório (art. 10, § 3º), e, em geral, poderá determinar ao controlador que o elabore (art. 38). Já quanto às exceções do art. 4º, III, a lei diz que ela emitirá opiniões técnicas ou recomendações e deverá solicitar relatórios de impacto aos responsáveis (art. 4º, § 3º).
+
+=== gra-26
+gab: E
+tema: gr-direitos
+ref: lgpd 5
+trecho: descrição dos processos de tratamento de dados pessoais que podem gerar riscos às liberdades civis e aos direitos fundamentais
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: determinada a elaboração de relatório de impacto à proteção de dados pessoais sobre um sistema de reconhecimento facial, o controlador entregou documento que descreve o tratamento e analisa, com medidas de mitigação, os riscos de multa, de perda de contratos e de dano à imagem da empresa. Assertiva: o documento corresponde ao conceito legal de relatório de impacto, que tem por objeto os riscos que o tratamento pode gerar para o controlador e as medidas para mitigá-los.
+comentario: Errado. O relatório de impacto descreve os processos de tratamento que podem gerar riscos às liberdades civis e aos direitos fundamentais, com as medidas, salvaguardas e mecanismos de mitigação (art. 5º, XVII). Documento que só avalia riscos ao negócio do controlador é gestão de riscos corporativos, e não relatório de impacto.
+
+=== gra-27
+gab: C
+tema: gr-direitos
+ref: res15 5
+trecho: quando puder afetar significativamente interesses e direitos fundamentais dos titulares e, cumulativamente, envolver, pelo menos, um dos seguintes critérios
+armadilha: comparacao
+dif: 3
+enunciado: Na regulamentação da ANPD, a possibilidade de afetar significativamente interesses e direitos fundamentais dos titulares ocupa posições distintas: para caracterizar o tratamento de alto risco dos agentes de pequeno porte, é critério geral que a larga escala pode substituir; para que um incidente de segurança possa acarretar risco ou dano relevante, é requisito indispensável, ao qual a larga escala apenas se soma como um dos critérios adicionais.
+comentario: Certo. Na Resolução CD/ANPD 2/2022, larga escala e afetação significativa são critérios gerais alternativos, somados a um critério específico (art. 4º). Na Resolução CD/ANPD 15/2024, o incidente tem de poder afetar significativamente interesses e direitos fundamentais e, cumulativamente, envolver um dos critérios listados, entre eles os dados em larga escala (art. 5º).
+
+=== gra-28
+gab: C
+tema: gr-direitos
+ref: res2 4
+trecho: tratamento de dados pessoais que possa afetar significativamente interesses e direitos fundamentais dos titulares
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma startup de crédito decide pedidos de empréstimo unicamente com base em tratamento automatizado de dados pessoais, e o indeferimento impede o acesso do interessado ao serviço. Desde o início da operação, não se registrou reclamação nem dano a titular. Assertiva: a ausência de dano registrado não afasta o enquadramento como tratamento de alto risco, pois o regulamento dos agentes de pequeno porte se contenta com a possibilidade de afetar significativamente interesses e direitos fundamentais, somada a um critério específico.
+comentario: Certo. Risco é possibilidade, não dano consumado: o critério geral fala em tratamento que possa afetar significativamente interesses e direitos fundamentais, o que inclui poder impedir a utilização de um serviço (art. 4º, I, b, e § 2º). Somado à decisão unicamente automatizada, critério específico (art. 4º, II, c), o tratamento é de alto risco.
+
+=== gra-29
+gab: C
+tema: gr-direitos
+ref: lei14129 48
+trecho: proteção às liberdades civis e aos direitos fundamentais
+armadilha: comparacao
+dif: 3
+enunciado: Ao disciplinar o sistema de gestão de riscos da prestação digital de serviços públicos, a Lei 14.129/2021 repete princípios que o Decreto 9.203/2017 já previa para a administração federal, como a integração ao planejamento estratégico e os controles internos proporcionais aos riscos, e acrescenta um que falta ao rol do decreto: a proteção às liberdades civis e aos direitos fundamentais.
+comentario: Certo. O art. 17 do Decreto 9.203/2017 volta o sistema de gestão de riscos à estratégia e aos objetivos da organização e lista princípios de método. O art. 48 da Lei 14.129/2021 retoma a integração ao planejamento, os controles proporcionais e a melhoria contínua, inclui a proteção dos usuários no caput e põe a proteção às liberdades civis e aos direitos fundamentais entre os princípios (inciso IV).
+
+=== gra-30
+gab: C
+tema: gr-direitos
+ref: gdpr 35
+trecho: the controller shall, prior to the processing, carry out an assessment of the impact of the envisaged processing operations on the protection of personal data
+armadilha: comparacao
+dif: 3
+enunciado: No regulamento europeu de proteção de dados, a avaliação de impacto é dever do responsável e antecede o tratamento suscetível de resultar em alto risco para os direitos e liberdades das pessoas; a LGPD não fixa, em seu texto, dever geral e prévio equivalente: prevê que a autoridade nacional possa determinar a elaboração do relatório de impacto e regulamentá-lo para os casos de alto risco.
+comentario: Certo. O art. 35 do regulamento europeu impõe a avaliação antes do tratamento quando houver probabilidade de alto risco aos direitos e liberdades das pessoas. Na LGPD, o relatório de impacto é definido no art. 5º, XVII, pode ser determinado pela autoridade (art. 38) e é objeto de regulamentação para os casos de alto risco (art. 55-J, XIII).
+
+=== gra-31
+gab: E
+tema: gr-direitos
+ref: doutrina Riscos aos direitos e liberdades fundamentais: probabilidade e gravidade (LGPD, art. 50, § 1º; ABNT NBR ISO 31000:2018)
+armadilha: conceito
+dif: 2
+enunciado: Situação hipotética: ao elaborar relatório de impacto à proteção de dados pessoais sobre base pseudonimizada de prontuários, a equipe concluiu que a reidentificação de pacientes é evento raro, mas que, se ocorrer, exporá diagnósticos de modo irreversível. Assertiva: na avaliação do risco, a irreversibilidade da exposição é fator que eleva a probabilidade, ao passo que a raridade do evento reduz a gravidade do dano aos titulares.
+comentario: Errado. As dimensões estão trocadas. A raridade do evento diz respeito à probabilidade; a irreversibilidade da exposição, à gravidade do dano. Um evento raro pode ser muito grave, e o nível do risco resulta da combinação das duas dimensões, que a LGPD manda considerar ao tratar da probabilidade e da gravidade dos riscos.
+
+=== gra-32
+gab: E
+tema: gr-direitos
+ref: dec12880 47
+trecho: tratamento e mitigação dos riscos e acompanhamento contínuo da efetividade das medidas adotadas
+armadilha: sujeito
+dif: 3
+enunciado: No decreto que regulamenta o ECA Digital, a avaliação de impacto à segurança e à saúde de crianças, feita para os fins do relatório de impacto previsto na lei, compreende a identificação e a análise de riscos, a avaliação da probabilidade e da gravidade do impacto potencial e o tratamento dos riscos, cabendo à ANPD, e não ao fornecedor, o acompanhamento contínuo da efetividade das medidas adotadas.
+comentario: Errado. A avaliação de impacto é dever dos fornecedores e inclui, além da identificação, da análise e do tratamento e mitigação dos riscos, o acompanhamento contínuo da efetividade das medidas adotadas (art. 47, caput). À ANPD o decreto reserva a possibilidade de dispor, por ato próprio, sobre conteúdo mínimo, periodicidade e condições dos relatórios (§ 2º).
+
+=== gra-33
+gab: C
+tema: gr-direitos
+ref: lgpd 5
+trecho: descrição dos processos de tratamento de dados pessoais que podem gerar riscos às liberdades civis e aos direitos fundamentais
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma empresa usa sistema que atribui pontuação a candidatos a emprego a partir de dados pessoais e sustenta que, por manter a base cifrada e com controle de acesso rigoroso, o tratamento não gera riscos a descrever em relatório de impacto. Assertiva: o argumento não procede, pois os riscos às liberdades civis e aos direitos fundamentais podem decorrer do próprio tratamento regular dos dados, como a exclusão indevida de candidatos, e não apenas de falhas de segurança.
+comentario: Certo. O relatório de impacto descreve os processos de tratamento que podem gerar riscos às liberdades civis e aos direitos fundamentais (art. 5º, XVII), e não só os incidentes. Um tratamento seguro pode produzir decisão injusta ou discriminatória; segurança é uma das medidas de mitigação, não a medida do risco.
+
+=== gra-34
+gab: E
+tema: gr-direitos
+ref: lei15211 16
+trecho: a ser compartilhado sob requisição da autoridade administrativa autônoma
+armadilha: fecho
+dif: 3
+enunciado: No ECA Digital, o controlador que trata dados de crianças e de adolescentes deve mapear os riscos, envidar esforços para mitigá-los e elaborar relatório de impacto, de monitoramento e de avaliação da proteção de dados pessoais; a elaboração desse relatório, porém, só se torna exigível depois de requisição da autoridade administrativa autônoma competente.
+comentario: Errado. No ECA Digital, mapear os riscos e elaborar o relatório são deveres que decorrem diretamente da lei (art. 16, parágrafo único). O que depende de requisição da autoridade é o compartilhamento do relatório, na forma de regulamento. Na LGPD, o texto prevê que a autoridade nacional possa determinar a elaboração (art. 38).
+
+=== gra-35
+gab: C
+tema: gr-direitos
+ref: doutrina Riscos aos direitos e liberdades fundamentais: aceitação do risco residual (ABNT NBR ISO 31000:2018; LGPD, art. 5º, XVII)
+armadilha: interpretacao
+dif: 3
+enunciado: Quando o risco avaliado recai sobre direitos e liberdades fundamentais dos titulares, quem decide aceitar o risco residual, o agente de tratamento, não é quem suporta o dano caso ele se materialize; por isso, os critérios de aceitação não podem refletir apenas os custos e os benefícios do agente, devendo considerar a perspectiva das pessoas afetadas.
+comentario: Certo. Na gestão de riscos corporativa, a organização aceita riscos aos próprios objetivos. No relatório de impacto, o risco é de terceiros: os titulares. A ISO 31000 já manda definir os critérios de risco considerando as obrigações da organização e os pontos de vista das partes interessadas, o que aqui inclui quem pode sofrer o dano.
+
+=== gra-36
+gab: E
+tema: gr-direitos
+ref: lgpd 32
+trecho: poderá solicitar a agentes do Poder Público a publicação de relatórios de impacto à proteção de dados pessoais
+armadilha: extrapolacao
+dif: 3
+enunciado: A LGPD distingue elaborar de publicar o relatório de impacto: a autoridade nacional pode determinar a elaboração ao controlador, observados os segredos comercial e industrial, e pode solicitar a publicação tanto a agentes do Poder Público quanto a controladores privados cujo tratamento represente alto risco.
+comentario: Errado. A publicação do relatório de impacto pode ser solicitada a agentes do Poder Público (art. 32). Para os controladores em geral, a lei prevê a determinação de elaborar o relatório, observados os segredos comercial e industrial (art. 38), sem previsão de solicitação de publicação a agentes privados.
+
+=== gra-37
+gab: E
+tema: gr-direitos
+ref: res2 4
+trecho: que atender cumulativamente a pelo menos um critério geral e um critério específico
+armadilha: literal
+dif: 3
+enunciado: No regulamento dos agentes de pequeno porte, o tratamento só é de alto risco quando reúne os critérios gerais, isto é, quando é realizado em larga escala e pode afetar significativamente interesses e direitos fundamentais dos titulares, e ainda atende a pelo menos um dos critérios específicos, como o uso de tecnologias emergentes ou inovadoras.
+comentario: Errado. Os critérios gerais são alternativos: larga escala ou possibilidade de afetar significativamente interesses e direitos fundamentais. A cumulação exigida é entre pelo menos um critério geral e pelo menos um critério específico (art. 4º, caput e incisos I e II).
+
+=== gra-38
+gab: E
+tema: gr-direitos
+ref: res2 3
+trecho: realizem tratamento de alto risco para os titulares
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: uma microempresa oferece, por aplicativo, acompanhamento nutricional a número significativo de clientes em vários estados e, para isso, trata dados de saúde deles. Assertiva: caracterizado o tratamento de alto risco, a consequência prevista no regulamento dos agentes de pequeno porte é a vedação do tratamento, que não poderia ser realizado por agente de pequeno porte.
+comentario: Errado. Alto risco não é sinônimo de tratamento proibido. A consequência é outra: a microempresa não pode se beneficiar do tratamento jurídico diferenciado dos agentes de pequeno porte (art. 3º, I) e passa a cumprir as obrigações sem as flexibilizações. O tratamento continua possível, desde que observe a LGPD.
+
+=== gra-39
+gab: C
+tema: gr-direitos
+ref: doutrina Não discriminação e viés em decisões automatizadas: variáveis substitutas (LGPD, art. 6º, IX)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: para tratar o risco de discriminação em modelo que prioriza fiscalizações, uma agência retirou da base o campo de raça e cor, mas manteve o código de endereçamento postal e o sobrenome dos fiscalizados. Assertiva: a medida é insuficiente para que se registre o risco residual de discriminação como eliminado, pois variáveis correlacionadas com o atributo retirado podem substituí-lo e reproduzir o mesmo efeito sobre o grupo.
+comentario: Certo. Retirar o atributo protegido não basta quando outras variáveis carregam a mesma informação: endereço e sobrenome podem funcionar como substitutos de raça ou origem. O risco residual tem de ser medido pelo efeito do modelo sobre os grupos, e não pela lista de campos usados.
+
+=== gra-40
+gab: E
+tema: gr-direitos
+ref: doutrina Igualdade e não discriminação: discriminação direta e indireta (Convenção Interamericana contra o Racismo, a Discriminação Racial e Formas Correlatas de Intolerância)
+armadilha: conceito
+dif: 3
+enunciado: Na discriminação indireta, um critério aparentemente neutro acarreta desvantagem particular para pessoas de determinado grupo sem justificativa razoável e legítima; para caracterizá-la, porém, exige-se a demonstração de que quem adotou o critério tinha a intenção de prejudicar o grupo atingido.
+comentario: Errado. A discriminação indireta é aferida pelo efeito, e não pela intenção: basta que o dispositivo, a prática ou o critério aparentemente neutro acarrete desvantagem particular para o grupo, sem objetivo ou justificativa razoável e legítima. Exigir prova de intenção esvaziaria o conceito, criado para alcançar o que a discriminação direta não alcança.
+
+=== gra-41
+gab: C
+tema: gr-direitos
+ref: res4 8
+trecho: o infrator realizar tratamento com efeitos discriminatórios ilícitos ou abusivos
+armadilha: comparacao
+dif: 3
+enunciado: O princípio da não discriminação da LGPD refere-se ao tratamento realizado para fins discriminatórios ilícitos ou abusivos; o regulamento de dosimetria da ANPD, ao classificar as infrações, olha para o resultado: o tratamento com efeitos discriminatórios ilícitos ou abusivos torna grave a infração, desde que ela também possa afetar significativamente interesses e direitos fundamentais dos titulares.
+comentario: Certo. O art. 6º, IX, da LGPD fala em fins discriminatórios ilícitos ou abusivos. Na Resolução CD/ANPD 4/2023, a infração é grave quando se verifica a hipótese do § 2º do art. 8º (possibilidade de afetar significativamente interesses e direitos fundamentais) e, cumulativamente, uma das situações do § 3º, I, entre elas o tratamento com efeitos discriminatórios ilícitos ou abusivos (alínea f).
+
+=== gra-42
+gab: E
+tema: gr-direitos
+ref: lgpd 11
+trecho: assim como na contratação e exclusão de beneficiários
+armadilha: excecao
+dif: 2
+enunciado: Para evitar a discriminação de pessoas em razão de seu estado de saúde, a LGPD veda às operadoras de planos privados de assistência à saúde o tratamento de dados de saúde para a prática de seleção de riscos na contratação de qualquer modalidade, mas admite esse tratamento para a exclusão de beneficiários, quando o contrato a previr.
+comentario: Errado. A vedação alcança a seleção de riscos na contratação de qualquer modalidade e também na contratação e exclusão de beneficiários (art. 11, § 5º). A lei não abre exceção para a exclusão prevista em contrato.
+
+=== gra-43
+gab: C
+tema: gr-direitos
+ref: doutrina Igualdade, discriminação indireta e grupos vulneráveis: identificação do risco
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um órgão passou a exigir, para o agendamento de atendimento, exclusivamente o uso de aplicativo com reconhecimento facial. Os registros mostram que a autenticação falha com frequência muito maior entre idosos e pessoas com deficiência visual, que ficam sem atendimento. Assertiva: embora a exigência valha igualmente para todos, há risco de discriminação indireta, que o órgão deve identificar e tratar, por exemplo com a oferta de canal alternativo.
+comentario: Certo. Regra igual para todos pode produzir desvantagem particular para um grupo: é a discriminação indireta, aferida pelo efeito. Identificado o risco, o órgão deve tratá-lo, e o canal alternativo é resposta que preserva a finalidade do serviço sem excluir os grupos vulneráveis.
+
+=== gra-44
+gab: E
+tema: gr-direitos
+ref: doutrina Não discriminação em decisões automatizadas: eficácia do controle de revisão humana
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: para mitigar o risco de discriminação em sistema que sugere o indeferimento de benefícios, uma autarquia instituiu revisão humana das sugestões. Auditoria constatou que os revisores confirmam quase todas as sugestões em poucos segundos, sem consultar o processo. Assertiva: como o controle está formalmente instituído e é executado em todos os casos, o risco residual de discriminação pode ser considerado reduzido ao nível previsto no plano de tratamento.
+comentario: Errado. O risco residual depende do controle como ele opera, e não de sua previsão formal. Revisão que apenas confirma a sugestão da máquina não modifica o risco: o nível residual permanece próximo do inerente, e o plano de tratamento precisa ser revisto.
+
+=== gra-45
+gab: C
+tema: gr-direitos
+ref: res15 5
+trecho: dados de crianças, de adolescentes ou de idosos
+armadilha: absoluto
+dif: 3
+enunciado: Nos regulamentos da ANPD sobre agentes de pequeno porte, incidentes de segurança e dosimetria, o tratamento de dados de grupos vulneráveis, como crianças, adolescentes e idosos, opera como fator de agravamento do risco, mas nunca isoladamente: é critério específico de alto risco que depende de um critério geral, é critério de relevância do incidente que depende da possibilidade de afetar significativamente interesses e direitos fundamentais, e só torna grave a infração quando presente essa mesma possibilidade.
+comentario: Certo. Na Resolução CD/ANPD 2/2022, esses dados são critério específico, que exige também um critério geral (art. 4º). Na Resolução CD/ANPD 15/2024, somam-se à possibilidade de afetar significativamente interesses e direitos fundamentais (art. 5º). Na Resolução CD/ANPD 4/2023, tornam grave a infração apenas se verificada a hipótese do § 2º do art. 8º (§ 3º, I, d).
+
+=== gra-46
+gab: E
+tema: gr-direitos
+ref: doutrina Igualdade formal e igualdade material: proteção de grupos vulneráveis
+armadilha: conceito
+dif: 2
+enunciado: A exigência de salvaguardas reforçadas no tratamento de dados de crianças, adolescentes e idosos concretiza a igualdade formal, que manda tratar desigualmente os desiguais na medida de sua desigualdade, ao passo que a igualdade material se satisfaz com a aplicação da mesma regra a todos os titulares.
+comentario: Errado. Os conceitos estão trocados. A igualdade formal é a igualdade perante a lei, com a mesma regra para todos; a igualdade material admite e pede tratamento diferenciado para compensar desigualdades de fato. A proteção reforçada de grupos vulneráveis concretiza a igualdade material.
+
+=== gra-47
+gab: E
+tema: gr-direitos
+ref: doutrina Não discriminação e viés: métricas agregadas e desempenho por grupo
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: um modelo de triagem de denúncias apresentou acurácia global de 95% nos testes, e a equipe de riscos de uma agência concluiu, só com esse dado, que não havia risco de viés discriminatório a registrar. Assertiva: a conclusão é adequada, porque a acurácia global elevada demonstra que os erros do modelo se distribuem de modo equivalente entre os grupos de pessoas avaliadas.
+comentario: Errado. A acurácia global é média: um modelo pode acertar muito no conjunto e errar bem mais para um grupo minoritário, cujos casos pesam pouco na média. Para avaliar o risco de viés, é preciso medir o desempenho por grupo, comparando, por exemplo, as taxas de erro de cada um.
+
+=== gra-48
+gab: C
+tema: gr-direitos
+ref: lgpd 55-J
+trecho: garantir que o tratamento de dados de idosos seja efetuado de maneira simples, clara, acessível e adequada ao seu entendimento
+armadilha: interpretacao
+dif: 2
+enunciado: A proteção reforçada de grupos vulneráveis é compatível com a igualdade, pois a diferenciação se apoia na vulnerabilidade e busca a igualdade material; é o que faz a LGPD ao incumbir a autoridade nacional de garantir que o tratamento de dados de idosos ocorra de modo simples, claro, acessível e adequado ao entendimento deles.
+comentario: Certo. Tratar de modo diferente quem está em situação de vulnerabilidade é exigência da igualdade material, e não violação da igualdade. O art. 55-J, XIX, da LGPD dá à autoridade nacional essa competência quanto aos idosos, nos termos da própria lei e do Estatuto do Idoso.
+
+=== gra-49
+gab: C
+tema: gr-direitos
+ref: doutrina Apetite a risco e capacidade de risco (COSO ERM, 2017)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: ao revisar a política de riscos, o conselho de uma empresa estatal verificou que o nível de perdas que a declaração de apetite admite para novos projetos supera o montante que a empresa consegue absorver sem comprometer a continuidade de suas atividades. Assertiva: a declaração é inconsistente com o COSO ERM, para o qual o apetite a risco, em regra, deve situar-se dentro da capacidade de risco da organização.
+comentario: Certo. Capacidade de risco é o máximo de risco que a entidade consegue absorver na busca de sua estratégia e de seus objetivos; apetite é o quanto ela está disposta a aceitar. Declarar disposição maior do que a capacidade de absorção significa aceitar, de antemão, perdas que a organização não suporta.
+
+=== gra-50
+gab: E
+tema: gr-direitos
+ref: doutrina Apetite a risco e tolerância a risco (COSO ERM; Referencial básico de gestão de riscos do TCU)
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: a política de uma agência declara baixa disposição a assumir riscos que comprometam a continuidade de seus serviços digitais; para o objetivo de manter o portal disponível, o plano admite que a disponibilidade mensal fique até meio ponto percentual abaixo da meta. Assertiva: a declaração geral de baixa disposição corresponde à tolerância a risco, e o intervalo de variação admitido em torno da meta corresponde ao apetite a risco.
+comentario: Errado. Os conceitos estão trocados. A declaração ampla de quanto risco a organização se dispõe a aceitar é o apetite a risco. A variação aceitável no desempenho de um objetivo específico, como o intervalo em torno da meta de disponibilidade, é a tolerância a risco.
+
+=== gra-51
+gab: E
+tema: gr-direitos
+ref: inmpcgu1 23
+trecho: estabelecer limites de exposição a riscos globais do órgão, bem com os limites de alçada ao nível de unidade, política pública, ou atividade
+armadilha: extrapolacao
+dif: 3
+enunciado: Na lógica dos limites de exposição previstos na IN Conjunta MP/CGU 1/2016, que traduzem o apetite a risco em limites globais do órgão e em limites de alçada por unidade, política pública ou atividade, o gestor de uma unidade pode aceitar risco cujo nível supere a alçada que lhe foi fixada, bastando registrar a justificativa, sem submeter a decisão a instância superior.
+comentario: Errado. O limite de alçada é o teto do que cada nível pode decidir: risco acima dele tem de ser levado à instância com alçada para aceitá-lo ou para determinar o tratamento. Os limites globais e os de alçada são estabelecidos pelo Comitê de Governança, Riscos e Controles (art. 23, § 2º, X), e não pelo gestor da unidade.
+
+=== gra-52
+gab: C
+tema: gr-direitos
+ref: inmpcgu1 10
+trecho: assegurar a conformidade com as leis e regulamentos aplicáveis
+armadilha: interpretacao
+dif: 3
+enunciado: Na IN Conjunta MP/CGU 1/2016, a relação custo-benefício orienta o dimensionamento dos procedimentos de controle interno, mas não transforma o cumprimento da lei em matéria sujeita ao apetite a risco: garantir a conformidade com leis e regulamentos aplicáveis figura entre os objetivos dos próprios controles internos da gestão.
+comentario: Certo. O custo-benefício é parâmetro para estabelecer procedimentos de controle proporcionais ao risco (art. 14, III). A conformidade com as leis e os regulamentos é objetivo dos controles internos (art. 10, IV), e a gestão de riscos é subordinada ao interesse público (art. 14, I). O que se gradua é o controle, não o dever de cumprir a lei.
+
+=== gra-53
+gab: E
+tema: gr-direitos
+ref: doutrina Apetite a risco e limites jurídicos: obrigações legais (IN Conjunta MP/CGU 1/2016; LGPD)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: ao definir o apetite a risco de uma autarquia, o comitê de governança registrou que aceita não responder, no prazo legal, a parte dos pedidos de acesso de titulares de dados, porque o custo de reforçar a equipe de atendimento supera o valor esperado das sanções. Assertiva: a decisão é exercício regular da estratégia de aceitar riscos, que pode ser adotada quando o custo do controle excede o benefício esperado.
+comentario: Errado. Aceitar risco pressupõe exposição lícita. O cumprimento de obrigação legal não entra na conta de custo e benefício: a IN subordina a gestão de riscos ao interesse público e põe a conformidade com as leis entre os objetivos dos controles. O apetite a risco não alcança a decisão de descumprir dever legal perante os titulares.
+
+=== gra-54
+gab: C
+tema: gr-direitos
+ref: dec9203 17
+trecho: estabelecimento de controles internos proporcionais aos riscos, de maneira a considerar suas causas, fontes, consequências e impactos, observada a relação custo-benefício
+armadilha: interpretacao
+dif: 3
+enunciado: No Decreto 9.203/2017, a relação custo-benefício é parâmetro para estabelecer controles internos proporcionais aos riscos, e não para decidir se haverá gestão de riscos: a alta administração deve estabelecer, manter, monitorar e aprimorar o sistema, de forma subordinada ao interesse público, de modo que o apetite a risco da organização não inclui a opção de deixar de gerir riscos.
+comentario: Certo. O art. 17 impõe à alta administração o dever de estabelecer, manter, monitorar e aprimorar o sistema de gestão de riscos e controles internos, aplicado de forma sistemática, estruturada, oportuna e documentada, subordinada ao interesse público (inciso I). O custo-benefício aparece no inciso III, como medida dos controles.
+
+=== gra-55
+gab: E
+tema: gr-direitos
+ref: doutrina Tolerância a risco e limites jurídicos na escolha do tratamento (ABNT NBR ISO 31000:2018)
+armadilha: fecho
+dif: 3
+enunciado: Na ABNT NBR ISO 31000:2018, a seleção das opções de tratamento equilibra os benefícios potenciais com os custos, o esforço e as desvantagens da implementação, de modo que a justificativa para tratar um risco fora da tolerância da organização se restringe às considerações econômicas, sem abranger suas obrigações e seus compromissos voluntários.
+comentario: Errado. A norma afirma o contrário no trecho final: a justificativa para o tratamento de riscos é mais ampla do que as considerações econômicas e deve levar em conta as obrigações da organização, os compromissos voluntários e os pontos de vista das partes interessadas. O equilíbrio entre benefícios e custos é verdadeiro, mas não esgota a decisão.
+
+=== gra-56
+gab: C
+tema: gr-direitos
+ref: doutrina Apetite ao risco e tolerância ao risco no vocabulário ISO (ABNT ISO Guia 73:2009)
+armadilha: conceito
+dif: 2
+enunciado: No vocabulário da ABNT ISO Guia 73, o apetite ao risco designa a quantidade e o tipo de risco que a organização está disposta a buscar ou a reter, enquanto a tolerância ao risco designa a disposição de suportar o risco depois de tratado, a qual pode ser influenciada por requisitos legais ou regulatórios.
+comentario: Certo. São as definições do vocabulário ISO: apetite é a quantidade e o tipo de risco que a organização se dispõe a buscar ou reter; tolerância é a disposição da organização ou da parte interessada de suportar o risco após o tratamento, para atingir seus objetivos, e a nota da definição registra a influência de requisitos legais ou regulatórios.
+
+=== gra-57
+gab: C
+tema: gr-direitos
+ref: doutrina Apetite a risco e tolerância a risco: desvio em objetivo específico (COSO ERM)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma agência fixou a meta de responder 95% das petições de titulares no prazo e admitiu variação de até 3 pontos percentuais abaixo dela. No trimestre, o índice foi de 90%, sem que outros indicadores de risco se alterassem. Assertiva: o desempenho ficou fora da tolerância definida para o objetivo, o que exige reporte e resposta da gestão, ainda que a exposição geral da agência permaneça dentro do apetite a risco declarado.
+comentario: Certo. Com meta de 95% e variação aceitável de 3 pontos, o piso é 92%; o índice de 90% está fora da tolerância. A tolerância é medida objetivo a objetivo, de modo que seu rompimento pede ação mesmo quando o conjunto dos riscos da organização continua dentro do apetite.
+
+=== gra-58
+gab: E
+tema: gr-direitos
+ref: inmpcgu1 23
+trecho: estabelecer limites de exposição a riscos globais do órgão
+armadilha: sujeito
+dif: 3
+enunciado: Situação hipotética: para dar independência à definição do apetite a risco, o dirigente máximo de uma autarquia federal atribuiu à unidade de auditoria interna a tarefa de estabelecer os limites de exposição a riscos globais da entidade e os limites de alçada de cada unidade. Assertiva: a medida está de acordo com a IN Conjunta MP/CGU 1/2016, que reserva à auditoria interna, como terceira linha de defesa, a fixação desses limites.
+comentario: Errado. Estabelecer os limites de exposição a riscos globais e os limites de alçada é competência do Comitê de Governança, Riscos e Controles, composto pelo dirigente máximo e pelos dirigentes das unidades a ele diretamente subordinadas (art. 23, §§ 1º e 2º, X). A auditoria interna, terceira linha de defesa, avalia e assessora; não define o apetite da gestão.
+
+=== gra-59
+gab: E
+tema: gr-direitos
+ref: inmpcgu1 22
+trecho: tendo o cidadão e a sociedade como principais vetores
+armadilha: fecho
+dif: 3
+enunciado: Segundo a IN Conjunta MP/CGU 1/2016, riscos e controles internos devem ser geridos de forma integrada, em ambiente que respeite os valores, interesses e expectativas da organização e de seus agentes e também os das partes interessadas, de modo que o apetite a risco se define tendo a própria organização e sua alta administração como principais vetores.
+comentario: Errado. O art. 22 manda respeitar os valores, interesses e expectativas da organização, de seus agentes e de todas as partes interessadas, tendo o cidadão e a sociedade como principais vetores. O erro está no fecho: a referência da gestão de riscos no setor público é externa, não a conveniência da própria organização.
+
+=== gra-60
+gab: C
+tema: gr-direitos
+ref: doutrina Apetite a risco por categoria de risco e limites jurídicos (COSO ERM, 2017)
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: a política de gestão de riscos de uma agência fixou apetite baixo para riscos de integridade e para riscos a direitos de titulares de dados, e apetite moderado para riscos de projetos de inovação. Um diretor sustentou que o apetite, por ser expressão ampla, teria de ser único para toda a organização. Assertiva: a objeção é improcedente, pois o apetite a risco pode ser diferenciado por categoria de risco ou por objetivo.
+comentario: Certo. O apetite é expressão ampla, mas não precisa ser um número único: pode ser declarado por categoria de risco ou por objetivo. É comum, e coerente com os limites jurídicos da atuação pública, que a organização aceite menos risco em integridade e em direitos de pessoas do que em inovação.
