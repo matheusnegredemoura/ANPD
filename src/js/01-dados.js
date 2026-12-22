@@ -162,16 +162,26 @@ function recomecarFases(fases, rc) {
   if (rc.so) return fases;
   const pular = new Set(rc.pular || []), dm = (iso) => fmtData(iso, { day: '2-digit', month: '2-digit' });
   const fs = fases.map((f) => Object.assign({}, f, { semanas: f.semanas.map((s) => Object.assign({}, s, { dias: s.dias.map((d) => Object.assign({}, d)) })) }));
-  const mov = fs.flatMap((f) => f.semanas.flatMap((s) => s.dias)).filter((d) => d.data >= rc.de && !pular.has(d.data)).sort((a, b) => (a.data < b.data ? -1 : 1));
+  const todos = fs.flatMap((f) => f.semanas.flatMap((s) => s.dias));
+  const prova = todos.find((d) => /^Prova/.test(d.atividade)), nProva = prova ? diaNum(prova.data) : Infinity;
+  const fora = new Set();
+  // O domingo é do simulado da semana: os que ainda vêm ficam onde estão; os que ficaram para trás saem com o recomeço
+  const mov = todos.filter((d) => {
+    if (d.data < rc.de || pular.has(d.data)) return false;
+    if (diaSemana(d.data) !== 0 || d === prova) return true;
+    if (d.data < rc.para) fora.add(d);
+    return false;
+  }).sort((a, b) => (a.data < b.data ? -1 : 1));
   // Enquanto o plano está atrasado em relação às datas originais, os dias de pôr o plano em dia (sem discursiva) saem e
   // absorvem o atraso; alcançadas as datas originais, o resto fica onde estava. O dia da prova nunca anda.
   let n = diaNum(rc.para);
-  const fora = new Set();
   for (const d of mov) {
     if (/^Prova/.test(d.atividade)) break;
     while (diaSemana(isoDeNum(n)) === 0 || /-(12-25|01-01)$/.test(isoDeNum(n))) n++;
     if (n > diaNum(d.data) && d.modo === 'revisao' && !d.disc && /pôr o plano em dia/i.test(d.atividade)) { fora.add(d); continue; }
     if (n <= diaNum(d.data)) break;
+    // Nada passa para o dia da prova nem para depois dele: o que não cabe antes sai do plano (a véspera fica onde está)
+    if (n >= nProva) { if (!/^V[ée]spera/i.test(d.atividade)) fora.add(d); continue; }
     const nova = isoDeNum(n++);
     if (/natal|ano-novo/i.test(d.atividade)) d.atividade = 'Revisão leve: o que venceu na revisão espaçada e o que ficou para trás';
     d.data = nova;

@@ -64,10 +64,12 @@ function nomeTrilha(id) { const t = TRILHAS.find((x) => x.id === id); return t ?
 function idsSubtema(id, tipo, n) {
   const qs = POR_TEMA.get(id) || [];
   if (tipo === 'erros') return embaralhar(qs.filter((q) => { const r = rec(q.id); return r && r[0] === 0; }).map((q) => q.id));
-  const novos = embaralhar(qs.filter((q) => !rec(q.id))).sort((a, b) => a.d - b.d);
+  // Os inéditos guardados para o simulado e para a medida de prontidão ficam para o fim: só entram se faltar item
+  const ined = embaralhar(qs.filter((q) => !rec(q.id))).sort((a, b) => a.d - b.d), guardados = ined.filter((q) => naReserva(q.id));
+  const novos = ined.filter((q) => !naReserva(q.id));
   const errados = embaralhar(qs.filter((q) => { const r = rec(q.id); return r && r[0] === 0; }));
   const resto = embaralhar(qs.filter((q) => { const r = rec(q.id); return r && r[0] > 0; })).sort((a, b) => rec(a.id)[1] - rec(b.id)[1]);
-  const ordem = tipo === 'pre' ? novos.concat(errados) : novos.concat(errados, resto);
+  const ordem = tipo === 'pre' ? novos.concat(errados, guardados) : novos.concat(errados, resto, guardados);
   return ordem.slice(0, n).map((q) => q.id);
 }
 function chipEstado(e) {
