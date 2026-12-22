@@ -80,16 +80,27 @@ test('cards cloze têm ao menos uma lacuna', () => {
 });
 
 test('pacote compactado volta igual ao original no app', async () => {
-  const { empacotar } = await import('./build.mjs');
+  const { empacotar, dividir } = await import('./build.mjs');
   const d = montarDados();
-  const pacote = JSON.parse(JSON.stringify(empacotar(d)));
-  assert.ok(JSON.stringify(pacote).length < JSON.stringify(d).length);
-  // O mesmo trecho que o app roda logo depois de ler os dados
+  // O pacote vai em dois blocos (núcleo e textos): o app lê o núcleo, desenha a primeira tela e junta os textos depois
+  const { nucleo: pacote, textos } = JSON.parse(JSON.stringify(dividir(empacotar(d))));
+  assert.ok(JSON.stringify(pacote).length + JSON.stringify(textos).length < JSON.stringify(d).length);
+  assert.ok(JSON.stringify(pacote).length < JSON.stringify(textos).length / 3, 'o núcleo precisa ser bem menor que os textos');
+  // O mesmo trecho que o app roda logo depois de ler o núcleo; antes de os textos entrarem, ler um deles é erro
   const js = jsDoApp(new URL('..', import.meta.url).pathname);
-  const ini = js.indexOf('// O pacote chega enxuto'), fim = js.indexOf('const Q = D.questoes;');
+  const ini = js.indexOf('// O pacote chega enxuto'), fim = js.indexOf('// O bloco dos textos vem depois do código');
   assert.ok(ini > 0 && fim > ini);
-  new Function('D', js.slice(ini, fim))(pacote);
+  const erro = console.error;
+  console.error = () => {};
+  try {
+    new Function('D', 'T', 'assert', js.slice(ini, fim) + `
+      assert.throws(() => D.questoes[0].e, /antes de carregar/);
+      assert.throws(() => Object.values(D.lei)[0].artigos[0].texto, /antes de carregar/);
+      assert.throws(() => D.claro, /antes de carregar/);
+      juntarTextos(T);`)(pacote, textos, assert);
+  } finally { console.error = erro; }
   delete pacote.tab;
+  delete pacote.mortos;
   const esperado = JSON.parse(JSON.stringify(d));
   // A diferença do banco inteiro de uma vez estoura a memória do processo: aponta o primeiro elemento que difere
   for (const k of Object.keys(esperado)) {

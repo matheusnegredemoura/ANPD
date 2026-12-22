@@ -6,39 +6,129 @@ if (!document.documentElement.lang) document.documentElement.lang = 'pt-BR';
 
 /* ================= Dados embutidos ================= */
 // O build grava o pacote em gzip e base64 (scripts/build.mjs): o arquivo cai de ~10 MB para ~3 MB
-async function lerDados() {
-  const el = document.getElementById('dados');
+async function lerDados(id) {
+  const el = document.getElementById(id);
   const b64 = el.textContent.trim();
   el.remove();
   // Decodificação nativa onde houver (mais rápida); senão, atob byte a byte
   let u;
   if (typeof Uint8Array.fromBase64 === 'function') u = Uint8Array.fromBase64(b64);
   else { const bin = atob(b64); u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); }
-  return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  // O bloco inteiro entra de uma vez e a saída é lida em sequência: pelo fluxo de um Blob, cada pedaço esperava a vez
+  // atrás do navegador, que ainda está lendo o resto do arquivo (media-se quatro vezes mais tempo no núcleo)
+  const ds = new DecompressionStream('gzip'), w = ds.writable.getWriter();
+  w.write(u).catch(() => {}); w.close().catch(() => {});
+  const partes = [], dec = new TextDecoder(), r = ds.readable.getReader();
+  for (;;) { const { done, value } = await r.read(); if (done) break; partes.push(dec.decode(value, { stream: true })); }
+  partes.push(dec.decode());
+  return partes.join('');
 }
 if (typeof DecompressionStream !== 'function') {
   document.body.insertAdjacentHTML('afterbegin', '<p style="padding:16px">Este navegador é antigo demais para abrir o painel. Atualize o Chrome, o Safari (16.4 ou mais novo) ou o Firefox.</p>');
   return;
 }
-const D = JSON.parse(await lerDados());
+// Abertura rápida: o pacote vem em dois blocos (scripts/build.mjs, dividir). Este, o núcleo, é o que a primeira tela usa;
+// os textos longos vêm depois do código no arquivo e são lidos com a tela já desenhada (carregarTextos, abaixo)
+const D = JSON.parse(await lerDados('dados'));
+performance.mark('painel:nucleo');
 // O pacote chega enxuto (scripts/build.mjs, empacotar); aqui volta à forma completa antes de qualquer uso
 const TEXTO_ART = new Map();
 const TRECHO_POS = new Map();
-for (const [id, l] of Object.entries(D.lei || {})) {
+// Até os textos chegarem, ler um deles é erro (nunca "undefined" na tela): o campo fica marcado e, quando os textos
+// entram, a tela é redesenhada (aposTextos). A primeira tela não lê nenhum: o erro vai para o console, e os testes
+// de navegador falham com ele
+let TEXTOS_OK = false, TEXTO_CEDO = '';
+function pendente(campo) { return { configurable: true, get() { TEXTO_CEDO = campo; const e = new Error('Texto lido antes de carregar: ' + campo); console.error(e); throw e; } }; }
+const PEND_Q = Object.create(Object.prototype, { e: pendente('e'), c: pendente('c'), t: pendente('t') });
+const PEND_ART = Object.create(Object.prototype, { texto: pendente('texto') });
+const PEND_ST = Object.create(Object.prototype, { licao: pendente('licao') });
+for (const k of ['claro', 'apoios']) Object.defineProperty(D, k, pendente(k));
+for (const l of Object.values(D.lei || {})) {
   let est = [];
-  for (const a of l.artigos) { if (a.estrutura) est = a.estrutura; else a.estrutura = est; if (!a.rotulo) a.rotulo = 'Art. ' + a.id; TEXTO_ART.set(id + ':' + a.id, a.texto); }
+  for (const a of l.artigos) { if (a.estrutura) est = a.estrutura; else a.estrutura = est; if (!a.rotulo) a.rotulo = 'Art. ' + a.id; Object.setPrototypeOf(a, PEND_ART); }
 }
+for (const t of D.trilhas || []) for (const st of t.subtemas) Object.setPrototypeOf(st, PEND_ST);
 const TAB = D.tab || {};
 function deTabela(o) { for (const k in TAB) if (typeof o[k] === 'number') o[k] = TAB[k][o[k]]; }
 for (const q of D.questoes) {
   deTabela(q);
   if (q.art === undefined) q.art = null;
-  // Trecho guardado como [início, tamanho] no texto do artigo. A posição fica à parte (o item não muda): a explicação
-  // mostra o dispositivo inteiro com o trecho grifado
-  if ((q.t || []).some(Array.isArray)) TRECHO_POS.set(q.id, q.t.map((t) => (Array.isArray(t) ? t[0] : -1)));
-  q.t = (q.t || []).map((t) => (Array.isArray(t) ? (TEXTO_ART.get(q.l + ':' + q.art) || '').slice(t[0], t[0] + t[1]) : t));
+  Object.setPrototypeOf(q, PEND_Q);
 }
 for (const c of D.cloze || []) deTabela(c);
+// Os textos entram nos mesmos objetos, que ficam como se o pacote tivesse vindo inteiro. Quem guarda cópia de um
+// objeto com texto (os subtemas, em 11-trilhas.js) põe em AO_JUNTAR a função que leva o texto para a cópia
+const AO_JUNTAR = [];
+function juntarTextos(T) {
+  for (const p of [PEND_Q, PEND_ART, PEND_ST]) for (const k of Object.getOwnPropertyNames(p)) delete p[k];
+  for (const [id, l] of Object.entries(D.lei || {})) l.artigos.forEach((a, i) => { a.texto = T.lei[id][i]; TEXTO_ART.set(id + ':' + a.id, a.texto); });
+  D.questoes.forEach((q, i) => {
+    q.e = T.e[i];
+    if (T.c[i] !== null) q.c = T.c[i];
+    // Trecho guardado como [início, tamanho] no texto do artigo. A posição fica à parte (o item não muda): a explicação
+    // mostra o dispositivo inteiro com o trecho grifado
+    const t = T.t[i] || [];
+    if (t.some(Array.isArray)) TRECHO_POS.set(q.id, t.map((x) => (Array.isArray(x) ? x[0] : -1)));
+    q.t = t.map((x) => (Array.isArray(x) ? (TEXTO_ART.get(q.l + ':' + q.art) || '').slice(x[0], x[0] + x[1]) : x));
+  });
+  for (const t of D.trilhas || []) for (const st of t.subtemas) if (T.licao[st.id]) st.licao = T.licao[st.id];
+  for (const k of ['claro', 'apoios']) Object.defineProperty(D, k, { value: T[k], writable: true, enumerable: true, configurable: true });
+  for (const f of AO_JUNTAR) f();
+  TEXTOS_OK = true;
+}
+// O bloco dos textos vem depois do código: espera o arquivo acabar de chegar (a marca #dados-fim vem logo depois dele)
+let TEXTOS = null;
+function carregarTextos() {
+  if (TEXTOS) return TEXTOS;
+  // Enquanto o arquivo ainda está sendo lido, espera o fim da leitura (sem relógio: é um evento do navegador)
+  const chegou = new Promise((ok, falhou) => {
+    const ver = () => (document.getElementById('dados-textos') ? ok() : falhou(new Error('O arquivo do painel veio sem o bloco dos textos')));
+    if (document.readyState === 'loading' && !document.getElementById('dados-fim')) document.addEventListener('DOMContentLoaded', ver, { once: true }); else ver();
+  });
+  TEXTOS = chegou.then(() => lerDados('dados-textos')).then((t) => {
+    juntarTextos(JSON.parse(t));
+    performance.mark('painel:textos');
+    aposTextos();
+    // Sinal para os testes de navegador (scripts/navegador/comum.mjs), que só saem clicando com os textos no lugar
+    document.documentElement.dataset.textos = 'ok';
+  });
+  TEXTOS.catch((e) => {
+    console.error('Falha ao ler os textos do painel', e);
+    const v = document.getElementById('vista-' + UI.vista) || document.getElementById('vista-hoje');
+    if (v) v.innerHTML = '<div class="abrindo"><b>O painel não abriu.</b><span>Feche e abra de novo. Seu progresso está guardado e não foi alterado.</span></div>';
+  });
+  return TEXTOS;
+}
+// Roda f depois de a tela desenhada aparecer: no quadro seguinte ou, sem quadro (aba oculta), quando o arquivo acabar
+// de carregar. Sem setTimeout: a leitura dos textos não pode depender do relógio da página
+function depoisDaTela(f) {
+  let feito = false;
+  const ir = () => { if (!feito) { feito = true; f(); } };
+  const tarefa = () => { const c = new MessageChannel(); c.port1.onmessage = ir; c.port2.postMessage(0); };
+  try { requestAnimationFrame(tarefa); } catch (e) { /* sem quadro, vale o fim da carga */ }
+  if (document.readyState === 'complete') tarefa(); else window.addEventListener('load', tarefa, { once: true });
+}
+// Toques e teclas entre a primeira tela e a chegada dos textos (um instante) ficam guardados e valem quando eles
+// chegam: quase toda ação abre questão, artigo ou aula. Este ouvinte é o primeiro do documento e, com os textos, sai
+const ESPERA = [];
+function segurar(ev) {
+  if (TEXTOS_OK) return;
+  ev.stopImmediatePropagation();
+  if (ev.type === 'click') ev.preventDefault();
+  if (ESPERA.length < 40) ESPERA.push(ev);
+}
+const SEGURADOS = ['click', 'keydown', 'input', 'change'];
+for (const t of SEGURADOS) window.addEventListener(t, segurar, true);
+function aposTextos() {
+  for (const t of SEGURADOS) window.removeEventListener(t, segurar, true);
+  // Algo leu texto antes da hora (e parou no meio): a tela é refeita agora, com tudo no lugar
+  if (TEXTO_CEDO) { TEXTO_CEDO = ''; try { renderTudo(); } catch (e) { registrarErro('redesenhar com os textos', e); } }
+  for (const ev of ESPERA.splice(0)) {
+    const alvo = ev.target;
+    if (!alvo || !alvo.isConnected) continue;
+    try { if (ev.type === 'click') { if (typeof alvo.click === 'function') alvo.click(); else alvo.dispatchEvent(new MouseEvent('click', ev)); } else alvo.dispatchEvent(new ev.constructor(ev.type, ev)); } catch (e) { /* o toque guardado se perde */ }
+  }
+}
 const Q = D.questoes;
 // Múltipla escolha: q.al traz as alternativas e q.g é a letra; nos itens certo/errado, q.al não existe
 const LETRAS = 'ABCDE';
@@ -232,7 +322,11 @@ const BLOCO_DO_ART = new Map();
 for (const b of BLOCOS) for (const a of b.artigos || []) { const k = chave(b.lei || 'lgpd', a); if (!BLOCO_DO_ART.has(k)) BLOCO_DO_ART.set(k, b); }
 
 // Glossário com expressão regular por termo; os termos jurídicos (j) só aparecem explicados embaixo dos artigos
-const GLOSS = (D.glossario || []).map((g, i) => Object.assign({ i, re: regexTermo(g.p), min: g.p.map((s) => s.toLowerCase()) }, g));
+// A expressão de cada termo só é montada no primeiro uso (são centenas, e a primeira tela não usa nenhuma)
+const GLOSS = (D.glossario || []).map((g, i) => {
+  let re = null;
+  return Object.defineProperty(Object.assign({ i, re: null, min: g.p.map((s) => s.toLowerCase()) }, g), 're', { enumerable: true, get() { return re || (re = regexTermo(g.p)); } });
+});
 // A regex com limites de palavra em Unicode é cara: só roda quando algum padrão aparece no texto em minúsculas
 function temTermo(g, textoMin) { for (const s of g.min) if (textoMin.includes(s)) return true; return false; }
 const JURIDIQUES = GLOSS.filter((g) => g.j);
@@ -531,7 +625,12 @@ function embaralhar(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math
 function semAcento(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
 function pl(n, s, p) { return (typeof n === 'number' && Math.abs(n) >= 1000 ? fmtNum(n) : n) + ' ' + (n === 1 ? s : p); }
 function pct(a, b) { return b ? Math.round((a / b) * 100) : 0; }
-function fmtNum(n) { return Number(n).toLocaleString('pt-BR'); }
+// Inteiro comum: o ponto de milhar entra sem o formatador do navegador, que custa caro na primeira chamada (abertura)
+function fmtNum(n) {
+  n = Number(n);
+  if (!Number.isSafeInteger(n) || Object.is(n, -0)) return n.toLocaleString('pt-BR');
+  return (n < 0 ? '-' : '') + String(Math.abs(n)).replace(/\B(?=(\d{3})+$)/g, '.');
+}
 function fmtTempo(seg) { seg = Math.max(0, Math.round(seg)); return String(Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0'); }
 function lerLS(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
 function gravarLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }

@@ -711,10 +711,19 @@ function iniciar(dadosQuentes) {
   if (!VISTAS.includes(UI.vista)) UI.vista = 'hoje';
   // A cópia deste navegador entra antes da primeira tela: nada é desenhado (nem gravado) com o progresso zerado
   if (!Store.localLido) Store.carregarLocal();
-  // Fora da conta, Store.iniciar() termina na mesma tarefa e desenha: o desenho daqui seria feito duas vezes
-  if (window.claude && typeof window.claude.use === 'function') renderTudo();
-  if (sessao) abrirSessao();
-  Store.iniciar();
+  // Abertura rápida: a primeira tela sai só com o núcleo dos dados, e os textos entram logo depois (01-dados.js).
+  // A lei seca e uma sessão trazida de volta mostram texto: essas esperam por eles, como antes
+  if (!TEXTOS_OK && (sessao || UI.vista === 'lei')) { carregarTextos().then(() => iniciar(dadosQuentes)); return; }
+  // Se algo da primeira tela ler texto antes da hora, o desenho para aí e é refeito quando os textos chegam (aposTextos)
+  const cedo = (e) => { if (TEXTOS_OK || !TEXTO_CEDO) throw e; };
+  try {
+    // Fora da conta, Store.iniciar() termina na mesma tarefa e desenha: o desenho daqui seria feito duas vezes
+    if (window.claude && typeof window.claude.use === 'function') renderTudo();
+    if (sessao) abrirSessao();
+  } catch (e) { cedo(e); }
+  Store.iniciar().catch(cedo);
+  performance.mark('painel:primeira-tela');
+  if (!TEXTOS_OK) depoisDaTela(carregarTextos);
 }
 const hot = window.claude && window.claude.hot;
 if (hot && typeof hot.snapshot === 'function') {

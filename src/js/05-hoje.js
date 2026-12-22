@@ -18,12 +18,14 @@ function blocosDaSemana(dia) {
 }
 // Vivo: algum dispositivo não vetado nem revogado. Caput vetado com parágrafo em vigor (Lei 9.507, art. 1º; LAI, art. 35) continua
 // vivo; caput revogado leva o artigo inteiro, porque revogar "o art. X" alcança os parágrafos, mesmo sem nota neles.
-const VIVO = new Map();
+// A conta vem pronta do build (scripts/build.mjs, dividir, com a linhaRevogada daqui), porque a leitura do dia é
+// montada antes de o texto dos artigos chegar
+const VIVO = new Map(), MORTOS = new Set(D.mortos || []);
 function artigoVivo(k) {
   if (!ARTI.has(k)) return false;
   if (!VIVO.has(k)) {
-    const linhas = ARTI.get(k).texto.split('\n');
-    VIVO.set(k, !linhaRevogada(linhas[0]) && linhas.some((l) => l.trim() && !linhaRevogada(l) && !/\(VETADO\)/.test(l)));
+    const a = ARTI.get(k);
+    VIVO.set(k, !MORTOS.has(a.lei + ':' + a.id));
   }
   return VIVO.get(k);
 }
