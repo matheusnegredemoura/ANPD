@@ -1642,3 +1642,20 @@ body,body *{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!import
 html:has(.folha:not([hidden])){overflow:hidden;scrollbar-gutter:stable}
 .folha-painel{overscroll-behavior:contain}
 .licao .ideia .rotulo{color:var(--ink-2)}
+
+/* ===== Respiro na explicação do item (12/2026) =====
+   O comentário chega formatado por formatarComentario (src/js/03b-formato.js): parágrafos curtos, negrito do veredito
+   e das referências, citação literal em bloco. Texto corrido segue justificado; rótulos, fonte e links, não (linha
+   curta justificada abre buracos entre as palavras). */
+.explica{gap:14px}
+.coment{display:flex;flex-direction:column;gap:.8em;font-size:1rem;line-height:1.62;min-width:0;overflow-wrap:break-word}
+.coment p,.coment blockquote{margin:0}
+.coment strong{font-weight:700;color:var(--ink)}
+.coment blockquote{padding:2px 0 2px 14px;border-left:3px solid var(--accent);font-style:italic;color:var(--ink)}
+.coment em.cit{font-style:italic}
+.coment blockquote .termo,.coment em .termo{font-style:inherit}
+.erro-coment{display:flex;flex-direction:column;gap:6px}
+.erro-coment .coment{font-size:inherit;line-height:1.55;gap:.6em}
+.explica :is(.gab,.linkish,.aviso-conferir),.citacao .fonte,.pesquisar-box .rotulo{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+.explica .gab{line-height:1.5}
+.explica .citacao{margin-top:2px}

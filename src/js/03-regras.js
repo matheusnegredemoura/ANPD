@@ -743,8 +743,8 @@ function termosDe(texto, limite, maxFreq) {
 // Cebraspe costuma mexer. Antes da resposta, nada é grifado, para o grifo não virar pista. Só toca o texto fora das tags.
 const RE_POLARIDADE = /\b(exclusivamente|somente|apenas|unicamente|sempre|nunca|jamais|qualquer|tod[oa]s?|nenhum[a]?|salvo|exceto|desde que|ainda que|mesmo que|independentemente|vedad[oa]s?|obrigatoriamente|necessariamente|em hipótese alguma|privativ[oa]s?|exclusiv[oa]s?|automaticamente|integralmente)\b/gi;
 function marcarPolaridade(html) { return html.split(/(<[^>]+>)/).map((x) => (x.startsWith('<') ? x : x.replace(RE_POLARIDADE, '<span class="g-alerta">$&</span>'))).join(''); }
-function marcarTermos(texto, max) {
-  // Envolve a primeira ocorrência de até `max` termos do glossário num botão; o resto é escapado.
+// A primeira ocorrência de até `max` termos do glossário no texto, sem sobreposição, na ordem em que aparecem
+function termosUsados(texto, max) {
   const achados = termosDe(texto, null, 0.2);
   const usados = [];
   for (const a of achados) {
@@ -752,13 +752,23 @@ function marcarTermos(texto, max) {
     if (usados.some((u) => a.i < u.i + u.len && u.i < a.i + a.len)) continue;
     usados.push(a);
   }
-  usados.sort((a, b) => a.i - b.i);
+  return usados.sort((a, b) => a.i - b.i);
+}
+function botaoTermo(u) { return '<button class="termo" data-acao="termo" data-t="' + u.g.i + '">'; }
+function marcarTermos(texto, max) {
+  // Envolve a primeira ocorrência de até `max` termos do glossário num botão; o resto é escapado.
   let html = '', pos = 0;
-  for (const u of usados) {
-    html += esc(texto.slice(pos, u.i)) + '<button class="termo" data-acao="termo" data-t="' + u.g.i + '">' + esc(texto.slice(u.i, u.i + u.len)) + '</button>';
+  for (const u of termosUsados(texto, max)) {
+    html += esc(texto.slice(pos, u.i)) + botaoTermo(u) + esc(texto.slice(u.i, u.i + u.len)) + '</button>';
     pos = u.i + u.len;
   }
   return html + esc(texto.slice(pos));
+}
+// O comentário do item, pronto para a tela: os mesmos termos do glossário de marcarTermos, mais a formatação de
+// leitura de 03b-formato.js (parágrafos, negrito do veredito e das referências, citação em bloco)
+function comentarioHtml(texto) {
+  texto = String(texto == null ? '' : texto);
+  return formatarComentario(texto, termosUsados(texto, 3).map((u) => ({ i: u.i, len: u.len, abre: botaoTermo(u), fecha: '</button>' })));
 }
 function chavePesq(t) { return semAcento(t).replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 120); }
 function addPesquisa(t, origem, silencioso) {

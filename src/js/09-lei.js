@@ -497,7 +497,7 @@ function gavetaErrosArt(qs) {
     errados.slice(0, 8).map((q) => {
       const r = rec(q.id);
       return '<div class="erro-art' + (r[0] > 0 ? ' virou' : '') + '"><p class="pequeno mudo">' + esc(q.id) + ' · ' + pl(r[3], 'erro', 'erros') + (r[0] > 0 ? ' · já recuperado' : '') + '</p><p>' + esc(q.e) + '</p>' +
-        '<p class="pequeno"><b>Gabarito: ' + esc(nomeGab(q)) + '.</b> ' + marcarTermos(q.c, 3) + '</p>' + '</div>';
+        '<div class="pequeno erro-coment"><b>Gabarito: ' + esc(nomeGab(q)) + '.</b>' + comentarioHtml(q.c) + '</div>' + '</div>';
     }).join('') + (errados.length > 8 ? '<p class="pequeno mudo">Mais ' + (errados.length - 8) + ' em Questões › Só as que já errei.</p>' : '') + '</details>';
 }
 // Ouvir o artigo: a voz do aparelho lê o texto vigente, sem as notas de redação; cada trecho lido conta como uso, para
