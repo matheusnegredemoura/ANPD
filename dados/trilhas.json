@@ -9941,6 +9941,10 @@
             "missão",
             "visão de futuro",
             "indicador"
+          ],
+          "excluir": [
+            "\\bESG\\b",
+            "Agenda 2030"
           ]
         },
         {
@@ -10222,6 +10226,2386 @@
           ],
           "blocos": [
             "orcamento"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gestao",
+      "nome": "Gestão pública do zero",
+      "resumo": "A disciplina de Gestão Pública da prova específica, para quem nunca estudou: medir o desempenho, gerir projetos, processos, compras e contratos, prestar contas, inovar e usar o digital e a inteligência artificial no serviço público.",
+      "subtemas": [
+        {
+          "id": "ge-desempenho",
+          "nome": "Medição de desempenho: indicadores, BSC, OKRs e os E do resultado",
+          "resumo": "Como o governo mede o que faz: cadeia de valor, tipos e atributos de indicador, eficiência × eficácia × efetividade, BSC público, OKRs e BI.",
+          "simples": "Medir desempenho é conferir, com números, se o órgão está entregando o que prometeu. Para isso se olha a cadeia de valor: o que entra (insumo), o que se faz (processo), o que se entrega (produto), o que muda para o público (resultado) e o efeito de longo prazo na sociedade (impacto). Eficiência é fazer mais com menos; eficácia é cumprir a meta; efetividade é mudar a realidade. O BSC e os OKRs organizam objetivos e metas, e o BI transforma dados em painéis para decidir com base em evidências.",
+          "artigos": [
+            "cf88:70",
+            "cf88:74",
+            "dec9203:4",
+            "dec9203:6"
+          ],
+          "licao": {
+            "ideia": "O plano estratégico diz aonde chegar; a medição diz se está chegando. Mede-se ao longo da **cadeia de valor** (insumo, processo, produto, resultado, impacto), e cada elo responde a uma pergunta diferente: gastou bem (**economicidade**), produziu bem (**eficiência**), cumpriu a meta (**eficácia**), mudou a realidade (**efetividade**).",
+            "mapa": {
+              "centro": "Medir o desempenho",
+              "ramos": [
+                {
+                  "t": "Cadeia de valor",
+                  "f": [
+                    "insumo",
+                    "processo",
+                    "produto",
+                    "resultado",
+                    "impacto"
+                  ]
+                },
+                {
+                  "t": "Os E",
+                  "f": [
+                    "economicidade: custo do insumo",
+                    "eficiência: insumo × produto",
+                    "eficácia: meta cumprida",
+                    "efetividade: realidade mudou"
+                  ]
+                },
+                {
+                  "t": "Bom indicador",
+                  "f": [
+                    "válido e confiável",
+                    "simples e sensível"
+                  ]
+                },
+                {
+                  "t": "BSC público",
+                  "f": [
+                    "4 perspectivas",
+                    "causa e efeito",
+                    "sociedade no topo"
+                  ]
+                },
+                {
+                  "t": "OKRs",
+                  "f": [
+                    "objetivo qualitativo",
+                    "resultados-chave mensuráveis",
+                    "ciclos curtos"
+                  ]
+                },
+                {
+                  "t": "BI e dados",
+                  "f": [
+                    "dados viram painéis"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "Por que medir",
+                "texto": "Sem medida, o gestor não sabe se a estratégia funciona, e o cidadão não tem como cobrar. Por isso a política de governança federal manda **monitorar o desempenho e avaliar** a concepção, a implementação e os resultados das políticas (Decreto 9.203/2017, art. 4º, III). A governança de cada órgão deve ter, no mínimo, três coisas (art. 6º, parágrafo único):",
+                "lista": [
+                  "**formas de acompanhamento de resultados**",
+                  "**soluções para melhoria do desempenho** das organizações",
+                  "**instrumentos de promoção do processo decisório fundamentado em evidências**"
+                ],
+                "depois": "Na Constituição, o controle interno avalia os resultados quanto à **eficácia e eficiência** (art. 74, II), e a fiscalização do art. 70, externa e interna, alcança a **economicidade**."
+              },
+              {
+                "t": "Indicador, índice e meta",
+                "depois": "**KPI** (indicador-chave de desempenho) é o indicador ligado diretamente a um objetivo estratégico. Indicador não é meta: um mede, a outra diz quanto e até quando.",
+                "lista": [
+                  "**Indicador**: a medida, com fórmula de cálculo (prazo médio de análise de denúncias)",
+                  "**Índice**: o valor que o indicador assume num momento (42 dias em dezembro)",
+                  "**Meta**: o valor que se quer alcançar, com prazo (30 dias até o fim do ano)"
+                ]
+              },
+              {
+                "t": "Tipos de indicador na cadeia de valor",
+                "tabela": {
+                  "cab": [
+                    "Elo",
+                    "Pergunta",
+                    "Exemplo (fiscalização)"
+                  ],
+                  "linhas": [
+                    [
+                      "**Insumo**",
+                      "o que foi usado?",
+                      "número de fiscais; orçamento gasto"
+                    ],
+                    [
+                      "**Processo**",
+                      "como o trabalho andou?",
+                      "tempo médio de cada etapa da fiscalização"
+                    ],
+                    [
+                      "**Produto**",
+                      "o que foi entregue?",
+                      "fiscalizações concluídas"
+                    ],
+                    [
+                      "**Resultado**",
+                      "o que mudou para o público-alvo?",
+                      "empresas fiscalizadas que corrigiram as falhas"
+                    ],
+                    [
+                      "**Impacto**",
+                      "o que mudou na sociedade, no longo prazo?",
+                      "queda dos vazamentos de dados no país"
+                    ]
+                  ]
+                },
+                "atencao": "**Produto** é o que o órgão entrega e controla; **resultado** e **impacto** acontecem fora dele, por causa da entrega. Cursos dados são produto; servidores que passaram a agir diferente são resultado."
+              },
+              {
+                "t": "Economicidade × eficiência × eficácia × efetividade",
+                "tabela": {
+                  "cab": [
+                    "Conceito",
+                    "O que compara",
+                    "Pergunta"
+                  ],
+                  "linhas": [
+                    [
+                      "**Economicidade**",
+                      "o custo dos insumos, sem perder qualidade",
+                      "comprou pelo menor custo?"
+                    ],
+                    [
+                      "**Eficiência**",
+                      "insumos e produtos",
+                      "produziu mais com menos?"
+                    ],
+                    [
+                      "**Eficácia**",
+                      "produtos e metas",
+                      "entregou o que estava programado?"
+                    ],
+                    [
+                      "**Efetividade**",
+                      "resultados e impactos diante dos objetivos",
+                      "o problema diminuiu?"
+                    ]
+                  ]
+                },
+                "ex": "Um órgão contratou um curso de segurança por preço abaixo do orçado (economicidade), capacitou cada servidor a custo menor que o previsto (eficiência) e treinou os 500 servidores planejados (eficácia). Se os incidentes de segurança não caíram, **faltou efetividade**.",
+                "mnemo": "Eficiência olha o **meio**; eficácia olha a **meta**; efetividade olha a **mudança**. O guia de medição do governo federal fala em **6 E**: de resultado (eficiência, eficácia, efetividade) e de esforço (economicidade, execução, excelência).",
+                "porque": "Os conceitos são independentes: dá para cumprir a meta gastando demais (eficaz e ineficiente) ou cumprir tudo sem mudar nada (eficaz e inefetivo)."
+              },
+              {
+                "t": "Atributos de um bom indicador",
+                "lista": [
+                  "**Validade** (ou representatividade): mede de fato o que se quer medir",
+                  "**Confiabilidade**: a fonte é segura, e medições repetidas dão o mesmo valor",
+                  "**Simplicidade**: é fácil de calcular e de entender",
+                  "**Sensibilidade**: capta as mudanças quando elas ocorrem",
+                  "**Disponibilidade** e **tempestividade**: o dado existe e chega a tempo de decidir",
+                  "**Economicidade**: o custo de obter o dado é menor que o benefício da informação",
+                  "**Estabilidade** e **comparabilidade**: permite formar série histórica e comparar"
+                ],
+                "depois": "Para a **meta**, usa-se o acrônimo **SMART**: específica, mensurável, atingível, relevante e com prazo.",
+                "atencao": "Quando o indicador vira o único alvo, trabalha-se para o número, não para o resultado. Daí medir mais de um elo da cadeia."
+              },
+              {
+                "t": "BSC público × OKRs",
+                "texto": "O **Balanced Scorecard** (Kaplan e Norton) traduz a estratégia em objetivos, indicadores, metas e iniciativas, em **quatro perspectivas** ligadas por causa e efeito:",
+                "lista": [
+                  "**Financeira**: o resultado econômico; no setor público, orçamento e recursos",
+                  "**Clientes**: o que se entrega a quem usa o serviço",
+                  "**Processos internos**: em que o órgão precisa ser excelente para entregar",
+                  "**Aprendizado e crescimento**: pessoas, sistemas e cultura, a base das demais"
+                ],
+                "tabela": {
+                  "cab": [
+                    "",
+                    "BSC",
+                    "OKRs"
+                  ],
+                  "linhas": [
+                    [
+                      "Estrutura",
+                      "quatro perspectivas e mapa estratégico",
+                      "**objetivo** qualitativo e inspirador + poucos **resultados-chave** mensuráveis"
+                    ],
+                    [
+                      "Ritmo",
+                      "ciclo longo, o do plano estratégico",
+                      "ciclos curtos, em geral **trimestrais**"
+                    ],
+                    [
+                      "Construção",
+                      "desdobrado de cima para baixo",
+                      "combina a direção com propostas das equipes; metas ambiciosas e visíveis a todos"
+                    ]
+                  ]
+                },
+                "depois": "O BSC **não substitui** os indicadores financeiros: equilibra-os com os não financeiros. Combina indicadores de **resultado**, que mostram o que já ocorreu, com indicadores de **tendência**, que antecipam o desempenho. No setor público, a **sociedade** vai para o topo do mapa, e o orçamento é meio, não fim.",
+                "atencao": "Resultado-chave mede **resultado**, não tarefa: \"publicar o guia\" é tarefa; \"reduzir de 40 para 25 dias o prazo de resposta\" é resultado-chave. BSC e OKRs **não se excluem**: o OKR pode dar ritmo trimestral aos objetivos do mapa."
+              },
+              {
+                "t": "BI e gestão orientada por dados",
+                "texto": "**Business Intelligence** é o conjunto de processos e ferramentas que transforma dados dispersos em informação para a decisão. **Gestão orientada por dados** (data-driven) é decidir com base nessa evidência, não em intuição ou costume.",
+                "passos": [
+                  "**Coletar** os dados dos sistemas de origem.",
+                  "**Extrair, transformar e carregar** (ETL): limpar e padronizar os dados.",
+                  "**Armazenar** num repositório integrado, o **data warehouse**.",
+                  "**Analisar**: o que aconteceu (descritiva), por quê (diagnóstica), o que deve acontecer (preditiva) e o que fazer (prescritiva).",
+                  "**Apresentar** em painéis (dashboards) e relatórios."
+                ],
+                "atencao": "Dado ruim gera decisão ruim: sem qualidade na origem, o painel só dá aparência de precisão. Decidir por dados não dispensa o julgamento do gestor."
+              },
+              {
+                "t": "Monitoramento × avaliação",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Monitoramento",
+                    "Avaliação"
+                  ],
+                  "linhas": [
+                    [
+                      "Quando",
+                      "contínuo, durante a execução",
+                      "em momentos definidos: antes (ex ante), durante ou depois (ex post)"
+                    ],
+                    [
+                      "Pergunta",
+                      "está saindo como planejado?",
+                      "valeu a pena? por que deu ou não deu certo?"
+                    ],
+                    [
+                      "Serve para",
+                      "corrigir o rumo a tempo",
+                      "julgar o mérito e decidir se mantém, muda ou encerra"
+                    ]
+                  ]
+                },
+                "porque": "O monitoramento acompanha os indicadores e acende o alerta; a avaliação investiga a causa e mede o efeito. Um alimenta a outra."
+              }
+            ]
+          },
+          "chave": [
+            "Cadeia de valor: insumo, processo, produto, resultado, impacto.",
+            "Economicidade: custo dos insumos; eficiência: insumo × produto; eficácia: meta; efetividade: mudança na realidade.",
+            "BSC: quatro perspectivas com causa e efeito; no setor público, sociedade no topo.",
+            "OKR: objetivo qualitativo + resultados-chave mensuráveis, em ciclos curtos."
+          ],
+          "armadilhas": [
+            "A banca diz que eficácia é a relação entre recursos e produtos; o certo é que isso é eficiência, e eficácia é o alcance das metas.",
+            "A banca diz que cumprir todas as metas prova efetividade; o certo é que efetividade exige mudança na realidade do público-alvo.",
+            "A banca chama de indicador de resultado o número de fiscalizações feitas; o certo é que isso é produto.",
+            "A banca diz que o resultado-chave do OKR é qualitativo e o objetivo é numérico; o certo é o inverso.",
+            "A banca diz que o BSC foi criado para substituir os indicadores financeiros; o certo é que ele os mantém e os equilibra com indicadores não financeiros."
+          ]
+        },
+        {
+          "id": "ge-projetos",
+          "nome": "Gestão de projetos: do termo de abertura ao Scrum",
+          "resumo": "Projeto × processo × programa × portfólio, análise de viabilidade (VPL, TIR), ciclo de vida, PMBOK, EAP, caminho crítico e abordagens preditiva, ágil e híbrida.",
+          "simples": "Projeto é um trabalho com começo e fim que entrega algo novo, como implantar um sistema; processo é a rotina que se repete, como responder pedidos todo dia. Antes de começar, analisa-se se o projeto vale a pena (viabilidade, custo e benefício) e alguém o autoriza por escrito, no termo de abertura. Depois o trabalho é dividido em entregas (EAP), posto num cronograma e acompanhado até o encerramento. No modo preditivo planeja-se tudo antes; no ágil, como o Scrum, entrega-se em ciclos curtos e ajusta-se no caminho.",
+          "artigos": [],
+          "licao": {
+            "ideia": "**Projeto** é um esforço **temporário** para criar um produto, serviço ou resultado **único**. Gerenciá-lo é decidir se vale a pena (análise e avaliação), autorizá-lo (termo de abertura), planejar o trabalho (escopo, cronograma, custos), executar, controlar e encerrar, no modo preditivo, ágil ou híbrido.",
+            "mapa": {
+              "centro": "Gestão de projetos",
+              "ramos": [
+                {
+                  "t": "Conceitos",
+                  "f": [
+                    "projeto: temporário e único",
+                    "processo: contínuo e repetitivo",
+                    "programa e portfólio"
+                  ]
+                },
+                {
+                  "t": "Análise e avaliação",
+                  "f": [
+                    "viabilidade",
+                    "business case",
+                    "VPL, TIR, payback",
+                    "termo de abertura"
+                  ]
+                },
+                {
+                  "t": "Ciclo de vida",
+                  "f": [
+                    "fases",
+                    "custo de mudar cresce"
+                  ]
+                },
+                {
+                  "t": "PMBOK",
+                  "f": [
+                    "5 grupos de processos",
+                    "10 áreas de conhecimento",
+                    "7ª edição: princípios e domínios"
+                  ]
+                },
+                {
+                  "t": "Planejamento",
+                  "f": [
+                    "EAP: entregas",
+                    "cronograma",
+                    "caminho crítico"
+                  ]
+                },
+                {
+                  "t": "Abordagens",
+                  "f": [
+                    "preditiva",
+                    "ágil (Scrum)",
+                    "híbrida"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "Processo × projeto × programa × portfólio",
+                "tabela": {
+                  "cab": [
+                    "Conceito",
+                    "O que é",
+                    "Exemplo"
+                  ],
+                  "linhas": [
+                    [
+                      "**Processo** (operação)",
+                      "trabalho **contínuo e repetitivo**: o mesmo produto, sempre",
+                      "atender os pedidos que chegam pelo sistema de protocolo"
+                    ],
+                    [
+                      "**Projeto**",
+                      "esforço **temporário**, com início e fim definidos, para gerar uma entrega **única**",
+                      "implantar o sistema de protocolo eletrônico"
+                    ],
+                    [
+                      "**Programa**",
+                      "projetos **relacionados entre si**, gerenciados de forma coordenada para obter benefícios que, separados, não dariam",
+                      "os projetos que, juntos, levam o atendimento do órgão para o meio digital"
+                    ],
+                    [
+                      "**Portfólio**",
+                      "projetos, programas e operações, **relacionados ou não**, reunidos para alcançar os objetivos estratégicos e priorizar recursos",
+                      "tudo o que o órgão decidiu executar no ano"
+                    ]
+                  ]
+                },
+                "mnemo": "No programa os projetos **dependem uns dos outros**; no portfólio basta servirem à mesma estratégia.",
+                "atencao": "**Temporário não quer dizer curto**: um projeto pode durar anos. Temporário é o esforço, não o produto, que em geral fica depois que o projeto acaba."
+              },
+              {
+                "t": "Elaboração e análise: da ideia à autorização",
+                "passos": [
+                  "**Identificar** o problema ou a oportunidade.",
+                  "**Estudar a viabilidade**: técnica, econômico-financeira, legal e operacional.",
+                  "Montar o **business case** (caso de negócio): a justificativa, com custos, benefícios e alternativas.",
+                  "Emitir o **termo de abertura**, que **autoriza formalmente** o projeto e dá ao gerente autoridade para usar os recursos."
+                ],
+                "atencao": "Quem emite o termo de abertura é o **patrocinador** (ou quem inicia o projeto), não o gerente. E o termo traz informações de **alto nível**: o escopo detalhado e a EAP vêm depois, no planejamento."
+              },
+              {
+                "t": "Avaliação econômica: VPL, TIR, payback e custo-benefício",
+                "tabela": {
+                  "cab": [
+                    "Técnica",
+                    "O que calcula",
+                    "Regra de decisão"
+                  ],
+                  "linhas": [
+                    [
+                      "**VPL** (valor presente líquido)",
+                      "os fluxos de caixa futuros trazidos a valor de hoje, menos o investimento",
+                      "aceitar se **VPL > 0**"
+                    ],
+                    [
+                      "**TIR** (taxa interna de retorno)",
+                      "a taxa de desconto que **zera o VPL**",
+                      "aceitar se a TIR for **maior** que a taxa mínima de atratividade"
+                    ],
+                    [
+                      "**Payback**",
+                      "o tempo para recuperar o investimento",
+                      "quanto menor, melhor; o simples ignora o valor do dinheiro no tempo"
+                    ],
+                    [
+                      "**Custo-benefício**",
+                      "benefícios e custos, ambos em dinheiro",
+                      "aceitar se os benefícios superam os custos"
+                    ]
+                  ]
+                },
+                "ex": "Investir 100 hoje para receber 60 daqui a um ano e 60 daqui a dois, com taxa de 10% ao ano: os recebimentos valem hoje cerca de 104. O VPL é de cerca de 4, positivo: o projeto compensa.",
+                "depois": "Quando o benefício é difícil de pôr em dinheiro, usa-se a **custo-efetividade**: custo por unidade de resultado. A avaliação pode ser **ex ante** (antes, para decidir), durante a execução ou **ex post** (depois, para medir o que se obteve)."
+              },
+              {
+                "t": "Ciclo de vida e grupos de processos",
+                "texto": "O **ciclo de vida** é a série de fases por que o projeto passa. No modelo genérico do Guia PMBOK são quatro: início, organização e preparação, execução do trabalho e encerramento. Já os **grupos de processos** do gerenciamento são cinco:",
+                "tabela": {
+                  "cab": [
+                    "Grupo de processos",
+                    "O que faz"
+                  ],
+                  "linhas": [
+                    [
+                      "**Iniciação**",
+                      "autoriza o projeto ou a fase: termo de abertura e partes interessadas"
+                    ],
+                    [
+                      "**Planejamento**",
+                      "define o escopo e traça o caminho"
+                    ],
+                    [
+                      "**Execução**",
+                      "realiza o trabalho do plano"
+                    ],
+                    [
+                      "**Monitoramento e controle**",
+                      "acompanha o desempenho e controla as mudanças"
+                    ],
+                    [
+                      "**Encerramento**",
+                      "conclui formalmente o projeto ou a fase"
+                    ]
+                  ]
+                },
+                "atencao": "**Grupo de processos não é fase.** Os cinco grupos se repetem dentro de cada fase, e o monitoramento e controle corre do começo ao fim.",
+                "porque": "No início, o custo e a equipe são pequenos, e a incerteza e a influência das partes interessadas são máximas. Depois, mudar fica cada vez mais caro: por isso vale planejar cedo."
+              },
+              {
+                "t": "Áreas de conhecimento e a 7ª edição do PMBOK",
+                "texto": "A 6ª edição do Guia PMBOK organiza o gerenciamento em **dez áreas de conhecimento**, cruzadas com os cinco grupos de processos: integração (a que coordena as demais), escopo, cronograma, custos, qualidade, recursos, comunicações, riscos, aquisições e partes interessadas.",
+                "depois": "A **7ª edição** trocou os processos por **12 princípios** e **8 domínios de desempenho**: partes interessadas, equipe, abordagem de desenvolvimento e ciclo de vida, planejamento, trabalho do projeto, entrega, medição e incerteza. O foco passou do como fazer para o **valor entregue**."
+              },
+              {
+                "t": "EAP, cronograma e caminho crítico",
+                "texto": "A **EAP** (estrutura analítica do projeto) decompõe o escopo em **entregas** cada vez menores, até o **pacote de trabalho**, o nível mais baixo. Ela contém todo o trabalho do projeto e só ele (regra dos 100%). O **caminho crítico** é a sequência **mais longa** de atividades da rede, que define a **menor duração possível** do projeto.",
+                "ex": "A atividade A (3 dias) vem antes de B (4 dias) e de C (2 dias), e as duas vêm antes de D (2 dias). O caminho A-B-D soma 9 dias; A-C-D, 7. O crítico é **A-B-D**: o projeto dura 9 dias, e C tem **folga de 2 dias**.",
+                "atencao": "A EAP mostra **o que** será entregue, não a ordem nem as datas, que são do cronograma. Atividade crítica tem **folga zero**: qualquer atraso nela atrasa o projeto. Pode haver mais de um caminho crítico.",
+                "depois": "Para encurtar o prazo há a **compressão** (mais recursos nas atividades críticas, com mais custo) e o **paralelismo** (fazer em paralelo o que seria em sequência, com mais risco)."
+              },
+              {
+                "t": "Preditiva × ágil × híbrida",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Preditiva (cascata)",
+                    "Ágil"
+                  ],
+                  "linhas": [
+                    [
+                      "Escopo",
+                      "definido no início; mudança passa por controle formal",
+                      "evolui; a mudança é esperada e bem-vinda"
+                    ],
+                    [
+                      "Entrega",
+                      "uma, ao final",
+                      "incrementos frequentes, em ciclos curtos"
+                    ],
+                    [
+                      "Serve quando",
+                      "os requisitos são estáveis e conhecidos",
+                      "há incerteza e os requisitos mudam"
+                    ]
+                  ]
+                },
+                "depois": "A abordagem **híbrida** combina as duas no mesmo projeto: por exemplo, planejamento preditivo para os marcos e iterações ágeis para o desenvolvimento.",
+                "porque": "Quando não se sabe ao certo o que o usuário precisa, entregar aos poucos permite corrigir o rumo antes de gastar tudo."
+              },
+              {
+                "t": "Scrum: pilares, papéis, eventos e artefatos",
+                "texto": "O **Scrum** é o arcabouço ágil mais cobrado. O trabalho corre em ciclos de duração fixa, as **Sprints**, e cada uma termina com um incremento utilizável do produto.",
+                "tabela": {
+                  "cab": [
+                    "Elemento",
+                    "Quais são"
+                  ],
+                  "linhas": [
+                    [
+                      "**Pilares**",
+                      "transparência, inspeção e adaptação"
+                    ],
+                    [
+                      "**Papéis**",
+                      "**Product Owner** (ordena o backlog do produto e responde pelo valor), **Scrum Master** (cuida do método e remove impedimentos) e Desenvolvedores"
+                    ],
+                    [
+                      "**Eventos**",
+                      "Sprint (**um mês ou menos**), planejamento da Sprint, reunião diária (**15 minutos**), revisão e retrospectiva"
+                    ],
+                    [
+                      "**Artefatos**",
+                      "backlog do produto, backlog da Sprint e incremento"
+                    ]
+                  ]
+                },
+                "atencao": "O Scrum Master **não é chefe** da equipe, que se autogerencia. A Sprint **não é esticada** para terminar o que faltou: o item volta ao backlog do produto. A revisão inspeciona o **produto**; a retrospectiva, a **forma de trabalhar**."
+              }
+            ]
+          },
+          "chave": [
+            "Projeto: temporário e único; processo: contínuo e repetitivo.",
+            "Termo de abertura autoriza o projeto e dá autoridade ao gerente; é emitido pelo patrocinador.",
+            "EAP decompõe entregas até o pacote de trabalho; não traz sequência nem datas.",
+            "Caminho crítico: o mais longo; menor duração do projeto; folga zero.",
+            "TIR é a taxa que zera o VPL; aceita-se o projeto com VPL positivo."
+          ],
+          "armadilhas": [
+            "A banca diz que a gestão de projetos envolve atividades continuadas, como o atendimento ao público; o certo é que isso é processo, e o projeto é temporário e único.",
+            "A banca diz que os projetos de um portfólio precisam ser relacionados entre si; o certo é que isso vale para o programa.",
+            "A banca diz que o termo de abertura detalha o escopo completo ou que é emitido pelo gerente; o certo é que ele autoriza o projeto, em alto nível, e vem do patrocinador.",
+            "A banca diz que os grupos de processos são as fases do projeto; o certo é que eles se repetem em cada fase.",
+            "A banca diz que o caminho crítico é o mais curto ou o de maior folga; o certo é o mais longo, com folga zero.",
+            "A banca diz que a EAP mostra a sequência das atividades; o certo é que ela decompõe entregas, e a sequência está no cronograma."
+          ]
+        },
+        {
+          "id": "ge-processos",
+          "nome": "Qualidade e gestão por processos: PDCA, BPM, BPMN, Lean e automação",
+          "resumo": "Qualidade e excelência, valor público, ciclo PDCA, BPM e seu ciclo, notação BPMN, Lean, process mining, RPA e as ferramentas do governo digital.",
+          "simples": "Qualidade, na gestão, é atender bem a quem usa o serviço, sem desperdício e melhorando sempre. O ciclo PDCA (planejar, fazer, verificar, agir) é o motor dessa melhoria. Gestão por processos é olhar o trabalho como um caminho que atravessa vários setores até chegar ao cidadão, e não como caixinhas isoladas do organograma. Esse caminho é desenhado com a notação BPMN, enxugado com o Lean (cortar o que não gera valor), examinado com process mining (ler os registros dos sistemas) e, nas tarefas repetitivas, executado por robôs de software (RPA).",
+          "artigos": [
+            "dec9203:2",
+            "lei14129:3",
+            "lei14129:5"
+          ],
+          "licao": {
+            "ideia": "Qualidade é **gerar valor para quem recebe o serviço** e melhorar sem parar (PDCA). O valor chega ao cidadão por **processos** que cortam a organização de ponta a ponta: a gestão por processos (**BPM**) os desenha (BPMN), enxuga (Lean), mede (process mining) e automatiza (RPA).",
+            "mapa": {
+              "centro": "Qualidade e processos",
+              "ramos": [
+                {
+                  "t": "Qualidade",
+                  "f": [
+                    "foco no cidadão",
+                    "melhoria contínua",
+                    "PDCA"
+                  ]
+                },
+                {
+                  "t": "Valor público",
+                  "f": [
+                    "resposta efetiva e útil",
+                    "excelência na gestão"
+                  ]
+                },
+                {
+                  "t": "BPM",
+                  "f": [
+                    "disciplina gerencial",
+                    "ponta a ponta",
+                    "ciclo de seis fases"
+                  ]
+                },
+                {
+                  "t": "BPMN",
+                  "f": [
+                    "eventos, atividades, gateways",
+                    "piscinas e raias"
+                  ]
+                },
+                {
+                  "t": "Lean",
+                  "f": [
+                    "valor para o cliente",
+                    "eliminar desperdício",
+                    "fluxo puxado"
+                  ]
+                },
+                {
+                  "t": "Tecnologia",
+                  "f": [
+                    "process mining: logs",
+                    "RPA: robôs de software",
+                    "processo eletrônico"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "Qualidade: da inspeção à gestão",
+                "texto": "A qualidade saiu do fim da linha de produção e subiu para a estratégia: da **inspeção** do produto pronto ao **controle estatístico**, à **garantia da qualidade** e, por fim, à **gestão da qualidade total**, que envolve toda a organização e põe o cliente no centro.",
+                "tabela": {
+                  "cab": [
+                    "Autor",
+                    "Ideia que a banca cobra"
+                  ],
+                  "linhas": [
+                    [
+                      "**Deming**",
+                      "os 14 pontos e a difusão do ciclo **PDCA**"
+                    ],
+                    [
+                      "**Juran**",
+                      "qualidade é **adequação ao uso**; a trilogia planejamento, controle e melhoria"
+                    ],
+                    [
+                      "**Crosby**",
+                      "qualidade é **conformidade com os requisitos**; zero defeito"
+                    ],
+                    [
+                      "**Ishikawa**",
+                      "diagrama de **causa e efeito** (espinha de peixe)"
+                    ]
+                  ]
+                }
+              },
+              {
+                "t": "PDCA: o ciclo da melhoria contínua",
+                "passos": [
+                  "**Plan** (planejar): definir as metas e os métodos para alcançá-las.",
+                  "**Do** (executar): capacitar as pessoas, executar o plano e coletar dados.",
+                  "**Check** (verificar): comparar o resultado obtido com a meta.",
+                  "**Act** (agir): **padronizar** o que funcionou e **corrigir** os desvios; o ciclo recomeça num patamar melhor."
+                ],
+                "depois": "Ferramentas de apoio: o diagrama de **Pareto** (poucas causas respondem pela maior parte dos problemas), o de **Ishikawa** (busca das causas) e o **5W2H** (plano de ação).",
+                "atencao": "A padronização fica no **Act**, não no Check: verificar é só comparar."
+              },
+              {
+                "t": "Excelência na gestão e valor público",
+                "texto": "**Valor público**, no Decreto 9.203/2017 (art. 2º, II), são os produtos e resultados gerados, preservados ou entregues pela organização que representem **respostas efetivas e úteis** às necessidades de interesse público e **modifiquem aspectos** da sociedade ou de grupos destinatários. **Excelência** é a gestão que entrega esse valor de modo consistente. Os modelos de excelência repetem três ideias:",
+                "lista": [
+                  "foco no **cidadão** e nos **resultados**, não nas rotinas internas",
+                  "decisão baseada em **fatos e dados** e visão do órgão como sistema",
+                  "**melhoria contínua**, aprendizado e inovação"
+                ],
+                "depois": "No Brasil, a referência foi o **Modelo de Excelência em Gestão Pública (MEGP)**, do programa GesPública: une fundamentos de excelência gerencial aos princípios constitucionais da administração.",
+                "atencao": "O órgão deve ser excelente **sem deixar de ser público**: busca valor para a sociedade, não lucro, e não pode escolher atender só os destinatários mais vantajosos."
+              },
+              {
+                "t": "Gestão por processos (BPM)",
+                "texto": "**BPM** é uma **disciplina gerencial**, não um software: gerencia os processos de **ponta a ponta**, atravessando os setores. A visão funcional olha o organograma, na vertical; a visão por processos segue o fluxo até o cidadão, na horizontal.",
+                "tabela": {
+                  "cab": [
+                    "Tipo de processo",
+                    "O que faz"
+                  ],
+                  "linhas": [
+                    [
+                      "**Primário** (finalístico)",
+                      "entrega valor diretamente ao cliente: fiscalizar, atender o titular"
+                    ],
+                    [
+                      "**De suporte**",
+                      "apoia os primários: pessoas, compras, TI"
+                    ],
+                    [
+                      "**De gerenciamento**",
+                      "mede, monitora e controla os demais: planejamento, gestão de riscos"
+                    ]
+                  ]
+                },
+                "depois": "O ciclo de vida do BPM tem seis fases: planejamento; análise do processo atual (**AS-IS**); desenho do processo futuro (**TO-BE**); implementação; monitoramento e controle; e refinamento.",
+                "atencao": "**BPM** é a disciplina; **BPMN** é a notação para desenhar; **BPMS** é o software que executa e monitora. A banca troca as três siglas. E BPM **não se confunde** com automação, mas pode usá-la."
+              },
+              {
+                "t": "BPMN: como ler o diagrama",
+                "tabela": {
+                  "cab": [
+                    "Elemento",
+                    "Forma",
+                    "Significado"
+                  ],
+                  "linhas": [
+                    [
+                      "**Evento**",
+                      "círculo",
+                      "algo que acontece: de **início** (borda fina), **intermediário** (borda dupla) ou de **fim** (borda grossa)"
+                    ],
+                    [
+                      "**Atividade**",
+                      "retângulo de cantos arredondados",
+                      "trabalho executado: **tarefa** (não se decompõe) ou **subprocesso** (sinal +)"
+                    ],
+                    [
+                      "**Gateway**",
+                      "losango",
+                      "ponto em que o fluxo se divide ou se junta: **exclusivo** (X), segue **um só** caminho; **paralelo** (+), segue **todos** ao mesmo tempo; **inclusivo** (O), segue **um ou mais**"
+                    ],
+                    [
+                      "**Piscina** (pool)",
+                      "retângulo grande",
+                      "um participante do processo, como uma organização"
+                    ],
+                    [
+                      "**Raia** (lane)",
+                      "divisão da piscina",
+                      "um papel ou setor dentro do participante"
+                    ]
+                  ]
+                },
+                "atencao": "O **fluxo de sequência** (linha contínua) liga elementos **dentro** da mesma piscina; entre piscinas diferentes usa-se o **fluxo de mensagem** (linha tracejada)."
+              },
+              {
+                "t": "Lean: fazer só o que gera valor",
+                "texto": "O **Lean** (pensamento enxuto) nasceu no Sistema Toyota de Produção e busca eliminar **desperdício**: tudo o que consome recurso e não gera valor para o cliente. Womack e Jones resumiram-no em cinco princípios.",
+                "passos": [
+                  "Definir o **valor** do ponto de vista do cliente.",
+                  "Mapear o **fluxo de valor** e ver o que não agrega.",
+                  "Criar **fluxo contínuo**, sem paradas nem filas.",
+                  "Produzir de modo **puxado**: só quando há demanda.",
+                  "Buscar a **perfeição**, com melhoria contínua (kaizen)."
+                ],
+                "depois": "Os sete desperdícios clássicos: superprodução, espera, transporte, processamento excessivo, estoque, movimentação e defeitos.",
+                "atencao": "Lean não é cortar pessoal: é tirar a etapa que não agrega valor. **Puxar** é produzir pela demanda real; **empurrar**, por previsão."
+              },
+              {
+                "t": "Process mining × RPA",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Process mining",
+                    "RPA"
+                  ],
+                  "linhas": [
+                    [
+                      "O que é",
+                      "análise dos **registros de eventos** (logs) que os sistemas guardam, para ver o processo **como ele ocorre de fato**",
+                      "**robôs de software** que repetem, na tela, as ações de uma pessoa"
+                    ],
+                    [
+                      "Para quê",
+                      "**descoberta** do processo real, verificação de **conformidade** com o modelo e **aprimoramento**",
+                      "executar tarefas **repetitivas, de alto volume e baseadas em regras**"
+                    ]
+                  ]
+                },
+                "atencao": "O RPA atua pela interface, **sem alterar os sistemas** existentes, e segue regras: sozinho, não aprende nem decide casos novos.",
+                "porque": "Automatizar um processo ruim só faz o erro andar mais rápido. Primeiro se analisa e redesenha; depois se automatiza."
+              },
+              {
+                "t": "Ferramentas de processo no governo digital",
+                "texto": "A Lei 14.129/2021 põe entre os princípios do governo digital **o uso da tecnologia para otimizar processos de trabalho** (art. 3º, VIII) e manda a administração usar **soluções digitais** para a gestão e para o trâmite de **processos administrativos eletrônicos** (art. 5º).",
+                "lista": [
+                  "**Processo eletrônico**: tramitação sem papel, como no Sistema Eletrônico de Informações (SEI)",
+                  "**BPMS**: modela, executa e monitora o fluxo de trabalho",
+                  "**Plataforma única** e **interoperabilidade** entre sistemas (art. 3º, II e XIV)",
+                  "**Process mining**, painéis de **BI** e **RPA**: medem e executam o processo"
+                ],
+                "atencao": "Digitalizar não é transformar: pôr o formulário de papel em PDF mantém o processo antigo."
+              }
+            ]
+          },
+          "chave": [
+            "PDCA: planejar, executar, verificar, agir; padronizar e corrigir ficam no Act.",
+            "Valor público: respostas efetivas e úteis às necessidades de interesse público (Decreto 9.203, art. 2º, II).",
+            "BPMN: evento é círculo, atividade é retângulo arredondado, gateway é losango; exclusivo (um caminho), paralelo (todos), inclusivo (um ou mais).",
+            "Process mining lê logs para descobrir, conferir e aprimorar; RPA imita ações humanas em tarefas repetitivas com regras."
+          ],
+          "armadilhas": [
+            "A banca põe a padronização na etapa Check do PDCA; o certo é na etapa Act.",
+            "A banca diz que BPM é uma tecnologia ou um software; o certo é que é disciplina gerencial, e o software é o BPMS.",
+            "A banca diz que o gateway paralelo escolhe um entre vários caminhos; o certo é que esse é o exclusivo, e o paralelo ativa todos.",
+            "A banca diz que o Lean busca a produção empurrada, por previsão; o certo é a produção puxada pela demanda.",
+            "A banca diz que o RPA exige reescrever os sistemas legados ou que aprende sozinho; o certo é que atua pela interface e segue regras.",
+            "A banca diz que a gestão de processos não envolve automação; o certo é que a automação é um dos meios do BPM, sem se confundir com ele."
+          ]
+        },
+        {
+          "id": "ge-compras",
+          "nome": "Compras públicas na Lei 14.133/2021",
+          "resumo": "Princípios e objetivos, agente de contratação, planejamento (plano anual, ETP, termo de referência, matriz de riscos), modalidades, fases, contratação direta, PNCP e governança.",
+          "simples": "Quando o governo precisa comprar algo ou contratar um serviço, em regra faz uma disputa entre os interessados: a licitação. A Lei 14.133, de 2021, trocou as leis antigas por uma só e mudou o foco: primeiro planejar bem (dizer qual é o problema, estudar as soluções, estimar o preço), depois disputar pela internet e publicar tudo num portal nacional, o PNCP. A modalidade passou a depender do que se compra, e não do valor. Em alguns casos a lei permite contratar sem licitação, mas sempre com processo e justificativa.",
+          "artigos": [
+            "lei14133:5",
+            "lei14133:7",
+            "lei14133:8",
+            "lei14133:11",
+            "lei14133:12",
+            "lei14133:17",
+            "lei14133:18",
+            "lei14133:22",
+            "lei14133:28",
+            "lei14133:29",
+            "lei14133:72",
+            "lei14133:74",
+            "lei14133:75",
+            "lei14133:78",
+            "lei14133:169",
+            "lei14133:174"
+          ],
+          "licao": {
+            "ideia": "A Lei 14.133/2021 trata a compra pública como um **processo que começa no planejamento**: define o problema, estuda a solução, estima o preço e só então disputa, de preferência em meio **eletrônico**, com tudo publicado no **PNCP**. A modalidade é escolhida pelo **objeto**, e a **alta administração** responde pela governança das contratações.",
+            "mapa": {
+              "centro": "Compras na Lei 14.133",
+              "ramos": [
+                {
+                  "t": "Base (arts. 5º e 11)",
+                  "f": [
+                    "22 princípios + LINDB",
+                    "4 objetivos",
+                    "governança"
+                  ]
+                },
+                {
+                  "t": "Quem conduz (art. 8º)",
+                  "f": [
+                    "agente de contratação",
+                    "comissão: 3 ou mais",
+                    "pregoeiro"
+                  ]
+                },
+                {
+                  "t": "Planejamento (art. 18)",
+                  "f": [
+                    "plano anual",
+                    "ETP",
+                    "termo de referência",
+                    "matriz de riscos"
+                  ]
+                },
+                {
+                  "t": "Modalidades (art. 28)",
+                  "f": [
+                    "pregão",
+                    "concorrência",
+                    "concurso",
+                    "leilão",
+                    "diálogo competitivo"
+                  ]
+                },
+                {
+                  "t": "Fases (art. 17)",
+                  "f": [
+                    "julgamento antes da habilitação",
+                    "inversão motivada"
+                  ]
+                },
+                {
+                  "t": "Sem licitar e publicidade",
+                  "f": [
+                    "inexigibilidade",
+                    "dispensa",
+                    "PNCP"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "O que a lei modernizou",
+                "texto": "A Lei 14.133/2021 substituiu a Lei 8.666/1993, a Lei do Pregão e as regras do Regime Diferenciado de Contratações. Vale para a Administração **direta, autárquica e fundacional** de todos os entes.",
+                "tabela": {
+                  "cab": [
+                    "Tema",
+                    "Como ficou"
+                  ],
+                  "linhas": [
+                    [
+                      "Modalidade",
+                      "escolhida pelo **objeto**, não pelo valor; saíram a tomada de preços e o convite"
+                    ],
+                    [
+                      "Ordem das fases",
+                      "**julgamento antes da habilitação**, como regra"
+                    ],
+                    [
+                      "Forma",
+                      "atos preferencialmente **digitais** (art. 12, VI) e licitação preferencialmente **eletrônica** (art. 17, § 2º)"
+                    ],
+                    [
+                      "Publicidade",
+                      "divulgação centralizada no **PNCP**"
+                    ]
+                  ]
+                },
+                "atencao": "As **empresas públicas e sociedades de economia mista** ficam fora: seguem a Lei 13.303/2016 (art. 1º, § 1º)."
+              },
+              {
+                "t": "Princípios (art. 5º) × objetivos (art. 11)",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Quantos",
+                    "O que a banca destaca"
+                  ],
+                  "linhas": [
+                    [
+                      "**Princípios**",
+                      "22, mais as disposições da **LINDB**",
+                      "**planejamento**, **segregação de funções**, transparência, vinculação ao edital, julgamento objetivo, **desenvolvimento nacional sustentável**"
+                    ],
+                    [
+                      "**Objetivos**",
+                      "4",
+                      "resultado **mais vantajoso**, inclusive no **ciclo de vida** do objeto; tratamento **isonômico** e justa competição; evitar **sobrepreço**, preço inexequível e superfaturamento; incentivar a **inovação**"
+                    ]
+                  ]
+                }
+              },
+              {
+                "t": "Quem conduz a licitação (art. 8º)",
+                "tabela": {
+                  "cab": [
+                    "Figura",
+                    "Quem é",
+                    "Responde"
+                  ],
+                  "linhas": [
+                    [
+                      "**Agente de contratação**",
+                      "servidor **efetivo** ou empregado público do **quadro permanente**; conduz o certame até a homologação; no pregão, chama-se **pregoeiro**",
+                      "**individualmente**, salvo se induzido a erro pela equipe de apoio"
+                    ],
+                    [
+                      "**Comissão de contratação**",
+                      "no mínimo **3 membros**; pode substituir o agente em licitação de bens ou serviços **especiais**",
+                      "**solidariamente**, salvo o membro que registrar divergência fundamentada em ata"
+                    ]
+                  ]
+                },
+                "atencao": "Para os agentes públicos em geral, o art. 7º pede servidor efetivo **preferencialmente**; para o agente de contratação, o art. 8º **exige** o quadro permanente. O art. 7º também impõe a **segregação de funções**."
+              },
+              {
+                "t": "A fase preparatória: planejar antes de comprar (art. 18)",
+                "passos": [
+                  "**Plano de contratações anual** (art. 12, VII), quando o órgão o elabora: alinha as contratações ao planejamento estratégico e subsidia as leis orçamentárias.",
+                  "**Estudo técnico preliminar (ETP)**: primeira etapa do planejamento; evidencia o **problema** e a **melhor solução**.",
+                  "**Termo de referência** (bens e serviços) ou projeto básico: define o objeto.",
+                  "**Orçamento estimado** e **análise de riscos**.",
+                  "**Edital** e minuta de contrato; ao final, o **assessoramento jurídico** faz o controle prévio de legalidade (art. 53)."
+                ],
+                "atencao": "A **matriz de riscos** é cláusula contratual que reparte riscos entre as partes (art. 6º, XXVII). No edital ela é **facultativa**, salvo em obras e serviços de grande vulto e nas contratações integrada e semi-integrada, em que é **obrigatória** (art. 22, § 3º)."
+              },
+              {
+                "t": "As cinco modalidades (art. 28)",
+                "tabela": {
+                  "cab": [
+                    "Modalidade",
+                    "Para quê",
+                    "Critério de julgamento"
+                  ],
+                  "linhas": [
+                    [
+                      "**Pregão**",
+                      "**obrigatório** para bens e serviços **comuns**",
+                      "menor preço ou maior desconto"
+                    ],
+                    [
+                      "**Concorrência**",
+                      "bens e serviços **especiais**; obras e serviços de engenharia",
+                      "menor preço, maior desconto, melhor técnica ou conteúdo artístico, técnica e preço ou maior retorno econômico"
+                    ],
+                    [
+                      "**Concurso**",
+                      "trabalho técnico, científico ou artístico",
+                      "melhor técnica ou conteúdo artístico"
+                    ],
+                    [
+                      "**Leilão**",
+                      "alienação de imóveis e de móveis inservíveis ou legalmente apreendidos",
+                      "maior lance"
+                    ],
+                    [
+                      "**Diálogo competitivo**",
+                      "diálogos com licitantes pré-selecionados para desenvolver alternativas; depois, propostas finais",
+                      "os divulgados no início da fase competitiva"
+                    ]
+                  ]
+                },
+                "atencao": "É **vedado criar** modalidades ou **combinar** as existentes (art. 28, § 2º). O pregão **não se aplica** a serviços técnicos especializados predominantemente intelectuais nem a obras; dos serviços de engenharia, só aos **comuns** (art. 29, parágrafo único)."
+              },
+              {
+                "t": "As sete fases e a inversão (art. 17)",
+                "passos": [
+                  "**Preparatória**",
+                  "**Divulgação do edital**",
+                  "**Propostas e lances**, quando for o caso",
+                  "**Julgamento**",
+                  "**Habilitação**",
+                  "**Recursal**",
+                  "**Homologação**"
+                ],
+                "atencao": "A habilitação **pode** vir antes das propostas e do julgamento, mas só por **ato motivado**, que explicite os benefícios, e com previsão expressa no **edital** (§ 1º).",
+                "porque": "Julgar antes poupa trabalho: em regra só se conferem os documentos de quem venceu a disputa."
+              },
+              {
+                "t": "Contratar sem licitar: inexigibilidade × dispensa",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Inexigibilidade (art. 74)",
+                    "Dispensa (art. 75)"
+                  ],
+                  "linhas": [
+                    [
+                      "Ideia",
+                      "a competição é **inviável**",
+                      "a competição é possível, mas a lei **autoriza** não licitar"
+                    ],
+                    [
+                      "Rol",
+                      "**exemplificativo** (\"em especial\")",
+                      "**taxativo**"
+                    ],
+                    [
+                      "Exemplos",
+                      "fornecedor **exclusivo**; artista consagrado; serviço técnico de **notória especialização**; credenciamento",
+                      "**pequeno valor**; licitação deserta ou fracassada; **emergência ou calamidade**"
+                    ]
+                  ]
+                },
+                "atencao": "A inexigibilidade é **vedada para publicidade e divulgação** (art. 74, III). A dispensa por emergência cobre só o que se conclua em **1 ano**, vedadas a prorrogação e a recontratação da mesma empresa (art. 75, VIII).",
+                "depois": "A contratação direta também tem **processo**, com razão da escolha do contratado e **justificativa de preço** (art. 72)."
+              },
+              {
+                "t": "PNCP, procedimentos auxiliares e governança",
+                "lista": [
+                  "**PNCP** (art. 174): sítio oficial de **divulgação centralizada e obrigatória** dos atos da lei e de realização **facultativa** das contratações.",
+                  "**Procedimentos auxiliares** (art. 78): credenciamento, pré-qualificação, procedimento de manifestação de interesse, **sistema de registro de preços** e registro cadastral. Não são modalidades.",
+                  "**Governança** (art. 11, parágrafo único): a **alta administração** implementa processos e estruturas, inclusive de gestão de riscos, para **avaliar, direcionar e monitorar** as contratações.",
+                  "**Linhas de defesa** (art. 169): 1ª, servidores, agentes de licitação e autoridades; 2ª, assessoramento jurídico e controle interno **do próprio órgão**; 3ª, órgão central de controle interno e **tribunal de contas**."
+                ]
+              }
+            ]
+          },
+          "chave": [
+            "Modalidades: pregão, concorrência, concurso, leilão e diálogo competitivo; escolha pelo objeto; vedado criar ou combinar.",
+            "Agente de contratação: quadro permanente; comissão de no mínimo 3 membros para bens e serviços especiais.",
+            "Inexigibilidade: competição inviável, rol exemplificativo. Dispensa: rol taxativo.",
+            "PNCP: divulgação centralizada e obrigatória; a alta administração responde pela governança das contratações."
+          ],
+          "armadilhas": [
+            "A banca diz que a modalidade é definida pelo valor estimado; o certo é pela natureza do objeto.",
+            "A banca diz que a habilitação antecede o julgamento como regra; o certo é o julgamento vir antes, e a inversão depende de ato motivado e de previsão no edital.",
+            "A banca inclui o registro de preços ou o credenciamento entre as modalidades; o certo é que são procedimentos auxiliares.",
+            "A banca diz que o rol de inexigibilidade é taxativo; o certo é exemplificativo, e taxativo é o da dispensa.",
+            "A banca diz que a realização das contratações pelo PNCP é obrigatória; o certo é que obrigatória é a divulgação."
+          ]
+        },
+        {
+          "id": "ge-contratos",
+          "nome": "Gestão de contratos na Lei 14.133/2021",
+          "resumo": "Prerrogativas da Administração, formalização, garantias, duração, alteração e reequilíbrio, fiscalização, recebimento, pagamento, extinção, sanções e meios alternativos de resolução de controvérsias.",
+          "simples": "Depois da licitação vem o contrato, e alguém precisa cuidar dele até o fim. A lei dá poderes especiais à Administração, como alterar o contrato sozinha dentro de limites, mas protege o preço combinado com o contratado. O contrato tem prazo, pode exigir garantia e é acompanhado de perto por um fiscal, que anota tudo o que acontece. No fim, o objeto é recebido em duas etapas e só então se paga, na ordem das contas. Se o contratado falhar, há sanções; se houver disputa, ela pode ser resolvida por acordo ou arbitragem.",
+          "artigos": [
+            "lei14133:89",
+            "lei14133:94",
+            "lei14133:95",
+            "lei14133:96",
+            "lei14133:98",
+            "lei14133:104",
+            "lei14133:106",
+            "lei14133:107",
+            "lei14133:117",
+            "lei14133:121",
+            "lei14133:124",
+            "lei14133:125",
+            "lei14133:135",
+            "lei14133:137",
+            "lei14133:140",
+            "lei14133:141",
+            "lei14133:145",
+            "lei14133:147",
+            "lei14133:151",
+            "lei14133:156"
+          ],
+          "licao": {
+            "ideia": "Gerir um contrato é fazer o que foi contratado **acontecer**: formalizar, acompanhar com um **fiscal**, ajustar quando preciso sem quebrar o **equilíbrio econômico-financeiro**, receber, pagar e encerrar. A Administração tem **prerrogativas**, mas o preço combinado é protegido.",
+            "mapa": {
+              "centro": "Gestão de contratos",
+              "ramos": [
+                {
+                  "t": "Nascer (arts. 89 a 98)",
+                  "f": [
+                    "forma escrita",
+                    "PNCP: condição de eficácia",
+                    "garantia: até 5%"
+                  ]
+                },
+                {
+                  "t": "Durar (arts. 105 a 114)",
+                  "f": [
+                    "contínuos: 5 anos",
+                    "teto de 10 anos",
+                    "escopo: prorroga sozinho"
+                  ]
+                },
+                {
+                  "t": "Mudar (arts. 124 a 136)",
+                  "f": [
+                    "unilateral: 25%",
+                    "reforma: 50%",
+                    "reajuste × repactuação × revisão"
+                  ]
+                },
+                {
+                  "t": "Executar (arts. 117 a 121)",
+                  "f": [
+                    "fiscal do contrato",
+                    "encargos do contratado"
+                  ]
+                },
+                {
+                  "t": "Receber e pagar",
+                  "f": [
+                    "provisório e definitivo",
+                    "ordem cronológica"
+                  ]
+                },
+                {
+                  "t": "Encerrar e punir",
+                  "f": [
+                    "extinção",
+                    "4 sanções",
+                    "arbitragem e mediação"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "O que o contrato administrativo tem de diferente (arts. 89 e 104)",
+                "texto": "O contrato segue suas cláusulas e o **direito público**; o direito privado entra só **supletivamente**. Daí as prerrogativas da Administração.",
+                "lista": [
+                  "**modificar** unilateralmente, para melhor adequação ao interesse público",
+                  "**extinguir** unilateralmente, nos casos da lei",
+                  "**fiscalizar** a execução",
+                  "**aplicar sanções** pela inexecução total ou parcial",
+                  "**ocupar provisoriamente** bens, pessoal e serviços, em caso de risco a serviços essenciais ou para apurar faltas"
+                ],
+                "atencao": "As cláusulas **econômico-financeiras e monetárias** não podem ser alteradas sem **prévia concordância** do contratado (art. 104, § 1º)."
+              },
+              {
+                "t": "Formalização (arts. 91 a 95)",
+                "tabela": {
+                  "cab": [
+                    "Ponto",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "Eficácia",
+                      "depende da divulgação no **PNCP**: **20 dias úteis** se houve licitação, **10 dias úteis** na contratação direta (art. 94)"
+                    ],
+                    [
+                      "Instrumento de contrato",
+                      "obrigatório, salvo na **dispensa por valor** e nas compras com **entrega imediata e integral** sem obrigações futuras (art. 95)"
+                    ],
+                    [
+                      "Contrato verbal",
+                      "**nulo**, salvo pequenas compras ou serviços de pronto pagamento de pequeno valor (art. 95, § 2º)"
+                    ]
+                  ]
+                }
+              },
+              {
+                "t": "Garantias (arts. 96 a 99)",
+                "texto": "A garantia **pode** ser exigida, se prevista no edital, e é o **contratado** quem escolhe a modalidade: caução em dinheiro ou em títulos da dívida pública, **seguro-garantia**, fiança bancária ou título de capitalização.",
+                "tabela": {
+                  "cab": [
+                    "Situação",
+                    "Limite"
+                  ],
+                  "linhas": [
+                    [
+                      "Regra",
+                      "até **5%** do valor inicial do contrato"
+                    ],
+                    [
+                      "Complexidade técnica e riscos, com justificativa",
+                      "até **10%**"
+                    ],
+                    [
+                      "Obras e serviços de engenharia de grande vulto, com seguro-garantia e cláusula de retomada",
+                      "até **30%**"
+                    ]
+                  ]
+                }
+              },
+              {
+                "t": "Duração (arts. 105 a 114)",
+                "tabela": {
+                  "cab": [
+                    "Contrato",
+                    "Prazo"
+                  ],
+                  "linhas": [
+                    [
+                      "Serviços e fornecimentos **contínuos**",
+                      "até **5 anos**, prorrogáveis sucessivamente até o teto de **10 anos**, se previsto no edital e mantida a vantagem"
+                    ],
+                    [
+                      "Por **escopo**",
+                      "prorrogação **automática** se o objeto não for concluído no prazo (art. 111)"
+                    ],
+                    [
+                      "Que gera receita e contrato de eficiência",
+                      "até **10 anos** sem investimento; até **35 anos** com investimento"
+                    ],
+                    [
+                      "Sistemas estruturantes de TI",
+                      "até **15 anos**"
+                    ],
+                    [
+                      "Serviço público em monopólio usado pela Administração",
+                      "**indeterminado**"
+                    ]
+                  ]
+                }
+              },
+              {
+                "t": "Alteração e equilíbrio econômico-financeiro (arts. 124 a 136)",
+                "tabela": {
+                  "cab": [
+                    "Instrumento",
+                    "Quando",
+                    "Detalhe"
+                  ],
+                  "linhas": [
+                    [
+                      "**Alteração unilateral**",
+                      "mudança do projeto ou das quantidades",
+                      "o contratado aceita acréscimos ou supressões de até **25%** do valor inicial atualizado; em **reforma** de edifício ou equipamento, acréscimos de até **50%**"
+                    ],
+                    [
+                      "**Reajuste** em sentido estrito",
+                      "variação dos custos pela inflação",
+                      "aplica o **índice** previsto no contrato"
+                    ],
+                    [
+                      "**Repactuação**",
+                      "serviços contínuos com dedicação exclusiva ou predominância de **mão de obra**",
+                      "demonstração analítica da variação dos custos; interregno mínimo de **1 ano**"
+                    ],
+                    [
+                      "**Revisão** (reequilíbrio)",
+                      "força maior, caso fortuito, fato do príncipe ou fato imprevisível",
+                      "por **acordo**, respeitada a repartição de riscos do contrato"
+                    ]
+                  ]
+                },
+                "atencao": "O limite de 50% vale só para **acréscimos** em reforma; a supressão continua em 25%. A alteração unilateral **não pode transfigurar o objeto** (art. 126). Reajuste e repactuação previstos no contrato são registrados por **apostila**, sem termo aditivo (art. 136)."
+              },
+              {
+                "t": "Fiscalizar, receber e pagar",
+                "lista": [
+                  "**Fiscal do contrato** (art. 117): representante da Administração especialmente designado; **anota em registro próprio** as ocorrências e leva aos superiores o que passa de sua competência.",
+                  "**Encargos** (art. 121): trabalhistas, previdenciários, fiscais e comerciais são só do contratado.",
+                  "**Recebimento** (art. 140): **provisório**, pelo responsável pela fiscalização; **definitivo**, por servidor ou comissão designada, com termo detalhado.",
+                  "**Pagamento** (arts. 141 e 145): segue a **ordem cronológica** por fonte de recursos; o **antecipado é vedado**, salvo se trouxer sensível economia ou for condição indispensável, com previsão no edital."
+                ],
+                "atencao": "Nos serviços contínuos com **dedicação exclusiva de mão de obra**, se houver **falha comprovada na fiscalização**, a Administração responde **solidariamente** pelos encargos previdenciários e **subsidiariamente** pelos trabalhistas (art. 121, § 2º).",
+                "depois": "O regulamento federal (Decreto 11.246/2022) distingue o **gestor do contrato**, que coordena, dos **fiscais** técnico, administrativo e setorial, que acompanham a execução."
+              },
+              {
+                "t": "Extinção e nulidade (arts. 137 a 139 e 147 a 149)",
+                "tabela": {
+                  "cab": [
+                    "Forma de extinção",
+                    "Como"
+                  ],
+                  "linhas": [
+                    [
+                      "**Unilateral**",
+                      "ato escrito da Administração, com contraditório e ampla defesa"
+                    ],
+                    [
+                      "**Consensual**",
+                      "acordo, conciliação, mediação ou comitê de resolução de disputas, se houver interesse da Administração"
+                    ],
+                    [
+                      "**Arbitral ou judicial**",
+                      "por decisão do árbitro ou do juiz"
+                    ]
+                  ]
+                },
+                "atencao": "O **contratado** tem direito à extinção se a Administração suspender a execução por mais de **3 meses** ou atrasar o pagamento por mais de **2 meses** da emissão da nota fiscal (art. 137, § 2º).",
+                "depois": "A nulidade do contrato só é declarada se for **medida de interesse público**, pesados os custos da paralisação (art. 147)."
+              },
+              {
+                "t": "Sanções e meios alternativos (arts. 151 a 156)",
+                "tabela": {
+                  "cab": [
+                    "Sanção",
+                    "Alcance"
+                  ],
+                  "linhas": [
+                    [
+                      "**Advertência**",
+                      "só para inexecução parcial"
+                    ],
+                    [
+                      "**Multa**",
+                      "de **0,5% a 30%** do valor do contrato; pode ser **cumulada** com as outras"
+                    ],
+                    [
+                      "**Impedimento** de licitar e contratar",
+                      "no âmbito do **ente que aplicou**; até **3 anos**"
+                    ],
+                    [
+                      "**Declaração de inidoneidade**",
+                      "em **todos os entes** federativos; de **3 a 6 anos**"
+                    ]
+                  ]
+                },
+                "depois": "Controvérsias sobre **direitos patrimoniais disponíveis**, como o reequilíbrio, podem ir à **conciliação, mediação, comitê de resolução de disputas ou arbitragem** (art. 151). A arbitragem é sempre **de direito** e **pública** (art. 152)."
+              }
+            ]
+          },
+          "chave": [
+            "Prerrogativas: modificar, extinguir, fiscalizar, sancionar e ocupar; cláusulas econômico-financeiras só mudam com concordância do contratado.",
+            "Garantia: até 5%; até 10% com justificativa; até 30% em obra de grande vulto com seguro-garantia.",
+            "Contínuos: até 5 anos, com teto de 10; alteração unilateral: 25%, e 50% para acréscimo em reforma.",
+            "Impedimento: ente sancionador, até 3 anos. Inidoneidade: todos os entes, de 3 a 6 anos."
+          ],
+          "armadilhas": [
+            "A banca diz que a Administração escolhe a modalidade de garantia; o certo é que a escolha cabe ao contratado.",
+            "A banca diz que o limite de 50% vale para acréscimos e supressões em reforma; o certo é só para acréscimos.",
+            "A banca diz que a repactuação aplica o índice previsto no contrato; o certo é que isso é o reajuste, e a repactuação demonstra a variação dos custos de mão de obra.",
+            "A banca diz que a Administração responde sempre pelos encargos trabalhistas do contratado; o certo é só nos serviços com dedicação exclusiva de mão de obra e se comprovada falha na fiscalização.",
+            "A banca diz que o impedimento de licitar vale em todos os entes; o certo é só no ente que aplicou a sanção, e a inidoneidade é que vale em todos.",
+            "A banca admite arbitragem por equidade; o certo é sempre de direito e com publicidade."
+          ]
+        },
+        {
+          "id": "ge-controle",
+          "nome": "Controle, accountability e prestação de contas",
+          "resumo": "Controle interno, externo e social; o controle externo nos arts. 70 a 75 da Constituição; TCU; accountability horizontal, vertical e societal; responsabilização no Decreto 9.203/2017.",
+          "simples": "Quem cuida de dinheiro público tem de prestar contas. O controle interno é feito dentro de cada Poder, por seus próprios órgãos, como a CGU no Executivo federal. O controle externo é do Congresso Nacional, com o auxílio do Tribunal de Contas da União, que julga as contas dos gestores, mas apenas dá parecer sobre as contas do Presidente. O controle social é o do cidadão, que pode denunciar irregularidades ao TCU. Accountability é o nome dessa obrigação de informar, justificar e responder pelo que se fez.",
+          "artigos": [
+            "cf88:70",
+            "cf88:71",
+            "cf88:72",
+            "cf88:73",
+            "cf88:74",
+            "cf88:75",
+            "dec9203:3",
+            "dec9203:4",
+            "dec9203:5",
+            "dec9203:17",
+            "dec9203:18",
+            "dec9203:19"
+          ],
+          "licao": {
+            "ideia": "Quem administra o que é de todos **presta contas**. O controle **interno** está dentro de cada Poder; o **externo** é do Congresso Nacional, com auxílio do **TCU**; o **social** é do cidadão. **Accountability** é o dever de informar, justificar e responder, com sanção se for o caso.",
+            "mapa": {
+              "centro": "Controle e prestação de contas",
+              "ramos": [
+                {
+                  "t": "Quem controla",
+                  "f": [
+                    "interno: o próprio Poder",
+                    "externo: Congresso com o TCU",
+                    "social: o cidadão"
+                  ]
+                },
+                {
+                  "t": "O quê (art. 70)",
+                  "f": [
+                    "contábil, financeira, orçamentária",
+                    "operacional e patrimonial",
+                    "legalidade, legitimidade, economicidade"
+                  ]
+                },
+                {
+                  "t": "TCU (arts. 71 e 73)",
+                  "f": [
+                    "aprecia as contas do Presidente",
+                    "julga as dos gestores",
+                    "9 ministros"
+                  ]
+                },
+                {
+                  "t": "Controle interno (art. 74)",
+                  "f": [
+                    "metas do PPA",
+                    "eficácia e eficiência",
+                    "apoia o externo"
+                  ]
+                },
+                {
+                  "t": "Accountability",
+                  "f": [
+                    "vertical: eleitor",
+                    "horizontal: órgãos do Estado",
+                    "societal: sociedade organizada"
+                  ]
+                },
+                {
+                  "t": "Decreto 9.203",
+                  "f": [
+                    "prestação de contas e responsabilidade",
+                    "riscos, auditoria, integridade"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "Interno × externo × social",
+                "tabela": {
+                  "cab": [
+                    "Controle",
+                    "Quem exerce",
+                    "Exemplo"
+                  ],
+                  "linhas": [
+                    [
+                      "**Interno**",
+                      "órgão do **mesmo Poder** que praticou o ato",
+                      "a CGU, órgão central do controle interno do Executivo federal"
+                    ],
+                    [
+                      "**Externo**",
+                      "um Poder sobre outro; na fiscalização das contas, o **Congresso Nacional com o auxílio do TCU**",
+                      "o TCU julgando as contas de um gestor"
+                    ],
+                    [
+                      "**Social**",
+                      "o cidadão e a sociedade organizada",
+                      "denúncia ao TCU; conselhos; audiências públicas; pedidos de acesso à informação"
+                    ]
+                  ]
+                },
+                "porque": "Quem gasta não deve ser o único a conferir o gasto: somar olhares de dentro, de outro Poder e da sociedade reduz a chance de o desvio passar."
+              },
+              {
+                "t": "O que se fiscaliza e quem presta contas (art. 70)",
+                "tabela": {
+                  "cab": [
+                    "Pergunta",
+                    "Resposta do art. 70"
+                  ],
+                  "linhas": [
+                    [
+                      "Fiscalização de que tipo?",
+                      "**contábil, financeira, orçamentária, operacional e patrimonial**"
+                    ],
+                    [
+                      "Quanto a quê?",
+                      "**legalidade, legitimidade, economicidade**, aplicação das subvenções e renúncia de receitas"
+                    ],
+                    [
+                      "Quem presta contas?",
+                      "qualquer pessoa **física ou jurídica, pública ou privada**, que utilize, arrecade, guarde, gerencie ou administre dinheiros, bens e valores públicos (parágrafo único)"
+                    ]
+                  ]
+                },
+                "depois": "Quem fiscaliza: o **Congresso Nacional**, mediante controle externo, e o **sistema de controle interno** de cada Poder.",
+                "atencao": "O dever de prestar contas segue o **dinheiro público**, não a natureza de quem o recebe: a entidade privada que recebe recursos da União também presta contas."
+              },
+              {
+                "t": "O que o TCU faz (art. 71)",
+                "tabela": {
+                  "cab": [
+                    "Assunto",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "Contas do **Presidente da República**",
+                      "o TCU **aprecia**, com **parecer prévio** em **sessenta dias** do recebimento (I); quem julga é o Congresso"
+                    ],
+                    [
+                      "Contas dos **administradores** e demais responsáveis",
+                      "o TCU **julga** (II), inclusive as de quem causar prejuízo ao erário"
+                    ],
+                    [
+                      "Atos de pessoal",
+                      "aprecia, para registro, a legalidade das **admissões** (exceto cargo em comissão) e das aposentadorias, reformas e pensões (III)"
+                    ],
+                    [
+                      "Ilegalidade em **ato**",
+                      "assina prazo para corrigir (IX); se não atendido, **o próprio TCU susta** a execução e comunica à Câmara e ao Senado (X)"
+                    ],
+                    [
+                      "Ilegalidade em **contrato**",
+                      "a sustação é do **Congresso Nacional** (§ 1º); se em **noventa dias** nada for feito, o Tribunal decide (§ 2º)"
+                    ],
+                    [
+                      "Débito ou multa",
+                      "a decisão tem eficácia de **título executivo** (§ 3º)"
+                    ]
+                  ]
+                },
+                "mnemo": "Contas do Presidente: o TCU **aprecia** e o Congresso julga; contas dos gestores: o TCU **julga**. Ato ilegal: o TCU susta; contrato ilegal: o Congresso susta.",
+                "atencao": "O controle externo é **do Congresso**; o TCU o **auxilia**, mas não é subordinado a ele nem integra o Poder Judiciário."
+              },
+              {
+                "t": "O TCU por dentro e os demais tribunais de contas (arts. 72, 73 e 75)",
+                "tabela": {
+                  "cab": [
+                    "Ponto",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "Composição",
+                      "**nove Ministros**; sede no Distrito Federal e jurisdição em todo o território nacional"
+                    ],
+                    [
+                      "Requisitos",
+                      "mais de **35 e menos de 70 anos**; idoneidade moral e reputação ilibada; notórios conhecimentos; mais de **dez anos** de atividade que os exija"
+                    ],
+                    [
+                      "Escolha",
+                      "**um terço** pelo Presidente da República, com aprovação do Senado, sendo dois alternadamente entre auditores e membros do Ministério Público junto ao Tribunal; **dois terços** pelo Congresso"
+                    ],
+                    [
+                      "Garantias",
+                      "as mesmas dos Ministros do **STJ**"
+                    ],
+                    [
+                      "Estados e DF",
+                      "as normas da seção aplicam-se, no que couber; os tribunais estaduais têm **sete Conselheiros** (art. 75)"
+                    ]
+                  ]
+                },
+                "depois": "No art. 72, a comissão mista de orçamento, diante de indícios de despesa não autorizada, pede esclarecimentos em **cinco dias**; se não bastarem, pede ao TCU pronunciamento conclusivo em **trinta dias**."
+              },
+              {
+                "t": "Sistema de controle interno (art. 74)",
+                "texto": "Os Poderes Legislativo, Executivo e Judiciário mantêm, **de forma integrada**, sistema de controle interno com quatro finalidades.",
+                "lista": [
+                  "avaliar o cumprimento das **metas do plano plurianual** e a execução dos programas e dos orçamentos",
+                  "comprovar a **legalidade** e avaliar os resultados da gestão quanto à **eficácia e eficiência**",
+                  "controlar as **operações de crédito, avais e garantias**",
+                  "**apoiar o controle externo**"
+                ],
+                "atencao": "O responsável pelo controle interno que souber de irregularidade e **não der ciência ao TCU** responde **solidariamente** (§ 1º). E **qualquer cidadão, partido político, associação ou sindicato** pode denunciar irregularidades ao TCU (§ 2º).",
+                "depois": "No Decreto 9.203/2017, os controles internos são **proporcionais aos riscos** (art. 17), e a **auditoria interna** avalia sua eficácia com independência (art. 18)."
+              },
+              {
+                "t": "Accountability: vertical × horizontal × societal",
+                "texto": "**Accountability** reúne dois deveres do agente público: **informar e justificar** o que fez e **responder** por isso, com possibilidade de sanção. A distinção entre vertical e horizontal vem de Guillermo O'Donnell; a societal foi acrescentada depois, por Smulovitz e Peruzzotti.",
+                "tabela": {
+                  "cab": [
+                    "Tipo",
+                    "Quem cobra",
+                    "Como"
+                  ],
+                  "linhas": [
+                    [
+                      "**Vertical**",
+                      "os cidadãos, de fora do Estado",
+                      "eleições, reivindicações sociais e cobertura da imprensa"
+                    ],
+                    [
+                      "**Horizontal**",
+                      "**órgãos do próprio Estado** com poder legal para fiscalizar e punir outros",
+                      "TCU, Ministério Público, Judiciário, CGU; freios e contrapesos"
+                    ],
+                    [
+                      "**Societal**",
+                      "associações, movimentos e mídia, fora do calendário eleitoral",
+                      "denúncia e exposição pública, que acionam os órgãos de controle"
+                    ]
+                  ]
+                },
+                "atencao": "O TCU é controle **externo** e accountability **horizontal** ao mesmo tempo: é Estado fiscalizando Estado. Não troque horizontal por interno."
+              },
+              {
+                "t": "Responsabilização e prestação de contas no Decreto 9.203/2017",
+                "texto": "**Prestação de contas e responsabilidade** é um dos seis princípios da governança pública (art. 3º, V). O **controle** é um dos três mecanismos de governança, ao lado da liderança e da estratégia (art. 5º). Três regras do decreto dão corpo à responsabilização:",
+                "lista": [
+                  "controles internos que privilegiem a **prevenção antes de processos sancionadores** (art. 4º, VI)",
+                  "definição formal de **funções, competências e responsabilidades** (art. 4º, X)",
+                  "**programa de integridade** para prevenir, detectar, punir e remediar fraudes e corrupção (art. 19)"
+                ],
+                "depois": "Os quatro eixos do programa de integridade: apoio da **alta administração**; **unidade responsável**; **gestão dos riscos** de integridade; **monitoramento contínuo**."
+              }
+            ]
+          },
+          "chave": [
+            "Controle externo: Congresso Nacional, com auxílio do TCU; controle interno: sistema de cada Poder, mantido de forma integrada.",
+            "TCU aprecia as contas do Presidente (parecer prévio em 60 dias) e julga as dos administradores.",
+            "Ato ilegal: o TCU susta; contrato: o Congresso susta, e o TCU decide se nada for feito em 90 dias.",
+            "Accountability vertical: eleitor e sociedade; horizontal: órgãos do Estado; societal: sociedade organizada e mídia."
+          ],
+          "armadilhas": [
+            "A banca diz que o TCU julga as contas do Presidente da República; o certo é que ele as aprecia mediante parecer prévio, e o Congresso julga.",
+            "A banca diz que o controle externo é exercido pelo TCU; o certo é pelo Congresso Nacional, com o auxílio do TCU.",
+            "A banca diz que o TCU susta diretamente o contrato ilegal; o certo é que a sustação é do Congresso, e o Tribunal só decide após noventa dias sem providências.",
+            "A banca define accountability horizontal como o controle da sociedade por eleições e protestos; o certo é que isso é a vertical, e a horizontal é a de órgãos do Estado, como o TCU, sobre outros."
+          ]
+        },
+        {
+          "id": "ge-inovacao",
+          "nome": "Inovação na gestão pública",
+          "resumo": "Invenção × inovação, tipos de inovação, design thinking, laboratórios de inovação (Lei 14.129/2021), contratação de soluções inovadoras e sandbox regulatório (LC 182/2021).",
+          "simples": "Inovar não é ter uma ideia: é pôr uma novidade para funcionar e gerar resultado. No setor público, o resultado é um serviço melhor para o cidadão. A inovação pode ser pequena (melhorar o que existe) ou grande (fazer de um jeito totalmente novo). O design thinking é um método para inovar começando por ouvir quem usa o serviço e testando protótipos baratos antes de gastar muito. A lei ajuda: permite criar laboratórios de inovação, contratar startups para testar soluções e suspender regras por um tempo para experimentar, o chamado sandbox.",
+          "artigos": [
+            "lei14129:4",
+            "lei14129:44",
+            "lei14129:45",
+            "lc182:2",
+            "lc182:11",
+            "lc182:12",
+            "lc182:13",
+            "lc182:14",
+            "lc182:15",
+            "lei14133:32"
+          ],
+          "licao": {
+            "ideia": "**Inovação** é a novidade **implementada** que gera valor; no setor público, valor público. Ela pede método (como o **design thinking**), espaço para experimentar (os **laboratórios de inovação**) e regras que aceitem o risco de testar (o CPSI e o **sandbox regulatório** da LC 182/2021).",
+            "mapa": {
+              "centro": "Inovação na gestão pública",
+              "ramos": [
+                {
+                  "t": "Conceito",
+                  "f": [
+                    "invenção: a ideia",
+                    "inovação: ideia em uso, com valor"
+                  ]
+                },
+                {
+                  "t": "Tipos",
+                  "f": [
+                    "produto ou serviço",
+                    "processo",
+                    "organizacional",
+                    "incremental × radical"
+                  ]
+                },
+                {
+                  "t": "Design thinking",
+                  "f": [
+                    "centrado nas pessoas",
+                    "divergir e convergir",
+                    "protótipo e teste"
+                  ]
+                },
+                {
+                  "t": "Laboratórios (Lei 14.129)",
+                  "f": [
+                    "abertos à sociedade",
+                    "experimentação",
+                    "10 diretrizes"
+                  ]
+                },
+                {
+                  "t": "Comprar inovação (LC 182)",
+                  "f": [
+                    "licitação especial",
+                    "CPSI: teste",
+                    "contrato de fornecimento"
+                  ]
+                },
+                {
+                  "t": "Sandbox regulatório",
+                  "f": [
+                    "autorização temporária",
+                    "normas afastadas",
+                    "limites do regulador"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "Invenção × inovação",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "O que é",
+                    "Exemplo"
+                  ],
+                  "linhas": [
+                    [
+                      "**Invenção**",
+                      "a ideia ou o protótipo novo, ainda sem uso",
+                      "um aplicativo desenvolvido e nunca posto no ar"
+                    ],
+                    [
+                      "**Inovação**",
+                      "a novidade **implementada**, que gera **valor**",
+                      "o aplicativo em uso, reduzindo a fila do atendimento"
+                    ],
+                    [
+                      "**Melhoria contínua**",
+                      "ajuste gradual do que já existe",
+                      "encurtar um formulário"
+                    ]
+                  ]
+                },
+                "depois": "No setor privado, o valor se mede em lucro e mercado. No setor público, mede-se em **valor público**: serviço melhor, mais acesso, menos custo, mais confiança.",
+                "atencao": "Sem **implementação** não há inovação. Criatividade gera ideias; inovação as põe em uso."
+              },
+              {
+                "t": "Tipos de inovação",
+                "tabela": {
+                  "cab": [
+                    "Critério",
+                    "Tipo",
+                    "Ideia"
+                  ],
+                  "linhas": [
+                    [
+                      "Objeto",
+                      "**de produto ou serviço**",
+                      "o que se entrega é novo ou muito melhorado"
+                    ],
+                    [
+                      "Objeto",
+                      "**de processo**",
+                      "muda o modo de produzir ou entregar"
+                    ],
+                    [
+                      "Objeto",
+                      "**organizacional**",
+                      "muda a forma de organizar o trabalho e as relações"
+                    ],
+                    [
+                      "Intensidade",
+                      "**incremental**",
+                      "melhora o que existe, com baixo risco"
+                    ],
+                    [
+                      "Intensidade",
+                      "**radical**",
+                      "rompe com o padrão anterior; mais risco e mais impacto"
+                    ],
+                    [
+                      "Origem das ideias",
+                      "**aberta**",
+                      "usa conhecimento de fora da organização: cidadãos, universidades, empresas"
+                    ]
+                  ]
+                },
+                "depois": "Fala-se em inovação **disruptiva** quando uma solução mais simples e barata acaba por substituir a que dominava."
+              },
+              {
+                "t": "Design thinking",
+                "texto": "**Design thinking** é uma abordagem de solução de problemas **centrada no ser humano**: começa pela necessidade de quem usa, e não pela solução pronta. Alterna momentos de **divergir** (abrir possibilidades) e de **convergir** (escolher).",
+                "passos": [
+                  "**Empatia** (ou imersão): observar e ouvir o usuário no contexto real.",
+                  "**Definição**: sintetizar o que se aprendeu e formular o problema certo.",
+                  "**Ideação**: gerar muitas ideias, sem julgamento prévio.",
+                  "**Prototipação**: dar forma simples e barata às melhores ideias.",
+                  "**Teste**: pôr o protótipo diante do usuário, aprender e voltar a etapas anteriores."
+                ],
+                "atencao": "O processo **não é linear**: é iterativo. Protótipo não é produto final; serve para **errar cedo e barato**.",
+                "depois": "Uma boa solução é **desejável** para as pessoas, **praticável** do ponto de vista técnico e **viável** do ponto de vista dos recursos."
+              },
+              {
+                "t": "Laboratórios de inovação (Lei 14.129/2021, arts. 44 e 45)",
+                "texto": "Os entes públicos **poderão** instituir laboratórios de inovação, **abertos à participação e à colaboração da sociedade**, para desenvolver e **experimentar** conceitos, ferramentas e métodos inovadores.",
+                "lista": [
+                  "servem à **gestão pública**, à prestação de **serviços públicos**, ao tratamento de dados produzidos pelo poder público e à **participação do cidadão** no controle da administração",
+                  "diretrizes: **colaboração** interinstitucional e com a sociedade; tecnologias **abertas e livres**; prototipação de softwares e **métodos ágeis**; foco no cidadão; políticas **orientadas por dados e evidências**; **difusão de conhecimento**"
+                ],
+                "atencao": "A lei **faculta**, não obriga, a criação dos laboratórios. E eles não são espaços fechados de servidores: a abertura à sociedade está na própria definição (art. 4º, VIII)."
+              },
+              {
+                "t": "Contratar solução inovadora (LC 182/2021, arts. 12 a 15)",
+                "texto": "O Marco Legal das Startups criou uma **modalidade especial de licitação** para **testar** soluções inovadoras, com dois fins: resolver demandas públicas que exijam solução inovadora com tecnologia e promover a inovação pelo **poder de compra do Estado**.",
+                "tabela": {
+                  "cab": [
+                    "Ponto",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "Objeto do edital",
+                      "pode limitar-se ao **problema** e aos resultados esperados; os licitantes propõem a solução"
+                    ],
+                    [
+                      "Quem julga",
+                      "comissão especial de no mínimo **3 pessoas**, com 1 servidor do órgão e 1 **professor de instituição pública de educação superior**"
+                    ],
+                    [
+                      "Habilitação",
+                      "**depois do julgamento**, só dos selecionados"
+                    ],
+                    [
+                      "**CPSI**",
+                      "Contrato Público para Solução Inovadora: até **12 meses**, prorrogável por até mais 12; teto de **R$ 1.600.000,00** no texto da lei"
+                    ],
+                    [
+                      "**Contrato de fornecimento**",
+                      "com a mesma contratada, **sem nova licitação**; até **24 meses**, prorrogável por até mais 24; até **5 vezes** o teto do CPSI"
+                    ]
+                  ]
+                },
+                "atencao": "O preço **não é o critério central**: pesam o potencial de resolver o problema, o grau de desenvolvimento e a viabilidade da solução. E pode haver **risco tecnológico**: a Administração paga pelo trabalho feito mesmo que o resultado não venha (art. 14, § 5º)."
+              },
+              {
+                "t": "Sandbox regulatório (LC 182/2021, arts. 2º, II, e 11)",
+                "texto": "**Sandbox regulatório** é o ambiente regulatório experimental: condições especiais simplificadas para que os participantes recebam **autorização temporária** e testem modelos de negócio, técnicas e tecnologias inovadoras.",
+                "lista": [
+                  "quem cria: órgãos e entidades com **competência de regulamentação setorial**, sozinhos ou em colaboração",
+                  "o que fazem: **afastam a incidência de normas sob sua competência** em relação aos participantes",
+                  "o que definem: os **critérios de seleção**, a **duração e o alcance** da suspensão e as **normas abrangidas**"
+                ],
+                "atencao": "O regulador só afasta normas **de sua própria competência**, por tempo **limitado** e dentro de critérios fixados antes. Sandbox não é desregulação.",
+                "porque": "Testar em pequena escala, com supervisão, mostra os riscos reais de uma novidade antes de a regra definitiva ser escrita."
+              },
+              {
+                "t": "O que trava e o que ajuda a inovar no setor público",
+                "tabela": {
+                  "cab": [
+                    "Barreiras",
+                    "Indutores"
+                  ],
+                  "linhas": [
+                    [
+                      "aversão ao risco e medo de responsabilização",
+                      "tolerância ao erro em experimentos controlados"
+                    ],
+                    [
+                      "estruturas rígidas e trabalho em silos",
+                      "equipes multidisciplinares e colaboração"
+                    ],
+                    [
+                      "foco no procedimento",
+                      "foco no usuário e no resultado"
+                    ],
+                    [
+                      "compras que exigem a solução já especificada",
+                      "compras que partem do problema"
+                    ]
+                  ]
+                },
+                "depois": "A Lei 14.133/2021 também ajuda: **incentivar a inovação** é objetivo da licitação (art. 11, IV), e o **diálogo competitivo** serve a objetos com inovação tecnológica ou técnica (art. 32)."
+              }
+            ]
+          },
+          "chave": [
+            "Inovação = novidade implementada que gera valor; no setor público, valor público.",
+            "Incremental melhora o que existe; radical rompe com o padrão.",
+            "Design thinking: empatia, definição, ideação, prototipação e teste; centrado no usuário e iterativo.",
+            "Laboratório de inovação: facultativo e aberto à sociedade.",
+            "CPSI: até 12 meses mais 12; contrato de fornecimento sem nova licitação: até 24 mais 24.",
+            "Sandbox: autorização temporária, com afastamento de normas da competência do próprio regulador."
+          ],
+          "armadilhas": [
+            "A banca trata invenção e inovação como sinônimos; o certo é que só há inovação quando a novidade é implementada e gera valor.",
+            "A banca diz que o design thinking parte da solução técnica e segue etapas lineares; o certo é partir do usuário, em ciclos iterativos.",
+            "A banca diz que os entes devem instituir laboratórios de inovação; o certo é que poderão.",
+            "A banca diz que, depois do CPSI, o fornecimento exige nova licitação; o certo é que pode ser contratado com a mesma empresa, sem nova licitação.",
+            "A banca diz que no sandbox o regulador afasta qualquer norma; o certo é só as de sua competência, por tempo e alcance definidos."
+          ]
+        },
+        {
+          "id": "ge-digital",
+          "nome": "Mentalidade digital e serviços centrados no usuário",
+          "resumo": "Digitização × digitalização × transformação digital, mentalidade digital, tecnologias na gestão e na decisão, serviços digitais centrados no usuário (jornada, experiência, acessibilidade, linguagem simples) e redesenho e automação de processos.",
+          "simples": "Escanear um papel é só trocar o suporte. Fazer o processo inteiro correr no computador já é um passo adiante. Transformação digital é mais: é repensar o serviço a partir de quem usa, aproveitando o que a tecnologia permite. Isso pede uma mentalidade: decidir com dados, testar em pequeno, corrigir rápido e trabalhar junto. Um bom serviço digital é fácil de achar, de entender e de usar por qualquer pessoa, inclusive por quem tem deficiência ou pouca familiaridade com a internet. E, antes de automatizar um processo, é preciso simplificá-lo.",
+          "artigos": [
+            "lei14129:1",
+            "lei14129:3",
+            "lei14129:4",
+            "lei14129:14",
+            "lei14129:18",
+            "lei14129:19",
+            "lei14129:24",
+            "lei13460:5"
+          ],
+          "licao": {
+            "ideia": "Tecnologia sozinha não transforma: **transformação digital** é mudar o modo de trabalhar e de servir, **a partir do usuário**, usando o digital. Isso exige **mentalidade digital**, serviços simples, acessíveis e em linguagem clara, e processos **redesenhados antes de automatizados**.",
+            "mapa": {
+              "centro": "Mentalidade e serviços digitais",
+              "ramos": [
+                {
+                  "t": "Três degraus",
+                  "f": [
+                    "digitização: o suporte",
+                    "digitalização: o processo",
+                    "transformação: o modelo"
+                  ]
+                },
+                {
+                  "t": "Mentalidade digital",
+                  "f": [
+                    "foco no usuário",
+                    "dados",
+                    "experimentar e aprender",
+                    "colaborar"
+                  ]
+                },
+                {
+                  "t": "Tecnologias",
+                  "f": [
+                    "nuvem",
+                    "dados e BI",
+                    "IA",
+                    "interoperabilidade"
+                  ]
+                },
+                {
+                  "t": "Lei 14.129/2021",
+                  "f": [
+                    "autosserviço",
+                    "presencial preservado",
+                    "plataformas de governo digital"
+                  ]
+                },
+                {
+                  "t": "Serviço centrado no usuário",
+                  "f": [
+                    "jornada",
+                    "experiência",
+                    "acessibilidade",
+                    "linguagem simples"
+                  ]
+                },
+                {
+                  "t": "Processos",
+                  "f": [
+                    "simplificar",
+                    "redesenhar",
+                    "automatizar"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "Digitização × digitalização × transformação digital",
+                "tabela": {
+                  "cab": [
+                    "Degrau",
+                    "O que muda",
+                    "Exemplo"
+                  ],
+                  "linhas": [
+                    [
+                      "**Digitização**",
+                      "o **suporte**: a informação analógica vira digital",
+                      "escanear o requerimento de papel"
+                    ],
+                    [
+                      "**Digitalização**",
+                      "o **processo**: o trabalho passa a correr em meio digital",
+                      "o requerimento é preenchido e tramita em sistema"
+                    ],
+                    [
+                      "**Transformação digital**",
+                      "o **modelo** de gestão e de serviço, a cultura e a relação com o usuário",
+                      "o órgão cruza os dados que já tem e concede o direito sem que o cidadão precise pedir"
+                    ]
+                  ]
+                },
+                "atencao": "No uso comum, e no próprio edital, **digitalização** pode nomear os dois primeiros degraus. O que a banca cobra é a diferença de **profundidade**: transformação digital não é comprar tecnologia nem pôr o formulário de papel na tela."
+              },
+              {
+                "t": "Mentalidade digital",
+                "texto": "**Mentalidade digital** é o conjunto de atitudes que permite a pessoas e organizações aproveitar o digital. É **cultura**, não domínio de ferramenta.",
+                "lista": [
+                  "**foco no usuário**: o serviço é pensado de fora para dentro",
+                  "**decisão orientada por dados** e evidências, e não só por intuição ou hierarquia",
+                  "**experimentação**: testar em pequena escala, medir, corrigir e aprender com o erro",
+                  "**colaboração** entre áreas e com a sociedade, em vez de silos",
+                  "**agilidade**: entregas curtas e frequentes, com adaptação à mudança",
+                  "**aprendizado contínuo** e abertura ao novo"
+                ],
+                "atencao": "Saber operar sistemas é **letramento digital**. A mentalidade digital vai além: é a disposição de mudar o modo de trabalhar."
+              },
+              {
+                "t": "Tecnologias digitais na gestão e na decisão",
+                "tabela": {
+                  "cab": [
+                    "Tecnologia",
+                    "O que traz para a gestão"
+                  ],
+                  "linhas": [
+                    [
+                      "**Computação em nuvem**",
+                      "infraestrutura sob demanda, que cresce ou diminui conforme o uso"
+                    ],
+                    [
+                      "**Big data, analytics e BI**",
+                      "painéis e análises que apoiam a **tomada de decisão** com dados"
+                    ],
+                    [
+                      "**Inteligência artificial**",
+                      "classificação, previsão e geração de conteúdo em grande volume"
+                    ],
+                    [
+                      "**Interoperabilidade** e APIs",
+                      "sistemas que trocam dados entre si; o cidadão não reapresenta o que o Estado já tem"
+                    ],
+                    [
+                      "**Plataformas digitais**",
+                      "canal único de acesso a informações e serviços"
+                    ]
+                  ]
+                },
+                "depois": "A Lei 14.129/2021 fala em **governo como plataforma**: infraestrutura tecnológica que facilita o uso de dados de acesso público e a interação entre diversos agentes, para estimular a inovação e a prestação de serviços (art. 4º, VII)."
+              },
+              {
+                "t": "Prestação digital de serviços na Lei 14.129/2021",
+                "tabela": {
+                  "cab": [
+                    "Ponto",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "Objeto da lei",
+                      "aumento da **eficiência** por meio da desburocratização, da inovação, da **transformação digital** e da participação do cidadão (art. 1º)"
+                    ],
+                    [
+                      "Acesso",
+                      "tecnologias de **amplo acesso** pela população, inclusive de baixa renda ou de áreas rurais e isoladas (art. 14)"
+                    ],
+                    [
+                      "Autosserviço",
+                      "acesso ao serviço digital **sem mediação humana**; é o meio **preferencial** (art. 14, parágrafo único)"
+                    ],
+                    [
+                      "Componentes essenciais",
+                      "**Base Nacional de Serviços Públicos**, **Cartas de Serviços ao Usuário** e **Plataformas de Governo Digital** (art. 18)"
+                    ]
+                  ]
+                },
+                "atencao": "O digital **não extingue o presencial**: a prestação digital ocorre **sem prejuízo do direito do cidadão a atendimento presencial** (art. 14), cuja permanência é diretriz da lei (art. 3º, XVI)."
+              },
+              {
+                "t": "Serviço centrado no usuário: design, jornada e experiência",
+                "texto": "**Design de serviços** é projetar o serviço inteiro, e não só a tela, a partir das necessidades de quem o usa e com a participação dessa pessoa.",
+                "tabela": {
+                  "cab": [
+                    "Conceito",
+                    "O que é"
+                  ],
+                  "linhas": [
+                    [
+                      "**Jornada do usuário**",
+                      "o caminho completo da pessoa, da necessidade ao resultado, com cada etapa, **ponto de contato** e dificuldade"
+                    ],
+                    [
+                      "**Persona**",
+                      "perfil fictício que representa um grupo de usuários reais"
+                    ],
+                    [
+                      "**Experiência do usuário (UX)**",
+                      "o conjunto das percepções da pessoa ao usar o serviço: utilidade, facilidade, confiança"
+                    ],
+                    [
+                      "**Interface (UI)**",
+                      "a parte visível com que a pessoa interage: telas, botões, textos"
+                    ]
+                  ]
+                },
+                "atencao": "UX **não se resume** à interface: uma tela bonita num serviço que pede dez documentos continua sendo má experiência.",
+                "depois": "A lei manda **realizar testes e pesquisas com os usuários** para oferecer serviços simples, intuitivos, acessíveis e personalizados, e melhorar os serviços com base na **avaliação de satisfação** (art. 24, II e VIII)."
+              },
+              {
+                "t": "Acessibilidade digital × linguagem simples",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Acessibilidade digital",
+                    "Linguagem simples"
+                  ],
+                  "linhas": [
+                    [
+                      "Barreira que remove",
+                      "a de **uso**: o serviço funciona para pessoas com deficiência ou mobilidade reduzida",
+                      "a de **compreensão**: a pessoa entende na primeira leitura"
+                    ],
+                    [
+                      "Como",
+                      "conteúdo **perceptível, operável, compreensível e robusto**: texto alternativo em imagens, navegação por teclado, contraste, legendas",
+                      "frases curtas, ordem direta, palavras comuns e a informação principal primeiro"
+                    ],
+                    [
+                      "Na lei",
+                      "Lei 14.129/2021, art. 3º, XIX",
+                      "Lei 14.129/2021, art. 3º, VII (linguagem clara e compreensível a qualquer cidadão); Lei 13.460/2017, art. 5º, XIV"
+                    ]
+                  ]
+                },
+                "atencao": "Linguagem simples não é linguagem informal nem pobre: o conteúdo continua correto e completo."
+              },
+              {
+                "t": "Digitalizar, redesenhar e automatizar processos de trabalho",
+                "passos": [
+                  "**Mapear** o processo como ele é e ouvir quem executa e quem usa.",
+                  "**Simplificar**: cortar etapas, exigências e documentos que não geram valor.",
+                  "**Redesenhar** o processo como ele deve ser.",
+                  "**Digitalizar** o novo fluxo, de ponta a ponta.",
+                  "**Automatizar** as tarefas repetitivas e baseadas em regras, e **monitorar** o resultado."
+                ],
+                "atencao": "A ordem importa: automatizar o processo ruim só faz o erro andar mais rápido.",
+                "depois": "A Lei 14.129/2021 dá a direção do redesenho: **eliminar formalidades** cujo custo supere o risco (art. 3º, XI), fazer as exigências **de uma única vez** (XII), **não exigir prova de fato já comprovado** (XIII) e usar a tecnologia para **otimizar processos de trabalho** (VIII)."
+              }
+            ]
+          },
+          "chave": [
+            "Digitização muda o suporte; digitalização, o processo; transformação digital, o modelo e a cultura.",
+            "Mentalidade digital é cultura: usuário no centro, dados, experimentação, colaboração e agilidade.",
+            "Lei 14.129/2021: autosserviço preferencial, sem prejuízo do atendimento presencial.",
+            "UX é a experiência inteira; UI é só a interface.",
+            "Acessibilidade remove barreira de uso; linguagem simples, barreira de compreensão.",
+            "Primeiro simplificar e redesenhar; depois digitalizar e automatizar."
+          ],
+          "armadilhas": [
+            "A banca diz que transformação digital é converter documentos em papel para o meio digital; o certo é que isso é digitização, e a transformação muda o modelo de serviço e a cultura.",
+            "A banca diz que mentalidade digital é dominar ferramentas tecnológicas; o certo é que é um conjunto de atitudes, como foco no usuário e experimentação.",
+            "A banca diz que a prestação digital substitui o atendimento presencial; o certo é que a lei preserva o direito ao atendimento presencial.",
+            "A banca trata experiência do usuário como sinônimo de interface; o certo é que a interface é só uma parte da experiência.",
+            "A banca diz que se deve automatizar o processo e depois redesenhá-lo; o certo é o inverso."
+          ]
+        },
+        {
+          "id": "ge-ia",
+          "nome": "Inteligência artificial no trabalho do setor público",
+          "resumo": "O que é IA generativa e para que serve no serviço público, supervisão humana, verificação de resultados (alucinação e viés) e proteção de dados pessoais e de informações sigilosas (LGPD e LAI).",
+          "simples": "A IA generativa é um programa que aprendeu com uma quantidade enorme de textos e imagens e, a partir de um pedido, produz conteúdo novo: resume, redige, traduz, responde. No serviço público ela poupa tempo em tarefas de escritório, mas tem limites. Às vezes inventa fatos com toda a segurança (alucinação) e pode repetir preconceitos dos dados com que aprendeu (viés). Por isso uma pessoa confere o resultado e continua responsável por ele. E há um cuidado básico: não colocar dados pessoais nem informação sigilosa em ferramenta que o órgão não autorizou.",
+          "artigos": [
+            "lgpd:5",
+            "lgpd:6",
+            "lgpd:20",
+            "lgpd:23",
+            "lgpd:46",
+            "lgpd:47",
+            "lai:4",
+            "lai:6",
+            "lai:22",
+            "lai:25",
+            "lai:31",
+            "lai:32"
+          ],
+          "licao": {
+            "ideia": "A **IA generativa** produz conteúdo provável, não necessariamente verdadeiro. No serviço público ela apoia o trabalho, mas não substitui o agente: há sempre **supervisão humana**, **verificação** do que foi gerado e proteção dos **dados pessoais** (LGPD) e das **informações sigilosas** (LAI).",
+            "mapa": {
+              "centro": "IA no setor público",
+              "ramos": [
+                {
+                  "t": "O que é",
+                  "f": [
+                    "aprende padrões dos dados",
+                    "generativa: cria conteúdo",
+                    "LLM: modelo de linguagem"
+                  ]
+                },
+                {
+                  "t": "Para que serve",
+                  "f": [
+                    "resumir e redigir",
+                    "classificar e triar",
+                    "atender e traduzir"
+                  ]
+                },
+                {
+                  "t": "Limites",
+                  "f": [
+                    "alucinação",
+                    "viés",
+                    "desatualização",
+                    "opacidade"
+                  ]
+                },
+                {
+                  "t": "Supervisão humana",
+                  "f": [
+                    "a pessoa decide",
+                    "a pessoa responde",
+                    "revisão (LGPD, art. 20)"
+                  ]
+                },
+                {
+                  "t": "Verificação",
+                  "f": [
+                    "conferir na fonte",
+                    "checar normas e números",
+                    "registrar o uso"
+                  ]
+                },
+                {
+                  "t": "Proteção",
+                  "f": [
+                    "dados pessoais: LGPD",
+                    "sigilo: LAI",
+                    "ferramenta autorizada"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "IA × aprendizado de máquina × IA generativa",
+                "tabela": {
+                  "cab": [
+                    "Termo",
+                    "O que é"
+                  ],
+                  "linhas": [
+                    [
+                      "**Inteligência artificial**",
+                      "sistemas que executam tarefas que normalmente exigiriam inteligência humana, como reconhecer, prever e decidir"
+                    ],
+                    [
+                      "**Aprendizado de máquina**",
+                      "ramo da IA em que o sistema **aprende padrões a partir de dados**, em vez de seguir só regras escritas por alguém"
+                    ],
+                    [
+                      "**IA generativa**",
+                      "modelos que **criam conteúdo novo** (texto, imagem, áudio, código) a partir dos padrões aprendidos"
+                    ],
+                    [
+                      "**Modelo de linguagem de grande escala (LLM)**",
+                      "IA generativa de texto: calcula a **continuação mais provável** de uma sequência de palavras"
+                    ],
+                    [
+                      "**Prompt**",
+                      "a instrução dada à ferramenta"
+                    ]
+                  ]
+                },
+                "atencao": "O modelo de linguagem **não consulta uma base de fatos**: ele gera o texto mais provável. Por isso pode escrever algo fluente e errado."
+              },
+              {
+                "t": "Para que serve no serviço público",
+                "lista": [
+                  "**resumir** processos, relatórios e contribuições de consultas públicas",
+                  "**redigir rascunhos** de ofícios, notas e respostas, que o servidor revisa",
+                  "**classificar e triar** demandas, como manifestações de ouvidoria",
+                  "**atender** o cidadão em assistentes virtuais, para dúvidas frequentes",
+                  "**traduzir**, adaptar para **linguagem simples** e apoiar a escrita de **código**"
+                ],
+                "ex": "Um servidor pede à ferramenta o resumo de 300 contribuições de uma consulta pública. Ele ganha horas, mas confere por amostragem se o resumo corresponde aos textos e assina a análise como sua.",
+                "atencao": "O resultado da IA é **insumo**, não decisão. O ato administrativo continua sendo do agente competente, que o motiva."
+              },
+              {
+                "t": "Os limites: alucinação × viés",
+                "tabela": {
+                  "cab": [
+                    "Risco",
+                    "O que é",
+                    "Como reduzir"
+                  ],
+                  "linhas": [
+                    [
+                      "**Alucinação**",
+                      "resposta **plausível, mas falsa ou inventada**: lei, julgado, número ou citação que não existem",
+                      "conferir cada fato na **fonte primária**"
+                    ],
+                    [
+                      "**Viés**",
+                      "o modelo **reproduz distorções e preconceitos** presentes nos dados de treino",
+                      "testar com casos variados; revisão humana; não usar para discriminar"
+                    ],
+                    [
+                      "**Desatualização**",
+                      "o modelo desconhece o que ocorreu depois do seu treinamento",
+                      "fornecer o texto vigente e conferir a data"
+                    ],
+                    [
+                      "**Opacidade**",
+                      "é difícil explicar por que o modelo chegou àquela resposta",
+                      "registrar o uso e motivar a decisão com fundamentos próprios"
+                    ]
+                  ]
+                },
+                "atencao": "Alucinação **não é** erro de digitação nem falha rara: decorre do modo como o modelo funciona. E o tom **confiante** da resposta não indica acerto."
+              },
+              {
+                "t": "Supervisão humana",
+                "texto": "**Supervisão humana** é manter uma pessoa capaz de **compreender, acompanhar, corrigir e recusar** o resultado do sistema. Quanto maior o impacto sobre direitos, mais forte ela precisa ser.",
+                "tabela": {
+                  "cab": [
+                    "Arranjo",
+                    "Papel da pessoa"
+                  ],
+                  "linhas": [
+                    [
+                      "**Humano no circuito** (human in the loop)",
+                      "a pessoa **aprova cada resultado** antes de ele produzir efeito"
+                    ],
+                    [
+                      "**Humano sobre o circuito** (human on the loop)",
+                      "o sistema opera e a pessoa **monitora**, podendo intervir e interromper"
+                    ]
+                  ]
+                },
+                "depois": "Na LGPD, o titular pode **solicitar a revisão** de decisões tomadas **unicamente** com base em tratamento automatizado que afetem seus interesses, e o controlador informa os **critérios e procedimentos** usados, observados os segredos comercial e industrial (art. 20).",
+                "atencao": "A responsabilidade **não se transfere à máquina**: quem assina responde. E o art. 20 da LGPD garante a revisão, mas o texto vigente **não exige** que ela seja feita por pessoa natural."
+              },
+              {
+                "t": "Verificação de resultados",
+                "passos": [
+                  "**Conferir os fatos**: toda norma, artigo, julgado, data e número citados são checados na fonte oficial.",
+                  "**Conferir a lógica**: a conclusão decorre mesmo das premissas e do caso concreto?",
+                  "**Procurar viés**: o texto trata de forma desigual pessoas ou grupos sem razão legítima?",
+                  "**Registrar**: deixar claro, quando couber, que houve apoio de IA, e guardar o que foi conferido."
+                ],
+                "porque": "O ato administrativo precisa de **motivação verdadeira**. Uma citação inventada pela ferramenta vicia o ato e compromete quem o assinou."
+              },
+              {
+                "t": "Dados pessoais: o que a LGPD exige",
+                "texto": "Inserir dados pessoais num prompt é **tratamento de dados** (art. 5º, X). O órgão continua obrigado a todos os princípios da LGPD, e o poder público só trata dados para cumprir sua **finalidade pública** e suas competências legais (art. 23).",
+                "tabela": {
+                  "cab": [
+                    "Princípio (art. 6º)",
+                    "No uso de IA"
+                  ],
+                  "linhas": [
+                    [
+                      "**Finalidade** e adequação",
+                      "usar o dado só para o propósito legítimo e informado; não reaproveitá-lo para outro fim"
+                    ],
+                    [
+                      "**Necessidade**",
+                      "pôr na ferramenta o **mínimo**: retirar nomes, CPF e o que não for preciso"
+                    ],
+                    [
+                      "**Segurança** e prevenção",
+                      "usar só ferramenta **autorizada pelo órgão**, com medidas técnicas e administrativas (art. 46)"
+                    ],
+                    [
+                      "**Não discriminação**",
+                      "não usar o resultado para fins discriminatórios ilícitos ou abusivos"
+                    ],
+                    [
+                      "**Responsabilização e prestação de contas**",
+                      "conseguir demonstrar as medidas adotadas"
+                    ]
+                  ]
+                },
+                "atencao": "O dever de segurança alcança **qualquer pessoa que intervenha** no tratamento e vale **mesmo após o seu término** (art. 47)."
+              },
+              {
+                "t": "Informações sigilosas e pessoais: o que a LAI exige",
+                "tabela": {
+                  "cab": [
+                    "Informação",
+                    "O que é",
+                    "Cuidado"
+                  ],
+                  "linhas": [
+                    [
+                      "**Sigilosa** (art. 4º, III)",
+                      "submetida **temporariamente** a restrição de acesso por ser imprescindível à segurança da sociedade e do Estado",
+                      "acesso restrito a quem tem **necessidade de conhecer** e é credenciado (art. 25)"
+                    ],
+                    [
+                      "**Pessoal** (arts. 4º, IV, e 31)",
+                      "relacionada a pessoa natural identificada ou identificável",
+                      "a relativa à intimidade, vida privada, honra e imagem tem acesso restrito a agentes autorizados e à própria pessoa"
+                    ],
+                    [
+                      "**Pública**",
+                      "a que não tem restrição de acesso",
+                      "pode ser usada, com a verificação de sempre"
+                    ]
+                  ]
+                },
+                "depois": "Além da informação classificada, continuam protegidas as **demais hipóteses legais de sigilo**, o segredo de justiça e o segredo industrial (art. 22).",
+                "atencao": "**Divulgar ou permitir acesso indevido** a informação sigilosa ou pessoal é conduta ilícita do agente público (art. 32, IV), punida no mínimo com **suspensão** no regime da Lei 8.112/1990 (art. 32, § 1º, II). Colar esse conteúdo em ferramenta externa não autorizada é expô-lo a terceiro."
+              }
+            ]
+          },
+          "chave": [
+            "IA generativa cria conteúdo novo e provável; não consulta uma base de fatos.",
+            "Alucinação: resposta plausível e falsa. Viés: distorção herdada dos dados de treino.",
+            "Supervisão humana: a pessoa compreende, corrige e pode recusar; a responsabilidade é de quem assina.",
+            "LGPD, art. 20: direito de solicitar revisão de decisão tomada unicamente por tratamento automatizado.",
+            "Prompt com dado pessoal é tratamento: finalidade pública, mínimo necessário e ferramenta autorizada.",
+            "LAI, art. 32, IV: permitir acesso indevido a informação sigilosa ou pessoal é ilícito funcional."
+          ],
+          "armadilhas": [
+            "A banca diz que a IA generativa busca respostas em uma base de fatos verificados; o certo é que ela gera o conteúdo mais provável, que pode ser falso.",
+            "A banca chama de viés a resposta inventada; o certo é que isso é alucinação, e viés é a reprodução de distorções dos dados de treino.",
+            "A banca diz que o uso de IA transfere a responsabilidade ao fornecedor da ferramenta; o certo é que o agente público continua responsável pelo ato.",
+            "A banca diz que a LGPD assegura revisão por pessoa natural de qualquer decisão automatizada; o certo é o direito de solicitar revisão das decisões tomadas unicamente por tratamento automatizado, sem exigência expressa de revisor humano."
           ]
         }
       ]
