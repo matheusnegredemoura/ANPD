@@ -5,13 +5,13 @@ bloco: economia
 // em que se julga a inferência, o desenho ou o método).
 
 === mp4-01
-gab: C
+gab: E
 tema: mp-dados
 ref: doutrina Estatística aplicada (métodos quantitativos)
-armadilha: caso
+armadilha: extrapolacao
 dif: 3
-enunciado: Situação hipotética: em base de fiscalização, cada empresa tem registrados o código numérico do setor econômico (de 1 a 21, atribuído pela ordem alfabética dos setores) e o porte (micro, pequena, média ou grande). Um analista calculou a média dos códigos de setor e a mediana do porte. Assertiva: apenas o segundo cálculo tem significado, pois o código de setor, embora numérico, é variável nominal, e o porte é variável ordinal.
-comentario: Certo. O algarismo usado como rótulo não torna a variável quantitativa: os setores só se distinguem, sem ordem nem distância, de modo que a média dos códigos nada mede. No porte há ordem entre as categorias, o que basta para a mediana (e para a moda), embora não para a média.
+enunciado: Situação hipotética: em base de fiscalização, cada empresa tem registrados o código numérico do setor econômico (de 1 a 21, atribuído pela ordem alfabética dos setores) e o porte (micro, pequena, média ou grande). Um analista calculou a média e a moda dos códigos de setor e a mediana do porte. Assertiva: dos três cálculos, apenas a mediana do porte tem significado, pois o código de setor, embora numérico, identifica categorias de variável nominal, que não comporta medidas de posição.
+comentario: Errado. A média dos códigos de fato nada mede, pois os setores só se distinguem, sem ordem nem distância. A moda, porém, é medida de posição aplicável a variável nominal: indica o setor mais frequente na base. A mediana do porte vale porque há ordem entre as categorias, o que basta para ela, embora não para a média.
 
 === mp4-02
 gab: E
@@ -28,17 +28,17 @@ tema: mp-dados
 ref: doutrina Estatística aplicada (métodos quantitativos)
 armadilha: caso
 dif: 3
-enunciado: Situação hipotética: em certo ano, uma agência aplicou dez multas: nove entre R$ 10 mil e R$ 50 mil e uma de R$ 5 milhões. Ao revisar a base, verificou-se que a maior multa era, na verdade, de R$ 50 milhões. Assertiva: a correção eleva a média e o desvio padrão dos valores, mas deixa a mediana inalterada.
-comentario: Certo. A mediana depende apenas da posição central dos valores ordenados (aqui, a média do quinto e do sexto), e a maior multa continua sendo a maior. Média e desvio padrão usam todos os valores e são puxados pelo extremo. Por isso a mediana é a medida indicada para o valor típico em distribuições com valores discrepantes.
+enunciado: Situação hipotética: em certo ano, uma agência aplicou dez multas: nove entre R$ 10 mil e R$ 50 mil e uma de R$ 5 milhões. Ao revisar a base, verificou-se que a maior multa era, na verdade, de R$ 50 milhões. Assertiva: a correção eleva em R$ 4,5 milhões a média dos valores e aumenta o desvio padrão, mas deixa a mediana inalterada.
+comentario: Certo. A soma das multas cresce R$ 45 milhões, e a média, um décimo disso, pois são dez valores. A mediana depende apenas da posição central dos valores ordenados (aqui, a média do quinto e do sexto), e a maior multa continua sendo a maior. O desvio padrão usa todos os valores e é puxado pelo extremo. Por isso a mediana é a medida indicada para o valor típico em distribuições com valores discrepantes.
 
 === mp4-04
 gab: C
 tema: mp-dados
 ref: doutrina Estatística aplicada (métodos quantitativos)
 armadilha: interpretacao
-dif: 2
-enunciado: Situação hipotética: os tempos de resposta a requisições de titulares em uma empresa concentram-se em dois grupos: respostas automatizadas, em torno de 2 dias, e respostas manuais, em torno de 25 dias; a média geral é de 14 dias, e quase nenhuma requisição leva entre 10 e 18 dias. Assertiva: a distribuição é bimodal, e a média, embora corretamente calculada, corresponde a um tempo que quase nenhuma requisição leva, de modo que descrever os dois grupos separadamente informa mais do que ela.
-comentario: Certo. A moda indica onde os dados se concentram, e aqui há duas concentrações. A média de 14 dias cai no vale entre elas e não representa nenhum dos grupos. Medida de posição única só resume bem distribuições com uma concentração; fora disso, convém relatar as modas ou separar os grupos.
+dif: 3
+enunciado: Situação hipotética: os tempos de resposta a requisições de titulares em uma empresa concentram-se em dois grupos: respostas automatizadas, em torno de 2 dias, e respostas manuais, em torno de 30 dias; a média geral é de 23 dias, e quase nenhuma requisição leva entre 8 e 25 dias. Assertiva: a distribuição é bimodal, a média corresponde a um tempo que quase nenhuma requisição leva e, por estar mais próxima do grupo das respostas manuais, indica que estas são mais numerosas que as automatizadas.
+comentario: Certo. Há duas concentrações de valores, e a média de 23 dias cai no vale entre elas, sem representar nenhum dos grupos. A média geral é a média ponderada dos dois grupos e fica mais perto daquele que reúne mais observações: com grupos em torno de 2 e de 30 dias, o valor 23 corresponde a cerca de três respostas manuais para cada automatizada. Em distribuição assim, informa mais descrever os grupos em separado.
 
 === mp4-05
 gab: E
@@ -50,13 +50,13 @@ enunciado: Situação hipotética: um órgão passou a contar o tempo de respost
 comentario: Errado. Somar uma constante a todos os valores desloca a distribuição inteira: média e mediana sobem na mesma medida, 3 dias. O que não muda é a dispersão: as distâncias de cada valor à média permanecem as mesmas, e com elas a variância e o desvio padrão. O item acerta quanto ao desvio padrão e erra quanto à mediana.
 
 === mp4-06
-gab: E
+gab: C
 tema: mp-dados
 ref: doutrina Estatística aplicada (métodos quantitativos)
-armadilha: causalidade
+armadilha: comparacao
 dif: 3
-enunciado: Situação hipotética: duas regionais de uma agência têm o mesmo tempo médio de análise de processos, 20 dias, com distribuições aproximadamente simétricas; o desvio padrão é de 2 dias na regional A e de 12 dias na regional B. Assertiva: como as médias coincidem, a proporção de processos que levam mais de 40 dias é praticamente a mesma nas duas regionais.
-comentario: Errado. A média igual não torna iguais as caudas. Na regional A, 40 dias estão a dez desvios padrão da média, valor praticamente inalcançável; na B, a menos de dois desvios, de modo que uma parcela não desprezível dos processos passa desse prazo. Medida de posição sem medida de dispersão não descreve o risco de atrasos longos.
+enunciado: Situação hipotética: duas regionais de uma agência têm o mesmo tempo médio de análise de processos, 30 dias, com distribuições aproximadamente normais; o desvio padrão é de 2 dias na regional A e de 10 dias na regional B. Assertiva: processos que levam mais de 40 dias são praticamente inexistentes na regional A, em que esse tempo está a cinco desvios padrão da média, mas não na regional B, em que está a apenas um desvio padrão dela.
+comentario: Certo. A média igual não torna iguais as caudas. A distância de 10 dias até a média equivale a cinco desvios padrão em A (10 ÷ 2) e a um desvio padrão em B (10 ÷ 10). Em distribuição normal, quase nada fica além de cinco desvios, ao passo que cerca de um sexto das observações supera a média em mais de um desvio. Medida de posição sem medida de dispersão não descreve o risco de atrasos longos.
 
 === mp4-07
 gab: C
@@ -73,8 +73,8 @@ tema: mp-dados
 ref: doutrina Estatística aplicada (métodos quantitativos)
 armadilha: interpretacao
 dif: 3
-enunciado: Situação hipotética: relatório informa que as multas aplicadas por uma agência em certo ano tiveram média de R$ 480 mil e mediana de R$ 60 mil. Assertiva: os dois números são compatíveis entre si: ao menos metade das multas ficou em R$ 60 mil ou menos, e a média foi elevada por poucas multas de valor muito alto, quadro típico de assimetria à direita.
-comentario: Certo. A mediana divide as multas ordenadas ao meio, de modo que ao menos metade delas ficou em R$ 60 mil ou menos. A média muito acima da mediana revela cauda longa de valores altos, isto é, assimetria à direita (positiva). Nessas distribuições, a maioria das observações fica abaixo da média, e a mediana descreve melhor o valor típico.
+enunciado: Situação hipotética: relatório informa que as 200 multas aplicadas por uma agência em certo ano tiveram média de R$ 480 mil e mediana de R$ 60 mil. Assertiva: os dados permitem concluir que o total aplicado foi de R$ 96 milhões e que as multas de até R$ 60 mil, embora sejam pelo menos metade das aplicadas, respondem por parcela pequena desse total.
+comentario: Certo. O total é a média multiplicada pelo número de multas: 200 × 480 mil = R$ 96 milhões. Pela mediana, ao menos cem multas não passaram de R$ 60 mil; mesmo que quase todas estivessem nesse limite, somariam menos de R$ 12 milhões. A maior parte do valor vem, portanto, de poucas multas muito altas, quadro típico de assimetria à direita, em que a média supera em muito a mediana.
 
 === mp4-09
 gab: C
@@ -104,22 +104,22 @@ enunciado: Situação hipotética: a partir de cadastro com 10.000 controladores
 comentario: Errado. Trata-se de amostragem sistemática, que é probabilística: o sorteio do ponto de partida dá a cada controlador a mesma probabilidade conhecida (1 em 20) de entrar na amostra. O cuidado próprio do método é outro: se a lista tiver periodicidade que coincida com o intervalo, a amostra pode sair enviesada.
 
 === mp4-12
-gab: E
-tema: mp-dados
-ref: doutrina Estatística aplicada (métodos quantitativos)
-armadilha: extrapolacao
-dif: 3
-enunciado: Situação hipotética: pesquisa de satisfação com um serviço público ficou aberta no sítio do órgão e foi respondida por 3.000 usuários que decidiram participar; o relatório apresentou os resultados com margem de erro de 1,8 ponto percentual, calculada pelo tamanho da amostra. Assertiva: dado o grande número de respostas, a margem de erro informada mede adequadamente a precisão das estimativas para o conjunto dos usuários do serviço.
-comentario: Errado. A margem de erro pressupõe amostra probabilística, em que cada elemento tem probabilidade conhecida de seleção. Aqui os respondentes se autosselecionaram, e quem decide responder pode diferir de quem não responde (os mais insatisfeitos, por exemplo). Aumentar o número de respostas reduz o erro aleatório, mas não corrige o viés de seleção.
-
-=== mp4-13
 gab: C
 tema: mp-dados
 ref: doutrina Estatística aplicada (métodos quantitativos)
-armadilha: caso
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: pesquisa de satisfação com um serviço público ficou aberta no sítio do órgão e foi respondida por 3.000 usuários que decidiram participar; o relatório apresentou os resultados com margem de erro de 1,8 ponto percentual, calculada pelo tamanho da amostra. Assertiva: a margem informada não mede a precisão das estimativas para o conjunto dos usuários, e uma amostra de 400 usuários sorteados do cadastro do serviço, embora com margem de erro maior, daria base mais sólida para a generalização.
+comentario: Certo. A margem de erro pressupõe amostra probabilística, em que cada elemento tem probabilidade conhecida de seleção. Quem decide responder pode diferir de quem não responde (os mais insatisfeitos, por exemplo), e esse viés de seleção não diminui com o número de respostas. A amostra sorteada tem erro aleatório maior, mas mensurável, e não carrega o viés da autosseleção.
+
+=== mp4-13
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (métodos quantitativos)
+armadilha: conceito
 dif: 2
-enunciado: Situação hipotética: sem dispor de cadastro de encarregados de pequenos provedores de internet, uma pesquisadora entrevistou cinco deles e pediu a cada um que indicasse colegas, repetindo o procedimento até chegar a sessenta entrevistados. Assertiva: a técnica de amostragem, adequada a populações sem cadastro ou de difícil acesso, não permite conhecer a probabilidade de seleção de cada entrevistado, razão pela qual os resultados não comportam margem de erro nem generalização estatística.
-comentario: Certo. É a amostragem em bola de neve, não probabilística: a amostra cresce pelas redes de contato dos primeiros participantes e tende a reunir pessoas parecidas entre si. Sem probabilidade de seleção conhecida, não há base para inferência estatística; o método serve a estudos exploratórios e qualitativos.
+enunciado: Situação hipotética: sem dispor de cadastro de encarregados de pequenos provedores de internet, uma pesquisadora entrevistou cinco deles e pediu a cada um que indicasse colegas, repetindo o procedimento até chegar a sessenta entrevistados. Assertiva: a técnica empregada, adequada a populações sem cadastro ou de difícil acesso, é a amostragem por cotas, que, por não permitir conhecer a probabilidade de seleção de cada entrevistado, não comporta margem de erro nem generalização estatística.
+comentario: Errado. A técnica descrita é a amostragem em bola de neve, em que a amostra cresce pelas indicações dos primeiros participantes. Na amostragem por cotas, o pesquisador fixa de antemão quantos entrevistados terá em cada categoria (por sexo, idade ou região, por exemplo) e os preenche por conveniência. As duas são não probabilísticas, de modo que o restante da assertiva vale para ambas.
 
 === mp4-14
 gab: C
@@ -131,31 +131,31 @@ enunciado: Situação hipotética: pesquisa nacional por amostra aleatória simp
 comentario: Certo. Em populações grandes, a margem de erro depende quase só do tamanho absoluto da amostra, e não da fração da população entrevistada: ela varia com o inverso da raiz quadrada do número de entrevistas. Com vinte vezes menos entrevistas, a margem fica cerca de quatro vezes e meia maior. Para manter 2 pontos, o estado precisaria de amostra de tamanho próximo ao da nacional.
 
 === mp4-15
-gab: E
+gab: C
 tema: mp-dados
 ref: doutrina Estatística aplicada (regressão e inferência)
 armadilha: interpretacao
 dif: 3
-enunciado: Situação hipotética: com dados de 800 empresas, um analista montou tabela que cruza o porte (micro, pequena, média ou grande) com a ocorrência de incidente de segurança no ano (sim ou não) e aplicou o teste qui-quadrado de independência, que rejeitou a hipótese nula ao nível de 5%. Assertiva: a rejeição da hipótese nula indica que não há associação entre porte e ocorrência de incidente, pois, no teste de independência, a hipótese nula é a de que as variáveis são associadas.
-comentario: Errado. No teste qui-quadrado de independência, a hipótese nula é a de que as variáveis são independentes, e as frequências esperadas são calculadas sob essa suposição. Rejeitá-la, ao nível de 5%, indica que há associação entre porte e ocorrência de incidente. O teste, por si só, não informa a intensidade da associação nem autoriza conclusão causal.
+enunciado: Situação hipotética: com dados de 800 empresas, um analista montou tabela que cruza o porte (micro, pequena, média ou grande) com a ocorrência de incidente de segurança no ano (sim ou não) e aplicou o teste qui-quadrado de independência, que rejeitou a hipótese nula ao nível de 5%. Assertiva: a rejeição da hipótese nula indica que porte e ocorrência de incidente não são independentes, mas o teste, por si só, não informa a intensidade da associação nem em quais das quatro categorias de porte a proporção de incidentes se afasta das demais.
+comentario: Certo. No teste qui-quadrado de independência, a hipótese nula é a de que as variáveis são independentes, e rejeitá-la, ao nível de 5%, indica associação. O teste, porém, é global: mostra que as proporções não são todas iguais, sem dizer quais diferem nem quanto. Para isso examinam-se os resíduos, fazem-se comparações específicas e calcula-se medida de intensidade da associação; conclusão causal, o teste tampouco autoriza.
 
 === mp4-16
-gab: E
-tema: mp-dados
-ref: doutrina Estatística aplicada (regressão e inferência)
-armadilha: conceito
-dif: 3
-enunciado: Situação hipotética: para testar a hipótese de que empresas com encarregado nomeado respondem mais rápido aos titulares, um analista comparou o tempo médio de resposta de 120 empresas com encarregado com o de outras 150 empresas sem encarregado. Assertiva: por se tratar da comparação de duas médias, o teste adequado é o teste t para amostras pareadas.
-comentario: Errado. Os dois grupos são formados por empresas diferentes, sem correspondência entre as unidades, o que pede o teste t para amostras independentes. O teste pareado serve quando cada observação de um grupo tem um par no outro, como a mesma empresa medida antes e depois de nomear o encarregado.
-
-=== mp4-17
 gab: C
 tema: mp-dados
 ref: doutrina Estatística aplicada (regressão e inferência)
-armadilha: caso
+armadilha: comparacao
 dif: 3
-enunciado: Situação hipotética: para estudar a ocorrência de incidente de segurança, codificada como 1 (houve) ou 0, um analista estimou regressão linear e obteve, para algumas empresas, valores previstos de −0,2 e de 1,3. Assertiva: o resultado ilustra limitação da regressão linear com variável dependente binária, contornada pela regressão logística, cujas probabilidades estimadas ficam sempre entre 0 e 1.
-comentario: Certo. No modelo linear de probabilidade, a reta não respeita os limites de uma probabilidade e pode prever valores negativos ou maiores que 1. A regressão logística modela a probabilidade do evento por função em forma de S, limitada entre 0 e 1. É a alternativa usual quando a variável dependente tem duas categorias.
+enunciado: Situação hipotética: para testar a hipótese de que empresas com encarregado nomeado respondem mais rápido aos titulares, um analista comparou o tempo médio de resposta de 120 empresas com encarregado com o de outras 150 empresas sem encarregado. Assertiva: o teste adequado é o teste t para amostras independentes, cuja aplicação não exige grupos de mesmo tamanho; o teste pareado caberia se cada empresa tivesse sido medida antes e depois de nomear o encarregado.
+comentario: Certo. Os dois grupos são formados por empresas diferentes, sem correspondência entre as unidades, o que pede o teste t para amostras independentes, aplicável a grupos de tamanhos distintos. O teste pareado serve quando cada observação de um grupo tem um par no outro, como a mesma empresa medida em dois momentos, e por isso supõe o mesmo número de medidas nos dois conjuntos.
+
+=== mp4-17
+gab: E
+tema: mp-dados
+ref: doutrina Estatística aplicada (regressão e inferência)
+armadilha: fecho
+dif: 3
+enunciado: Situação hipotética: para estudar a ocorrência de incidente de segurança, codificada como 1 (houve) ou 0, um analista estimou regressão linear e obteve, para algumas empresas, valores previstos de −0,2 e de 1,3. Assertiva: o resultado ilustra limitação da regressão linear com variável dependente binária, contornada pela regressão logística, na qual as probabilidades estimadas ficam entre 0 e 1 e cada coeficiente expressa, em pontos percentuais, quanto varia essa probabilidade a cada unidade a mais da variável explicativa.
+comentario: Errado. A primeira parte está certa: no modelo linear de probabilidade, a reta pode prever valores negativos ou maiores que 1, e a regressão logística limita as probabilidades por meio de curva em forma de S. Justamente por isso seus coeficientes não medem variação da probabilidade em pontos percentuais: referem-se ao logaritmo da razão de chances, e o efeito sobre a probabilidade muda conforme o ponto da curva.
 
 === mp4-18
 gab: C
@@ -179,10 +179,10 @@ comentario: Errado. O diagnóstico está certo: variância dos erros não consta
 gab: E
 tema: mp-dados
 ref: doutrina Estatística aplicada (regressão e inferência)
-armadilha: extrapolacao
-dif: 2
-enunciado: Situação hipotética: com dados de empresas de 10 a 500 empregados, um analista estimou regressão linear do número anual de requisições de titulares sobre o número de empregados, com coeficiente de determinação de 0,92, e um gestor usou a equação para prever as requisições de uma empresa de 80.000 empregados. Assertiva: a previsão não merece ressalva, pois o coeficiente de determinação elevado indica que a relação estimada se mantém também para valores distantes da faixa observada.
-comentario: Errado. A previsão é extrapolação. A regressão descreve a relação na faixa de valores em que foi estimada, e o coeficiente de determinação mede o ajuste dentro da amostra, não a validade fora dela. Para uma empresa 160 vezes maior que a maior da base, a forma da relação pode ser outra (ganhos de escala, atendimento automatizado), e o erro de previsão é desconhecido.
+armadilha: interpretacao
+dif: 3
+enunciado: Situação hipotética: com dados de empresas de 10 a 500 empregados, um analista estimou regressão linear do número anual de requisições de titulares sobre o número de empregados, com coeficiente de determinação de 0,92, e um gestor usou a equação para prever as requisições de uma empresa de 80.000 empregados. Assertiva: a previsão é extrapolação e merece ressalva, pois o coeficiente de determinação indica apenas que a equação prevê corretamente as requisições de 92% das empresas da amostra, sem nada informar sobre empresas de porte muito diferente.
+comentario: Errado. A ressalva procede: a regressão descreve a relação na faixa de valores em que foi estimada, e nada garante a mesma forma para empresa 160 vezes maior que a maior da base. O coeficiente de determinação, porém, não é percentual de empresas previstas corretamente: é a proporção da variação do número de requisições explicada pelo modelo, dentro da amostra.
 
 === mp4-21
 gab: E
@@ -203,13 +203,13 @@ enunciado: Situação hipotética: para avaliar uma norma, um analista comparou 
 comentario: Certo. Cada teste a 5% tem essa probabilidade de apontar diferença inexistente; em 40 testes, esperam-se em média 40 × 0,05 = 2 falsos positivos. Relatar só os resultados significativos esconde esse contexto e infla a evidência. A boa prática é registrar previamente as hipóteses, relatar todos os testes e corrigir o nível de significância.
 
 === mp4-23
-gab: E
+gab: C
 tema: mp-dados
 ref: doutrina Estatística aplicada (padrões e tendências)
-armadilha: causalidade
+armadilha: comparacao
 dif: 3
-enunciado: Situação hipotética: as reclamações recebidas por uma agência crescem todos os anos em novembro e dezembro, por causa das compras de fim de ano. Em dezembro de certo ano, o número de reclamações foi 30% maior que o de setembro, e o relatório concluiu que houve piora estrutural do mercado. Assertiva: a comparação utilizada é adequada para identificar mudança de tendência, pois confronta dois meses do mesmo ano, sujeitos às mesmas condições.
-comentario: Errado. Setembro e dezembro não estão sujeitos às mesmas condições: a série tem sazonalidade, e a alta de dezembro é esperada todo ano. Para identificar mudança de tendência, compara-se dezembro com dezembro de anos anteriores ou usa-se a série dessazonalizada. Decompor a série em tendência, sazonalidade e componente irregular evita tomar oscilação previsível por mudança estrutural.
+enunciado: Situação hipotética: as reclamações recebidas por uma agência crescem todos os anos em novembro e dezembro, por causa das compras de fim de ano; nos cinco anos anteriores, as de dezembro superaram as de setembro, em média, em 35%. Em dezembro de certo ano, o número de reclamações foi 30% maior que o de setembro, e o relatório concluiu que houve piora estrutural do mercado. Assertiva: a conclusão do relatório não se sustenta, pois o aumento observado ficou abaixo do que a sazonalidade, por si só, faria esperar.
+comentario: Certo. A série tem sazonalidade, e a alta de dezembro sobre setembro é esperada todo ano, em torno de 35%. Um aumento de 30% está abaixo desse padrão e não indica piora. Para identificar mudança de tendência, compara-se dezembro com dezembro de anos anteriores ou usa-se a série dessazonalizada, o que evita tomar oscilação previsível por mudança estrutural.
 
 === mp4-24
 gab: C
@@ -221,31 +221,31 @@ enunciado: Situação hipotética: entre 2015 e 2025, cresceram ano a ano tanto 
 comentario: Certo. Séries com tendência comum aparecem fortemente correlacionadas mesmo sem ligação entre si (correlação espúria). Retirar a tendência, por exemplo trabalhando com as variações de um ano para o outro, mostra se os movimentos de uma acompanham os da outra. Mesmo assim, associação não basta para afirmar causalidade.
 
 === mp4-25
-gab: E
+gab: C
 tema: mp-dados
 ref: doutrina Estatística aplicada (padrões e tendências)
-armadilha: conceito
+armadilha: caso
 dif: 3
-enunciado: Situação hipotética: um modelo de classificação de denúncias atingiu 99% de acurácia nos dados usados para treiná-lo e 71% em denúncias novas, e a equipe propôs acrescentar variáveis e aumentar a complexidade do modelo. Assertiva: a diferença de desempenho caracteriza subajuste, situação em que o modelo é simples demais para captar os padrões dos dados, o que justifica a providência proposta.
-comentario: Errado. Desempenho muito alto no treino e bem menor em dados novos é sinal de sobreajuste: o modelo memorizou particularidades e ruído da base de treino. No subajuste, o desempenho é ruim já no treino. A providência indicada vai no sentido contrário do necessário, que é simplificar o modelo, regularizá-lo ou ampliar os dados, validando em base separada.
+enunciado: Situação hipotética: um modelo de classificação de denúncias atingiu 99% de acurácia nos dados usados para treiná-lo e 71% em denúncias novas, e a equipe propôs acrescentar variáveis e aumentar a complexidade do modelo. Assertiva: a diferença de desempenho caracteriza sobreajuste, situação em que o modelo aprende particularidades e ruído dos dados de treino, e a providência proposta tende a agravá-lo, e não a corrigi-lo.
+comentario: Certo. Desempenho muito alto no treino e bem menor em dados novos é sinal de sobreajuste. Modelo mais complexo memoriza ainda mais a base de treino, de modo que a providência vai no sentido contrário do necessário. O indicado é simplificar o modelo, regularizá-lo ou ampliar os dados, validando em base separada; aumentar a complexidade é remédio para o subajuste, em que o desempenho é ruim já no treino.
 
 === mp4-26
 gab: E
 tema: mp-dados
 ref: doutrina Estatística aplicada (padrões e tendências)
-armadilha: extrapolacao
-dif: 2
-enunciado: Situação hipotética: rotina de detecção de anomalias apontou 50 empresas com volume de compartilhamento de dados muito acima do padrão do setor, e o analista propôs excluí-las da base antes de calcular os indicadores, por entender que valores atípicos são erros de registro. Assertiva: a exclusão proposta é o tratamento adequado, pois a finalidade da detecção de anomalias é depurar a base de valores que distorcem as estatísticas.
-comentario: Errado. Valor atípico não é sinônimo de erro: pode ser falha de registro, mas também fraude ou comportamento legítimo e raro, justamente o que interessa à fiscalização. A detecção de anomalias aponta casos a examinar; a exclusão automática pode eliminar a informação mais relevante. Só depois de apurada a origem se decide corrigir, manter ou excluir.
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: rotina de detecção de anomalias apontou 50 empresas com volume de compartilhamento de dados muito acima do padrão do setor, e o analista propôs excluí-las da base antes de calcular os indicadores, por entender que valores atípicos são erros de registro. Assertiva: a exclusão proposta é indevida, pois os valores apontados pela rotina correspondem a condutas reais das empresas, e não a erros de registro, razão pela qual devem ser mantidos na base tal como foram informados.
+comentario: Errado. A assertiva troca uma presunção por outra. Valor atípico pode ser falha de registro, fraude ou comportamento legítimo e raro, e só a apuração de cada caso permite saber qual. A detecção de anomalias aponta o que examinar; conhecida a origem, decide-se corrigir, manter ou excluir. Excluir sem apurar pode eliminar a informação mais relevante para a fiscalização, e manter sem apurar pode conservar erros.
 
 === mp4-27
-gab: E
+gab: C
 tema: mp-avaliacao
 ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
-armadilha: conceito
+armadilha: caso
 dif: 3
-enunciado: Situação hipotética: um programa de apoio à adequação à LGPD atendeu apenas empresas com até 49 empregados, e os avaliadores do impacto compararam os incidentes registrados por empresas com 45 a 49 empregados com os de empresas com 50 a 54. Assertiva: o desenho adotado é o de diferenças em diferenças, que explora a semelhança entre unidades situadas logo abaixo e logo acima de um ponto de corte.
-comentario: Errado. Comparar unidades logo abaixo e logo acima de um critério de elegibilidade é o desenho de regressão descontínua. Diferenças em diferenças compara a evolução no tempo de um grupo tratado e de um grupo de controle, antes e depois da política, sob a hipótese de tendências paralelas.
+enunciado: Situação hipotética: um programa de apoio à adequação à LGPD atendeu apenas empresas com até 49 empregados, e os avaliadores do impacto compararam os incidentes registrados por empresas com 45 a 49 empregados com os de empresas com 50 a 54. Assertiva: o desenho adotado é o de regressão descontínua, cuja validade fica comprometida se empresas tiverem contido o número de empregados em 49 justamente para se enquadrar no programa.
+comentario: Certo. Comparar unidades logo abaixo e logo acima de um critério de elegibilidade é o desenho de regressão descontínua, que supõe serem essas unidades semelhantes em tudo, exceto no acesso ao programa. Se as empresas puderem escolher de que lado do corte ficam, as que se mantêm abaixo dele passam a diferir das demais, e a comparação deixa de isolar o efeito. Por isso se verifica se há acúmulo anormal de unidades junto ao corte.
 
 === mp4-28
 gab: C
@@ -288,9 +288,9 @@ gab: C
 tema: mp-avaliacao
 ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
 armadilha: causalidade
-dif: 2
-enunciado: Situação hipotética: uma agência comparou o número de incidentes das empresas que aderiram voluntariamente a um selo de boas práticas com o das demais e encontrou menos incidentes no primeiro grupo. Assertiva: a diferença tende a superestimar o efeito causal do selo, pois empresas que escolhem aderir provavelmente já tinham práticas de segurança melhores antes da adesão.
-comentario: Certo. É o viés de seleção por autosseleção: a adesão não foi sorteada, e as características que levam uma empresa a aderir (maturidade, recursos, cultura de conformidade) também reduzem incidentes. A comparação simples mistura o efeito do selo com essas diferenças prévias. Seria preciso um grupo de comparação equivalente ou dados anteriores à adesão.
+dif: 3
+enunciado: Situação hipotética: as empresas que aderiram voluntariamente a um selo de boas práticas registraram, no ano seguinte à adesão, 30% menos incidentes que as demais do setor; verificou-se depois que, no ano anterior à adesão, essas mesmas empresas já registravam 30% menos incidentes que as demais. Assertiva: os dados não evidenciam efeito do selo, pois a diferença observada após a adesão apenas repete a que existia antes dela, quadro compatível com a hipótese de que aderiram as empresas que já tinham práticas de segurança melhores.
+comentario: Certo. A adesão não foi sorteada, e as empresas que escolhem aderir podem diferir das demais desde antes (viés de autosseleção). No caso, a vantagem de 30% já existia no ano anterior e não aumentou depois da adesão, de modo que a comparação simples entre os grupos atribuiria ao selo uma diferença prévia. Comparar a evolução dos dois grupos, e não só o nível posterior, é o que separa o efeito da medida das diferenças de partida.
 
 === mp4-33
 gab: E
@@ -325,26 +325,26 @@ tema: mp-dados
 ref: doutrina Estatística aplicada (limitações metodológicas)
 armadilha: interpretacao
 dif: 3
-enunciado: Situação hipotética: com dados agregados por município, um estudo verificou que municípios com maior proporção de idosos registram mais reclamações de golpes por habitante, e o relatório concluiu que os idosos reclamam mais de golpes do que os demais moradores. Assertiva: a conclusão incorre em falácia ecológica, pois atribui a indivíduos uma associação observada entre agregados.
-comentario: Certo. Os dados mostram relação entre características dos municípios, não entre a idade de cada pessoa e a reclamação. É possível, por exemplo, que nesses municípios quem reclame sejam familiares mais jovens dos idosos. Para concluir sobre indivíduos, são necessários dados individuais.
+enunciado: Situação hipotética: com dados agregados por município, um estudo verificou que municípios com maior proporção de idosos registram mais reclamações de golpes por habitante, e o relatório concluiu que os idosos reclamam mais de golpes do que os demais moradores. Assertiva: os dados do estudo são compatíveis até com a hipótese de que, nesses municípios, os idosos reclamem menos do que os demais moradores, pois a associação foi observada entre municípios, e não entre pessoas.
+comentario: Certo. A conclusão do relatório incorre em falácia ecológica: atribui a indivíduos uma associação observada entre agregados. Os dados mostram relação entre características dos municípios, e é possível, por exemplo, que nos municípios mais envelhecidos quem reclame sejam os familiares mais jovens. Para concluir sobre o comportamento dos idosos, são necessários dados individuais.
 
 === mp4-37
-gab: E
+gab: C
 tema: mp-dados
 ref: doutrina Estatística aplicada (limitações metodológicas)
 armadilha: comparacao
 dif: 3
-enunciado: Situação hipotética: em entrevistas presenciais conduzidas por servidores da agência fiscalizadora com amostra aleatória de gestores, 92% declararam cumprir integralmente certa norma, ao passo que registros administrativos indicam cumprimento por 55% das empresas. Assertiva: a diferença entre os dois percentuais é explicada pelo erro amostral e seria reduzida com o aumento do número de entrevistas.
-comentario: Errado. A distância entre 92% e 55% não é oscilação de amostra: decorre de viés de resposta, a desejabilidade social, agravada por ser o entrevistador um agente do órgão que fiscaliza. Viés é erro sistemático e não diminui com mais entrevistas; pede mudança no modo de coleta, como questionário anônimo, ou uso de registros objetivos.
+enunciado: Situação hipotética: em entrevistas presenciais conduzidas por servidores da agência fiscalizadora com amostra aleatória de gestores, 92% declararam cumprir integralmente certa norma, ao passo que registros administrativos indicam cumprimento por 55% das empresas. Assertiva: mesmo que todos os gestores do setor fossem entrevistados nas mesmas condições, a distância entre os dois percentuais tenderia a persistir, pois decorre do modo de coleta, e não do tamanho da amostra.
+comentario: Certo. A distância entre 92% e 55% não é oscilação de amostra: decorre de viés de resposta, a desejabilidade social, agravada por ser o entrevistador um agente do órgão que fiscaliza. Viés é erro sistemático e não diminui com mais entrevistas, nem mesmo com o censo. Reduzi-lo pede mudança no modo de coleta, como questionário anônimo, ou o uso de registros objetivos.
 
 === mp4-38
-gab: C
+gab: E
 tema: mp-dados
 ref: doutrina Estatística aplicada (limitações metodológicas)
-armadilha: caso
+armadilha: conceito
 dif: 2
-enunciado: Situação hipotética: em estudo-piloto, uma agência avisou a vinte empresas que mediria, durante três meses, o tempo de resposta delas aos titulares, sem oferecer nenhuma orientação ou incentivo; no período, o tempo médio caiu e, encerrada a medição, voltou ao nível anterior. Assertiva: o padrão é compatível com o efeito Hawthorne e recomenda cautela ao atribuir à intervenção avaliada a melhora observada em estudos nos quais os participantes sabem que são medidos.
-comentario: Certo. Efeito Hawthorne é a mudança de comportamento de quem sabe que está sendo observado, independentemente de qualquer intervenção. O retorno ao nível anterior, cessada a observação, reforça essa leitura. Em avaliações, o risco é tomar esse efeito pelo impacto da política, o que se controla com grupo de comparação igualmente observado.
+enunciado: Situação hipotética: em estudo-piloto, uma agência avisou a vinte empresas que mediria, durante três meses, o tempo de resposta delas aos titulares, sem oferecer nenhuma orientação ou incentivo; no período, o tempo médio caiu e, encerrada a medição, voltou ao nível anterior. Assertiva: o padrão caracteriza regressão à média, fenômeno em que os participantes alteram o comportamento por saberem que são medidos, e recomenda cautela ao atribuir à intervenção avaliada a melhora observada em estudos desse tipo.
+comentario: Errado. A mudança de comportamento de quem sabe que está sendo observado, independentemente de qualquer intervenção, é o efeito Hawthorne, e o retorno ao nível anterior, cessada a observação, reforça essa leitura. Regressão à média é outro fenômeno: unidades escolhidas por terem valor extremo em um período tendem a ficar mais próximas da média no seguinte. A cautela recomendada procede e se atende com grupo de comparação igualmente observado.
 
 === mp4-39
 gab: E
@@ -378,7 +378,7 @@ gab: C
 tema: mp-dados
 ref: doutrina Estatística aplicada (regressão e inferência)
 armadilha: caso
-dif: 3
+dif: 2
 enunciado: Situação hipotética: pesquisa por amostra estimou em 62% a proporção de empresas com encarregado nomeado, com intervalo de 95% de confiança de 58% a 66%; a pedido da direção, que desejava maior segurança, o analista recalculou o intervalo com 99% de confiança, usando a mesma amostra. Assertiva: o novo intervalo é mais largo que o anterior, pois, com a mesma amostra, o ganho de confiança se paga com perda de precisão.
 comentario: Certo. Com a mesma amostra, o intervalo de 99% é mais largo que o de 95%, porque precisa abranger faixa maior de valores para conter o parâmetro com maior frequência. Estreitar o intervalo sem perder confiança exige amostra maior. O pedido de mais segurança resulta, assim, em estimativa menos precisa.
 
@@ -396,18 +396,18 @@ gab: E
 tema: mp-dados
 ref: doutrina Estatística aplicada (regressão e inferência)
 armadilha: interpretacao
-dif: 2
-enunciado: Situação hipotética: estudo-piloto com 30 empresas encontrou 15% menos incidentes entre as que receberam orientação, diferença que não foi estatisticamente significativa (valor-p de 0,21), e o relatório registrou ter ficado demonstrado que a orientação não produz efeito. Assertiva: a redação do relatório é adequada, pois a não rejeição da hipótese nula equivale à comprovação de que ela é verdadeira.
-comentario: Errado. Não rejeitar a hipótese nula significa apenas que os dados não bastaram para descartá-la. Com 30 empresas, o teste tem pouco poder, e uma redução de 15% pode existir sem ser detectada. A conclusão correta é que o estudo foi inconclusivo, não que a orientação seja ineficaz.
+dif: 3
+enunciado: Situação hipotética: estudo-piloto com 30 empresas encontrou 15% menos incidentes entre as que receberam orientação, diferença que não foi estatisticamente significativa (valor-p de 0,21), e o relatório registrou ter ficado demonstrado que a orientação não produz efeito. Assertiva: a redação do relatório é inadequada, pois o valor-p de 0,21 significa que há 21% de probabilidade de a orientação não produzir efeito, o que está longe de demonstrar sua ineficácia.
+comentario: Errado. A redação é mesmo inadequada, mas não pela razão apontada. O valor-p não é a probabilidade de a hipótese nula ser verdadeira: é a probabilidade de observar diferença igual ou maior que a encontrada caso a orientação não tivesse efeito. Não rejeitar a hipótese nula significa apenas que os dados, de 30 empresas, não bastaram para descartá-la; o estudo é inconclusivo.
 
 === mp4-45
 gab: C
 tema: mp-dados
 ref: doutrina Estatística aplicada (coleta e tratamento de dados)
-armadilha: conceito
-dif: 2
-enunciado: Situação hipotética: questionário mediu a concordância de gestores com dez afirmações, em escala de 1 (discordo totalmente) a 5 (concordo totalmente), e o relatório afirmou que quem marcou 4 concorda duas vezes mais do que quem marcou 2. Assertiva: a afirmação do relatório é indevida, pois a escala de Likert é, em rigor, ordinal: os números indicam ordem de concordância, sem garantir distâncias iguais entre as categorias nem razões entre elas.
-comentario: Certo. Os códigos de 1 a 5 ordenam as respostas, mas a distância entre discordar totalmente e discordar não é necessariamente a mesma que entre concordar e concordar totalmente, e não há zero absoluto. Por isso se preferem a mediana e a distribuição percentual. O cálculo de médias é prática comum, mas supõe intervalos iguais.
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: questionário mediu a concordância de gestores com dez afirmações, em escala de 1 (discordo totalmente) a 5 (concordo totalmente); o relatório informou a média das respostas a cada afirmação e acrescentou que quem marcou 4 concorda duas vezes mais do que quem marcou 2. Assertiva: o acréscimo é indevido mesmo para quem admita o cálculo de médias nessa escala, pois a média supõe distâncias iguais entre as categorias, ao passo que a comparação por razões exigiria, além disso, zero absoluto, que a escala de Likert não tem.
+comentario: Certo. Em rigor, a escala de Likert é ordinal: os códigos de 1 a 5 ordenam as respostas, sem garantir distâncias iguais entre elas. Tratá-la como intervalar, para calcular médias, é prática comum e discutida, que supõe essas distâncias iguais. Dizer que alguém concorda duas vezes mais vai além: é afirmação de razão, própria de escala com zero absoluto, e o código 1 não representa ausência de concordância.
 
 === mp4-46
 gab: E
@@ -423,9 +423,9 @@ gab: E
 tema: mp-dados
 ref: doutrina Estatística aplicada (coleta e tratamento de dados)
 armadilha: conceito
-dif: 3
-enunciado: Situação hipotética: no tratamento de dados de estudo sobre reclamações de consumidores, analistas de uma agência reguladora substituíram o CPF de cada reclamante por um código e guardaram a tabela de correspondência em ambiente separado e de acesso controlado. Assertiva: a base de trabalho passou a ser de dados anonimizados e, por isso, deixou de estar sujeita à legislação de proteção de dados pessoais.
-comentario: Errado. O procedimento descrito é pseudonimização: a associação ao titular continua possível com a informação adicional mantida em separado. Dado pseudonimizado segue sendo dado pessoal, e a LGPD continua aplicável. Anonimização exige que a associação não possa ser restabelecida com meios técnicos razoáveis.
+dif: 2
+enunciado: Situação hipotética: no tratamento de dados de estudo sobre reclamações de consumidores, analistas de uma agência reguladora substituíram o CPF de cada reclamante por um código e guardaram a tabela de correspondência em ambiente separado e de acesso controlado. Assertiva: a base de trabalho passou a conter dados pseudonimizados, que deixam de ser dados pessoais enquanto a tabela de correspondência permanecer em ambiente separado do utilizado pelos analistas.
+comentario: Errado. O procedimento é, de fato, pseudonimização: a associação ao titular continua possível com a informação adicional mantida em separado. Justamente por isso o dado pseudonimizado segue sendo dado pessoal, e a LGPD continua aplicável à base de trabalho. Só o dado anonimizado, cuja associação ao titular não possa ser restabelecida com meios técnicos razoáveis, fica fora do conceito.
 
 === mp4-48
 gab: E
