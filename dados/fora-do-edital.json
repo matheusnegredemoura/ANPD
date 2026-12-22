@@ -8,7 +8,7 @@
     },
     {
       "id": "seginfo",
-      "motivo": "Segurança da informação (ISO 27001/27002, criptografia, ameaças, NIST CSF, normas do GSI) é de outros cargos; o cargo 3 só tem segurança dentro da LGPD (arts. 46 a 51 e Res. 15), que fica nos blocos da LGPD.",
+      "motivo": "Segurança da informação (ISO 27001/27002, criptografia, ameaças, NIST CSF, normas do GSI) é de outros cargos; o cargo 3 só tem segurança dentro da LGPD (arts. 46 a 51 e Res. 15), que fica nos blocos da LGPD. Os itens de privacidade desde a concepção e de anonimização (tema sg-privacidade) passaram para os blocos da LGPD (PD 2.2 e PD 2.9).",
       "edital": "PD 2.9"
     },
     {
@@ -18,7 +18,7 @@
     },
     {
       "id": "orcamento",
-      "motivo": "Orçamento público (CF arts. 165 a 169, Lei 4.320, LRF) não é item do cargo 3; GP 1.2 só cita PPA/Orçamento como instrumento a alinhar com a estratégia.",
+      "motivo": "Orçamento público (CF arts. 166 a 169, Lei 4.320, LRF) não é item do cargo 3; GP 1.2 só cita PPA/Orçamento como instrumento a alinhar com a estratégia. Do art. 165 da CF fica o que é PPA, LDO e LOA (tema gp-orcamento, faixa do art. 165), fora deste bloco.",
       "edital": "GP 1.2"
     },
     {
@@ -87,11 +87,6 @@
       "id": "lei8987",
       "motivo": "Concessões e permissões de serviço público: serviços públicos não constam de Noções de direito administrativo nem de Direito constitucional e administrativo do cargo 3.",
       "edital": "DA 1 a DA 11; DC 1 a DC 5.2"
-    },
-    {
-      "id": "lei9507",
-      "motivo": "Lei do habeas data: remédios constitucionais não estão no cargo 3; o habeas data fica só no inciso LXXII do art. 5º, como garantia da proteção de dados.",
-      "edital": "PD 1.2; DC 1 a DC 5.2"
     }
   ],
   "faixas": [
@@ -138,6 +133,12 @@
           "arts": "70..75",
           "edital": "DA 7.3; GP 4.3",
           "obs": "controle externo e interno"
+        },
+        {
+          "arts": "165",
+          "termos": "plano plurianual|\\bPPA\\b|diretrizes or[çc]ament[áa]rias|\\bLDO\\b|or[çc]ament[áa]ria anual|\\bLOA\\b|or[çc]amentos anuais",
+          "edital": "GP 1.2",
+          "obs": "PPA, LDO e LOA como instrumentos de planejamento: o que é cada lei e como se encadeiam (o resto do orçamento público segue fora: bloco orcamento)"
         },
         {
           "arts": "170..174",
@@ -201,11 +202,6 @@
   ],
   "temas": [
     {
-      "id": "const-remedios",
-      "motivo": "Remédios constitucionais não constam de DC 1 a DC 5.2.",
-      "edital": "DC 1 a DC 5.2"
-    },
-    {
       "id": "const-nacionalidade",
       "motivo": "Nacionalidade e direitos políticos não constam.",
       "edital": "DC 1 a DC 5.2"
@@ -246,11 +242,6 @@
       "edital": "DA 1 a DA 11"
     },
     {
-      "id": "gp-orcamento",
-      "motivo": "Orçamento público (PPA, LDO, LOA): ver bloco orcamento.",
-      "edital": "GP 1.2"
-    },
-    {
       "id": "ec-mercado",
       "motivo": "Oferta, demanda e elasticidade: microeconomia é do cargo 1; o cargo 3 só tem as noções de falhas de mercado.",
       "edital": "RA 1.2"
@@ -288,11 +279,6 @@
     {
       "id": "sg-nist",
       "motivo": "Idem.",
-      "edital": "PD 2.9"
-    },
-    {
-      "id": "sg-privacidade",
-      "motivo": "Os itens estão todos no bloco seginfo; privacidade desde a concepção segue coberta por pd-seguranca (LGPD arts. 46 a 51).",
       "edital": "PD 2.9"
     },
     {
@@ -336,8 +322,8 @@
       "edital": "DA 1 a DA 11"
     },
     {
-      "ref": "^Doutrina · (?:a[çc][ãa]o popular|mandado de seguran[çc]a|liberdade de express[ãa]o|direitos fundamentais|licen[çc]a-maternidade|controle judicial de pol[íi]ticas p[úu]blicas|OAB e Tribunal de Contas)",
-      "motivo": "Remédios e direitos fundamentais em geral não constam do cargo 3.",
+      "ref": "^Doutrina · (?:liberdade de express[ãa]o|direitos fundamentais|licen[çc]a-maternidade|OAB e Tribunal de Contas)",
+      "motivo": "Direitos fundamentais em geral não constam do cargo 3 (ação popular, mandado de segurança e controle judicial de políticas públicas voltaram: controle judicial, DA 7.2).",
       "edital": "DC 1 a DC 5.2; PD 1"
     },
     {
@@ -630,6 +616,32 @@
       "troca": {},
       "motivo": "O resumo da trilha de direito comparado avisava que a Convenção 108+ da aula não cai; sem ela no painel, a frase sai.",
       "edital": "PP 5.1"
+    },
+    {
+      "id": "gp-orcamento",
+      "re": "ADCT|Cr[ée]ditos? adiciona|cr[ée]dito (?:especial|extraordin[áa]rio)|empenho|liquida[çc][ãa]o|art\\. 167|4\\.320|Responsabilidade Fiscal|\\bLRF\\b",
+      "troca": {
+        "nome": "PPA, LDO e LOA: os instrumentos de planejamento",
+        "resumo": "O que é cada uma das três leis do art. 165 da Constituição e como elas se encadeiam, do plano de quatro anos ao orçamento do ano.",
+        "simples": "O planejamento do governo federal se apoia em três leis, todas de iniciativa do Executivo (CF, art. 165). O PPA planeja quatro anos: diz, por região, as diretrizes, os objetivos e as metas. A LDO faz a ponte: traz as metas e prioridades e orienta a montagem do orçamento do ano seguinte. A LOA estima as receitas e fixa as despesas do ano. Uma se apoia na outra: o orçamento segue a LDO, e os dois têm de ser compatíveis com o PPA.",
+        "licao.mapa.centro": "PPA, LDO e LOA",
+        "chave": [
+          "PPA, LDO e LOA são leis de iniciativa do Executivo (CF, art. 165).",
+          "PPA: diretrizes, objetivos e metas, de forma regionalizada, para despesas de capital e programas de duração continuada.",
+          "LDO: metas e prioridades, diretrizes de política fiscal, orienta a LOA e dispõe sobre alterações na legislação tributária.",
+          "LOA: orçamentos fiscal, de investimento das estatais e da seguridade social.",
+          "Exclusividade: LOA só prevê receita e fixa despesa, salvo créditos suplementares e operações de crédito.",
+          "Encadeamento: planos nacionais, regionais e setoriais em consonância com o PPA; orçamentos fiscal e de investimento compatibilizados com o PPA."
+        ],
+        "armadilhas": [
+          "Dizer que a LOA pode tratar de qualquer matéria.",
+          "Atribuir ao PPA as metas e prioridades e a orientação da LOA, que são da LDO.",
+          "Atribuir à LOA a política de aplicação das agências oficiais de fomento ou as alterações na legislação tributária, que são da LDO.",
+          "Dizer que o orçamento da seguridade social tem a função de reduzir desigualdades inter-regionais: a Constituição a dá aos orçamentos fiscal e de investimento."
+        ]
+      },
+      "motivo": "O edital só cita PPA/Orçamento como instrumentos governamentais a alinhar com a estratégia (GP 1.2). Da aula de orçamento fica a parte das três leis (CF, art. 165); saem os prazos do ADCT, os créditos adicionais, as vedações do art. 167 e as etapas da despesa, que são orçamento público (bloco orcamento).",
+      "edital": "GP 1.2"
     }
   ],
   "mantidosNaDuvida": [
@@ -672,6 +684,21 @@
       "o_que": "Itens de ISO 27001 no bloco riscos e de monopólio natural e cartel no bloco regulacao-teoria",
       "justificativa": "Ficam nos blocos do edital, sem o tema das trilhas retiradas.",
       "edital": "GR 3; RA 1.2"
+    },
+    {
+      "o_que": "tema const-remedios (mandado de segurança, habeas data, ação popular, mandado de injunção, ação civil pública), Lei 9.507/1997 (habeas data) e itens de doutrina sobre ação popular, mandado de segurança e controle judicial de políticas públicas",
+      "justificativa": "Os remédios constitucionais são o conteúdo clássico de 'Controle judicial' dentro de 'Controle da administração pública'. Não constam de DC 1 a DC 5.2, mas entram por Noções de direito administrativo. O habeas corpus fica só no que a aula já dizia.",
+      "edital": "DA 7.2"
+    },
+    {
+      "o_que": "tema sg-privacidade (privacidade desde a concepção e por padrão, k-anonimato, privacidade diferencial, pseudonimização, tokenização, mascaramento)",
+      "justificativa": "O edital pede 'dados anonimizados e pseudonimização' e 'Segurança, boas práticas' (LGPD, art. 46, § 2º, e art. 49). Os itens saíram do bloco seginfo, que continua fora, para os blocos da LGPD (lgpd-46-51, lgpd-12-16 e lgpd-5-11), e a aula passou para a trilha de LGPD. O item pss-100-30 (tríade CID) ficou no seginfo: é segurança da informação pura.",
+      "edital": "PD 2.2 e PD 2.9"
+    },
+    {
+      "o_que": "tema gp-orcamento reduzido a PPA, LDO e LOA (CF, art. 165)",
+      "justificativa": "GP 1.2 pede o 'alinhamento entre estratégia' e 'instrumentos governamentais (PPA/Orçamento)': fica o que é cada lei e como se encadeiam, em nível constitucional. Prazos do ADCT, créditos adicionais, etapas da despesa, arts. 166 a 169, Lei 4.320 e LRF continuam fora.",
+      "edital": "GP 1.2"
     }
   ]
 }
