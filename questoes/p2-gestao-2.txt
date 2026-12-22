@@ -1,0 +1,585 @@
+bloco: gestao-publica
+// Gestão pública, lote B (itens 3 e 4 do edital do cargo 3): gestão da qualidade, excelência e valor público (GP 3 e 3.1);
+// gestão por processos, BPMN, Lean, mineração de processos e RPA (GP 3.2); ferramentas de gerenciamento de processos no
+// governo digital (GP 3.3); eficácia, efetividade e mensuração do desempenho governamental (GP 4); controles interno e
+// externo (GP 4.3); responsabilização e prestação de contas (GP 4.4). Itens autorais. Os de norma foram conferidos com
+// fontes/cf88.txt (arts. 31, 37 e 70 a 75), fontes/dec9203.txt (arts. 2º e 4º) e fontes/lei14129.txt (arts. 3º, 7º, 8º,
+// 9º e 22). Os de doutrina ficam no núcleo das referências: BPM CBOK, BPMN 2.0, Womack e Jones, van der Aalst, Deming,
+// Garvin, Moore, O'Donnell, Smulovitz e Peruzzotti, Schedler.
+
+// ---------- GP 3 e 3.1: gestão da qualidade, excelência e valor público ----------
+
+=== gpb-01
+gab: C
+tema: ge-processos
+ref: doutrina Gestão da qualidade (controle estatístico de processo, cartas de controle)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: a carta de controle do prazo de resposta de uma ouvidoria mostra, há meses, somente variação aleatória em torno da média, sem pontos fora dos limites de controle; ainda assim, parte relevante das respostas ultrapassa o prazo prometido na carta de serviços. Assertiva: o processo está sob controle estatístico, mas não é capaz de atender ao requisito, de modo que a melhoria depende de mudar o próprio processo, e não de procurar causas especiais.
+comentario: Certo. Estar sob controle estatístico significa que o processo é estável e previsível, sujeito só a causas comuns. Os limites de controle vêm do comportamento do processo, e não do prazo prometido ao usuário. Se o resultado estável não atende à especificação, falta capacidade, e a solução é mudar o processo, tarefa da gestão.
+
+=== gpb-02
+gab: E
+tema: ge-processos
+ref: doutrina Gestão da qualidade (ciclo PDCA de melhoria contínua)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: para reduzir o prazo de análise de petições, uma coordenação fixou a meta e o método de trabalho; em seguida, treinou os servidores no novo procedimento, executou-o por dois meses e, ao final, comparou os prazos obtidos com a meta. Assertiva: no ciclo PDCA, o treinamento dos servidores integra a etapa de planejamento (P), e a comparação dos prazos obtidos com a meta, a de verificação (C).
+comentario: Errado. Na leitura mais difundida do PDCA, planejar é definir metas e métodos; educar e treinar as pessoas já faz parte da execução (D), ao lado da realização do trabalho e da coleta de dados. A comparação dos resultados com a meta é, de fato, verificação (C). O erro está em situar o treinamento no planejamento.
+
+=== gpb-03
+gab: C
+tema: ge-processos
+ref: doutrina Gestão da qualidade (custos da qualidade: prevenção, avaliação e falhas)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um órgão passou a gastar com a capacitação dos atendentes, com a conferência por amostragem dos processos antes do envio ao cidadão e com o retrabalho gerado por reclamações recebidas depois da entrega do serviço. Assertiva: os dois primeiros gastos são custos de conformidade, de categorias distintas (prevenção e avaliação), e o terceiro é custo de falha externa.
+comentario: Certo. Capacitar evita o erro (prevenção); conferir antes da entrega mede se o padrão foi atingido (avaliação). Ambos são custos de obter conformidade. O erro percebido pelo usuário depois da entrega gera custo de falha externa; se fosse detectado antes, seria falha interna.
+
+=== gpb-04
+gab: E
+tema: ge-processos
+ref: doutrina Gestão da qualidade (eras da qualidade, Garvin)
+armadilha: comparacao
+dif: 2
+enunciado: Na evolução da gestão da qualidade, a era do controle estatístico distingue-se da era da inspeção porque as técnicas estatísticas permitiram abandonar a amostragem e verificar, com menor custo, a totalidade dos itens produzidos.
+comentario: Errado. Ocorreu o inverso: a era da inspeção examinava os produtos um a um, e o controle estatístico introduziu a amostragem e as cartas de controle, o que barateou a verificação. A prevenção ao longo de toda a cadeia só ganha centralidade na era seguinte, a da garantia da qualidade.
+
+=== gpb-05
+gab: C
+tema: ge-processos
+ref: doutrina Gestão da qualidade (Deming, princípios de gestão)
+armadilha: causalidade
+dif: 3
+enunciado: Entre os princípios de gestão propostos por Deming está a eliminação de slogans, exortações e metas numéricas dirigidos à força de trabalho, por entender o autor que a maior parte das causas de baixa qualidade está no sistema, sob responsabilidade da administração, e não no esforço individual dos trabalhadores.
+comentario: Certo. Deming sustenta que cobrar zero defeito ou cotas de quem executa gera frustração, pois a variação decorre sobretudo do sistema de trabalho, que só a administração tem poder para mudar. Daí também a recomendação de cessar a dependência da inspeção em massa e de construir a qualidade no processo.
+
+=== gpb-06
+gab: E
+tema: ge-processos
+ref: doutrina Gestão da qualidade total (TQM)
+armadilha: conceito
+dif: 2
+enunciado: O órgão que cria unidade especializada e lhe atribui, com exclusividade, a responsabilidade de conferir os processos concluídos e corrigir os erros antes do envio ao cidadão adota arranjo típico da gestão da qualidade total, que se distingue das abordagens anteriores por garantir a verificação de todas as saídas antes da entrega.
+comentario: Errado. Concentrar a qualidade em uma unidade que inspeciona o produto final é traço da era da inspeção. Na qualidade total, a qualidade é responsabilidade de todas as áreas e níveis, com liderança da alta administração, foco no cliente e prevenção ao longo do processo, em vez de detecção ao final.
+
+=== gpb-07
+gab: C
+tema: ge-processos
+ref: doutrina Valor público (Mark Moore, triângulo estratégico)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um programa de orientação a pequenas empresas tem resultados reconhecidos por avaliações técnicas e conta com equipe e sistemas suficientes para operar, mas perdeu o apoio do ministério supervisor e das comissões do Legislativo que aprovam seu orçamento. Assertiva: à luz do triângulo estratégico de Moore, a estratégia do programa não se sustenta, embora estejam atendidas as dimensões do valor público substantivo e da capacidade operacional.
+comentario: Certo. Para Moore, a estratégia do gestor público precisa, ao mesmo tempo, gerar algo de valor para a sociedade, ser operacionalmente viável e contar com legitimidade e apoio do ambiente que a autoriza e financia. Faltando um dos vértices, a estratégia fica comprometida, por melhor que seja o desempenho técnico.
+
+=== gpb-08
+gab: E
+tema: ge-processos
+ref: doutrina Valor público (Mark Moore)
+armadilha: conceito
+dif: 3
+enunciado: Na concepção de Mark Moore, o valor público criado por uma organização é aferido pela satisfação individual dos usuários diretos de seus serviços, de modo análogo ao valor para o cliente nas empresas, e não por preferências coletivas formadas no processo político.
+comentario: Errado. Para Moore, quem arbitra o valor público é a coletividade, por meio dos processos democráticos de deliberação e autorização, e não só quem consome o serviço. A satisfação do usuário importa, mas é insuficiente: cidadãos que não usam o serviço também o financiam e têm expectativas legítimas sobre ele. O item inverte a relação.
+
+=== gpb-09
+gab: E
+tema: ge-processos
+ref: dec9203 2, II
+trecho: modifiquem aspectos do conjunto da sociedade ou de alguns grupos específicos reconhecidos como destinatários legítimos de bens e serviços públicos
+armadilha: extrapolacao
+dif: 3
+enunciado: Situação hipotética: uma autarquia federal passou a oferecer atendimento em Libras, medida que respondeu de forma útil a uma demanda de interesse público, mas alterou a realidade apenas das pessoas surdas, grupo reconhecido como destinatário legítimo do serviço. Assertiva: pela política de governança da administração federal, a entrega não se qualifica como valor público, conceito que exige a modificação de aspectos do conjunto da sociedade.
+comentario: Errado. O art. 2º, II, do Decreto nº 9.203/2017 admite que os produtos e resultados modifiquem aspectos do conjunto da sociedade ou de alguns grupos específicos reconhecidos como destinatários legítimos de bens e serviços públicos. A entrega dirigida às pessoas surdas, resposta efetiva e útil a demanda de interesse público, é valor público.
+
+=== gpb-10
+gab: C
+tema: ge-processos
+ref: doutrina Excelência em gestão pública (GesPública, Modelo de Excelência em Gestão Pública)
+armadilha: comparacao
+dif: 2
+enunciado: O Modelo de Excelência em Gestão Pública (MEGP), referência do GesPública, parte da premissa de que a organização pública deve ser excelente sem deixar de ser pública; por isso, ao adaptar práticas empresariais, preserva particularidades como o dever de tratar a todos com igualdade, o que impede selecionar os destinatários mais vantajosos para neles concentrar a qualidade do atendimento.
+comentario: Certo. O MEGP combina fundamentos de excelência gerencial com os princípios constitucionais da administração pública. Entre as diferenças em relação ao setor privado estão a finalidade de gerar valor para a sociedade, e não lucro, a atuação limitada ao que a lei autoriza e a impossibilidade de fazer acepção de pessoas, ao contrário da empresa, que segmenta seus clientes. O GesPública foi descontinuado como programa em 2017, mas o modelo segue como referência de estudo.
+
+=== gpb-11
+gab: E
+tema: ge-processos
+ref: doutrina Qualidade em serviços (modelo SERVQUAL, de Parasuraman, Zeithaml e Berry)
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: pesquisa com usuários de um serviço de emissão de certidões mostrou que o órgão entrega o documento sempre no prazo prometido e sem erros, mas que os atendentes demoram a responder dúvidas e mostram pouca disposição para ajudar. Assertiva: nas dimensões da qualidade em serviços do modelo SERVQUAL, a deficiência apontada pelos usuários situa-se na confiabilidade.
+comentario: Errado. Confiabilidade é a capacidade de prestar o serviço prometido de modo seguro e preciso, justamente o que o órgão faz bem. A demora em atender e a pouca disposição para ajudar dizem respeito à responsividade (presteza). As demais dimensões do modelo são os aspectos tangíveis, a segurança e a empatia.
+
+=== gpb-12
+gab: C
+tema: ge-processos
+ref: doutrina Gestão da qualidade (sistemas de gestão da qualidade, ISO 9001)
+armadilha: extrapolacao
+dif: 2
+enunciado: A certificação de um órgão na norma ISO 9001 atesta que o seu sistema de gestão da qualidade atende aos requisitos da norma, e não que os serviços por ele prestados tenham qualidade superior à dos serviços de órgãos não certificados.
+comentario: Certo. A ISO 9001 estabelece requisitos para o sistema de gestão da qualidade, como abordagem de processo, foco no cliente e melhoria. O certificado refere-se à conformidade desse sistema, e não a um padrão de produto ou de serviço.
+
+// ---------- GP 3.2: gestão por processos (BPM), BPMN, Lean, mineração de processos e RPA ----------
+
+=== gpb-13
+gab: E
+tema: ge-processos
+ref: doutrina Notação BPMN 2.0 (gateways exclusivo, paralelo e inclusivo)
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: no processo de triagem de denúncias de uma agência, cada denúncia pode ser encaminhada à área de fiscalização, à área de segurança da informação ou a ambas, conforme o conteúdo, e pelo menos uma das áreas é sempre acionada. Assertiva: em BPMN, essa divergência deve ser modelada com gateway paralelo, pois esse elemento permite ativar mais de um caminho de saída.
+comentario: Errado. O gateway paralelo ativa todos os caminhos de saída, sem avaliar condição. Quando um ou mais caminhos são seguidos conforme condições, o elemento adequado é o gateway inclusivo. O exclusivo, por sua vez, permite um único caminho.
+
+=== gpb-14
+gab: C
+tema: ge-processos
+ref: doutrina Notação BPMN 2.0 (gateway paralelo na divergência e na convergência)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: em diagrama BPMN, depois de recebido um pedido, um gateway paralelo abre dois caminhos, um para o parecer técnico e outro para o parecer jurídico, que voltam a se unir em outro gateway paralelo, seguido da atividade “decidir o pedido”. Assertiva: concluído o parecer técnico, a atividade “decidir o pedido” ainda não se inicia, pois o gateway de convergência aguarda a chegada dos dois fluxos.
+comentario: Certo. Na convergência, o gateway paralelo sincroniza: só libera o fluxo de saída quando todos os caminhos de entrada foram concluídos. Se a junção fosse feita por gateway exclusivo, a chegada do primeiro parecer já daria seguimento ao fluxo.
+
+=== gpb-15
+gab: E
+tema: ge-processos
+ref: doutrina Notação BPMN 2.0 (tipos de tarefa)
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: em uma etapa do processo de protocolo, o servidor confere fisicamente os documentos em papel entregues no balcão e carimba cada folha, sem usar nenhum sistema de informação. Assertiva: em BPMN 2.0, essa etapa é modelada como tarefa de usuário, tipo que designa o trabalho executado por uma pessoa, em oposição à tarefa de serviço, executada de forma automática.
+comentario: Errado. A tarefa de usuário é a executada por uma pessoa com apoio de um sistema, que lhe distribui e registra o trabalho. O trabalho humano feito sem auxílio de sistema ou de motor de processos é tarefa manual. A tarefa de serviço, de fato, é automática.
+
+=== gpb-16
+gab: C
+tema: ge-processos
+ref: doutrina Gestão por processos (BPM CBOK, modelagem AS-IS e TO-BE)
+armadilha: comparacao
+dif: 2
+enunciado: Situação hipotética: para redesenhar o processo de atendimento a titulares, a equipe entrevistou os executores e documentou o fluxo como ele de fato ocorre, incluindo atalhos e retrabalhos não previstos no manual de procedimentos. Assertiva: o modelo resultante é o AS-IS, que retrata a execução real, ainda que divergente da norma interna, e serve de base à análise que antecede o desenho do TO-BE.
+comentario: Certo. O AS-IS descreve a situação atual do processo, tal como executado, e não como o manual diz que deveria ser. É sobre ele que se faz a análise de problemas e causas. O TO-BE é o desenho do estado futuro desejado, resultado dessa análise.
+
+=== gpb-17
+gab: C
+tema: ge-processos
+ref: doutrina Gestão por processos (BPM CBOK, dono do processo)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: o processo de tratamento de incidentes de uma autarquia atravessa quatro coordenações; cada coordenador responde somente pela sua etapa, e ninguém responde pelo prazo total. Assertiva: sob a ótica do BPM, a designação de um dono do processo, responsável pelo desempenho de ponta a ponta, supre a lacuna, sem exigir que as coordenações passem a lhe ser hierarquicamente subordinadas.
+comentario: Certo. O dono do processo responde pelo desenho e pelo desempenho do processo de ponta a ponta, atravessando as fronteiras funcionais. Esse papel convive com a estrutura funcional: os gestores das áreas continuam responsáveis por seus recursos, e o dono do processo coordena o fluxo que os atravessa.
+
+=== gpb-18
+gab: E
+tema: ge-processos
+ref: doutrina Gestão por processos (BPM CBOK) e gestão de projetos (PMBOK)
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: uma agência decidiu adotar o gerenciamento de processos de negócio (BPM) e, para isso, instituiu iniciativa com equipe dedicada, orçamento próprio e prazo de dez meses para mapear os processos finalísticos e implantar a rotina de monitoramento. Assertiva: como o BPM é disciplina gerencial de caráter contínuo, a iniciativa de implantação não pode ser conduzida como projeto.
+comentario: Errado. O BPM, uma vez implantado, é prática permanente de gestão dos processos, que são contínuos e repetitivos. A iniciativa de implantá-lo, porém, é esforço temporário, com início, fim e resultado definidos, isto é, um projeto. A natureza contínua do objeto não impede que a implantação seja gerida como projeto.
+
+=== gpb-19
+gab: C
+tema: ge-processos
+ref: doutrina Lean (pensamento enxuto, mapeamento do fluxo de valor)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: o mapeamento do fluxo de valor de um processo de licenciamento mostrou que, dos quarenta dias entre o pedido e a decisão, apenas três correspondem a trabalho efetivo de análise; no restante do tempo, o pedido aguarda em filas entre os setores. Assertiva: sob a ótica do Lean, a maior oportunidade de ganho está na redução das esperas entre as etapas, e não no aumento da velocidade do trabalho de análise.
+comentario: Certo. O Lean olha o fluxo inteiro sob a perspectiva de quem recebe o serviço: espera é desperdício, pois consome prazo sem agregar valor. Quando o tempo de processamento é pequena fração do tempo total, acelerar a análise quase não altera o prazo final; o ganho vem de fazer o pedido fluir sem filas.
+
+=== gpb-20
+gab: E
+tema: ge-processos
+ref: doutrina Lean (pensamento enxuto, Womack e Jones)
+armadilha: excecao
+dif: 3
+enunciado: No pensamento enxuto (Lean), toda atividade que não agrega valor na percepção do cliente é classificada como desperdício a ser eliminado de imediato, ainda que seja indispensável nas condições atuais de operação ou decorra de exigência legal.
+comentario: Errado. O Lean separa três tipos de atividade: as que agregam valor, as que não agregam valor mas são necessárias nas condições atuais, como controles exigidos por lei, e as que não agregam valor e são desnecessárias. Só as últimas são eliminadas de imediato; as necessárias devem ser reduzidas e simplificadas.
+
+=== gpb-21
+gab: C
+tema: ge-processos
+ref: doutrina Mineração de processos (process mining, van der Aalst)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um órgão extraiu do seu sistema de processo eletrônico os registros de cada processo, com identificador, atividade realizada e data e hora, e aplicou algoritmo que gerou, sem nenhum modelo prévio, o fluxo efetivamente percorrido; depois, confrontou esses registros com o fluxo oficial desenhado em BPMN, para localizar desvios. Assertiva: na mineração de processos, a primeira operação é de descoberta, e a segunda, de verificação de conformidade.
+comentario: Certo. Na descoberta, o modelo é gerado a partir do log de eventos, sem modelo anterior. Na conformidade, um modelo existente é comparado com o log, para apontar onde a execução real diverge. O terceiro tipo, o aprimoramento, usa o log para melhorar ou estender um modelo, por exemplo com tempos e gargalos.
+
+=== gpb-22
+gab: E
+tema: ge-processos
+ref: doutrina Mineração de processos (process mining, log de eventos)
+armadilha: rol
+dif: 3
+enunciado: Para a mineração de processos, basta que o log de eventos registre a atividade executada e o momento em que ocorreu, sendo dispensável o identificador do caso, pois o algoritmo de descoberta reconstrói a sequência das atividades a partir da ordem cronológica dos registros.
+comentario: Errado. O log de eventos precisa relacionar cada evento a um caso e a uma atividade, em ordem, em regra com o carimbo de tempo. Sem saber a que caso pertence cada evento, não há como reconstruir o percurso de cada processo: a ordem cronológica geral mistura eventos de casos diferentes que tramitam ao mesmo tempo.
+
+=== gpb-23
+gab: E
+tema: ge-processos
+ref: doutrina Automação robótica de processos (RPA)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: em uma ouvidoria, a triagem das manifestações consiste em ler relatos redigidos em texto livre e decidir, caso a caso, com base na experiência do servidor, qual unidade irá tratá-los. Assertiva: por ser repetitiva e de alto volume, a triagem reúne as condições que tornam uma tarefa candidata típica à automação robótica de processos (RPA) convencional.
+comentario: Errado. Repetição e volume são insuficientes. A RPA convencional reproduz ações humanas na interface dos sistemas seguindo regras definidas e opera com dados estruturados. Tarefa que depende de interpretar texto livre e de julgamento caso a caso não atende a esses requisitos; para ela seria preciso combinar outras tecnologias, como a classificação de textos por inteligência artificial.
+
+=== gpb-24
+gab: C
+tema: ge-processos
+ref: doutrina Automação robótica de processos (RPA) e redesenho de processos
+armadilha: causalidade
+dif: 2
+enunciado: A automação robótica de processos (RPA) atua na camada de apresentação dos sistemas, reproduzindo as ações que um usuário faria na tela, o que permite transferir dados entre sistemas legados sem alterá-los; por reproduzir a tarefa tal como é executada, não equivale ao redesenho do processo, cujas etapas desnecessárias permanecem se não forem eliminadas antes.
+comentario: Certo. O robô de software usa as mesmas interfaces que a pessoa usaria, o que torna a RPA pouco invasiva e de implantação rápida. A contrapartida é dupla: mudanças de tela ou de regra exigem reconfigurar o robô, e o fluxo continua o mesmo, apenas mais rápido naquela tarefa. Redesenhar é mudar o processo; a RPA automatiza a tarefa.
+
+// ---------- GP 3.3: ferramentas para o gerenciamento de processos no governo digital ----------
+
+=== gpb-25
+gab: C
+tema: ge-processos
+ref: doutrina Ferramentas de gerenciamento de processos (BPMS e BPM CBOK)
+armadilha: conceito
+dif: 2
+enunciado: Situação hipotética: um ministério adquiriu um software de gerenciamento de processos (BPMS) e passou a executar nele o fluxo de concessão de diárias, sem definir responsável pelo processo, indicadores ou rotina de análise e melhoria. Assertiva: a aquisição da ferramenta digital não significa que o ministério tenha implantado o gerenciamento de processos de negócio (BPM), disciplina gerencial que não se confunde com a tecnologia que a apoia.
+comentario: Certo. O BPMS é a plataforma que apoia a modelagem, a execução e o monitoramento dos processos. O BPM é a disciplina de gestão que identifica, desenha, executa, mede e melhora os processos de ponta a ponta, com papéis e governança definidos. A ferramenta apoia a disciplina, mas não a substitui.
+
+=== gpb-26
+gab: E
+tema: ge-processos
+ref: doutrina Ferramentas de gerenciamento de processos (plataformas low-code)
+armadilha: causalidade
+dif: 2
+enunciado: As plataformas de desenvolvimento com pouco código (low-code) permitem que servidores das áreas de negócio automatizem processos de trabalho por meio de componentes visuais e, por dispensarem a programação tradicional, as soluções assim criadas ficam fora do alcance da governança de tecnologia da informação e das regras de segurança do órgão.
+comentario: Errado. A primeira parte descreve bem a ferramenta. A facilidade de criação, porém, não retira as soluções da governança: sem inventário, padrões de segurança, proteção de dados e sustentação, multiplicam-se aplicações sem controle. O uso de low-code pelas áreas de negócio pede regras e apoio da área de tecnologia.
+
+=== gpb-27
+gab: C
+tema: ge-processos
+ref: doutrina Ferramentas de automação de processos (RPA e inteligência artificial)
+armadilha: extrapolacao
+dif: 2
+enunciado: A combinação de RPA com componentes de inteligência artificial, como o reconhecimento de caracteres e a classificação de textos, estende a automação de processos a documentos não estruturados, que a ferramenta baseada só em regras não trata, mas não dispensa a supervisão humana sobre as exceções e os resultados.
+comentario: Certo. A RPA convencional segue regras fixas sobre dados estruturados. Ao receber de modelos de inteligência artificial a leitura e a classificação de documentos, a automação alcança mais etapas do processo. Como esses modelos erram e os casos fora do padrão persistem, mantêm-se a revisão humana e o monitoramento.
+
+=== gpb-28
+gab: E
+tema: ge-processos
+ref: lei14129 3, XI
+trecho: a eliminação de formalidades e de exigências cujo custo econômico ou social seja superior ao risco envolvido
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: ao redesenhar um processo de trabalho para oferecê-lo em plataforma digital, a equipe de um órgão federal propôs suprimir a entrega presencial de formulário impresso e assinado, por verificar que o custo imposto aos cidadãos supera o risco de fraude, que é baixo, mas existe. Assertiva: a proposta contraria a Lei do Governo Digital, que só admite a supressão de formalidades quando demonstrada a inexistência de risco.
+comentario: Errado. Entre os princípios e diretrizes do Governo Digital está a eliminação de formalidades e de exigências cujo custo econômico ou social seja superior ao risco envolvido (Lei nº 14.129/2021, art. 3º, XI). O critério é a comparação entre custo e risco, e não o risco zero; a proposta da equipe segue a diretriz.
+
+=== gpb-29
+gab: E
+tema: ge-processos
+ref: lei14129 7
+trecho: desde que respeitados parâmetros de autenticidade, de integridade e de segurança adequados para os níveis de risco em relação à criticidade da decisão, da informação ou do serviço específico
+armadilha: absoluto
+dif: 3
+enunciado: Situação hipotética: ao implantar sistema de processo administrativo eletrônico, uma fundação pública federal passou a exigir a assinatura eletrônica de nível mais elevado em todos os atos, inclusive em simples pedidos de informação, por entender que a Lei do Governo Digital condiciona a validade de qualquer ato processual em meio digital ao uso desse nível de assinatura. Assertiva: o entendimento da fundação corresponde ao que a lei estabelece.
+comentario: Errado. O art. 7º da Lei nº 14.129/2021 reconhece a validade dos documentos e atos processuais em meio digital mediante assinatura eletrônica, respeitados parâmetros de autenticidade, integridade e segurança adequados para os níveis de risco em relação à criticidade da decisão, da informação ou do serviço. A exigência legal é proporcional ao risco, e não uniforme no nível máximo.
+
+=== gpb-30
+gab: C
+tema: ge-processos
+ref: lei14129 8
+trecho: consideram-se realizados no dia e na hora do recebimento pelo sistema informatizado de gestão de processo administrativo eletrônico
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: poucos minutos antes do fim do último dia do prazo, o interessado iniciou a transmissão de um recurso pelo sistema de processo administrativo eletrônico de uma autarquia federal; por lentidão da sua própria conexão, sem indisponibilidade do sistema nem regra específica em contrário, o recebimento só foi registrado no início do dia seguinte. Assertiva: pela Lei do Governo Digital, o recurso é intempestivo, pois o ato se considera realizado no momento do recebimento pelo sistema, e não no do envio.
+comentario: Certo. O art. 8º da Lei nº 14.129/2021 fixa como momento do ato o dia e a hora do recebimento pelo sistema, que deve fornecer recibo eletrônico de protocolo. Salvo disposição em contrário, são tempestivos os atos efetivados até as 23h59 do último dia do prazo, no horário de Brasília. A prorrogação por indisponibilidade do sistema depende de regulamentação, e a hipótese do item é de falha na conexão do próprio usuário.
+
+=== gpb-31
+gab: C
+tema: ge-processos
+ref: doutrina Ferramentas de gerenciamento de processos (mineração de processos e painéis de business intelligence)
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: um órgão mantém painel de business intelligence que mostra, mês a mês, a quantidade de processos concluídos e o prazo médio por unidade; o gestor sustenta que, com isso, o órgão já pratica mineração de processos. Assertiva: a afirmação do gestor é incorreta, pois o painel apresenta indicadores agregados, ao passo que a ferramenta de mineração de processos reconstrói, a partir do log de eventos, o encadeamento real das atividades de cada caso.
+comentario: Certo. Painéis de business intelligence são centrados em dados e mostram medidas agregadas, sem revelar o caminho percorrido. A mineração de processos é centrada no processo: usa o log de eventos para descobrir o fluxo real, com variantes, retrabalho e gargalos, e para confrontá-lo com o modelo previsto.
+
+=== gpb-32
+gab: E
+tema: ge-processos
+ref: lei14129 9
+trecho: poderá ocorrer por intermédio da disponibilização de sistema informatizado de gestão ou por acesso à cópia do documento, preferencialmente em meio eletrônico
+armadilha: extrapolacao
+dif: 2
+enunciado: No processo administrativo eletrônico regido pela Lei do Governo Digital, a vista pessoal da íntegra dos autos pelo interessado ocorre por acesso à cópia dos documentos, de preferência em meio eletrônico, não se admitindo que seja feita pela disponibilização do sistema informatizado de gestão, cuja consulta a lei reserva aos servidores autorizados.
+comentario: Errado. O art. 9º da Lei nº 14.129/2021 prevê que o acesso à íntegra do processo para vista pessoal do interessado ocorra tanto pela disponibilização de sistema informatizado de gestão quanto por acesso à cópia do documento, preferencialmente em meio eletrônico. A lei não reserva a consulta ao sistema aos servidores.
+
+// ---------- GP 4: eficácia, efetividade e mensuração do desempenho governamental ----------
+
+=== gpb-33
+gab: C
+tema: ge-desempenho
+ref: doutrina Avaliação do desempenho governamental (eficiência, eficácia e efetividade)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um programa previa capacitar mil servidores em segurança da informação, ao custo de R$ 500 mil; capacitou os mil previstos gastando R$ 400 mil, mas avaliação posterior não encontrou mudança na taxa de incidentes causados por falha humana, problema que motivou o programa. Assertiva: os dados indicam que o programa foi eficaz e eficiente, mas não demonstram sua efetividade.
+comentario: Certo. A meta de entrega foi cumprida (eficácia) com menos recursos por servidor capacitado do que o previsto (eficiência). A efetividade diz respeito à mudança produzida no problema que justificou a ação, e os dados não mostram redução dos incidentes.
+
+=== gpb-34
+gab: E
+tema: ge-desempenho
+ref: doutrina Avaliação do desempenho governamental (eficiência e eficácia)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: no mesmo período e com processos de complexidade equivalente, a unidade A concluiu 200 análises com 10 servidores, e a unidade B, 300 análises com 20 servidores; a meta de cada unidade era de 250 análises. Assertiva: considerados apenas esses dados, a unidade B teve desempenho superior ao da unidade A tanto em eficácia quanto em eficiência.
+comentario: Errado. B superou a meta e A ficou abaixo dela, de modo que B foi mais eficaz. Em eficiência, porém, A foi melhor: produziu 20 análises por servidor, contra 15 de B. Eficácia compara o resultado com a meta; eficiência relaciona o produto aos insumos consumidos.
+
+=== gpb-35
+gab: C
+tema: ge-desempenho
+ref: doutrina Avaliação do desempenho governamental (economicidade e eficiência)
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: um órgão contratou serviço de digitalização de documentos pelo menor preço de mercado, com a qualidade exigida; depois da contratação, por falhas na organização do trabalho interno, cada lote conferido passou a consumir o dobro das horas de servidor antes necessárias. Assertiva: a contratação atendeu à economicidade, mas os dados indicam perda de eficiência na etapa de conferência.
+comentario: Certo. A economicidade olha o custo dos recursos adquiridos, mantida a qualidade; a eficiência, o quanto se produz com os recursos consumidos. Insumo barato e adequado não garante bom aproveitamento: se cada lote passa a exigir mais horas de trabalho, a relação entre produto e insumo piora.
+
+=== gpb-36
+gab: E
+tema: ge-desempenho
+ref: cf88 74, II
+trecho: bem como da aplicação de recursos públicos por entidades de direito privado
+armadilha: fecho
+dif: 3
+enunciado: Segundo a Constituição, o sistema de controle interno mantido de forma integrada pelos Poderes tem por finalidade, entre outras, comprovar a legalidade e avaliar, quanto à eficácia e à eficiência, os resultados da gestão orçamentária, financeira e patrimonial dos órgãos e entidades federais, avaliação que não se estende à aplicação de recursos públicos por entidades de direito privado, reservada ao controle externo.
+comentario: Errado. O art. 74, II, da Constituição inclui na finalidade do sistema de controle interno a comprovação da legalidade e a avaliação dos resultados também quanto à aplicação de recursos públicos por entidades de direito privado. O começo do item está correto; o erro está na parte final.
+
+=== gpb-37
+gab: E
+tema: ge-desempenho
+ref: cf88 37, § 8º
+trecho: A autonomia gerencial, orçamentária e financeira dos órgãos e entidades da administração direta e indireta poderá ser ampliada mediante contrato
+armadilha: extrapolacao
+dif: 3
+enunciado: Situação hipotética: para ganhar eficiência, a secretaria de um ministério, órgão da administração direta, propôs firmar com o poder público contrato que lhe fixe metas de desempenho e, em contrapartida, amplie sua autonomia gerencial, orçamentária e financeira. Assertiva: a proposta não encontra amparo no texto constitucional, que reserva esse tipo de contrato às entidades da administração indireta, dotadas de personalidade jurídica própria.
+comentario: Errado. O art. 37, § 8º, da Constituição admite a ampliação da autonomia gerencial, orçamentária e financeira, mediante contrato com metas de desempenho, tanto para órgãos quanto para entidades, da administração direta e da indireta. Cabe à lei dispor sobre o prazo do contrato, os controles e critérios de avaliação de desempenho e a remuneração do pessoal.
+
+=== gpb-38
+gab: E
+tema: ge-desempenho
+ref: doutrina Avaliação do desempenho governamental (eficácia e execução orçamentária)
+armadilha: conceito
+dif: 2
+enunciado: Situação hipotética: no relatório de gestão, um órgão informou ter empenhado e pago a totalidade da dotação de seu programa de fiscalização; no mesmo exercício, realizou 300 das 500 fiscalizações fixadas como meta. Assertiva: a execução integral do orçamento demonstra a eficácia do programa no exercício.
+comentario: Errado. Eficácia é o grau de alcance das metas de entrega, e o órgão realizou 300 das 500 fiscalizações previstas. Gastar toda a dotação mede o esforço financeiro, e não o resultado; neste caso, gastou-se tudo para entregar menos que o planejado.
+
+=== gpb-39
+gab: C
+tema: ge-desempenho
+ref: doutrina Mensuração do desempenho governamental (indicadores, incentivos e efetividade)
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: uma agência passou a avaliar suas equipes de fiscalização somente pelo número de autos de infração lavrados; no ano seguinte, os autos dobraram, concentrados em infrações formais de baixo potencial lesivo, e as irregularidades graves no setor não diminuíram. Assertiva: o caso ilustra que um indicador de produto usado isoladamente como meta pode ser cumprido sem ganho de efetividade e ainda induzir comportamento que desvia a ação de sua finalidade.
+comentario: Certo. O número de autos mede o que a equipe produz, e não o efeito sobre o problema regulado. Quando a medida vira o alvo, as pessoas tendem a maximizá-la pelo caminho mais fácil. Por isso se recomenda combinar indicadores de produto com indicadores de resultado e de qualidade.
+
+=== gpb-40
+gab: C
+tema: ge-desempenho
+ref: lei14129 22
+trecho: de modo a permitir a comparação entre as avaliações e os desempenhos dos serviços públicos prestados pelos diversos entes
+armadilha: literal
+dif: 2
+enunciado: Como instrumento de mensuração do desempenho governamental, a Lei do Governo Digital prevê painel de monitoramento que informa, para cada serviço público, ao menos a quantidade de solicitações, o tempo médio de atendimento e o grau de satisfação dos usuários, com interoperabilidade e padronização mínima, para que os resultados de entes diferentes sejam comparáveis.
+comentario: Certo. O art. 22 da Lei nº 14.129/2021 lista o conteúdo mínimo do painel: quantidade de solicitações em andamento e concluídas anualmente, tempo médio de atendimento e grau de satisfação dos usuários. O parágrafo único exige interoperabilidade e padronização mínima, justamente para permitir a comparação entre os desempenhos dos serviços dos diversos entes.
+
+// ---------- GP 4.3: controles interno e externo ----------
+
+=== gpb-41
+gab: E
+tema: ge-controle
+ref: cf88 71, II
+trecho: julgar as contas dos administradores e demais responsáveis por dinheiros, bens e valores públicos da administração direta e indireta
+armadilha: sujeito
+dif: 3
+enunciado: Situação hipotética: ao examinar as contas anuais do diretor-presidente de uma agência reguladora federal, autarquia de regime especial cujos dirigentes têm mandato fixo, o Tribunal de Contas da União constatou irregularidades. Assertiva: dada a autonomia reforçada da entidade, cabe ao Tribunal apenas emitir parecer prévio sobre essas contas, competindo o julgamento ao Congresso Nacional, titular do controle externo.
+comentario: Errado. O parecer prévio é reservado às contas prestadas anualmente pelo Presidente da República, julgadas pelo Congresso Nacional. As contas dos administradores e demais responsáveis por dinheiros, bens e valores públicos da administração direta e indireta, autarquias incluídas, são julgadas pelo próprio TCU (art. 71, II). O regime especial da agência não altera essa competência.
+
+=== gpb-42
+gab: C
+tema: ge-controle
+ref: cf88 70, parágrafo único
+trecho: Prestará contas qualquer pessoa física ou jurídica, pública ou privada, que utilize, arrecade, guarde, gerencie ou administre dinheiros, bens e valores públicos
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: um pesquisador sem vínculo com a administração recebeu de fundação pública federal auxílio financeiro para um projeto e mantém sob sua guarda os equipamentos comprados com esses recursos. Assertiva: ele está sujeito ao dever constitucional de prestar contas, que independe da condição de agente público e alcança a pessoa física que utilize ou guarde dinheiros, bens ou valores públicos.
+comentario: Certo. O parágrafo único do art. 70 da Constituição impõe o dever de prestar contas a qualquer pessoa física ou jurídica, pública ou privada, que utilize, arrecade, guarde, gerencie ou administre dinheiros, bens e valores públicos. O critério é a origem pública dos recursos, e não o vínculo de quem os recebe.
+
+=== gpb-43
+gab: C
+tema: ge-controle
+ref: cf88 71, III
+trecho: excetuadas as nomeações para cargo de provimento em comissão
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: no mesmo mês, uma autarquia federal deu posse a servidor aprovado em concurso público para cargo efetivo e nomeou outra pessoa para cargo em comissão de livre provimento. Assertiva: somente o primeiro ato de admissão é submetido ao Tribunal de Contas da União para apreciação da legalidade, para fins de registro.
+comentario: Certo. O art. 71, III, da Constituição atribui ao TCU apreciar, para fins de registro, a legalidade dos atos de admissão de pessoal, a qualquer título, na administração direta e indireta, mas excetua as nomeações para cargo de provimento em comissão. A admissão do concursado vai a registro; a nomeação para o cargo em comissão, não.
+
+=== gpb-44
+gab: E
+tema: ge-controle
+ref: cf88 71, IV
+trecho: realizar, por iniciativa própria, da Câmara dos Deputados, do Senado Federal, de Comissão técnica ou de inquérito, inspeções e auditorias
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: sem solicitação de nenhuma das Casas do Congresso Nacional nem de suas comissões, o Tribunal de Contas da União decidiu realizar auditoria de natureza operacional em unidade administrativa da Câmara dos Deputados. Assertiva: a auditoria extrapola a competência do Tribunal, que, por atuar em auxílio ao Congresso Nacional no controle externo, depende de provocação parlamentar para fiscalizar.
+comentario: Errado. O art. 71, IV, da Constituição autoriza o TCU a realizar inspeções e auditorias por iniciativa própria, além das solicitadas pela Câmara, pelo Senado ou por comissão técnica ou de inquérito, inclusive nas unidades administrativas do Poder Legislativo. Auxiliar o Congresso não significa depender dele: o Tribunal tem competências próprias.
+
+=== gpb-45
+gab: C
+tema: ge-controle
+ref: cf88 71, VI
+trecho: fiscalizar a aplicação de quaisquer recursos repassados pela União mediante convênio, acordo, ajuste ou outros instrumentos congêneres, a Estado, ao Distrito Federal ou a Município
+armadilha: sujeito
+dif: 2
+enunciado: Situação hipotética: um Município recebeu da União, por convênio, recursos para construir uma escola, e o prefeito sustenta que a aplicação desses valores só pode ser fiscalizada pelo tribunal de contas que auxilia a Câmara Municipal. Assertiva: a tese do prefeito não procede, pois a Constituição atribui ao Tribunal de Contas da União a fiscalização dos recursos que a União transfere a Município por meio de convênio.
+comentario: Certo. O art. 71, VI, da Constituição dá ao TCU competência para fiscalizar a aplicação de quaisquer recursos repassados pela União, mediante convênio, acordo, ajuste ou instrumentos congêneres, a Estado, ao Distrito Federal ou a Município. O critério é a origem federal dos recursos transferidos por esses instrumentos.
+
+=== gpb-46
+gab: E
+tema: ge-controle
+ref: cf88 74, IV
+trecho: apoiar o controle externo no exercício de sua missão institucional
+armadilha: extrapolacao
+dif: 3
+enunciado: Na Constituição, o sistema de controle interno tem, entre suas finalidades, a de apoiar o controle externo no exercício de sua missão institucional, razão pela qual os órgãos de controle interno do Poder Executivo se subordinam hierarquicamente ao Tribunal de Contas da União e devem cumprir as ordens de serviço que dele recebam.
+comentario: Errado. O art. 74, IV, prevê apoio, e não subordinação. O controle interno integra a estrutura do próprio Poder controlado e não tem vínculo hierárquico com o TCU. A ligação entre os dois está no dever de dar ciência ao Tribunal das irregularidades de que os responsáveis pelo controle interno tomarem conhecimento, sob pena de responsabilidade solidária (art. 74, § 1º).
+
+=== gpb-47
+gab: E
+tema: ge-controle
+ref: cf88 72, § 2º
+trecho: proporá ao Congresso Nacional sua sustação
+armadilha: sujeito
+dif: 3
+enunciado: Situação hipotética: diante de indícios de despesa não autorizada, a comissão mista permanente de orçamento pediu esclarecimentos à autoridade responsável, considerou-os insuficientes e solicitou pronunciamento conclusivo ao Tribunal de Contas da União, que entendeu irregular a despesa. Assertiva: nesse caso, cabe ao próprio Tribunal sustar a despesa, se julgar que o gasto é capaz de causar dano irreparável ou grave lesão à economia pública, comunicando a decisão ao Congresso Nacional.
+comentario: Errado. No procedimento do art. 72 da Constituição, o TCU emite pronunciamento conclusivo, mas quem avalia o risco de dano irreparável ou de grave lesão à economia pública é a comissão mista, que propõe ao Congresso Nacional a sustação da despesa. A decisão de sustar é do Congresso, e não do Tribunal.
+
+=== gpb-48
+gab: C
+tema: ge-controle
+ref: cf88 73
+trecho: exercendo, no que couber, as atribuições previstas no art. 96
+trecho: terão as mesmas garantias, prerrogativas, impedimentos, vencimentos e vantagens dos Ministros do Superior Tribunal de Justiça
+armadilha: comparacao
+dif: 3
+enunciado: Embora não integre o Poder Judiciário, o Tribunal de Contas da União tem quadro próprio de pessoal, exerce, no que couber, as atribuições de autogoverno que a Constituição confere aos tribunais judiciários, e seus Ministros têm as mesmas garantias e impedimentos dos Ministros do Superior Tribunal de Justiça.
+comentario: Certo. O art. 73 da Constituição dá ao TCU sede no Distrito Federal, quadro próprio de pessoal e jurisdição em todo o território nacional, com o exercício, no que couber, das atribuições do art. 96, que trata da auto-organização dos tribunais. O § 3º equipara as garantias, prerrogativas, impedimentos, vencimentos e vantagens de seus Ministros às dos Ministros do STJ. Nada disso o torna órgão do Judiciário.
+
+=== gpb-49
+gab: E
+tema: ge-controle
+ref: cf88 75, parágrafo único
+trecho: As Constituições estaduais disporão sobre os Tribunais de Contas respectivos, que serão integrados por sete Conselheiros
+armadilha: numero
+dif: 3
+enunciado: As normas constitucionais sobre a fiscalização contábil, financeira e orçamentária da União aplicam-se, no que couber, aos Tribunais de Contas dos Estados, cabendo às Constituições estaduais dispor sobre esses tribunais e fixar o número de seus Conselheiros, que pode chegar a nove, por simetria com o Tribunal de Contas da União.
+comentario: Errado. O art. 75 manda aplicar as normas da seção, no que couber, aos Tribunais de Contas dos Estados e do Distrito Federal, e seu parágrafo único atribui às Constituições estaduais dispor sobre eles, mas já fixa a composição: sete Conselheiros. O erro está no número, que a Constituição não deixa à escolha do Estado.
+
+=== gpb-50
+gab: C
+tema: ge-controle
+ref: cf88 31, § 2º
+trecho: só deixará de prevalecer por decisão de dois terços dos membros da Câmara Municipal
+armadilha: comparacao
+dif: 3
+enunciado: No controle externo das contas anuais do Presidente da República, a Constituição não fixa quórum especial para que o Congresso Nacional decida de modo diverso do parecer prévio do Tribunal de Contas da União; já o parecer prévio sobre as contas anuais do Prefeito só deixa de prevalecer por decisão de dois terços dos membros da Câmara Municipal.
+comentario: Certo. Nas duas esferas o tribunal de contas aprecia as contas do chefe do Executivo mediante parecer prévio, e o julgamento cabe ao Legislativo. No plano municipal, porém, o art. 31, § 2º, dá força qualificada ao parecer, que só deixa de prevalecer por dois terços dos membros da Câmara. Para o Congresso Nacional não há regra equivalente no art. 49, IX, nem no art. 71, I.
+
+// ---------- GP 4.4: responsabilização e prestação de contas ----------
+
+=== gpb-51
+gab: C
+tema: ge-controle
+ref: doutrina Accountability (O'Donnell, vertical e horizontal; Smulovitz e Peruzzotti, societal)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma associação de usuários documentou falhas graves em um serviço público e as divulgou à imprensa; a repercussão levou o Ministério Público a instaurar inquérito e o tribunal de contas a abrir auditoria, que resultou em multa ao gestor. Assertiva: a atuação da associação e da imprensa exemplifica a accountability societal, que não dispõe de sanção formal própria e produz efeitos, sobretudo, ao expor os fatos e acionar agências de accountability horizontal.
+comentario: Certo. A accountability societal é o controle não eleitoral exercido por associações, movimentos e mídia. Suas sanções são simbólicas, como o dano à reputação, e sua força está em ativar os órgãos estatais com poder legal de investigar e punir, como o Ministério Público e os tribunais de contas, que compõem a dimensão horizontal.
+
+=== gpb-52
+gab: E
+tema: ge-controle
+ref: doutrina Accountability (O'Donnell, vertical e horizontal)
+armadilha: causalidade
+dif: 3
+enunciado: Na tipologia de O'Donnell, a fiscalização que o Congresso Nacional exerce sobre os atos do Poder Executivo é manifestação de accountability vertical, porque os parlamentares são escolhidos pelo voto e, ao fiscalizar, atuam como representantes diretos dos eleitores.
+comentario: Errado. O critério de O'Donnell é a posição de quem controla em relação ao Estado. É horizontal o controle exercido por órgãos estatais sobre outros órgãos estatais, como o do Legislativo sobre o Executivo ou o dos tribunais de contas. É vertical o que parte da sociedade em direção ao Estado, cujo canal principal são as eleições. A origem eleitoral do mandato não transforma em vertical o controle entre Poderes.
+
+=== gpb-53
+gab: C
+tema: ge-controle
+ref: doutrina Accountability (O'Donnell, dimensão vertical)
+armadilha: rol
+dif: 3
+enunciado: Para O'Donnell, a accountability vertical não se esgota nas eleições: compreende também as reivindicações sociais que podem ser apresentadas livremente e a cobertura, pela mídia, dessas reivindicações e de atos supostamente ilícitos de autoridades públicas.
+comentario: Certo. O autor reúne na dimensão vertical os controles que partem da sociedade em direção ao Estado: o voto, as demandas sociais e a atuação da imprensa. A dimensão horizontal fica com as agências estatais dotadas de poder legal para supervisionar e sancionar outras agências do Estado.
+
+=== gpb-54
+gab: E
+tema: ge-controle
+ref: doutrina Accountability (Schedler, answerability e enforcement)
+armadilha: conceito
+dif: 2
+enunciado: A lei que obrigue o dirigente de autarquia a comparecer a cada semestre perante comissão parlamentar para expor e justificar suas decisões, sem prever consequência alguma para o desempenho insatisfatório, contempla a dimensão da accountability que a literatura denomina enforcement, mas não a de answerability.
+comentario: Errado. O dever de informar e de justificar as decisões é a answerability. O enforcement é a capacidade de impor sanções ou consequências a quem violou seus deveres ou teve mau desempenho, e é justamente o que falta no arranjo descrito. O item troca as duas dimensões.
+
+=== gpb-55
+gab: C
+tema: ge-controle
+ref: dec9203 4, X
+trecho: definir formalmente as funções, as competências e as responsabilidades das estruturas e dos arranjos institucionais
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: uma autarquia federal criou, por simples deliberação verbal, um grupo que passou a decidir sobre a priorização de fiscalizações, sem ato que estabeleça quem o integra, o que lhe compete decidir e quem responde pelas decisões. Assertiva: o arranjo destoa de diretriz da governança pública prevista no Decreto nº 9.203/2017 e dificulta a responsabilização pelos resultados e a prestação de contas.
+comentario: Certo. O art. 4º, X, do decreto inclui entre as diretrizes da governança pública definir formalmente as funções, as competências e as responsabilidades das estruturas e dos arranjos institucionais. Sem essa definição, não se sabe a quem atribuir as decisões nem de quem cobrar explicações, o que esvazia a prestação de contas.
+
+=== gpb-56
+gab: E
+tema: ge-controle
+ref: dec9203 4, VII
+trecho: avaliar as propostas de criação, expansão ou aperfeiçoamento de políticas públicas e de concessão de incentivos fiscais e aferir, sempre que possível, seus custos e benefícios
+armadilha: rol
+dif: 3
+enunciado: Entre as diretrizes da governança pública que favorecem a responsabilização pelos resultados está a de avaliar as propostas de criação, expansão ou aperfeiçoamento de políticas públicas, com aferição de custos e benefícios sempre que possível, diretriz que, por tratar de gasto direto, não alcança as propostas de concessão de incentivos fiscais.
+comentario: Errado. O art. 4º, VII, do Decreto nº 9.203/2017 manda avaliar as propostas de criação, expansão ou aperfeiçoamento de políticas públicas e também as de concessão de incentivos fiscais, aferindo, sempre que possível, seus custos e benefícios. A renúncia de receita também consome recursos públicos e, por isso, entra na diretriz.
+
+=== gpb-57
+gab: E
+tema: ge-controle
+ref: dec9203 4, XI
+trecho: promover a comunicação aberta, voluntária e transparente das atividades e dos resultados da organização
+armadilha: extrapolacao
+dif: 2
+enunciado: Situação hipotética: uma fundação pública federal só divulga informações sobre suas atividades e resultados quando recebe pedido de acesso, e seu dirigente sustenta que a diretriz de comunicação da política de governança da administração federal se cumpre com a resposta tempestiva às solicitações. Assertiva: a posição do dirigente é compatível com o Decreto nº 9.203/2017, cuja diretriz de comunicação, voltada à prestação de contas, se refere ao atendimento das demandas de informação apresentadas pela sociedade.
+comentario: Errado. O art. 4º, XI, do decreto fala em promover a comunicação aberta, voluntária e transparente das atividades e dos resultados da organização, de maneira a fortalecer o acesso público à informação. Comunicação voluntária é a que parte da própria organização, sem depender de pedido; responder a solicitações é insuficiente para cumprir a diretriz.
+
+=== gpb-58
+gab: C
+tema: ge-controle
+ref: dec9203 4, IX
+trecho: realizando consultas públicas sempre que conveniente
+armadilha: excecao
+dif: 3
+enunciado: No Decreto nº 9.203/2017, a diretriz de editar e revisar atos normativos com base nas boas práticas regulatórias e na coerência do ordenamento jurídico prevê a realização de consultas públicas sempre que conveniente, de modo que o decreto, nesse ponto, não impõe a consulta como etapa obrigatória de todo ato normativo.
+comentario: Certo. O art. 4º, IX, manda editar e revisar atos normativos pautando-se pelas boas práticas regulatórias e pela legitimidade, estabilidade e coerência do ordenamento jurídico, com consultas públicas sempre que conveniente. A obrigatoriedade da consulta, quando existe, vem de norma específica, como a lei das agências reguladoras para os atos normativos de interesse geral.
+
+=== gpb-59
+gab: C
+tema: ge-controle
+ref: lei14129 3, VI
+trecho: o dever do gestor público de prestar contas diretamente à população sobre a gestão dos recursos públicos
+armadilha: literal
+dif: 2
+enunciado: Além da prestação de contas aos órgãos de controle interno e externo, a Lei do Governo Digital inclui entre seus princípios e diretrizes o dever de o gestor público prestar contas diretamente à população sobre a gestão dos recursos públicos, ao lado do incentivo à participação social no controle e na fiscalização da administração.
+comentario: Certo. O art. 3º da Lei nº 14.129/2021 traz, no inciso V, o incentivo à participação social no controle e na fiscalização da administração pública e, no inciso VI, o dever do gestor público de prestar contas diretamente à população sobre a gestão dos recursos públicos. É a dimensão da accountability voltada ao cidadão, que se soma aos controles institucionais.
+
+=== gpb-60
+gab: E
+tema: ge-controle
+ref: cf88 71, § 4º
+trecho: O Tribunal encaminhará ao Congresso Nacional, trimestral e anualmente, relatório de suas atividades
+armadilha: extrapolacao
+dif: 2
+enunciado: Por ter competências próprias de controle externo e autonomia em relação aos órgãos que fiscaliza, o Tribunal de Contas da União não está sujeito, pela Constituição, a dever periódico de prestação de contas ou de informação sobre as próprias atividades, limitando-se a atender às solicitações específicas que o Congresso Nacional lhe dirigir.
+comentario: Errado. Quem controla também presta contas. O art. 71, § 4º, da Constituição manda o Tribunal encaminhar ao Congresso Nacional, trimestral e anualmente, relatório de suas atividades. Isso se soma ao dever de prestar as informações solicitadas pelo Congresso, por suas Casas ou comissões (art. 71, VII).
