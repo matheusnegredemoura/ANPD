@@ -121,3 +121,29 @@ Leitura:
 
 Para refazer os números: `node scripts/calibragem-simulados.mjs <pasta de um backup da conta> [data]`. O script
 imprime só números agregados; nenhum dado de uso entra no repositório.
+
+## Depois da retirada do que está fora do edital (22/12/2026)
+
+O painel gerado deixou de levar o que não está no conteúdo programático do cargo 3 (`dados/fora-do-edital.json`).
+Oferta de itens de certo ou errado por disciplina do edital, antes e depois, contra a demanda dos 16 domingos até
+11/04/2027 (cota da estimativa e teto da faixa). É só a oferta do banco: o que já foi visto por quem usa o painel não
+entra nesta conta, porque depende do backup da conta.
+
+| Disciplina | Antes | Depois | Demanda (cota × 16) | Demanda (teto × 16) |
+|---|---:|---:|---:|---:|
+| LP | 961 | 961 | 176 | 240 |
+| EP | 279 | 187 | 96 | 160 |
+| RA | 1012 | 978 | 144 | 160 |
+| DA | 1387 | 1313 | 160 | 192 |
+| PD | 3425 | 3360 | 224 | 288 |
+| GR | 295 | 293 | 208 | 224 |
+| MP | 477 | 477 | 288 | 400 |
+| PP | 383 | 382 | 176 | 224 |
+| GP | 594 | 593 | 320 | 448 |
+| DC | 505 | 187 | 128 | 224 |
+
+Direito Constitucional é a disciplina que aperta: sobram 187 itens para 128 de demanda na cota (224 no teto), e a
+reserva só usa a metade dos inéditos. Com os itens de Constitucional já vistos, a reserva não cobre os 16 domingos; o
+déficit se resolve com itens novos dos tópicos que o edital pede (princípios fundamentais, administração pública,
+agências reguladoras na Constituição, privacidade e proteção de dados, controle externo, ordem econômica), não com a
+volta do que saiu. Ética (EP) ficou com 187 para 96 (160 no teto): cobre a cota, com folga pequena no teto.

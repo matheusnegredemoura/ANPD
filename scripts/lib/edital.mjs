@@ -77,16 +77,15 @@ export function questaoDoItem(it, q, res = it.termos ? it.termos.map((t) => new 
   const txt = (q.e || '') + ' ' + (q.r || '');
   return res.every((re) => re.test(txt));
 }
-// Cópia de itemNoEdital (src/js/03-regras.js): o que o cargo 3 cobra. O teste confere que as expressões são as mesmas
-export const BLOCOS_FORA = ['ingles', 'seginfo', 'contabilidade', 'orcamento', 'lei-13460'];
-export const RE_METODOLOGIA = /estat|probab|amostr|econometr|regress|correla|hip[óo]tese|infer|avalia|impacto|custo-(?:benef|efetiv)|vi[ée]s|distribui|limite central|poder do teste|indicador|causal|valor presente/i;
-export const RE_FALHAS_MERCADO = /falhas? de (?:mercado|governo)|externalidade|bens? (?:p[úu]blico|comu|de clube)|recursos comuns|assimetria|sele[çc][ãa]o adversa|(?:risco|perigo) moral|barreiras? de entrada|captura|agente-principal|teoria da ag[êe]ncia|pigou|coase|monop[óo]lio natural|regula[çc][ãa]o econ[ôo]mica/i;
-export function itemNoEdital(q) {
-  if (BLOCOS_FORA.includes(q.b)) return false;
-  if (q.b === 'economia') return q.tm === 'ec-estatistica' || q.tm === 'ec-avaliacao' || /^mp-/.test(q.tm || '') || RE_METODOLOGIA.test(q.r || '') || q.tm === 'rg-por-que' || RE_FALHAS_MERCADO.test(q.r || '');
-  if (q.b === 'gdpr') return !/^Conven[çc][ãa]o 108/i.test(q.r || '');
-  return true;
-}
+// O que o cargo 3 cobra: a régua é dados/fora-do-edital.json, aplicada pela função do próprio app
+// (src/js/01a-edital.js, criterioEdital). O build e os scripts carregam a função desse arquivo: não há cópia.
+export const FORA = JSON.parse(readFileSync(join(RAIZ, 'dados', 'fora-do-edital.json'), 'utf8'));
+export const CRITERIO = new Function(readFileSync(join(RAIZ, 'src', 'js', '01a-edital.js'), 'utf8') + '\nreturn criterioEdital;')()(FORA);
+export const BLOCOS_FORA = FORA.blocos.map((b) => b.id);
+export const RE_METODOLOGIA = CRITERIO.metodologia;
+export const RE_FALHAS_MERCADO = CRITERIO.falhas;
+export function itemNoEdital(q) { return CRITERIO.item(q); }
+export function cardNoEdital(n) { return CRITERIO.card(n); }
 
 // ---------- Disciplina do edital de cada questão (simulado com as cotas da estimativa) ----------
 // Cada bloco cai numa parte da prova (P1 ou P2, como em src/js/01-dados.js) e tem uma disciplina do edital padrão. A

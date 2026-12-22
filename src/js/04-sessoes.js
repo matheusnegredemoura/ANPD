@@ -65,6 +65,8 @@ function chavePausa(s) { return s && MODOS_PAUSA.has(s.modo) ? s.chave || null :
 function pausaDe(k) {
   const p = k && S.perfil.pausas && S.perfil.pausas[k];
   if (!p || !Array.isArray(p.ids) || !p.data || HOJE() - diaNum(p.data) > PAUSA_DIAS) return null;
+  // Pausa de subtema que saiu do painel (fora do edital) não volta: o registro fica salvo, só não é oferecido
+  if (p.st && !SUBTEMAS.has(p.st)) return null;
   // Na revisão, o gêmeo inédito fica enquanto o item original dele continuar vencido
   const ids = p.ids.filter((id) => QI.has(id) && (p.modo !== 'revisao' || vencida(id) || dominadoVencido(id) || (p.gm && p.gm[id] && !rec(id) && (vencida(p.gm[id]) || dominadoVencido(p.gm[id])))));
   if (!ids.length) return null;

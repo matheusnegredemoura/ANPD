@@ -13,7 +13,8 @@ vigiarErros(p, erros);
 await p.goto(APP);
 await p.waitForTimeout(400);
 
-for (const [bloco, rotulo, comLink] of [['riscos', /^Doutrina · /, false], ['lei-13460', /^Lei 13\.460, art\./, true], ['orcamento', /^(CF\/88|LRF|Lei 4\.320)[^,]*, art\. \d/, true]]) {
+// Baralhos de lei: Lei 9.784 e LAI (os da Lei 13.460 e do orçamento saíram do painel com o que não está no edital)
+for (const [bloco, rotulo, comLink] of [['riscos', /^Doutrina · /, false], ['lei-9784', /^Lei 9\.784\/1999, art\./, true], ['lai', /^(LAI|Dec\. [\d.]+(\/\d+)?), art\. \d/, true]]) {
   await passo('baralho ' + bloco, async () => {
     await p.click('.aba[data-vista="cards"]');
     for (const el of await p.locator('#vista-cards input[data-acao="toggle-bloco-card"]:checked').all()) { await el.evaluate((e) => { const d = e.closest('details'); if (d) d.open = true; }); await el.click(); }

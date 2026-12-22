@@ -10,7 +10,7 @@ O app publicado fica em <https://claude.ai/artifact/J5WjnHRjrWxyMfa9fL7xpw> e sa
 
 - **Banco certo/errado** com itens escritos no padrão do Cebraspe (`docs/padrao-cebraspe.md`) e itens reais de prova com gabarito definitivo. Item autoral cita a norma e um trecho literal, conferido no build; os números dos itens certos são auditados no `npm test`.
 - **Roteiro do dia** (aba Hoje): revisão vencida, pré-teste, lei seca do subtema com tradução em português claro, aula, questões do fácil ao difícil, intercaladas, cards e Investigar. Em dia de revisão ou simulado, questão primeiro e lei onde errou.
-- **Trilhas do zero** (LGPD, ECA Digital, regulação, segurança, economia e gestão, constitucional, administrativo), **lei seca grifada**, **cards cloze** com agendamento estilo Anki, **glossário** e lista **Para pesquisar**.
+- **Trilhas do zero** (LGPD, ECA Digital, regulação, economia e gestão, constitucional, administrativo), **lei seca grifada**, **cards cloze** com agendamento estilo Anki, **glossário** e lista **Para pesquisar**.
 - **Simulados** com a regra do Cebraspe (uma errada anula uma certa), prova completa ponderada, **discursivas** corrigidas por quesitos, **prontidão** medida com itens reais e **onde você cai** por tipo de armadilha.
 - **Revisão espaçada adaptativa**, atraso do plano recuperável, relógio de estudo, progresso salvo na conta com backup em arquivo.
 
@@ -24,7 +24,7 @@ Os pesos, a divisão dos itens entre as disciplinas e a cadência do plano são 
    Se a data informada cai antes do fim do plano, o cartão do Plano oferece encaixar: saem as semanas cheias de menor peso ainda não estudadas, o resto é adiantado e a reta final termina no dia da prova (`encaixarPlano` em `src/js/01-dados.js`; o corte fica em `perfil.encaixe`, e "Voltar ao plano original" desfaz). Sem data informada, o mesmo cartão traz o plano B, com prova em 28/02/2027.
 2. `dados/cronograma.json`: a data da prova, a parte de cada disciplina nos dias do plano e os dias com `disc` (o teste do banco exige uma discursiva por semana e duas nas seis últimas semanas).
 3. `dados/cebraspe.json` (a regra de pontuação) e `dados/discursivas.json` (linhas, pontos e fator de desconto de português).
-4. Disciplina fora do edital fica com 0 itens em Ajustes (o simulado de prova completa deixa de sorteá-la) e dos dias do plano; tópico fora do edital sai do banco, como saíram os de telecomunicações. Blocos que entrarem com menos de 40 itens ganham itens antes de ir para o plano.
+4. O que não está no conteúdo programático do cargo 3 não entra no painel gerado. A lista é `dados/fora-do-edital.json` (blocos, normas, faixas de artigos, temas, assuntos, itens soltos, termos e discursivas, cada entrada com o motivo e o item do edital examinado; `mantidosNaDuvida` registra o que ficou por dúvida real). O build (`scripts/lib/so-edital.mjs`) e o app (`src/js/01a-edital.js`) leem a mesma lista. Os arquivos de `questoes/`, `cloze/` e `fontes/` continuam no repositório: para voltar algo, apague a entrada da lista; `PAINEL_TUDO=1 npm run build` gera o painel com tudo. O histórico salvo de quem estudou o que saiu não é apagado, só deixa de ser exibido e contado. Blocos que entrarem com menos de 40 itens ganham itens antes de ir para o plano.
 5. `npm run validar`, `npm test` e `npm run test:navegador` (o `pesos.mjs` confere a nota ponderada).
 
 ## Regra de mecânicas
@@ -46,6 +46,7 @@ questoes/blocos.json    disciplinas e blocos (com os textos que ainda faltam)
 cloze/                  notas cloze
 glossario/termos.txt    glossário
 glossario/juridiques.txt termos jurídicos explicados embaixo dos artigos (tipo: juridiques)
+dados/fora-do-edital.json o que fica fora do painel gerado por não estar no edital do cargo 3 (fonte única do build e do app)
 dados/claro.json        artigos das trilhas em português claro (chave lei:artigo)
 dados/cronograma.json   cronograma diário até a prova provável (151 dias)
 dados/cebraspe.json     página Como o Cebraspe cobra (cada item citado precisa existir no banco)

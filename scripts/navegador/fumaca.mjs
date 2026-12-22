@@ -172,7 +172,7 @@ await passo('lei seca: outras normas', async () => {
   if (!(await p.textContent('.texto-lei')).includes('LXXIX')) throw new Error('art. 5º da CF incompleto');
   await p.click('[data-acao="nav-art"][aria-label="Próximo artigo"]');
   await p.click('[data-acao="voltar-lei"]');
-  for (const [lei, k] of [['dec1171', 'dec1171:XIV'], ['res19c', 'res19c:16'], ['eca', 'eca:263'], ['ingsi1', 'ingsi1:18'], ['gdpr', 'gdpr:33'], ['conv108', 'conv108:15'], ['nistcsf', 'nistcsf:GV.OC'], ['lei13460', 'lei13460:10-A']]) {
+  for (const [lei, k] of [['dec1171', 'dec1171:XIV'], ['res19c', 'res19c:16'], ['eca', 'eca:100'], ['gdpr', 'gdpr:33'], ['lindb', 'lindb:20'], ['lc182', 'lc182:11']]) {
     await p.selectOption('#sel-lei', lei);
     await abrirCapitulo(k);
     await p.click('#vista-lei .art-btn[data-art="' + k + '"]');
@@ -212,7 +212,7 @@ await passo('aula da trilha com negritos e grifos', async () => {
   await p.click('[data-acao="mais"][data-sub="menu"]').catch(() => {});
   await p.click('.menu-mais [data-sub="trilha"]');
   // O subtema fica dentro do grupo recolhido da trilha: aciona o botão direto
-  await p.evaluate(() => document.querySelector('[data-acao="subtema"][data-st="const-eficacia"]').click());
+  await p.evaluate(() => document.querySelector('[data-acao="subtema"][data-st="const-adm-publica"]').click());
   await p.waitForSelector('.texto-aula');
   const neg = await p.locator('.texto-aula .neg').count(), num = await p.locator('.texto-aula .g-num').count();
   if (neg < 5 || num < 3) throw new Error('negritos ' + neg + ', números ' + num);

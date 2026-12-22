@@ -406,8 +406,8 @@ const ESTIMATIVA_ITENS = [
 const REG_NA_BASICA = new Set(['lei-13848', 'lei-9784', 'regulacao-teoria', 'administrativo', 'etica-improbidade', 'lai', 'eca-digital', 'marco-civil']);
 // Fora do conteúdo do cargo 3: 0 item na prova, fora do plano, dos simulados, da dose e das listas automáticas;
 // treináveis à mão
-const BLOCOS_FORA_EDITAL = new Set(['ingles', 'seginfo', 'contabilidade', 'orcamento', 'lei-13460']);
-function foraDoEdital(b) { return BLOCOS_FORA_EDITAL.has(b); }
+// A lista fica em dados/fora-do-edital.json (01a-edital.js)
+function foraDoEdital(b) { return CRIT().bloco(b); }
 // O edital salvo em Ajustes: sem a marca de versão, é da época da projeção e só a data da prova vale
 function editalSalvo() {
   const ed = S.perfil.edital;
