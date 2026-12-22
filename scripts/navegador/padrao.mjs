@@ -28,7 +28,7 @@ const folhaPontos = async () => {
 // Revisão do dia: responde tudo (F errado, o resto certo) e devolve os itens que apareceram e as notas de padrão
 async function revisar(errar) {
   await abrirRoteiro(p);
-  await p.click('[data-acao="iniciar-revisao"]');
+  await p.click('#folha [data-acao="iniciar-revisao"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   const n = Number(/de (\d+)/.exec(await p.textContent('#sessao .sessao-topo .tit span'))[1]), vistos = [], notas = {};
   for (let i = 0; i < n; i++) {

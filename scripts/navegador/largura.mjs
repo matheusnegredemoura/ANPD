@@ -41,7 +41,7 @@ await passo('Hoje: pílula de abas embaixo e cartões em colunas', async () => {
 
 await passo('sessão: item à esquerda, gabarito à direita', async () => {
   await abrirRoteiro(p);
-  await p.click('[data-acao="iniciar-dia"]');
+  await p.click('#folha [data-acao="iniciar-dia"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   await responder(p);
   await p.waitForSelector('.item.dupla .item-dir .veredito');

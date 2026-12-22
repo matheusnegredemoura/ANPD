@@ -23,7 +23,7 @@ await p.waitForTimeout(300);
 
 await passo('sessão aberta: fundo inerte e foco dentro do diálogo', async () => {
   await abrirRoteiro(p);
-  await p.click('[data-acao="iniciar-dia"]');
+  await p.click('#folha [data-acao="iniciar-dia"]');
   await p.waitForSelector('#sessao:not([hidden])');
   const i = await inertes(p);
   if (i.some((x) => !x)) throw new Error('topo/conteudo/abas inert: ' + i.join(','));

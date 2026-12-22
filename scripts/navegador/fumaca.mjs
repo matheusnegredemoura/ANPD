@@ -24,7 +24,7 @@ conferir('roteiro do dia com passos', (await p.locator('.passo').count()) >= 4);
 
 await passo('sessão do dia', async () => {
   await abrirRoteiro(p);
-  await p.click('[data-acao="iniciar-dia"]');
+  await p.click('#folha [data-acao="iniciar-dia"]');
   await p.waitForSelector('#sessao:not([hidden])');
   for (let i = 0; i < 4; i++) {
     await responder(p, i % 2 ? 'e' : 'c');
@@ -186,7 +186,7 @@ await passo('leitura do dia até o fim da fila', async () => {
   await p.click('.aba[data-vista="hoje"]');
   // dia de matéria nova: a leitura sai pela página do subtema; nos outros dias, pela fila do dia
   await abrirRoteiro(p);
-  if (await p.locator('[data-acao="ler-dia"]').count()) await p.click('[data-acao="ler-dia"]');
+  if (await p.locator('[data-acao="ler-dia"]').count()) await p.click('#folha [data-acao="ler-dia"]');
   else if (!(await p.locator('[data-acao="st-lei"]').count())) {
     // Matéria sem lei seca (segurança da informação, inglês): o passo de leitura sai e a aula fica à mão
     await abrirRoteiro(p);
@@ -195,7 +195,7 @@ await passo('leitura do dia até o fim da fila', async () => {
   } else {
     // "Ler os artigos" já abre o primeiro artigo do subtema
     await abrirRoteiro(p);
-    await p.click('[data-acao="st-lei"]');
+    await p.click('#folha [data-acao="st-lei"]');
     await p.waitForSelector('#vista-mais .art-inline:not([hidden]) .art-inline-cab');
     return;
   }

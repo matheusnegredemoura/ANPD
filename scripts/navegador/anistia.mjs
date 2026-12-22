@@ -59,7 +59,7 @@ await passo('recarregar não espalha de novo', async () => {
 
 await passo('na revisão, os errados e os com dúvida vêm primeiro', async () => {
   await abrirRoteiro(p);
-  await p.click('[data-acao="iniciar-revisao"]');
+  await p.click('#folha [data-acao="iniciar-revisao"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   const n = Number(/de (\d+)/.exec(await p.textContent('#sessao .sessao-topo .tit span'))[1]);
   conferir('a revisão tem os 8 prioritários e os 4 de nível baixo', n === 12, String(n));

@@ -22,7 +22,7 @@ await p.waitForSelector('#vista-hoje .cartao.hero');
 let id = '';
 await passo('errar um item mostra a barra de causas', async () => {
   await abrirRoteiro(p);
-  await p.click('[data-acao="iniciar-dia"]');
+  await p.click('#folha [data-acao="iniciar-dia"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   // Múltipla escolha passa adiante: a barra é testada num item de certo ou errado respondido ao contrário
   for (let i = 0; i < 15 && !id; i++) {

@@ -13,7 +13,7 @@ const aviso = () => p.locator('#sessao .cartao.cansaco-sessao').count();
 
 async function abrirIntercaladas() {
   await abrirRoteiro(p);
-  await p.click('[data-acao="intercaladas"]');
+  await p.click('#folha [data-acao="intercaladas"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   return Number(/de (\d+)/.exec(await p.textContent('#sessao .sessao-topo .tit span'))[1]);
 }

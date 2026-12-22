@@ -50,7 +50,7 @@ await passo('intercaladas: 10 itens, línguas no peso da prova e reforço em Reg
   const txt = await p.locator('.roteiro .passo', { hasText: 'Treino intercalado' }).textContent().catch(() => '');
   conferir('o passo anuncia o reforço em Regulação', /reforço em Regulação[^)]*\(60% de acerto/.test(txt), txt.replace(/\s+/g, ' ').slice(0, 220));
   await abrirRoteiro(p);
-  await p.click('[data-acao="intercaladas"]');
+  await p.click('#folha [data-acao="intercaladas"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   const ids = [];
   for (let k = 0; k < 30; k++) {
@@ -83,7 +83,7 @@ await passo('ler um artigo rende XP', async () => {
 await passo('dia curto: até 20 itens, e o dia conta', async () => {
   await p.click('.aba[data-vista="hoje"]');
   await abrirRoteiro(p);
-  await p.click('[data-acao="dia-curto"]');
+  await p.click('#folha [data-acao="dia-curto"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   conferir('sessão Dia curto', /Dia curto/.test(await p.textContent('.sessao-topo .tit b')));
   const tot = Number((/de (\d+)/.exec(await p.textContent('.sessao-topo .tit span')) || [0, 99])[1]);

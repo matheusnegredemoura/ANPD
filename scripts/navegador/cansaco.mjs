@@ -36,7 +36,7 @@ await p.waitForTimeout(500);
 
 await passo('errar o que já sabia acende o aviso de cansaço no sexto lapso', async () => {
   await abrirRoteiro(p);
-  await p.click('[data-acao="iniciar-revisao"]');
+  await p.click('#folha [data-acao="iniciar-revisao"]');
   await p.waitForSelector('#sessao:not([hidden])');
   const avisos = [];
   for (let i = 0; i < 6; i++) {
