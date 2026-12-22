@@ -27,9 +27,9 @@ Os pesos, a divisão dos itens entre as disciplinas e a cadência do plano são 
 4. Disciplina fora do edital fica com 0 itens em Ajustes (o simulado de prova completa deixa de sorteá-la) e dos dias do plano; tópico fora do edital sai do banco, como saíram os de telecomunicações. Blocos que entrarem com menos de 40 itens ganham itens antes de ir para o plano.
 5. `npm run validar`, `npm test` e `npm run test:navegador` (o `pesos.mjs` confere a nota ponderada).
 
-## Regra até o edital
+## Regra de mecânicas
 
-Nenhuma mecânica de jogo nova (modo, minijogo, moeda, ranking, conquista de volume) até sair o edital. O que entra é conteúdo (itens, aulas, cards, textos de norma) e ajuste guiado pelos dados de uso: tempo real, acerto por disciplina, causas de erro, passos do roteiro que não fecham. Os dados mostraram falta de conteúdo e de constância, não de técnica.
+Até o edital valia: nenhuma mecânica de jogo nova. O edital saiu em 18/12/2026 e, em 22/12/2026, o usuário levantou a regra: mecânica nova pode entrar quando for necessária ao estudo, isto é, quando ensina ou treina melhor o que o edital do cargo 3 cobra. Mecânica só de enfeite continua fora. O painel só carrega conteúdo que esteja no edital do cargo 3.
 
 ## Auditoria do banco
 
