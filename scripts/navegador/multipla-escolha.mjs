@@ -42,8 +42,17 @@ await passo('simulado de itens reais: nota não desconta erro de letra', async (
     await p.waitForTimeout(5);
   }
   await p.click('[data-acao="entregar"]');
-  if (await p.locator('[data-acao="confirmar-entrega"]').count()) await p.click('[data-acao="confirmar-entrega"]');
-  await p.waitForSelector('.nota-final');
+  // A entrega corrige e grava de uma vez todos os itens reais (mais de 2 mil): é ~1 s de trabalho síncrono com a
+  // máquina livre e passa dos 4 s do limite padrão quando há outros testes rodando. O clique só "termina" quando o
+  // app devolve o controle, então ele e a espera da nota levam um limite próprio, do tamanho desse trabalho
+  const ENTREGA = { timeout: 60000 };
+  if (await p.locator('[data-acao="confirmar-entrega"]').count()) await p.click('[data-acao="confirmar-entrega"]', ENTREGA);
+  await p.waitForSelector('.nota-final', ENTREGA);
+  const res = (await p.innerText('#sessao')).replace(/\s+/g, ' ');
+  const certas = Number(/(\d+) certas/.exec(res)?.[1]), erradas = Number(/(\d+) erradas/.exec(res)?.[1]), eMc = Number(/(\d+) erros? em múltipla escolha não descont/.exec(res)?.[1]);
+  const nota = Number(await p.innerText('.nota-final .grande'));
+  if (!(eMc > 0)) throw new Error('resultado não avisa os erros de múltipla escolha sem desconto: ' + res.slice(0, 300));
+  if (nota !== certas - (erradas - eMc)) throw new Error('nota ' + nota + ' não é certas − erradas de certo/errado: ' + certas + ' − (' + erradas + ' − ' + eMc + ')');
   await p.screenshot({ path: foto('mc-resultado.png'), fullPage: true });
 });
 

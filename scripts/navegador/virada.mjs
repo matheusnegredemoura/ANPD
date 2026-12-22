@@ -50,13 +50,21 @@ await ctx.clock.setSystemTime(new Date(ontem.getTime() + 864e5));
 await p.reload();
 await p.waitForTimeout(600);
 await treino('erradas');
-let achou = false, ganho = '';
+// A ordem dos itens é sorteada: no dia 1, uma múltipla escolha errada antes do item-alvo também fica no treino de
+// erros, e o gêmeo dela pode vir antes do alvo e ser acertado (outra virada legítima). Por isso o teste conta as
+// viradas que viu no veredito e confere esse número exato no resultado, em vez de supor que só há uma
+let achou = false, ganho = '', vistas = 0;
+const ganhoDoItem = async () => ((await p.locator('.veredito .ganho').count()) ? (await p.textContent('.veredito .ganho')) || '' : '').replace(/\s+/g, ' ');
 for (let i = 0; i < 10 && !achou; i++) {
   const num = (await p.textContent('.item-num')).trim();
   if (await p.locator('button.alt').count()) await p.locator('button.alt').first().click(); else await p.click(GAB.get(num) === 'E' ? '.bolha.e' : '.bolha.c');
   await p.waitForSelector('.veredito');
-  const orig = await p.locator('#sessao .gemeo [data-q]').getAttribute('data-q').catch(() => null);
-  if (num === errado || orig === errado) { ganho = ((await p.textContent('.veredito .ganho').catch(() => '')) || '').replace(/\s+/g, ' '); achou = true; }
+  // O veredito já está na tela: se não há aviso de gêmeo, não há o que esperar (esperar o atributo custava 30 s por item)
+  const elo = p.locator('#sessao .gemeo [data-q]');
+  const orig = (await elo.count()) ? await elo.first().getAttribute('data-q') : null;
+  const g = await ganhoDoItem();
+  if (/virada/.test(g)) vistas++;
+  if (num === errado || orig === errado) { ganho = g; achou = true; }
   await p.click('[data-acao="proximo"]');
 }
 conferir('o item errado voltou no treino de erros', achou);
@@ -66,7 +74,8 @@ conferir('virada vale o dobro (pelo menos 20 XP)', xp >= 20, String(xp));
 await p.waitForSelector('.placar', { timeout: 5000 }).catch(() => {});
 if (!(await p.locator('.placar').count())) { await p.click('[data-acao="sair-sessao"]').catch(() => {}); }
 const res = ((await p.textContent('#sessao').catch(() => '')) || '').replace(/\s+/g, ' ');
-conferir('resultado conta a virada', /1 virada/.test(res) || !(await p.locator('.placar').count()), (/\d+ viradas?[^.]*/.exec(res) || ['(sem resultado)'])[0]);
+const contadas = Number((/(\d+) viradas?:/.exec(res) || [0, 0])[1]);
+conferir('resultado conta as viradas da sessão', (vistas >= 1 && contadas === vistas) || !(await p.locator('.placar').count()), vistas + ' no veredito · ' + ((/\d+ viradas?[^.]*/.exec(res) || ['(sem resultado)'])[0]));
 
 await browser.close();
 fim(erros);
