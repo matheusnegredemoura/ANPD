@@ -109,6 +109,9 @@ function renderMais() {
   else if (sub === 'personagem') html = voltarMais() + titulo('Personagem') + renderPersonagem();
   else html = menuMais();
   el.innerHTML = comNumeros(html);
+  // A folha da discursiva cresce com o texto também ao corrigir, editar e reabrir o tema (não só ao digitar)
+  const dTxt = document.getElementById('disc-texto');
+  if (dTxt && dTxt.offsetParent) crescerDisc(dTxt);
   if (DOC_SUBS.has(sub)) recolherSecoes(el, sub);
 }
 // Telas de leitura longa (ciclo 3, 12/2026): Método, Edital, Raio-X e Como o Cebraspe cobra passavam de 10 mil px no
@@ -474,8 +477,8 @@ function renderGlossario() {
   return '<div class="secao-cab"><h2>Glossário</h2><span class="mudo pequeno">' + GLOSS.length + ' termos</span></div>' +
     '<input class="busca" aria-keyshortcuts="/" id="busca-gloss" type="search" placeholder="Buscar termo" value="' + esc(UI.buscaGloss) + '" aria-label="Buscar no glossário">' +
     '<p class="mudo pequeno">Os termos sublinhados com pontos nas questões e nos cards abrem estas definições. Os marcados como termo jurídico aparecem explicados embaixo de cada artigo da lei seca.</p>' +
-    lista.map((g) => '<div class="gloss-item"><b>' + esc(g.t) + '</b>' + (g.j ? ' <span class="selo">termo jurídico</span>' : '') + '<p>' + esc(g.d) + '</p><div class="linha-btns"><button class="linkish pequeno" data-acao="investigar" data-t="' + esc(g.t) + '" data-o="glossário">Investigar</button>' +
-      (S.pesquisa[chavePesq(g.t)] ? '<span class="selo ok">Na lista</span>' : '<button class="linkish pequeno" data-acao="add-pesq" data-t="' + esc(g.t) + '" data-o="glossário">Guardar na lista</button>') + '</div></div>').join('');
+    (lista.length ? lista.map((g) => '<div class="gloss-item"><b>' + esc(g.t) + '</b>' + (g.j ? ' <span class="selo">termo jurídico</span>' : '') + '<p>' + esc(g.d) + '</p><div class="linha-btns"><button class="linkish pequeno" data-acao="investigar" data-t="' + esc(g.t) + '" data-o="glossário">Investigar</button>' +
+      (S.pesquisa[chavePesq(g.t)] ? '<span class="selo ok">Na lista</span>' : '<button class="linkish pequeno" data-acao="add-pesq" data-t="' + esc(g.t) + '" data-o="glossário">Guardar na lista</button>') + '</div></div>').join('') : '<p class="vazio-msg">Nenhum termo com “' + esc(UI.buscaGloss.trim()) + '”.</p>');
 }
 // Fontes citadas por itens que ainda não têm o texto no app, contadas no próprio banco
 

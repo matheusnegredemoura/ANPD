@@ -372,7 +372,9 @@ function renderLei() {
   const neutArts = diagArts.filter((d) => d.nivel === 'neutro');
   const totQuestoesVerm = Math.min(VULN_MAX, idsVulneraveis(diagArts).length);
 
-  html += '<div class="cartao destaque termometro-card">' +
+  // Com busca ativa, o resultado vem logo abaixo do campo: o cartão e os chips não ficam no caminho
+  const buscando = UI.busca.trim().length >= 3;
+  if (!buscando) html += '<div class="cartao destaque termometro-card">' +
     '<div class="secao-cab"><h2>Onde você erra na ' + esc(L.curto || L.nome) + '</h2></div>' +
     '<p class="pequeno">' + (vermArts.length + amarArts.length + verdArts.length ? '<b>' + pl(vermArts.length, 'artigo', 'artigos') + '</b> em que você erra, ' + amarArts.length + ' pedindo atenção e ' + verdArts.length + ' dominados. ' : 'Ainda sem respostas nesta norma: responda itens dela e o mapa aparece aqui. ') + 'O resto ainda não foi cobrado nas suas sessões.</p>' +
     '<div class="termo-barra-container"><div class="termo-barra">' +
@@ -384,7 +386,7 @@ function renderLei() {
     '<div class="linha-btns" style="margin-top:10px">' +
       (vermArts.length ? '<button class="btn primario" data-acao="neutralizar-vulnerabilidades">' + esc(rotuloPausa('vuln:' + (UI.lei || 'lgpd'), 'Refazer onde erro · ' + pl(totQuestoesVerm, 'item', 'itens'))) + '</button>' : amarArts.length ? '<button class="btn primario" data-acao="neutralizar-vulnerabilidades">Treinar os ' + amarArts.length + ' artigos em atenção</button>' : '') +
     '</div></div>' + vistas;
-  if (UI.busca.trim().length >= 3) html += '<div class="resultado-busca">' + buscarLei(UI.busca) + '</div>';
+  if (buscando) html += '<div class="resultado-busca">' + buscarLei(UI.busca) + '</div>';
   else if (UI.termometro) {
     const diagList = arts.map((a) => ({ a, d: diag.get(a.k) }))
                          .filter((x) => x.d.tot > 0)
