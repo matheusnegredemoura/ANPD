@@ -658,7 +658,7 @@ button.dom-linha{appearance:none;border:0;background:none;width:100%;padding:0;t
 @media (pointer:coarse){
 .linkish{position:relative}
 .linkish::after{content:"";position:absolute;inset:-10px -6px}
-.area-texto,input[type=number],input[type=text],input[type=search],textarea,select{font-size:16px}
+.area-texto,input[type=number],input[type=text],input[type=search],input[type=date],textarea,textarea.disc-area-30,select{font-size:16px}
 }
 
 /* Relógio de estudo do dia */
@@ -1637,6 +1637,13 @@ body,body *{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!import
 /* Espera da abertura: a casca não fica vazia enquanto os dados são lidos */
 .abrindo{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:72px 16px;color:var(--ink-2,var(--ink))}
 .abrindo b{font-size:1.05rem;color:var(--ink)}
+
+/* Auditoria de 22/12: no resultado da sessão os avisos voltam para baixo (em cima, cobriam a nota) */
+.sessao:not([hidden]):has([data-acao="fechar-sessao"]) ~ .avisos{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}
+/* Folha aberta: a página de trás não rola por baixo */
+html:has(.folha:not([hidden])){overflow:hidden;scrollbar-gutter:stable}
+.folha-painel{overscroll-behavior:contain}
+.licao .ideia .rotulo{color:var(--ink-2)}
 
 </style>
 
@@ -7281,7 +7288,9 @@ function renderLei() {
   const neutArts = diagArts.filter((d) => d.nivel === 'neutro');
   const totQuestoesVerm = Math.min(VULN_MAX, idsVulneraveis(diagArts).length);
 
-  html += '<div class="cartao destaque termometro-card">' +
+  // Com busca ativa, o resultado vem logo abaixo do campo: o cartão e os chips não ficam no caminho
+  const buscando = UI.busca.trim().length >= 3;
+  if (!buscando) html += '<div class="cartao destaque termometro-card">' +
     '<div class="secao-cab"><h2>Onde você erra na ' + esc(L.curto || L.nome) + '</h2></div>' +
     '<p class="pequeno">' + (vermArts.length + amarArts.length + verdArts.length ? '<b>' + pl(vermArts.length, 'artigo', 'artigos') + '</b> em que você erra, ' + amarArts.length + ' pedindo atenção e ' + verdArts.length + ' dominados. ' : 'Ainda sem respostas nesta norma: responda itens dela e o mapa aparece aqui. ') + 'O resto ainda não foi cobrado nas suas sessões.</p>' +
     '<div class="termo-barra-container"><div class="termo-barra">' +
@@ -7293,7 +7302,7 @@ function renderLei() {
     '<div class="linha-btns" style="margin-top:10px">' +
       (vermArts.length ? '<button class="btn primario" data-acao="neutralizar-vulnerabilidades">' + esc(rotuloPausa('vuln:' + (UI.lei || 'lgpd'), 'Refazer onde erro · ' + pl(totQuestoesVerm, 'item', 'itens'))) + '</button>' : amarArts.length ? '<button class="btn primario" data-acao="neutralizar-vulnerabilidades">Treinar os ' + amarArts.length + ' artigos em atenção</button>' : '') +
     '</div></div>' + vistas;
-  if (UI.busca.trim().length >= 3) html += '<div class="resultado-busca">' + buscarLei(UI.busca) + '</div>';
+  if (buscando) html += '<div class="resultado-busca">' + buscarLei(UI.busca) + '</div>';
   else if (UI.termometro) {
     const diagList = arts.map((a) => ({ a, d: diag.get(a.k) }))
                          .filter((x) => x.d.tot > 0)
@@ -7603,6 +7612,9 @@ function renderMais() {
   else if (sub === 'personagem') html = voltarMais() + titulo('Personagem') + renderPersonagem();
   else html = menuMais();
   el.innerHTML = comNumeros(html);
+  // A folha da discursiva cresce com o texto também ao corrigir, editar e reabrir o tema (não só ao digitar)
+  const dTxt = document.getElementById('disc-texto');
+  if (dTxt && dTxt.offsetParent) crescerDisc(dTxt);
   if (DOC_SUBS.has(sub)) recolherSecoes(el, sub);
 }
 // Telas de leitura longa (ciclo 3, 12/2026): Método, Edital, Raio-X e Como o Cebraspe cobra passavam de 10 mil px no
@@ -7968,8 +7980,8 @@ function renderGlossario() {
   return '<div class="secao-cab"><h2>Glossário</h2><span class="mudo pequeno">' + GLOSS.length + ' termos</span></div>' +
     '<input class="busca" aria-keyshortcuts="/" id="busca-gloss" type="search" placeholder="Buscar termo" value="' + esc(UI.buscaGloss) + '" aria-label="Buscar no glossário">' +
     '<p class="mudo pequeno">Os termos sublinhados com pontos nas questões e nos cards abrem estas definições. Os marcados como termo jurídico aparecem explicados embaixo de cada artigo da lei seca.</p>' +
-    lista.map((g) => '<div class="gloss-item"><b>' + esc(g.t) + '</b>' + (g.j ? ' <span class="selo">termo jurídico</span>' : '') + '<p>' + esc(g.d) + '</p><div class="linha-btns"><button class="linkish pequeno" data-acao="investigar" data-t="' + esc(g.t) + '" data-o="glossário">Investigar</button>' +
-      (S.pesquisa[chavePesq(g.t)] ? '<span class="selo ok">Na lista</span>' : '<button class="linkish pequeno" data-acao="add-pesq" data-t="' + esc(g.t) + '" data-o="glossário">Guardar na lista</button>') + '</div></div>').join('');
+    (lista.length ? lista.map((g) => '<div class="gloss-item"><b>' + esc(g.t) + '</b>' + (g.j ? ' <span class="selo">termo jurídico</span>' : '') + '<p>' + esc(g.d) + '</p><div class="linha-btns"><button class="linkish pequeno" data-acao="investigar" data-t="' + esc(g.t) + '" data-o="glossário">Investigar</button>' +
+      (S.pesquisa[chavePesq(g.t)] ? '<span class="selo ok">Na lista</span>' : '<button class="linkish pequeno" data-acao="add-pesq" data-t="' + esc(g.t) + '" data-o="glossário">Guardar na lista</button>') + '</div></div>').join('') : '<p class="vazio-msg">Nenhum termo com “' + esc(UI.buscaGloss.trim()) + '”.</p>');
 }
 // Fontes citadas por itens que ainda não têm o texto no app, contadas no próprio banco
 
