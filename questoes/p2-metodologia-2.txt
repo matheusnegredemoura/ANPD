@@ -37,7 +37,7 @@ gab: E
 tema: mp-dados
 ref: doutrina Estatística aplicada (correlação e causalidade)
 armadilha: extrapolacao
-dif: 3
+dif: 2
 enunciado: Situação hipotética: ao relacionar a idade das empresas com o número de incidentes de segurança, um analista obteve coeficiente de correlação de Pearson próximo de zero; o diagrama de dispersão mostra muitos incidentes nas empresas muito novas e nas muito antigas e poucos nas de idade intermediária. Assertiva: o coeficiente obtido confirma que o número de incidentes não depende da idade da empresa.
 comentario: Errado. O coeficiente de Pearson mede apenas a relação linear. No caso, a relação existe e tem forma de U: os incidentes caem e depois sobem com a idade, e os dois trechos se cancelam no cálculo. Correlação nula não significa independência, o que o próprio diagrama de dispersão mostra.
 
@@ -74,7 +74,7 @@ tema: mp-dados
 ref: doutrina Estatística aplicada (regressão e inferência)
 armadilha: causalidade
 dif: 3
-enunciado: Situação hipotética: modelo de regressão para o número de reclamações por empresa obteve coeficiente de determinação (R²) de 0,15, e o coeficiente da variável “possui encarregado” foi negativo e estatisticamente significativo. Assertiva: o R² baixo invalida a conclusão de que possuir encarregado está associado a menor número de reclamações, ainda que o coeficiente seja significativo.
+enunciado: Situação hipotética: modelo de regressão para o número de reclamações por empresa obteve coeficiente de determinação (R²) de 0,15, e o coeficiente da variável “possui encarregado” foi negativo e estatisticamente significativo. Assertiva: com R² tão baixo, não se pode concluir que possuir encarregado esteja associado a menor número de reclamações, embora o coeficiente estimado seja estatisticamente significativo.
 comentario: Errado. O R² informa que parcela da variação das reclamações o modelo explica; valor baixo indica que muitos outros fatores influem, não que o coeficiente estimado esteja errado. A associação entre ter encarregado e menos reclamações é avaliada pelo coeficiente e por sua significância, e pode existir com R² pequeno.
 
 === mp2-09
@@ -110,8 +110,8 @@ tema: mp-dados
 ref: doutrina Estatística aplicada (regressão e inferência)
 armadilha: extrapolacao
 dif: 2
-enunciado: Em estudo com dados de 2 milhões de usuários, a constatação de que novo aviso de privacidade elevou de 4,00% para 4,05% a proporção dos que ajustam as configurações do aplicativo, com p-valor inferior a 0,001, demonstra que o aviso produziu grande mudança no comportamento dos usuários.
-comentario: Errado. O p-valor baixo indica que a diferença dificilmente decorre do acaso, o que é fácil de obter com milhões de observações. O tamanho do efeito é dado pela própria diferença, de cinco centésimos de ponto percentual, sem relevância prática. Significância estatística e importância prática são coisas distintas.
+enunciado: Em estudo com dados de 2 milhões de usuários, a constatação de que novo aviso de privacidade elevou de 4,0% para 4,2% a proporção dos que ajustam as configurações do aplicativo, com p-valor inferior a 0,01, demonstra que o aviso produziu grande mudança no comportamento dos usuários.
+comentario: Errado. O p-valor baixo indica que a diferença dificilmente decorre do acaso, o que é fácil de obter com milhões de observações. O tamanho do efeito é dado pela própria diferença, de dois décimos de ponto percentual, de pouca relevância prática. Significância estatística e importância prática são coisas distintas.
 
 === mp2-13
 gab: C
@@ -119,7 +119,7 @@ tema: mp-dados
 ref: doutrina Estatística aplicada (regressão e inferência)
 armadilha: caso
 dif: 3
-enunciado: Situação hipotética: uma agência examinou todos os 412 processos sancionadores que julgou em 2025 e verificou que 38% resultaram em multa. Assertiva: como descrição do que ocorreu nesses processos, o percentual não está sujeito a erro amostral, de modo que não deve ser acompanhado de margem de erro.
+enunciado: Situação hipotética: uma agência examinou todos os 412 processos sancionadores que julgou em 2025 e verificou que 38% resultaram em multa. Assertiva: pode-se afirmar que 38% dos processos sancionadores julgados pela agência em 2025 resultaram em multa, sem margem de erro, pois o percentual descreve o conjunto inteiro desses processos, e não uma amostra dele.
 comentario: Certo. A inferência estatística trata da incerteza de estimar a população a partir de uma amostra. Quando se examinam todos os casos (censo), o valor calculado é o da própria população, e a margem de erro não tem sentido; restam apenas eventuais erros de registro ou de classificação.
 
 === mp2-14
@@ -132,13 +132,13 @@ enunciado: Situação hipotética: as reclamações recebidas por uma agência p
 comentario: Certo. A alta de novembro para dezembro foi de cerca de 56%, pouco abaixo dos 60% que se repetem todos os anos; trata-se de sazonalidade, e não de mudança de tendência. Para avaliar a tendência, compara-se o mês com o mesmo mês de anos anteriores ou usa-se a série dessazonalizada.
 
 === mp2-15
-gab: E
+gab: C
 tema: mp-dados
 ref: doutrina Estatística aplicada (padrões e tendências)
 armadilha: causalidade
 dif: 3
-enunciado: Situação hipotética: uma agência identificou as 20 empresas com mais reclamações em 2024 e lhes enviou ofício de advertência; em 2025, a média de reclamações dessas empresas caiu 25%. Assertiva: a inversão da tendência pode ser atribuída ao ofício, pois a queda ocorreu justamente nas empresas que o receberam.
-comentario: Errado. Empresas escolhidas por estarem no extremo em um ano tendem a apresentar valores mais próximos da média no ano seguinte, mesmo sem intervenção alguma (regressão à média). Para atribuir a queda ao ofício, seria preciso compará-las com empresas igualmente extremas que não o receberam.
+enunciado: Situação hipotética: uma agência identificou as 200 empresas com mais reclamações em 2024 e sorteou 100 delas para receber ofício de advertência; em 2025, a média de reclamações caiu 25% nas empresas que receberam o ofício e 8% nas que não o receberam. Assertiva: a queda observada nas empresas sem ofício é compatível com a regressão à média, e o efeito do ofício deve ser estimado pela diferença entre os dois grupos, e não pela queda de 25%.
+comentario: Certo. Empresas escolhidas por estarem no extremo em um ano tendem a apresentar valores mais próximos da média no ano seguinte, mesmo sem intervenção alguma (regressão à média). Como o sorteio tornou os dois grupos comparáveis, essa tendência atinge ambos por igual, e o que o ofício acrescentou é a diferença entre as quedas. Atribuir ao ofício toda a queda de 25% repetiria o erro da comparação antes e depois.
 
 === mp2-16
 gab: E
@@ -171,19 +171,19 @@ comentario: Certo. Cada ponto da média móvel resume doze meses, o que elimina 
 gab: E
 tema: mp-dados
 ref: doutrina Estatística aplicada (limitações metodológicas)
-armadilha: comparacao
+armadilha: causalidade
 dif: 3
-enunciado: Situação hipotética: experimento aleatorizado com 400 clientes de um banco digital mostrou que aviso em linguagem simples dobrou a leitura dos termos de uso. Assertiva: a distribuição aleatória dos participantes entre os grupos assegura a validade externa do resultado, que pode, por isso, ser estendido aos usuários de outros aplicativos, ainda que não tenham participado do experimento.
-comentario: Errado. O sorteio entre os grupos assegura a validade interna: a diferença observada decorre do aviso, e não de diferenças prévias entre os grupos. A validade externa, isto é, a generalização para outros públicos e contextos, depende de quão parecidos eles são com os clientes estudados.
+enunciado: Situação hipotética: experimento aleatorizado com 400 clientes de um banco digital mostrou que aviso em linguagem simples dobrou a leitura dos termos de uso. Assertiva: a distribuição aleatória dos participantes entre os grupos sustenta a conclusão de que o aviso causou o aumento da leitura entre os clientes estudados e, por eliminar as diferenças prévias entre os grupos, autoriza estender o resultado aos usuários de outros aplicativos.
+comentario: Errado. O sorteio entre os grupos assegura a validade interna: a diferença observada decorre do aviso, e não de diferenças prévias entre os grupos. A validade externa, isto é, a generalização para outros públicos e contextos, depende de quão parecidos eles são com os clientes estudados, e não do sorteio entre os grupos.
 
 === mp2-20
-gab: E
+gab: C
 tema: mp-dados
 ref: doutrina Estatística aplicada (limitações metodológicas)
-armadilha: excecao
+armadilha: caso
 dif: 3
-enunciado: Situação hipotética: em experimento sobre um curso de segurança digital, 500 servidores foram sorteados para o curso e 500 para o grupo de controle; ao final, fizeram o teste 480 servidores do grupo de controle e 310 do curso, pois os demais abandonaram as aulas. Assertiva: a distribuição inicial aleatória basta para que a comparação entre os 310 e os 480 que fizeram o teste preserve a validade interna do experimento.
-comentario: Errado. O sorteio torna os grupos comparáveis no início, mas a perda desigual de participantes desfaz essa equivalência: os 310 que concluíram o curso são, provavelmente, os mais motivados. A diferença entre os grupos passa a misturar o efeito do curso com o perfil de quem permaneceu, o que ameaça a validade interna.
+enunciado: Situação hipotética: em experimento sobre um curso de segurança digital, 500 servidores foram sorteados para o curso e 500 para o grupo de controle; 190 dos sorteados para o curso abandonaram as aulas, mas todos os 1.000 fizeram o teste final, e a análise comparou os dois grupos tal como sorteados, sem excluir os que abandonaram. Assertiva: a comparação preserva a validade interna do experimento, embora estime o efeito de ser designado para o curso, e não o de concluí-lo.
+comentario: Certo. O sorteio torna os grupos comparáveis, e essa equivalência só se mantém se todos forem analisados no grupo para o qual foram sorteados. Excluir os 190 que abandonaram deixaria no grupo do curso os mais motivados e misturaria o efeito do curso com o perfil de quem permaneceu. O preço da análise por designação é que ela mede o efeito de oferecer o curso, diluído pelos que não o concluíram.
 
 === mp2-21
 gab: C
@@ -191,7 +191,7 @@ tema: mp-dados
 ref: doutrina Estatística aplicada (limitações metodológicas)
 armadilha: caso
 dif: 2
-enunciado: Situação hipotética: para avaliar a satisfação com o canal de atendimento ao titular de dados, uma agência enviou pesquisa apenas às pessoas cujo pedido foi resolvido pelo canal. Assertiva: o índice obtido é estimativa válida da satisfação dos usuários atendidos com sucesso, mas, por viés de seleção, tende a superestimar a satisfação do conjunto dos usuários do canal.
+enunciado: Situação hipotética: para avaliar a satisfação com o canal de atendimento ao titular de dados, uma agência enviou pesquisa apenas às pessoas cujo pedido foi resolvido pelo canal. Assertiva: o índice obtido pode descrever a satisfação de quem teve o pedido resolvido, mas, por viés de seleção, tende a superestimar a satisfação do conjunto dos usuários do canal.
 comentario: Certo. A forma de escolher os respondentes deixou de fora justamente quem não teve o pedido resolvido, grupo que tende a estar menos satisfeito. O resultado vale para a população de fato pesquisada; estendê-lo a todos os usuários introduz viés de seleção.
 
 === mp2-22
@@ -216,10 +216,10 @@ comentario: Certo. A variável omitida vai para o termo de erro e, por estar lig
 gab: E
 tema: mp-dados
 ref: doutrina Estatística aplicada (limitações metodológicas)
-armadilha: causalidade
+armadilha: comparacao
 dif: 3
-enunciado: Situação hipotética: nota técnica estima o efeito de uma norma pela comparação do indicador antes e depois de sua edição, sem grupo de controle, e encontra redução grande e estatisticamente significativa. Assertiva: a significância estatística torna dispensável mencionar a falta de grupo de controle entre as limitações do estudo, pois indica que o efeito não decorre do desenho adotado.
-comentario: Errado. A significância estatística afasta a explicação pelo acaso da amostragem, e não as explicações alternativas que o desenho deixa abertas, como outras mudanças ocorridas no mesmo período. A limitação continua a existir e deve ser declarada, seja qual for o resultado encontrado.
+enunciado: Situação hipotética: nota técnica estima o efeito de uma norma pela comparação do indicador antes e depois de sua edição, sem grupo de controle, e encontra redução grande e estatisticamente significativa. Assertiva: a significância estatística afasta a explicação de que a redução se deva a outras mudanças ocorridas no mesmo período, mas não a de que resulte de flutuação aleatória do indicador, razão pela qual a falta de grupo de controle deve constar entre as limitações do estudo.
+comentario: Errado. Os papéis estão invertidos. A significância estatística torna improvável que a redução seja mera flutuação aleatória do indicador; o que ela não afasta são as explicações alternativas que o desenho deixa abertas, como outras mudanças ocorridas no mesmo período. É por causa destas, e não do acaso, que a falta de grupo de controle deve ser declarada como limitação.
 
 === mp2-25
 gab: C
@@ -227,8 +227,8 @@ tema: mp-avaliacao
 ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
 armadilha: rol
 dif: 2
-enunciado: Em programa de capacitação em proteção de dados, o orçamento executado, o número de turmas realizadas, o percentual de órgãos que passaram a manter registro das operações de tratamento depois do curso e a variação do número de incidentes com dados de cidadãos são indicadores, nessa ordem, de insumo, de produto, de resultado e de impacto.
-comentario: Certo. O orçamento é o recurso empregado (insumo), e as turmas, a entrega do programa (produto). A mudança de prática dos órgãos capacitados é o resultado, e a redução dos incidentes que afetam os cidadãos, o impacto, isto é, a mudança final que justifica o programa.
+enunciado: Em programa de capacitação em proteção de dados, o orçamento executado, o número de servidores que concluíram o curso, o percentual de órgãos que passaram a manter registro das operações de tratamento depois do curso e a variação do número de incidentes com dados de cidadãos são indicadores, nessa ordem, de insumo, de produto, de resultado e de impacto.
+comentario: Certo. O orçamento é o recurso empregado (insumo), e os servidores capacitados, a entrega do programa (produto). A mudança de prática dos órgãos capacitados é o resultado, e a redução dos incidentes que afetam os cidadãos, o impacto, isto é, a mudança final que justifica o programa.
 
 === mp2-26
 gab: E
@@ -245,7 +245,7 @@ tema: mp-avaliacao
 ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
 armadilha: caso
 dif: 3
-enunciado: Situação hipotética: com orçamento para um só programa, um gestor compara o programa A, que custa 100 mil reais por mês e evita 40 incidentes, com o programa B, que custa 30 mil reais por mês e evita 15. Assertiva: pelo indicador de custo por incidente evitado, B é o mais custo-efetivo, embora A seja o mais eficaz em número de incidentes evitados.
+enunciado: Situação hipotética: com orçamento para um só programa, um gestor compara o programa A, que custa 100 mil reais por mês e evita 40 incidentes, com o programa B, que custa 30 mil reais por mês e evita 15. Assertiva: a conta confirma que B é o mais custo-efetivo, pelo custo por incidente evitado, embora A seja o mais eficaz em número de incidentes evitados.
 comentario: Certo. O custo por incidente evitado é de 2.500 reais em A e de 2.000 reais em B, de modo que B rende mais por real gasto; A evita mais incidentes no total. A análise de custo-efetividade compara custos com resultados medidos em unidade não monetária e não diz, sozinha, qual programa escolher: isso depende do orçamento e do objetivo.
 
 === mp2-28
@@ -285,13 +285,13 @@ enunciado: Situação hipotética: a avaliação de impacto concluiu que um prog
 comentario: Errado. Com 15% de cobertura, o programa praticamente não foi executado, de modo que sua teoria não chegou a ser testada. O caso é de falha de implementação; para saber se orientar empresas reduz infrações, seria preciso primeiro entregar a orientação como previsto.
 
 === mp2-32
-gab: C
+gab: E
 tema: mp-avaliacao
 ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
-armadilha: conceito
+armadilha: causalidade
 dif: 2
-enunciado: A avaliação de implementação pode ser realizada com a política em andamento e, nesse caso, tem caráter formativo: seus achados servem para corrigir a execução antes que os resultados finais sejam conhecidos.
-comentario: Certo. A avaliação de implementação examina se a política é executada como desenhada, se alcança o público previsto e que obstáculos enfrenta. Feita durante a execução, alimenta ajustes; não depende do encerramento da política nem da medição de impactos.
+enunciado: A avaliação de implementação examina se a política é executada como desenhada e se alcança o público previsto; por isso, pressupõe a conclusão da execução, de modo que seus achados servem para explicar os resultados finais, e não para corrigir o curso da política.
+comentario: Errado. A avaliação de implementação examina se a política é executada como desenhada, se alcança o público previsto e que obstáculos enfrenta, mas não depende do encerramento da política. Pode ser feita com a política em andamento e, nesse caso, tem caráter formativo: alimenta ajustes na execução antes que os resultados finais sejam conhecidos.
 
 === mp2-33
 gab: C
@@ -299,7 +299,7 @@ tema: mp-avaliacao
 ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
 armadilha: caso
 dif: 3
-enunciado: Situação hipotética: o modelo lógico de um programa prevê que a distribuição de cartilhas (produto) deixará as empresas mais informadas (resultado) e que isso reduzirá os incidentes (impacto); a avaliação constatou que as cartilhas foram distribuídas e que as empresas ficaram mais informadas, mas os incidentes não caíram. Assertiva: falhou a hipótese de que empresas mais informadas têm menos incidentes, o que aponta para falha da teoria do programa, e não de sua implementação.
+enunciado: Situação hipotética: o modelo lógico de um programa prevê que a distribuição de cartilhas (produto) deixará as empresas mais informadas (resultado) e que isso reduzirá os incidentes (impacto); a avaliação, que contou com grupo de comparação, constatou que as cartilhas foram distribuídas como previsto e que as empresas ficaram mais informadas, mas não encontrou efeito sobre os incidentes. Assertiva: os achados apontam para falha da teoria do programa, no elo que liga o resultado ao impacto, e não para falha de implementação.
 comentario: Certo. O modelo lógico encadeia hipóteses, e a avaliação mostra em que elo a cadeia se rompeu. Produto e resultado ocorreram como previsto, de modo que a execução funcionou; o que não se confirmou foi a passagem do resultado ao impacto, que é hipótese da teoria do programa.
 
 === mp2-34
@@ -307,9 +307,9 @@ gab: E
 tema: mp-avaliacao
 ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
 armadilha: comparacao
-dif: 2
-enunciado: A secretaria que acompanha todo mês, por painel, o número de atendimentos e o prazo médio de resposta de um serviço realiza avaliação; se, ao notar aumento do prazo, contratar estudo para investigar as causas e verificar se o serviço atinge seus objetivos, o estudo será atividade de monitoramento.
-comentario: Errado. Os termos estão trocados. Monitoramento é o acompanhamento contínuo de indicadores durante a execução, como o painel mensal. Avaliação é o exame pontual e aprofundado, que busca explicar o que o monitoramento apontou e julgar se os objetivos estão sendo alcançados.
+dif: 3
+enunciado: Situação hipotética: uma secretaria acompanha todo mês, por painel, o número de atendimentos e o prazo médio de resposta de um serviço; ao notar aumento persistente do prazo, contratou estudo para identificar as causas e verificar se o serviço atinge seus objetivos. Assertiva: o painel e o estudo são, ambos, atividades de monitoramento, pois se realizam com o serviço em funcionamento; avaliação haveria se o exame ocorresse depois de encerrado o serviço.
+comentario: Errado. O que distingue as duas atividades é a natureza do exame, e não o momento. Monitoramento é o acompanhamento contínuo de indicadores durante a execução, como o painel mensal. Avaliação é o exame pontual e aprofundado, que busca explicar o que o monitoramento apontou e julgar se os objetivos são alcançados, e pode ocorrer com a política em andamento.
 
 === mp2-35
 gab: C
@@ -335,7 +335,7 @@ tema: mp-avaliacao
 ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
 armadilha: extrapolacao
 dif: 3
-enunciado: Situação hipotética: para avaliar norma aplicada só ao setor financeiro, um estudo usou diferenças em diferenças, com o varejo como grupo de comparação; nos três anos anteriores à norma, os incidentes cresciam 10% ao ano no setor financeiro e caíam 5% ao ano no varejo. Assertiva: a diferença de trajetória anterior à norma não compromete a estimativa, pois o método desconta as diferenças preexistentes entre os grupos.
+enunciado: Situação hipotética: para avaliar norma aplicada só ao setor financeiro, um estudo usou diferenças em diferenças, com o varejo como grupo de comparação; nos três anos anteriores à norma, os incidentes cresciam 10% ao ano no setor financeiro e caíam 5% ao ano no varejo. Assertiva: embora as trajetórias anteriores à norma fossem diferentes, a estimativa não fica comprometida, pois o método desconta as diferenças preexistentes entre os grupos.
 comentario: Errado. O método de diferenças em diferenças desconta diferenças de nível entre os grupos que sejam constantes no tempo, mas supõe que, sem a intervenção, os dois teriam evoluído em paralelo. Trajetórias opostas antes da norma contrariam essa suposição, e a estimativa atribuiria à norma uma divergência que já existia.
 
 === mp2-38
@@ -384,7 +384,7 @@ trecho: nela incluirão, no mínimo, um ato normativo de interesse geral
 trecho: A ARR poderá ter caráter temático e ser realizada apenas quanto a partes específicas de um ou mais atos normativos
 armadilha: absoluto
 dif: 3
-enunciado: Pelo Decreto nº 10.411/2020, quanto ao número de atos, a agenda de ARR atende ao mínimo exigido com a inclusão de um único ato normativo de interesse geral do estoque regulatório do órgão, e a avaliação pode, ainda, restringir-se a partes específicas desse ato.
+enunciado: Pelo Decreto nº 10.411/2020, basta a inclusão de um único ato normativo de interesse geral do estoque regulatório do órgão para que a agenda de ARR atenda ao mínimo exigido quanto ao número de atos, e a avaliação pode, ainda, restringir-se a partes específicas desse ato.
 comentario: Certo. A agenda de ARR deve incluir, no mínimo, um ato normativo de interesse geral do estoque regulatório (art. 13, § 2º), e a ARR pode ter caráter temático e alcançar apenas partes específicas de um ou mais atos (§ 1º). A exigência mínima do decreto é, portanto, modesta.
 
 === mp2-43
@@ -413,7 +413,7 @@ tema: mp-avaliacao
 ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
 armadilha: comparacao
 dif: 2
-enunciado: Situação hipotética: norma obrigou os sites a exibir aviso de cookies; dois anos depois, 98% dos sites fiscalizados exibiam o aviso, e pesquisa mostrou que a proporção de usuários que compreendem como seus dados são usados permaneceu a mesma. Assertiva: sob a ótica da efetividade regulatória, a norma alcançou alto grau de conformidade, mas não há evidência de que tenha atingido o objetivo de ampliar a compreensão dos usuários.
+enunciado: Situação hipotética: norma obrigou os sites a exibir aviso de cookies, com o objetivo declarado de ampliar a compreensão dos usuários sobre o uso de seus dados; dois anos depois, 98% dos sites fiscalizados exibiam o aviso, e pesquisa mostrou que a proporção de usuários que compreendem como seus dados são usados permaneceu a mesma. Assertiva: sob a ótica da efetividade regulatória, os dados demonstram alto grau de conformidade com a norma, mas não que ela tenha atingido seu objetivo.
 comentario: Certo. Conformidade é o cumprimento formal da obrigação pelos regulados; efetividade é a solução do problema que motivou a norma. A primeira é condição frequente da segunda, mas não a garante: o aviso pode ser exibido e ignorado.
 
 === mp2-46
@@ -421,9 +421,9 @@ gab: E
 tema: mp-avaliacao
 ref: doutrina Avaliação de políticas públicas: guia prático de análise ex post (Casa Civil e Ipea, 2018)
 armadilha: absoluto
-dif: 2
-enunciado: Situação hipotética: uma resolução entrou em vigor em 2024 sem que se tivessem definido indicadores nem medido a situação anterior; em 2026, para avaliar seus resultados, a agência aplicou questionário em que as empresas informaram como agiam antes da resolução. Assertiva: a coleta retrospectiva supre integralmente a falta de linha de base, pois as empresas conhecem a própria conduta passada.
-comentario: Errado. O relato feito anos depois está sujeito a falhas de memória e à tendência de apresentar a conduta passada de modo conveniente, sobretudo perante o regulador. A coleta retrospectiva é paliativo; a linha de base confiável é a medida feita antes da norma, com indicadores definidos já na sua edição.
+dif: 3
+enunciado: Situação hipotética: uma resolução entrou em vigor em 2024 sem que se tivessem definido indicadores nem medido a situação anterior; em 2026, para avaliar seus resultados, a agência obteve, nos sistemas das empresas, os registros de 2022 e 2023 sobre o tempo de resposta aos titulares. Assertiva: os registros não podem servir de linha de base, pois esta precisa ser medida pelo avaliador antes do início da intervenção.
+comentario: Errado. A linha de base precisa retratar a situação anterior à intervenção; não é necessário que tenha sido coletada pelo avaliador nem naquele momento. Registros administrativos produzidos na época permitem reconstruí-la e são mais confiáveis que o relato feito anos depois, sujeito a falhas de memória e à conveniência de quem responde. O ideal continua a ser definir indicadores e medir a situação inicial já na edição da norma.
 
 === mp2-47
 gab: C
