@@ -36,13 +36,13 @@ export const MAPA = {
   'LP 7.4': { s: ['pt-redacao-oficial'], b: ['portugues'], t: ['Manual de Reda[çc][ãa]o|reda[çc][ãa]o oficial|of[íi]cio|expediente', 'formato|padr[ãa]o of[íi]cio|cabe[çc]alho|assinatura|diagrama|epígrafe|ementa|layout|partes do documento'] },
 
   // ---------- Ética pública e responsabilidade profissional ----------
-  'EP 1': { n: ['dec1171'], s: ['adm-etica', 'ep-fundamentos'], t: ['C[óo]digo de [ÉE]tica|1\\.171|[ée]tica'] },
-  'EP 1.1': { n: ['dec1171'], s: ['adm-etica', 'ep-fundamentos'], t: ['interesse p[úu]blico|dignidade|justi[çc]a|responsab|virtude|valor|moral|consci[êe]ncia|honestidade|decoro|bem comum'] },
-  'EP 2': { n: ['lei8112:116..117'], s: ['adm-agentes', 'adm-etica', 'ep-deveres'], t: ['dever|proib|vedad'] },
-  'EP 2.1': { n: ['lei8112:116..117'], s: ['adm-etica', 'adm-agentes', 'ep-deveres'], t: ['imparcial|probidade|dilig[êe]n|zelo|urbanidade|obedi[êe]ncia|ordens? manifestamente ilega|hierarqu|sigilo|recursos? p[úu]blicos?|autonomia t[ée]cnica'] },
-  'EP 3': { n: ['lei12813'], b: ['etica-improbidade'], t: ['conflito de interesse'] },
-  'EP 3.1': { n: ['lei12813:3..5', 'lei12813:8', 'lei12813:10'] },
-  'EP 3.2': { n: ['lei9784:18..21'] },
+  'EP 1': { n: ['dec1171'], s: ['ep-fundamentos'], t: ['C[óo]digo de [ÉE]tica|1\\.171|[ée]tica'] },
+  'EP 1.1': { n: ['dec1171'], s: ['ep-fundamentos'], t: ['interesse p[úu]blico|dignidade|justi[çc]a|responsab|virtude|valor|moral|consci[êe]ncia|honestidade|decoro|bem comum'] },
+  'EP 2': { n: ['lei8112:116..117'], s: ['ep-deveres', 'adm-agentes'], t: ['dever|proib|vedad'] },
+  'EP 2.1': { n: ['lei8112:116..117'], s: ['ep-deveres', 'adm-agentes'], t: ['imparcial|probidade|dilig[êe]n|zelo|urbanidade|obedi[êe]ncia|ordens? manifestamente ilega|hierarqu|sigilo|recursos? p[úu]blicos?|autonomia t[ée]cnica'] },
+  'EP 3': { n: ['lei12813'], s: ['ep-conflito'], b: ['etica-improbidade'], t: ['conflito de interesse'] },
+  'EP 3.1': { n: ['lei12813:3..5', 'lei12813:8', 'lei12813:10'], s: ['ep-conflito'] },
+  'EP 3.2': { n: ['lei9784:18..21'], s: ['ep-impedimento'] },
 
   // ---------- Noções de regulação e agências reguladoras ----------
   'RA 1': { s: ['rg-por-que'] },
