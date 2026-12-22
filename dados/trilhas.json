@@ -7676,6 +7676,1043 @@
       ]
     },
     {
+      "id": "gestao",
+      "nome": "Gestão pública do zero",
+      "resumo": "A disciplina de Gestão Pública da prova específica, para quem nunca estudou: medir o desempenho, gerir projetos, cuidar da qualidade e dos processos e prestar contas.",
+      "subtemas": [
+        {
+          "id": "ge-desempenho",
+          "nome": "Medição de desempenho: indicadores, BSC, OKRs e os E do resultado",
+          "resumo": "Como o governo mede o que faz: cadeia de valor, tipos e atributos de indicador, eficiência × eficácia × efetividade, BSC público, OKRs e BI.",
+          "simples": "Medir desempenho é conferir, com números, se o órgão está entregando o que prometeu. Para isso se olha a cadeia de valor: o que entra (insumo), o que se faz (processo), o que se entrega (produto), o que muda para o público (resultado) e o efeito de longo prazo na sociedade (impacto). Eficiência é fazer mais com menos; eficácia é cumprir a meta; efetividade é mudar a realidade. O BSC e os OKRs organizam objetivos e metas, e o BI transforma dados em painéis para decidir com base em evidências.",
+          "artigos": [
+            "cf88:70",
+            "cf88:74",
+            "dec9203:4",
+            "dec9203:6"
+          ],
+          "licao": {
+            "ideia": "O plano estratégico diz aonde chegar; a medição diz se está chegando. Mede-se ao longo da **cadeia de valor** (insumo, processo, produto, resultado, impacto), e cada elo responde a uma pergunta diferente: gastou bem (**economicidade**), produziu bem (**eficiência**), cumpriu a meta (**eficácia**), mudou a realidade (**efetividade**).",
+            "mapa": {
+              "centro": "Medir o desempenho",
+              "ramos": [
+                {
+                  "t": "Cadeia de valor",
+                  "f": [
+                    "insumo",
+                    "processo",
+                    "produto",
+                    "resultado",
+                    "impacto"
+                  ]
+                },
+                {
+                  "t": "Os E",
+                  "f": [
+                    "economicidade: custo do insumo",
+                    "eficiência: insumo × produto",
+                    "eficácia: meta cumprida",
+                    "efetividade: realidade mudou"
+                  ]
+                },
+                {
+                  "t": "Bom indicador",
+                  "f": [
+                    "válido e confiável",
+                    "simples e sensível"
+                  ]
+                },
+                {
+                  "t": "BSC público",
+                  "f": [
+                    "4 perspectivas",
+                    "causa e efeito",
+                    "sociedade no topo"
+                  ]
+                },
+                {
+                  "t": "OKRs",
+                  "f": [
+                    "objetivo qualitativo",
+                    "resultados-chave mensuráveis",
+                    "ciclos curtos"
+                  ]
+                },
+                {
+                  "t": "BI e dados",
+                  "f": [
+                    "dados viram painéis"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "Por que medir",
+                "texto": "Sem medida, o gestor não sabe se a estratégia funciona, e o cidadão não tem como cobrar. Por isso a política de governança federal manda **monitorar o desempenho e avaliar** a concepção, a implementação e os resultados das políticas (Decreto 9.203/2017, art. 4º, III).",
+                "lista": [
+                  "**formas de acompanhamento de resultados**",
+                  "**soluções para melhoria do desempenho** das organizações",
+                  "**instrumentos de promoção do processo decisório fundamentado em evidências**"
+                ],
+                "depois": "Esses três itens são o mínimo que a governança de cada órgão deve ter (art. 6º, parágrafo único). Na Constituição, o controle interno avalia os resultados quanto à **eficácia e eficiência** (art. 74, II), e o controle externo fiscaliza a **economicidade** (art. 70)."
+              },
+              {
+                "t": "Indicador, índice e meta",
+                "depois": "**KPI** (indicador-chave de desempenho) é o indicador ligado diretamente a um objetivo estratégico. Indicador não é meta: um mede, a outra diz quanto e até quando.",
+                "lista": [
+                  "**Indicador**: a medida, com fórmula de cálculo (prazo médio de análise de denúncias)",
+                  "**Índice**: o valor que o indicador assume num momento (42 dias em dezembro)",
+                  "**Meta**: o valor que se quer alcançar, com prazo (30 dias até o fim do ano)"
+                ]
+              },
+              {
+                "t": "Tipos de indicador na cadeia de valor",
+                "tabela": {
+                  "cab": [
+                    "Elo",
+                    "Pergunta",
+                    "Exemplo (fiscalização)"
+                  ],
+                  "linhas": [
+                    [
+                      "**Insumo**",
+                      "o que foi usado?",
+                      "número de fiscais; orçamento gasto"
+                    ],
+                    [
+                      "**Processo**",
+                      "como o trabalho andou?",
+                      "tempo médio de cada etapa da fiscalização"
+                    ],
+                    [
+                      "**Produto**",
+                      "o que foi entregue?",
+                      "fiscalizações concluídas"
+                    ],
+                    [
+                      "**Resultado**",
+                      "o que mudou para o público-alvo?",
+                      "empresas fiscalizadas que corrigiram as falhas"
+                    ],
+                    [
+                      "**Impacto**",
+                      "o que mudou na sociedade, no longo prazo?",
+                      "queda dos vazamentos de dados no país"
+                    ]
+                  ]
+                },
+                "atencao": "**Produto** é o que o órgão entrega e controla; **resultado** e **impacto** acontecem fora dele, por causa da entrega. Cursos dados são produto; servidores que passaram a agir diferente são resultado."
+              },
+              {
+                "t": "Economicidade × eficiência × eficácia × efetividade",
+                "tabela": {
+                  "cab": [
+                    "Conceito",
+                    "O que compara",
+                    "Pergunta"
+                  ],
+                  "linhas": [
+                    [
+                      "**Economicidade**",
+                      "o custo dos insumos, sem perder qualidade",
+                      "comprou pelo menor custo?"
+                    ],
+                    [
+                      "**Eficiência**",
+                      "insumos e produtos",
+                      "produziu mais com menos?"
+                    ],
+                    [
+                      "**Eficácia**",
+                      "produtos e metas",
+                      "entregou o que estava programado?"
+                    ],
+                    [
+                      "**Efetividade**",
+                      "resultados e impactos diante dos objetivos",
+                      "o problema diminuiu?"
+                    ]
+                  ]
+                },
+                "ex": "Um órgão contratou um curso de segurança por preço abaixo do orçado (economicidade), capacitou cada servidor a custo menor que o previsto (eficiência) e treinou os 500 servidores planejados (eficácia). Se os incidentes de segurança não caíram, **faltou efetividade**.",
+                "mnemo": "Eficiência olha o **meio**; eficácia olha a **meta**; efetividade olha a **mudança**. O guia de medição do governo federal fala em **6 E**: de resultado (eficiência, eficácia, efetividade) e de esforço (economicidade, execução, excelência).",
+                "porque": "Os conceitos são independentes: dá para cumprir a meta gastando demais (eficaz e ineficiente) ou cumprir tudo sem mudar nada (eficaz e inefetivo)."
+              },
+              {
+                "t": "Atributos de um bom indicador",
+                "lista": [
+                  "**Validade** (ou representatividade): mede de fato o que se quer medir",
+                  "**Confiabilidade**: a fonte é segura, e medições repetidas dão o mesmo valor",
+                  "**Simplicidade**: é fácil de calcular e de entender",
+                  "**Sensibilidade**: capta as mudanças quando elas ocorrem",
+                  "**Disponibilidade** e **tempestividade**: o dado existe e chega a tempo de decidir",
+                  "**Economicidade**: o custo de obter o dado é menor que o benefício da informação",
+                  "**Estabilidade** e **comparabilidade**: permite formar série histórica e comparar"
+                ],
+                "depois": "Para a **meta**, usa-se o acrônimo **SMART**: específica, mensurável, atingível, relevante e com prazo.",
+                "atencao": "Quando o indicador vira o único alvo, trabalha-se para o número, não para o resultado. Daí medir mais de um elo da cadeia."
+              },
+              {
+                "t": "BSC público × OKRs",
+                "texto": "O **Balanced Scorecard** (Kaplan e Norton) traduz a estratégia em objetivos, indicadores, metas e iniciativas, em quatro perspectivas ligadas por causa e efeito. Combina indicadores de **resultado**, que mostram o que já ocorreu, com indicadores de **tendência**, que antecipam o desempenho. No setor público, a **sociedade** vai para o topo do mapa, e o orçamento é meio, não fim.",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "BSC",
+                    "OKRs"
+                  ],
+                  "linhas": [
+                    [
+                      "Estrutura",
+                      "quatro perspectivas e mapa estratégico",
+                      "**objetivo** qualitativo e inspirador + poucos **resultados-chave** mensuráveis"
+                    ],
+                    [
+                      "Ritmo",
+                      "ciclo longo, o do plano estratégico",
+                      "ciclos curtos, em geral **trimestrais**"
+                    ],
+                    [
+                      "Construção",
+                      "desdobrado de cima para baixo",
+                      "combina a direção com propostas das equipes; metas ambiciosas e visíveis a todos"
+                    ]
+                  ]
+                },
+                "atencao": "Resultado-chave mede **resultado**, não tarefa: \"publicar o guia\" é tarefa; \"reduzir de 40 para 25 dias o prazo de resposta\" é resultado-chave. BSC e OKRs **não se excluem**: o OKR pode dar ritmo trimestral aos objetivos do mapa."
+              },
+              {
+                "t": "BI e gestão orientada por dados",
+                "texto": "**Business Intelligence** é o conjunto de processos e ferramentas que transforma dados dispersos em informação para a decisão. **Gestão orientada por dados** (data-driven) é decidir com base nessa evidência, não em intuição ou costume.",
+                "passos": [
+                  "**Coletar** os dados dos sistemas de origem.",
+                  "**Extrair, transformar e carregar** (ETL): limpar e padronizar os dados.",
+                  "**Armazenar** num repositório integrado, o **data warehouse**.",
+                  "**Analisar**: o que aconteceu (descritiva), por quê (diagnóstica), o que deve acontecer (preditiva) e o que fazer (prescritiva).",
+                  "**Apresentar** em painéis (dashboards) e relatórios."
+                ],
+                "atencao": "Dado ruim gera decisão ruim: sem qualidade na origem, o painel só dá aparência de precisão. Decidir por dados não dispensa o julgamento do gestor."
+              },
+              {
+                "t": "Monitoramento × avaliação",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Monitoramento",
+                    "Avaliação"
+                  ],
+                  "linhas": [
+                    [
+                      "Quando",
+                      "contínuo, durante a execução",
+                      "em momentos definidos: antes (ex ante), durante ou depois (ex post)"
+                    ],
+                    [
+                      "Pergunta",
+                      "está saindo como planejado?",
+                      "valeu a pena? por que deu ou não deu certo?"
+                    ],
+                    [
+                      "Serve para",
+                      "corrigir o rumo a tempo",
+                      "julgar o mérito e decidir se mantém, muda ou encerra"
+                    ]
+                  ]
+                },
+                "porque": "O monitoramento acompanha os indicadores e acende o alerta; a avaliação investiga a causa e mede o efeito. Um alimenta a outra."
+              }
+            ]
+          },
+          "chave": [
+            "Cadeia de valor: insumo, processo, produto, resultado, impacto.",
+            "Economicidade: custo dos insumos; eficiência: insumo × produto; eficácia: meta; efetividade: mudança na realidade.",
+            "BSC: quatro perspectivas com causa e efeito; no setor público, sociedade no topo.",
+            "OKR: objetivo qualitativo + resultados-chave mensuráveis, em ciclos curtos."
+          ],
+          "armadilhas": [
+            "A banca diz que eficácia é a relação entre recursos e produtos; o certo é que isso é eficiência, e eficácia é o alcance das metas.",
+            "A banca diz que cumprir todas as metas prova efetividade; o certo é que efetividade exige mudança na realidade do público-alvo.",
+            "A banca chama de indicador de resultado o número de fiscalizações feitas; o certo é que isso é produto.",
+            "A banca diz que o resultado-chave do OKR é qualitativo e o objetivo é numérico; o certo é o inverso."
+          ]
+        },
+        {
+          "id": "ge-projetos",
+          "nome": "Gestão de projetos: do termo de abertura ao Scrum",
+          "resumo": "Projeto × processo × programa × portfólio, análise de viabilidade (VPL, TIR), ciclo de vida, PMBOK, EAP, caminho crítico e abordagens preditiva, ágil e híbrida.",
+          "simples": "Projeto é um trabalho com começo e fim que entrega algo novo, como implantar um sistema; processo é a rotina que se repete, como responder pedidos todo dia. Antes de começar, analisa-se se o projeto vale a pena (viabilidade, custo e benefício) e alguém o autoriza por escrito, no termo de abertura. Depois o trabalho é dividido em entregas (EAP), posto num cronograma e acompanhado até o encerramento. No modo preditivo planeja-se tudo antes; no ágil, como o Scrum, entrega-se em ciclos curtos e ajusta-se no caminho.",
+          "artigos": [],
+          "licao": {
+            "ideia": "**Projeto** é um esforço **temporário** para criar um produto, serviço ou resultado **único**. Gerenciá-lo é decidir se vale a pena (análise e avaliação), autorizá-lo (termo de abertura), planejar o trabalho (escopo, cronograma, custos), executar, controlar e encerrar, no modo preditivo, ágil ou híbrido.",
+            "mapa": {
+              "centro": "Gestão de projetos",
+              "ramos": [
+                {
+                  "t": "Conceitos",
+                  "f": [
+                    "projeto: temporário e único",
+                    "processo: contínuo e repetitivo",
+                    "programa e portfólio"
+                  ]
+                },
+                {
+                  "t": "Análise e avaliação",
+                  "f": [
+                    "viabilidade",
+                    "business case",
+                    "VPL, TIR, payback",
+                    "termo de abertura"
+                  ]
+                },
+                {
+                  "t": "Ciclo de vida",
+                  "f": [
+                    "fases",
+                    "custo de mudar cresce"
+                  ]
+                },
+                {
+                  "t": "PMBOK",
+                  "f": [
+                    "5 grupos de processos",
+                    "10 áreas de conhecimento",
+                    "7ª edição: princípios e domínios"
+                  ]
+                },
+                {
+                  "t": "Planejamento",
+                  "f": [
+                    "EAP: entregas",
+                    "cronograma",
+                    "caminho crítico"
+                  ]
+                },
+                {
+                  "t": "Abordagens",
+                  "f": [
+                    "preditiva",
+                    "ágil (Scrum)",
+                    "híbrida"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "Projeto × processo",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Projeto",
+                    "Processo (operação)"
+                  ],
+                  "linhas": [
+                    [
+                      "Duração",
+                      "**temporário**: tem início e fim definidos",
+                      "contínuo"
+                    ],
+                    [
+                      "Entrega",
+                      "**única**: um produto, serviço ou resultado novo",
+                      "repetitiva: o mesmo produto, sempre"
+                    ],
+                    [
+                      "Exemplo",
+                      "implantar o sistema de protocolo eletrônico",
+                      "atender os pedidos que chegam pelo sistema"
+                    ]
+                  ]
+                },
+                "atencao": "**Temporário não quer dizer curto**: um projeto pode durar anos. Temporário é o esforço, não o produto, que em geral fica depois que o projeto acaba."
+              },
+              {
+                "t": "Projeto × programa × portfólio",
+                "tabela": {
+                  "cab": [
+                    "Nível",
+                    "O que reúne",
+                    "Para quê"
+                  ],
+                  "linhas": [
+                    [
+                      "**Projeto**",
+                      "atividades",
+                      "gerar uma entrega única"
+                    ],
+                    [
+                      "**Programa**",
+                      "projetos **relacionados entre si**, gerenciados de forma coordenada",
+                      "obter benefícios que os projetos, separados, não dariam"
+                    ],
+                    [
+                      "**Portfólio**",
+                      "projetos, programas e operações, **relacionados ou não**",
+                      "alcançar os objetivos estratégicos e priorizar o uso dos recursos"
+                    ]
+                  ]
+                },
+                "mnemo": "No programa os projetos **dependem uns dos outros**; no portfólio basta servirem à mesma estratégia."
+              },
+              {
+                "t": "Elaboração e análise: da ideia à autorização",
+                "passos": [
+                  "**Identificar** o problema ou a oportunidade.",
+                  "**Estudar a viabilidade**: técnica, econômico-financeira, legal e operacional.",
+                  "Montar o **business case** (caso de negócio): a justificativa, com custos, benefícios e alternativas.",
+                  "Emitir o **termo de abertura**, que **autoriza formalmente** o projeto e dá ao gerente autoridade para usar os recursos."
+                ],
+                "atencao": "Quem emite o termo de abertura é o **patrocinador** (ou quem inicia o projeto), não o gerente: o gerente recebe a autoridade, não a concede a si mesmo."
+              },
+              {
+                "t": "Avaliação econômica: VPL, TIR, payback e custo-benefício",
+                "tabela": {
+                  "cab": [
+                    "Técnica",
+                    "O que calcula",
+                    "Regra de decisão"
+                  ],
+                  "linhas": [
+                    [
+                      "**VPL** (valor presente líquido)",
+                      "os fluxos de caixa futuros trazidos a valor de hoje, menos o investimento",
+                      "aceitar se **VPL > 0**"
+                    ],
+                    [
+                      "**TIR** (taxa interna de retorno)",
+                      "a taxa de desconto que **zera o VPL**",
+                      "aceitar se a TIR for **maior** que a taxa mínima de atratividade"
+                    ],
+                    [
+                      "**Payback**",
+                      "o tempo para recuperar o investimento",
+                      "quanto menor, melhor; o simples ignora o valor do dinheiro no tempo"
+                    ],
+                    [
+                      "**Custo-benefício**",
+                      "benefícios e custos, ambos em dinheiro",
+                      "aceitar se os benefícios superam os custos"
+                    ]
+                  ]
+                },
+                "ex": "Investir 100 hoje para receber 60 daqui a um ano e 60 daqui a dois, com taxa de 10% ao ano: os recebimentos valem hoje cerca de 104. O VPL é de cerca de 4, positivo: o projeto compensa.",
+                "depois": "Quando o benefício é difícil de pôr em dinheiro, usa-se a **custo-efetividade**: custo por unidade de resultado. A avaliação pode ser **ex ante** (antes, para decidir), durante a execução ou **ex post** (depois, para medir o que se obteve)."
+              },
+              {
+                "t": "Ciclo de vida e grupos de processos",
+                "texto": "O **ciclo de vida** é a série de fases por que o projeto passa. No modelo genérico do Guia PMBOK são quatro: **início**, **organização e preparação**, **execução do trabalho** e **encerramento**.",
+                "tabela": {
+                  "cab": [
+                    "Grupo de processos",
+                    "O que faz"
+                  ],
+                  "linhas": [
+                    [
+                      "**Iniciação**",
+                      "autoriza o projeto ou a fase: termo de abertura e partes interessadas"
+                    ],
+                    [
+                      "**Planejamento**",
+                      "define o escopo e traça o caminho"
+                    ],
+                    [
+                      "**Execução**",
+                      "realiza o trabalho do plano"
+                    ],
+                    [
+                      "**Monitoramento e controle**",
+                      "acompanha o desempenho e controla as mudanças"
+                    ],
+                    [
+                      "**Encerramento**",
+                      "conclui formalmente o projeto ou a fase"
+                    ]
+                  ]
+                },
+                "atencao": "**Grupo de processos não é fase.** Os cinco grupos se repetem dentro de cada fase, e o monitoramento e controle corre do começo ao fim.",
+                "porque": "No início, o custo e a equipe são pequenos, e a incerteza e a influência das partes interessadas são máximas. Depois, mudar fica cada vez mais caro: por isso vale planejar cedo."
+              },
+              {
+                "t": "Áreas de conhecimento e a 7ª edição do PMBOK",
+                "texto": "A 6ª edição do Guia PMBOK organiza o gerenciamento em **dez áreas de conhecimento**, cruzadas com os cinco grupos de processos: integração (a que coordena as demais), escopo, cronograma, custos, qualidade, recursos, comunicações, riscos, aquisições e partes interessadas.",
+                "depois": "A **7ª edição** trocou os processos por **12 princípios** e **8 domínios de desempenho**: partes interessadas, equipe, abordagem de desenvolvimento e ciclo de vida, planejamento, trabalho do projeto, entrega, medição e incerteza. O foco passou do como fazer para o **valor entregue**."
+              },
+              {
+                "t": "EAP, cronograma e caminho crítico",
+                "texto": "A **EAP** (estrutura analítica do projeto) decompõe o escopo em **entregas** cada vez menores, até o **pacote de trabalho**, o nível mais baixo. Ela contém todo o trabalho do projeto e só ele (regra dos 100%). O **caminho crítico** é a sequência **mais longa** de atividades da rede, que define a **menor duração possível** do projeto.",
+                "ex": "A atividade A (3 dias) vem antes de B (4 dias) e de C (2 dias), e as duas vêm antes de D (2 dias). O caminho A-B-D soma 9 dias; A-C-D, 7. O crítico é **A-B-D**: o projeto dura 9 dias, e C tem **folga de 2 dias**.",
+                "atencao": "A EAP mostra **o que** será entregue, não a ordem nem as datas, que são do cronograma. Atividade crítica tem **folga zero**: qualquer atraso nela atrasa o projeto. Pode haver mais de um caminho crítico.",
+                "depois": "Para encurtar o prazo há a **compressão** (mais recursos nas atividades críticas, com mais custo) e o **paralelismo** (fazer em paralelo o que seria em sequência, com mais risco)."
+              },
+              {
+                "t": "Preditiva × ágil × híbrida",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Preditiva (cascata)",
+                    "Ágil"
+                  ],
+                  "linhas": [
+                    [
+                      "Escopo",
+                      "definido no início; mudança passa por controle formal",
+                      "evolui; a mudança é esperada e bem-vinda"
+                    ],
+                    [
+                      "Entrega",
+                      "uma, ao final",
+                      "incrementos frequentes, em ciclos curtos"
+                    ],
+                    [
+                      "Serve quando",
+                      "os requisitos são estáveis e conhecidos",
+                      "há incerteza e os requisitos mudam"
+                    ]
+                  ]
+                },
+                "lista": [
+                  "**Scrum, pilares**: transparência, inspeção e adaptação",
+                  "**Papéis**: Product Owner (ordena o backlog), Scrum Master (cuida do método) e Desenvolvedores",
+                  "**Eventos**: Sprint (**um mês ou menos**), planejamento, reunião diária (**15 minutos**), revisão e retrospectiva",
+                  "**Artefatos**: backlog do produto, backlog da Sprint e incremento"
+                ],
+                "depois": "A abordagem **híbrida** combina as duas no mesmo projeto.",
+                "atencao": "O Scrum Master **não é chefe** da equipe, que se autogerencia. A revisão da Sprint inspeciona o **produto**; a retrospectiva, a **forma de trabalhar**."
+              }
+            ]
+          },
+          "chave": [
+            "Projeto: temporário e único; processo: contínuo e repetitivo.",
+            "Termo de abertura autoriza o projeto e dá autoridade ao gerente; é emitido pelo patrocinador.",
+            "EAP decompõe entregas até o pacote de trabalho; não traz sequência nem datas.",
+            "Caminho crítico: o mais longo; menor duração do projeto; folga zero.",
+            "TIR é a taxa que zera o VPL; aceita-se o projeto com VPL positivo."
+          ],
+          "armadilhas": [
+            "A banca diz que os projetos de um portfólio precisam ser relacionados entre si; o certo é que isso vale para o programa.",
+            "A banca diz que o gerente do projeto emite o termo de abertura; o certo é o patrocinador.",
+            "A banca diz que os grupos de processos são as fases do projeto; o certo é que eles se repetem em cada fase.",
+            "A banca diz que o caminho crítico é o mais curto ou o de maior folga; o certo é o mais longo, com folga zero.",
+            "A banca diz que a EAP mostra a sequência das atividades; o certo é que ela decompõe entregas, e a sequência está no cronograma."
+          ]
+        },
+        {
+          "id": "ge-processos",
+          "nome": "Qualidade e gestão por processos: PDCA, BPM, BPMN, Lean e automação",
+          "resumo": "Qualidade e excelência, valor público, ciclo PDCA, BPM e seu ciclo, notação BPMN, Lean, process mining, RPA e as ferramentas do governo digital.",
+          "simples": "Qualidade, na gestão, é atender bem a quem usa o serviço, sem desperdício e melhorando sempre. O ciclo PDCA (planejar, fazer, verificar, agir) é o motor dessa melhoria. Gestão por processos é olhar o trabalho como um caminho que atravessa vários setores até chegar ao cidadão, e não como caixinhas isoladas do organograma. Esse caminho é desenhado com a notação BPMN, enxugado com o Lean (cortar o que não gera valor), examinado com process mining (ler os registros dos sistemas) e, nas tarefas repetitivas, executado por robôs de software (RPA).",
+          "artigos": [
+            "dec9203:2",
+            "lei14129:3",
+            "lei14129:5"
+          ],
+          "licao": {
+            "ideia": "Qualidade é **gerar valor para quem recebe o serviço** e melhorar sem parar (PDCA). O valor chega ao cidadão por **processos** que cortam a organização de ponta a ponta: a gestão por processos (**BPM**) os desenha (BPMN), enxuga (Lean), mede (process mining) e automatiza (RPA).",
+            "mapa": {
+              "centro": "Qualidade e processos",
+              "ramos": [
+                {
+                  "t": "Qualidade",
+                  "f": [
+                    "foco no cidadão",
+                    "melhoria contínua",
+                    "PDCA"
+                  ]
+                },
+                {
+                  "t": "Valor público",
+                  "f": [
+                    "resposta efetiva e útil",
+                    "excelência na gestão"
+                  ]
+                },
+                {
+                  "t": "BPM",
+                  "f": [
+                    "disciplina gerencial",
+                    "ponta a ponta",
+                    "ciclo de seis fases"
+                  ]
+                },
+                {
+                  "t": "BPMN",
+                  "f": [
+                    "eventos, atividades, gateways",
+                    "piscinas e raias"
+                  ]
+                },
+                {
+                  "t": "Lean",
+                  "f": [
+                    "valor para o cliente",
+                    "eliminar desperdício",
+                    "fluxo puxado"
+                  ]
+                },
+                {
+                  "t": "Tecnologia",
+                  "f": [
+                    "process mining: logs",
+                    "RPA: robôs de software",
+                    "processo eletrônico"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "Qualidade: da inspeção à gestão",
+                "texto": "A qualidade saiu do fim da linha de produção e subiu para a estratégia: da **inspeção** do produto pronto ao **controle estatístico**, à **garantia da qualidade** e, por fim, à **gestão da qualidade total**, que envolve toda a organização e põe o cliente no centro.",
+                "tabela": {
+                  "cab": [
+                    "Autor",
+                    "Ideia que a banca cobra"
+                  ],
+                  "linhas": [
+                    [
+                      "**Deming**",
+                      "os 14 pontos e a difusão do ciclo **PDCA**"
+                    ],
+                    [
+                      "**Juran**",
+                      "qualidade é **adequação ao uso**; a trilogia planejamento, controle e melhoria"
+                    ],
+                    [
+                      "**Crosby**",
+                      "qualidade é **conformidade com os requisitos**; zero defeito"
+                    ],
+                    [
+                      "**Ishikawa**",
+                      "diagrama de **causa e efeito** (espinha de peixe)"
+                    ]
+                  ]
+                }
+              },
+              {
+                "t": "PDCA: o ciclo da melhoria contínua",
+                "passos": [
+                  "**Plan** (planejar): definir as metas e os métodos para alcançá-las.",
+                  "**Do** (executar): capacitar as pessoas, executar o plano e coletar dados.",
+                  "**Check** (verificar): comparar o resultado obtido com a meta.",
+                  "**Act** (agir): **padronizar** o que funcionou e **corrigir** os desvios; o ciclo recomeça num patamar melhor."
+                ],
+                "depois": "Ferramentas de apoio: o diagrama de **Pareto** (poucas causas respondem pela maior parte dos problemas), o de **Ishikawa** (busca das causas) e o **5W2H** (plano de ação).",
+                "atencao": "A padronização fica no **Act**, não no Check: verificar é só comparar."
+              },
+              {
+                "t": "Excelência na gestão e valor público",
+                "texto": "**Valor público**, no Decreto 9.203/2017 (art. 2º, II), são os produtos e resultados gerados, preservados ou entregues pela organização que representem **respostas efetivas e úteis** às necessidades de interesse público e **modifiquem aspectos** da sociedade ou de grupos destinatários. **Excelência** é a gestão que entrega esse valor de modo consistente.",
+                "lista": [
+                  "foco no **cidadão** e nos **resultados**, não nas rotinas internas",
+                  "decisão baseada em **fatos e dados** e visão do órgão como sistema",
+                  "**melhoria contínua**, aprendizado e inovação"
+                ]
+              },
+              {
+                "t": "Gestão por processos (BPM)",
+                "texto": "**BPM** é uma **disciplina gerencial**, não um software: gerencia os processos de **ponta a ponta**, atravessando os setores. A visão funcional olha o organograma, na vertical; a visão por processos segue o fluxo até o cidadão, na horizontal.",
+                "tabela": {
+                  "cab": [
+                    "Tipo de processo",
+                    "O que faz"
+                  ],
+                  "linhas": [
+                    [
+                      "**Primário** (finalístico)",
+                      "entrega valor diretamente ao cliente: fiscalizar, atender o titular"
+                    ],
+                    [
+                      "**De suporte**",
+                      "apoia os primários: pessoas, compras, TI"
+                    ],
+                    [
+                      "**De gerenciamento**",
+                      "mede, monitora e controla os demais: planejamento, gestão de riscos"
+                    ]
+                  ]
+                },
+                "passos": [
+                  "**Planejamento**: alinhar os processos à estratégia.",
+                  "**Análise**: entender o processo atual (**AS-IS**).",
+                  "**Desenho**: projetar o processo futuro (**TO-BE**).",
+                  "**Implementação** do novo desenho.",
+                  "**Monitoramento e controle** do desempenho.",
+                  "**Refinamento**: ajustar e melhorar."
+                ],
+                "atencao": "**BPM** é a disciplina; **BPMN** é a notação para desenhar; **BPMS** é o software que executa e monitora. A banca troca as três siglas."
+              },
+              {
+                "t": "BPMN: como ler o diagrama",
+                "tabela": {
+                  "cab": [
+                    "Elemento",
+                    "Forma",
+                    "Significado"
+                  ],
+                  "linhas": [
+                    [
+                      "**Evento**",
+                      "círculo",
+                      "algo que acontece: de **início** (borda fina), **intermediário** (borda dupla) ou de **fim** (borda grossa)"
+                    ],
+                    [
+                      "**Atividade**",
+                      "retângulo de cantos arredondados",
+                      "trabalho executado: **tarefa** (não se decompõe) ou **subprocesso** (sinal +)"
+                    ],
+                    [
+                      "**Gateway**",
+                      "losango",
+                      "ponto em que o fluxo se divide ou se junta"
+                    ],
+                    [
+                      "**Piscina** (pool)",
+                      "retângulo grande",
+                      "um participante do processo, como uma organização"
+                    ],
+                    [
+                      "**Raia** (lane)",
+                      "divisão da piscina",
+                      "um papel ou setor dentro do participante"
+                    ]
+                  ]
+                },
+                "lista": [
+                  "Gateway **exclusivo** (X): segue **um só** caminho",
+                  "Gateway **paralelo** (+): segue **todos** os caminhos ao mesmo tempo",
+                  "Gateway **inclusivo** (O): segue **um ou mais** caminhos"
+                ],
+                "atencao": "O **fluxo de sequência** (linha contínua) liga elementos **dentro** da mesma piscina; entre piscinas diferentes usa-se o **fluxo de mensagem** (linha tracejada)."
+              },
+              {
+                "t": "Lean: fazer só o que gera valor",
+                "texto": "O **Lean** (pensamento enxuto) nasceu no Sistema Toyota de Produção e busca eliminar **desperdício**: tudo o que consome recurso e não gera valor para o cliente. Womack e Jones resumiram-no em cinco princípios.",
+                "passos": [
+                  "Definir o **valor** do ponto de vista do cliente.",
+                  "Mapear o **fluxo de valor** e ver o que não agrega.",
+                  "Criar **fluxo contínuo**, sem paradas nem filas.",
+                  "Produzir de modo **puxado**: só quando há demanda.",
+                  "Buscar a **perfeição**, com melhoria contínua (kaizen)."
+                ],
+                "depois": "Os sete desperdícios clássicos: superprodução, espera, transporte, processamento excessivo, estoque, movimentação e defeitos.",
+                "atencao": "Lean não é cortar pessoal: é tirar a etapa que não agrega valor. **Puxar** é produzir pela demanda real; **empurrar**, por previsão."
+              },
+              {
+                "t": "Process mining × RPA",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Process mining",
+                    "RPA"
+                  ],
+                  "linhas": [
+                    [
+                      "O que é",
+                      "análise dos **registros de eventos** (logs) que os sistemas guardam, para ver o processo **como ele ocorre de fato**",
+                      "**robôs de software** que repetem, na tela, as ações de uma pessoa"
+                    ],
+                    [
+                      "Para quê",
+                      "**descoberta** do processo real, verificação de **conformidade** com o modelo e **aprimoramento**",
+                      "executar tarefas **repetitivas, de alto volume e baseadas em regras**"
+                    ]
+                  ]
+                },
+                "atencao": "O RPA atua pela interface, **sem alterar os sistemas** existentes, e segue regras: sozinho, não aprende nem decide casos novos.",
+                "porque": "Automatizar um processo ruim só faz o erro andar mais rápido. Primeiro se analisa e redesenha; depois se automatiza."
+              },
+              {
+                "t": "Ferramentas de processo no governo digital",
+                "texto": "A Lei 14.129/2021 põe entre os princípios do governo digital **o uso da tecnologia para otimizar processos de trabalho** (art. 3º, VIII) e manda a administração usar **soluções digitais** para a gestão e para o trâmite de **processos administrativos eletrônicos** (art. 5º).",
+                "lista": [
+                  "**Processo eletrônico**: tramitação sem papel, como no Sistema Eletrônico de Informações (SEI)",
+                  "**BPMS**: modela, executa e monitora o fluxo de trabalho",
+                  "**Plataforma única** e **interoperabilidade** entre sistemas (art. 3º, II e XIV)",
+                  "**Process mining**, painéis de **BI** e **RPA**: medem e executam o processo"
+                ],
+                "atencao": "Digitalizar não é transformar: pôr o formulário de papel em PDF mantém o processo antigo."
+              }
+            ]
+          },
+          "chave": [
+            "PDCA: planejar, executar, verificar, agir; padronizar e corrigir ficam no Act.",
+            "Valor público: respostas efetivas e úteis às necessidades de interesse público (Decreto 9.203, art. 2º, II).",
+            "BPMN: evento é círculo, atividade é retângulo arredondado, gateway é losango; exclusivo (um caminho), paralelo (todos), inclusivo (um ou mais).",
+            "Process mining lê logs para descobrir, conferir e aprimorar; RPA imita ações humanas em tarefas repetitivas com regras."
+          ],
+          "armadilhas": [
+            "A banca põe a padronização na etapa Check do PDCA; o certo é na etapa Act.",
+            "A banca diz que BPM é uma tecnologia ou um software; o certo é que é disciplina gerencial, e o software é o BPMS.",
+            "A banca diz que o gateway paralelo escolhe um entre vários caminhos; o certo é que esse é o exclusivo, e o paralelo ativa todos.",
+            "A banca diz que o Lean busca a produção empurrada, por previsão; o certo é a produção puxada pela demanda.",
+            "A banca diz que o RPA exige reescrever os sistemas legados ou que aprende sozinho; o certo é que atua pela interface e segue regras."
+          ]
+        },
+        {
+          "id": "ge-controle",
+          "nome": "Controle, accountability e prestação de contas",
+          "resumo": "Controle interno, externo e social; o controle externo nos arts. 70 a 75 da Constituição; TCU; accountability horizontal, vertical e societal; responsabilização no Decreto 9.203/2017.",
+          "simples": "Quem cuida de dinheiro público tem de prestar contas. O controle interno é feito dentro de cada Poder, por seus próprios órgãos, como a CGU no Executivo federal. O controle externo é do Congresso Nacional, com o auxílio do Tribunal de Contas da União, que julga as contas dos gestores, mas apenas dá parecer sobre as contas do Presidente. O controle social é o do cidadão, que pode denunciar irregularidades ao TCU. Accountability é o nome dessa obrigação de informar, justificar e responder pelo que se fez.",
+          "artigos": [
+            "cf88:70",
+            "cf88:71",
+            "cf88:72",
+            "cf88:73",
+            "cf88:74",
+            "cf88:75",
+            "dec9203:3",
+            "dec9203:4",
+            "dec9203:5",
+            "dec9203:17",
+            "dec9203:18",
+            "dec9203:19"
+          ],
+          "licao": {
+            "ideia": "Quem administra o que é de todos **presta contas**. O controle **interno** está dentro de cada Poder; o **externo** é do Congresso Nacional, com auxílio do **TCU**; o **social** é do cidadão. **Accountability** é o dever de informar, justificar e responder, com sanção se for o caso.",
+            "mapa": {
+              "centro": "Controle e prestação de contas",
+              "ramos": [
+                {
+                  "t": "Quem controla",
+                  "f": [
+                    "interno: o próprio Poder",
+                    "externo: Congresso com o TCU",
+                    "social: o cidadão"
+                  ]
+                },
+                {
+                  "t": "O quê (art. 70)",
+                  "f": [
+                    "contábil, financeira, orçamentária",
+                    "operacional e patrimonial",
+                    "legalidade, legitimidade, economicidade"
+                  ]
+                },
+                {
+                  "t": "TCU (arts. 71 e 73)",
+                  "f": [
+                    "aprecia as contas do Presidente",
+                    "julga as dos gestores",
+                    "9 ministros"
+                  ]
+                },
+                {
+                  "t": "Controle interno (art. 74)",
+                  "f": [
+                    "metas do PPA",
+                    "eficácia e eficiência",
+                    "apoia o externo"
+                  ]
+                },
+                {
+                  "t": "Accountability",
+                  "f": [
+                    "vertical: eleitor",
+                    "horizontal: órgãos do Estado",
+                    "societal: sociedade organizada"
+                  ]
+                },
+                {
+                  "t": "Decreto 9.203",
+                  "f": [
+                    "prestação de contas e responsabilidade",
+                    "riscos, auditoria, integridade"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "Interno × externo × social",
+                "tabela": {
+                  "cab": [
+                    "Controle",
+                    "Quem exerce",
+                    "Exemplo"
+                  ],
+                  "linhas": [
+                    [
+                      "**Interno**",
+                      "órgão do **mesmo Poder** que praticou o ato",
+                      "a CGU, órgão central do controle interno do Executivo federal"
+                    ],
+                    [
+                      "**Externo**",
+                      "um Poder sobre outro; na fiscalização das contas, o **Congresso Nacional com o auxílio do TCU**",
+                      "o TCU julgando as contas de um gestor"
+                    ],
+                    [
+                      "**Social**",
+                      "o cidadão e a sociedade organizada",
+                      "denúncia ao TCU; conselhos; audiências públicas; pedidos de acesso à informação"
+                    ]
+                  ]
+                },
+                "porque": "Quem gasta não deve ser o único a conferir o gasto: somar olhares de dentro, de outro Poder e da sociedade reduz a chance de o desvio passar."
+              },
+              {
+                "t": "O que o controle externo fiscaliza (art. 70)",
+                "tabela": {
+                  "cab": [
+                    "Pergunta",
+                    "Resposta do art. 70"
+                  ],
+                  "linhas": [
+                    [
+                      "Fiscalização de que tipo?",
+                      "**contábil, financeira, orçamentária, operacional e patrimonial**"
+                    ],
+                    [
+                      "Quanto a quê?",
+                      "**legalidade, legitimidade, economicidade**, aplicação das subvenções e renúncia de receitas"
+                    ],
+                    [
+                      "Quem presta contas?",
+                      "qualquer pessoa **física ou jurídica, pública ou privada**, que utilize, arrecade, guarde, gerencie ou administre dinheiros, bens e valores públicos (parágrafo único)"
+                    ]
+                  ]
+                },
+                "atencao": "O dever de prestar contas segue o **dinheiro público**, não a natureza de quem o recebe: a entidade privada que recebe recursos da União também presta contas."
+              },
+              {
+                "t": "O que o TCU faz (art. 71)",
+                "tabela": {
+                  "cab": [
+                    "Assunto",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "Contas do **Presidente da República**",
+                      "o TCU **aprecia**, com **parecer prévio** em **sessenta dias** do recebimento (I); quem julga é o Congresso"
+                    ],
+                    [
+                      "Contas dos **administradores** e demais responsáveis",
+                      "o TCU **julga** (II), inclusive as de quem causar prejuízo ao erário"
+                    ],
+                    [
+                      "Atos de pessoal",
+                      "aprecia, para registro, a legalidade das **admissões** (exceto cargo em comissão) e das aposentadorias, reformas e pensões (III)"
+                    ],
+                    [
+                      "Ilegalidade em **ato**",
+                      "assina prazo para corrigir (IX); se não atendido, **o próprio TCU susta** a execução e comunica à Câmara e ao Senado (X)"
+                    ],
+                    [
+                      "Ilegalidade em **contrato**",
+                      "a sustação é do **Congresso Nacional** (§ 1º); se em **noventa dias** nada for feito, o Tribunal decide (§ 2º)"
+                    ],
+                    [
+                      "Débito ou multa",
+                      "a decisão tem eficácia de **título executivo** (§ 3º)"
+                    ]
+                  ]
+                },
+                "mnemo": "Presidente: o TCU **aprecia** e o Congresso julga. Gestores: o TCU **julga**. Ato: o TCU susta. Contrato: o Congresso susta.",
+                "atencao": "O controle externo é **do Congresso**; o TCU o **auxilia**, mas não é subordinado a ele nem integra o Poder Judiciário."
+              },
+              {
+                "t": "O TCU por dentro e os demais tribunais de contas (arts. 72, 73 e 75)",
+                "tabela": {
+                  "cab": [
+                    "Ponto",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "Composição",
+                      "**nove Ministros**; sede no Distrito Federal e jurisdição em todo o território nacional"
+                    ],
+                    [
+                      "Requisitos",
+                      "mais de **35 e menos de 70 anos**; idoneidade moral e reputação ilibada; notórios conhecimentos; mais de **dez anos** de atividade que os exija"
+                    ],
+                    [
+                      "Escolha",
+                      "**um terço** pelo Presidente da República, com aprovação do Senado, sendo dois alternadamente entre auditores e membros do Ministério Público junto ao Tribunal; **dois terços** pelo Congresso"
+                    ],
+                    [
+                      "Garantias",
+                      "as mesmas dos Ministros do **STJ**"
+                    ],
+                    [
+                      "Estados e DF",
+                      "as normas da seção aplicam-se, no que couber; os tribunais estaduais têm **sete Conselheiros** (art. 75)"
+                    ]
+                  ]
+                },
+                "depois": "No art. 72, a comissão mista de orçamento, diante de indícios de despesa não autorizada, pede esclarecimentos em **cinco dias**; se não bastarem, pede ao TCU pronunciamento conclusivo em **trinta dias**."
+              },
+              {
+                "t": "Sistema de controle interno (art. 74)",
+                "texto": "Os Poderes Legislativo, Executivo e Judiciário mantêm, **de forma integrada**, sistema de controle interno com quatro finalidades.",
+                "lista": [
+                  "avaliar o cumprimento das **metas do plano plurianual** e a execução dos programas e dos orçamentos",
+                  "comprovar a **legalidade** e avaliar os resultados da gestão quanto à **eficácia e eficiência**",
+                  "controlar as **operações de crédito, avais e garantias**",
+                  "**apoiar o controle externo**"
+                ],
+                "atencao": "O responsável pelo controle interno que souber de irregularidade e **não der ciência ao TCU** responde **solidariamente** (§ 1º). E **qualquer cidadão, partido político, associação ou sindicato** pode denunciar irregularidades ao TCU (§ 2º).",
+                "depois": "No Decreto 9.203/2017, os controles internos são **proporcionais aos riscos** (art. 17), e a **auditoria interna** avalia sua eficácia com independência (art. 18)."
+              },
+              {
+                "t": "Accountability: vertical × horizontal × societal",
+                "texto": "**Accountability** reúne dois deveres do agente público: **informar e justificar** o que fez e **responder** por isso, com possibilidade de sanção. A classificação mais cobrada vem de Guillermo O'Donnell.",
+                "tabela": {
+                  "cab": [
+                    "Tipo",
+                    "Quem cobra",
+                    "Como"
+                  ],
+                  "linhas": [
+                    [
+                      "**Vertical**",
+                      "os cidadãos, de fora do Estado",
+                      "eleições, reivindicações sociais e cobertura da imprensa"
+                    ],
+                    [
+                      "**Horizontal**",
+                      "**órgãos do próprio Estado** com poder legal para fiscalizar e punir outros",
+                      "TCU, Ministério Público, Judiciário, CGU; freios e contrapesos"
+                    ],
+                    [
+                      "**Societal**",
+                      "associações, movimentos e mídia, fora do calendário eleitoral",
+                      "denúncia e exposição pública, que acionam os órgãos de controle"
+                    ]
+                  ]
+                },
+                "atencao": "O TCU é controle **externo** e accountability **horizontal** ao mesmo tempo: é Estado fiscalizando Estado. Não troque horizontal por interno."
+              },
+              {
+                "t": "Responsabilização e prestação de contas no Decreto 9.203/2017",
+                "texto": "**Prestação de contas e responsabilidade** é um dos seis princípios da governança pública (art. 3º, V). O **controle** é um dos três mecanismos de governança, ao lado da liderança e da estratégia (art. 5º).",
+                "lista": [
+                  "controles internos que privilegiem a **prevenção antes de processos sancionadores** (art. 4º, VI)",
+                  "definição formal de **funções, competências e responsabilidades** (art. 4º, X)",
+                  "**programa de integridade** para prevenir, detectar, punir e remediar fraudes e corrupção (art. 19)"
+                ],
+                "depois": "Os quatro eixos do programa: apoio da **alta administração**; **unidade responsável**; **gestão dos riscos** de integridade; **monitoramento contínuo**."
+              }
+            ]
+          },
+          "chave": [
+            "Controle externo: Congresso Nacional, com auxílio do TCU; controle interno: sistema de cada Poder, mantido de forma integrada.",
+            "TCU aprecia as contas do Presidente (parecer prévio em 60 dias) e julga as dos administradores.",
+            "Ato ilegal: o TCU susta; contrato: o Congresso susta, e o TCU decide se nada for feito em 90 dias.",
+            "Accountability vertical: eleitor e sociedade; horizontal: órgãos do Estado; societal: sociedade organizada e mídia."
+          ],
+          "armadilhas": [
+            "A banca diz que o TCU julga as contas do Presidente da República; o certo é que ele as aprecia mediante parecer prévio, e o Congresso julga.",
+            "A banca diz que o controle externo é exercido pelo TCU; o certo é pelo Congresso Nacional, com o auxílio do TCU.",
+            "A banca diz que o TCU susta diretamente o contrato ilegal; o certo é que a sustação é do Congresso, e o Tribunal só decide após noventa dias sem providências.",
+            "A banca chama o controle do TCU de accountability vertical; o certo é horizontal, e vertical é a cobrança feita pelos cidadãos."
+          ]
+        }
+      ]
+    },
+    {
       "id": "constitucional",
       "nome": "Direito constitucional do zero",
       "resumo": "Da ideia de Constituição ao controle de constitucionalidade, na ordem em que a matéria faz sentido para quem começa.",
