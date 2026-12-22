@@ -69,8 +69,8 @@ ref: inmpcgu1 16
 trecho: Os gestores são os responsáveis pela avaliação dos riscos no âmbito das unidades, processos e atividades que lhes são afetos
 armadilha: sujeito
 dif: 2
-enunciado: Na IN Conjunta MP/CGU 1/2016, a avaliação dos riscos, que considera sua condição de inerentes e residuais, cabe à alta administração no âmbito de cada unidade, processo e atividade, ao passo que os gestores respondem por avaliar os riscos da organização e por desenvolver a visão consolidada deles.
-comentario: Errado. Os papéis estão invertidos: os gestores avaliam os riscos das unidades, processos e atividades que lhes são afetos, e a alta administração avalia os riscos no âmbito da organização, com visão consolidada (art. 16, parágrafo único). A avaliação quanto à condição inerente e residual está no inciso IV do mesmo artigo.
+enunciado: Na IN Conjunta MP/CGU 1/2016, os riscos são avaliados quanto à sua condição de inerentes e residuais, e a tarefa é repartida: aos gestores cabe avaliá-los nas unidades, nos processos e nas atividades sob sua responsabilidade; à unidade de auditoria interna, avaliá-los no âmbito da organização, com o desenvolvimento da visão consolidada dos riscos.
+comentario: Errado. A parte dos gestores está correta: eles avaliam os riscos das unidades, processos e atividades que lhes são afetos. Quem avalia os riscos no âmbito da organização e desenvolve a visão consolidada é a alta administração (art. 16, parágrafo único), e não a auditoria interna, que avalia a eficácia do gerenciamento de riscos sem assumir a tarefa da gestão. A avaliação quanto à condição inerente e residual está no inciso IV do mesmo artigo.
 
 === gra-08
 gab: C
@@ -94,10 +94,10 @@ comentario: Certo. 15 × 0,2 = 3. O risco inerente não desaparece com o control
 gab: E
 tema: gr-niveis
 ref: doutrina Risco inerente e risco residual: reavaliação depois de falha de controle (ABNT NBR ISO 31000:2018; IN Conjunta MP/CGU 1/2016)
-armadilha: causalidade
+armadilha: caso
 dif: 3
-enunciado: Situação hipotética: a auditoria interna de uma fundação pública concluiu que os controles de acesso ao sistema de folha de pagamento não funcionam como descritos. O gestor do risco de fraude na folha sustentou que o registro de riscos não precisava ser alterado. Assertiva: o gestor tem razão, pois a constatação da auditoria recai sobre os controles e, por isso, não repercute nos níveis de risco registrados.
-comentario: Errado. A falha dos controles não altera o risco inerente, mas altera o residual, que é estimado com base na eficácia real das ações gerenciais. Cabe ao gestor do risco reavaliá-lo e verificar se ele continua em nível adequado, como exige o dever de monitorar o risco ao longo do tempo (IN Conjunta MP/CGU 1/2016, art. 20, § 2º, II).
+enunciado: Situação hipotética: a auditoria interna de uma fundação pública concluiu que os controles de acesso ao sistema de folha de pagamento não funcionam como descritos. O gestor do risco de fraude na folha sustentou que o registro de riscos não precisava ser alterado. Assertiva: o gestor tem razão, pois a constatação da auditoria não modifica o nível inerente nem o residual do risco, que refletem a probabilidade e o impacto do evento, devendo a ineficácia dos controles constar apenas do plano de ação da auditoria.
+comentario: Errado. O nível inerente de fato não muda, porque é apurado sem considerar as ações gerenciais. O residual, porém, é estimado com base no efeito real dos controles: constatado que eles não funcionam, a estimativa anterior deixa de valer. Cabe ao gestor reavaliar o risco e verificar se ele continua em nível adequado, como exige o dever de monitorá-lo ao longo do tempo (IN Conjunta MP/CGU 1/2016, art. 20, § 2º, II).
 
 === gra-11
 gab: C
@@ -113,19 +113,19 @@ comentario: Certo. Sem ação gerencial que reduza probabilidade ou impacto, o r
 gab: E
 tema: gr-niveis
 ref: doutrina Risco inerente e risco residual: dependência em relação aos controles (COSO ERM; ABNT NBR ISO 31000:2018)
-armadilha: comparacao
-dif: 2
-enunciado: A comparação entre os níveis inerente e residual de um mesmo risco, avaliados na forma da IN Conjunta MP/CGU 1/2016, permite identificar os controles de que a organização mais depende: quanto maior a distância entre os dois níveis, menor é a dependência em relação aos controles que atuam sobre aquele risco.
-comentario: Errado. A relação é a inversa: distância grande entre inerente e residual significa que o nível aceitável só se sustenta graças aos controles. São esses os controles-chave, cujo funcionamento pede monitoramento mais atento, porque sua falha devolve a organização ao nível inerente.
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: no registro de riscos de uma autarquia, avaliado na forma da IN Conjunta MP/CGU 1/2016, o risco A tem nível inerente 20 e residual 6, e o risco B, inerente 8 e residual 6; o limite de exposição para ambos é 10. Ao planejar os testes de controles, a equipe observou que os dois riscos têm o mesmo nível residual. Assertiva: como o nível que se confronta com o limite de exposição é o residual, e ele é igual nos dois riscos, a autarquia depende na mesma medida dos controles que atuam sobre A e sobre B.
+comentario: Errado. A premissa é verdadeira: é o residual que se confronta com o limite. A conclusão, não: a dependência em relação aos controles mede-se pela distância entre o nível inerente e o residual. Se os controles falharem, o risco A volta a 20, acima do limite de 10, enquanto o risco B volta a 8 e continua dentro dele. Os controles de A são os controles-chave, cujo funcionamento pede monitoramento mais atento.
 
 === gra-13
 gab: E
 tema: gr-niveis
 ref: doutrina Riscos individuais e risco agregado: visão de portfólio (COSO ERM, 2017)
-armadilha: caso
+armadilha: causalidade
 dif: 3
-enunciado: Situação hipotética: cada uma das seis superintendências de uma agência reguladora mantém seus riscos dentro dos limites de alçada que lhe foram fixados. Com base nisso, o comitê de governança registrou em ata que a exposição da agência em seu conjunto está dentro do apetite a risco institucional. Assertiva: a conclusão do comitê é tecnicamente correta, pois o respeito aos limites de cada unidade assegura que a exposição conjunta não ultrapasse o apetite da organização.
-comentario: Errado. Riscos que, isoladamente, cabem nos limites de cada unidade podem, combinados, superar o apetite da organização, sobretudo quando se concentram no mesmo evento ou se reforçam mutuamente. Por isso o COSO ERM pede a visão de portfólio, e a IN Conjunta MP/CGU 1/2016 atribui à alta administração a visão consolidada dos riscos.
+enunciado: Situação hipotética: cada uma das seis superintendências de uma agência reguladora mantém seus riscos dentro dos limites de alçada que lhe foram fixados. Com base nisso, o comitê de governança registrou em ata que a exposição da agência em seu conjunto está dentro do apetite a risco institucional. Assertiva: a conclusão do comitê só deixaria de valer se os riscos das superintendências fossem independentes entre si, pois riscos que decorrem de uma mesma causa tendem a compensar-se quando agregados.
+comentario: Errado. A relação é a inversa. Riscos independentes tendem a diluir-se no conjunto; os que decorrem da mesma causa ou se reforçam mutuamente materializam-se juntos e podem levar a exposição agregada acima do apetite, ainda que cada unidade respeite o seu limite. Por isso o COSO ERM pede a visão de portfólio, e a IN Conjunta MP/CGU 1/2016 atribui à alta administração a visão consolidada dos riscos.
 
 === gra-14
 gab: C
@@ -205,20 +205,20 @@ comentario: Certo. O art. 12 da LGPD exclui o dado anonimizado do conceito de da
 gab: E
 tema: gr-niveis
 ref: doutrina Riscos individuais, coletivos e sistêmicos: classificação
-armadilha: comparacao
-dif: 2
-enunciado: Classifica-se como sistêmico o risco que atinge um grupo de pessoas ligadas por característica comum, como os usuários idosos de um aplicativo bancário, e como coletivo o risco que compromete o funcionamento de toda uma infraestrutura, alcançando inclusive pessoas e organizações sem relação com o evento inicial.
-comentario: Errado. As definições estão trocadas. Coletivo é o risco que recai sobre um grupo ou categoria de pessoas com característica comum; sistêmico é o que se propaga pelas interconexões e compromete o funcionamento do conjunto, alcançando quem não tinha relação com o evento inicial.
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: a falha na atualização de um componente de autenticação usado por centenas de órgãos e empresas tornou indisponíveis, em cadeia, serviços digitais de organizações que não mantinham relação entre si nem conheciam o fornecedor do componente. Assertiva: o evento é manifestação de risco coletivo, e não de risco sistêmico, porque as organizações atingidas não estavam ligadas umas às outras por relação direta.
+comentario: Errado. O risco sistêmico não exige relação direta entre os atingidos: basta a dependência comum de um mesmo ponto, por onde a falha se propaga e compromete o funcionamento do conjunto, alcançando quem não tinha ligação com o evento inicial. Risco coletivo é o que recai sobre grupo ou categoria de pessoas com característica comum, como os usuários idosos de um serviço.
 
 === gra-23
 gab: E
 tema: gr-niveis
 ref: lgpd 48
 trecho: poderá, caso necessário para a salvaguarda dos direitos dos titulares, determinar ao controlador a adoção de providências
-armadilha: absoluto
-dif: 2
-enunciado: Na disciplina dos incidentes de segurança, a LGPD combina respostas ao risco individual e ao risco coletivo: o controlador comunica o fato ao titular, que pode então proteger-se, e a autoridade nacional, verificada a gravidade do incidente, deve determinar, em todos os casos comunicados, a ampla divulgação do fato em meios de comunicação.
-comentario: Errado. A autoridade nacional verifica a gravidade do incidente e poderá, caso necessário para a salvaguarda dos direitos dos titulares, determinar providências como a ampla divulgação do fato (art. 48, § 2º, I). É faculdade condicionada à necessidade, e não consequência automática de toda comunicação.
+armadilha: fecho
+dif: 3
+enunciado: Na disciplina dos incidentes de segurança, a LGPD combina respostas ao risco individual e ao risco coletivo: o controlador comunica o fato ao titular, que pode então proteger-se, e a autoridade nacional, verificada a gravidade do incidente, pode determinar ao controlador a ampla divulgação do fato em meios de comunicação, providência que a lei condiciona à comprovação de dano efetivo aos titulares.
+comentario: Errado. A autoridade nacional verifica a gravidade do incidente e poderá, caso necessário para a salvaguarda dos direitos dos titulares, determinar providências como a ampla divulgação do fato (art. 48, § 2º, I). A condição é a necessidade para a salvaguarda dos direitos, e não a prova de dano consumado: o próprio dever de comunicar nasce do incidente que possa acarretar risco ou dano relevante (caput).
 
 === gra-24
 gab: C
@@ -293,10 +293,10 @@ comentario: Certo. O art. 35 do regulamento europeu impõe a avaliação antes d
 gab: E
 tema: gr-direitos
 ref: doutrina Riscos aos direitos e liberdades fundamentais: probabilidade e gravidade (LGPD, art. 50, § 1º; ABNT NBR ISO 31000:2018)
-armadilha: conceito
-dif: 2
-enunciado: Situação hipotética: ao elaborar relatório de impacto à proteção de dados pessoais sobre base pseudonimizada de prontuários, a equipe concluiu que a reidentificação de pacientes é evento raro, mas que, se ocorrer, exporá diagnósticos de modo irreversível. Assertiva: na avaliação do risco, a irreversibilidade da exposição é fator que eleva a probabilidade, ao passo que a raridade do evento reduz a gravidade do dano aos titulares.
-comentario: Errado. As dimensões estão trocadas. A raridade do evento diz respeito à probabilidade; a irreversibilidade da exposição, à gravidade do dano. Um evento raro pode ser muito grave, e o nível do risco resulta da combinação das duas dimensões, que a LGPD manda considerar ao tratar da probabilidade e da gravidade dos riscos.
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: ao elaborar relatório de impacto à proteção de dados pessoais sobre base pseudonimizada de prontuários, a equipe concluiu que a reidentificação de pacientes é evento raro, mas que, se ocorrer, exporá diagnósticos de modo irreversível. Assertiva: a pseudonimização deve ser registrada como medida que atua sobre as duas dimensões do risco, pois reduz a probabilidade de reidentificação e, caso esta ocorra, atenua a gravidade do dano aos titulares.
+comentario: Errado. A pseudonimização dificulta a associação dos dados ao titular: atua sobre a probabilidade, e por isso a reidentificação é rara. Consumada a reidentificação, o dano é o mesmo, a exposição irreversível de diagnósticos; a medida não alterou a gravidade. Probabilidade e gravidade são dimensões distintas, que a LGPD manda considerar na avaliação dos riscos, e um evento raro pode ser muito grave.
 
 === gra-32
 gab: E
@@ -396,14 +396,14 @@ enunciado: O princípio da não discriminação da LGPD refere-se ao tratamento 
 comentario: Certo. O art. 6º, IX, da LGPD fala em fins discriminatórios ilícitos ou abusivos. Na Resolução CD/ANPD 4/2023, a infração é grave quando se verifica a hipótese do § 2º do art. 8º (possibilidade de afetar significativamente interesses e direitos fundamentais) e, cumulativamente, uma das situações do § 3º, I, entre elas o tratamento com efeitos discriminatórios ilícitos ou abusivos (alínea f).
 
 === gra-42
-gab: E
+gab: C
 tema: gr-direitos
 ref: lgpd 11
-trecho: assim como na contratação e exclusão de beneficiários
-armadilha: excecao
-dif: 2
-enunciado: Para evitar a discriminação de pessoas em razão de seu estado de saúde, a LGPD veda às operadoras de planos privados de assistência à saúde o tratamento de dados de saúde para a prática de seleção de riscos na contratação de qualquer modalidade, mas admite esse tratamento para a exclusão de beneficiários, quando o contrato a previr.
-comentario: Errado. A vedação alcança a seleção de riscos na contratação de qualquer modalidade e também na contratação e exclusão de beneficiários (art. 11, § 5º). A lei não abre exceção para a exclusão prevista em contrato.
+trecho: desde que observado o § 5º deste artigo
+armadilha: interpretacao
+dif: 3
+enunciado: Na LGPD, a exceção que admite o uso compartilhado de dados de saúde entre controladores com objetivo de vantagem econômica, nas hipóteses de prestação de serviços de saúde, de assistência farmacêutica e de assistência à saúde, não serve de fundamento à seleção de riscos por operadora de plano privado: a própria exceção só opera se respeitada a vedação de tratar dados de saúde para selecionar riscos na contratação de qualquer modalidade e na contratação e exclusão de beneficiários.
+comentario: Certo. O § 4º do art. 11 veda a comunicação e o uso compartilhado de dados de saúde com objetivo de vantagem econômica e abre exceção para a prestação de serviços de saúde, de assistência farmacêutica e de assistência à saúde, desde que observado o § 5º. Este proíbe às operadoras de planos privados a seleção de riscos na contratação de qualquer modalidade e na contratação e exclusão de beneficiários. A discriminação pelo estado de saúde fica fora do alcance da exceção.
 
 === gra-43
 gab: C
@@ -418,10 +418,10 @@ comentario: Certo. Regra igual para todos pode produzir desvantagem particular p
 gab: E
 tema: gr-direitos
 ref: doutrina Não discriminação em decisões automatizadas: eficácia do controle de revisão humana
-armadilha: caso
+armadilha: conceito
 dif: 3
-enunciado: Situação hipotética: para mitigar o risco de discriminação em sistema que sugere o indeferimento de benefícios, uma autarquia instituiu revisão humana das sugestões. Auditoria constatou que os revisores confirmam quase todas as sugestões em poucos segundos, sem consultar o processo. Assertiva: como o controle está formalmente instituído e é executado em todos os casos, o risco residual de discriminação pode ser considerado reduzido ao nível previsto no plano de tratamento.
-comentario: Errado. O risco residual depende do controle como ele opera, e não de sua previsão formal. Revisão que apenas confirma a sugestão da máquina não modifica o risco: o nível residual permanece próximo do inerente, e o plano de tratamento precisa ser revisto.
+enunciado: Situação hipotética: para mitigar o risco de discriminação em sistema que sugere o indeferimento de benefícios, uma autarquia instituiu revisão humana das sugestões. Auditoria constatou que os revisores confirmam quase todas as sugestões em poucos segundos, sem consultar o processo. Assertiva: a constatação repercute sobre o risco inerente de discriminação do sistema, que deve ser recalculado para cima, pois a ineficácia da revisão humana aumenta a exposição apurada antes dos controles.
+comentario: Errado. O risco inerente é apurado sem considerar os controles e, por isso, não muda com a falha deles. O que a constatação atinge é o risco residual: revisão que apenas confirma a sugestão da máquina não modifica o risco, de modo que o nível residual se aproxima do inerente e o plano de tratamento precisa ser revisto.
 
 === gra-45
 gab: C
@@ -437,29 +437,29 @@ comentario: Certo. Na Resolução CD/ANPD 2/2022, esses dados são critério esp
 gab: E
 tema: gr-direitos
 ref: doutrina Igualdade formal e igualdade material: proteção de grupos vulneráveis
-armadilha: conceito
-dif: 2
-enunciado: A exigência de salvaguardas reforçadas no tratamento de dados de crianças, adolescentes e idosos concretiza a igualdade formal, que manda tratar desigualmente os desiguais na medida de sua desigualdade, ao passo que a igualdade material se satisfaz com a aplicação da mesma regra a todos os titulares.
-comentario: Errado. Os conceitos estão trocados. A igualdade formal é a igualdade perante a lei, com a mesma regra para todos; a igualdade material admite e pede tratamento diferenciado para compensar desigualdades de fato. A proteção reforçada de grupos vulneráveis concretiza a igualdade material.
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: sob a justificativa de proteger clientes idosos contra o superendividamento, um banco digital passou a indeferir automaticamente os pedidos de crédito de pessoas com mais de 70 anos, sem examinar a situação de cada uma. Assertiva: a medida concretiza a igualdade material, pois confere tratamento diferenciado a grupo vulnerável em razão de sua vulnerabilidade.
+comentario: Errado. A igualdade material admite tratamento diferenciado para compensar desigualdades de fato, e não para retirar do grupo o acesso a um bem. A recusa automática de quem tem mais de 70 anos, sem exame individual, usa a idade como critério de exclusão: em vez de proteger, cria desvantagem para os idosos e configura discriminação, e não proteção reforçada.
 
 === gra-47
-gab: E
+gab: C
 tema: gr-direitos
 ref: doutrina Não discriminação e viés: métricas agregadas e desempenho por grupo
-armadilha: causalidade
+armadilha: caso
 dif: 3
-enunciado: Situação hipotética: um modelo de triagem de denúncias apresentou acurácia global de 95% nos testes, e a equipe de riscos de uma agência concluiu, só com esse dado, que não havia risco de viés discriminatório a registrar. Assertiva: a conclusão é adequada, porque a acurácia global elevada demonstra que os erros do modelo se distribuem de modo equivalente entre os grupos de pessoas avaliadas.
-comentario: Errado. A acurácia global é média: um modelo pode acertar muito no conjunto e errar bem mais para um grupo minoritário, cujos casos pesam pouco na média. Para avaliar o risco de viés, é preciso medir o desempenho por grupo, comparando, por exemplo, as taxas de erro de cada um.
+enunciado: Situação hipotética: um modelo de triagem de denúncias apresentou acurácia global de 95% nos testes, e a equipe de riscos de uma agência registrou, só com esse dado, que não havia risco de viés discriminatório. Exame posterior mostrou que as denúncias de moradores de comunidades rurais, 4% do total, haviam sido, em sua grande maioria, classificadas de modo errado. Assertiva: os dois resultados são compatíveis entre si, e o registro da equipe era indevido, porque a acurácia global, média ponderada pelo tamanho dos grupos, não revela como os erros se distribuem entre eles.
+comentario: Certo. Um grupo que responde por 4% dos casos pesa pouco na média: mesmo que a grande maioria de seus casos seja classificada de modo errado, a acurácia global pode chegar a 95%. Por isso a métrica agregada não afasta o risco de viés; é preciso medir o desempenho por grupo, comparando, por exemplo, as taxas de erro de cada um.
 
 === gra-48
-gab: C
+gab: E
 tema: gr-direitos
 ref: lgpd 55-J
 trecho: garantir que o tratamento de dados de idosos seja efetuado de maneira simples, clara, acessível e adequada ao seu entendimento
-armadilha: interpretacao
-dif: 2
-enunciado: A proteção reforçada de grupos vulneráveis é compatível com a igualdade, pois a diferenciação se apoia na vulnerabilidade e busca a igualdade material; é o que faz a LGPD ao incumbir a autoridade nacional de garantir que o tratamento de dados de idosos ocorra de modo simples, claro, acessível e adequado ao entendimento deles.
-comentario: Certo. Tratar de modo diferente quem está em situação de vulnerabilidade é exigência da igualdade material, e não violação da igualdade. O art. 55-J, XIX, da LGPD dá à autoridade nacional essa competência quanto aos idosos, nos termos da própria lei e do Estatuto do Idoso.
+armadilha: comparacao
+dif: 3
+enunciado: A proteção reforçada de grupos vulneráveis é compatível com a igualdade, pois a diferenciação se apoia na vulnerabilidade e busca a igualdade material; a LGPD emprega a mesma técnica para crianças e para idosos, ao incluir entre as competências da autoridade nacional a de garantir que o tratamento de dados de uns e de outros ocorra de modo simples, claro, acessível e adequado ao entendimento deles.
+comentario: Errado. A primeira parte está correta: a proteção reforçada realiza a igualdade material. A competência do art. 55-J, XIX, porém, refere-se ao tratamento de dados de idosos, nos termos da própria lei e do Estatuto do Idoso. Para crianças, a técnica é outra: o art. 14, § 6º, impõe a quem trata os dados o dever de fornecer as informações de maneira simples, clara e acessível, adequada ao entendimento da criança.
 
 === gra-49
 gab: C
@@ -476,8 +476,8 @@ tema: gr-direitos
 ref: doutrina Apetite a risco e tolerância a risco (COSO ERM; Referencial básico de gestão de riscos do TCU)
 armadilha: conceito
 dif: 3
-enunciado: Situação hipotética: a política de uma agência declara baixa disposição a assumir riscos que comprometam a continuidade de seus serviços digitais; para o objetivo de manter o portal disponível, o plano admite que a disponibilidade mensal fique até meio ponto percentual abaixo da meta. Assertiva: a declaração geral de baixa disposição corresponde à tolerância a risco, e o intervalo de variação admitido em torno da meta corresponde ao apetite a risco.
-comentario: Errado. Os conceitos estão trocados. A declaração ampla de quanto risco a organização se dispõe a aceitar é o apetite a risco. A variação aceitável no desempenho de um objetivo específico, como o intervalo em torno da meta de disponibilidade, é a tolerância a risco.
+enunciado: Situação hipotética: a política de uma agência declara baixa disposição a assumir riscos que comprometam a continuidade de seus serviços digitais; para o objetivo de manter o portal disponível, o plano admite que a disponibilidade mensal fique até meio ponto percentual abaixo da meta. Assertiva: a declaração geral de baixa disposição corresponde ao apetite a risco, e o intervalo de variação admitido em torno da meta de disponibilidade corresponde à capacidade de risco da agência.
+comentario: Errado. A primeira parte está correta: a declaração ampla de quanto risco a organização se dispõe a aceitar é o apetite a risco. A variação aceitável no desempenho de um objetivo específico, como o intervalo em torno da meta de disponibilidade, é a tolerância a risco. Capacidade de risco é outra coisa: o máximo de risco que a organização consegue absorver na busca de seus objetivos.
 
 === gra-51
 gab: E
