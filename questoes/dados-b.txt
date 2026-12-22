@@ -7,6 +7,7 @@ bloco: dados-bi
 
 === dd-01
 gab: C
+tema: gp-dados
 ref: doutrina
 armadilha: conceito
 dif: 2
@@ -15,6 +16,7 @@ comentario: Certo. As áreas em volta incluem arquitetura, modelagem, armazename
 
 === dd-02
 gab: C
+tema: gp-dados
 ref: doutrina
 armadilha: comparacao
 dif: 3
@@ -23,6 +25,7 @@ comentario: Certo. Para o DMBOK, governança é o exercício de autoridade, cont
 
 === dd-03
 gab: C
+tema: gp-dados
 ref: doutrina
 armadilha: sujeito
 dif: 2
@@ -31,6 +34,7 @@ comentario: Certo. O proprietário (data owner) responde pelo domínio e decide 
 
 === dd-04
 gab: C
+tema: gp-dados
 ref: doutrina
 armadilha: conceito
 dif: 2
@@ -39,6 +43,7 @@ comentario: Certo. Metadados são dados sobre os dados: dizem o que significam, 
 
 === dd-05
 gab: E
+tema: gp-dados
 ref: doutrina
 armadilha: conceito
 dif: 3
@@ -47,6 +52,7 @@ comentario: Errado. O item inverte as duas tabelas. Dados mestres descrevem as e
 
 === dd-06
 gab: C
+tema: gp-dados
 ref: doutrina
 armadilha: conceito
 dif: 2
@@ -55,6 +61,7 @@ comentario: Certo. Mudam pouco e, quando padronizados, permitem integrar e compa
 
 === dd-07
 gab: C
+tema: gp-dados
 ref: doutrina
 armadilha: caso
 dif: 2
@@ -63,6 +70,7 @@ comentario: Certo. Duplicidade fere a unicidade; o mesmo atributo registrado de 
 
 === dd-08
 gab: E
+tema: gp-dados
 ref: doutrina
 armadilha: conceito
 dif: 3
@@ -71,6 +79,7 @@ comentario: Errado. A data obedece ao formato e é uma data possível: o dado é
 
 === dd-10
 gab: C
+tema: gp-dados
 ref: doutrina
 armadilha: conceito
 dif: 3
@@ -111,6 +120,7 @@ comentario: Errado. As definições estão trocadas. O slice fixa um valor de um
 
 === dd-15
 gab: C
+tema: ge-desempenho
 ref: doutrina
 armadilha: conceito
 dif: 2
@@ -127,6 +137,7 @@ comentario: Certo. A ideia é evitar manter duas cópias dos dados, uma bruta e 
 
 === dd-17
 gab: E
+tema: gp-dados
 ref: doutrina
 armadilha: conceito
 dif: 2
@@ -135,6 +146,7 @@ comentario: Errado. Dados abertos são dados públicos disponibilizados para liv
 
 === dd-18
 gab: C
+tema: gp-dados
 ref: doutrina
 armadilha: conceito
 dif: 3
@@ -143,6 +155,7 @@ comentario: Certo. É o conceito do Decreto 8.777/2016 (Política de Dados Abert
 
 === dd-19
 gab: C
+tema: gp-dados
 ref: dec10046 4
 trecho: A categorização do nível de compartilhamento será feita pelo gestor de dados, com base na legislação
 armadilha: sujeito
@@ -152,6 +165,7 @@ comentario: Certo. Art. 4º, § 1º (categorização pelo gestor de dados), § 5
 
 === dd-20
 gab: E
+tema: gp-dados
 ref: dec10046 4, II
 trecho: cujo mecanismo de compartilhamento e regras sejam simplificados e estabelecidos pelo Comitê Central de Governança de Dados
 armadilha: sujeito
@@ -172,6 +186,7 @@ comentario: Certo. A decisão de 2022 exigiu, entre outros pontos, transparênci
 
 === dd-22
 gab: E
+tema: gp-dados
 ref: doutrina
 armadilha: comparacao
 dif: 3
@@ -188,6 +203,7 @@ comentario: Errado. Correlação não implica causalidade: pode haver terceira v
 
 === dd-24
 gab: C
+tema: gp-dados
 ref: doutrina
 armadilha: conceito
 dif: 2
@@ -196,6 +212,7 @@ comentario: Certo. Num painel de fiscalização, a linhagem permite saber de que
 
 === dd-25
 gab: C
+tema: gp-dados
 ref: doutrina
 armadilha: conceito
 dif: 3
@@ -204,6 +221,7 @@ comentario: Certo. É resposta aos gargalos de equipes centrais de dados; exige 
 
 === dd-26
 gab: C
+tema: gp-dados
 ref: lgpd 12
 trecho: Os dados anonimizados não serão considerados dados pessoais para os fins desta Lei
 armadilha: excecao
@@ -213,6 +231,7 @@ comentario: Certo: art. 12. Se a reidentificação for possível com meios próp
 
 === dd-27
 gab: E
+tema: gp-dados
 ref: doutrina
 armadilha: comparacao
 dif: 3
@@ -237,6 +256,7 @@ comentario: Errado. Declarar o grão é passo central, anterior à escolha de di
 
 === dd-30
 gab: E
+tema: gp-dados
 ref: doutrina Dados não estruturados
 armadilha: absoluto
 dif: 2
@@ -245,6 +265,7 @@ comentario: Errado. Há técnicas próprias para analisá-los diretamente, como 
 
 === dd-31
 gab: E
+tema: gp-dados
 ref: doutrina Qualidade de dados
 armadilha: conceito
 dif: 2
@@ -261,6 +282,7 @@ comentario: Errado. No tipo 1, o valor antigo é sobrescrito e o histórico se p
 
 === dd-33
 gab: E
+tema: gp-dados
 ref: doutrina Metadados
 armadilha: conceito
 dif: 2
@@ -269,6 +291,7 @@ comentario: Errado. Está invertido: nome, remuneração e endereço são os dad
 
 === dd-34
 gab: E
+tema: gp-dados
 ref: doutrina Aprendizado de máquina
 armadilha: comparacao
 dif: 2
@@ -277,6 +300,7 @@ comentario: Errado. Isso é o subajuste (underfitting). No sobreajuste, o modelo
 
 === dd-35
 gab: E
+tema: gp-dados
 ref: doutrina Aprendizado de máquina
 armadilha: comparacao
 dif: 2
