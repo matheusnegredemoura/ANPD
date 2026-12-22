@@ -18,7 +18,10 @@ function blocoForaDoFoco(b) { return blocoDominado(b) || foraDoEdital(b); }
 // passou por ela; a régua continua aqui para o build completo de conferência (PAINEL_TUDO=1).
 function CRIT() { return CRIT.c || (CRIT.c = criterioEdital(D.fora)); }
 function metodologiaEco(q) { return CRIT().metodologiaEco(q); }
-function itemNoEdital(q) { return CRIT().item(q); }
+// Antes de os textos longos chegarem (abertura rápida, 01-dados.js), o enunciado não pode ser lido: a régua recebe o
+// item sem ele e não aplica os termos. No painel gerado dá no mesmo, porque todo item embutido já passou pela régua
+// com o enunciado, no build
+function itemNoEdital(q) { return CRIT().item(TEXTOS_OK ? q : { id: q.id, b: q.b, l: q.l, art: q.art, r: q.r, tm: q.tm }); }
 // No simulado, o bloco economia preenche a cota da Metodologia (P2): as falhas de mercado, que são da P1, ficam de fora
 function itemNoSimulado(q) { return itemNoEdital(q) && (q.b !== 'economia' || metodologiaEco(q)); }
 

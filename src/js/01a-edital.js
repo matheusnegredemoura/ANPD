@@ -24,18 +24,19 @@ function criterioEdital(F) {
     return f.manter.some((m) => naFaixa(m.arts, art) && (!m.termos || txt == null || m.termos.test(txt)));
   }
   function metodologiaEco(q) { return temasEco.has(q.tm) || /^mp-/.test(q.tm || '') || metodologia.test(q.r || ''); }
-  // pre: só as regras que não dependem do tema (o build as aplica antes de as trilhas puxarem itens para os subtemas)
+  // pre: só as regras que não dependem do tema (o build as aplica antes de as trilhas puxarem itens para os subtemas).
+  // Item sem enunciado (q.e ausente: o app, antes de os textos longos chegarem) não é julgado pelos termos da faixa nem do tema parcial: fica
   function item(q, pre) {
     if (idsManter.has(q.id)) return true;
     if (idsFora.has(q.id) || blocos.has(q.b) || normas.has(q.l)) return false;
-    const r = q.r || '', txt = r + ' ' + (q.e || '');
+    const r = q.r || '', txt = q.e == null ? null : r + ' ' + q.e;
     if (assuntos.some((x) => x.test(r))) return false;
     const fx = artigo(q.l, q.art, txt), f = faixas.get(q.l);
     if (fx === false && f.estrita) return false;
     if (pre) return true;
     if (q.b === 'economia' && !(metodologiaEco(q) || q.tm === 'rg-por-que' || falhas.test(r))) return false;
     if (temasFora.has(q.tm)) return fx === true;
-    if (temasParciais.has(q.tm)) return fx === true || temasParciais.get(q.tm).test(txt);
+    if (temasParciais.has(q.tm)) return fx === true || txt == null || temasParciais.get(q.tm).test(txt);
     // Tema mantido decide; item sem tema segue a faixa de artigos da norma
     return q.tm ? true : fx !== false;
   }
