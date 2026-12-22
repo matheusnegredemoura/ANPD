@@ -54,7 +54,7 @@ function migrarAnistia() {
 const FILA_DIAS = 3, FILA_FOLGA = 7;
 function aliviarFila() {
   const teto = tetoManutencao(), cabe = teto * FILA_DIAS, hoje = HOJE();
-  const fila = Q.filter((q) => dominadoVencido(q.id));
+  const fila = Q.filter((q) => itemNoEdital(q) && dominadoVencido(q.id));
   if (fila.length <= cabe) return 0;
   fila.sort((a, b) => prioritario(b) - prioritario(a) || rec(b.id)[1] - rec(a.id)[1]);
   const sai = fila.slice(cabe), lim = diaNum(dataProva()) - hoje - 2;
@@ -310,7 +310,8 @@ function pesosDose() {
 }
 function selecionarDose() {
   const usados = new Set(), erros = [], ineditos = [];
-  const linguas = blocoForaDoFoco('ingles') ? textoDaDose('portugues', DOSE_LINGUAS, usados) : textoDaDose('portugues', DOSE_LINGUAS / 2, usados).concat(textoDaDose('ingles', DOSE_LINGUAS / 2, usados));
+  const bsL = ['portugues', 'ingles'].filter((b) => !blocoForaDoFoco(b));
+  const linguas = bsL.flatMap((b) => textoDaDose(b, DOSE_LINGUAS / bsL.length, usados));
   const fila = manutencaoHoje(), nManut = fila.length >= tetoManutencao() ? DOSE_MANUT + 1 : DOSE_MANUT;
   const manut = fila.filter((q) => !usados.has(q.id)).slice(0, nManut);
   manut.forEach((q) => usados.add(q.id));

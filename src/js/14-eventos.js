@@ -363,7 +363,7 @@ async function executar(a, alvo) {
     case 'dia-curto': {
       const ctx = contextoHoje(), bs = blocosDoDia(ctx.tipo === 'dia' ? ctx.dia : null);
       const rev = listaVencida().concat(manutencaoHoje()).slice(0, 10), usados = new Set(rev.map((q) => q.id));
-      const pool = (bs.length ? bs : P1).flatMap((b) => POR_BLOCO.get(b) || []).filter((q) => !usados.has(q.id) && !q.al);
+      const pool = (bs.length ? bs : P1).flatMap((b) => POR_BLOCO.get(b) || []).filter((q) => !usados.has(q.id) && !q.al && itemNoEdital(q));
       const ids = rev.concat(selecionar(pool, 10, 'novas')).map((q) => q.id);
       iniciarSessao({ modo: 'treino', ids, dia: 'curto:' + hojeISO(), titulo: 'Dia curto' });
       break;
@@ -711,7 +711,8 @@ function iniciar(dadosQuentes) {
   if (!VISTAS.includes(UI.vista)) UI.vista = 'hoje';
   // A cópia deste navegador entra antes da primeira tela: nada é desenhado (nem gravado) com o progresso zerado
   if (!Store.localLido) Store.carregarLocal();
-  renderTudo();
+  // Fora da conta, Store.iniciar() termina na mesma tarefa e desenha: o desenho daqui seria feito duas vezes
+  if (window.claude && typeof window.claude.use === 'function') renderTudo();
   if (sessao) abrirSessao();
   Store.iniciar();
 }
@@ -721,4 +722,8 @@ if (hot && typeof hot.snapshot === 'function') {
 }
 if (hot && typeof hot.ready === 'function') hot.ready(iniciar);
 else iniciar(hot && hot.data ? hot.data : {});
-})().catch((e) => console.error('Falha ao abrir o painel', e));
+})().catch((e) => {
+  console.error('Falha ao abrir o painel', e);
+  const v = document.getElementById('vista-hoje');
+  if (v) v.innerHTML = '<div class="abrindo"><b>O painel não abriu.</b><span>Feche e abra de novo. Seu progresso está guardado e não foi alterado.</span></div>';
+});

@@ -1631,3 +1631,7 @@ body,body *{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!import
 .texto-lei .rot-lei{font-weight:700;color:var(--ink)}
 .texto-lei p.inc .rot-lei,.texto-lei p.ali .rot-lei{color:var(--accent)}
 .texto-lei p.par{margin-top:10px}
+
+/* Espera da abertura: a casca não fica vazia enquanto os dados são lidos */
+.abrindo{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:72px 16px;color:var(--ink-2,var(--ink))}
+.abrindo b{font-size:1.05rem;color:var(--ink)}

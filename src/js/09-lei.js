@@ -92,7 +92,8 @@ function textoVigente(a) { return a.texto.split('\n').filter((l) => !linhaRevoga
 // Termos técnicos do artigo (de ofício, ônus da prova, ad referendum…), na ordem em que aparecem, recolhidos a um toque
 function caixaJuridiques(a) {
   const texto = textoVigente(a);
-  const achados = JURIDIQUES.map((g) => ({ g, i: texto.search(g.re) })).filter((x) => x.i >= 0).sort((x, y) => x.i - y.i).slice(0, 8);
+  const textoMin = texto.toLowerCase();
+  const achados = JURIDIQUES.filter((g) => temTermo(g, textoMin)).map((g) => ({ g, i: texto.search(g.re) })).filter((x) => x.i >= 0).sort((x, y) => x.i - y.i).slice(0, 8);
   if (!achados.length) return '';
   return '<details class="juridiques"><summary>Termos técnicos deste artigo (' + achados.length + ')</summary><dl>' +
     achados.map(({ g }) => '<dt>' + esc(g.t) + '</dt><dd>' + esc(g.d) + '</dd>').join('') + '</dl></details>';

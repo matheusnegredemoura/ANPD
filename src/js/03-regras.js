@@ -23,6 +23,8 @@ const RE_FALHAS_MERCADO = /falhas? de (?:mercado|governo)|externalidade|bens? (?
 function metodologiaEco(q) { return q.tm === 'ec-estatistica' || q.tm === 'ec-avaliacao' || /^mp-/.test(q.tm || '') || RE_METODOLOGIA.test(q.r || ''); }
 function itemNoEdital(q) {
   if (foraDoEdital(q.b)) return false;
+  // Decreto nº 10.046/2019: revogado pelo Decreto nº 13.201, de 9/12/2026, antes do edital; os itens ficam só para consulta
+  if (q.l === 'dec10046') return false;
   if (q.b === 'economia') return metodologiaEco(q) || q.tm === 'rg-por-que' || RE_FALHAS_MERCADO.test(q.r || '');
   if (q.b === 'gdpr') return !/^Conven[çc][ãa]o 108/i.test(q.r || '');
   return true;
@@ -143,8 +145,9 @@ function manutencaoHoje() {
 // nova tirou da lista cerca do dobro de itens com o mesmo número de respostas e deixou mais itens lembrados um mês
 // depois; com a fila cabendo na sessão, as duas ordens empatam. Dar nível por intervalo real (sair da lista com um
 // acerto tardio) encurtava mais a fila, mas deixava menos itens lembrados: os três acertos espaçados ficam.
+const DIV_FRESCOR = [1, 2, 4];
 function porFrescor(a, b) {
-  const h = HOJE(), f = (r) => (h - r[4]) / [1, 2, 4][Math.max(0, Math.min(2, r[0]))], x = rec(a.id), y = rec(b.id);
+  const h = HOJE(), f = (r) => (h - r[4]) / DIV_FRESCOR[Math.max(0, Math.min(2, r[0]))], x = rec(a.id), y = rec(b.id);
   return f(x) - f(y) || x[1] - y[1];
 }
 // Itens de blocos fora do edital não voltam na revisão: não caem na prova do cargo 3
@@ -653,8 +656,12 @@ function verificarConquistas(ctx) {
   se(trofeus >= 1, 'chefe1'); se(trofeus >= 5, 'chefe5'); se(trofeus >= 10, 'chefe10');
   const nv = nivelDe(S.perfil.xp).n;
   se(nv >= 10, 'nivel10'); se(nv >= 20, 'nivel20'); se(nv >= 30, 'nivel30');
-  const rt = roteiroHoje();
-  if (rt && rt.passos.every((p) => p.feito) && (S.perfil.dias[hojeISO()] || {}).r > 0) { diaLog().rt = 1; conquistar('roteiro'); }
+  // O roteiro varre o banco várias vezes: não se monta a cada resposta (o fechamento da sessão confere) nem com o dia já fechado
+  const dHoje = S.perfil.dias[hojeISO()] || {};
+  if (!dHoje.rt && !(ctx && ctx.respondeu)) {
+    const rt = roteiroHoje();
+    if (rt && rt.passos.every((p) => p.feito) && dHoje.r > 0) { diaLog().rt = 1; conquistar('roteiro'); }
+  }
 }
 
 /* ================= Regras: cards (estilo Anki) ================= */
@@ -723,9 +730,9 @@ const REV_SESSAO = 30;
 
 /* ================= Pesquisa e glossário ================= */
 function termosDe(texto, limite, maxFreq) {
-  const achados = [];
+  const achados = [], textoMin = texto.toLowerCase();
   for (const g of GLOSS) {
-    if (g.j || (maxFreq != null && g.f > maxFreq)) continue;
+    if (g.j || (maxFreq != null && g.f > maxFreq) || !temTermo(g, textoMin)) continue;
     const m = g.re.exec(texto);
     if (m) achados.push({ g, i: m.index, len: m[0].length });
   }
@@ -780,7 +787,9 @@ const FILTROS_BANCA = {
 function poolDe(blocos, banca, guiado) {
   const disp = (blocos || []).filter((b) => (POR_BLOCO.get(b) || []).length);
   const set = disp.length ? new Set(disp) : null;
-  const base = set ? Q.filter((q) => set.has(q.b) && itemNoEdital(q)) : Q.filter(itemNoEdital);
+  // Com blocos do edital na escolha, o que não cai fica de fora; escolhido à mão só bloco fora do edital, vem o bloco inteiro
+  const noEdital = set ? Q.filter((q) => set.has(q.b) && itemNoEdital(q)) : Q.filter(itemNoEdital);
+  const base = set && !noEdital.length && !guiado ? Q.filter((q) => set.has(q.b)) : noEdital;
   const f = FILTROS_BANCA[banca];
   const filtrada = f ? base.filter(f) : base;
   return filtrada.length ? filtrada : base;
@@ -999,8 +1008,10 @@ function selecionarIntercaladas(n) {
     [q].concat(irmaos).slice(0, k).forEach((x) => { usados.add(x.id); escolhidos.push(x); });
     if (escolhidos.filter((x) => x.b === bloco).length < k) pega(POR_BLOCO.get(bloco) || [], k - escolhidos.filter((x) => x.b === bloco).length);
   };
-  if (blocoForaDoFoco('ingles')) doTexto('portugues', nL);
-  else { doTexto('portugues', Math.ceil(nL / 2)); doTexto('ingles', nL - Math.ceil(nL / 2)); }
+  // Língua marcada como dominada (ou fora do edital) não entra; sem nenhuma, a cota vai para o resto, no fim
+  const bsL = ['portugues', 'ingles'].filter((b) => !blocoForaDoFoco(b));
+  if (bsL.length === 1) doTexto(bsL[0], nL);
+  else if (bsL.length) { doTexto('portugues', Math.ceil(nL / 2)); doTexto('ingles', nL - Math.ceil(nL / 2)); }
   // Cada disciplina tira dos blocos já estudados e dos básicos dela; sem nenhum, de todos os seus blocos
   const estudados = blocosEstudados();
   const daDisc = (d) => { const de = (b) => (BI.get(b) || {}).disciplina === d, bs = estudados.concat(BLOCOS_BASICOS).filter(de); return (bs.length ? bs : BLOCOS.map((b) => b.id).filter((b) => de(b) && !foraDoEdital(b))).flatMap((b) => POR_BLOCO.get(b) || []); };

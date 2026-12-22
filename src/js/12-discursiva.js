@@ -108,7 +108,10 @@ function renderTemaDisc(t) {
 }
 let timerDisc = null;
 // Itens reais de uma disciplina: os que estão em blocos dela
-function reaisDaDisc(id) { return REAIS.filter((q) => (BI.get(q.b) || {}).disciplina === id); }
+function reaisDaDisc(id) {
+  const todos = REAIS.filter((q) => (BI.get(q.b) || {}).disciplina === id), noEdital = todos.filter((q) => !foraDoEdital(q.b));
+  return noEdital.length ? noEdital : todos;
+}
 function numItem(q) { const m = /(item|questão) (\d+)/.exec(q.pv || ''); return m ? (m[1] === 'item' ? 'Item ' : 'Questão ') + m[2] : ((q.pv || '').split(' · ')[1] || q.id); }
 // Como a banca constrói o item: mecanismos do item errado (cada um ligado à armadilha do banco, com treino), disfarces do
 // item certo, léxico que inverte o sentido e a conta do chute

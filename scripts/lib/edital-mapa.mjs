@@ -227,7 +227,7 @@ export const MAPA = {
   'GP 6': { b: ['gestao-publica'], t: ['mentalidade digital|cultura digital'] },
   'GP 6.1': { b: ['gestao-publica', 'ia'], t: ['tecnologias? digita|transforma[çc][ãa]o digital', 'gest[ãa]o|decis|servi[çc]o|usu[áa]rio|cidad[ãa]o'] },
   'GP 6.2': { b: ['gestao-publica'], n: ['lei14129:18..19'], t: ['usu[áa]rio|design de servi[çc]o|jornada|experi[êe]ncia do usu|\\bUX\\b|acessibilidade|linguagem simples'] },
-  'GP 6.3': { s: ['gp-dados'], b: ['dados-bi'], n: ['dec10046', 'lei14129:29..41'], t: ['dado|interoperab|evid[êe]ncia|governan[çc]a de dados|qualidade de dados'] },
+  'GP 6.3': { s: ['gp-dados'], b: ['dados-bi'], n: ['lei14129:29..41'], t: ['dado|interoperab|evid[êe]ncia|governan[çc]a de dados|qualidade de dados'] },
   'GP 6.4': { b: ['gestao-publica'], t: ['digitaliza|automa[çc][ãa]o|redesenho|\\bRPA\\b|processo eletr[ôo]nico'] },
   'GP 6.5': { b: ['ia'], s: ['dados-ia'], t: ['IA generativa|generativ|supervis[ãa]o humana|alucina|verifica[çc][ãa]o|setor p[úu]blico|administra[çc][ãa]o p[úu]blica|sigil|\\bLLM|modelos? de linguagem|prompt'] },
 

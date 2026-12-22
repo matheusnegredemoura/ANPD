@@ -222,7 +222,9 @@ const BLOCO_DO_ART = new Map();
 for (const b of BLOCOS) for (const a of b.artigos || []) { const k = chave(b.lei || 'lgpd', a); if (!BLOCO_DO_ART.has(k)) BLOCO_DO_ART.set(k, b); }
 
 // Glossário com expressão regular por termo; os termos jurídicos (j) só aparecem explicados embaixo dos artigos
-const GLOSS = (D.glossario || []).map((g, i) => Object.assign({ i, re: regexTermo(g.p) }, g));
+const GLOSS = (D.glossario || []).map((g, i) => Object.assign({ i, re: regexTermo(g.p), min: g.p.map((s) => s.toLowerCase()) }, g));
+// A regex com limites de palavra em Unicode é cara: só roda quando algum padrão aparece no texto em minúsculas
+function temTermo(g, textoMin) { for (const s of g.min) if (textoMin.includes(s)) return true; return false; }
 const JURIDIQUES = GLOSS.filter((g) => g.j);
 function regexTermo(padroes) {
   const e = padroes.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
@@ -509,7 +511,9 @@ function hojeISO() {
 }
 function diaNum(iso) { const [y, m, d] = iso.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 86400000); }
 function isoDeNum(n) { return new Date(n * 86400000).toISOString().slice(0, 10); }
-const HOJE = () => diaNum(hojeISO());
+let hojeT = 0, hojeN = 0;
+// Chamado dezenas de milhares de vezes por desenho: o dia só é recalculado uma vez por segundo de relógio
+const HOJE = () => { const t = Date.now(); if (t - hojeT > 1000 || t < hojeT) { hojeT = t; hojeN = diaNum(hojeISO()); } return hojeN; };
 function diaSemana(iso) { return new Date(iso + 'T12:00:00').getDay(); }
 function inicial(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 function fmtData(iso, op) { return inicial(new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', op)); }

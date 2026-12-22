@@ -122,7 +122,7 @@ function roteiroHoje() {
     const nDia = nItensDoDia(dia);
     qTemaTxt = dia.modo === 'simulado'
       ? 'Simulado do dia: ' + nDia + ' itens, com tempo e nota líquida.'
-      : nDia + ' questões para achar os pontos cegos do tema (' + (dia.blocos || []).map(nomeBloco).join(', ') + ').';
+      : nDia + ' questões para achar os pontos cegos do tema: ' + (dia.blocos || []).map(nomeBloco).join(', ') + '.';
     qTemaGo = { acao: 'iniciar-dia', dados: { dia: dia.data } };
     qTemaMin = dia.modo === 'simulado' ? Math.round(nDia * RITMO_PROVA_MIN) : minItens(nDia);
     qTemaBtns = '<button class="btn pequeno primario" data-acao="iniciar-dia" data-dia="' + dia.data + '">' +
@@ -263,11 +263,11 @@ function roteiroHoje() {
 // A recuperação mistura os blocos atrasados, dos dias mais antigos para os mais novos, e entra no roteiro do dia.
 function tocadosDesde(b, desde) {
   let n = 0;
-  for (const q of POR_BLOCO.get(b) || []) { const r = rec(q.id); if (r && r[0] >= 0 && r[4] >= desde) n++; }
+  for (const q of POR_BLOCO.get(b) || []) { if (!itemNoEdital(q)) continue; const r = rec(q.id); if (r && r[0] >= 0 && r[4] >= desde) n++; }
   return n;
 }
 // Quanto cada matéria do dia pede: metade da sua parte dos itens previstos (mínimo 3, nunca mais que o bloco tem)
-function alvoBloco(dia, b) { return Math.min((POR_BLOCO.get(b) || []).length, Math.max(3, Math.ceil(dia.n / dia.blocos.length / 2))); }
+function alvoBloco(dia, b) { return Math.min((POR_BLOCO.get(b) || []).filter(itemNoEdital).length, Math.max(3, Math.ceil(dia.n / dia.blocos.length / 2))); }
 // O que ainda falta em cada matéria do dia para ele dar baixa
 function faltaDoDia(dia) {
   const desde = diaNum(dia.data);

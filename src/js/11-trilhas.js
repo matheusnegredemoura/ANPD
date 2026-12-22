@@ -120,7 +120,8 @@ function termosDoSubtema(st) {
   const li = st.licao || {};
   const partes = (li.partes || []).flatMap((p) => [p.t, p.texto, p.depois].concat(p.lista || [], p.passos || [], p.tabela ? p.tabela.linhas.flat() : [], CAIXAS_AULA.map(([k]) => p[k])));
   const texto = (st.arts || []).filter((k) => ARTI.has(k)).map((k) => ARTI.get(k).texto).concat(li.ideia || '', partes, st.chave || []).filter(Boolean).join('\n').replace(/\*\*/g, '');
-  return GLOSS.filter((g) => !g.j).map((g) => ({ g, i: texto.search(g.re) })).filter((x) => x.i >= 0).sort((a, b) => a.i - b.i).map((x) => x.g);
+  const textoMin = texto.toLowerCase();
+  return GLOSS.filter((g) => !g.j && temTermo(g, textoMin)).map((g) => ({ g, i: texto.search(g.re) })).filter((x) => x.i >= 0).sort((a, b) => a.i - b.i).map((x) => x.g);
 }
 function palavrasDoSubtema(st) {
   if (PALAVRAS_ST.has(st.id)) return PALAVRAS_ST.get(st.id);

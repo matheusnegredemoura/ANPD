@@ -38,7 +38,9 @@ function glossDe(t) {
   const igual = GLOSS.find((g) => g.t === t);
   if (igual) return igual;
   let melhor = null, pos = Infinity, tam = 0;
+  const tMin = t.toLowerCase();
   for (const g of GLOSS) {
+    if (!temTermo(g, tMin)) continue;
     const m = g.re.exec(t);
     if (m && (m.index < pos || (m.index === pos && m[0].length > tam))) { melhor = g; pos = m.index; tam = m[0].length; }
   }

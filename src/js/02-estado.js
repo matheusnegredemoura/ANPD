@@ -322,8 +322,10 @@ const Store = {
           const recente = Date.now() - (this.tGravou[n] || 0) < 15000;
           // Cópia de antes de zerar ou restaurar (época mais velha que a daqui) chegando atrasada: fica de fora
           if ((d.ep || 0) < (S.perfil.ep || 0)) return;
+          const antes = JSON.stringify(this.dados(n));
           if ((this.timer[n] || this.gravando[n] || recente) && (d.ep || 0) === (S.perfil.ep || 0)) this.mesclar(n, d, true); else this.aplicar(n, d);
-          renderTudo();
+          // A primeira notificação repete o que a leitura inicial já trouxe: sem mudança aqui, nada a redesenhar
+          if (JSON.stringify(this.dados(n)) !== antes) renderTudo();
         }, (e) => { console.warn('assinatura encerrada', n, e && e.code); });
       });
     } catch (e) {

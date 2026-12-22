@@ -447,7 +447,7 @@ function linhaProntidao() {
     ? '<span class="pront-tit">Prontidão</span> <span class="pront-num"><b>' + Math.round(pr.nota) + '</b> de ' + PONTOS_PROVA + ' pontos</span> <span class="pront-faixa">' + (pr.faixa ? 'Provavelmente entre ' + pr.faixa[0] + ' e ' + pr.faixa[1] + '. ' : '') + pct(pr.real.c, n || 1) + '% de acerto nos ' + pl(n, 'item real', 'itens reais') +
       (pr.semReais + pr.semDados ? '; ' + pl(pr.semReais + pr.semDados, 'disciplina ainda sem medida própria', 'disciplinas ainda sem medida própria') : '') + '.</span>' +
       (frasePior(pr) ? '<span class="pront-pior">' + esc(frasePior(pr)) + '.</span>' : '')
-    : '<span class="pront-tit">Prontidão</span> ' + (n ? pct(pr.real.c, n) + '% nos ' + pl(n, 'item real respondido', 'itens reais respondidos') + '; ' : '') + 'a estimativa fica confiável perto de 100 itens reais (o simulado da semana ajuda)';
+    : '<span class="pront-tit">Prontidão</span> ' + (n ? pct(pr.real.c, n) + '% nos ' + pl(n, 'item real respondido', 'itens reais respondidos') + '; a' : 'A') + ' estimativa fica confiável perto de 100 itens reais (o simulado da semana ajuda)';
   return '<p class="pront-topo">' + txt + ' <button class="linkish pequeno" data-acao="mais" data-sub="progresso">Ver o progresso</button></p>';
 }
 // Estratégia de prova e reta final. Nas RETA_FINAL_DIAS antes da data da prova (dataProva: a do edital, a do plano
@@ -632,6 +632,8 @@ function cartaoInscricao() {
   return '<div class="cartao lembrete-inscricao" role="note"><p class="pequeno">' + txt + '</p>' + (btn ? '<div class="linha-btns">' + btn + '</div>' : '') + '</div>';
 }
 function renderHoje() {
+  // Antes de montar os cartões: as missões fechadas agora já aparecem cumpridas neste desenho
+  verificarRPG();
   const ctx = contextoHoje();
   const d = diaLog();
   const h = hojeISO();
@@ -673,7 +675,6 @@ function renderHoje() {
   // num dia de subtema, o roteiro tem botão só para o pré-teste; a prática guardada continua na lista
   const stH = subtemaDoDia(), diaSt = ctx.tipo === 'dia' && ctx.dia.modo === 'treino' && stDoDia(ctx.dia);
   if (stH) fora.add('t:' + stH.id + ':' + (diaSt || estadoSubtema(stH.id).novos ? 'pre' : 'pratica')).add('t:' + stH.id + ':pratica:5');
-  verificarRPG();
   const local = cartaoSoNoAparelho(), localTopo = local && backupAtrasado();
   const pausas = cartaoPausas(fora), aberto = maisDoDiaAberto();
   // Atraso: com muitos dias fora, uma linha de recomeço logo abaixo do destaque; com poucos, a lista curta em Explorar.

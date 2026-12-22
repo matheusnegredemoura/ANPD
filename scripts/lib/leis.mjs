@@ -376,6 +376,7 @@ export const LEIS = {
     nome: 'Decreto nº 10.046/2019 — Compartilhamento de dados na administração federal e Cadastro Base do Cidadão',
     curto: 'Dec. 10.046',
     url: 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/decreto/D10046.htm',
+    aviso: 'Revogado pelo Decreto nº 13.201, de 9/12/2026 (Política de Governança de Dados do Poder Executivo federal). O texto fica só para consulta; os itens dele saíram do estudo.',
   },
   dec9203: {
     arquivo: 'dec9203.txt',
@@ -414,13 +415,13 @@ export const GRUPOS_LEIS = [
   ['LGPD e normas da ANPD', ['lgpd', 'lei15352', 'estrutura', 'dec12881', 'regimento', 'res36', 'guias', 'res1', 'res2', 'res4', 'res4ap', 'res15', 'res18', 'res19r', 'res19', 'res19c', 'res30', 'res31', 'res32', 'enun1']],
   ['ECA Digital, internet e plataformas', ['lei15211', 'dec12880', 'dec12622', 'eca', 'mci', 'dec8771', 'dec12976', 'lei14852']],
   ['Regulação, agências e carreira', ['lei13848', 'lei9986', 'lei10871', 'dec10411', 'lei13874', 'lc182', 'lei9873']],
-  ['Governança e gestão pública', ['dec9203', 'inmpcgu1', 'dec10046']],
+  ['Governança e gestão pública', ['dec9203', 'inmpcgu1']],
   ['Constituição', ['cf88']],
   ['Direito administrativo', ['lei9784', 'lindb', 'dec9830', 'lai', 'dec7724', 'dec7845', 'lei8429', 'lei12846', 'lei12813', 'lei8112', 'dec1171', 'lei9507', 'dl200', 'lei14133', 'lei8987', 'lei14129']],
   ['Direito comparado (Europa)', ['gdpr']],
   ['Jurisprudência (STF, STJ e TJUE)', ['stfsum']],
   // Normas que o cargo 3 não cobra (edital de 18/12/2026): ficam para consulta, no fim do seletor
-  ['Fora do cargo 3 (consulta)', ['lei13460', 'lei4320', 'lc101', 'dec12572', 'dec11856', 'dec10748', 'ingsi1', 'nistcsf', 'conv108']],
+  ['Fora do cargo 3 (consulta)', ['lei13460', 'lei4320', 'lc101', 'dec10046', 'dec12572', 'dec11856', 'dec10748', 'ingsi1', 'nistcsf', 'conv108']],
 ];
 
 // Unidade da norma: artigo, cláusula (cláusulas-padrão), apêndice, anexo ou enunciado.
