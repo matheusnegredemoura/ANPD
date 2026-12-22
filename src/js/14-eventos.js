@@ -208,6 +208,11 @@ async function executar(a, alvo) {
     }
     case 'revisar-item': folhaItem(alvo.dataset.q, alvo.dataset.r); break;
     case 'art-inline': abrirArtInline(alvo); break;
+    // Partes de aula com modelo e treino (11b-partes-aula.js)
+    case 'modelo-nota': tocarMarcaModelo(alvo); break;
+    case 'modelo-ache': tocarLinhaAche(alvo); break;
+    case 'modelo-ache-ver': mostrarErrosAche(alvo); break;
+    case 'aula-item': responderItemAula(alvo); break;
     case 'fechar-folha': fecharFolha(); break;
     case 'termo': folhaTermo(Number(alvo.dataset.t)); break;
     case 'treinar-termo': {

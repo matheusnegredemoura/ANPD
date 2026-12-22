@@ -219,8 +219,13 @@ export function montarDados() {
         const mapaOk = li.mapa && li.mapa.centro && Array.isArray(li.mapa.ramos) && li.mapa.ramos.length && li.mapa.ramos.every((r) => r.t && Array.isArray(r.f));
         if (!li.ideia || !mapaOk || li.mapa.ramos.length > 6 || !Array.isArray(li.partes) || !li.partes.length) errosCb.push(`trilhas.json (${st.id}): lição incompleta`);
         for (const [i, p] of (li.partes || []).entries()) {
-          if (!p.t || !['texto', 'lista', 'passos', 'tabela', 'ex', 'mnemo', 'atencao', 'porque'].some((k) => p[k])) errosCb.push(`trilhas.json (${st.id}): parte ${i + 1} sem título ou conteúdo`);
+          if (!p.t || !['texto', 'lista', 'passos', 'tabela', 'ex', 'mnemo', 'atencao', 'porque', 'par', 'modelo', 'itens'].some((k) => p[k])) errosCb.push(`trilhas.json (${st.id}): parte ${i + 1} sem título ou conteúdo`);
           if (p.tabela && !p.tabela.linhas.every((l) => l.length === p.tabela.cab.length)) errosCb.push(`trilhas.json (${st.id}): tabela da parte ${i + 1} com colunas desiguais`);
+          // Partes com modelo e treino (11b-partes-aula.js): par completo, modelo com linhas e itens que existem no banco
+          if (p.par && !(Array.isArray(p.par) && p.par.length && p.par.every((x) => x.nao && x.sim))) errosCb.push(`trilhas.json (${st.id}): par da parte ${i + 1} sem "nao" ou "sim"`);
+          if (p.modelo && !(Array.isArray(p.modelo.linhas) && p.modelo.linhas.length && p.modelo.linhas.every((l) => typeof l.texto === 'string'))) errosCb.push(`trilhas.json (${st.id}): modelo da parte ${i + 1} sem linhas`);
+          if (p.ache && !(p.modelo && p.modelo.linhas.some((l) => l.erro))) errosCb.push(`trilhas.json (${st.id}): "ache o erro" da parte ${i + 1} sem linha com erro`);
+          for (const id of p.itens || []) if (!ids.has(id)) errosCb.push(`trilhas.json (${st.id}): item embutido inexistente ${id}`);
         }
       }
       st.arts = (st.artigos || []).map((k) => {

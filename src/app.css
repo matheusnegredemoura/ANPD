@@ -1659,3 +1659,63 @@ html:has(.folha:not([hidden])){overflow:hidden;scrollbar-gutter:stable}
 .explica :is(.gab,.linkish,.aviso-conferir),.citacao .fonte,.pesquisar-box .rotulo{text-align:left;hyphens:manual;-webkit-hyphens:manual}
 .explica .gab{line-height:1.5}
 .explica .citacao{margin-top:2px}
+
+/* ===== Partes de aula com modelo, contraste e treino (12/2026, src/js/11b-partes-aula.js) =====
+   Par "assim não / assim sim", documento-modelo anotado (e o exercício "ache o erro") e itens respondidos na aula. */
+.par-aula{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 20px}
+.par-cx{border-radius:10px;padding:10px 14px;min-width:0;overflow-wrap:anywhere}
+.par-nao{background:var(--errado-bg)}.par-nao .rotulo{color:var(--errado)}
+.par-sim{background:var(--certo-bg)}.par-sim .rotulo{color:var(--certo)}
+.texto-aula .par-cx p{margin:4px 0 0;line-height:1.5;text-align:left;hyphens:manual;-webkit-hyphens:manual}
+.texto-aula .par-porque{margin:0;font-size:.94rem;line-height:1.5;color:var(--ink-2)}
+@media (min-width:640px){
+  .par-aula{grid-template-columns:1fr 1fr}
+  .par-porque{grid-column:1 / -1}
+}
+.modelo{margin:4px 0 16px;min-width:0}
+.modelo figcaption{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.folha-of{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:6px;box-shadow:var(--sombra);padding:18px 10px 20px 4px;
+  font-family:Calibri,Carlito,var(--f-corpo);font-size:.92rem;line-height:1.42;overflow-wrap:anywhere;min-width:0}
+:root[data-tema="escuro"] .folha-of,:root[data-theme="dark"]:not([data-tema="claro"]) .folha-of{background:var(--surface-2)}
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .folha-of{background:var(--surface-2)}}
+.mod-linha{display:block;box-sizing:border-box;width:100%;position:relative;margin:0;padding:4px 6px 4px 34px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;min-height:1.42em}
+.mod-linha.al-dir{text-align:right}
+.mod-linha.al-centro{text-align:center;padding-right:34px}
+.mod-linha.al-just{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.mod-linha.al-just .mod-txt{display:block;text-indent:1.8em}
+.mod-txt strong{font-weight:700}
+button.mod-linha{cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:32px}
+button.mod-linha:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mod-marca{position:absolute;left:6px;top:5px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);
+  font-family:var(--f-corpo);font-size:.74rem;font-weight:700;line-height:1;text-indent:0}
+.mod-linha.tem-nota.aberta{background:var(--accent-2)}
+.mod-nota{margin:2px 6px 8px 34px;padding:8px 12px;border-radius:8px;background:var(--accent-2);color:var(--ink);font-family:var(--f-corpo);font-size:.9rem;line-height:1.48;text-align:left}
+.mod-nota[hidden]{display:none}
+.modelo.ache .mod-linha{padding-left:12px}
+.modelo.ache .mod-linha.al-centro{padding-right:12px}
+.modelo.ache .folha-of{padding-left:6px;padding-right:6px}
+.modelo.ache .mod-nota{margin-left:12px}
+@media (hover:hover){.modelo.ache button.mod-linha:not(.achado):not(.conferida):hover{background:var(--accent-2)}}
+.modelo.ache .mod-linha.conferida{background:var(--certo-bg)}
+.modelo.ache .mod-linha.achado{background:var(--errado-bg);box-shadow:inset 3px 0 0 var(--errado)}
+.mod-nota.eh-erro{background:var(--errado-bg)}.mod-nota.eh-erro b{color:var(--errado)}
+.mod-nota.eh-certo{background:var(--certo-bg)}.mod-nota.eh-certo b{color:var(--certo)}
+.texto-aula .ache-placar{margin:0 0 8px;font-weight:700;font-size:.94rem;text-align:left}
+.modelo.completo .ache-placar{color:var(--certo)}
+.modelo.completo .ache-btns{display:none}
+.ache-btns{margin-top:10px}
+.itens-aula{margin:14px 0 4px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.texto-aula .itens-aula>p{margin:0}
+.item-aula{border:1px solid var(--line-strong);border-radius:var(--r-md);padding:12px 14px;display:flex;flex-direction:column;gap:10px;background:var(--surface);min-width:0}
+.item-aula:focus{outline:none}
+.ia-cab{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.ia-cab:empty{display:none}
+.texto-aula .item-aula :is(.enunciado,.comando,.ia-fonte){margin:0}
+.item-aula .enunciado{font-size:1.02rem;line-height:1.55}
+.ia-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ia-btns .btn{min-height:46px;font-weight:700}
+.ia-btns .ia-c{color:var(--certo);border-color:color-mix(in srgb,var(--certo) 45%,transparent)}
+.ia-btns .ia-e{color:var(--errado);border-color:color-mix(in srgb,var(--errado) 45%,transparent)}
+.item-aula .veredito{padding:10px 12px}
+.texto-aula .item-aula .coment p{margin:0}
+.item-aula .ia-fonte{text-align:left}
