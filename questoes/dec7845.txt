@@ -4,16 +4,18 @@ bloco: lai
 // Lote revisado em 21/12/2026 (passada cega, conferência item a item e endurecimento): d78-01 a d78-44 reescritos no
 // mesmo dispositivo de origem; d78-45 a d78-56 cobrem pontos que faltavam (quem habilita posto de controle, ajustes do
 // art. 14, TCI, arquivamento, gráfica, guarda permanente, transferência de custódia, áreas, material, CIDIC antigo).
+// Revisão independente em 22/12/2026 (nova passada cega, sem divergência de gabarito): d78-01, 16, 19, 24, 34, 39, 41, 42 e
+// 53 endurecidos; d78-15 e d78-25 com redação ajustada; fontes/dec7845.txt conferido com o texto colado.
 
 === d78-01
 gab: E
 tema: adm-lai
 ref: dec7845 2
-trecho: credencial de segurança - certificado que autoriza pessoa para o tratamento de informação classificada
-armadilha: conceito
-dif: 2
-enunciado: Para os efeitos do Decreto nº 7.845/2012, credencial de segurança é o processo utilizado para habilitar órgão ou entidade, pública ou privada, e para credenciar pessoa para o tratamento de informação classificada, ao passo que credenciamento de segurança é o certificado que autoriza a pessoa a realizar esse tratamento.
-comentario: Errado. As definições estão trocadas. Credenciamento de segurança é o processo que habilita órgão ou entidade e credencia pessoa; credencial de segurança é o certificado que autoriza a pessoa ao tratamento de informação classificada (art. 2º, VI e VII).
+trecho: credenciamento de segurança - processo utilizado para habilitar órgão ou entidade pública ou privada, e para credenciar pessoa para o tratamento de informação classificada
+armadilha: extrapolacao
+dif: 3
+enunciado: Para os efeitos do Decreto nº 7.845/2012, a credencial de segurança é o certificado que autoriza a pessoa a tratar informação classificada, e o credenciamento de segurança é o processo que, além de credenciar pessoas, habilita órgãos e entidades, restrito, quanto a estas, às integrantes da administração pública.
+comentario: Errado. O credenciamento de segurança é o processo que habilita órgão ou entidade, pública ou privada, e credencia pessoa para o tratamento de informação classificada (art. 2º, VII). A habilitação alcança, portanto, a entidade privada, como a que pretende ser posto de controle (art. 11). A definição de credencial de segurança está correta (art. 2º, VI).
 
 === d78-02
 gab: C
@@ -153,18 +155,18 @@ ref: dec7845 10
 trecho: designação de gestor de segurança e credenciamento, e de seu substituto
 armadilha: comparacao
 dif: 3
-enunciado: Ao contrário do que se exige da entidade privada que pretenda ser posto de controle, a habilitação de órgão ou entidade pública para o credenciamento de segurança não depende de regularidade fiscal nem de aprovação em inspeção, mas apenas de qualificação técnica comprovada e da designação de gestor de segurança e credenciamento e de seu substituto.
+enunciado: Ao contrário do que se exige da entidade privada que pretenda ser posto de controle, a habilitação de órgão ou entidade pública para o credenciamento de segurança não é condicionada pelo Decreto nº 7.845/2012 à regularidade fiscal nem à aprovação em inspeção, mas apenas à qualificação técnica comprovada e à designação de gestor de segurança e credenciamento e de seu substituto.
 comentario: Certo. O art. 10 condiciona a habilitação de órgãos e entidades públicas à qualificação técnica comprovada e à designação de gestor de segurança e credenciamento, com substituto. Regularidade fiscal, expectativa de contrato sigiloso e aprovação em inspeção são exigidas da entidade privada que pretenda ser posto de controle (art. 11).
 
 === d78-16
 gab: E
 tema: adm-lai
 ref: dec7845 11
-trecho: expectativa de assinatura de contrato sigiloso
+trecho: aprovação em inspeção para habilitação de segurança
 armadilha: caso
 dif: 3
-enunciado: Situação hipotética: empresa privada com regularidade fiscal, qualificação técnica comprovada, gestor de segurança e credenciamento e substituto designados e aprovação em inspeção requereu habilitação como posto de controle, por ter a expectativa de firmar contrato sigiloso com um ministério. Assertiva: impõe-se o indeferimento do pedido, pois a habilitação de entidade privada pressupõe contrato sigiloso já celebrado.
-comentario: Errado. O art. 11, III, exige a expectativa de assinatura de contrato sigiloso, e não contrato já celebrado, ao lado da regularidade fiscal, da qualificação técnica, da designação de gestor e substituto e da aprovação em inspeção para habilitação de segurança. A empresa do caso atende aos requisitos.
+enunciado: Situação hipotética: empresa privada com regularidade fiscal, qualificação técnica comprovada e gestor de segurança e credenciamento e substituto designados requereu habilitação como posto de controle, por ter a expectativa de firmar contrato sigiloso com um ministério, sem ter passado ainda por inspeção. Assertiva: os requisitos da habilitação estão atendidos, pois a aprovação em inspeção é exigida a partir da assinatura do contrato sigiloso.
+comentario: Errado. A aprovação em inspeção para habilitação de segurança é condição da própria concessão da habilitação da entidade privada como posto de controle (art. 11, V), e não etapa posterior ao contrato. Quanto ao contrato sigiloso, basta a expectativa de assinatura (art. 11, III), de modo que os demais requisitos estão presentes no caso.
 
 === d78-17
 gab: C
@@ -192,9 +194,9 @@ tema: adm-lai
 ref: dec7845 13
 trecho: resultarão da análise objetiva dos requisitos previstos neste Decreto
 armadilha: caso
-dif: 2
-enunciado: Situação hipotética: servidor indicado por seu órgão preencheu todos os requisitos do Decreto nº 7.845/2012 para receber credencial de segurança, mas a autoridade competente negou a concessão por não ter confiança pessoal nele. Assertiva: a negativa contraria o decreto, segundo o qual a concessão de credencial de segurança resulta da análise objetiva dos requisitos nele previstos.
-comentario: Certo. Art. 13. Tanto a habilitação para credenciamento quanto a concessão de credencial resultam da análise objetiva dos requisitos do decreto; a aptidão é verificada na investigação (art. 12, III), e não por juízo pessoal de confiança da autoridade.
+dif: 3
+enunciado: Situação hipotética: prestador terceirizado que atua em um ministério foi por este indicado para receber credencial de segurança, preencheu o formulário com autorização para investigação, foi nela considerado apto e declarou conhecer as normas aplicáveis; a autoridade indeferiu o pedido por entender que a credencial é reservada a ocupantes de cargo efetivo. Assertiva: o indeferimento não encontra amparo no Decreto nº 7.845/2012, que faz a concessão resultar da análise objetiva dos requisitos nele previstos.
+comentario: Certo. A concessão de credencial resulta da análise objetiva dos requisitos do decreto (art. 13), que são a solicitação do órgão ou da entidade em que a pessoa exerce atividade, o formulário com autorização para investigação, a aptidão nela verificada e a declaração de conhecimento das normas (art. 12). Cargo efetivo não é requisito: o decreto fala em vínculo de qualquer natureza (arts. 3º, IV, 7º, III, e 8º).
 
 === d78-20
 gab: E
@@ -240,11 +242,11 @@ comentario: Errado. O art. 18, parágrafo único, admite o acesso excepcional de
 gab: E
 tema: adm-lai
 ref: dec7845 20
-trecho: poderá limitar-se, quando necessário, aos seus respectivos números, datas de expedição e ementas
-armadilha: absoluto
+trecho: relativos a informação classificada em qualquer grau de sigilo ou protegida por sigilo legal ou judicial
+armadilha: extrapolacao
 dif: 3
-enunciado: Os atos normativos relativos a informação classificada em qualquer grau de sigilo ou protegida por sigilo legal ou judicial são publicados, obrigatoriamente, apenas por seus números, datas de expedição e ementas, redigidas de modo a não comprometer o sigilo.
-comentario: Errado. O art. 20 prevê faculdade: a publicação poderá limitar-se, quando necessário, aos números, às datas de expedição e às ementas. A restrição não é obrigatória em todos os casos. A parte sobre o sigilo legal ou judicial está correta.
+enunciado: A publicação de atos normativos relativos a informação classificada em qualquer grau de sigilo pode limitar-se, quando necessário, a números, datas de expedição e ementas redigidas de modo a não comprometer o sigilo, faculdade que o Decreto nº 7.845/2012 não estende aos atos relativos a informação protegida por sigilo legal ou judicial.
+comentario: Errado. A faculdade de limitar a publicação aos números, às datas de expedição e às ementas vale tanto para os atos relativos a informação classificada quanto para os relativos a informação protegida por sigilo legal ou judicial (art. 20). A primeira parte está correta: trata-se de faculdade, exercida quando necessário.
 
 === d78-25
 gab: C
@@ -253,7 +255,7 @@ ref: dec7845 22
 trecho: O documento ultrassecreto é considerado DC desde sua classificação ou reclassificação
 armadilha: excecao
 dif: 3
-enunciado: Os procedimentos adicionais de controle próprios do Documento Controlado (DC) são de adoção facultativa pelo órgão ou entidade, e somente o documento ultrassecreto é DC por força do próprio decreto, a partir de sua classificação ou reclassificação.
+enunciado: A adoção dos procedimentos adicionais de controle que caracterizam o Documento Controlado (DC) é, em regra, faculdade do órgão ou entidade, e somente o documento ultrassecreto é DC por força do próprio decreto, a partir de sua classificação ou reclassificação.
 comentario: Certo. O art. 21 dispõe que o órgão ou entidade poderá adotar os procedimentos adicionais de controle, caso em que o documento se denomina DC. Já o ultrassecreto é considerado DC desde a classificação ou reclassificação (art. 22), sem depender dessa opção.
 
 === d78-26
@@ -340,11 +342,11 @@ comentario: Errado. A ordem da comunicação do indício está invertida. O resp
 gab: E
 tema: adm-lai
 ref: dec7845 33
-trecho: A reprodução do todo ou de parte de documento com informação classificada em qualquer grau de sigilo terá o mesmo grau de sigilo do documento
-armadilha: extrapolacao
+trecho: A reprodução total ou parcial de informação classificada em qualquer grau de sigilo condiciona-se à autorização expressa da autoridade classificadora ou autoridade hierarquicamente superior com igual prerrogativa
+armadilha: excecao
 dif: 3
-enunciado: A cópia de parte de documento classificado como secreto, cuja reprodução depende de autorização expressa da autoridade classificadora ou de autoridade hierarquicamente superior com igual prerrogativa, pode receber grau de sigilo inferior ao do original quando o trecho reproduzido, isoladamente considerado, não contiver a informação que motivou a classificação.
-comentario: Errado. A reprodução do todo ou de parte do documento tem o mesmo grau de sigilo do documento (art. 33, caput), sem exceção para trechos isolados. A parte sobre a autorização está correta (§ 1º).
+enunciado: A cópia de parte de documento classificado como secreto tem o mesmo grau de sigilo do original, e sua reprodução, diversamente da reprodução integral, dispensa autorização expressa da autoridade classificadora, bastando que a cópia seja autenticada por essa autoridade ou por autoridade hierarquicamente superior com igual prerrogativa.
+comentario: Errado. A reprodução, total ou parcial, condiciona-se à autorização expressa da autoridade classificadora ou de autoridade hierarquicamente superior com igual prerrogativa (art. 33, § 1º), sem tratamento diverso para a cópia de parte do documento. Estão corretas a manutenção do grau de sigilo (caput) e a autenticação das cópias (§ 2º).
 
 === d78-35
 gab: C
@@ -394,8 +396,8 @@ ref: dec7845 48
 trecho: identificação, para fins de concessão de credencial de segurança e assinatura do TCMS, das pessoas que poderão ter acesso a informação classificada em qualquer grau de sigilo e material de acesso restrito
 armadilha: rol
 dif: 3
-enunciado: Na celebração de contrato cuja execução envolva informação classificada, a assinatura do Termo de Compromisso de Manutenção de Sigilo e a cláusula que obrigue a contratada a manter sigilo sobre o objeto e sua execução tornam desnecessário identificar, no instrumento, as pessoas que poderão ter acesso a essa informação.
-comentario: Errado. Além do TCMS e da cláusula de sigilo, o contrato deve conter cláusula que identifique, para fins de concessão de credencial de segurança e de assinatura do TCMS, as pessoas que poderão ter acesso a informação classificada e a material de acesso restrito (art. 48, IV).
+enunciado: A celebração de contrato cuja execução envolva informação classificada é condicionada à assinatura do Termo de Compromisso de Manutenção de Sigilo e a cláusulas que, entre outros requisitos, identifiquem as pessoas que poderão ter acesso a essa informação, identificação que não precisa alcançar quem terá acesso apenas a material de acesso restrito.
+comentario: Errado. A cláusula deve identificar, para fins de concessão de credencial de segurança e de assinatura do TCMS, as pessoas que poderão ter acesso a informação classificada e também a material de acesso restrito (art. 48, IV). O restante está de acordo com o caput do artigo, que alcança o contrato cuja execução envolva informação classificada.
 
 === d78-40
 gab: C
@@ -410,22 +412,22 @@ comentario: Certo. A responsabilidade pelos procedimentos de segurança na subco
 === d78-41
 gab: C
 tema: adm-lai
-ref: dec7845 50
-trecho: será estruturado em duas partes
-armadilha: numero
-dif: 2
-enunciado: O CIDIC é atribuído à informação classificada em qualquer grau de sigilo ou ao documento que a contenha e se estrutura em duas partes, a primeira das quais é o Número Único de Protocolo originalmente cadastrado conforme a legislação de gestão documental.
-comentario: Certo. Arts. 50 e 51. A segunda parte reúne grau de sigilo, categoria, datas de produção e de potencial desclassificação e as indicações de reclassificação e de prorrogação (art. 52).
+ref: dec7845 51
+trecho: A primeira parte do CIDIC será composta pelo Número Único de Protocolo -NUP, originalmente cadastrado conforme legislação de gestão documental
+armadilha: conceito
+dif: 3
+enunciado: O CIDIC, atribuído à informação classificada em qualquer grau de sigilo ou ao documento que a contenha, reúne elementos que garantem a proteção e a restrição temporária de acesso, e sua primeira parte não é código criado especificamente para a indexação, mas o Número Único de Protocolo originalmente cadastrado conforme a legislação de gestão documental.
+comentario: Certo. O CIDIC é estruturado em duas partes e composto por elementos que garantem a proteção e a restrição temporária de acesso (art. 50). A primeira parte é o próprio Número Único de Protocolo, originalmente cadastrado conforme a legislação de gestão documental (art. 51, caput); os elementos próprios da classificação ficam na segunda parte (art. 52).
 
 === d78-42
 gab: E
 tema: adm-lai
-ref: dec7845 51
-trecho: quando de sua desclassificação, manterá apenas o NUP
-armadilha: caso
+ref: dec7845 53
+trecho: deverá ser guardado o histórico das alterações do CIDIC
+armadilha: fecho
 dif: 3
-enunciado: Situação hipotética: findo o prazo de sigilo, foi desclassificado documento que continha informação reservada. Assertiva: o documento conservará as duas partes do CIDIC, com o registro da data em que ocorreu a desclassificação, a fim de preservar o histórico da classificação.
-comentario: Errado. Com a desclassificação, a informação ou o documento mantém apenas o Número Único de Protocolo, que é a primeira parte do CIDIC (art. 51, § 1º). O histórico das alterações do CIDIC é guardado para fins de gestão documental (art. 53), mas o código não permanece inteiro no documento.
+enunciado: Situação hipotética: findo o prazo de sigilo, foi desclassificado documento que continha informação reservada. Assertiva: o documento manterá apenas a primeira parte do CIDIC, formada pelo Número Único de Protocolo, e, por ter cessado a restrição de acesso, fica dispensada a guarda do histórico das alterações do código.
+comentario: Errado. Com a desclassificação, a informação ou o documento mantém apenas o Número Único de Protocolo, primeira parte do CIDIC (art. 51, § 1º), o que torna correta a primeira afirmação. O histórico das alterações do CIDIC, porém, deve ser guardado, para fins de gestão documental (art. 53), e o decreto não dispensa essa guarda após a desclassificação.
 
 === d78-43
 gab: C
@@ -531,11 +533,11 @@ comentario: Certo. As áreas e instalações que contenham documento com informa
 gab: E
 tema: adm-lai
 ref: dec7845 47
-trecho: O material de acesso restrito poderá ser transportado por empresas contratadas, adotadas as medidas necessárias à manutenção do sigilo das informações
+trecho: As medidas necessárias para a segurança do material transportado serão prévia e explicitamente estabelecidas em contrato
 armadilha: fecho
-dif: 2
-enunciado: O meio de transporte usado no deslocamento de material de acesso restrito é de responsabilidade do custodiante e leva em conta o grau de sigilo das informações, razão pela qual o decreto veda que o transporte seja confiado a empresas contratadas.
-comentario: Errado. O material de acesso restrito pode ser transportado por empresas contratadas, adotadas as medidas necessárias à manutenção do sigilo (art. 47, § 1º), que devem ser prévia e explicitamente estabelecidas em contrato (§ 2º). A primeira parte reproduz o caput.
+dif: 3
+enunciado: O material de acesso restrito pode ser transportado por empresas contratadas, sendo o meio de transporte de responsabilidade do custodiante, e as medidas de segurança do material transportado, por dependerem do grau de sigilo das informações, podem ser fixadas pelo custodiante a cada deslocamento, sem necessidade de previsão contratual.
+comentario: Errado. As medidas necessárias para a segurança do material transportado devem ser prévia e explicitamente estabelecidas em contrato (art. 47, § 2º). O restante está correto: o transporte por empresas contratadas é admitido (§ 1º), e o meio de transporte é de responsabilidade do custodiante e considera o grau de sigilo das informações (caput).
 
 === d78-54
 gab: E
