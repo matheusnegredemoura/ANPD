@@ -69,7 +69,7 @@ await passo('nível 30 na Jornada', async () => {
 
 await passo('um item respondido destrava o que os números permitem', async () => {
   await abrirRoteiro(p);
-  await p.click('[data-acao="iniciar-dia"]');
+  await p.click('#folha [data-acao="iniciar-dia"]');
   await p.waitForSelector('#sessao:not([hidden])');
   const t0 = Date.now();
   await responder(p);

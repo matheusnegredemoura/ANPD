@@ -27,8 +27,9 @@ for (let i = 0; i < 12; i++) {
   await responder(p, i % 3 ? 'c' : 'e');
   await p.click('[data-acao="proximo"]');
 }
-// Pelo menos metade de cada fatia vem de itens reais inéditos (os irmãos de texto podem passar disso)
-conferir('simulado traz itens reais', reais >= 4, reais + ' de 12');
+// A amostra (itens ímpares, 1 a 23) entra na P2, em que Riscos e Metodologia têm poucos itens reais e a reserva do
+// simulado semanal fica com parte deles: no simulado curto, pelo menos um quarto da amostra é de itens reais
+conferir('simulado traz itens reais', reais >= 3, reais + ' de 12');
 await p.click('[data-acao="entregar"]');
 await p.click('[data-acao="confirmar-entrega"]');
 await p.waitForSelector('.placar');

@@ -38,6 +38,7 @@ const s3 = await segundos();
 await p.clock.runFor(60000);
 conferir('pausado, não conta', (await segundos()) === s3, s3 + ' → ' + (await segundos()));
 await p.mouse.wheel(0, 200);
+await p.waitForTimeout(200); // a roda chega em tempo real; sem esperar, o relógio falso anda antes de o app registrar o uso
 await p.clock.runFor(20000);
 conferir('rolar a tela retoma', !/pausado/.test((await crono.textContent()) || '') && (await segundos()) > s3);
 
