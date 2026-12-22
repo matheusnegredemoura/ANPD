@@ -96,16 +96,23 @@ function refsDaAula(st) {
   return { mapa: new Map([...porNum].filter(([, k]) => k)), lei: leis.length === 1 ? leis[0] : null };
 }
 function caixaRefs(base) { const box = 'art-' + (++nCaixaArt); return [Object.assign({}, base, { box }), '<div class="art-inline" id="' + box + '" hidden></div>']; }
+// Partes par, modelo e itens (11b-partes-aula.js) são opcionais. Os itens embutidos não aparecem com sessão aberta (aula
+// revista no meio dela); a parte que só tinha itens e ficou sem nenhum (id que saiu do banco) some inteira
+const CONTEUDO_PARTE = ['texto', 'lista', 'passos', 'tabela', 'par', 'modelo', 'depois'].concat(CAIXAS_AULA.map(([k]) => k));
 function htmlParteAula(p, i, base) {
+  const itens = p.itens && !sessao ? htmlItensAula(p.itens) : '';
+  if (p.itens && !itens && !CONTEUDO_PARTE.some((k) => p[k])) return '';
   const [refs, caixa] = caixaRefs(base);
   let h = '<section class="parte"><h3><span class="parte-n">' + (i + 1) + '</span><span>' + grifarProsa(p.t) + '</span></h3>';
   if (p.texto) h += '<p>' + grifarProsa(p.texto, refs) + '</p>';
   if (p.lista) h += '<ul class="lista-chave">' + p.lista.map((x) => '<li>' + grifarProsa(x, refs) + '</li>').join('') + '</ul>';
   if (p.passos) h += '<ol class="passos">' + p.passos.map((x) => '<li>' + grifarProsa(x, refs) + '</li>').join('') + '</ol>';
   if (p.tabela) h += htmlTabelaAula(p.tabela, refs);
+  if (p.par) h += htmlParAula(p.par);
+  if (p.modelo) h += htmlModeloAula(p.modelo, p.ache === true);
   if (p.depois) h += '<p>' + grifarProsa(p.depois, refs) + '</p>';
   for (const [k, rot] of CAIXAS_AULA) if (p[k]) h += '<div class="caixa cx-' + k + '"><span class="rotulo">' + rot + '</span><p>' + grifarProsa(p[k], refs) + '</p></div>';
-  return h + caixa + '</section>';
+  return h + itens + caixa + '</section>';
 }
 function htmlAula(st) {
   const li = st.licao, base = refsDaAula(st);
