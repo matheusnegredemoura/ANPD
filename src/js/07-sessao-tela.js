@@ -440,7 +440,7 @@ function contagemCausas() {
 function renderExplicacao(q) {
   let html = '<div class="explica"><span class="gab">Gabarito' + (q.o ? (/preliminar/.test(q.pv) ? ' preliminar da banca' : gabConferido(q) ? (/na lei/.test(q.pv) ? ' conferido na lei' : ' conferido no texto') : ' oficial') : '') + ': ' + nomeGab(q) + ' · armadilha: ' + esc(D.armadilhas[q.a] || q.a) + '</span>';
   if (q.o || (q.ad && q.pv)) html += '<p class="pequeno mudo">' + esc(q.pv) + '</p>';
-  html += '<p>' + marcarTermos(q.c, 3) + '</p>';
+  html += comentarioHtml(q.c);
   if (q.t && q.t.length) {
     html += '<div class="citacao">' + q.t.map((t, k) => '<q>' + trechoEmContexto(q, t, (TRECHO_POS.get(q.id) || [])[k]) + '</q>').join('') + '<span class="fonte">' + esc(q.r) + '</span>' +
       (q.art && ARTI.get(chave(q.l, q.art)) ? '<div>' + botaoArt(chave(q.l, q.art), q.id) + '</div>' : '') + '</div>';
