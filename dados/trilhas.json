@@ -4621,7 +4621,7 @@
           "id": "gr-processo",
           "nome": "Fundamentos e processo de gestão de riscos",
           "resumo": "O que é risco, os princípios, a estrutura e as etapas do processo da ISO 31000, e como a gestão de riscos é exigida no Executivo federal.",
-          "simples": "Risco é a chance de acontecer algo que atrapalhe, ou ajude, o que a organização quer alcançar. Gerir riscos é decidir antes do problema: descobrir o que pode acontecer, medir o tamanho, escolher o que fazer e acompanhar. A referência mundial é a ISO 31000, que traz princípios, uma estrutura e um processo em etapas. No Executivo federal isso é obrigação: a IN Conjunta MP/CGU 1/2016 e o Decreto 9.203/2017 mandam cada órgão ter política de riscos, responsáveis definidos e controles proporcionais aos riscos.",
+          "simples": "Risco é a chance de acontecer algo que atrapalhe, ou ajude, o que a organização quer alcançar. Gerir riscos é decidir antes do problema: descobrir o que pode acontecer, medir o tamanho, escolher o que fazer e acompanhar. A referência mundial é a ISO 31000, que traz princípios, uma estrutura e um processo em etapas. No Executivo federal isso é obrigação: a IN Conjunta MP/CGU 1/2016 manda cada órgão ter política de gestão de riscos e um responsável por cada risco, e o Decreto 9.203/2017 manda a alta administração manter um sistema de gestão de riscos e controles internos.",
           "artigos": [
             "inmpcgu1:2",
             "inmpcgu1:15",
@@ -4700,7 +4700,7 @@
                 "porque": "Não existe risco zero. O objetivo é levar os riscos a **níveis aceitáveis** e aumentar a probabilidade de alcançar os objetivos (IN, art. 15, II), e não eliminar todos os riscos."
               },
               {
-                "t": "O que é risco: ISO × IN × Decreto",
+                "t": "Risco e gestão de riscos: ISO × IN × Decreto",
                 "tabela": {
                   "cab": [
                     "Fonte",
@@ -4759,7 +4759,7 @@
                 "t": "O processo, etapa por etapa",
                 "passos": [
                   "**Escopo, contexto e critérios**: onde o processo se aplica, o ambiente externo e interno e os **critérios de risco**, a régua que dirá se um risco é aceitável.",
-                  "**Identificação**: encontrar, reconhecer e descrever os riscos, inclusive os de fonte que a organização não controla.",
+                  "**Identificação**: encontrar, reconhecer e descrever os riscos, inclusive os de fonte que a organização não controla e os **emergentes** (novos ou em evolução, ainda sem dados históricos).",
                   "**Análise**: compreender a natureza do risco e chegar ao **nível de risco**; pode ser qualitativa, quantitativa ou combinada.",
                   "**Avaliação**: comparar o resultado da análise com os critérios de risco para decidir se é preciso agir; pode-se decidir manter só os controles existentes.",
                   "**Tratamento**: escolher e implementar as opções que modificam o risco."
@@ -4840,7 +4840,8 @@
                       "**pode avaliar** a política, os procedimentos e a eficácia dos controles; não implementa os controles do órgão nem fixa seus limites de exposição"
                     ]
                   ]
-                }
+                },
+                "depois": "No vocabulário ISO, quem tem a responsabilidade e a autoridade para gerenciar um risco é o **proprietário do risco**."
               },
               {
                 "t": "Decreto 9.203/2017: riscos dentro da governança",
@@ -4945,7 +4946,7 @@
               {
                 "t": "Por que medir",
                 "texto": "Os recursos são limitados, e os riscos, muitos. Medir serve para **priorizar**: tratar primeiro o que mais ameaça os objetivos.",
-                "porque": "Para a IN, mensurar um risco é estimar sua importância e calcular a **probabilidade e o impacto** de sua ocorrência (art. 2º, XI). Sem medida comum, cada área defenderia que o seu risco é o mais grave."
+                "porque": "Para a IN Conjunta MP/CGU 1/2016, mensurar um risco é estimar sua importância e calcular a **probabilidade e o impacto** de sua ocorrência (art. 2º, XI). Sem medida comum, cada área defenderia que o seu risco é o mais grave."
               },
               {
                 "t": "Probabilidade × impacto",
@@ -5108,7 +5109,9 @@
             "inmpcgu1:23",
             "cf88:3",
             "cf88:5",
-            "lei15211:16"
+            "lei15211:16",
+            "lgpd:4",
+            "lgpd:10"
           ],
           "licao": {
             "ideia": "Aqui o risco é medido **para a pessoa**, e não para a organização. O **relatório de impacto** documenta esses riscos; a **não discriminação** e os **grupos vulneráveis** pedem cuidado reforçado; e o **apetite ao risco** só vale **dentro da lei**.",
@@ -5184,36 +5187,20 @@
                     ]
                   ]
                 },
-                "porque": "Quem cria o risco (o agente de tratamento) não é quem o suporta (o titular). Por isso a lei manda considerar a **probabilidade e a gravidade** dos riscos (LGPD, art. 50, § 1º) e exige que o agente demonstre as medidas adotadas (art. 6º, X)."
+                "porque": "Quem cria o risco (o agente de tratamento) não é quem o suporta (o titular). Por isso, ao formular regras de boas práticas, os agentes consideram a **probabilidade e a gravidade** dos riscos (LGPD, art. 50, § 1º), e a lei exige que o agente demonstre as medidas adotadas (art. 6º, X)."
               },
               {
                 "t": "Relatório de impacto à proteção de dados",
                 "texto": "É a **documentação do controlador** que descreve os processos de tratamento que podem gerar riscos às **liberdades civis e aos direitos fundamentais**, com as medidas, salvaguardas e mecanismos de mitigação de risco (LGPD, art. 5º, XVII).",
-                "tabela": {
-                  "cab": [
-                    "Dispositivo",
-                    "Regra"
-                  ],
-                  "linhas": [
-                    [
-                      "art. 38, caput",
-                      "a ANPD **poderá determinar** ao controlador que elabore o relatório, inclusive de dados sensíveis, observados os segredos comercial e industrial"
-                    ],
-                    [
-                      "art. 38, parágrafo único",
-                      "conteúdo mínimo: tipos de dados coletados; metodologia da coleta e da garantia da segurança; análise do controlador sobre medidas, salvaguardas e mecanismos de mitigação"
-                    ],
-                    [
-                      "art. 32",
-                      "a ANPD pode solicitar a agentes do Poder Público a **publicação** de relatórios de impacto"
-                    ],
-                    [
-                      "art. 55-J, XIII",
-                      "cabe à ANPD regulamentar os relatórios para os casos de **alto risco** à garantia dos princípios gerais de proteção de dados"
-                    ]
-                  ]
-                },
-                "atencao": "O relatório é do **controlador**, e não do operador nem do encarregado. E a lei não manda elaborá-lo para todo e qualquer tratamento."
+                "lista": [
+                  "art. 38, caput: a ANPD **poderá determinar** ao controlador que elabore o relatório, inclusive de dados sensíveis, observados os segredos comercial e industrial",
+                  "art. 38, parágrafo único: o relatório traz, no mínimo, os tipos de dados coletados, a metodologia da coleta e da garantia da segurança e a análise do controlador sobre medidas, salvaguardas e mecanismos de mitigação",
+                  "art. 10, § 3º: a ANPD **poderá solicitar** o relatório quando o tratamento se fundar no legítimo interesse do controlador",
+                  "art. 4º, § 3º: nos tratamentos para fins exclusivos de segurança pública, defesa nacional, segurança do Estado ou investigação e repressão de infrações penais, a ANPD **deverá solicitar** relatórios aos responsáveis",
+                  "art. 32: a ANPD pode solicitar a agentes do Poder Público a **publicação** de relatórios de impacto",
+                  "art. 55-J, XIII: cabe à ANPD regulamentar os relatórios para os casos de **alto risco** à garantia dos princípios gerais de proteção de dados"
+                ],
+                "atencao": "O relatório é do **controlador**, e não do operador nem do encarregado. A lei não manda elaborá-lo para todo e qualquer tratamento. E só no art. 4º, § 3º, o verbo é **deverá**: nos demais, a ANPD **poderá**."
               },
               {
                 "t": "Tratamento de alto risco (Resolução CD/ANPD 2/2022, art. 4º)",
@@ -5296,7 +5283,7 @@
                     ],
                     [
                       "Titulares de dados sensíveis",
-                      "origem racial ou étnica, convicção religiosa, opinião política, saúde, vida sexual, dado genético ou biométrico: hipóteses de tratamento mais restritas (arts. 5º, II, e 11)"
+                      "origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou a organização religiosa, filosófica ou política, saúde, vida sexual, dado genético ou biométrico: hipóteses de tratamento mais restritas (arts. 5º, II, e 11)"
                     ]
                   ]
                 },
@@ -5315,7 +5302,7 @@
                     [
                       "**Apetite**",
                       "quanto risco estou disposto a aceitar?",
-                      "nível de risco que a organização está disposta a aceitar (IN, art. 2º, II); visão ampla, ligada à estratégia"
+                      "nível de risco que a organização está disposta a aceitar (IN MP/CGU 1/2016, art. 2º, II); visão ampla, ligada à estratégia"
                     ],
                     [
                       "**Tolerância**",
@@ -5339,7 +5326,7 @@
                   "custo-benefício escolhe **entre medidas lícitas**; não autoriza violar direito fundamental de terceiro",
                   "a gestão de riscos pública é **subordinada ao interesse público** (IN, art. 14, I)"
                 ],
-                "ex": "Um órgão acha caro cifrar a base de dados de saúde e resolve aceitar o risco de vazamento. A decisão não se sustenta: a LGPD impõe medidas de segurança aptas a proteger os dados (art. 46)."
+                "ex": "Um órgão acha caro proteger a base de dados de saúde e resolve aceitar o risco de vazamento, sem adotar medida alguma. A decisão não se sustenta: a LGPD impõe medidas de segurança aptas a proteger os dados (art. 46)."
               }
             ]
           },
@@ -5361,7 +5348,7 @@
           "id": "gr-controles",
           "nome": "Controles e monitoramento",
           "resumo": "Controles preventivos, detectivos e corretivos, os componentes do COSO, o modelo das três linhas, o monitoramento contínuo e os indicadores.",
-          "simples": "Controle é tudo o que a organização faz para manter o risco no nível desejado: uma regra, uma conferência, uma senha. Há controles que evitam o problema (preventivos), que avisam que ele aconteceu (detectivos) e que consertam o estrago (corretivos). O COSO organiza o controle interno em cinco componentes, e o modelo das três linhas diz quem faz o quê: a gestão controla, áreas especializadas apoiam e supervisionam, e a auditoria interna avalia com independência. Indicadores mostram se o risco está subindo e se os controles funcionam.",
+          "simples": "Controle é tudo o que a organização faz para manter o risco no nível desejado: uma regra, uma conferência, uma senha. Há controles que evitam o problema (preventivos), que avisam que ele aconteceu (detectivos) e que consertam o estrago (corretivos). O COSO, a referência mundial no assunto, organiza o controle interno em cinco componentes, e o modelo das três linhas diz quem faz o quê: a gestão controla, áreas especializadas apoiam e supervisionam, e a auditoria interna avalia com independência. Indicadores mostram se o risco está subindo e se os controles funcionam.",
           "artigos": [
             "inmpcgu1:2",
             "inmpcgu1:3",
@@ -5374,7 +5361,11 @@
             "inmpcgu1:14",
             "inmpcgu1:16",
             "dec9203:17",
-            "lei14133:169"
+            "lei14133:169",
+            "dec9203:18",
+            "res1:20",
+            "res1:21",
+            "res1:22"
           ],
           "licao": {
             "ideia": "Controle interno dá **segurança razoável** de que os objetivos serão alcançados. Ele pode ser **preventivo, detectivo ou corretivo**, organiza-se em **cinco componentes** (COSO), é operado pela **primeira linha**, supervisionado pela **segunda** e avaliado pela **terceira**, e precisa ser **monitorado** com indicadores.",
@@ -5462,10 +5453,11 @@
                   ]
                 },
                 "mnemo": "No diagrama **gravata-borboleta**, o evento fica no centro: entre as causas e o evento, as barreiras **preventivas**; entre o evento e as consequências, as medidas que atenuam o impacto.",
-                "atencao": "A IN classifica as atividades de controle em **preventivas ou detectivas**, manuais ou automatizadas (art. 11, III); o corretivo vem da doutrina. **Conciliação é detectiva**; **dupla aprovação prévia é preventiva**."
+                "atencao": "A IN classifica as atividades de controle em **preventivas ou detectivas**, manuais ou automatizadas (art. 11, III), e inclui entre elas a preparação prévia de **planos de contingência** (art. 16, VI); o nome corretivo vem da doutrina. **Conciliação é detectiva**; **dupla aprovação prévia é preventiva**."
               },
               {
                 "t": "Os cinco componentes (COSO e IN, art. 11)",
+                "texto": "**COSO** é a sigla do comitê norte-americano de entidades privadas cujos documentos se tornaram a referência mundial de controle interno. A IN adota os mesmos cinco componentes (art. 11).",
                 "tabela": {
                   "cab": [
                     "Componente",
@@ -5526,6 +5518,7 @@
               },
               {
                 "t": "Modelo das três linhas (IIA, 2020)",
+                "texto": "O **IIA** é o Instituto dos Auditores Internos, entidade internacional da profissão. Seu modelo distribui os papéis de gestão de riscos e controle entre a gestão e a auditoria interna.",
                 "tabela": {
                   "cab": [
                     "Papel",
@@ -5607,7 +5600,7 @@
                     ]
                   ]
                 },
-                "depois": "A alta administração estabelece, mantém, monitora e aperfeiçoa os controles; os demais servidores os operam e **comunicam as deficiências** (IN, art. 12)."
+                "depois": "A alta administração estabelece, mantém, monitora e aperfeiçoa os controles; os demais servidores os operam e **comunicam as deficiências** (IN, art. 12). A **auditoria interna governamental** avalia e melhora a eficácia dos processos de gerenciamento de riscos, dos controles e da governança, e planeja seus trabalhos com abordagem **baseada em risco** (Decreto 9.203, art. 18)."
               },
               {
                 "t": "Indicadores: risco × conformidade × efetividade",
@@ -5645,6 +5638,7 @@
                     ]
                   ]
                 },
+                "depois": "Na fiscalização da ANPD, o **Relatório de Ciclo de Monitoramento** avalia as atividades com indicadores e resultados (Resolução CD/ANPD 1/2021, art. 20). O **Mapa de Temas Prioritários**, bianual, traz os objetivos e, quando cabível, os indicadores que medem seu alcance (arts. 21 e 22).",
                 "atencao": "Conformidade não é efetividade: um controle pode ser cumprido à risca e não reduzir o risco. Na IN, a operação é **eficiente** quando consome o mínimo de recursos, **eficaz** quando cumpre os objetivos imediatos (metas) e **efetiva** quando alcança os resultados de médio e longo prazo (art. 10, §§ 3º a 5º)."
               }
             ]
@@ -5668,7 +5662,7 @@
           "id": "gr-tratamento",
           "nome": "Tratamento de riscos e remediação",
           "resumo": "Estratégias de resposta, plano de tratamento, medidas corretivas e preventivas, remediação de irregularidades e avaliação da efetividade.",
-          "simples": "Depois de medir o risco, é preciso decidir o que fazer com ele: desistir da atividade, reduzir a chance ou o estrago, dividir com alguém (um seguro, um contrato) ou aceitar de forma consciente. A decisão vira um plano, com responsável, prazo e recursos. Quando o problema já aconteceu, entra a remediação: corrigir a irregularidade, atacar a causa e conferir se a correção funcionou. A ANPD segue essa lógica ao fiscalizar: primeiro orienta e previne, com avisos e planos de conformidade, e só depois pune.",
+          "simples": "Depois de medir o risco, é preciso decidir o que fazer com ele: desistir da atividade, reduzir a chance ou o estrago, dividir com alguém (um seguro, um contrato) ou aceitar de forma consciente. A decisão vira um plano, com responsável, prazo e recursos. Quando o problema já aconteceu, entra a remediação: corrigir a irregularidade, atacar a causa e conferir se a correção funcionou. A ANPD segue essa lógica ao fiscalizar: em regra, orienta e previne, com avisos e planos de conformidade, antes de punir.",
           "artigos": [
             "inmpcgu1:16",
             "inmpcgu1:20",
@@ -5685,7 +5679,8 @@
             "res1:42",
             "lgpd:42",
             "lgpd:52",
-            "lei12846:7"
+            "lei12846:7",
+            "res1:43"
           ],
           "licao": {
             "ideia": "Responder a um risco é escolher entre **evitar, reduzir, compartilhar ou aceitar**. A escolha vira **plano de tratamento**. Diante de irregularidade, **corrige-se o efeito e a causa**, e só se encerra o ciclo depois de **verificar a efetividade** da medida.",
@@ -5760,7 +5755,7 @@
                       "evitar; assumir ou aumentar o risco para buscar uma oportunidade; remover a fonte; mudar a probabilidade; mudar as consequências; compartilhar; reter por decisão fundamentada"
                     ],
                     [
-                      "Guia PMBOK",
+                      "Guia PMBOK (gestão de projetos)",
                       "ameaças: escalar, prevenir, transferir, mitigar, aceitar; oportunidades: escalar, explorar, compartilhar, melhorar, aceitar"
                     ]
                   ]
@@ -5865,7 +5860,7 @@
                     ],
                     [
                       "Sanção",
-                      "punir a infração (LGPD, art. 52)"
+                      "punir a infração (LGPD, art. 52); a **advertência** já indica prazo para a adoção de medidas corretivas (art. 52, I)"
                     ]
                   ]
                 },
@@ -5927,6 +5922,7 @@
                     ]
                   ]
                 },
+                "depois": "Com o processo sancionador já em curso, o instrumento é outro, o **termo de ajustamento de conduta**: a proposta vai ao Conselho Diretor, a assinatura suspende o processo e o cumprimento integral leva ao arquivamento (art. 43).",
                 "atencao": "O plano **não exime** o agente das demais obrigações, e é **dele** o ônus de comprovar o resultado (art. 36, §§ 1º e 2º). Não atender a medida preventiva faz a atuação progredir e é **agravante** em processo sancionador (art. 32, § 2º)."
               },
               {
@@ -5972,7 +5968,8 @@
             "A banca diz que o seguro transfere integralmente o risco e a responsabilidade; o certo é que ele compartilha o risco e a organização segue afetada.",
             "A banca diz que ação corretiva elimina o efeito; o certo é que elimina a causa, e a correção é que elimina o efeito.",
             "A banca diz que o plano de conformidade é sanção; o certo é que é medida preventiva.",
-            "A banca diz que a auditoria interna acompanha as respostas ao risco; o certo é o gestor do risco."
+            "A banca diz que monitorar o risco ao longo do tempo cabe à auditoria interna; o certo é que cabe ao gestor do risco, e a auditoria avalia o processo.",
+            "A banca diz que assinar o plano de conformidade suspende o processo sancionador; o certo é que esse efeito é do termo de ajustamento de conduta."
           ]
         }
       ]
