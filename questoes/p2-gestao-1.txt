@@ -1,0 +1,566 @@
+bloco: gestao-publica
+// Gestão pública, lote A (GP 1.1, 1.2, 1.3, 1.5, 2.1 e 2.2 do edital do cargo 3): planejamento estratégico, planejamento
+// integrado (Decreto nº 9.203/2017 e PPA), cenários e prospecção, indicadores de desempenho e projetos. Itens autorais,
+// calibrados pelos itens reais da banca; os de norma foram conferidos com fontes/dec9203.txt e fontes/cf88.txt.
+
+// ---------- GP 1.1 Planejamento estratégico: evolução, deliberada × emergente, SWOT, PESTEL, OKRs ----------
+
+=== gpa-01
+gab: E
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: estratégia deliberada e emergente (Mintzberg)
+armadilha: fecho
+dif: 3
+enunciado: Na tipologia de Mintzberg, a estratégia realizada por uma organização resulta da combinação da estratégia deliberada com a estratégia emergente, entendida esta última como a parcela das intenções originais da direção que, em razão de mudanças no ambiente, não chegou a ser executada.
+comentario: Errado. A parcela pretendida que não chega a ser executada é a estratégia não realizada. Emergente é o padrão de ações que se consolida sem ter sido expressamente pretendido e que, somado à parte deliberada, forma a estratégia realizada. O erro está na definição dada à estratégia emergente.
+
+=== gpa-02
+gab: C
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: estratégia deliberada e emergente (Mintzberg)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: o plano estratégico de uma agência previa priorizar a fiscalização presencial. Durante o ciclo, sem deliberação da diretoria, as equipes passaram a resolver a maior parte dos casos por orientação e ajuste de conduta, prática que se consolidou. Assertiva: na terminologia de Mintzberg, essa prática é estratégia emergente e integra a estratégia realizada da agência, embora ausente do plano.
+comentario: Certo. Para Mintzberg, estratégia também é padrão: um conjunto consistente de ações que se forma na prática, sem intenção prévia declarada, é estratégia emergente. A estratégia realizada soma o que foi deliberado e executado ao que emergiu. A fiscalização presencial prevista e não praticada corresponde à estratégia não realizada.
+
+=== gpa-03
+gab: C
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: estratégia deliberada e emergente (Mintzberg)
+armadilha: comparacao
+dif: 3
+enunciado: Na concepção de Mintzberg, uma estratégia inteiramente deliberada suporia ausência de aprendizado durante a execução, e uma inteiramente emergente, ausência de controle sobre as ações; por isso, o autor trata as duas formas como extremos de um contínuo, em vez de alternativas entre as quais a organização deva optar.
+comentario: Certo. Mintzberg sustenta que estratégias puramente deliberadas ou puramente emergentes são raras: as primeiras excluiriam o aprendizado, e as segundas, o controle. As estratégias observadas combinam intenção e adaptação em graus variados, como na estratégia guarda-chuva, em que a direção fixa linhas gerais e os detalhes emergem.
+
+=== gpa-04
+gab: E
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: evolução conceitual
+armadilha: comparacao
+dif: 2
+enunciado: Na evolução do pensamento sobre planejamento, a etapa do planejamento de longo prazo distinguiu-se da etapa seguinte, a do planejamento estratégico, por já incorporar a análise das mudanças e descontinuidades do ambiente externo, ao passo que o planejamento estratégico se apoiava na projeção, para o futuro, das tendências observadas no passado.
+comentario: Errado. As características estão trocadas. O planejamento de longo prazo supunha que o futuro repetiria o passado e trabalhava com a extrapolação de tendências; o planejamento estratégico é que introduziu a análise do ambiente externo, com suas ameaças e oportunidades. A etapa posterior, da administração estratégica, integrou formulação, implementação e controle.
+
+=== gpa-05
+gab: C
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: crítica ao planejamento formal (Mintzberg)
+armadilha: interpretacao
+dif: 3
+enunciado: A crítica de Mintzberg ao planejamento estratégico formal sustenta que planejar é atividade de análise, enquanto a formação de estratégias depende de síntese; por essa razão, para o autor, os procedimentos formais de planejamento não criam estratégias, embora sejam úteis para programar, isto é, detalhar e operacionalizar, as estratégias já concebidas.
+comentario: Certo. Mintzberg distingue planejamento estratégico de pensamento estratégico: a análise decompõe objetivos em etapas, mas não produz a síntese de que nasce a estratégia. O papel próprio do planejamento formal seria o de programação estratégica, que esclarece e desdobra estratégias já existentes. A afirmação restritiva reproduz a tese do autor.
+
+=== gpa-06
+gab: E
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: análise SWOT
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: na análise SWOT de uma autarquia, a equipe de planejamento registrou três fatores: a falta de padronização dos procedimentos internos de fiscalização; a previsão de contingenciamento do orçamento pelo governo central; e o sistema próprio de triagem de denúncias, tido como referência no setor. Assertiva: o segundo fator, por prejudicar o desempenho da autarquia, deve ser classificado como fraqueza, a exemplo do primeiro, e não como ameaça.
+comentario: Errado. Fraquezas e forças são fatores internos, sob controle da organização; ameaças e oportunidades vêm do ambiente externo. A falta de padronização é fraqueza e o sistema de triagem é força, mas o contingenciamento, decidido fora da autarquia, é ameaça. O critério é a origem do fator, e não o fato de ele ser desfavorável.
+
+=== gpa-07
+gab: E
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: análise SWOT e posturas estratégicas (Djalma de Oliveira)
+armadilha: conceito
+dif: 3
+enunciado: Na análise SWOT cruzada, o predomínio de pontos fracos diante de ameaças do ambiente recomenda postura estratégica de sobrevivência, e o predomínio de pontos fortes diante de oportunidades, postura de desenvolvimento; já a combinação de pontos fortes com ameaças indica postura de crescimento.
+comentario: Errado. A combinação de pontos fortes com ameaças indica postura de manutenção: a organização usa suas forças para se defender do ambiente adverso. A postura de crescimento corresponde ao predomínio de pontos fracos em ambiente de oportunidades. As associações relativas a sobrevivência e a desenvolvimento estão corretas.
+
+=== gpa-08
+gab: C
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: análise PESTEL e análise SWOT
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: ao aplicar a análise PESTEL, a equipe de planejamento de um órgão registrou, no fator tecnológico, a difusão de sistemas de inteligência artificial generativa entre os agentes regulados e, no fator legal, a tramitação de projeto de lei que altera as competências do órgão. Assertiva: os dois registros são próprios do método e, levados à matriz SWOT, só podem alimentar os quadrantes de oportunidades e de ameaças.
+comentario: Certo. A PESTEL examina o macroambiente, isto é, fatores externos que a organização não controla. Por isso seus achados correspondem, na SWOT, a oportunidades ou ameaças. Forças e fraquezas resultam da análise interna, feita com outros instrumentos.
+
+=== gpa-09
+gab: C
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: OKRs, objetivos, resultados-chave e iniciativas (Doerr)
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: uma coordenação fixou o objetivo “tornar simples e rápido o atendimento ao titular de dados” e, entre os resultados-chave, incluiu “realizar quatro oficinas de capacitação dos atendentes no trimestre”. Assertiva: no método OKR, a realização das oficinas deveria figurar como iniciativa, em vez de resultado-chave, ainda que seja mensurável, porque descreve uma atividade a executar, e não o resultado que se pretende alcançar.
+comentario: Certo. O objetivo indica aonde se quer chegar; os resultados-chave medem se se chegou lá; as iniciativas são as ações e os projetos executados para mover os resultados-chave. Realizar oficinas é atividade: pode ser concluída sem que o atendimento fique mais rápido. Um resultado-chave adequado mediria o efeito, como a redução do tempo médio de resposta.
+
+=== gpa-10
+gab: E
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: OKRs comprometidos e aspiracionais (Doerr)
+armadilha: comparacao
+dif: 3
+enunciado: Na prática de OKRs descrita por Doerr, distinguem-se os objetivos comprometidos dos aspiracionais: nos primeiros, admite-se como bem-sucedido o atingimento apenas parcial dos resultados-chave, enquanto, nos segundos, espera-se o atingimento integral ao final do ciclo, não se admitindo resultado parcial, dada a prioridade que a direção lhes atribui.
+comentario: Errado. A relação está invertida. Objetivos comprometidos são aqueles que a organização se obriga a entregar por inteiro, no prazo. Os aspiracionais são deliberadamente ambiciosos, e o atingimento parcial é esperado e não significa fracasso.
+
+// ---------- GP 1.2 Planejamento integrado: estratégia, riscos, integridade, PPA, resultados e valor público ----------
+
+=== gpa-11
+gab: E
+tema: gp-estrategia
+ref: dec9203 17, II
+trecho: integração da gestão de riscos ao processo de planejamento estratégico e aos seus desdobramentos
+armadilha: extrapolacao
+dif: 2
+enunciado: Situação hipotética: uma autarquia federal aprovou seu plano estratégico e, só depois, encarregou a unidade de controle interno de mapear os riscos dos processos de trabalho operacionais, sem examinar os eventos capazes de comprometer a implementação da estratégia. Assertiva: a prática atende ao Decreto nº 9.203/2017, que dirige o sistema de gestão de riscos às atividades, aos processos de trabalho e aos projetos, ficando o planejamento estratégico sujeito a monitoramento de desempenho, e não a gestão de riscos.
+comentario: Errado. O art. 17 manda a alta administração manter sistema de gestão de riscos voltado aos riscos que possam impactar a implementação da estratégia, e o inciso II exige que a gestão de riscos se integre ao processo de planejamento estratégico e aos seus desdobramentos. Atividades, processos e projetos também são alcançados, em todos os níveis. O erro está em excluir o planejamento estratégico.
+
+=== gpa-12
+gab: C
+tema: gp-estrategia
+ref: dec9203 17, III
+trecho: observada a relação custo-benefício
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: ao tratar um risco de baixo impacto, a diretoria de uma fundação pública federal verificou que o controle proposto custaria mais do que a perda que poderia evitar e decidiu deixar de implantá-lo, registrando a justificativa. Assertiva: a decisão é compatível com o Decreto nº 9.203/2017, segundo o qual os controles internos devem guardar proporção com os riscos, considerada a relação entre custos e benefícios.
+comentario: Certo. Art. 17, III: os controles internos devem ser proporcionais aos riscos, consideradas suas causas, fontes, consequências e impactos, observada a relação custo-benefício. O decreto não exige um controle para cada risco identificado. Aceitar um risco pequeno, de forma documentada, é resposta admitida.
+
+=== gpa-13
+gab: C
+tema: gp-estrategia
+ref: dec9203 2, IV
+trecho: destinado a fornecer segurança razoável quanto à realização de seus objetivos
+armadilha: interpretacao
+dif: 3
+enunciado: Situação hipotética: uma autarquia mantém processo permanente de gestão de riscos, dirigido e monitorado por sua diretoria. Mesmo assim, deixou de alcançar um objetivo estratégico em razão de evento adverso que havia sido identificado e tratado. Assertiva: o insucesso, por si só, não demonstra descumprimento do Decreto nº 9.203/2017, que define a gestão de riscos como processo voltado a dar segurança razoável, e não garantia, de que os objetivos serão realizados.
+comentario: Certo. Art. 2º, IV: a gestão de riscos identifica, avalia e gerencia eventos que possam afetar a organização e destina-se a fornecer segurança razoável quanto à realização dos objetivos. Segurança razoável não é segurança absoluta, pois nenhum processo elimina a incerteza. O que o decreto exige é o processo permanente, estabelecido, direcionado e monitorado pela alta administração.
+
+=== gpa-14
+gab: E
+tema: gp-estrategia
+ref: dec9203 6
+trecho: Caberá à alta administração dos órgãos e das entidades
+armadilha: sujeito
+dif: 3
+enunciado: Pelo Decreto nº 9.203/2017, a responsabilidade por implementar e manter mecanismos, instâncias e práticas de governança em consonância com os princípios e as diretrizes nele estabelecidos é do comitê interno de governança de cada órgão ou entidade, ao qual a alta administração presta auxílio, observadas as normas e os procedimentos específicos aplicáveis.
+comentario: Errado. Os papéis estão trocados. O art. 6º atribui à alta administração implementar e manter os mecanismos, as instâncias e as práticas de governança. Ao comitê interno de governança cabe auxiliar a alta administração nessa tarefa, além de incentivar iniciativas de acompanhamento de resultados e elaborar manifestação técnica (art. 15-A).
+
+=== gpa-15
+gab: C
+tema: gp-estrategia
+ref: dec9203 4, III
+trecho: avaliar a concepção, a implementação e os resultados das políticas e das ações prioritárias
+armadilha: literal
+dif: 2
+enunciado: Entre as diretrizes da governança pública fixadas no Decreto nº 9.203/2017, a que trata de monitoramento e avaliação vai além dos resultados e abrange também o desenho e a execução das políticas e das ações prioritárias, com a finalidade de assegurar o alinhamento às diretrizes estratégicas.
+comentario: Certo. Art. 4º, III: monitorar o desempenho e avaliar a concepção, a implementação e os resultados das políticas e das ações prioritárias, para assegurar que as diretrizes estratégicas sejam observadas. A avaliação cobre o desenho, a execução e os efeitos, o que liga o acompanhamento de resultados à estratégia.
+
+=== gpa-16
+gab: C
+tema: gp-estrategia
+ref: dec9203 4, VII
+trecho: aferir, sempre que possível, seus custos e benefícios
+armadilha: excecao
+dif: 2
+enunciado: No Decreto nº 9.203/2017, a diretriz de avaliar propostas de criação, expansão ou aperfeiçoamento de políticas públicas alcança também as propostas de concessão de incentivos fiscais, e a aferição dos respectivos custos e benefícios é exigida sempre que possível, sem caráter incondicional.
+comentario: Certo. Art. 4º, VII: avaliar as propostas de criação, expansão ou aperfeiçoamento de políticas públicas e de concessão de incentivos fiscais e aferir, sempre que possível, seus custos e benefícios. A ressalva é da própria norma. A diretriz traz para a decisão sobre políticas a lógica da análise prévia de custos e benefícios.
+
+=== gpa-17
+gab: E
+tema: gp-estrategia
+ref: dec9203 19, III
+trecho: análise, avaliação e gestão dos riscos associados ao tema da integridade
+armadilha: rol
+dif: 3
+enunciado: Situação hipotética: um ministério instituiu programa de integridade com apoio declarado da alta administração, unidade responsável pela implementação e monitoramento contínuo de seus atributos, mas deixou de fora a análise dos riscos de integridade, por entender que riscos são matéria exclusiva do sistema de gestão de riscos e controles internos. Assertiva: a falta da análise de riscos não impede que se considere o programa estruturado em todos os eixos exigidos pelo Decreto nº 9.203/2017.
+comentario: Errado. O art. 19 estrutura o programa de integridade em eixos, e um deles é a análise, avaliação e gestão dos riscos associados ao tema da integridade (inciso III). O programa descrito atende aos incisos I, II e IV, mas não a esse. A existência do sistema de gestão de riscos do art. 17 não substitui o eixo próprio do programa de integridade.
+
+=== gpa-18
+gab: C
+tema: gp-estrategia
+ref: dec9203 18
+trecho: realização de trabalhos de avaliação e consultoria de forma independente
+armadilha: sujeito
+dif: 3
+enunciado: Segundo o Decreto nº 9.203/2017, a auditoria interna governamental realiza, com independência, trabalhos de avaliação e também de consultoria e planeja suas atividades com abordagem baseada em risco; quanto ao gerenciamento de riscos, aos controles e à governança, cabe-lhe avaliar e melhorar a eficácia desses processos, e não estabelecer o sistema de gestão de riscos da organização.
+comentario: Certo. Art. 18: a auditoria interna deve adicionar valor e melhorar as operações, avaliando e melhorando a eficácia dos processos de gerenciamento de riscos, dos controles e da governança. Para isso realiza trabalhos de avaliação e de consultoria (inciso I) e adota abordagem baseada em risco no planejamento de suas atividades (inciso II). Estabelecer, manter, monitorar e aprimorar o sistema de gestão de riscos cabe à alta administração (art. 17).
+
+=== gpa-19
+gab: C
+tema: gp-estrategia
+ref: cf88 165, § 16
+trecho: os resultados do monitoramento e da avaliação das políticas públicas
+armadilha: literal
+dif: 3
+enunciado: Por força de emenda constitucional, as leis do plano plurianual (PPA), de diretrizes orçamentárias e do orçamento anual têm de levar em conta, naquilo que couber, o que o monitoramento e a avaliação das políticas públicas revelarem; essa avaliação é dever dos próprios órgãos e entidades da administração pública, que a realizam individual ou conjuntamente.
+comentario: Certo. Art. 165, § 16: as leis orçamentárias devem observar, no que couber, os resultados do monitoramento e da avaliação das políticas públicas previstos no § 16 do art. 37. Este último atribui a avaliação aos órgãos e entidades da administração pública, individual ou conjuntamente, com divulgação do objeto avaliado e dos resultados. Os dois dispositivos ligam o ciclo de avaliação ao de planejamento e orçamento.
+
+=== gpa-20
+gab: E
+tema: gp-estrategia
+ref: dec9203 2, II
+trecho: ou de alguns grupos específicos reconhecidos como destinatários legítimos de bens e serviços públicos
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um programa federal oferece tecnologia assistiva a pessoas com deficiência visual e, segundo avaliação independente, ampliou de forma efetiva a autonomia desse público, sem efeito mensurável sobre o restante da população. Assertiva: à luz do Decreto nº 9.203/2017, os resultados do programa não configuram valor público, conceito que pressupõe a modificação de aspectos do conjunto da sociedade.
+comentario: Errado. Art. 2º, II: valor público são os produtos e resultados que respondem de forma efetiva e útil a necessidades de interesse público e modificam aspectos do conjunto da sociedade ou de alguns grupos específicos reconhecidos como destinatários legítimos de bens e serviços públicos. O benefício concentrado em um grupo legítimo é suficiente. O item tomou uma das hipóteses do conceito como se fosse requisito.
+
+// ---------- GP 1.3 Cenários e prospecção estratégica: tendências, incertezas críticas e resiliência ----------
+
+=== gpa-21
+gab: C
+tema: gp-estrategia
+ref: doutrina Planejamento por cenários prospectivos (Schwartz)
+armadilha: interpretacao
+dif: 2
+enunciado: A utilidade de um exercício de cenários prospectivos não se mede pelo acerto das narrativas: ainda que nenhum dos cenários construídos venha a se realizar, o exercício terá cumprido sua função se tiver ampliado as hipóteses consideradas pelos decisores e tornado a estratégia menos dependente de um futuro único.
+comentario: Certo. Cenários não são previsões. No planejamento por cenários, o propósito é questionar os pressupostos dos decisores e preparar a organização para futuros diferentes, e não adivinhar qual deles ocorrerá. Por isso a qualidade do exercício se avalia pela plausibilidade e coerência das narrativas e pelo efeito sobre as decisões presentes.
+
+=== gpa-22
+gab: E
+tema: gp-estrategia
+ref: doutrina Planejamento por cenários prospectivos: etapas do método (Schwartz)
+armadilha: fecho
+dif: 3
+enunciado: No método de construção de cenários proposto por Schwartz, o trabalho começa pelo levantamento amplo das forças motrizes do macroambiente, e só ao final, com os cenários já redigidos, define-se a questão ou decisão focal a que eles deverão servir, para que a escolha da questão não enviese a análise do ambiente.
+comentario: Errado. A ordem está invertida. Schwartz parte da questão ou decisão focal da organização e só então identifica os fatores-chave e as forças motrizes que a afetam, hierarquizando-os por importância e incerteza. É a questão focal que dá relevância aos cenários; sem ela, as narrativas ficam genéricas e não orientam decisões.
+
+=== gpa-23
+gab: C
+tema: gp-estrategia
+ref: doutrina Planejamento por cenários prospectivos: elementos predeterminados e incertezas críticas (Schwartz)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: em oficina de cenários sobre a atuação de uma agência reguladora nos próximos dez anos, a equipe identificou, como fator de alto impacto e de ocorrência praticamente certa, a entrada em vigor, em data já fixada em lei, de novas obrigações para o setor regulado. Assertiva: pelo método de Schwartz, esse fator deve ser tratado como elemento predeterminado, presente em todos os cenários, em vez de incerteza crítica a ser usada para diferenciá-los.
+comentario: Certo. Schwartz separa os elementos predeterminados, cujo desdobramento é praticamente certo no horizonte do estudo, das incertezas críticas, que são importantes e imprevisíveis. Os cenários diferenciam-se pelas incertezas críticas; o que é predeterminado aparece em todos eles. Um fator pode ter alto impacto e, ainda assim, não servir de eixo, por faltar-lhe incerteza.
+
+=== gpa-24
+gab: C
+tema: gp-estrategia
+ref: doutrina Planejamento por cenários prospectivos: etapas do método (Schwartz)
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: concluída a redação de quatro cenários, a equipe de prospecção de uma autarquia selecionou um conjunto de indicadores e sinais a acompanhar nos anos seguintes, cada qual associado a um dos cenários. Assertiva: a providência integra o método de Schwartz e serve para a organização perceber cedo para qual cenário o ambiente se encaminha, sem que isso converta os cenários em previsões.
+comentario: Certo. A última etapa do método de Schwartz é a seleção de indicadores e sinalizadores iniciais, depois de exploradas as implicações de cada cenário para a decisão focal. O acompanhamento desses sinais permite ajustar a estratégia a tempo. Os cenários continuam sendo futuros alternativos plausíveis, e não apostas sobre o que ocorrerá.
+
+=== gpa-25
+gab: E
+tema: gp-estrategia
+ref: doutrina Prospectiva estratégica: atitudes diante do futuro (Godet)
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: antevendo o aumento de incidentes de segurança com dados pessoais nos anos seguintes, uma autoridade reforçou a equipe de resposta e elaborou planos de contingência, mas não adotou medidas destinadas a alterar o comportamento dos agentes regulados. Assertiva: na tipologia de atitudes diante do futuro difundida por Godet, a conduta da autoridade é proativa, pois se antecipa a uma mudança esperada em vez de apenas reagir a ela.
+comentario: Errado. Preparar-se para uma mudança antecipada é atitude pré-ativa. Na tipologia de Godet, proativa é a atitude de quem age para provocar as mudanças desejadas, o que a autoridade não fez. As demais atitudes são a passiva, de quem sofre a mudança, e a reativa, de quem só age depois do fato.
+
+=== gpa-26
+gab: C
+tema: gp-estrategia
+ref: doutrina Cenários prospectivos: abordagens exploratória e normativa
+armadilha: conceito
+dif: 2
+enunciado: Situação hipotética: uma agência definiu a situação que deseja ter alcançado em 2035, com conformidade elevada do setor regulado e baixo volume de litígios, e, a partir dessa imagem, reconstituiu de trás para frente os marcos e as decisões necessários para chegar a ela. Assertiva: o procedimento corresponde ao backcasting, próprio de cenários normativos, e difere da abordagem exploratória, que parte do presente e das forças em curso para chegar a futuros possíveis.
+comentario: Certo. Cenários normativos partem de um futuro desejado e buscam o caminho que leva a ele; o backcasting é a técnica que faz esse percurso retroativo. Cenários exploratórios seguem o sentido inverso: partem da situação atual e das tendências e incertezas para descrever futuros alternativos. As duas abordagens podem ser combinadas em um mesmo estudo.
+
+=== gpa-27
+gab: E
+tema: gp-estrategia
+ref: doutrina Prospectiva estratégica: previsão e prospecção (Godet)
+armadilha: fecho
+dif: 3
+enunciado: Para a prospectiva estratégica de Godet, o futuro não é único nem predeterminado, cabendo ao estudo prospectivo explicá-lo a partir do passado, mediante a extrapolação de relações quantitativas estáveis entre as variáveis do sistema estudado, de modo a reduzir a incerteza que cerca a decisão.
+comentario: Errado. A primeira parte está certa: a prospectiva vê o futuro como múltiplo e aberto à ação dos atores. A explicação do futuro pelo passado, com variáveis quantitativas e relações estáveis, caracteriza a previsão clássica, que Godet critica. A prospectiva adota visão global, considera variáveis qualitativas e relações que mudam, e combina métodos qualitativos e quantitativos.
+
+=== gpa-28
+gab: E
+tema: gp-estrategia
+ref: doutrina Prospecção estratégica: tendências de peso e fatos portadores de futuro
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: no monitoramento do ambiente, a equipe de prospecção de um órgão registrou os primeiros casos, ainda isolados, de consumidores que delegam a agentes autônomos de inteligência artificial a contratação de serviços em seu nome. Assertiva: o registro corresponde ao que a prospectiva denomina tendência de peso, e não a fato portador de futuro, uma vez que aponta para transformação de grande alcance nas relações de consumo.
+comentario: Errado. Tendência de peso é movimento já consolidado, de direção estável o bastante para ser projetado no horizonte do estudo, como a digitalização dos serviços. O caso descrito, incipiente e de pequena dimensão presente, mas com potencial de grandes consequências, é fato portador de futuro, também chamado sinal fraco. O alcance potencial da mudança não transforma o sinal em tendência.
+
+=== gpa-29
+gab: C
+tema: gp-estrategia
+ref: doutrina Cenários prospectivos e resiliência institucional: estratégias robustas
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: ao testar duas alternativas estratégicas nos quatro cenários que havia construído, a diretoria de uma autarquia verificou que a alternativa A tinha o melhor desempenho em um cenário e fracassava nos outros três, enquanto a alternativa B tinha desempenho satisfatório em todos, sem ser a melhor em nenhum. Assertiva: sob a ótica da resiliência institucional, B é a opção robusta, e sua escolha se justifica ainda que ela não maximize o resultado em nenhum cenário isolado.
+comentario: Certo. Testar a estratégia contra cada cenário serve para identificar opções robustas, isto é, as que se sustentam em futuros diferentes. A alternativa A é uma aposta: só funciona se um cenário específico se confirmar. Quando a incerteza é alta, a robustez pesa mais do que o melhor resultado em um único futuro.
+
+=== gpa-30
+gab: C
+tema: gp-estrategia
+ref: doutrina Prospecção estratégica e resiliência institucional
+armadilha: causalidade
+dif: 3
+enunciado: A resiliência institucional, entendida como a capacidade de a organização antecipar choques, absorvê-los e adaptar-se preservando suas funções essenciais, depende em parte de folgas e redundâncias; por isso, a eliminação de toda capacidade ociosa em nome da eficiência tende a reduzi-la.
+comentario: Certo. Reservas de pessoal, de orçamento e de sistemas, que em tempos normais parecem desperdício, são o que permite manter serviços essenciais durante uma crise. Há tensão entre eficiência de curto prazo e resiliência. A gestão prospectiva busca o equilíbrio: identifica as funções críticas e preserva nelas a margem necessária.
+
+=== gpa-31
+gab: E
+tema: gp-estrategia
+ref: doutrina Cenários prospectivos: escolas de construção (Godet; Schwartz)
+armadilha: comparacao
+dif: 3
+enunciado: Entre as abordagens de construção de cenários, a de Godet caracteriza-se por não recorrer à quantificação e por tratar os cenários como igualmente plausíveis, ao passo que a de lógica intuitiva, associada a Schwartz, apoia-se na atribuição de probabilidades a hipóteses, por meio de métodos de impactos cruzados, para chegar aos cenários mais prováveis.
+comentario: Errado. As características estão trocadas. A escola de Godet é a mais formalizada: usa análise estrutural, análise do jogo de atores e impactos cruzados probabilísticos, com consulta a especialistas, para hierarquizar cenários. A abordagem de Schwartz é qualitativa e narrativa, e nela se evita atribuir probabilidades aos cenários.
+
+=== gpa-32
+gab: E
+tema: gp-estrategia
+ref: doutrina Cenários prospectivos: conceito de cenário (Godet)
+armadilha: conceito
+dif: 3
+enunciado: Na concepção de Godet, um cenário prospectivo consiste na descrição coerente de uma situação futura, não sendo necessário explicitar o encadeamento de acontecimentos que conduz da situação de origem a essa situação futura, tarefa que cabe ao plano de ação elaborado depois de escolhido o cenário.
+comentario: Errado. Para Godet, o cenário é o conjunto formado pela descrição de uma situação futura e pelo encaminhamento dos acontecimentos que permitem passar da situação de origem a ela. A trajetória faz parte do cenário e é o que permite verificar sua coerência e plausibilidade. Uma imagem final sem o caminho é incompleta.
+
+// ---------- GP 1.5 Indicadores de desempenho: cadeia de valor, atributos de qualidade e monitoramento ----------
+
+=== gpa-33
+gab: C
+tema: ge-desempenho
+ref: doutrina Indicadores de desempenho na cadeia de valor (Guia Referencial para Medição de Desempenho)
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: para acompanhar um programa de fiscalização, uma agência adotou quatro indicadores: horas de auditor alocadas; número de fiscalizações concluídas; percentual de agentes fiscalizados que passaram a cumprir a norma; e variação do número de incidentes com dano aos titulares de dados no setor. Assertiva: na cadeia de valor, o segundo indicador mede produto, o terceiro, resultado, e o quarto, impacto, ao passo que o primeiro mede insumo.
+comentario: Certo. Horas de auditor são recursos consumidos (insumo). Fiscalizações concluídas são o que o programa entrega (produto). A mudança de comportamento dos fiscalizados é o efeito direto das entregas sobre o público-alvo (resultado). A redução de danos no setor é a mudança mais ampla e de prazo mais longo para a qual o programa contribui (impacto).
+
+=== gpa-34
+gab: E
+tema: ge-desempenho
+ref: doutrina Indicadores de desempenho: eficiência, eficácia e efetividade
+armadilha: comparacao
+dif: 2
+enunciado: Situação hipotética: uma unidade tinha a meta de analisar 1.200 processos no ano com 10 analistas. Ao final do exercício, havia analisado exatamente 1.200 processos, com o mesmo padrão de qualidade, mas empregando 8 analistas, pois dois foram cedidos a outra área em janeiro. Assertiva: em relação ao planejado, os indicadores da unidade registram ganho de eficácia, mantida a eficiência.
+comentario: Errado. Os conceitos estão trocados. A eficácia, que compara o entregue com a meta, ficou igual: 1.200 processos previstos e 1.200 analisados. A eficiência, que relaciona produtos e insumos, subiu: a produção por analista passou de 120 para 150 processos.
+
+=== gpa-35
+gab: C
+tema: ge-desempenho
+ref: doutrina Indicadores de desempenho: atributos de qualidade (Guia de indicadores do Ministério do Planejamento; Jannuzzi)
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: dois avaliadores, aplicando a mesma metodologia à mesma base de dados, chegaram a valores idênticos para o indicador “tempo médio de resposta ao titular”. Verificou-se depois que a fórmula do indicador computava apenas as demandas já respondidas, deixando de fora as pendentes havia mais tempo. Assertiva: o indicador mostrou-se confiável, mas tem a validade comprometida, pois não representa adequadamente o fenômeno que se pretende medir.
+comentario: Certo. Confiabilidade é a propriedade de o indicador produzir o mesmo resultado quando apurado por pessoas diferentes com o mesmo método, o que ocorreu. Validade é a capacidade de representar a realidade que se quer medir. Ao excluir as demandas pendentes, o indicador subestima o tempo de resposta. Um indicador pode ser confiável e, ainda assim, inválido.
+
+=== gpa-36
+gab: E
+tema: ge-desempenho
+ref: doutrina Indicadores de desempenho: atributos de qualidade (Guia de indicadores do Ministério do Planejamento; Jannuzzi)
+armadilha: comparacao
+dif: 3
+enunciado: Entre os atributos de qualidade dos indicadores, a sensibilidade corresponde à propriedade de o indicador refletir somente as alterações ligadas à dimensão de interesse, não sendo afetado por outros fatores, e a especificidade, à capacidade de captar tempestivamente as mudanças ocorridas nessa dimensão.
+comentario: Errado. As definições estão trocadas. Sensibilidade é a capacidade de o indicador reagir, a tempo, às mudanças do fenômeno medido. Especificidade é a propriedade de refletir apenas as alterações ligadas à dimensão de interesse. Um indicador sensível e pouco específico oscila também por causas alheias à política.
+
+=== gpa-37
+gab: C
+tema: ge-desempenho
+ref: doutrina Indicadores de desempenho: indicador, índice e meta
+armadilha: conceito
+dif: 2
+enunciado: Situação hipotética: no painel de desempenho de uma agência consta o seguinte registro: “tempo médio de conclusão dos processos sancionadores: 14 meses em 2026; alcançar 9 meses até 2028”. Assertiva: no registro, o tempo médio de conclusão é o indicador, o valor de 14 meses é o índice de referência, ou linha de base, e o valor de 9 meses até 2028 é a meta.
+comentario: Certo. O indicador é a medida: o que se mede e como. O índice é o valor que o indicador assume em determinado momento; o apurado no ponto de partida é o índice de referência, ou linha de base. A meta é o valor que se quer alcançar em prazo definido. Confundir indicador com meta é erro comum na elaboração de planos.
+
+=== gpa-38
+gab: E
+tema: ge-desempenho
+ref: doutrina Indicadores de desempenho: indicadores de resultado e vetores de desempenho (Kaplan e Norton)
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: no mapa estratégico de um órgão, o objetivo de elevar a satisfação dos usuários é acompanhado pelo índice de satisfação apurado em pesquisa anual, e o objetivo de capacitar os atendentes, pelo percentual de atendentes treinados no novo protocolo. Assertiva: na lógica de causa e efeito do Balanced Scorecard, o índice de satisfação funciona como vetor de desempenho (indicador de tendência) do percentual de atendentes treinados, que é o indicador de resultado.
+comentario: Errado. A relação está invertida. O percentual de atendentes treinados é o vetor de desempenho: antecede e ajuda a explicar o resultado. O índice de satisfação é o indicador de resultado, que mostra o efeito depois de ocorrido. Kaplan e Norton recomendam combinar os dois tipos, para que o painel explique como os resultados são obtidos.
+
+=== gpa-39
+gab: C
+tema: ge-desempenho
+ref: doutrina Indicadores de desempenho no monitoramento de políticas e de regulação
+armadilha: causalidade
+dif: 2
+enunciado: O monitoramento por indicadores, contínuo e feito durante a execução, permite verificar se as metas de uma política ou de uma norma regulatória estão sendo alcançadas; por si só, contudo, não autoriza atribuir à intervenção a variação observada em um indicador de impacto, conclusão que depende de avaliação capaz de isolar a influência de outros fatores.
+comentario: Certo. Monitorar é acompanhar, de forma rotineira, insumos, processos, produtos e resultados para corrigir rumos. Indicadores de impacto sofrem a influência de fatores externos à intervenção. Para afirmar que a política causou a mudança, é preciso avaliação com desenho que compare a situação observada com a que existiria sem a intervenção.
+
+=== gpa-40
+gab: E
+tema: ge-desempenho
+ref: doutrina Indicadores de desempenho no monitoramento de políticas e de regulação
+armadilha: causalidade
+dif: 3
+enunciado: No monitoramento de uma norma regulatória por indicadores, o número de autos de infração lavrados e o montante das multas aplicadas pela agência constituem indicadores de resultado da regulação, e não de produto, porquanto expressam a mudança de comportamento dos agentes regulados que a norma pretendia induzir.
+comentario: Errado. Autos lavrados e multas aplicadas medem o que a fiscalização produziu, isto é, são indicadores de produto. A mudança de comportamento dos regulados é resultado e se mede por outros indicadores, como a taxa de conformidade. Mais autuações podem até indicar o contrário do pretendido: que o descumprimento persiste.
+
+=== gpa-41
+gab: C
+tema: ge-desempenho
+ref: doutrina Indicadores de desempenho: modelo dos 6Es (Guia Referencial para Medição de Desempenho)
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: em licitação para adquirir licenças de software, um órgão obteve preço inferior ao de referência, mantidas as especificações de qualidade exigidas no edital. Assertiva: no modelo dos 6Es do desempenho, esse ganho é captado por indicador de economicidade, dimensão de esforço, ao passo que a eficiência, dimensão de resultado, relaciona os produtos gerados aos insumos consumidos.
+comentario: Certo. Economicidade refere-se à obtenção dos recursos ao menor custo, atendidos os requisitos de qualidade; ao lado de execução e excelência, é dimensão de esforço. Eficiência é dimensão de resultado e compara o que foi produzido com os insumos empregados. Comprar mais barato melhora a economicidade; a eficiência só aparece quando se mede o que foi produzido com o recurso.
+
+=== gpa-42
+gab: E
+tema: ge-desempenho
+ref: doutrina Indicadores de desempenho na cadeia de valor (Guia Referencial para Medição de Desempenho)
+armadilha: causalidade
+dif: 2
+enunciado: Ao longo da cadeia de valor, os indicadores de impacto medem as mudanças de médio e longo prazo para as quais a intervenção pretende contribuir e, por expressarem o propósito final da política, são, entre os tipos de indicador, os que a organização executora controla de modo mais direto.
+comentario: Errado. O grau de controle da organização diminui ao longo da cadeia. Insumos, processos e produtos estão sob sua governabilidade; resultados e, mais ainda, impactos dependem do comportamento do público e de fatores externos. Por isso os indicadores de impacto são os mais difíceis de atribuir à intervenção.
+
+// ---------- GP 2.1 Elaboração, análise e avaliação de projetos ----------
+
+=== gpa-43
+gab: C
+tema: ge-projetos
+ref: doutrina Análise de viabilidade de projetos: VPL e TIR
+armadilha: interpretacao
+dif: 3
+enunciado: Na análise de viabilidade de um projeto, o valor presente líquido (VPL) igual a zero, calculado à taxa mínima de atratividade, não significa prejuízo: indica que o projeto remunera o capital investido exatamente a essa taxa, hipótese em que a taxa interna de retorno (TIR) coincide com a taxa de desconto utilizada.
+comentario: Certo. O VPL desconta os fluxos pela taxa mínima de atratividade, que já embute a remuneração exigida do capital. VPL nulo quer dizer que o projeto paga exatamente essa remuneração, sem excedente. Como a TIR é, por definição, a taxa que zera o VPL, as duas taxas coincidem nesse caso.
+
+=== gpa-44
+gab: E
+tema: ge-projetos
+ref: doutrina Análise de viabilidade de projetos: VPL e TIR
+armadilha: numero
+dif: 3
+enunciado: Situação hipotética: um projeto exige investimento de R$ 100 mil hoje e gera uma única entrada líquida de R$ 110 mil daqui a um ano; a taxa mínima de atratividade adotada pelo órgão é de 12% ao ano. Assertiva: como a entrada supera o investimento em R$ 10 mil, o VPL do projeto, calculado à taxa mínima de atratividade, é positivo.
+comentario: Errado. A TIR do projeto é de 10% ao ano, inferior à taxa mínima de 12%. Descontada a 12%, a entrada de R$ 110 mil vale hoje cerca de R$ 98,2 mil, menos que o investimento, de modo que o VPL é negativo. O excedente nominal de R$ 10 mil ignora o valor do dinheiro no tempo.
+
+=== gpa-45
+gab: E
+tema: ge-projetos
+ref: doutrina Análise de viabilidade de projetos: VPL e TIR
+armadilha: comparacao
+dif: 3
+enunciado: Na comparação entre dois projetos mutuamente excludentes e de escalas diferentes, se a ordenação pela TIR divergir da ordenação pelo VPL, deve prevalecer a indicação da TIR, por se tratar de medida relativa de rentabilidade, que não depende do volume de recursos investido em cada projeto.
+comentario: Errado. No conflito entre os critérios, prevalece o VPL, que mede em valor absoluto a riqueza gerada à taxa de desconto adotada. Justamente por ser relativa, a TIR pode favorecer um projeto pequeno e muito rentável em prejuízo de um maior, que agregaria mais valor. Para projetos independentes e de fluxo convencional, os dois critérios levam à mesma decisão de aceitar ou rejeitar.
+
+=== gpa-46
+gab: C
+tema: ge-projetos
+ref: doutrina Análise de viabilidade de projetos: payback e VPL
+armadilha: numero
+dif: 3
+enunciado: Situação hipotética: o projeto A exige investimento de R$ 100 mil e gera entradas de R$ 50 mil em cada um dos dois primeiros anos, e nada depois; o projeto B exige o mesmo investimento e gera entradas de R$ 40 mil por ano durante cinco anos. Assertiva: pelo payback simples, A seria preferido a B, embora A tenha VPL negativo a qualquer taxa de desconto positiva, o que mostra o limite desse critério na avaliação de projetos.
+comentario: Certo. O projeto A recupera o investimento em dois anos, e o B, em dois anos e meio. Mas A apenas devolve o valor investido: descontadas a qualquer taxa positiva, suas entradas valem menos de R$ 100 mil. O payback simples ignora o valor do dinheiro no tempo e os fluxos posteriores à recuperação, que são o que dá valor ao projeto B.
+
+=== gpa-47
+gab: C
+tema: ge-projetos
+ref: doutrina Elaboração de projetos: business case e termo de abertura (Guia PMBOK 6ª edição)
+armadilha: sujeito
+dif: 3
+enunciado: Segundo o Guia PMBOK (6ª edição), o business case é documento de negócio que antecede o projeto e fundamenta sua autorização; por não ser documento do projeto, sua elaboração e sua manutenção cabem, em regra, ao patrocinador, e o gerente do projeto não o altera, embora possa fazer recomendações.
+comentario: Certo. O business case traz o estudo de viabilidade econômica e a justificativa do investimento, e serve de entrada para o termo de abertura. O Guia trata o business case e o plano de gerenciamento de benefícios como documentos de negócio, de responsabilidade do patrocinador. Ao gerente do projeto cabe mantê-los alinhados ao plano do projeto e recomendar ajustes.
+
+=== gpa-48
+gab: E
+tema: ge-projetos
+ref: doutrina Elaboração de projetos: business case e termo de abertura (Guia PMBOK 6ª edição)
+armadilha: conceito
+dif: 2
+enunciado: Situação hipotética: antes de decidir sobre a digitalização de seu acervo, a diretoria de uma agência pediu à área de planejamento documento que comparasse alternativas, estimasse custos e benefícios e demonstrasse a viabilidade econômica do investimento. Assertiva: pelo Guia PMBOK, o documento pedido é o termo de abertura do projeto, e não o business case, pois é no termo de abertura que se desenvolve o estudo de viabilidade econômica que fundamenta a decisão de investir.
+comentario: Errado. O documento descrito é o business case, elaborado antes do projeto para justificar o investimento. O termo de abertura vem depois: toma o business case como entrada, autoriza formalmente o projeto e dá ao gerente autoridade para aplicar recursos. Ele registra objetivos, requisitos e riscos em alto nível, mas não é o estudo de viabilidade.
+
+=== gpa-49
+gab: C
+tema: ge-projetos
+ref: doutrina Elaboração de projetos: business case e plano de gerenciamento de benefícios (Guia PMBOK 6ª edição)
+armadilha: interpretacao
+dif: 2
+enunciado: De acordo com o Guia PMBOK (6ª edição), os benefícios previstos no business case podem realizar-se depois do encerramento do projeto; por isso, o plano de gerenciamento de benefícios indica o responsável por acompanhá-los e o prazo em que devem ser alcançados, que pode estender-se além do ciclo de vida do projeto.
+comentario: Certo. O plano de gerenciamento de benefícios descreve como e quando os benefícios serão entregues e como serão medidos. Entre seus elementos estão os benefícios-alvo, o alinhamento estratégico, o prazo de realização, o responsável pelos benefícios e as métricas. Um sistema implantado, por exemplo, só gera economia depois de entrar em operação.
+
+=== gpa-50
+gab: E
+tema: ge-projetos
+ref: doutrina Avaliação de projetos: análise custo-benefício
+armadilha: absoluto
+dif: 3
+enunciado: Na análise custo-benefício de projetos, a razão benefício-custo superior a 1, calculada com valores presentes, equivale a VPL positivo; em consequência, na escolha entre projetos mutuamente excludentes e de portes diferentes, o de maior razão benefício-custo será sempre o que apresenta o maior VPL e, portanto, o que mais agrega valor.
+comentario: Errado. A primeira parte está certa: razão maior que 1 significa benefícios descontados superiores aos custos descontados, isto é, VPL positivo. A conclusão não se segue. A razão é medida relativa e não considera a escala: um projeto pequeno pode ter razão mais alta e VPL menor que um projeto grande. Para escolher entre excludentes, usa-se o VPL.
+
+=== gpa-51
+gab: E
+tema: ge-projetos
+ref: doutrina Avaliação de projetos: avaliação financeira e avaliação social (análise custo-benefício)
+armadilha: extrapolacao
+dif: 3
+enunciado: Na avaliação social de um projeto público, que adota o ponto de vista da sociedade e pode valer-se de preços-sombra, os tributos pagos pelo projeto são computados como custo e os subsídios por ele recebidos, como benefício, tal como na avaliação financeira, por representarem saídas e entradas efetivas de recursos.
+comentario: Errado. Na avaliação financeira, feita do ponto de vista de quem executa o projeto, tributos são saídas de caixa e subsídios, entradas. Na avaliação social, uns e outros são transferências entre agentes da própria sociedade e não entram como custo nem como benefício. O erro está em estender à avaliação social o tratamento que eles recebem na financeira.
+
+// ---------- GP 2.2 Projetos e suas etapas ----------
+
+=== gpa-52
+gab: E
+tema: ge-projetos
+ref: doutrina Projetos e suas etapas: ciclo de vida e grupos de processos (Guia PMBOK 6ª edição)
+armadilha: extrapolacao
+dif: 3
+enunciado: Situação hipotética: um projeto de implantação de sistema foi dividido em três fases: concepção, desenvolvimento e implantação. Em cada uma delas, o gerente realizou processos de iniciação, para confirmar a autorização da fase, e de encerramento, para formalizar a aceitação de suas entregas. Assertiva: o procedimento contraria o Guia PMBOK, pois os processos de iniciação e de encerramento não se repetem a cada fase: ocorrem uma única vez, na primeira e na última fase do ciclo de vida do projeto, respectivamente.
+comentario: Errado. Grupos de processos não são fases do ciclo de vida. Em projeto dividido em fases, os processos de iniciação, planejamento, execução, monitoramento e controle e encerramento podem repetir-se em cada fase. O gerente agiu conforme o Guia ao iniciar e encerrar formalmente cada fase.
+
+=== gpa-53
+gab: C
+tema: ge-projetos
+ref: doutrina Projetos e suas etapas: caminho crítico e folga (Guia PMBOK 6ª edição)
+armadilha: numero
+dif: 3
+enunciado: Situação hipotética: no cronograma de um projeto, a atividade A dura 4 dias; as atividades B, de 6 dias, e C, de 3 dias, só podem começar depois de concluída A; e a atividade D, de 5 dias, depende da conclusão de B e de C. Assertiva: o caminho crítico do projeto dura 15 dias e passa pelas atividades A, B e D, e a atividade C pode atrasar até 3 dias sem alterar a data de término do projeto.
+comentario: Certo. Há dois caminhos: A, B e D, com 15 dias, e A, C e D, com 12 dias. O mais longo é o caminho crítico e define a duração mínima do projeto. A atividade C corre em paralelo com B, que dura 3 dias a mais; essa diferença é a folga total de C. As atividades do caminho crítico têm folga zero.
+
+=== gpa-54
+gab: E
+tema: ge-projetos
+ref: doutrina Projetos e suas etapas: caminho crítico e compressão do cronograma (Guia PMBOK 6ª edição)
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: para recuperar o atraso de um projeto, o gerente obteve recursos adicionais e os alocou à atividade de maior duração do cronograma, que tem folga total de dez dias, reduzindo sua duração em quatro dias. Assertiva: a medida, conhecida como compressão (crashing), antecipa em quatro dias a data de término do projeto, por atuar sobre a atividade mais longa do cronograma.
+comentario: Errado. A duração do projeto é determinada pelo caminho crítico, cujas atividades têm folga zero. A atividade comprimida tem folga de dez dias e, portanto, está fora dele: encurtá-la só aumenta sua folga e eleva o custo, sem antecipar o término. A compressão deve recair sobre atividades do caminho crítico, começando pelas de menor custo adicional.
+
+=== gpa-55
+gab: E
+tema: ge-projetos
+ref: doutrina Projetos e suas etapas: EAP e caminho crítico (Guia PMBOK 6ª edição)
+armadilha: causalidade
+dif: 2
+enunciado: A estrutura analítica do projeto (EAP) decompõe o escopo em entregas até o nível dos pacotes de trabalho e indica a ordem de execução e as dependências entre esses pacotes, razão pela qual é o instrumento usado, na etapa de planejamento, para determinar o caminho crítico do projeto.
+comentario: Errado. A EAP é decomposição hierárquica orientada a entregas: mostra o que será feito, e não em que ordem. Sequência e dependências aparecem no diagrama de rede do cronograma, montado depois que os pacotes de trabalho são decompostos em atividades. É sobre a rede, com as durações estimadas, que se calcula o caminho crítico.
+
+=== gpa-56
+gab: C
+tema: ge-projetos
+ref: doutrina Projetos e suas etapas: EAP e linha de base do escopo (Guia PMBOK 6ª edição)
+armadilha: absoluto
+dif: 3
+enunciado: A EAP deve representar todo o trabalho necessário ao projeto, incluído o trabalho de gerenciamento, de modo que o que dela estiver ausente está fora do escopo; ao lado da declaração do escopo aprovada e do dicionário da EAP, ela compõe a linha de base do escopo, alterável somente por controle formal de mudanças.
+comentario: Certo. Pela regra dos 100%, a soma dos elementos de cada nível da EAP corresponde a todo o trabalho do nível superior, sem faltar nem sobrar. A linha de base do escopo é formada pela declaração do escopo aprovada, pela EAP e por seu dicionário, e serve de referência para comparar o realizado. Mudanças nela passam pelo controle integrado de mudanças.
+
+=== gpa-57
+gab: E
+tema: ge-projetos
+ref: doutrina Projetos e suas etapas: escopo do produto e escopo do projeto (Guia PMBOK 6ª edição)
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: ao final de um projeto, o sistema contratado foi entregue com todas as funcionalidades especificadas, mas a equipe não realizou o treinamento dos usuários nem elaborou os manuais previstos no plano de gerenciamento do projeto. Assertiva: atendidos integralmente os requisitos do produto, considera-se concluído o escopo do projeto, uma vez que este é medido em relação a tais requisitos.
+comentario: Errado. O escopo do produto reúne as características e funções do que é entregue e mede-se em relação aos requisitos do produto. O escopo do projeto é o trabalho necessário para realizar as entregas e mede-se em relação ao plano de gerenciamento do projeto. Como o treinamento e os manuais previstos no plano não foram feitos, o escopo do projeto não foi concluído.
+
+=== gpa-58
+gab: C
+tema: ge-projetos
+ref: doutrina Projetos e suas etapas: abordagens preditiva e ágil
+armadilha: absoluto
+dif: 3
+enunciado: Nas abordagens ágeis de gerenciamento de projetos, a abertura a mudanças de requisitos não significa que qualquer pedido novo seja incorporado de imediato: em regra, o trabalho comprometido para a iteração em curso é preservado, e os novos pedidos entram no backlog do produto para serem priorizados no planejamento das iterações seguintes.
+comentario: Certo. Nas abordagens ágeis, a adaptação ocorre de modo disciplinado, na fronteira entre iterações. O backlog é reordenado continuamente pelo responsável pelo produto, e a equipe se compromete com o que cabe em cada iteração de duração fixa. Interromper a iteração a cada pedido comprometeria a entrega do incremento.
+
+=== gpa-59
+gab: E
+tema: ge-projetos
+ref: doutrina Projetos e suas etapas: monitoramento e controle (Guia PMBOK 6ª edição)
+armadilha: comparacao
+dif: 3
+enunciado: Entre os processos de monitoramento e controle do Guia PMBOK (6ª edição), validar o escopo consiste em verificar se as entregas estão corretas e atendem aos requisitos de qualidade, e controlar a qualidade, em formalizar a aceitação das entregas concluídas pelo cliente ou pelo patrocinador.
+comentario: Errado. As finalidades estão trocadas. Controlar a qualidade verifica a correção das entregas e o atendimento aos requisitos de qualidade, gerando entregas verificadas. Validar o escopo é o processo de formalizar a aceitação das entregas concluídas pelo cliente ou pelo patrocinador. Em geral, o controle da qualidade precede a validação, embora os dois possam ocorrer em paralelo.
+
+=== gpa-60
+gab: C
+tema: ge-projetos
+ref: doutrina Projetos e suas etapas: encerramento (Guia PMBOK 6ª edição)
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: por mudança de prioridades, a diretoria de uma autarquia cancelou um projeto que estava na fase de execução, com parte das entregas concluída. Assertiva: segundo o Guia PMBOK, o cancelamento não dispensa o encerramento formal do projeto, que deve incluir o registro dos motivos da interrupção e a transferência das entregas concluídas e das inacabadas.
+comentario: Certo. O processo de encerrar o projeto ou a fase aplica-se também ao projeto interrompido antes da conclusão. Nesse caso, investigam-se e documentam-se as razões do término antecipado, transferem-se as entregas prontas e as inacabadas, arquivam-se as informações e liberam-se os recursos da equipe. As lições aprendidas ficam disponíveis para projetos futuros.
