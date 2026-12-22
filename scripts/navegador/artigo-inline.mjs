@@ -66,12 +66,13 @@ await passo('parágrafo revogado aparece só com o rótulo e a nota, sem o texto
   if (!/^§ 4º \(Revogado pela Resolução CD\/ANPD nº 4/.test(rev)) throw new Error('§ 4º: ' + rev);
   if (/não atendimento/.test(linhas.join(' '))) throw new Error('o texto revogado continua lá');
   if (!(await p.locator('#vista-lei .texto-lei p.vetado').count())) throw new Error('a linha revogada não ficou apagada');
-  // revogada em minúscula e sem parênteses ("a) revogada;") também fica apagada
+  // alínea revogada também fica apagada (Lei 8.112, art. 217; o exemplo em minúscula e sem parênteses era o art. 12 da
+  // Constituição, de nacionalidade, que saiu do painel por não estar no edital)
   await p.click('#vista-lei [data-acao="voltar-lei"]');
-  await p.selectOption('#vista-lei select[data-acao="sel-lei"]', 'cf88');
-  await p.evaluate(() => document.querySelector('#vista-lei [data-acao="abrir-art"][data-art="cf88:12"]').click());
+  await p.selectOption('#vista-lei select[data-acao="sel-lei"]', 'lei8112');
+  await p.evaluate(() => document.querySelector('#vista-lei [data-acao="abrir-art"][data-art="lei8112:217"]').click());
   const apagadas = (await p.locator('#vista-lei .texto-lei p.vetado').allTextContents()).map((t) => t.trim());
-  if (!apagadas.some((t) => /^a\) \(revogada\)$/.test(t))) throw new Error('cf88:12 a) revogada: ' + apagadas.join(' | '));
+  if (!apagadas.some((t) => /^a\) \(revogada\)$/i.test(t))) throw new Error('lei8112:217 a) revogada: ' + apagadas.join(' | '));
 });
 
 await passo('no texto da lei, "art. 16 desta Lei" abre o art. 16 logo abaixo da linha, e o mesmo toque fecha', async () => {

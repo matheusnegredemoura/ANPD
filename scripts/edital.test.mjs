@@ -4,7 +4,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { lerEdital, questaoDoItem, casaNorma, itemNoEdital, BLOCOS_FORA, RE_METODOLOGIA, RE_FALHAS_MERCADO } from './lib/edital.mjs';
+import { lerEdital, questaoDoItem, casaNorma, itemNoEdital, cardNoEdital, FORA, BLOCOS_FORA, RE_METODOLOGIA, RE_FALHAS_MERCADO } from './lib/edital.mjs';
+import { LEIS } from './lib/leis.mjs';
 import { MAPA } from './lib/edital-mapa.mjs';
 import { montarDados } from './build.mjs';
 
@@ -46,11 +47,39 @@ test('material por item: nenhum item do edital sem questão, e pelo menos 5 em c
   assert.deepEqual(poucos, [], 'item do edital com menos de 5 questões');
 });
 
-test('a cópia de itemNoEdital é a do app', () => {
-  const app = readFileSync(new URL('../src/js/03-regras.js', import.meta.url), 'utf8') + readFileSync(new URL('../src/js/01-dados.js', import.meta.url), 'utf8');
-  assert.ok(app.includes('const RE_METODOLOGIA = ' + RE_METODOLOGIA + ';') && app.includes('const RE_FALHAS_MERCADO = ' + RE_FALHAS_MERCADO + ';'), 'expressões de metodologia e falhas de mercado diferentes das de src/js/03-regras.js');
-  assert.ok(app.includes("/^mp-/.test(q.tm || '')") && itemNoEdital({ b: 'economia', tm: 'mp-pesquisa', r: '' }), 'temas mp-* (metodologia de pesquisa) fora do edital');
-  assert.ok(app.includes("new Set(" + JSON.stringify(BLOCOS_FORA).replace(/"/g, "'").replace(/,/g, ', ') + ")"), 'blocos fora do edital diferentes dos de src/js/01-dados.js');
+test('uma régua só: o app e o build usam criterioEdital com dados/fora-do-edital.json, sem cópia', () => {
+  const regras = readFileSync(new URL('../src/js/03-regras.js', import.meta.url), 'utf8') + readFileSync(new URL('../src/js/01-dados.js', import.meta.url), 'utf8');
+  assert.ok(regras.includes('criterioEdital(D.fora)') && !/const RE_METODOLOGIA|new Set\(\['ingles'/.test(regras), 'o app voltou a ter régua própria');
+  assert.deepEqual(d.fora.blocos.map((b) => b.id), BLOCOS_FORA, 'o pacote não leva a régua de dados/fora-do-edital.json');
+  assert.ok(itemNoEdital({ b: 'economia', tm: 'mp-pesquisa', r: '' }) && RE_METODOLOGIA.test('estatística') && RE_FALHAS_MERCADO.test('externalidade'), 'metodologia e falhas de mercado ficam');
+  assert.ok(!itemNoEdital({ b: 'economia', r: 'Doutrina · elasticidade' }) && !itemNoEdital({ b: 'ingles' }) && !itemNoEdital({ b: 'etica-improbidade', l: 'lei12846', art: '5' }), 'microeconomia, inglês e Lei 12.846 ficam fora');
+  // Faixa de artigos: LINDB só 20 a 30 (RA 13); da Constituição, o tema mantido decide e o item sem tema segue a faixa
+  assert.ok(itemNoEdital({ b: 'administrativo', l: 'lindb', art: '22', tm: 'adm-lindb' }) && !itemNoEdital({ b: 'administrativo', l: 'lindb', art: '6', tm: 'adm-lindb' }));
+  assert.ok(itemNoEdital({ b: 'constitucional', l: 'cf88', art: '37' }) && !itemNoEdital({ b: 'constitucional', l: 'cf88', art: '62' }) && itemNoEdital({ b: 'administrativo', l: 'cf88', art: '84', tm: 'adm-poderes' }));
+  assert.ok(itemNoEdital({ b: 'constitucional', l: 'cf88', art: '5', r: 'CF/88, art. 5º, LXXIX', tm: 'const-direitos' }) && !itemNoEdital({ b: 'constitucional', l: 'cf88', art: '5', r: 'CF/88, art. 5º, IV', e: 'livre manifestação', tm: 'const-direitos' }));
+});
+
+test('o painel gerado não leva nada que a régua exclui, e toda entrada da régua existe no repositório', () => {
+  assert.deepEqual(d.questoes.filter((q) => !itemNoEdital(q)).map((q) => q.id), [], 'questão fora do edital no pacote');
+  assert.deepEqual(d.cloze.filter((n) => !cardNoEdital(n)).map((n) => n.id), [], 'card fora do edital no pacote');
+  for (const b of FORA.blocos) assert.ok(!d.blocos.some((x) => x.id === b.id), 'bloco fora no pacote: ' + b.id);
+  for (const n of FORA.normas) { assert.ok(!d.lei[n.id], 'norma fora no pacote: ' + n.id); assert.ok(LEIS[n.id], 'norma inexistente na régua: ' + n.id); }
+  const temas = new Set(d.trilhas.flatMap((t) => t.subtemas.map((s) => s.id)));
+  for (const t of FORA.temas) assert.ok(!temas.has(t.id), 'subtema fora no pacote: ' + t.id);
+  assert.ok(d.trilhas.every((t) => t.subtemas.length && t.subtemas.every((s) => d.questoes.some((q) => q.tm === s.id))), 'trilha vazia ou subtema sem questão');
+  assert.ok(d.disciplinas.every((x) => d.blocos.some((b) => b.disciplina === x.id)) && d.blocos.every((b) => d.questoes.some((q) => q.b === b.id)), 'disciplina ou bloco vazio');
+  assert.ok(d.grupos.every((g) => g.ids.length && g.ids.every((id) => d.lei[id])) && !d.grupos.some((g) => /Fora do cargo/.test(g.nome)), 'grupo de consulta na Lei seca');
+  // Toda entrada tem motivo e item do edital examinado
+  for (const k of ['blocos', 'normas', 'temas', 'temasParciais', 'assuntos', 'faixas']) for (const x of FORA[k]) assert.ok(x.motivo && (x.edital || x.manter), k + ': entrada sem motivo ou item do edital');
+  for (const x of FORA.ids.fora.concat(FORA.ids.manter)) assert.ok(x.motivo && x.edital, 'id avulso sem motivo: ' + x.id);
+  for (const x of FORA.aulas.concat(FORA.termos, FORA.discursivas)) assert.ok(x.motivo && x.edital, 'entrada sem motivo ou item do edital: ' + (x.id || x.termo || x.t));
+  // Aula podada: o trecho de fora não vai no pacote, e o arquivo de origem continua com ele
+  const aulas = new Map(d.trilhas.flatMap((t) => [t, ...t.subtemas]).map((x) => [x.id, x]));
+  for (const r of FORA.aulas) { const { subtemas, ...x } = aulas.get(r.id); assert.ok(!new RegExp(r.re, 'i').test(JSON.stringify(x)), 'aula ' + r.id + ' ainda traz o trecho fora do edital'); }
+  assert.ok(!/"motivo"/.test(JSON.stringify(d.fora)), 'o pacote leva os motivos da régua');
+  // Nenhuma referência pendurada: artigo citado, texto de apoio e artigo em português claro existem
+  for (const q of d.questoes) { if (q.art) assert.ok(d.lei[q.l].artigos.some((a) => a.id === q.art), q.id + ': artigo retirado ' + q.l + ':' + q.art); if (q.ap != null) assert.ok(d.apoios[q.ap], q.id + ': texto de apoio'); }
+  for (const k of Object.keys(d.claro)) { const [l, a] = k.includes(':') ? k.split(':') : ['lgpd', k]; assert.ok(d.lei[l] && d.lei[l].artigos.some((x) => x.id === a), 'claro: ' + k); }
 });
 
 test('disciplina do edital (q.ed): toda questão do cargo 3 tem uma, na parte da prova do bloco, e a oferta cobre a cota', () => {

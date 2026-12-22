@@ -11,6 +11,7 @@ import { validar } from './validar.mjs';
 import { lacunas, refsResumo } from './lib/cloze.mjs';
 import { jsDoApp } from './lib/fonte.mjs';
 import { disciplinasEdital, edDoTema } from './lib/edital.mjs';
+import { antesDasTrilhas, soEdital } from './lib/so-edital.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ler = (...p) => readFileSync(join(RAIZ, ...p), 'utf8');
@@ -204,6 +205,8 @@ export function montarDados() {
     if (/\*\*|\n/.test(txt)) errosCb.push(`claro.json (${k}): sem negrito com ** nem quebra de linha`);
     claro[l === 'lgpd' ? a : k] = txt;
   }
+  // Só o edital (dados/fora-do-edital.json): os subtemas e os itens fora saem antes de as trilhas puxarem itens
+  antesDasTrilhas(lista, trilhas);
   const subtemas = new Set();
   const prefixos = new Set();
   for (const t of trilhas) {
@@ -297,7 +300,7 @@ export function montarDados() {
   const eds = disciplinasEdital(lista, editalVertical.itens);
   for (const q of lista) if (eds.has(q.id)) q.ed = eds.get(q.id);
   const grupos = GRUPOS_LEIS.map(([nome, ids]) => ({ nome, ids: ids.filter((id) => lei[id]) })).filter((g) => g.ids.length);
-  return {
+  return soEdital({
     versao: 'ANPD 2026/2027 · ' + new Date().toISOString().slice(0, 10),
     // Só o que o app lê (curto, faixa, prio, blocoProva, pontoPartida e hist ficam no blocos.json, para quem edita)
     disciplinas: disciplinas.map(({ id, nome, peso, degrau }) => ({ id, nome, peso, ...(degrau != null ? { degrau } : {}) })),
@@ -320,7 +323,7 @@ export function montarDados() {
     respostasContest,
     claro,
     editalVertical,
-  };
+  });
 }
 
 function regexTermo(padroes) {

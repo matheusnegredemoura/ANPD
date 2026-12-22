@@ -4,6 +4,7 @@
 // mostra o 1 como estudado e o botão Continuar no 2.
 import { readFileSync } from 'node:fs';
 import { APP, abrirNavegador, foto, placar, vigiarErros, abrirRoteiro } from './comum.mjs';
+import { montarDados } from '../build.mjs';
 
 const plano = JSON.parse(readFileSync(new URL('../../dados/cronograma.json', import.meta.url), 'utf8'));
 const dias = plano.fases.flatMap((f) => f.semanas.flatMap((s) => s.dias));
@@ -39,7 +40,8 @@ await p.click('.menu-mais [data-sub="trilha"]');
 await p.waitForTimeout(200);
 const pagina = ((await p.textContent('#vista-mais')) || '').replace(/\s+/g, ' ');
 conferir('a página de trilhas tem a trilha de ECA Digital', /ECA Digital do zero/.test(pagina));
-const nTrilhas = JSON.parse(readFileSync(new URL('../../dados/trilhas.json', import.meta.url), 'utf8')).trilhas.length;
+// Trilhas do painel gerado: a de segurança da informação fica no repositório, mas não é embutida (fora do edital)
+const nTrilhas = montarDados().trilhas.length;
 conferir('o menu de trilhas tem uma matéria por trilha (' + nTrilhas + ')', (await p.locator('.cb-nav .chip').count()) === nTrilhas, String(await p.locator('.cb-nav .chip').count()));
 await p.locator('[data-acao="subtema"][data-st="ed-fiscalizacao"]').click();
 await p.waitForTimeout(200);

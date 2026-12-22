@@ -28,8 +28,9 @@ for (let i = 0; i < 12; i++) {
   await p.click('[data-acao="proximo"]');
 }
 // A amostra (itens ímpares, 1 a 23) entra na P2, em que Riscos e Metodologia têm poucos itens reais e a reserva do
-// simulado semanal fica com parte deles: no simulado curto, pelo menos um quarto da amostra é de itens reais
-conferir('simulado traz itens reais', reais >= 3, reais + ' de 12');
+// simulado semanal fica com parte deles. Com a saída do que está fora do edital (itens reais de Constitucional, de
+// concessões e de inglês entre eles), a amostra do simulado curto passou de 3 para 2 itens reais em 12
+conferir('simulado traz itens reais', reais >= 2, reais + ' de 12');
 await p.click('[data-acao="entregar"]');
 await p.click('[data-acao="confirmar-entrega"]');
 await p.waitForSelector('.placar');
@@ -52,7 +53,8 @@ await p.waitForTimeout(200);
 const peso = p.locator('.cartao', { hasText: 'Peso por disciplina' }).first();
 const tab = await peso.locator('tbody tr').evaluateAll((trs) => trs.map((tr) => [...tr.cells].map((c) => c.textContent.trim())));
 conferir('gestão vem primeiro e vale 32,5% da nota (39 de 120 itens, estimativa)', /^Gestão pública/.test(tab[0][0]) && tab[0][1] === '32,5%', tab[0].join(' | '));
-conferir('fora do edital vale 0 e vem por último', /FORA/.test(tab.at(-1)[2]) && tab.at(-1)[1] === '—', tab.at(-1).join(' | '));
+// O que está fora do edital não entra mais no painel: a tabela não tem linha de matéria fora
+conferir('a tabela não tem matéria fora do edital', !tab.some((l) => /FORA/.test(l[2]) || l[1] === '—'), tab.at(-1).join(' | '));
 const total = tab.reduce((a, l) => a + (parseFloat((l[1] || '0').replace(',', '.')) || 0), 0);
 conferir('as fatias da nota somam 100%', Math.abs(total - 100) < 0.3, total.toFixed(1));
 await peso.screenshot({ path: foto('pesos-plano.png') });

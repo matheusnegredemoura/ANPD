@@ -2,6 +2,7 @@
 // cartão Onde você cai do Progresso oferece treinar a armadilha que mais derruba, e a sessão traz só itens dela.
 import { APP, abrirNavegador, foto, placar, vigiarErros } from './comum.mjs';
 import { lerTodas } from '../lib/questoes.mjs';
+import { montarDados } from '../build.mjs';
 
 const browser = await abrirNavegador();
 const { conferir, passo, fim } = placar();
@@ -48,7 +49,9 @@ await passo('a sessão traz só itens de erro no fim do período', async () => {
 });
 
 // Viés de certo/errado: 45 itens certos acertados de primeira e 45 errados com 20 erros de primeira
-const banco = lerTodas(new URL('../..', import.meta.url).pathname).filter((q) => !(q.alt || []).length);
+// Só itens que estão no painel gerado: o que fica fora do edital não é embutido, e histórico dele não conta
+const noPainel = new Set(montarDados().questoes.map((q) => q.id));
+const banco = lerTodas(new URL('../..', import.meta.url).pathname).filter((q) => !(q.alt || []).length && noPainel.has(q.id));
 const certos = banco.filter((q) => q.gab === 'C').slice(0, 45).map((q) => q.id), errados = banco.filter((q) => q.gab === 'E').slice(0, 45).map((q) => q.id);
 await passo('Onde você cai mostra o viés de concordar com a frase', async () => {
   const c2 = await browser.newContext({ viewport: { width: 390, height: 844 } });

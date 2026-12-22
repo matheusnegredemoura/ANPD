@@ -12,23 +12,13 @@ function blocoDominado(b) { return blocosDominados().includes(b); }
 // Fora do foco: dominado ou fora do conteúdo do edital do cargo 3 (BLOCOS_FORA_EDITAL). O painel não empurra esses
 // blocos (dose, intercaladas, simulado, revisão, cards, "maior retorno"), mas eles seguem no banco e no treino à mão
 function blocoForaDoFoco(b) { return blocoDominado(b) || foraDoEdital(b); }
-// Conteúdo do cargo 3 item a item. Além dos blocos fora do edital, dois blocos vão além do programa: economia mistura a
-// Metodologia de pesquisa (estatística, avaliação de políticas e de impacto) e as noções de falhas de mercado de
-// Regulação (básicos) com microeconomia, que é do cargo 1; gdpr traz a Convenção 108+, que o edital não cita (Políticas
-// públicas digitais, tópico 6, pede só GDPR, DSA e AI Act). Os caminhos guiados (plano, dose, intercaladas, revisão,
-// "se tiver mais 15 min") e o simulado usam só o que está no edital; o treino escolhido à mão continua livre, e os itens
-// seguem no banco.
-const RE_METODOLOGIA = /estat|probab|amostr|econometr|regress|correla|hip[óo]tese|infer|avalia|impacto|custo-(?:benef|efetiv)|vi[ée]s|distribui|limite central|poder do teste|indicador|causal|valor presente/i;
-const RE_FALHAS_MERCADO = /falhas? de (?:mercado|governo)|externalidade|bens? (?:p[úu]blico|comu|de clube)|recursos comuns|assimetria|sele[çc][ãa]o adversa|(?:risco|perigo) moral|barreiras? de entrada|captura|agente-principal|teoria da ag[êe]ncia|pigou|coase|monop[óo]lio natural|regula[çc][ãa]o econ[ôo]mica/i;
-function metodologiaEco(q) { return q.tm === 'ec-estatistica' || q.tm === 'ec-avaliacao' || /^mp-/.test(q.tm || '') || RE_METODOLOGIA.test(q.r || ''); }
-function itemNoEdital(q) {
-  if (foraDoEdital(q.b)) return false;
-  // Decreto nº 10.046/2019: revogado pelo Decreto nº 13.201, de 9/12/2026, antes do edital; os itens ficam só para consulta
-  if (q.l === 'dec10046') return false;
-  if (q.b === 'economia') return metodologiaEco(q) || q.tm === 'rg-por-que' || RE_FALHAS_MERCADO.test(q.r || '');
-  if (q.b === 'gdpr') return !/^Conven[çc][ãa]o 108/i.test(q.r || '');
-  return true;
-}
+// Conteúdo do cargo 3 item a item: a régua é o texto do edital, registrada em dados/fora-do-edital.json (blocos,
+// normas, faixas de artigos, temas, assuntos e itens avulsos, cada um com o motivo) e aplicada por criterioEdital
+// (01a-edital.js), a mesma função que o build usa para não embutir o que está fora. No painel gerado tudo o que chega já
+// passou por ela; a régua continua aqui para o build completo de conferência (PAINEL_TUDO=1).
+function CRIT() { return CRIT.c || (CRIT.c = criterioEdital(D.fora)); }
+function metodologiaEco(q) { return CRIT().metodologiaEco(q); }
+function itemNoEdital(q) { return CRIT().item(q); }
 // No simulado, o bloco economia preenche a cota da Metodologia (P2): as falhas de mercado, que são da P1, ficam de fora
 function itemNoSimulado(q) { return itemNoEdital(q) && (q.b !== 'economia' || metodologiaEco(q)); }
 
@@ -702,14 +692,8 @@ function avaliarCard(id, nota) {
   verificarRPG();
   return novo;
 }
-// Card do conteúdo do cargo 3, a mesma régua de itemNoEdital: fora os blocos fora do edital, a Convenção 108+ e, no bloco
-// economia, o que não é metodologia nem falha de mercado (microeconomia é do cargo 1)
-function cardNoEdital(c) {
-  const n = c.nota;
-  if (foraDoEdital(n.b) || n.l === 'conv108' || /Conven[çc][ãa]o 108/i.test(n.r || '')) return false;
-  if (n.b === 'economia') { const s = (n.r || '') + ' ' + n.t; return RE_METODOLOGIA.test(s) || RE_FALHAS_MERCADO.test(s); }
-  return true;
-}
+// Card do conteúdo do cargo 3: a mesma régua de itemNoEdital (dados/fora-do-edital.json)
+function cardNoEdital(c) { return CRIT().card(c.nota); }
 // guiado: o passo de cards do roteiro, da dose e do "5 minutos de cards" só traz o que o edital cobra (cardNoEdital);
 // a aba Cards, escolhida à mão, segue livre
 function cardsVencidos(blocos, guiado) {

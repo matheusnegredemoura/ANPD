@@ -4,6 +4,8 @@
 // peso × falta abre. Treinar, Lei seca e Cards de um item abrem o material dele. E os cards guiados (passo "Cards
 // vencidos" do roteiro) seguem o mesmo filtro do edital: Convenção 108+ e microeconomia não entram.
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { lerCloze } from '../lib/cloze.mjs';
 import { abrirNavegador, placar, sairDaSessao, abrirRoteiro } from './comum.mjs';
 import { abrirSemeado, banco } from './semente.mjs';
 import { questaoDoItem, itemNoEdital } from '../lib/edital.mjs';
@@ -27,8 +29,9 @@ for (const q of crase) itens[q.id] = [2, 3, 1, 0, -1, 0, 0, 1];
 for (const q of conc) itens[q.id] = [0, 0, 0, 1, -1, 0, 0, 0];
 const respondidos = new Set(Object.keys(itens));
 const iniciados = ev.itens.filter((it) => [...pool(it.disc + ' ' + it.num)].some((id) => respondidos.has(id))).length;
-// Cards vencidos: um da Convenção 108+ e um da LGPD; o guiado só conta o da LGPD
-const notaConv = d.cloze.find((n) => n.l === 'conv108'), notaLgpd = d.cloze.find((n) => n.b === 'lgpd-5-11' && !n.art);
+// Cards vencidos: um da Convenção 108+ (saiu do painel por estar fora do edital; o histórico dele continua salvo) e um da
+// LGPD; o guiado só conta o da LGPD
+const notaConv = lerCloze(fileURLToPath(new URL('../..', import.meta.url))).find((n) => /^conv108 /.test(n.ref || '')), notaLgpd = d.cloze.find((n) => n.b === 'lgpd-5-11' && !n.art);
 const cards = { [notaConv.id + '.1']: [-2, 2, 2.5, 2, 0, -6], [notaLgpd.id + '.1']: [-2, 2, 2.5, 2, 0, -6] };
 
 async function abrirEdital(p) {

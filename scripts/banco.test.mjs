@@ -107,7 +107,8 @@ test('JS do app compila', () => {
 test('plano do zero: subtemas existem, seguem a ordem da trilha e trazem os blocos dos próprios itens', () => {
   const d = montarDados();
   const dias = d.cronograma.fases.flatMap((f) => f.semanas.flatMap((s) => s.dias)).filter((x) => x.st);
-  assert.ok(dias.length >= 60, 'poucos dias com subtema: ' + dias.length);
+  // Eram 63: os 4 dias da trilha de segurança da informação (fora do cargo 3) deixaram de ter subtema
+  assert.ok(dias.length >= 55, 'poucos dias com subtema: ' + dias.length);
   const pos = new Map(), trilhaDe = new Map();
   for (const t of d.trilhas) t.subtemas.forEach((st, i) => { pos.set(st.id, i); trilhaDe.set(st.id, t.id); });
   const primeiro = new Map();

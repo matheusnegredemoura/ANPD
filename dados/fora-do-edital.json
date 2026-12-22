@@ -1,0 +1,677 @@
+{
+  "nota": "Fonte única do que NÃO está no conteúdo programático do cargo 3 (Edital nº 1 – ANPD, de 18/12/2026: conhecimentos básicos do item 17.2.2 e específicos do cargo 3; texto em fontes/edital-anpd-2026.txt, itens em dados/edital-vertical.json). O build (scripts/lib/so-edital.mjs) não embute o que cai aqui e o app usa a mesma régua (src/js/01a-edital.js). Nada é apagado do repositório: tirar uma entrada daqui devolve o conteúdo ao painel no próximo build. Ordem da régua para uma questão: ids avulsos; bloco; norma inteira; assunto (rótulo da referência); faixa estrita de artigos; regra do bloco economia; tema fora (salvo artigo que o edital cobre); tema parcial (termos ou artigo coberto); tema mantido fica; item sem tema segue a faixa de artigos da norma. 'edital' é o item examinado (sigla e número de dados/edital-vertical.json).",
+  "blocos": [
+    {
+      "id": "ingles",
+      "motivo": "O edital não tem língua inglesa (básicos: só Língua Portuguesa).",
+      "edital": "17.2.2, LP"
+    },
+    {
+      "id": "seginfo",
+      "motivo": "Segurança da informação (ISO 27001/27002, criptografia, ameaças, NIST CSF, normas do GSI) é de outros cargos; o cargo 3 só tem segurança dentro da LGPD (arts. 46 a 51 e Res. 15), que fica nos blocos da LGPD.",
+      "edital": "PD 2.9"
+    },
+    {
+      "id": "contabilidade",
+      "motivo": "Contabilidade pública não consta dos básicos nem dos específicos do cargo 3.",
+      "edital": "cargo 3, GP"
+    },
+    {
+      "id": "orcamento",
+      "motivo": "Orçamento público (CF arts. 165 a 169, Lei 4.320, LRF) não é item do cargo 3; GP 1.2 só cita PPA/Orçamento como instrumento a alinhar com a estratégia.",
+      "edital": "GP 1.2"
+    },
+    {
+      "id": "lei-13460",
+      "motivo": "A Lei 13.460/2017 (usuário de serviços públicos) não é citada; serviços públicos não constam de Noções de direito administrativo.",
+      "edital": "DA 1 a DA 11"
+    }
+  ],
+  "normas": [
+    {
+      "id": "lei13460",
+      "motivo": "Não citada no edital (ver bloco lei-13460).",
+      "edital": "DA"
+    },
+    {
+      "id": "lei4320",
+      "motivo": "Direito financeiro: fora (ver bloco orcamento).",
+      "edital": "GP 1.2"
+    },
+    {
+      "id": "lc101",
+      "motivo": "LRF: fora (ver bloco orcamento).",
+      "edital": "GP 1.2"
+    },
+    {
+      "id": "dec10046",
+      "motivo": "Revogado pelo Decreto 13.201, de 9/12/2026, antes do edital; GP 6.3 se estuda pelo decreto novo.",
+      "edital": "GP 6.3"
+    },
+    {
+      "id": "dec12572",
+      "motivo": "Política Nacional de Segurança da Informação: segurança da informação é de outros cargos.",
+      "edital": "PD 2.9"
+    },
+    {
+      "id": "dec11856",
+      "motivo": "Política Nacional de Cibersegurança: idem.",
+      "edital": "PD 2.9"
+    },
+    {
+      "id": "dec10748",
+      "motivo": "Rede Federal de Gestão de Incidentes Cibernéticos: idem.",
+      "edital": "PD 2.9"
+    },
+    {
+      "id": "ingsi1",
+      "motivo": "IN GSI 1/2020: idem.",
+      "edital": "PD 2.9"
+    },
+    {
+      "id": "nistcsf",
+      "motivo": "NIST CSF 2.0: idem.",
+      "edital": "PD 2.9"
+    },
+    {
+      "id": "conv108",
+      "motivo": "PP 6 lista GDPR, DSA, AI Act, Online Safety Act (Reino Unido) e Austrália; a Convenção 108+ não está.",
+      "edital": "PP 6"
+    },
+    {
+      "id": "lei12846",
+      "motivo": "Lei Anticorrupção: Ética pública lista só o Decreto 1.171, os deveres da Lei 8.112, a Lei 12.813 e os arts. 18 a 21 da Lei 9.784; o controle (DA 7.4) cita só a Lei 8.429; nenhum item de riscos, governança e conformidade ou de gestão pública cita a lei.",
+      "edital": "EP 1 a EP 3.2; DA 7.4; GR 4.4"
+    },
+    {
+      "id": "lei8987",
+      "motivo": "Concessões e permissões de serviço público: serviços públicos não constam de Noções de direito administrativo nem de Direito constitucional e administrativo do cargo 3.",
+      "edital": "DA 1 a DA 11; DC 1 a DC 5.2"
+    },
+    {
+      "id": "lei9507",
+      "motivo": "Lei do habeas data: remédios constitucionais não estão no cargo 3; o habeas data fica só no inciso LXXII do art. 5º, como garantia da proteção de dados.",
+      "edital": "PD 1.2; DC 1 a DC 5.2"
+    }
+  ],
+  "faixas": [
+    {
+      "norma": "cf88",
+      "estrita": false,
+      "motivo": "Direito constitucional e administrativo do cargo 3 é estreito (DC 4 Organização do Estado: organização político-administrativa, Estado federal, União; DC 5 Administração pública: disposições gerais e servidores). Fora dessas faixas a Constituição só fica onde outro item a sustenta. Não estrita: item de tema mantido (por exemplo poderes administrativos citando o art. 84) fica pelo tema.",
+      "manter": [
+        {
+          "arts": "1..4",
+          "edital": "DC 4.2",
+          "obs": "Estado federal brasileiro: forma federativa e princípios fundamentais (arts. 2º a 4º mantidos na dúvida)"
+        },
+        {
+          "arts": "5",
+          "termos": "art\\. 5º, (?:X|XI|XII|LXXII|LXXIX)\\b|dados pessoais|privacidade|intimidade|vida privada|autodetermina[çc][ãa]o informa",
+          "edital": "PD 1.1 e PD 1.2",
+          "obs": "do art. 5º, só privacidade, sigilo das comunicações, inviolabilidade do domicílio, proteção de dados e habeas data"
+        },
+        {
+          "arts": "5",
+          "termos": "art\\. 5º, (?:XXXV|LV|LXXVIII)\\b",
+          "edital": "DA 7.2 e DA 8",
+          "obs": "inafastabilidade da jurisdição (controle judicial) e contraditório, ampla defesa e duração razoável no processo administrativo"
+        },
+        {
+          "arts": "18..41",
+          "edital": "DC 4.1 a DC 5.2; DA 1.2, DA 3.2",
+          "obs": "organização político-administrativa, União, intervenção, administração pública e servidores; Estados, Municípios e DF (arts. 25 a 33) mantidos na dúvida como parte do Estado federal"
+        },
+        {
+          "arts": "49",
+          "termos": "sustar|contas|fiscaliza|controle",
+          "edital": "DA 7.3",
+          "obs": "controle legislativo: sustação de atos, contas e fiscalização"
+        },
+        {
+          "arts": "52",
+          "termos": "ag[êe]ncias? reguladoras?|ANPD|Conselho Diretor",
+          "edital": "DA 11.1",
+          "obs": "aprovação dos dirigentes das agências pelo Senado"
+        },
+        {
+          "arts": "70..75",
+          "edital": "DA 7.3; GP 4.3",
+          "obs": "controle externo e interno"
+        },
+        {
+          "arts": "170..174",
+          "edital": "RA 1",
+          "obs": "ordem econômica e o Estado como agente normativo e regulador"
+        },
+        {
+          "arts": "227",
+          "edital": "PD 3.1",
+          "obs": "doutrina da proteção integral"
+        }
+      ]
+    },
+    {
+      "norma": "lindb",
+      "estrita": true,
+      "motivo": "O edital limita a LINDB aos arts. 20 a 30.",
+      "manter": [
+        {
+          "arts": "20..30",
+          "edital": "RA 13"
+        }
+      ]
+    },
+    {
+      "norma": "lc182",
+      "estrita": true,
+      "motivo": "O Marco Legal das Startups não é citado; ficam só o sandbox regulatório (estratégia regulatória) e a contratação de soluções inovadoras (inovação na gestão pública).",
+      "manter": [
+        {
+          "arts": "2",
+          "edital": "RA 4",
+          "obs": "definição de ambiente regulatório experimental"
+        },
+        {
+          "arts": "11",
+          "edital": "RA 4"
+        },
+        {
+          "arts": "12..15",
+          "edital": "GP 5"
+        }
+      ]
+    },
+    {
+      "norma": "eca",
+      "estrita": true,
+      "motivo": "O edital cita a Lei 15.211/2025 e o Decreto 12.880/2026; do ECA (Lei 8.069) só sustenta a doutrina da proteção integral e o melhor interesse. Crimes (arts. 240 a 241-E), infiltração de agentes (190-A a 190-E), prevenção especial e infrações administrativas ficam fora.",
+      "manter": [
+        {
+          "arts": "1..6",
+          "edital": "PD 3.1 e PD 3.2"
+        },
+        {
+          "arts": "100",
+          "edital": "PD 3.1 e PD 3.2",
+          "obs": "princípios da proteção integral e do interesse superior"
+        }
+      ]
+    }
+  ],
+  "temas": [
+    {
+      "id": "const-remedios",
+      "motivo": "Remédios constitucionais não constam de DC 1 a DC 5.2.",
+      "edital": "DC 1 a DC 5.2"
+    },
+    {
+      "id": "const-nacionalidade",
+      "motivo": "Nacionalidade e direitos políticos não constam.",
+      "edital": "DC 1 a DC 5.2"
+    },
+    {
+      "id": "const-executivo",
+      "motivo": "Poder Executivo não consta (o poder regulamentar fica em DA 4.1, tema adm-poderes).",
+      "edital": "DC 1 a DC 5.2"
+    },
+    {
+      "id": "const-judiciario",
+      "motivo": "Poder Judiciário e funções essenciais à justiça não constam.",
+      "edital": "DC 1 a DC 5.2"
+    },
+    {
+      "id": "const-controle",
+      "motivo": "Controle de constitucionalidade não consta.",
+      "edital": "DC 1 a DC 5.2"
+    },
+    {
+      "id": "const-eficacia",
+      "motivo": "Eficácia e aplicabilidade das normas constitucionais não constam.",
+      "edital": "DC 1 a DC 5.2"
+    },
+    {
+      "id": "const-legislativo",
+      "motivo": "Poder Legislativo (composição das Casas, imunidades, comissões, processo legislativo) não consta; o controle legislativo e o controle externo (arts. 49 e 70 a 75) e a aprovação dos dirigentes das agências (art. 52) ficam pela faixa de artigos e pelos temas adm-controle e ge-controle.",
+      "edital": "DC 1 a DC 5.2; DA 7.3; GP 4.3"
+    },
+    {
+      "id": "const-ordem-social",
+      "motivo": "Ordem social não consta (o art. 227 fica pela faixa: proteção integral).",
+      "edital": "DC 1 a DC 5.2; PD 3.1"
+    },
+    {
+      "id": "adm-servicos",
+      "motivo": "Serviços públicos, concessões e direitos do usuário não constam de Noções de direito administrativo.",
+      "edital": "DA 1 a DA 11"
+    },
+    {
+      "id": "gp-orcamento",
+      "motivo": "Orçamento público (PPA, LDO, LOA): ver bloco orcamento.",
+      "edital": "GP 1.2"
+    },
+    {
+      "id": "ec-mercado",
+      "motivo": "Oferta, demanda e elasticidade: microeconomia é do cargo 1; o cargo 3 só tem as noções de falhas de mercado.",
+      "edital": "RA 1.2"
+    },
+    {
+      "id": "ec-estruturas",
+      "motivo": "Estruturas de mercado (concorrência, monopólio, oligopólio): microeconomia do cargo 1.",
+      "edital": "RA 1.2"
+    },
+    {
+      "id": "sg-principios",
+      "motivo": "Trilha de segurança da informação: ver bloco seginfo.",
+      "edital": "PD 2.9"
+    },
+    {
+      "id": "sg-ameacas",
+      "motivo": "Idem.",
+      "edital": "PD 2.9"
+    },
+    {
+      "id": "sg-cripto",
+      "motivo": "Idem.",
+      "edital": "PD 2.9"
+    },
+    {
+      "id": "sg-iso",
+      "motivo": "Idem.",
+      "edital": "PD 2.9"
+    },
+    {
+      "id": "sg-riscos",
+      "motivo": "Idem (a gestão de riscos do cargo 3 está na trilha de riscos, temas gr-*).",
+      "edital": "GR 1 a GR 4.5"
+    },
+    {
+      "id": "sg-nist",
+      "motivo": "Idem.",
+      "edital": "PD 2.9"
+    },
+    {
+      "id": "sg-privacidade",
+      "motivo": "Os itens estão todos no bloco seginfo; privacidade desde a concepção segue coberta por pd-seguranca (LGPD arts. 46 a 51).",
+      "edital": "PD 2.9"
+    },
+    {
+      "id": "en-compreensao",
+      "motivo": "Inglês: ver bloco ingles.",
+      "edital": "LP"
+    },
+    {
+      "id": "en-vocabulario",
+      "motivo": "Idem.",
+      "edital": "LP"
+    },
+    {
+      "id": "en-gramatica",
+      "motivo": "Idem.",
+      "edital": "LP"
+    },
+    {
+      "id": "en-referencia",
+      "motivo": "Idem.",
+      "edital": "LP"
+    }
+  ],
+  "temasParciais": [
+    {
+      "id": "const-direitos",
+      "termos": "dados pessoais|privacidade|intimidade|vida privada|sigilo|inviolab|domic[íi]lio|habeas data|autodetermina|compartilhamento de dados|ADI 6\\.(?:387|649)",
+      "motivo": "Dos direitos fundamentais o edital só pede privacidade e proteção de dados; liberdades, garantias penais e processuais, direitos sociais e teoria geral ficam fora.",
+      "edital": "PD 1, PD 1.1 e PD 1.2"
+    }
+  ],
+  "assuntos": [
+    {
+      "ref": "^Conven[çc][ãa]o 108",
+      "motivo": "Convenção 108+ (ver norma conv108).",
+      "edital": "PP 6"
+    },
+    {
+      "ref": "^Doutrina · (?:concess[ãa]o de servi[çc]o p[úu]blico|uso de bem p[úu]blico)",
+      "motivo": "Serviços e bens públicos não constam de Noções de direito administrativo.",
+      "edital": "DA 1 a DA 11"
+    },
+    {
+      "ref": "^Doutrina · (?:a[çc][ãa]o popular|mandado de seguran[çc]a|liberdade de express[ãa]o|direitos fundamentais|licen[çc]a-maternidade|controle judicial de pol[íi]ticas p[úu]blicas|OAB e Tribunal de Contas)",
+      "motivo": "Remédios e direitos fundamentais em geral não constam do cargo 3.",
+      "edital": "DC 1 a DC 5.2; PD 1"
+    },
+    {
+      "ref": "^Doutrina · (?:tombamento|servid[ãa]o administrativa|limita[çc][ãa]o administrativa|ocupa[çc][ãa]o tempor[áa]ria|tredestina[çc][ãa]o|desapropria)",
+      "motivo": "Intervenção do Estado na propriedade não consta de Noções de direito administrativo.",
+      "edital": "DA 1 a DA 11"
+    },
+    {
+      "ref": "^Doutrina · acordo de leni[êe]ncia",
+      "motivo": "Lei Anticorrupção (ver norma lei12846).",
+      "edital": "EP; DA 7.4"
+    }
+  ],
+  "economia": {
+    "motivo": "O bloco economia mistura a Metodologia de pesquisa (MP) e as noções de falhas de mercado de Regulação (RA 1.2 e RA 1.3) com microeconomia, que é do cargo 1: só fica o item de tema de metodologia ou cuja referência casa uma das expressões.",
+    "edital": "MP 1 a MP 7.4; RA 1.2; RA 1.3",
+    "temas": [
+      "ec-estatistica",
+      "ec-avaliacao"
+    ],
+    "metodologia": "estat|probab|amostr|econometr|regress|correla|hip[óo]tese|infer|avalia|impacto|custo-(?:benef|efetiv)|vi[ée]s|distribui|limite central|poder do teste|indicador|causal|valor presente",
+    "falhas": "falhas? de (?:mercado|governo)|externalidade|bens? (?:p[úu]blico|comu|de clube)|recursos comuns|assimetria|sele[çc][ãa]o adversa|(?:risco|perigo) moral|barreiras? de entrada|captura|agente-principal|teoria da ag[êe]ncia|pigou|coase|monop[óo]lio natural|regula[çc][ãa]o econ[ôo]mica"
+  },
+  "ids": {
+    "fora": [
+      {
+        "id": "ad3-01",
+        "motivo": "Requisição administrativa (intervenção do Estado na propriedade): não consta.",
+        "edital": "DA 1 a DA 11"
+      },
+      {
+        "id": "ad3-02",
+        "motivo": "Desapropriação: idem.",
+        "edital": "DA 1 a DA 11"
+      },
+      {
+        "id": "ad3-03",
+        "motivo": "Expropriação do art. 243 da CF: idem.",
+        "edital": "DA 1 a DA 11"
+      },
+      {
+        "id": "ad3-04",
+        "motivo": "Política urbana (CF, art. 182): idem.",
+        "edital": "DA 1 a DA 11"
+      },
+      {
+        "id": "ec26-25",
+        "motivo": "Segurança pública (CF, art. 144) não é Organização do Estado.",
+        "edital": "DC 4"
+      },
+      {
+        "id": "pf25-19",
+        "motivo": "Idem.",
+        "edital": "DC 4"
+      },
+      {
+        "id": "pf25-22",
+        "motivo": "Idem.",
+        "edital": "DC 4"
+      },
+      {
+        "id": "pf25-22-g",
+        "motivo": "Idem.",
+        "edital": "DC 4"
+      },
+      {
+        "id": "an24-46",
+        "motivo": "Estado de defesa (CF, art. 136): defesa do Estado, não Organização do Estado.",
+        "edital": "DC 4"
+      },
+      {
+        "id": "dc-pri-19",
+        "motivo": "Direitos políticos (CF, art. 14): não constam.",
+        "edital": "DC 1 a DC 5.2"
+      }
+    ],
+    "manter": [
+      {
+        "id": "rv-q69",
+        "motivo": "Controle jurisdicional da administração pública (item real, sem tema).",
+        "edital": "DA 7.2"
+      },
+      {
+        "id": "rv-q70",
+        "motivo": "Idem.",
+        "edital": "DA 7.2"
+      },
+      {
+        "id": "tcu-aufc-2026-048",
+        "motivo": "Mandado de segurança e ação popular como meios de controle judicial da administração (item real do bloco administrativo).",
+        "edital": "DA 7.2"
+      },
+      {
+        "id": "rpn-04",
+        "motivo": "Poder normativo das agências frente ao decreto autônomo (CF, art. 84, VI).",
+        "edital": "RA 11.2; DA 4.1"
+      },
+      {
+        "id": "rv-c30",
+        "motivo": "Decreto autônomo de organização da administração (CF, art. 84, VI): poder regulamentar.",
+        "edital": "DA 4.1"
+      },
+      {
+        "id": "ec3-04",
+        "motivo": "Custos afundados na decisão sobre continuar um projeto: avaliação de projetos, não microeconomia.",
+        "edital": "GP 2.1"
+      }
+    ]
+  },
+  "termos": [
+    {
+      "termo": "Criptografia assimétrica",
+      "motivo": "Ver seginfo.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Hash",
+      "motivo": "Ver seginfo.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Não repúdio",
+      "motivo": "Ver seginfo.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Força bruta × preenchimento de credenciais",
+      "motivo": "Ver seginfo.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Nuvem pública e IaaS",
+      "motivo": "Ver seginfo.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Firewall de filtragem de pacotes",
+      "motivo": "Ver seginfo.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Certificado digital",
+      "motivo": "Ver seginfo.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "ISO/IEC 27001 e 27701",
+      "motivo": "Ver seginfo.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Backup completo, incremental e diferencial",
+      "motivo": "Ver seginfo.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Confiança zero",
+      "motivo": "Ver seginfo.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Declaração de aplicabilidade",
+      "motivo": "Ver seginfo.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Tática × técnica (MITRE ATT&CK)",
+      "motivo": "Ver seginfo.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Identidade federada (SAML, OAuth, OpenID Connect)",
+      "motivo": "Ver seginfo.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Princípio de Kerckhoffs",
+      "motivo": "Ver seginfo.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "NIST Cybersecurity Framework 2.0",
+      "motivo": "Ver seginfo.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Discriminação de preços",
+      "motivo": "Ver microeconomia (cargo 1).",
+      "edital": "RA 1.2"
+    },
+    {
+      "termo": "Créditos adicionais",
+      "motivo": "Ver orcamento.",
+      "edital": "GP 1.2"
+    },
+    {
+      "termo": "Estágios da despesa",
+      "motivo": "Ver orcamento.",
+      "edital": "GP 1.2"
+    },
+    {
+      "termo": "LRF: despesa com pessoal e relatórios",
+      "motivo": "Ver orcamento.",
+      "edital": "GP 1.2"
+    },
+    {
+      "termo": "Provisão × passivo contingente (CPC 25)",
+      "motivo": "Ver contabilidade.",
+      "edital": "cargo 3, GP"
+    },
+    {
+      "termo": "Hierarquia do valor justo (CPC 46)",
+      "motivo": "Ver contabilidade.",
+      "edital": "cargo 3, GP"
+    },
+    {
+      "termo": "Características qualitativas (CPC 00 R2)",
+      "motivo": "Ver contabilidade.",
+      "edital": "cargo 3, GP"
+    },
+    {
+      "termo": "Falsos cognatos",
+      "motivo": "Ver ingles.",
+      "edital": "17.2.2, LP"
+    },
+    {
+      "termo": "Poder constituinte",
+      "motivo": "Ver direito constitucional fora de DC 1 a DC 5.2.",
+      "edital": "DC 1 a DC 5.2"
+    },
+    {
+      "termo": "Eficácia das normas constitucionais",
+      "motivo": "Ver tema const-eficacia.",
+      "edital": "DC 1 a DC 5.2"
+    },
+    {
+      "termo": "Cláusula pétrea",
+      "motivo": "Ver direito constitucional fora de DC 1 a DC 5.2.",
+      "edital": "DC 1 a DC 5.2"
+    },
+    {
+      "termo": "Lei 13.460/2017",
+      "motivo": "Ver norma lei13460.",
+      "edital": "DA 1 a DA 11"
+    },
+    {
+      "termo": "Acordo de leniência (Lei 12.846/2013)",
+      "motivo": "Ver norma lei12846.",
+      "edital": "EP 1 a EP 7"
+    }
+  ],
+  "discursivas": [
+    {
+      "id": "oficial-agepar-2026-reequilibrio",
+      "motivo": "Reequilíbrio de concessão de serviço público: fora (ver tema adm-servicos).",
+      "edital": "DA 1 a DA 11"
+    },
+    {
+      "id": "oficial-agepar-2026-orcamento",
+      "motivo": "Técnicas orçamentárias: fora (ver bloco orcamento).",
+      "edital": "GP 1.2"
+    }
+  ],
+  "aulas": [
+    {
+      "id": "adm-improbidade",
+      "re": "Anticorrup|12\\.846|leni[êe]ncia|agente público estrangeiro|fus[ãa]o ou incorpora|fus[ãa]o e incorpora",
+      "troca": {
+        "nome": "Improbidade administrativa",
+        "resumo": "Lei 8.429/1992 depois da reforma de 2021.",
+        "licao.ideia": "A improbidade pune o agente desonesto, e só com dolo desde 2021.",
+        "licao.mapa.centro": "Improbidade administrativa"
+      },
+      "motivo": "A aula de improbidade trazia também a Lei Anticorrupção (Lei 12.846/2013), que o edital não cita: saem da aula as partes, os ramos do mapa, os pontos-chave e as armadilhas dela; a parte da Lei 8.429 fica.",
+      "edital": "EP 6 (Lei 8.429/1992), DA 9"
+    },
+    {
+      "id": "cp-gdpr",
+      "re": "Conv(?:enção|\\.) 108",
+      "troca": {
+        "resumo": "Comparativo direto LGPD × GDPR (6 vs. 10 bases legais, 72h vs. 3 dias úteis, multas, DPO).",
+        "licao.mapa.centro": "LGPD × GDPR"
+      },
+      "motivo": "A aula de GDPR citava a Convenção 108+ do Conselho da Europa, que o edital não pede (só GDPR, DSA e AI Act).",
+      "edital": "PP 5.1"
+    },
+    {
+      "id": "comparado",
+      "re": "Conv(?:enção|\\.) 108",
+      "troca": {},
+      "motivo": "O resumo da trilha de direito comparado avisava que a Convenção 108+ da aula não cai; sem ela no painel, a frase sai.",
+      "edital": "PP 5.1"
+    }
+  ],
+  "mantidosNaDuvida": [
+    {
+      "o_que": "tema adm-responsabilidade (responsabilidade civil do Estado)",
+      "justificativa": "Não é item de DA, mas está no art. 37, § 6º, da CF, dentro de 'Administração pública: disposições gerais' (DC 5.1).",
+      "edital": "DC 5.1"
+    },
+    {
+      "o_que": "Lei 10.871/2004 (carreiras das agências; tema reg-carreiras)",
+      "justificativa": "A Lei 15.352/2026, citada no edital, cria a carreira da ANPD alterando a Lei 10.871 (arts. 2º e 3º).",
+      "edital": "DC 3.1"
+    },
+    {
+      "o_que": "Lei 9.873/1999 (prescrição da ação punitiva)",
+      "justificativa": "Prescrição do processo sancionador da ANPD e do poder de polícia.",
+      "edital": "PD 2.11; DA 4.1"
+    },
+    {
+      "o_que": "Resolução CD/ANPD 2/2022 (agentes de pequeno porte) e Guias da ANPD",
+      "justificativa": "Regulamentam agentes de tratamento, encarregado e segurança; atuação regulatória da ANPD.",
+      "edital": "PD 2.6, PD 2.7, PD 5.2"
+    },
+    {
+      "o_que": "LGPD inteira (inclusive arts. 15 e 16 e 56 a 65)",
+      "justificativa": "PD 2 cita a lei inteira, 'e alterações'.",
+      "edital": "PD 2"
+    },
+    {
+      "o_que": "Leis 8.112, 9.784, 14.133, 9.986, 13.874, 14.129 e Decreto-Lei 200 inteiros",
+      "justificativa": "O edital cita a lei sem limitar artigos (ou o tema é genérico: organização administrativa).",
+      "edital": "DA 3.1, DA 8.1, GP 4.1, DA 11, RA 14, PP 2.1, DA 6"
+    },
+    {
+      "o_que": "CF arts. 2º a 4º e 25 a 33",
+      "justificativa": "'Estado federal brasileiro' e 'organização político-administrativa' são genéricos o bastante.",
+      "edital": "DC 4.1 e DC 4.2"
+    },
+    {
+      "o_que": "Itens de ISO 27001 no bloco riscos e de monopólio natural e cartel no bloco regulacao-teoria",
+      "justificativa": "Ficam nos blocos do edital, sem o tema das trilhas retiradas.",
+      "edital": "GR 3; RA 1.2"
+    }
+  ]
+}

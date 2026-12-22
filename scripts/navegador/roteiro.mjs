@@ -104,17 +104,18 @@ await passo('dia curto: até 20 itens, e o dia conta', async () => {
   await p.click('#folha [data-acao="fechar-folha"]');
 });
 
-// Sábado de matéria sem lei seca (segurança da informação do zero, 05/12): o roteiro não pede leitura de artigos
+// Dia de matéria sem lei seca (estatística, 28/12; antes era o sábado de segurança da informação, que saiu do painel por
+// não estar no edital): o roteiro não pede leitura de artigos
 {
   const c2 = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  await c2.clock.install({ time: new Date('2026-12-05T09:00:00') });
+  await c2.clock.install({ time: new Date('2026-12-28T09:00:00') });
   const p2 = await c2.newPage();
   vigiarErros(p2, erros);
   await p2.goto(APP);
   await p2.waitForSelector('.aba');
   await passo('matéria sem lei seca: sem passo de leitura, aula à mão', async () => {
     const t = ((await p2.textContent('main')) || '').replace(/\s+/g, ' ');
-    conferir('é o dia de segurança da informação', /segurança da informação/i.test(t), t.slice(0, 160));
+    conferir('é o dia de estatística', /estat[íi]stica/i.test(t), t.slice(0, 160));
     await abrirRoteiro(p2);
     conferir('sem "Ler os artigos" nem passo de lei seca', !(await p2.locator('[data-acao="st-lei"]').count()) && !/Lei seca com grifos/.test(t));
     await abrirRoteiro(p2);
