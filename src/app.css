@@ -1625,3 +1625,12 @@ body,body *{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!import
 :is(.enunciado,.comando,.apoio,.explica,.texto-lei,.texto-lei p,.texto-aula p,.prosa p,.prosa li,.cartao.aula p,.inferencia,.citacao q){max-height:1000000px}
 .aviso-fora{margin:4px 0 8px;padding:8px 12px;border-radius:var(--r-md,12px);background:var(--surface-2);color:var(--ink-2);font-size:.9rem;font-weight:600}
 .lista-st li.st-fora b{color:var(--ink-2)}
+
+/* Leitura com respiro: parágrafos curtos e listas no português claro e no "em palavras simples" */
+:is(.claro,.simples){gap:9px}
+:is(.claro,.simples) p{text-align:justify;hyphens:auto}
+.respiro-lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;line-height:1.5}
+.respiro-lista li::marker{color:var(--accent)}
+.texto-lei .rot-lei{font-weight:700;color:var(--ink)}
+.texto-lei p.inc .rot-lei,.texto-lei p.ali .rot-lei{color:var(--accent)}
+.texto-lei p.par{margin-top:10px}

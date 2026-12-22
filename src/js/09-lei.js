@@ -100,6 +100,34 @@ function caixaJuridiques(a) {
 // O artigo em português claro, antes do texto da lei: o que ele manda, para quem, quando e com que exceção. Os das
 // trilhas vêm escritos e conferidos (dados/claro.json); nos outros, o Claude traduz na hora, a pedido, com o aviso de
 // conferir no texto. A tradução gerada fica guardada só nesta abertura. Na caixa de remissão, só a escrita.
+// Leitura com respiro: o texto corrido vira parágrafos curtos (duas ou três frases) e a enumeração com ponto e vírgula
+// vira lista. Só muda a apresentação; o texto é o mesmo.
+const RE_ABREV = /(?:\b(?:arts?|inc|al|n|nº|p|ex|cf|obs|etc|Dr|Sr|Sra)|\d)\.$/i;
+function frasesDe(t) {
+  const bruto = String(t).replace(/([.!?])\s+(?=["“(]?[A-ZÁÉÍÓÚÂÊÔÃÕÀ])/g, '$1\u0001').split('\u0001'), fr = [];
+  for (const f of bruto) { if (fr.length && RE_ABREV.test(fr[fr.length - 1])) fr[fr.length - 1] += ' ' + f; else fr.push(f); }
+  return fr;
+}
+function partesLista(t) {
+  const out = []; let nivel = 0, cur = '';
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (c === '(') nivel++; else if (c === ')') nivel = Math.max(0, nivel - 1);
+    if (c === ';' && !nivel && t[i + 1] === ' ') { out.push(cur.trim()); cur = ''; i++; } else cur += c;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+function respiro(texto, grifar) {
+  const g = grifar || esc, blocos = []; let cur = '';
+  for (const f of frasesDe(texto)) {
+    const lista = /^([^:;]{8,}:)\s(.+)$/.exec(f), itens = lista ? partesLista(lista[2]) : [];
+    if (itens.length >= 3) { if (cur) { blocos.push('<p>' + g(cur) + '</p>'); cur = ''; } blocos.push('<p>' + g(lista[1]) + '</p><ul class="respiro-lista">' + itens.map((x) => '<li>' + g(x) + '</li>').join('') + '</ul>'); continue; }
+    if (cur && cur.length + f.length > 230) { blocos.push('<p>' + g(cur) + '</p>'); cur = f; } else cur = cur ? cur + ' ' + f : f;
+  }
+  if (cur) blocos.push('<p>' + g(cur) + '</p>');
+  return blocos.join('');
+}
 const CLARO = D.claro || {};
 // Explicações geradas ficam no navegador: o mesmo artigo não volta a gastar o uso da conta. Guarda o tamanho do texto
 // explicado para descartar a explicação se o artigo mudar numa versão nova do painel.
@@ -107,10 +135,10 @@ const CLARO_IA = new Map(Object.entries(lerLS('painel-anpd-claro-ia') || {}));
 function claroIA(a) { const v = CLARO_IA.get(a.k); return v && v[0] === textoVigente(a).length ? v[1] : null; }
 function htmlClaro(a, enxuto) {
   if (!artigoVivo(a.k)) return '';
-  if (CLARO[a.k]) return '<div class="claro"><span class="rotulo">Em português claro</span><p>' + grifarProsa(CLARO[a.k]) + '</p></div>';
+  if (CLARO[a.k]) return '<div class="claro"><span class="rotulo">Em português claro</span>' + respiro(CLARO[a.k], grifarProsa) + '</div>';
   if (enxuto) return '';
   const ia = claroIA(a);
-  if (ia) return '<div class="claro ia"><span class="rotulo">Em português claro · gerado pelo Claude, confira no texto</span><p>' + esc(ia) + '</p></div>';
+  if (ia) return '<div class="claro ia"><span class="rotulo">Em português claro · gerado pelo Claude, confira no texto</span>' + respiro(ia) + '</div>';
   return iaPronta() ? '<div class="claro vazio"><button class="btn pequeno" data-acao="claro-ia" data-art="' + esc(a.k) + '">Explicar este artigo em português claro (Claude)</button></div>' : '';
 }
 function pedidoClaro(a) {
@@ -190,6 +218,8 @@ function textoLei(a, qExtras) {
     else if (/^[IVXL]+(-[A-Z])?\s-/.test(linha)) cls = 'inc';
     else if (/^[a-z]\)/.test(linha) || /^\((?:[a-z]{1,2}|[ivx]+)\) /.test(linha)) cls = 'ali';
     else if (/^\(\d+\) /.test(linha)) cls = 'inc';
+    // Rótulo do dispositivo (Art., §, inciso, alínea) em destaque: o olho acha onde cada um começa
+    html = html.replace(/^(Art\. \d+[º°]?(?:-[A-Z])?\.?|§ \d+[º°]?\.?|Parágrafo único\.?|[IVXL]+(?:-[A-Z])?\s-|[a-z]\))/, '<b class="rot-lei">$1</b>');
     return '<p class="' + cls + '">' + html + '</p>' + (caixa ? '<div class="art-inline remissao" id="' + caixa + '" hidden></div>' : '');
   }).join('');
 }

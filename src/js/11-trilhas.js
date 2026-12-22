@@ -137,7 +137,7 @@ function htmlPalavras(st) {
 }
 // O subtema contado como se conta a alguém que nunca leu a lei: vem antes da lei seca e da aula
 function htmlSimples(st) {
-  return st.simples ? '<div class="simples"><span class="rotulo">Em palavras simples</span><p>' + grifarProsa(st.simples) + '</p></div>' : '';
+  return st.simples ? '<div class="simples"><span class="rotulo">Em palavras simples</span>' + respiro(st.simples, grifarProsa) + '</div>' : '';
 }
 function folhaAula(id) {
   const st = SUBTEMAS.get(id);
