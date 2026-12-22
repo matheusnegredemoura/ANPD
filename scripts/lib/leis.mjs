@@ -146,6 +146,14 @@ export const LEIS = {
     url: 'https://portal.stf.jus.br/',
     marcadores: true,
   },
+  mrpr: {
+    arquivo: 'mrpr.txt',
+    nome: 'Manual de Redação da Presidência da República, 3ª edição (2018) — Parte I, itens 1 a 6 (redação oficial)',
+    curto: 'Manual de Redação',
+    url: 'https://www4.planalto.gov.br/centrodeestudos/assuntos/manual-de-redacao-da-presidencia-da-republica/manual-de-redacao.pdf',
+    marcadores: true,
+    aviso: 'Texto dos itens 1 a 6 do Manual (aspectos gerais, pronomes de tratamento, padrão ofício, exposição de motivos, mensagem e e-mail). O quadro de pronomes de tratamento foi transcrito linha a linha, e os exemplos diagramados não foram transcritos. O Capítulo III (gramática) e a Parte II (atos normativos) não estão aqui.',
+  },
   lei15211: {
     arquivo: 'lei15211.txt',
     nome: 'Lei nº 15.211/2025 — ECA Digital',
@@ -439,6 +447,7 @@ export const GRUPOS_LEIS = [
   ['Direito administrativo', ['lei9784', 'lindb', 'dec9830', 'lai', 'dec7724', 'dec7845', 'lei8429', 'lei12846', 'lei12813', 'lei8112', 'dec1171', 'lei9507', 'dl200', 'lei14133', 'lei8987', 'lei14129']],
   ['Direito comparado (Europa)', ['gdpr']],
   ['Jurisprudência (STF, STJ e TJUE)', ['stfsum']],
+  ['Língua Portuguesa (redação oficial)', ['mrpr']],
   // Normas que o cargo 3 não cobra (edital de 18/12/2026): ficam para consulta, no fim do seletor
   ['Fora do cargo 3 (consulta)', ['lei13460', 'lei4320', 'lc101', 'dec10046', 'dec12572', 'dec11856', 'dec10748', 'ingsi1', 'nistcsf', 'conv108']],
 ];

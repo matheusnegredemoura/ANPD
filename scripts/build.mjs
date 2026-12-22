@@ -50,7 +50,7 @@ const NOMES_FONTE = {
 };
 
 // Unidades que não são artigos
-const UNIDADE = { res19c: 'cláusula', res4ap: 'Apêndice', enun1: 'Enunciado', guias: 'tema' };
+const UNIDADE = { res19c: 'cláusula', res4ap: 'Apêndice', enun1: 'Enunciado', guias: 'tema', mrpr: 'item' };
 
 function rotuloArtigo(art) {
   if (/^\d$/.test(art)) return `art. ${art}º`;
