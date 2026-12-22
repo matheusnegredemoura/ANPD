@@ -2915,6 +2915,915 @@
       ]
     },
     {
+      "id": "plataformas",
+      "nome": "Marco Civil da Internet e plataformas digitais do zero",
+      "resumo": "Dos direitos do usuário e da neutralidade de rede à responsabilidade das plataformas pelo que os usuários publicam, com a leitura do STF e os decretos de 2026 que deram à ANPD a fiscalização dos provedores.",
+      "subtemas": [
+        {
+          "id": "mc-base",
+          "nome": "O Marco Civil: direitos do usuário, neutralidade de rede e registros",
+          "resumo": "A base da Lei 12.965/2014: princípios, direitos do usuário, neutralidade de rede, guarda e entrega de registros e atuação do poder público.",
+          "simples": "O Marco Civil da Internet (Lei 12.965/2014) organiza o uso da internet no Brasil. Ele garante direitos a quem usa a rede, como o sigilo das comunicações, e manda quem transporta os dados tratar todos os pacotes do mesmo jeito (neutralidade de rede). Também separa a empresa que conecta você à rede da que oferece o site ou o aplicativo: cada uma guarda um tipo de registro, por um prazo próprio, e só o entrega com ordem do juiz.",
+          "artigos": [
+            "mci:1",
+            "mci:2",
+            "mci:3",
+            "mci:4",
+            "mci:5",
+            "mci:7",
+            "mci:8",
+            "mci:9",
+            "mci:10",
+            "mci:11",
+            "mci:12",
+            "mci:13",
+            "mci:14",
+            "mci:15",
+            "mci:16",
+            "mci:17",
+            "mci:22",
+            "mci:24",
+            "mci:25",
+            "mci:26",
+            "dec8771:5",
+            "dec8771:8",
+            "dec8771:11",
+            "dec8771:15-A"
+          ],
+          "licao": {
+            "ideia": "O Marco Civil se apoia em três eixos: **direitos do usuário**, **neutralidade de rede** e **guarda de registros**. Quase toda questão sai de dois pares: provedor de **conexão** × de **aplicações** e o que exige **ordem judicial** × o que não exige.",
+            "mapa": {
+              "centro": "Marco Civil (Lei 12.965/2014)",
+              "ramos": [
+                {
+                  "t": "Base (arts. 2º a 4º)",
+                  "f": [
+                    "fundamentos",
+                    "princípios",
+                    "objetivos"
+                  ]
+                },
+                {
+                  "t": "Usuário (art. 7º)",
+                  "f": [
+                    "sigilo das comunicações"
+                  ]
+                },
+                {
+                  "t": "Neutralidade (art. 9º)",
+                  "f": [
+                    "tratamento isonômico",
+                    "só 2 exceções"
+                  ]
+                },
+                {
+                  "t": "Guarda (arts. 13 a 17)",
+                  "f": [
+                    "conexão: 1 ano",
+                    "aplicações: 6 meses"
+                  ]
+                },
+                {
+                  "t": "Entrega (art. 10)",
+                  "f": [
+                    "registros: ordem judicial",
+                    "dados cadastrais: sem ordem"
+                  ]
+                },
+                {
+                  "t": "Poder público (art. 24)",
+                  "f": [
+                    "governança multiparticipativa"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "De que trata e quem é quem",
+                "texto": "A Lei 12.965/2014 fixa **princípios, garantias, direitos e deveres** para o uso da internet no Brasil (art. 1º).",
+                "tabela": {
+                  "cab": [
+                    "Termo (art. 5º)",
+                    "O que é"
+                  ],
+                  "linhas": [
+                    [
+                      "Conexão à internet",
+                      "habilitação do terminal para enviar e receber pacotes de dados, com um endereço IP; quem a oferece é o **provedor de conexão** (a operadora)"
+                    ],
+                    [
+                      "Aplicações de internet",
+                      "funcionalidades acessadas por um terminal conectado; quem as oferece é o **provedor de aplicações** (rede social, loja virtual)"
+                    ],
+                    [
+                      "Registro de conexão",
+                      "data e hora de início e término da conexão, duração e endereço IP usado"
+                    ],
+                    [
+                      "Registro de acesso a aplicações",
+                      "data e hora de uso de uma aplicação a partir de um endereço IP"
+                    ]
+                  ]
+                }
+              },
+              {
+                "t": "Fundamentos × princípios × objetivos",
+                "tabela": {
+                  "cab": [
+                    "Categoria",
+                    "Os mais cobrados"
+                  ],
+                  "linhas": [
+                    [
+                      "**Fundamentos** (art. 2º)",
+                      "**respeito à liberdade de expressão**; pluralidade e diversidade; livre iniciativa e defesa do consumidor; finalidade social da rede"
+                    ],
+                    [
+                      "**Princípios** (art. 3º)",
+                      "garantia da liberdade de expressão; **privacidade**; **dados pessoais**, na forma da lei; **neutralidade de rede**; liberdade dos modelos de negócios"
+                    ],
+                    [
+                      "**Objetivos** (art. 4º)",
+                      "acesso à internet **a todos**; inovação; **padrões tecnológicos abertos**"
+                    ]
+                  ]
+                },
+                "atencao": "O **respeito** à liberdade de expressão é fundamento; a **garantia** dela é princípio."
+              },
+              {
+                "t": "Direitos do usuário (arts. 7º e 8º)",
+                "texto": "O acesso à internet é **essencial ao exercício da cidadania** (art. 7º). Os direitos mais cobrados:",
+                "lista": [
+                  "**sigilo** do fluxo das comunicações e das comunicações privadas armazenadas, **salvo por ordem judicial**",
+                  "conexão **não suspensa**, salvo por débito diretamente decorrente de sua utilização",
+                  "dados e registros **não fornecidos a terceiros**, salvo com consentimento livre, expresso e informado **ou nas hipóteses previstas em lei**",
+                  "consentimento **expresso**, em cláusula destacada, para a coleta e o tratamento de dados",
+                  "**exclusão definitiva** dos dados ao término da relação, a requerimento, ressalvada a guarda obrigatória"
+                ],
+                "atencao": "É **nula** a cláusula que, em contrato de adesão, não ofereça o **foro brasileiro** como alternativa (art. 8º)."
+              },
+              {
+                "t": "Neutralidade de rede (art. 9º)",
+                "texto": "Quem faz a **transmissão, a comutação ou o roteamento** deve tratar de forma **isonômica** quaisquer pacotes de dados, sem distinção por conteúdo, origem e destino, serviço, terminal ou aplicação. Sem isso, quem controla a rede escolheria quais serviços funcionam bem. Discriminar ou degradar o tráfego só é possível em **duas hipóteses**:",
+                "tabela": {
+                  "cab": [
+                    "Exceção",
+                    "Detalhe do Decreto 8.771"
+                  ],
+                  "linhas": [
+                    [
+                      "Requisitos técnicos indispensáveis",
+                      "segurança de redes (spam, ataques de negação de serviço) e congestionamento excepcional (art. 5º)"
+                    ],
+                    [
+                      "Priorização de serviços de emergência",
+                      "a transmissão dessas comunicações é **gratuita** (art. 8º)"
+                    ]
+                  ]
+                },
+                "atencao": "Na provisão de conexão e na transmissão, é **vedado bloquear, monitorar, filtrar ou analisar o conteúdo** dos pacotes (§ 3º)."
+              },
+              {
+                "t": "Guarda de registros: conexão × aplicações",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Provedor de conexão",
+                    "Provedor de aplicações"
+                  ],
+                  "linhas": [
+                    [
+                      "Guarda",
+                      "registros de **conexão** (art. 13)",
+                      "registros de **acesso a aplicações** (art. 15)"
+                    ],
+                    [
+                      "Obrigado",
+                      "o administrador de sistema autônomo",
+                      "pessoa jurídica com atividade organizada, profissional e com fins econômicos"
+                    ],
+                    [
+                      "Prazo",
+                      "**1 ano**",
+                      "**6 meses**"
+                    ],
+                    [
+                      "Vedado",
+                      "guardar registros de acesso a aplicações (art. 14)",
+                      "guardar registros de acesso a **outras** aplicações sem consentimento prévio (art. 16)"
+                    ]
+                  ]
+                },
+                "depois": "A autoridade policial ou administrativa ou o Ministério Público pode requerer **cautelarmente** a guarda por prazo maior e tem **60 dias** para pedir ao juiz o acesso. Ressalvadas as hipóteses da lei, optar por não guardar registros de acesso não gera responsabilidade por danos causados por terceiros (art. 17).",
+                "atencao": "As vedações valem para o serviço oneroso **ou gratuito**. A guarda alcança a **porta lógica de origem**, **independentemente de prévia requisição** (Decreto 8.771, art. 15-A)."
+              },
+              {
+                "t": "Entrega: o que pede ordem judicial",
+                "tabela": {
+                  "cab": [
+                    "Informação (art. 10)",
+                    "Quem obtém"
+                  ],
+                  "linhas": [
+                    [
+                      "Registros de conexão e de acesso a aplicações",
+                      "só com **ordem judicial**, mesmo após pedido cautelar de guarda"
+                    ],
+                    [
+                      "Conteúdo das comunicações privadas",
+                      "só com **ordem judicial**"
+                    ],
+                    [
+                      "**Dados cadastrais**: qualificação pessoal, filiação e endereço",
+                      "autoridades administrativas com competência legal, **sem ordem judicial**"
+                    ]
+                  ]
+                },
+                "depois": "O pedido judicial de registros traz, sob pena de **inadmissibilidade**: fundados indícios do ilícito, justificativa motivada da utilidade dos registros e o período (art. 22).",
+                "atencao": "Ao requisitar dados cadastrais, a autoridade indica o fundamento legal e a motivação; são **vedados pedidos coletivos genéricos** (Decreto 8.771, art. 11)."
+              },
+              {
+                "t": "Lei brasileira e sanções (arts. 11 e 12)",
+                "texto": "Se ao menos um dos atos de coleta, guarda ou tratamento ocorrer em **território nacional**, vale a lei brasileira, mesmo para a empresa **sediada no exterior** que oferte serviço ao público brasileiro. As sanções por infração aos arts. 10 e 11, **isoladas ou cumulativas**, são:",
+                "lista": [
+                  "advertência, com prazo para medidas corretivas",
+                  "multa de até **10% do faturamento do grupo econômico no Brasil**, excluídos os tributos",
+                  "suspensão temporária ou proibição das atividades"
+                ],
+                "atencao": "Pela multa da empresa estrangeira responde **solidariamente** a filial, sucursal, escritório ou estabelecimento situado no País."
+              },
+              {
+                "t": "Atuação do poder público (arts. 24 a 26)",
+                "lista": [
+                  "diretrizes (art. 24): **governança multiparticipativa**, com governo, setor empresarial, sociedade civil e comunidade acadêmica, e adoção **preferencial** de tecnologias, padrões e formatos **abertos e livres**",
+                  "aplicações do poder público (art. 25): **acessibilidade** a todos; leitura humana **e** tratamento automatizado",
+                  "educação (art. 26): capacitação para o uso **seguro, consciente e responsável** da internet"
+                ]
+              }
+            ]
+          },
+          "chave": [
+            "Respeito à liberdade de expressão é fundamento; privacidade, dados pessoais e neutralidade são princípios; padrões abertos são objetivo.",
+            "Neutralidade: tratamento isonômico, salvo requisitos técnicos indispensáveis ou serviços de emergência.",
+            "Conexão guarda registros de conexão por 1 ano; aplicações guardam registros de acesso por 6 meses.",
+            "Registros e conteúdo de comunicações: só com ordem judicial; dados cadastrais: autoridade administrativa competente."
+          ],
+          "armadilhas": [
+            "A banca diz que a neutralidade de rede é fundamento; o certo é princípio.",
+            "A banca diz que a conexão gratuita pode guardar registros de acesso a aplicações; o certo é que a guarda é vedada.",
+            "A banca troca os prazos de guarda; o certo é 1 ano na conexão e 6 meses nas aplicações.",
+            "A banca diz que dados cadastrais só saem com ordem judicial; o certo é que a autoridade administrativa competente os requisita."
+          ]
+        },
+        {
+          "id": "mc-responsabilidade",
+          "nome": "Responsabilidade por conteúdo de terceiros: arts. 18 a 21, STF e os regimes de 2026",
+          "resumo": "Quando o provedor responde pelo que o usuário publica: o texto do art. 19, a decisão do STF e os regimes do Decreto 12.975/2026.",
+          "simples": "Se alguém publica algo ilegal numa rede social, quem responde pelo dano? A empresa que só fornece a conexão não responde. Para a rede social, o texto do Marco Civil diz: só se descumprir ordem do juiz. Em 2025, o Supremo Tribunal Federal entendeu que essa regra, sozinha, protege pouco, e o Decreto 12.975/2026 separou os casos. Ofensa à honra continua a pedir ordem judicial; para crime em geral, basta a notificação; em anúncio pago, a responsabilidade é presumida; e conteúdo muito grave gera responsabilidade quando o sistema da plataforma falha.",
+          "artigos": [
+            "mci:18",
+            "mci:19",
+            "mci:20",
+            "mci:21",
+            "mci:31",
+            "dec8771:16-B",
+            "dec8771:16-G",
+            "dec8771:16-I",
+            "dec8771:16-J",
+            "dec8771:16-K",
+            "dec8771:16-L",
+            "dec8771:16-N",
+            "dec8771:16-O"
+          ],
+          "licao": {
+            "ideia": "O provedor de **conexão** não responde por conteúdo de terceiros. O de **aplicações** responde conforme o caso: **ordem judicial** (honra e conversas privadas), **notificação** (crimes em geral), **presunção** (anúncio pago) ou **falha sistêmica** (conteúdos graves).",
+            "mapa": {
+              "centro": "Conteúdo de terceiros: quem responde",
+              "ramos": [
+                {
+                  "t": "Conexão (art. 18)",
+                  "f": [
+                    "não responde"
+                  ]
+                },
+                {
+                  "t": "Texto do art. 19",
+                  "f": [
+                    "ordem judicial específica"
+                  ]
+                },
+                {
+                  "t": "STF (2025)",
+                  "f": [
+                    "Temas 987 e 533",
+                    "inconstitucionalidade parcial"
+                  ]
+                },
+                {
+                  "t": "Notificação",
+                  "f": [
+                    "crimes em geral (art. 16-G)",
+                    "nudez privada (art. 21)"
+                  ]
+                },
+                {
+                  "t": "Presunção (art. 16-L)",
+                  "f": [
+                    "anúncio pago",
+                    "rede artificial"
+                  ]
+                },
+                {
+                  "t": "Falha sistêmica (art. 16-B)",
+                  "f": [
+                    "conteúdos graves",
+                    "isolado não basta"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "O problema: quem responde pelo que o usuário publica",
+                "texto": "Conteúdo gerado por terceiros é o que o usuário publica. Se a plataforma responde por tudo, ela apaga demais; se não responde por nada, o dano fica sem resposta. Por isso o art. 19 declara seu propósito: **assegurar a liberdade de expressão e impedir a censura**.",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Provedor de conexão",
+                    "Provedor de aplicações"
+                  ],
+                  "linhas": [
+                    [
+                      "Quem é",
+                      "a operadora que liga o usuário à rede",
+                      "rede social, loja virtual"
+                    ],
+                    [
+                      "Responde por conteúdo de terceiros?",
+                      "**não** (art. 18)",
+                      "sim, nas hipóteses desta aula"
+                    ]
+                  ]
+                },
+                "atencao": "O art. 18 não traz exceção: o provedor de conexão **não responde** civilmente, nem de forma subsidiária."
+              },
+              {
+                "t": "O texto do Marco Civil (arts. 19 a 21)",
+                "tabela": {
+                  "cab": [
+                    "Dispositivo",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "Art. 19, caput",
+                      "o provedor de aplicações **somente** responde civilmente se, após **ordem judicial específica**, não tornar o conteúdo indisponível, **ressalvadas as disposições legais em contrário**"
+                    ],
+                    [
+                      "Art. 19, § 1º",
+                      "a ordem identifica o conteúdo de forma **clara e específica**, sob pena de **nulidade**"
+                    ],
+                    [
+                      "Art. 19, §§ 2º a 4º",
+                      "direitos de autor dependem de lei específica (até lá, vale a legislação autoral: art. 31); causas sobre honra podem ir aos **juizados especiais**"
+                    ],
+                    [
+                      "Art. 20",
+                      "o provedor comunica ao usuário responsável, se tiver seu contato, os motivos da indisponibilização"
+                    ],
+                    [
+                      "Art. 21",
+                      "cenas de **nudez ou atos sexuais de caráter privado** divulgadas sem autorização: basta a **notificação** do participante ou de seu representante legal; se não agir com diligência, o provedor responde **subsidiariamente**"
+                    ]
+                  ]
+                }
+              },
+              {
+                "t": "O que o STF decidiu",
+                "texto": "Em 2025, ao julgar os Temas 987 e 533 da repercussão geral, o Supremo Tribunal Federal declarou o art. 19 **parcialmente inconstitucional**. O artigo não desapareceu: o Tribunal entendeu que exigir ordem judicial em todos os casos protege de menos os direitos fundamentais e a democracia, e separou as situações conforme o tipo de conteúdo. Em seguida, o Decreto 12.975/2026 escreveu os regimes de responsabilização no regulamento do Marco Civil (Decreto 8.771/2016).",
+                "atencao": "Leia o comando do item. Se ele pede o **texto do art. 19**, vale a ordem judicial específica; se pede o **entendimento do STF** ou o **decreto**, valem os regimes da próxima parte."
+              },
+              {
+                "t": "Os regimes do Decreto 8.771",
+                "tabela": {
+                  "cab": [
+                    "Situação",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "Crimes e atos ilícitos **contra a honra** (art. 16-J)",
+                      "a responsabilização depende de **ordem judicial específica**, como no art. 19"
+                    ],
+                    [
+                      "Conteúdo que configure **crime**, exceto contra a honra (art. 16-G)",
+                      "o provedor deve indisponibilizá-lo em resposta à **notificação**"
+                    ],
+                    [
+                      "**Anúncio, impulsionamento pago** ou rede artificial de distribuição (art. 16-L)",
+                      "responsabilidade **presumida**, independentemente de notificação; afasta-se com a prova de atuação diligente e em tempo razoável"
+                    ],
+                    [
+                      "Conteúdos **graves** do rol (art. 16-B)",
+                      "responsabilização em caso de **falha sistêmica** na indisponibilização imediata"
+                    ],
+                    [
+                      "**Publicidade enganosa, abusiva ou fraudulenta** (art. 16-N)",
+                      "indisponibilizar em resposta à notificação, que pode vir de autoridade de defesa do consumidor ou, em tema de políticas públicas, da Advocacia-Geral da União"
+                    ]
+                  ]
+                },
+                "depois": "Se o fato ofensivo já reconhecido por decisão judicial for **replicado**, todos os provedores removem as publicações idênticas a partir de notificação judicial ou extrajudicial, sem nova decisão (art. 16-J, parágrafo único). Quem vende anúncio deve adotar medidas para **vedar a contratação** de conteúdo criminoso ou ilícito (art. 16-K)."
+              },
+              {
+                "t": "Notificação de crime: limites",
+                "lista": [
+                  "o provedor **pode manter** o conteúdo se, após análise diligente e fundamentada, concluir que há **dúvida razoável** sobre o caráter criminoso, comunicando as razões ao notificante (art. 16-G, § 1º)",
+                  "a autoridade avalia se o provedor foi **diligente, proporcional e célere** no tratamento das notificações, vedada a responsabilização só pela manutenção ou remoção **isolada** de conteúdos (art. 16-I)"
+                ],
+                "ex": "Um usuário notifica a rede social de que uma publicação o difama. Como difamação é crime contra a honra, a notificação não basta: a responsabilização da rede depende de ordem judicial."
+              },
+              {
+                "t": "Dever de cuidado e falha sistêmica (art. 16-B)",
+                "texto": "Para os conteúdos mais graves, o provedor que intermedeia conteúdo de terceiros responde por **falha sistêmica**. Ela ocorre quando ele **não comprova** medidas adequadas de prevenção ou remoção que forneçam, conforme o estado da técnica, os níveis mais elevados de segurança e inibam a circulação massiva. O rol:",
+                "lista": [
+                  "terrorismo e atos preparatórios",
+                  "induzimento, instigação ou auxílio a suicídio ou automutilação",
+                  "incitação à discriminação por raça, cor, etnia, religião, procedência nacional, sexualidade ou identidade de gênero",
+                  "crimes contra a mulher em razão da condição do sexo feminino",
+                  "crimes sexuais contra vulneráveis e crimes graves contra crianças e adolescentes",
+                  "tráfico de pessoas",
+                  "condutas do Código Penal listadas no inciso VII"
+                ],
+                "atencao": "Um conteúdo grave **isolado** não caracteriza, por si só, falha sistêmica: nesse caso, aplica-se a regra da notificação do art. 16-G."
+              },
+              {
+                "t": "Onde continua a valer a ordem judicial (art. 16-O)",
+                "texto": "Os deveres dos arts. 16-B a 16-J não se aplicam a três serviços. Neles, a responsabilização depende de **ordem judicial específica**, nos termos do art. 19.",
+                "lista": [
+                  "**e-mail**",
+                  "**mensageria instantânea**, só quanto às comunicações interpessoais, sem difusão pública nem grupos abertos",
+                  "**comunicação audiovisual em grupo restrito**, como videoconferências entre convidados"
+                ],
+                "porque": "Conversa privada é protegida pelo sigilo das comunicações: o provedor não deve ler o que duas pessoas dizem uma à outra."
+              }
+            ]
+          },
+          "chave": [
+            "Provedor de conexão não responde por conteúdo de terceiros (art. 18).",
+            "Texto do art. 19: o provedor de aplicações só responde se descumprir ordem judicial específica.",
+            "STF, Temas 987 e 533 (2025): art. 19 parcialmente inconstitucional.",
+            "Honra, e-mail, mensageria privada e videoconferência restrita: ordem judicial. Crime em geral: notificação. Anúncio pago e rede artificial: presunção. Conteúdos graves: falha sistêmica.",
+            "Nudez ou ato sexual privado sem autorização: notificação do participante; responsabilidade subsidiária (art. 21)."
+          ],
+          "armadilhas": [
+            "A banca diz que o provedor de conexão responde subsidiariamente; o certo é que não responde.",
+            "A banca diz que, pelo texto do art. 19, basta a notificação extrajudicial; o certo é ordem judicial específica.",
+            "A banca diz que o decreto dispensou a ordem judicial em todos os casos; o certo é que os crimes contra a honra a exigem.",
+            "A banca diz que um único conteúdo grave caracteriza falha sistêmica; o certo é que o conteúdo isolado não basta.",
+            "A banca diz que a responsabilidade por anúncio pago depende de notificação; o certo é que é presumida."
+          ]
+        },
+        {
+          "id": "mc-deveres",
+          "nome": "Deveres dos provedores: transparência, canais de denúncia e riscos sistêmicos",
+          "resumo": "O que os decretos de 2026 obrigam os provedores de aplicações a fazer: representante no País, canal de denúncia, procedimento de notificação, gestão de riscos e prestação de contas.",
+          "simples": "Além de dizer quando a plataforma responde, os decretos de 2026 mandam que ela se organize para evitar o problema. A plataforma precisa ter sede e representante no Brasil, um canal permanente para receber denúncias e um procedimento: confirmar que recebeu, analisar e responder a quem denunciou e a quem publicou. Precisa também acompanhar os riscos que o próprio serviço cria e publicar relatórios anuais. Na violência contra mulheres, os prazos são curtos: conteúdo íntimo divulgado sem autorização sai do ar em até duas horas.",
+          "artigos": [
+            "dec8771:16-A",
+            "dec8771:16-B",
+            "dec8771:16-C",
+            "dec8771:16-D",
+            "dec8771:16-E",
+            "dec8771:16-F",
+            "dec8771:16-H",
+            "dec8771:16-M",
+            "dec8771:16-O",
+            "dec8771:16-P",
+            "dec8771:20-A",
+            "dec12976:4",
+            "dec12976:5",
+            "dec12976:6",
+            "dec12976:7",
+            "dec12976:8",
+            "dec12976:12"
+          ],
+          "licao": {
+            "ideia": "Os decretos tratam a plataforma como quem **organiza** a circulação de conteúdo: ela deve estar **presente no País**, manter **canal de denúncia**, seguir um **procedimento** ao ser notificada, **gerir riscos sistêmicos** e **prestar contas**.",
+            "mapa": {
+              "centro": "Deveres dos provedores de aplicações",
+              "ramos": [
+                {
+                  "t": "Gerais (art. 16-A)",
+                  "f": [
+                    "sede e representante no País",
+                    "canal de denúncia"
+                  ]
+                },
+                {
+                  "t": "Notificação (art. 16-D)",
+                  "f": [
+                    "3 requisitos",
+                    "confirmar, avaliar, comunicar"
+                  ]
+                },
+                {
+                  "t": "Riscos (art. 16-C)",
+                  "f": [
+                    "monitorar, identificar, avaliar, gerir"
+                  ]
+                },
+                {
+                  "t": "Contas",
+                  "f": [
+                    "relatórios anuais (art. 20-A)",
+                    "anúncios: 1 ano (art. 16-M)"
+                  ]
+                },
+                {
+                  "t": "Mulheres (Decreto 12.976)",
+                  "f": [
+                    "conteúdo íntimo: 2 horas",
+                    "ataque coordenado: de ofício"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "Por que deveres, e não só responsabilidade",
+                "texto": "Responsabilizar depois do dano não basta quando o conteúdo se espalha rápido. Por isso o Decreto 12.975/2026 incluiu no regulamento do Marco Civil (Decreto 8.771/2016) deveres de organização para os **provedores de aplicações**, e o Decreto 12.976/2026 trouxe deveres próprios para a violência contra mulheres."
+              },
+              {
+                "t": "Deveres gerais (art. 16-A)",
+                "lista": [
+                  "manter **sede e representante legal no País**, com poderes para responder nas esferas administrativa e judicial, prestar informações às autoridades, cumprir determinações judiciais e responder por multas",
+                  "disponibilizar **canal de denúncia permanente e de fácil acesso**, que inclua a notificação de conteúdos criminosos ou ilícitos",
+                  "impedir a operação de **rede artificial de distribuição** de conteúdos ilícitos",
+                  "garantir a **segurança e a transparência** dos serviços"
+                ],
+                "atencao": "O representante legal é constituído como **pessoa jurídica**. Indicar uma pessoa natural não cumpre o dever."
+              },
+              {
+                "t": "Da denúncia à resposta (arts. 16-D e 16-E)",
+                "passos": [
+                  "o notificante informa: elementos que identifiquem a possível conduta criminosa ou ilícita; a **identificação específica do conteúdo**; e a **identificação do notificante**. Sem isso, a notificação é **nula**",
+                  "o provedor **confirma o recebimento** e avalia a notificação",
+                  "se **remove**, comunica o notificante e quem publicou, com o fundamento específico e os meios de contestar",
+                  "se **mantém**, comunica o notificante, com o fundamento da manutenção e os meios de contestar",
+                  "se **reconsidera** após contestação, comunica os dois, com a fundamentação"
+                ],
+                "depois": "O provedor também deve **coibir o uso abusivo** das notificações, como o envio em massa para derrubar críticas (art. 16-F)."
+              },
+              {
+                "t": "Riscos sistêmicos × falha sistêmica",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Gestão de riscos sistêmicos (art. 16-C)",
+                    "Falha sistêmica (art. 16-B)"
+                  ],
+                  "linhas": [
+                    [
+                      "O que é",
+                      "dever permanente de **monitorar, identificar, avaliar e gerir**, de forma diligente, os riscos",
+                      "situação que gera **responsabilização**: o provedor não comprova medidas adequadas de prevenção ou remoção"
+                    ],
+                    [
+                      "Sobre o quê",
+                      "riscos **criados ou potencializados** pelas atividades do provedor ou pela circulação dos conteúdos graves",
+                      "a indisponibilização imediata dos conteúdos graves do rol"
+                    ]
+                  ]
+                },
+                "depois": "Gerir riscos vale **sem prejuízo** do dever de cuidado: um não substitui o outro. O Decreto 12.976 repete a falha sistêmica para os crimes e atos ilícitos contra mulheres (art. 4º): o conteúdo isolado não a caracteriza, e o provedor entrega às autoridades os dados que permitam verificar suas medidas.",
+                "ex": "Rede social que mapeia como seu sistema de recomendação amplia a circulação de conteúdo terrorista e age para reduzir esse efeito está gerindo risco sistêmico."
+              },
+              {
+                "t": "Transparência e prestação de contas",
+                "tabela": {
+                  "cab": [
+                    "Dever",
+                    "Conteúdo"
+                  ],
+                  "linhas": [
+                    [
+                      "Termos de uso e autorregulação (art. 20-A)",
+                      "abrangem, necessariamente, o **sistema de notificações**, o **devido processo** e os **relatórios anuais de transparência** sobre notificações extrajudiciais, anúncios e impulsionamentos"
+                    ],
+                    [
+                      "Registro de anúncios (art. 16-M)",
+                      "guardar por **1 ano**, contado do **encerramento da veiculação** (não da contratação), as informações de cada anúncio e dos anunciantes"
+                    ],
+                    [
+                      "Encaminhamento ao Poder Público (art. 16-H)",
+                      "ao identificar conteúdo criminoso, encaminhar o conteúdo e as informações de **autoria e materialidade**"
+                    ]
+                  ]
+                },
+                "depois": "A autorregulação voltada a padrões técnicos e de governança que protejam os direitos dos usuários conta como **elemento de comprovação de boa-fé** na apuração de infrações."
+              },
+              {
+                "t": "Violência contra mulheres: Decreto 12.976",
+                "tabela": {
+                  "cab": [
+                    "Dever",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "Notificação (arts. 5º e 6º)",
+                      "indisponibilizar o conteúdo que configure crime ou ato ilícito contra mulheres; vale a notificação pelo **canal oficial e dedicado** do provedor, que exibe aviso com os canais do **Ligue 180**"
+                    ],
+                    [
+                      "Conteúdo íntimo (art. 7º)",
+                      "indisponibilizar em até **2 horas** da notificação da vítima ou de seu representante; **marcar digitalmente** para bloquear o reenvio; manter espaço específico, permanente e **gratuito** para as notificações"
+                    ],
+                    [
+                      "Ataques coordenados (art. 8º)",
+                      "reduzir o alcance e a visibilidade **de ofício**; prioridade na violência política e contra mulheres com exposição pública pela profissão, como jornalistas"
+                    ]
+                  ]
+                },
+                "depois": "Pela vítima, também podem notificar o conteúdo íntimo: advogados constituídos, autoridades policiais, Ministérios Públicos e Defensorias Públicas."
+              },
+              {
+                "t": "Prazos do Decreto 12.976",
+                "tabela": {
+                  "cab": [
+                    "Situação",
+                    "Prazo, contado da notificação"
+                  ],
+                  "linhas": [
+                    [
+                      "Conteúdo íntimo (art. 7º, § 1º)",
+                      "até **2 horas** para indisponibilizar"
+                    ],
+                    [
+                      "Conteúdo **manifestamente ilegal**, que caracterize os crimes ou ilícitos do art. 4º (art. 12, I)",
+                      "**6 horas** para remover ou comunicar o fundamento da manutenção"
+                    ],
+                    [
+                      "Demais casos de violência contra a mulher (art. 12, II)",
+                      "**24 horas** para remover ou comunicar o fundamento da manutenção"
+                    ]
+                  ]
+                },
+                "depois": "Recebida a contestação, o provedor tem até **24 horas** para restaurar ou remover o conteúdo e comunicar a decisão.",
+                "atencao": "Os prazos de 6 e de 24 horas são **transitórios**: valem até a regulamentação pela autoridade competente. O de 2 horas foi ressalvado."
+              },
+              {
+                "t": "Quem fica de fora e quem pode ter regra própria",
+                "texto": "O procedimento de notificação e a gestão de riscos não se aplicam a e-mail, à mensageria instantânea quanto às comunicações interpessoais e à comunicação audiovisual em grupo restrito (art. 16-O). A autoridade competente pode definir **critérios diferenciados** de cumprimento, conforme o porte econômico e o risco, especialmente para os pequenos provedores (art. 16-P)."
+              }
+            ]
+          },
+          "chave": [
+            "Sede e representante legal no País, constituído como pessoa jurídica.",
+            "Canal de denúncia permanente; a notificação válida identifica a conduta, o conteúdo específico e o notificante.",
+            "Riscos sistêmicos: monitorar, identificar, avaliar e gerir, sem prejuízo do dever de cuidado.",
+            "Relatórios anuais de transparência; informações de anúncios guardadas por 1 ano do encerramento da veiculação.",
+            "Decreto 12.976: conteúdo íntimo fora do ar em até 2 horas; 6 horas para o manifestamente ilegal e 24 horas para os demais casos."
+          ],
+          "armadilhas": [
+            "A banca diz que basta indicar pessoa natural como representante; o certo é pessoa jurídica.",
+            "A banca diz que a notificação anônima é válida; o certo é que ela identifica o notificante, sob pena de nulidade.",
+            "A banca diz que o prazo de guarda dos anúncios conta da contratação; o certo é do encerramento da veiculação.",
+            "A banca troca 2 horas por 24 horas no conteúdo íntimo; o certo é até 2 horas da notificação.",
+            "A banca diz que reduzir o alcance de ataques coordenados depende de denúncia da vítima; o certo é agir de ofício."
+          ]
+        },
+        {
+          "id": "mc-anpd",
+          "nome": "A ANPD no Marco Civil, a proteção de mulheres e a regulação de plataformas",
+          "resumo": "Quem fiscaliza o quê no Marco Civil, o que a ANPD pode regulamentar e o que o Decreto 12.976/2026 traz para proteger mulheres no ambiente digital.",
+          "simples": "Várias autoridades cuidam da internet, cada uma na sua área: a Anatel, das telecomunicações; a Secretaria Nacional do Consumidor, das relações de consumo; o sistema de defesa da concorrência, das infrações à ordem econômica. Em 2026, a ANPD ganhou um papel novo: regular e fiscalizar os direitos dos usuários e os deveres das plataformas previstos no regulamento do Marco Civil. O Decreto 12.976/2026 deu a ela também a fiscalização das regras que protegem mulheres contra a violência no ambiente digital.",
+          "artigos": [
+            "dec8771:5",
+            "dec8771:17",
+            "dec8771:18",
+            "dec8771:19",
+            "dec8771:19-A",
+            "dec8771:20",
+            "dec8771:21",
+            "dec8771:16-I",
+            "dec8771:16-P",
+            "dec12976:1",
+            "dec12976:2",
+            "dec12976:3",
+            "dec12976:9",
+            "dec12976:10",
+            "dec12976:11",
+            "dec12976:13",
+            "dec12976:14",
+            "dec12976:15"
+          ],
+          "licao": {
+            "ideia": "Com os decretos de 2026, a **ANPD** passou a **regular, fiscalizar e apurar infrações** quanto aos direitos dos usuários e aos deveres dos **provedores de aplicações**, inclusive na proteção de mulheres. Ela não substitui a Anatel, a Senacon nem o sistema de defesa da concorrência.",
+            "mapa": {
+              "centro": "ANPD e plataformas digitais",
+              "ramos": [
+                {
+                  "t": "Quem fiscaliza",
+                  "f": [
+                    "Anatel: telecomunicações",
+                    "Senacon: consumo",
+                    "SBDC: ordem econômica",
+                    "ANPD: provedores de aplicações"
+                  ]
+                },
+                {
+                  "t": "A autoridade pode",
+                  "f": [
+                    "regulamentar a notificação",
+                    "critérios diferenciados"
+                  ]
+                },
+                {
+                  "t": "Não pode",
+                  "f": [
+                    "notificar conteúdo isolado"
+                  ]
+                },
+                {
+                  "t": "Decreto 12.976",
+                  "f": [
+                    "5 princípios",
+                    "conteúdo íntimo",
+                    "IA: geração vedada"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "Quem fiscaliza o quê",
+                "texto": "O regulamento do Marco Civil reparte a fiscalização por matéria, e o Decreto 12.975/2026 acrescentou a **ANPD** a essa lista.",
+                "tabela": {
+                  "cab": [
+                    "Autoridade",
+                    "Matéria"
+                  ],
+                  "linhas": [
+                    [
+                      "**Anatel** (art. 17)",
+                      "regulação, fiscalização e apuração de infrações nos termos da Lei 9.472/1997; requisitos técnicos da neutralidade de rede"
+                    ],
+                    [
+                      "**Senacon** (art. 18)",
+                      "fiscalização e apuração de infrações nos termos do Código de Defesa do Consumidor"
+                    ],
+                    [
+                      "**SBDC**, o Sistema Brasileiro de Defesa da Concorrência (art. 19)",
+                      "apuração de infrações à ordem econômica"
+                    ],
+                    [
+                      "**ANPD** (art. 19-A)",
+                      "regulação, fiscalização e apuração de infrações quanto à **garantia dos direitos dos usuários** e ao **cumprimento dos deveres dos provedores de aplicações**"
+                    ]
+                  ]
+                },
+                "depois": "Os órgãos atuam de forma **colaborativa**, inclusive sobre pessoa jurídica sediada no exterior (art. 20). A apuração começa **de ofício ou a requerimento de qualquer interessado** (art. 21).",
+                "atencao": "Os requisitos técnicos que justificam discriminar o tráfego, como spam e ataques de negação de serviço, são fiscalizados pela **Anatel**, não pela ANPD (Decreto 8.771, art. 5º, § 2º)."
+              },
+              {
+                "t": "A competência da ANPD (art. 19-A)",
+                "texto": "A ANPD atua “nos termos” de três leis, que delimitam seu papel:",
+                "lista": [
+                  "**Marco Civil** (Lei 12.965/2014), especialmente os artigos 10 a 12: proteção dos registros, dos dados pessoais e das comunicações privadas, com as sanções",
+                  "**LGPD** (Lei 13.709/2018)",
+                  "**ECA Digital** (Lei 15.211/2025)"
+                ],
+                "depois": "O Decreto 12.976/2026 remete ao mesmo art. 19-A: a regulação, a fiscalização e a apuração de infrações na proteção de mulheres também competem à ANPD (art. 14)."
+              },
+              {
+                "t": "O que a autoridade pode e o que não pode",
+                "texto": "Os decretos falam em “autoridade competente”; pelo art. 19-A, quem regula e fiscaliza os deveres dos provedores de aplicações é a ANPD. Pelo Decreto 8.771, ela pode:",
+                "lista": [
+                  "regulamentar a **notificação**: forma, prazos, legitimados e contestação",
+                  "avaliar a **falha sistêmica** por supervisão e análise periódica",
+                  "definir **critérios diferenciados** conforme o porte econômico e o risco, especialmente para pequenos provedores (art. 16-P)"
+                ],
+                "atencao": "É **vedado** à autoridade notificar provedores para moderar conteúdos de forma **isolada** (art. 16-I, parágrafo único).",
+                "porque": "O modelo é de supervisão do sistema: a plataforma organiza canais, procedimentos e gestão de riscos, e a autoridade verifica se o conjunto funciona, sem julgar publicação por publicação."
+              },
+              {
+                "t": "Decreto 12.976: para que serve",
+                "texto": "O Decreto 12.976/2026 traz diretrizes para a **proteção de mulheres na internet** e o enfrentamento da violência contra mulheres em ambiente digital (art. 1º). Seus princípios orientam a atuação **normativa, fiscalizatória e sancionatória** dos órgãos competentes e as políticas públicas (art. 2º):",
+                "lista": [
+                  "**não discriminação** em razão da condição do sexo feminino",
+                  "**centralidade da vítima**: acolhimento, preservação de provas, canais acessíveis de denúncia e medidas para cessar ou mitigar o dano",
+                  "**proteção de dados e da privacidade**",
+                  "**não revitimização**: vedadas novas exposições da mulher pelas autoridades e pelos provedores",
+                  "**discriminação por múltiplos critérios** como fator de agravamento"
+                ]
+              },
+              {
+                "t": "Dois conceitos do decreto (art. 3º)",
+                "tabela": {
+                  "cab": [
+                    "Conceito",
+                    "Definição"
+                  ],
+                  "linhas": [
+                    [
+                      "**Conteúdo íntimo**",
+                      "imagem, vídeo, áudio, mensagem de texto ou qualquer conteúdo escrito que exponha nudez, seminudez, ato sexual ou contexto sexualizante, **ainda que** produzido e manipulado, no todo ou em parte, por inteligência artificial"
+                    ],
+                    [
+                      "**Violência contra mulheres em ambiente digital**",
+                      "crimes ou atos ilícitos contra mulheres, em razão da condição do sexo feminino, cometidos, instigados, facilitados ou agravados pelo uso de tecnologias digitais; o rol é **exemplificativo** (“tais como”) e inclui violência política e perseguição"
+                    ]
+                  ]
+                },
+                "ex": "Ex-companheiro que monitora as redes sociais de uma mulher, envia mensagens repetidas e usa aplicativo de rastreamento pratica perseguição por meios digitais."
+              },
+              {
+                "t": "Os deveres dos provedores, em resumo",
+                "texto": "O detalhe está no subtema anterior. Aqui fica o quadro do que a ANPD fiscaliza.",
+                "tabela": {
+                  "cab": [
+                    "Dever",
+                    "Regra",
+                    "Artigo do Decreto 12.976"
+                  ],
+                  "linhas": [
+                    [
+                      "Dever de cuidado",
+                      "responde por **falha sistêmica** quanto a crimes e atos ilícitos contra mulheres",
+                      "4º"
+                    ],
+                    [
+                      "Notificação",
+                      "indisponibilizar o conteúdo notificado pelo canal oficial e dedicado",
+                      "5º e 6º"
+                    ],
+                    [
+                      "Conteúdo íntimo",
+                      "fora do ar em até **2 horas** da notificação",
+                      "7º"
+                    ],
+                    [
+                      "Ataques coordenados",
+                      "reduzir alcance e visibilidade **de ofício**",
+                      "8º"
+                    ]
+                  ]
+                }
+              },
+              {
+                "t": "Inteligência artificial, provas e vigência",
+                "tabela": {
+                  "cab": [
+                    "Tema",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "Geração por IA (art. 9º)",
+                      "é **vedado** aos provedores gerar ou modificar conteúdo íntimo de terceiro com inteligência artificial"
+                    ],
+                    [
+                      "Salvaguardas (art. 10)",
+                      "provedores baseados em IA identificam e bloqueiam esses pedidos, de forma **escalonada e proporcional** ao volume de acessos e ao risco"
+                    ],
+                    [
+                      "Grupo de trabalho (art. 11)",
+                      "instituído por ato do **Ministro da Justiça e Segurança Pública**, com representação garantida do Ministério das Mulheres e da Secretaria de Comunicação Social da Presidência"
+                    ],
+                    [
+                      "Provas (art. 13)",
+                      "o provedor assegura a **guarda** e o **encaminhamento** ao Poder Público das informações de autoria e materialidade, na forma de ato do Ministro da Justiça e Segurança Pública"
+                    ],
+                    [
+                      "Vigência (art. 15)",
+                      "**60 dias** após a publicação"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          "chave": [
+            "Anatel: telecomunicações e requisitos técnicos da neutralidade. Senacon: consumo. SBDC: ordem econômica. ANPD: direitos dos usuários e deveres dos provedores de aplicações.",
+            "A ANPD atua nos termos do Marco Civil (especialmente os artigos 10 a 12), da LGPD e do ECA Digital.",
+            "A apuração de infrações começa de ofício ou a requerimento de qualquer interessado.",
+            "A autoridade não pode notificar provedores para moderar conteúdo isolado; pode definir critérios diferenciados para pequenos provedores.",
+            "Decreto 12.976: a ANPD regula, fiscaliza e apura infrações; conteúdo íntimo inclui o gerado por IA; vigência 60 dias após a publicação."
+          ],
+          "armadilhas": [
+            "A banca diz que a Anatel fiscaliza os deveres de moderação das plataformas; o certo é a ANPD.",
+            "A banca diz que a ANPD fiscaliza os requisitos técnicos da neutralidade de rede; o certo é a Anatel.",
+            "A banca diz que a Senacon apura infrações à ordem econômica; o certo é o Sistema Brasileiro de Defesa da Concorrência.",
+            "A banca diz que a apuração depende de requerimento do usuário lesado; o certo é de ofício ou a requerimento de qualquer interessado.",
+            "A banca diz que a fiscalização do Decreto 12.976 cabe ao Ministério das Mulheres; o certo é a ANPD.",
+            "A banca diz que as salvaguardas de IA são imediatas e uniformes; o certo é escalonadas e proporcionais ao acesso e ao risco."
+          ]
+        }
+      ]
+    },
+    {
       "id": "regulacao",
       "nome": "Regulação do zero",
       "resumo": "Por que o Estado regula, como funcionam as agências e como a ANPD fiscaliza, na ordem em que a matéria faz sentido para quem começa.",
