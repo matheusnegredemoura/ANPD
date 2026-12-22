@@ -36,10 +36,10 @@ export const MAPA = {
   'LP 7.4': { s: ['pt-redacao-oficial'], b: ['portugues'], t: ['Manual de Reda[çc][ãa]o|reda[çc][ãa]o oficial|of[íi]cio|expediente', 'formato|padr[ãa]o of[íi]cio|cabe[çc]alho|assinatura|diagrama|epígrafe|ementa|layout|partes do documento'] },
 
   // ---------- Ética pública e responsabilidade profissional ----------
-  'EP 1': { n: ['dec1171'], s: ['adm-etica'], t: ['C[óo]digo de [ÉE]tica|1\\.171|[ée]tica'] },
-  'EP 1.1': { n: ['dec1171'], s: ['adm-etica'], t: ['interesse p[úu]blico|dignidade|justi[çc]a|responsab|virtude|valor|moral|consci[êe]ncia|honestidade|decoro|bem comum'] },
-  'EP 2': { n: ['lei8112:116..117'], s: ['adm-agentes', 'adm-etica'], t: ['dever|proib|vedad'] },
-  'EP 2.1': { n: ['lei8112:116..117'], s: ['adm-etica', 'adm-agentes'], t: ['imparcial|probidade|dilig[êe]n|zelo|urbanidade|obedi[êe]ncia|ordens? manifestamente ilega|hierarqu|sigilo|recursos? p[úu]blicos?|autonomia t[ée]cnica'] },
+  'EP 1': { n: ['dec1171'], s: ['adm-etica', 'ep-fundamentos'], t: ['C[óo]digo de [ÉE]tica|1\\.171|[ée]tica'] },
+  'EP 1.1': { n: ['dec1171'], s: ['adm-etica', 'ep-fundamentos'], t: ['interesse p[úu]blico|dignidade|justi[çc]a|responsab|virtude|valor|moral|consci[êe]ncia|honestidade|decoro|bem comum'] },
+  'EP 2': { n: ['lei8112:116..117'], s: ['adm-agentes', 'adm-etica', 'ep-deveres'], t: ['dever|proib|vedad'] },
+  'EP 2.1': { n: ['lei8112:116..117'], s: ['adm-etica', 'adm-agentes', 'ep-deveres'], t: ['imparcial|probidade|dilig[êe]n|zelo|urbanidade|obedi[êe]ncia|ordens? manifestamente ilega|hierarqu|sigilo|recursos? p[úu]blicos?|autonomia t[ée]cnica'] },
   'EP 3': { n: ['lei12813'], b: ['etica-improbidade'], t: ['conflito de interesse'] },
   'EP 3.1': { n: ['lei12813:3..5', 'lei12813:8', 'lei12813:10'] },
   'EP 3.2': { n: ['lei9784:18..21'] },
@@ -218,7 +218,7 @@ export const MAPA = {
   'GP 4': { b: ['gestao-publica'], s: ['ec-avaliacao'], t: ['efic[áa]cia|efetividade|efici[êe]ncia|desempenho governamental|economicidade'] },
   'GP 4.1': { s: ['adm-licitacoes'], n: ['lei14133:1..88'] },
   'GP 4.2': { n: ['lei14133:89..154'], s: ['adm-licitacoes'], t: ['contrat'] },
-  'GP 4.3': { s: ['adm-controle', 'const-legislativo'], n: ['cf88:70..75'], t: ['controle interno|controle externo|\\bTCU\\b|Tribunal de Contas|auditoria'] },
+  'GP 4.3': { s: ['adm-controle', 'const-legislativo', 'ge-controle'], n: ['cf88:70..75'], t: ['controle interno|controle externo|\\bTCU\\b|Tribunal de Contas|auditoria'] },
   'GP 4.4': { b: ['gestao-publica', 'administrativo'], n: ['dec9203:4'], t: ['accountability|presta[çc][ãa]o de contas|responsabiliza'] },
   'GP 5': { n: ['lei14129:44..46', 'lc182:12..15'], b: ['gestao-publica'], t: ['inova[çc]|inovador|laborat[óo]rio|design thinking'] },
   'GP 6': { b: ['gestao-publica'], t: ['mentalidade digital|cultura digital'] },

@@ -780,7 +780,7 @@ const FILTROS_BANCA = {
 function poolDe(blocos, banca, guiado) {
   const disp = (blocos || []).filter((b) => (POR_BLOCO.get(b) || []).length);
   const set = disp.length ? new Set(disp) : null;
-  const base = set ? Q.filter((q) => set.has(q.b) && (!guiado || itemNoEdital(q))) : Q.filter(itemNoEdital);
+  const base = set ? Q.filter((q) => set.has(q.b) && itemNoEdital(q)) : Q.filter(itemNoEdital);
   const f = FILTROS_BANCA[banca];
   const filtrada = f ? base.filter(f) : base;
   return filtrada.length ? filtrada : base;

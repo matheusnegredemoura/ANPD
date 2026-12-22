@@ -42,7 +42,7 @@ function menuMais() {
   // painéis com número continuam com o número à vista. A folha de véspera sobe para o topo nas últimas semanas
   const reta = faltaPr >= 0 && faltaPr <= RETA_FINAL_DIAS;
   const F = {
-    trilha: ['trilha', 'tint-accent', 'Trilhas do zero', TRILHAS.length + ' matérias por subtema, para quem começa: pré-teste, aula, prática e domínio'],
+    trilha: ['trilha', 'tint-accent', 'Trilhas do zero', TRILHAS_VIS.length + ' matérias por subtema, para quem começa: pré-teste, aula, prática e domínio'],
     metodo: ['metodo', 'tint-accent', 'Método de estudo', 'O ciclo da semana, os seis degraus de prioridade, as métricas e o checklist'],
     edital: ['edital', 'tint-accent', 'Edital verticalizado', '10 disciplinas e 38 tópicos, com prioridade alta, média ou baixa e treino direto'],
     vespera: ['!vespera', 'tint-gold', 'Folha de véspera', 'Os itens que você errou e ainda não acertou depois, por disciplina, para reler antes da prova'],
@@ -297,8 +297,8 @@ function renderProgresso() {
     (nprat.length ? '<details class="det-lista" data-det="nprat"' + (UI.det.nprat ? ' open' : '') + '><summary>Ainda não praticados (' + nprat.length + ')</summary><div class="dominio">' + nprat.map(linhaDom).join('') + '</div></details>' : '') +
     '<p class="pequeno mudo">Primeiro o que mais rende: o que falta de domínio, pesado por quanto o bloco cai na prova. Toque num bloco para treinar 20 itens dele. O domínio conta o bloco inteiro do banco: item não visto vale 0; acerto de primeira vale 80%; o item chega a 100% quando você confirma o acerto na revisão seguinte. Erro zera.</p></div>';
   // Subtemas das trilhas num cartão só, uma linha recolhível por trilha
-  dominios += '<div class="cartao subtemas-prog"><div class="secao-cab"><h2>Domínio por subtema</h2><span class="mudo pequeno">' + pl(TRILHAS.length, 'trilha', 'trilhas') + '</span></div>';
-  for (const t of TRILHAS) {
+  dominios += '<div class="cartao subtemas-prog"><div class="secao-cab"><h2>Domínio por subtema</h2><span class="mudo pequeno">' + pl(TRILHAS_VIS.length, 'trilha', 'trilhas') + '</span></div>';
+  for (const t of TRILHAS_VIS) {
     const dom = t.subtemas.filter((st) => estadoSubtema(st.id).status === 'dominado').length;
     dominios += '<details class="det-lista" data-det="st-' + esc(t.id) + '"' + (UI.det['st-' + t.id] ? ' open' : '') + '><summary><b>' + esc(t.nome.replace(/ do zero/, '')) + '</b> <span class="mudo pequeno">' + dom + ' de ' + t.subtemas.length + ' dominados</span></summary><div class="dominio">' +
       t.subtemas.map((st) => { const e = estadoSubtema(st.id); return '<button class="dom-linha" data-acao="subtema" data-st="' + esc(st.id) + '"><span class="nome">' + esc(st.nome) + (st.fora ? ' <small class="mudo">(fora do cargo 3)</small>' : '') + '</span>' + barra(e.acerto * (e.n ? e.resp / e.n : 0)) + '<span class="val">' + (e.status === 'dominado' ? '✓' : e.resp + '/' + e.n) + '</span></button>'; }).join('') +

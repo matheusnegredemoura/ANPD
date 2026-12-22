@@ -3,6 +3,8 @@
 // Domínio: respondeu ao menos 70% dos itens (mínimo de 10, ou todos se houver menos) e acerta hoje 80% ou mais deles.
 const TRILHAS = (D.trilhas || []).filter((t) => t.subtemas && t.subtemas.length);
 const SUBTEMAS = new Map(TRILHAS.flatMap((t) => t.subtemas.map((st) => [st.id, Object.assign({ trilha: t.id }, st)])));
+// O que não cai no cargo 3 (campo fora) sai das listas de trilhas; o subtema continua existindo para o histórico e o plano antigo
+const TRILHAS_VIS = TRILHAS.map((t) => Object.assign({}, t, { subtemas: t.subtemas.filter((st) => !st.fora) })).filter((t) => t.subtemas.length);
 const POR_TEMA = agrupar(Q.filter((q) => q.tm), (q) => q.tm);
 function estadoSubtema(id) {
   const qs = POR_TEMA.get(id) || [];
@@ -159,8 +161,8 @@ function renderTrilhas() {
     const t = TRILHAS.find((x) => x.id === ult.trilha), i = t.subtemas.findIndex((x) => x.id === ult.id);
     html += '<div class="cartao destaque retomar"><span class="rotulo">Onde você parou</span><b>' + esc(t.nome) + ' · ' + (i + 1) + '. ' + esc(ult.nome) + '</b><div class="linha-btns"><button class="btn primario retomar-st" data-acao="subtema" data-st="' + esc(ult.id) + '">Retomar</button></div></div>';
   }
-  if (TRILHAS.length > 2) html += '<div class="chips cb-nav">' + TRILHAS.map((t) => '<button class="chip" data-acao="rolar" data-alvo="tr-' + esc(t.id) + '">' + esc(t.nome.replace(/ do zero/, '')) + '</button>').join('') + '</div>';
-  for (const t of TRILHAS) {
+  if (TRILHAS_VIS.length > 2) html += '<div class="chips cb-nav">' + TRILHAS_VIS.map((t) => '<button class="chip" data-acao="rolar" data-alvo="tr-' + esc(t.id) + '">' + esc(t.nome.replace(/ do zero/, '')) + '</button>').join('') + '</div>';
+  for (const t of TRILHAS_VIS) {
     const est = t.subtemas.map((st) => estadoSubtema(st.id));
     const dom = est.filter((e) => e.status === 'dominado').length, vistos = est.filter((e) => e.visto || e.status === 'dominado').length;
     const prox = proximoSubtema(t.id), iProx = prox ? t.subtemas.findIndex((x) => x.id === prox.id) : -1;
