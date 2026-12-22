@@ -13,7 +13,7 @@ const BANCO = [
 ];
 function carregar(sessao) {
   const stubs = {
-    D: { trilhas: [] }, Q: [], agrupar: () => new Map(), esc, grifarProsa: (t) => esc(t), QI: new Map(BANCO.map((q) => [q.id, q])), ARTI: new Map(),
+    D: { trilhas: [] }, AO_JUNTAR: [], Q: [], agrupar: () => new Map(), esc, grifarProsa: (t) => esc(t), QI: new Map(BANCO.map((q) => [q.id, q])), ARTI: new Map(),
     comentarioHtml: (t) => '<div class="coment"><p>' + esc(t) + '</p></div>', seloReal: (q) => (q.o ? '<span class="selo real">Item real</span>' : ''),
     nomeResp: (q, r) => (r === 'C' ? 'CERTO' : 'ERRADO'), nomeGab: (q) => (q.g === 'C' ? 'certo' : 'errado')
   };
