@@ -1,0 +1,58 @@
+bloco: ia
+// Gestão pública, lote C, item 6.5 do edital do cargo 3: uso de inteligência artificial no trabalho do setor público
+// (aplicações de IA generativa, supervisão humana, verificação de resultados, proteção de dados pessoais e de informações
+// sigilosas). Itens autorais de doutrina, no núcleo consolidado das orientações de uso responsável de IA generativa.
+
+=== gpi-01
+gab: E
+tema: ge-ia
+ref: doutrina Uso de IA generativa no setor público (verificação de resultados e responsabilidade do usuário)
+armadilha: extrapolacao
+dif: 3
+enunciado: Situação hipotética: um servidor usou ferramenta de IA generativa contratada e homologada pelo órgão para redigir minuta de nota técnica, e o texto gerado citava decisão de tribunal, com número e ementa plausíveis, que o servidor não conferiu antes de encaminhar a minuta. Assertiva: a conferência era dispensável no caso, pois o dever de verificar nas fontes as referências geradas recai sobre o usuário de ferramentas públicas e gratuitas, ao passo que a homologação pelo órgão atesta a confiabilidade das respostas da solução contratada.
+comentario: Errado. A contratação e a homologação tratam de segurança, confidencialidade e condições de uso da ferramenta, e não da veracidade de cada resposta: qualquer modelo de linguagem pode inventar fatos, números e citações com aparência de verdade. Quem usa a ferramenta responde pelo conteúdo que apresenta como seu trabalho e deve conferi-lo nas fontes antes de encaminhá-lo, seja qual for a solução empregada.
+
+=== gpi-02
+gab: C
+tema: ge-ia
+ref: doutrina Uso de IA generativa no setor público (proteção de informações sigilosas)
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: para ganhar tempo, um servidor inseriu em ferramenta pública e gratuita de IA generativa trechos de processo sancionador que continham informação sob restrição de acesso, pediu um resumo e usou o resultado somente em anotações pessoais. Assertiva: a conduta é inadequada ainda que o resumo não tenha sido divulgado, pois a simples inserção já entrega a informação a terceiro, fora do controle do órgão.
+comentario: Certo. O risco está na entrada, e não apenas na saída: o que se digita em ferramenta externa é transmitido ao fornecedor, que pode armazenar o conteúdo e, conforme os termos de uso, empregá-lo no aprimoramento do modelo. Informação sigilosa ou de acesso restrito só deve ser tratada em soluções contratadas ou homologadas pelo órgão, com garantias de confidencialidade.
+
+=== gpi-03
+gab: E
+tema: ge-ia
+ref: doutrina Uso de IA no setor público (supervisão humana significativa)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: sistema de IA classifica por prioridade as denúncias recebidas por um órgão; um servidor homologa centenas de classificações por hora, sem acesso ao teor das denúncias nem aos elementos em que o sistema se baseou e sem tempo para examinar cada caso. Assertiva: o arranjo não assegura supervisão humana efetiva, e, para corrigi-lo, basta reduzir o volume atribuído ao servidor, pois, havendo tempo para examinar cada classificação, o revisor passa a ter condições de divergir do sistema.
+comentario: Errado. O arranjo é mesmo deficiente, mas o tempo é só uma das condições da supervisão humana efetiva: o revisor precisa também de informação, competência e autoridade para divergir. No caso, ainda que examinasse cada classificação sem pressa, o servidor continuaria sem acesso ao teor das denúncias e aos fundamentos da saída, e sua homologação seguiria sendo mera chancela.
+
+=== gpi-04
+gab: C
+tema: ge-ia
+ref: doutrina Uso de IA no setor público (viés de automação)
+armadilha: interpretacao
+dif: 2
+enunciado: A tendência de o revisor aceitar sem crítica a saída de um sistema automatizado, conhecida como viés de automação, é risco da própria supervisão humana, de modo que a presença de um revisor é insuficiente, por si só, para assegurar a correção do resultado gerado por ferramenta de IA.
+comentario: Certo. O viés de automação leva a pessoa a confiar na recomendação da máquina mesmo diante de sinais de erro, e tende a crescer quando o sistema acerta na maior parte das vezes. Por isso o desenho da supervisão importa: mostrar ao revisor os fundamentos da saída, exigir justificativa, auditar amostras e treinar a equipe para discordar.
+
+=== gpi-05
+gab: E
+tema: ge-ia
+ref: doutrina IA generativa (alucinação e geração aumentada por recuperação)
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: assistente de IA generativa que opera com geração aumentada por recuperação sobre a base normativa de um órgão respondeu a uma consulta atribuindo certa regra a uma portaria vigente; o servidor confirmou que a portaria existe na base e, sem ler o dispositivo, reproduziu a regra em parecer. Assertiva: a verificação feita foi suficiente, pois, nessa técnica, a resposta é ancorada nos documentos recuperados, de modo que o risco de alucinação se restringe à citação de documentos inexistentes.
+comentario: Errado. A técnica reduz as alucinações, porque ancora a resposta em documentos recuperados, mas não as elimina: o modelo continua a gerar texto por probabilidade e pode resumir mal, combinar trechos de forma indevida ou atribuir a um documento existente o que ele não diz. Confirmar que a fonte existe não basta; é preciso ler o que ela dispõe. A vantagem da técnica é tornar essa conferência mais fácil, e não dispensá-la.
+
+=== gpi-06
+gab: C
+tema: ge-ia
+ref: doutrina Uso de IA generativa no setor público (proteção de dados pessoais)
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: um órgão contratou solução de IA generativa, com cláusula que veda ao fornecedor usar os dados para treinar seus modelos, e passou a empregá-la para resumir manifestações de ouvidoria que contêm dados pessoais. Assertiva: a cláusula não afasta a incidência da legislação de proteção de dados sobre esse uso: o órgão permanece responsável pelo tratamento e deve observar, entre outros, a finalidade, a necessidade e a segurança.
+comentario: Certo. Resumir manifestações com dados pessoais é operação de tratamento, qualquer que seja a ferramenta. A vedação de treinamento reduz um risco específico, mas o órgão continua responsável pelas decisões sobre o tratamento: precisa de hipótese legal e de finalidade determinada, deve limitar os dados ao necessário e exigir medidas de segurança do fornecedor.
