@@ -54,6 +54,10 @@ const BLOCOS_TR = new Map(TRILHAS.map((t) => [t.id, new Set(t.subtemas.flatMap((
 function subtemaDoDia() {
   const dia = DIAS.find((d) => d.data === hojeISO());
   if (dia && dia.st && SUBTEMAS.get(dia.st)) return SUBTEMAS.get(dia.st);
+  // Dia que reserva a aula para uma trilha (campo trilha do plano: Português, às sextas e aos sábados): a próxima dela que
+  // ainda não foi vista. Quem pula um dia não perde a aula, porque a fila espera
+  const daTrilha = dia && dia.trilha && proximoSubtema(dia.trilha);
+  if (daTrilha) return SUBTEMAS.get(daTrilha.id);
   const cands = TRILHAS.map((t) => proximoSubtema(t.id)).filter(Boolean).map((st) => SUBTEMAS.get(st.id));
   if (!cands.length) return null;
   const blocosHoje = (dia && dia.blocos) || [];

@@ -185,9 +185,9 @@ function roteiroHoje() {
       : '<button class="btn pequeno" data-acao="ir" data-vista="lei">Abrir legislação</button>'
   });
 
-  // Aula da trilha (~10 min): no dia de matéria nova do plano e nos dias longos
+  // Aula da trilha (~10 min): no dia de matéria nova do plano, nos dias longos e nos que reservam uma trilha
   const aulaFeita = !!S.perfil.feitos['aula:' + hojeISO()] || (dia && !!S.perfil.feitos['aula:' + dia.data]);
-  if (stPlano || (longo && stH)) passos.push({
+  if (stPlano || (stH && (longo || (dia && dia.trilha === stH.trilha)))) passos.push({
     titulo: 'Aula da trilha & jurisprudência (~10 min)',
     feito: aulaFeita,
     sub: stH.nome,

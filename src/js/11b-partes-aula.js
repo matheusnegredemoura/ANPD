@@ -37,7 +37,7 @@ function htmlModeloAula(modelo, ache) {
     return '<figure class="modelo"><figcaption><span class="rotulo">' + esc(modelo.titulo || 'Documento-modelo') + '</span><span class="pequeno mudo">Toque num número para ver a regra daquela parte.</span></figcaption>' +
       '<div class="folha-of">' + corpo + '</div></figure>';
   }
-  return '<figure class="modelo ache" data-erros="' + erros + '"><figcaption><span class="rotulo">' + esc(modelo.titulo || 'Ache o erro') + '</span><span class="pequeno mudo">Este documento tem ' +
+  return '<figure class="modelo ache" data-erros="' + erros + '"><figcaption><span class="rotulo">' + esc(modelo.titulo || 'Ache o erro') + '</span><span class="pequeno mudo">Há ' +
     (erros === 1 ? 'um erro' : erros + ' erros') + '. Toque na linha que estiver errada.</span></figcaption>' +
     '<p class="ache-placar" role="status">0 de ' + erros + (erros === 1 ? ' erro achado' : ' erros achados') + '</p><div class="folha-of">' + corpo + '</div>' +
     '<div class="linha-btns ache-btns"><button type="button" class="btn pequeno" data-acao="modelo-ache-ver">Mostrar os erros</button></div></figure>';

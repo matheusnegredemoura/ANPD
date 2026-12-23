@@ -330,3 +330,14 @@ test('redação oficial: cada aula da trilha tem um dia de português no plano',
     assert.ok(doPlano[0].blocos.includes('portugues') && doPlano[0].data >= d.cronograma.atrasoDesde, id + ' fora de um dia de português do plano refeito');
   }
 });
+
+// Português do zero: uma aula por tema do edital (LP 1 a 6), e o plano reserva dias bastantes (campo trilha) para todas
+test('português do zero: as 13 aulas têm questões e cabem nos dias que o plano reserva', () => {
+  const d = montarDados(), t = d.trilhas.find((x) => x.id === 'portugues');
+  assert.deepEqual(t.subtemas.map((s) => s.id).sort(), ['classes', 'coesao', 'colocacao', 'concordancia', 'crase', 'interpretacao', 'ortografia', 'pontuacao', 'reescrita', 'regencia', 'semantica', 'sintaxe', 'verbos'].map((x) => 'pt-' + x));
+  const porTema = (id) => d.questoes.filter((q) => q.tm === id).length;
+  assert.deepEqual(t.subtemas.filter((s) => porTema(s.id) < 15).map((s) => s.id + ' ' + porTema(s.id)), [], 'aula de português com menos de 15 questões');
+  const dias = d.cronograma.fases.flatMap((f) => f.semanas.flatMap((s) => s.dias)).filter((x) => x.trilha);
+  assert.ok(dias.every((x) => d.trilhas.some((y) => y.id === x.trilha) && !x.st && x.modo !== 'simulado'), 'dia com trilha inexistente, com subtema fixo ou de simulado');
+  assert.ok(dias.filter((x) => x.trilha === 'portugues').length >= t.subtemas.length);
+});
