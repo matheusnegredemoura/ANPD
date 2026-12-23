@@ -147,3 +147,22 @@ reserva só usa a metade dos inéditos. Com os itens de Constitucional já visto
 déficit se resolve com itens novos dos tópicos que o edital pede (princípios fundamentais, administração pública,
 agências reguladoras na Constituição, privacidade e proteção de dados, controle externo, ordem econômica), não com a
 volta do que saiu. Ética (EP) ficou com 187 para 96 (160 no teto): cobre a cota, com folga pequena no teto.
+
+### Fronteiras devolvidas (22/12/2026)
+
+Três pontos da retirada tinham ido além do texto do edital e voltaram: os remédios constitucionais e a Lei 9.507/1997
+(controle judicial, DA 7.2), a privacidade desde a concepção e a anonimização (PD 2.2 e PD 2.9) e o PPA, a LDO e a LOA
+do art. 165 da Constituição (GP 1.2, com 8 itens novos). A mesma conta da tabela acima, só nas disciplinas que mudaram:
+
+| Disciplina | Depois da retirada | Com as fronteiras | Demanda (cota × 16) | Demanda (teto × 16) |
+|---|---:|---:|---:|---:|
+| PD | 3360 | 3392 | 224 | 288 |
+| GP | 594 | 604 | 320 | 448 |
+| DC | 187 | 232 | 128 | 224 |
+
+A coluna "Depois da retirada" foi refeita no banco de hoje (por isso GP aparece com 594, e não 593). As demais
+disciplinas não mudaram. Os itens de remédios constitucionais estão no bloco de Direito constitucional, que é da P2: no
+edital vertical eles aparecem em DA 7.2, mas no simulado contam na cota de DC, porque a disciplina de um item nunca
+muda de parte da prova. Dos 45 itens que DC ganhou, 39 são do tema de remédios constitucionais e 6 são itens reais sem
+tema (ação popular, mandado de segurança, controle judicial de políticas públicas e habeas data). Os tópicos que o
+edital lista em DC continuam com os mesmos 187 itens, e a leitura acima sobre o déficit de DC continua valendo para eles.

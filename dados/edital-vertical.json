@@ -1133,11 +1133,14 @@
    "texto": "Controle judicial.",
    "blocos": [],
    "subtemas": [
-    "adm-controle"
+    "adm-controle",
+    "const-remedios"
    ],
-   "normas": [],
+   "normas": [
+    "lei9507"
+   ],
    "termos": [
-    "judicial|Judici[áa]rio|mandado de seguran[çc]a|a[çc][ãa]o popular|a[çc][ãa]o civil p[úu]blica|m[ée]rito administrativo"
+    "judicial|Judici[áa]rio|mandado de seguran[çc]a|a[çc][ãa]o popular|a[çc][ãa]o civil p[úu]blica|m[ée]rito administrativo|habeas data|habeas corpus|mandado de injun[çc][ãa]o|rem[ée]dios? constituciona"
    ]
   },
   {
@@ -1357,14 +1360,15 @@
    "subtemas": [
     "pd-conceitos",
     "pd-anonimizacao",
-    "pd-sensiveis"
+    "pd-sensiveis",
+    "sg-privacidade"
    ],
    "normas": [
     "lgpd:5",
     "lgpd:11..13"
    ],
    "termos": [
-    "dado pessoal|dados pessoais|sens[íi]ve|anonimiz|pseudonimiz"
+    "dado pessoal|dados pessoais|sens[íi]ve|an[ôo]nim|anonimiz|pseudonimiz|k-anonimato|quase[- ]identificador|reidentifica|privacidade diferencial|tokeniza|mascaramento|dados sint[ée]ticos"
    ]
   },
   {
@@ -1451,6 +1455,7 @@
    "blocos": [],
    "subtemas": [
     "pd-seguranca",
+    "sg-privacidade",
     "an-incidentes-app"
    ],
    "normas": [
@@ -2880,12 +2885,15 @@
    "blocos": [
     "gestao-publica"
    ],
-   "subtemas": [],
+   "subtemas": [
+    "gp-orcamento"
+   ],
    "normas": [
-    "dec9203"
+    "dec9203",
+    "cf88:165"
    ],
    "termos": [
-    "\\bPPA\\b|plano plurianual|valor p[úu]blico|integridade|gest[ãa]o (?:para|orientada para) resultados|alinhamento"
+    "\\bPPA\\b|plano plurianual|\\bLDO\\b|diretrizes or[çc]ament[áa]rias|\\bLOA\\b|or[çc]ament[áa]ria anual|valor p[úu]blico|integridade|gest[ãa]o (?:para|orientada para) resultados|alinhamento"
    ]
   },
   {

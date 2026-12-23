@@ -1664,6 +1664,136 @@
           ]
         },
         {
+          "id": "sg-privacidade",
+          "nome": "Privacidade desde a concepção e por padrão",
+          "resumo": "Os princípios de privacy by design, a ligação com a LGPD e técnicas que reduzem o risco aos titulares.",
+          "simples": "Privacidade desde a concepção (privacy by design) é pensar na proteção dos dados antes de o sistema existir, e não remendar depois. Privacidade por padrão (privacy by default) é o produto já vir com a configuração mais protetiva ligada, sem o usuário precisar fazer nada. A LGPD traz essa ideia no art. 46, § 2º: as medidas de segurança valem desde a concepção do produto até a sua execução.",
+          "artigos": [
+            "lgpd:46",
+            "lgpd:49"
+          ],
+          "licao": {
+            "ideia": "Privacidade desde a concepção (**privacy by design**) é pensar a proteção dos dados **antes** de o sistema existir, e não remendar depois. Privacidade **por padrão** é a configuração mais protetiva já vir ligada, sem o usuário precisar agir.",
+            "mapa": {
+              "centro": "Privacy by design",
+              "ramos": [
+                {
+                  "t": "Origem",
+                  "f": [
+                    "Ann Cavoukian",
+                    "7 princípios"
+                  ]
+                },
+                {
+                  "t": "Ideias centrais",
+                  "f": [
+                    "proativo, não reativo",
+                    "privacidade como padrão",
+                    "embutida no projeto"
+                  ]
+                },
+                {
+                  "t": "Na LGPD",
+                  "f": [
+                    "art. 46, § 2º: desde a concepção",
+                    "art. 49: sistemas estruturados",
+                    "princípio da necessidade"
+                  ]
+                },
+                {
+                  "t": "Técnicas",
+                  "f": [
+                    "minimização",
+                    "pseudonimização",
+                    "anonimização",
+                    "criptografia"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "Os sete princípios (Ann Cavoukian)",
+                "lista": [
+                  "**proativo, e não reativo**; preventivo, e não corretivo",
+                  "**privacidade como configuração padrão**",
+                  "**privacidade incorporada ao projeto**",
+                  "**funcionalidade total**: soma positiva, e não soma zero (privacidade e funcionalidade juntas)",
+                  "**segurança de ponta a ponta**: proteção durante todo o ciclo de vida do dado",
+                  "**visibilidade e transparência**",
+                  "**respeito pela privacidade do usuário**: centrado no usuário"
+                ],
+                "porque": "Corrigir um sistema depois de pronto é caro e incompleto; desenhar com privacidade é mais barato e mais eficaz. E a soma positiva desfaz o falso dilema: dá para ter produto útil e protetivo ao mesmo tempo."
+              },
+              {
+                "t": "Onde isso está na LGPD",
+                "tabela": {
+                  "cab": [
+                    "Dispositivo",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "art. 46, § 2º",
+                      "medidas de segurança observadas **desde a fase de concepção** do produto ou do serviço até a sua execução"
+                    ],
+                    [
+                      "art. 49",
+                      "sistemas estruturados para atender aos requisitos de segurança, às boas práticas e governança e aos princípios"
+                    ],
+                    [
+                      "art. 6º, III",
+                      "necessidade: o mínimo de dados para a finalidade"
+                    ]
+                  ]
+                },
+                "mnemo": "Por **padrão** é o ponto de partida protetivo (as opções de compartilhamento vêm desligadas); desde a **concepção** é o processo de projeto."
+              },
+              {
+                "t": "Técnicas que reduzem o risco",
+                "tabela": {
+                  "cab": [
+                    "Técnica",
+                    "Efeito"
+                  ],
+                  "linhas": [
+                    [
+                      "**minimização**",
+                      "coletar e guardar só o necessário"
+                    ],
+                    [
+                      "**pseudonimização**",
+                      "substituir identificadores; o dado continua pessoal, mas o risco cai"
+                    ],
+                    [
+                      "**anonimização**",
+                      "romper o vínculo com a pessoa; o dado deixa de ser pessoal, salvo reversão razoável"
+                    ],
+                    [
+                      "**criptografia**",
+                      "tornar o dado ininteligível para quem não tem a chave"
+                    ]
+                  ]
+                },
+                "atencao": "Pseudonimizar não anonimiza: com a informação adicional guardada à parte, o dado volta a identificar."
+              }
+            ]
+          },
+          "chave": [
+            "Privacy by design: proteção desde a concepção, proativa e não reativa.",
+            "Privacy by default: a configuração mais protetiva vem ligada.",
+            "Sete princípios de Ann Cavoukian, incluindo soma positiva e segurança de ponta a ponta.",
+            "LGPD, art. 46, § 2º: segurança desde a concepção até a execução.",
+            "Pseudonimização reduz risco, mas o dado continua pessoal."
+          ],
+          "armadilhas": [
+            "Dizer que privacy by design é ajustar o sistema depois do incidente.",
+            "Tratar privacidade e funcionalidade como soma zero.",
+            "Dizer que dado pseudonimizado deixa de ser pessoal.",
+            "Dizer que a LGPD só exige segurança depois que o produto está em operação."
+          ]
+        },
+        {
           "id": "pd-sancoes",
           "nome": "Fiscalização e sanções",
           "resumo": "As sanções do art. 52, os critérios de dosimetria, a multa de até 2% limitada a R$ 50 milhões e o processo sancionador.",
@@ -6250,7 +6380,7 @@
     {
       "id": "seguranca",
       "nome": "Segurança da informação do zero (fora do cargo 3)",
-      "resumo": "Não cai no cargo 3. Dela, só a gestão de riscos (ISO 31000) e a privacidade desde a concepção entram no edital, em Gestão de riscos e em Proteção de dados; o resto fica para consulta.",
+      "resumo": "Não cai no cargo 3. Dela, só a gestão de riscos (ISO 31000) e a privacidade desde a concepção entram no edital: a primeira está na trilha de Gestão de riscos e a segunda passou para a trilha de LGPD; o resto fica para consulta.",
       "subtemas": [
         {
           "id": "sg-principios",
@@ -7222,161 +7352,6 @@
             "PNCiber",
             "ETIR",
             "ciberseguran"
-          ]
-        },
-        {
-          "id": "sg-privacidade",
-          "nome": "Privacidade desde a concepção e por padrão",
-          "resumo": "Os princípios de privacy by design, a ligação com a LGPD e técnicas que reduzem o risco aos titulares.",
-          "simples": "Privacidade desde a concepção (privacy by design) é pensar na proteção dos dados antes de o sistema existir, e não remendar depois. Privacidade por padrão (privacy by default) é o produto já vir com a configuração mais protetiva ligada, sem o usuário precisar fazer nada. A LGPD traz essa ideia no art. 46, § 2º: as medidas de segurança valem desde a concepção do produto até a sua execução.",
-          "artigos": [
-            "lgpd:46",
-            "lgpd:49"
-          ],
-          "licao": {
-            "ideia": "Privacidade desde a concepção (**privacy by design**) é pensar a proteção dos dados **antes** de o sistema existir, e não remendar depois. Privacidade **por padrão** é a configuração mais protetiva já vir ligada, sem o usuário precisar agir.",
-            "mapa": {
-              "centro": "Privacy by design",
-              "ramos": [
-                {
-                  "t": "Origem",
-                  "f": [
-                    "Ann Cavoukian",
-                    "7 princípios"
-                  ]
-                },
-                {
-                  "t": "Ideias centrais",
-                  "f": [
-                    "proativo, não reativo",
-                    "privacidade como padrão",
-                    "embutida no projeto"
-                  ]
-                },
-                {
-                  "t": "Na LGPD",
-                  "f": [
-                    "art. 46, § 2º: desde a concepção",
-                    "art. 49: sistemas estruturados",
-                    "princípio da necessidade"
-                  ]
-                },
-                {
-                  "t": "Técnicas",
-                  "f": [
-                    "minimização",
-                    "pseudonimização",
-                    "anonimização",
-                    "criptografia"
-                  ]
-                }
-              ]
-            },
-            "partes": [
-              {
-                "t": "Os sete princípios (Ann Cavoukian)",
-                "lista": [
-                  "**proativo, e não reativo**; preventivo, e não corretivo",
-                  "**privacidade como configuração padrão**",
-                  "**privacidade incorporada ao projeto**",
-                  "**funcionalidade total**: soma positiva, e não soma zero (privacidade e funcionalidade juntas)",
-                  "**segurança de ponta a ponta**: proteção durante todo o ciclo de vida do dado",
-                  "**visibilidade e transparência**",
-                  "**respeito pela privacidade do usuário**: centrado no usuário"
-                ],
-                "porque": "Corrigir um sistema depois de pronto é caro e incompleto; desenhar com privacidade é mais barato e mais eficaz. E a soma positiva desfaz o falso dilema: dá para ter produto útil e protetivo ao mesmo tempo."
-              },
-              {
-                "t": "Onde isso está na LGPD",
-                "tabela": {
-                  "cab": [
-                    "Dispositivo",
-                    "Regra"
-                  ],
-                  "linhas": [
-                    [
-                      "art. 46, § 2º",
-                      "medidas de segurança observadas **desde a fase de concepção** do produto ou do serviço até a sua execução"
-                    ],
-                    [
-                      "art. 49",
-                      "sistemas estruturados para atender aos requisitos de segurança, às boas práticas e governança e aos princípios"
-                    ],
-                    [
-                      "art. 6º, III",
-                      "necessidade: o mínimo de dados para a finalidade"
-                    ]
-                  ]
-                },
-                "mnemo": "Por **padrão** é o ponto de partida protetivo (as opções de compartilhamento vêm desligadas); desde a **concepção** é o processo de projeto."
-              },
-              {
-                "t": "Técnicas que reduzem o risco",
-                "tabela": {
-                  "cab": [
-                    "Técnica",
-                    "Efeito"
-                  ],
-                  "linhas": [
-                    [
-                      "**minimização**",
-                      "coletar e guardar só o necessário"
-                    ],
-                    [
-                      "**pseudonimização**",
-                      "substituir identificadores; o dado continua pessoal, mas o risco cai"
-                    ],
-                    [
-                      "**anonimização**",
-                      "romper o vínculo com a pessoa; o dado deixa de ser pessoal, salvo reversão razoável"
-                    ],
-                    [
-                      "**criptografia**",
-                      "tornar o dado ininteligível para quem não tem a chave"
-                    ]
-                  ]
-                },
-                "atencao": "Pseudonimizar não anonimiza: com a informação adicional guardada à parte, o dado volta a identificar."
-              }
-            ]
-          },
-          "chave": [
-            "Privacy by design: proteção desde a concepção, proativa e não reativa.",
-            "Privacy by default: a configuração mais protetiva vem ligada.",
-            "Sete princípios de Ann Cavoukian, incluindo soma positiva e segurança de ponta a ponta.",
-            "LGPD, art. 46, § 2º: segurança desde a concepção até a execução.",
-            "Pseudonimização reduz risco, mas o dado continua pessoal."
-          ],
-          "armadilhas": [
-            "Dizer que privacy by design é ajustar o sistema depois do incidente.",
-            "Tratar privacidade e funcionalidade como soma zero.",
-            "Dizer que dado pseudonimizado deixa de ser pessoal.",
-            "Dizer que a LGPD só exige segurança depois que o produto está em operação."
-          ],
-          "blocos": [
-            "seginfo"
-          ],
-          "termos": [
-            "privacidade desde",
-            "privacidade por padrão",
-            "by design",
-            "by default",
-            "Cavoukian",
-            "pseudonimiza",
-            "anonimiza",
-            "minimização",
-            "\\bPETs?\\b"
-          ],
-          "excluir": [
-            "NIST",
-            "CSF",
-            "IN GSI",
-            "Política Nacional",
-            "PNCiber",
-            "Comitê",
-            "Decreto",
-            "Instrução Normativa",
-            "ISO"
           ]
         }
       ]
@@ -9651,7 +9626,7 @@
     {
       "id": "economia-gestao",
       "nome": "Economia e gestão do zero",
-      "resumo": "Políticas públicas, estratégia e dados (Gestão pública). Oferta e demanda, estruturas de mercado e orçamento ficam marcados: não caem no cargo 3. Estatística e avaliação passaram para a trilha de Metodologia de pesquisa.",
+      "resumo": "Políticas públicas, estratégia, dados e as três leis do planejamento, PPA, LDO e LOA (Gestão pública). Oferta e demanda e estruturas de mercado ficam marcados: não caem no cargo 3. Estatística e avaliação passaram para a trilha de Metodologia de pesquisa.",
       "subtemas": [
         {
           "id": "ec-mercado",
@@ -10622,7 +10597,6 @@
         {
           "id": "gp-orcamento",
           "nome": "Orçamento público: PPA, LDO e LOA",
-          "fora": "Vai além do cargo 3: o edital cita o PPA e o orçamento só como instrumentos do planejamento (Gestão pública, 1.2).",
           "resumo": "As três leis orçamentárias, a exclusividade da LOA, créditos adicionais e as etapas da despesa.",
           "simples": "O orçamento federal se apoia em três leis, todas de iniciativa do Executivo (CF, art. 165): o PPA, que planeja quatro anos; a LDO, que traz as metas e prioridades e orienta a montagem do orçamento do ano seguinte; e a LOA, que estima as receitas e fixa as despesas do ano. A despesa pública passa por três etapas: empenho (reservar o dinheiro), liquidação (conferir a entrega) e pagamento.",
           "artigos": [

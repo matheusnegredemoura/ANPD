@@ -1,7 +1,7 @@
 // Só o edital: o painel gerado não embute o que está fora do conteúdo do cargo 3 (dados/fora-do-edital.json), mas o
 // histórico de quem já estudava continua guardado. Com um estado que cita itens, cards, blocos, normas, subtemas e
-// discursivas que não existem mais no painel (inglês, segurança da informação, Lei 13.460, Convenção 108+, remédios
-// constitucionais, Lei 12.846), todas as telas abrem sem erro, nada do que saiu aparece como matéria e o histórico
+// discursivas que não existem mais no painel (inglês, segurança da informação, Lei 13.460, Convenção 108+, eficácia das
+// normas constitucionais, Lei 12.846), todas as telas abrem sem erro, nada do que saiu aparece como matéria e o histórico
 // salvo fica intacto (nada é apagado nem migrado).
 import { APP, abrirNavegador, placar, vigiarErros, diaDeEstudo, responder, sairDaSessao } from './comum.mjs';
 import { montarDados } from '../build.mjs';
@@ -35,7 +35,7 @@ await ctx.addInitScript(({ semeados, dentro, cards }) => {
   const perfil = { xp: 4000, meta: 30, novosCards: 20, intercaladas: 30, melhorSeq: 6, dias, conq: {}, recordes: { combo: 3, relampago: 5 }, feitos: {}, saidos: 0, criado: '2026-08-01',
     status: { ingles: 'concluido', seginfo: 'andamento', 'lei-13460': 'concluido', orcamento: 'andamento', 'lgpd-5-11': 'andamento' },
     lidos: { 'conv108:1': iso(hoje - 5), 'lei13460:6': iso(hoje - 5), 'cf88:62': iso(hoje - 4), 'nistcsf:GV.OC': iso(hoje - 3), 'lei12846:5': iso(hoje - 3), '6': iso(hoje - 2) },
-    dominados: ['ingles', 'contabilidade'], trilha: { 'sg-principios': iso(hoje - 9), 'const-remedios': iso(hoje - 8), 'adm-servicos': iso(hoje - 7), 'pd-alcance': iso(hoje - 6) },
+    dominados: ['ingles', 'contabilidade'], trilha: { 'sg-principios': iso(hoje - 9), 'const-eficacia': iso(hoje - 8), 'adm-servicos': iso(hoje - 7), 'pd-alcance': iso(hoje - 6) },
     pontoMarcas: { 'tm:sg-cripto': [hoje - 4, 1], 'cf88:62': [hoje - 4, 2] }, marcasEdital: { 'GP 4.3': { v: 1 } },
     pausas: { 'blocos:ingles': { modo: 'treino', titulo: 'Inglês', data: iso(hoje - 1), ts: Date.now() - 86400000, ids: semeados.slice(0, 10), feitas: 5, total: 15 },
       'st:sg-cripto': { modo: 'treino', titulo: 'Criptografia', data: iso(hoje - 1), ts: Date.now() - 86400000, st: 'sg-cripto', tipoSubtema: 'pratica', ids: semeados.slice(10, 14).concat(dentro.slice(0, 3)), feitas: 3, total: 10 },
@@ -54,7 +54,7 @@ await p.waitForSelector('.aba');
 const salvoAntes = await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('painel-anpd-v3')); return { itens: Object.keys(s.itens).length, cards: Object.keys(s.cards).length }; });
 
 // O que não pode aparecer como matéria: nomes dos blocos, das normas e da trilha retirados
-const RE_FORA = /Ingl[êe]s técnico|Segurança da informação do zero|Lei nº 13\.460|Convenção 108|NIST CSF|Fora do cargo 3 \(consulta\)|fora do cargo 3\)|Contabilidade e finanças públicas|Remédios constitucionais|Lei Anticorrupção \(Lei 12\.846/i;
+const RE_FORA = /Ingl[êe]s técnico|Segurança da informação do zero|Lei nº 13\.460|Convenção 108|NIST CSF|Fora do cargo 3 \(consulta\)|fora do cargo 3\)|Contabilidade e finanças públicas|Poder constituinte, emendas e eficácia|Lei Anticorrupção \(Lei 12\.846/i;
 async function conferirTela(onde) {
   await p.waitForTimeout(250);
   await p.evaluate(() => document.querySelectorAll('details').forEach((x) => { x.open = true; }));

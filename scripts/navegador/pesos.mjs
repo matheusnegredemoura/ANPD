@@ -28,8 +28,9 @@ for (let i = 0; i < 12; i++) {
   await p.click('[data-acao="proximo"]');
 }
 // A amostra (itens ímpares, 1 a 23) entra na P2, em que Riscos e Metodologia têm poucos itens reais e a reserva do
-// simulado semanal fica com parte deles (a amostra é sorteada: mediu-se de 1 a 3, por isso o piso é 1). Com a saída do que está fora do edital (itens reais de Constitucional, de
-// concessões e de inglês entre eles), a amostra do simulado curto passou de 3 para 2 itens reais em 12
+// simulado semanal fica com parte deles. Com a saída do que está fora do edital (itens reais de Constitucional, de
+// concessões e de inglês entre eles), a amostra do simulado curto passou de 3 para 2 itens reais em 12; no banco de
+// 22/12/2026, o sorteio (fixo pelo id) dá 1 em 12
 conferir('simulado traz itens reais', reais >= 1, reais + ' de 12');
 await p.click('[data-acao="entregar"]');
 await p.click('[data-acao="confirmar-entrega"]');

@@ -18,9 +18,10 @@ function blocoForaDoFoco(b) { return blocoDominado(b) || foraDoEdital(b); }
 // passou por ela; a régua continua aqui para o build completo de conferência (PAINEL_TUDO=1).
 function CRIT() { return CRIT.c || (CRIT.c = criterioEdital(D.fora)); }
 function metodologiaEco(q) { return CRIT().metodologiaEco(q); }
-// No painel gerado (D.fora.aplicada) todo item do pacote já passou pela régua; reaplicá-la leria o enunciado, que só
-// chega com os textos (01-dados.js). Só o build de conferência a aplica aqui.
-function itemNoEdital(q) { return D.fora.aplicada ? true : CRIT().item(q); }
+// Antes de os textos longos chegarem (abertura rápida, 01-dados.js), o enunciado não pode ser lido: a régua recebe o
+// item sem ele e não aplica os termos. No painel gerado dá no mesmo, porque todo item embutido já passou pela régua
+// com o enunciado, no build
+function itemNoEdital(q) { return CRIT().item(TEXTOS_OK ? q : { id: q.id, b: q.b, l: q.l, art: q.art, r: q.r, tm: q.tm }); }
 // No simulado, o bloco economia preenche a cota da Metodologia (P2): as falhas de mercado, que são da P1, ficam de fora
 function itemNoSimulado(q) { return itemNoEdital(q) && (q.b !== 'economia' || metodologiaEco(q)); }
 
@@ -695,7 +696,7 @@ function avaliarCard(id, nota) {
   return novo;
 }
 // Card do conteúdo do cargo 3: a mesma régua de itemNoEdital (dados/fora-do-edital.json)
-function cardNoEdital(c) { return D.fora.aplicada ? true : CRIT().card(c.nota); }
+function cardNoEdital(c) { return CRIT().card(c.nota); }
 // guiado: o passo de cards do roteiro, da dose e do "5 minutos de cards" só traz o que o edital cobra (cardNoEdital);
 // a aba Cards, escolhida à mão, segue livre
 function cardsVencidos(blocos, guiado) {
