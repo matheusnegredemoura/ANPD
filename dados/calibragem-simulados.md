@@ -166,3 +166,43 @@ edital vertical eles aparecem em DA 7.2, mas no simulado contam na cota de DC, p
 muda de parte da prova. Dos 45 itens que DC ganhou, 39 são do tema de remédios constitucionais e 6 são itens reais sem
 tema (ação popular, mandado de segurança, controle judicial de políticas públicas e habeas data). Os tópicos que o
 edital lista em DC continuam com os mesmos 187 itens, e a leitura acima sobre o déficit de DC continua valendo para eles.
+
+### Remédios constitucionais em DA e itens novos (23/12/2026)
+
+Os remédios constitucionais entram no edital por "Controle judicial" (DA 7.2), que é Noções de direito administrativo,
+da P1. Enquanto estavam no bloco de Direito constitucional, contavam na cota de DC, da P2, e a inflavam. Passaram
+para o bloco administrativo (linha `bloco:` no próprio item, ids preservados): 49 itens, dos quais 43 do tema de
+remédios constitucionais e 6 itens reais de doutrina e de habeas data (ação popular, mandado de segurança, controle
+judicial de políticas públicas). Dos 49, 48 são de certo ou errado e 1 é de múltipla escolha. Todos continuam em DA 7.2
+no edital vertical.
+
+Na mesma entrega:
+
+- os dois arquivos de itens de DC 1 e DC 2 (princípios e poderes; organização administrativa), que estavam no bloco
+  administrativo e contavam em DA, passaram para o bloco constitucional: 30 itens, que são matéria de Direito
+  Constitucional e Administrativo no edital;
+- entraram 35 itens novos de DC 1 e DC 2 e 27 de Ética (Lei 12.813, arts. 8º e 10, e Decreto 1.171);
+- voltaram 9 itens de PPA, LDO e LOA do arquivo de orçamento (GP 1.2).
+
+Oferta de itens de certo ou errado por disciplina do edital (só o banco, sem os dados de uso):
+
+| Disciplina | Antes | Só com a mudança dos remédios | Depois de tudo | Demanda (cota × 16) | Demanda (teto × 16) |
+|---|---:|---:|---:|---:|---:|
+| LP | 977 | 977 | 977 | 176 | 240 |
+| EP | 217 | 217 | 244 | 96 | 160 |
+| RA | 996 | 996 | 995 | 144 | 160 |
+| DA | 1346 | 1394 | 1365 | 160 | 192 |
+| PD | 3407 | 3407 | 3407 | 224 | 288 |
+| GR | 296 | 296 | 296 | 208 | 224 |
+| MP | 477 | 477 | 477 | 288 | 400 |
+| PP | 382 | 382 | 382 | 176 | 224 |
+| GP | 604 | 604 | 613 | 320 | 448 |
+| DC | 310 | 262 | 327 | 128 | 224 |
+
+Leitura para DC. Sem os remédios, DC fica com 262 itens dos tópicos que o edital lista: cobre a cota (128) com folga de
+2 vezes e o teto (224) com folga de 17%. Com os 30 itens de DC 1 e DC 2 trazidos para o bloco e os 35 novos, são 327:
+2,6 vezes a cota e 1,5 vez o teto. O que ainda aperta é a regra da reserva de simulado, que guarda no máximo metade dos
+inéditos da disciplina: para garantir os 16 domingos na cota são precisos 256 inéditos, e para o teto, 448. Com 327
+itens, a cota fica garantida enquanto os itens de DC já vistos não passarem de 71; o teto, não. O número de vistos
+depende do backup da conta e não entra aqui. RA perdeu 1 item (um item de DC 1 que o mapa ligava a RA e agora conta em
+DC). DA ganhou os 48 dos remédios e cedeu 29 a DC.
