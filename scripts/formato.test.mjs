@@ -10,9 +10,16 @@ const paragrafos = (h) => [...h.matchAll(/<p>(.*?)<\/p>/g)].map((m) => m[1]);
 const texto = (h) => h.replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'");
 const LONGO = 'Errado. A regra do art. 18, § 2º, da Lei nº 13.709/2018 garante ao titular a oposição ao tratamento feito com dispensa de consentimento, em caso de descumprimento da lei. O item troca o fundamento: fala em revogação, que é própria do consentimento (art. 8º, § 5º). O Dr. Silva, relator no caso citado, lembrou que o inc. III do art. 7º trata da administração pública, e o nº 2 da nota técnica repete a ideia. Quem decide é o controlador, não o operador, e sim nos limites do art. 39.';
 
-test('comentário curto fica como está, num parágrafo e sem negrito', () => {
+test('comentário curto: um parágrafo, só o veredito inicial em negrito', () => {
   const c = 'Errado. O art. 5º, XXV, fala em indenização ulterior, se houver dano.';
-  assert.equal(fmt(c), '<div class="coment"><p>' + c + '</p></div>');
+  assert.equal(fmt(c), '<div class="coment"><p><strong class="ver">Errado</strong>' + c.slice(6) + '</p></div>');
+  assert.equal(fmt('Certo: é a regra do art. 7º.'), '<div class="coment"><p><strong class="ver">Certo</strong>: é a regra do art. 7º.</p></div>');
+  // sem veredito no começo, fica como está (nem referência nem "e sim" ganham negrito no curto)
+  const s = 'O art. 5º, XXV, fala em indenização ulterior; não é prévia, e sim posterior.';
+  assert.equal(fmt(s), '<div class="coment"><p>' + s + '</p></div>');
+  assert.equal(fmt('Certamente a regra vale. Errado seria o contrário.'), '<div class="coment"><p>Certamente a regra vale. Errado seria o contrário.</p></div>');
+  // o termo do glossário que quem chama marcou no começo não perde o botão para o negrito
+  assert.equal(fmt('Errado. Só isso.', [{ i: 0, len: 6, abre: '<button>', fecha: '</button>' }]), '<div class="coment"><p><button>Errado</button>. Só isso.</p></div>');
 });
 test('comentário longo é partido em parágrafos curtos sem perder nem trocar texto', () => {
   const h = fmt(LONGO), ps = paragrafos(h);
@@ -78,7 +85,7 @@ test('marcas de quem chama (termos do glossário) são mantidas, e o negrito ced
   assert.match(h, /do <button data-t="1">art\. 18<\/button>, § 2º, da <strong>Lei/);
   assert.match(h, /<button data-t="2">controlador<\/button>/);
   const c = 'Certo. É o controlador.';
-  assert.equal(fmt(c, [{ i: 11, len: 11, abre: '<u>', fecha: '</u>' }]), '<div class="coment"><p>Certo. É o <u>controlador</u>.</p></div>');
+  assert.equal(fmt(c, [{ i: 11, len: 11, abre: '<u>', fecha: '</u>' }]), '<div class="coment"><p><strong class="ver">Certo</strong>. É o <u>controlador</u>.</p></div>');
 });
 test('no banco inteiro: nenhum texto se perde, nenhuma tag fica aberta e nenhum parágrafo sai gigante', () => {
   let n = 0, partidos = 0, maior = 0;
