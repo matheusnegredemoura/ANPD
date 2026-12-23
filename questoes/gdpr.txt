@@ -17,9 +17,9 @@ ref: gdpr 6
 trecho: Processing shall be lawful only if and to the extent that at least one of the following applies:
 trecho: (f) processing is necessary for the purposes of the legitimate interests pursued by the controller or by a third party
 armadilha: comparacao
-dif: 2
-enunciado: O GDPR prevê seis bases legais para o tratamento de dados pessoais comuns, ao passo que a LGPD prevê dez.
-comentario: GDPR, art. 6º, 1: consentimento, contrato, obrigação legal, interesses vitais, interesse público ou exercício de autoridade pública e interesses legítimos. A LGPD tem dez incisos no art. 7º, inclusive proteção do crédito e tutela da saúde, que não existem como bases autônomas no GDPR.
+dif: 3
+enunciado: A proteção do crédito, que na LGPD constitui hipótese autônoma de tratamento de dados pessoais, não figura como base legal própria no rol do art. 6º do RGPD, no qual o tratamento com essa finalidade precisa enquadrar-se em outra base, como a dos interesses legítimos, sujeita a ponderação com os direitos do titular.
+comentario: Certo. O art. 6º, 1, do RGPD lista consentimento, contrato, obrigação legal, interesses vitais, interesse público ou autoridade pública e interesses legítimos; estes cedem quando prevalecem os interesses ou direitos do titular. A LGPD tem dez hipóteses no art. 7º, entre elas a proteção do crédito (inciso X) e a tutela da saúde (inciso VIII), sem correspondente autônomo naquele rol.
 
 === gdpr-03
 gab: E
@@ -120,13 +120,11 @@ comentario: O art. 17 do GDPR prevê expressamente o direito ao apagamento, conh
 === gdpr-13
 gab: E
 ref: gdpr 22
-trecho: The data subject shall have the right not to be subject to a decision based solely on automated processing
-trecho: Paragraph 1 shall not apply if the decision:
-trecho: (c) is based on the data subject's explicit consent.
-armadilha: absoluto
+trecho: at least the right to obtain human intervention on the part of the controller
+armadilha: excecao
 dif: 3
-enunciado: O GDPR proíbe, sem exceções, que o titular seja submetido a decisão baseada exclusivamente em tratamento automatizado que produza efeitos jurídicos sobre ele.
-comentario: O art. 22, 2, admite exceções: necessidade para contrato, autorização por lei da União ou do Estado-membro e consentimento explícito. Na LGPD, o art. 20 garante a revisão, sem proibir a decisão automatizada.
+enunciado: No RGPD, a decisão baseada exclusivamente em tratamento automatizado é admitida quando necessária à celebração ou à execução de contrato entre o titular e o controlador, caso em que este fica dispensado de assegurar ao titular a intervenção humana, garantia reservada às decisões fundadas em consentimento explícito.
+comentario: Errado. A exceção contratual existe (art. 22, 2, a), mas nela e na do consentimento explícito o controlador deve adotar medidas adequadas, que incluem, no mínimo, o direito de obter intervenção humana, de manifestar o ponto de vista e de contestar a decisão (art. 22, 3). Na LGPD, o art. 20 garante a revisão, sem exigir expressamente que ela seja feita por pessoa natural.
 
 === gdpr-14
 gab: E
