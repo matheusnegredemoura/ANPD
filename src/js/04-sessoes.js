@@ -430,6 +430,12 @@ function finalizar() {
   // A prática do subtema conta como tema estudado (o pré-teste, feito antes da aula, não)
   if (sessao.st && sessao.tipoSubtema !== 'pre') marcarEstudado(sessao.st);
   if (sessao.modo === 'simulado') {
+    // A prova inteira aberta pela aba Questões em dia de simulado completo do plano (os domingos) é o simulado do dia:
+    // leva a mesma marca do caminho do roteiro (S.perfil.feitos[data], gravada mais abaixo por sessao.dia)
+    if (!sessao.dia && sessao.prova && sessao.ids.length >= TOTAL_PROVA) {
+      const dh = DIAS.find((d) => d.data === hojeISO());
+      if (dh && dh.modo === 'simulado' && !(dh.blocos || []).length && sessao.ids.length >= dh.n) sessao.dia = dh.data;
+    }
     // pt: nota ponderada (cada item no seu peso); nr/cr: itens reais de prova respondidos e acertados
     let c = 0, e = 0, b = 0, xp = 0, eMc = 0, ni = 0, nc = 0, pt = 0, ptMax = 0, nr = 0, cr = 0;
     sessao.ids.forEach((id) => {
