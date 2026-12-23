@@ -297,7 +297,7 @@ export function montarDados() {
   });
   const lei = {};
   for (const [id, { lei: l }] of Object.entries(leis)) {
-    lei[id] = { nome: l.nome, curto: l.curto, url: l.url, artigos: l.artigos, ...(l.aviso ? { aviso: l.aviso } : {}) };
+    lei[id] = { nome: l.nome, curto: l.curto, url: l.url, artigos: l.artigos, ...(l.aviso ? { aviso: l.aviso } : {}), ...(l.marcadores ? { marcadores: true } : {}) };
   }
   // Disciplina do edital (LP, EP... DC) de cada questão do cargo 3: o simulado da prova usa as cotas da estimativa por
   // disciplina do edital e a reserva de simulado se conta por ela (scripts/lib/edital.mjs)
