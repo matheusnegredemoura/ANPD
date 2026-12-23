@@ -81,8 +81,8 @@ ref: lgpd 8, § 2º
 trecho: Cabe ao controlador o ônus da prova
 armadilha: sujeito
 dif: 3
-enunciado: Situação hipotética: um titular afirma à ANPD que nunca consentiu com o recebimento de ofertas por mensagem, e a empresa responde que coletou o consentimento em seu site. Assertiva: nessa situação, cabe ao titular provar que o consentimento não foi obtido em conformidade com a LGPD.
-comentario: Errado. O ônus da prova de que o consentimento foi obtido regularmente é do controlador (art. 8º, § 2º).
+enunciado: Situação hipotética: um titular afirma não ter autorizado o envio de ofertas, e a empresa exibe o registro eletrônico de um aceite, sem indicação do texto a que ele se refere. Assertiva: apresentado o registro, passa ao titular o ônus de demonstrar que o consentimento não atendeu às exigências da LGPD.
+comentario: Errado. O art. 8º, § 2º, atribui ao controlador o ônus de provar que o consentimento foi obtido em conformidade com a lei, e não só que houve um aceite. Um registro que não mostra a que o titular aderiu não transfere esse ônus.
 
 === bc-10
 gab: C
@@ -151,19 +151,19 @@ comentario: Errado. Essa informação é prestada “observados os segredos come
 gab: C
 ref: lgpd 10
 trecho: proteção, em relação ao titular, do exercício regular de seus direitos ou prestação de serviços que o beneficiem
-armadilha: rol
-dif: 2
-enunciado: O legítimo interesse do controlador pode fundamentar o tratamento para a proteção, em relação ao titular, do exercício regular de seus direitos ou para a prestação de serviços que o beneficiem, respeitadas suas legítimas expectativas e seus direitos fundamentais.
-comentario: Certo: art. 10, II. O inciso I traz o apoio e a promoção de atividades do controlador; a lista é exemplificativa (“incluem, mas não se limitam a”).
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: sem pedir consentimento, um banco analisa o padrão de movimentação dos correntistas para avisá-los de possíveis golpes em suas contas. Assertiva: o legítimo interesse do controlador pode fundamentar o tratamento ainda que a finalidade seja a proteção do próprio titular, observadas as legítimas expectativas e os direitos e liberdades fundamentais dele.
+comentario: Certo. O art. 10, II, da LGPD inclui entre as finalidades legítimas a proteção do exercício regular de direitos do titular e a prestação de serviços que o beneficiem. O legítimo interesse não se restringe, portanto, ao apoio e à promoção das atividades do controlador (inciso I). Valem ainda os deveres dos §§ 1º e 2º: dados estritamente necessários e transparência.
 
 === bc-18
 gab: E
 ref: lgpd 10
 trecho: consideradas a partir de situações concretas
-armadilha: conceito
+armadilha: excecao
 dif: 3
-enunciado: Por dispensar o consentimento, o legítimo interesse permite tratar dados para finalidades legítimas definidas em abstrato, sem exame da situação concreta, desde que o controlador trate apenas os dados estritamente necessários.
-comentario: Errado. As finalidades legítimas são consideradas “a partir de situações concretas” (art. 10, caput). Por isso o legítimo interesse pede avaliação caso a caso.
+enunciado: Situação hipotética: uma empresa definiu em política interna que os tratamentos voltados a “melhorias do negócio” se apoiam no legítimo interesse, limitou-os aos dados estritamente necessários e deu transparência a eles. Assertiva: essas duas cautelas permitem que a finalidade legítima seja considerada em abstrato, sem referência à situação concreta de cada tratamento.
+comentario: Errado. A limitação aos dados necessários e a transparência são deveres do art. 10, §§ 1º e 2º, e não substituem o requisito do caput: finalidades legítimas consideradas a partir de situações concretas. Uma rubrica genérica como “melhorias do negócio” não atende a isso.
 
 === bc-19
 gab: E
@@ -191,8 +191,8 @@ ref: lgpd 13, § 3º
 trecho: objeto de regulamentação por parte da autoridade nacional e das autoridades da área de saúde e sanitárias
 armadilha: sujeito
 dif: 3
-enunciado: O acesso de órgãos de pesquisa a bases de dados pessoais para estudos em saúde pública será regulamentado exclusivamente pelas autoridades da área de saúde e sanitárias, cabendo à ANPD apenas fiscalizá-lo.
-comentario: Errado. O art. 13, § 3º, atribui a regulamentação desse acesso à autoridade nacional e às autoridades da área de saúde e sanitárias, no âmbito de suas competências. A ANPD também regulamenta.
+enunciado: Situação hipotética: depois que a autoridade sanitária editou norma sobre o acesso de órgãos de pesquisa a bases de dados pessoais para estudos em saúde pública, a ANPD começou a elaborar regulamento sobre os aspectos desse acesso ligados à proteção de dados. Assertiva: a iniciativa invade competência alheia, pois a LGPD confia a regulamentação da matéria às autoridades da área de saúde e sanitárias.
+comentario: Errado. O art. 13, § 3º, da LGPD prevê a regulamentação do acesso pela autoridade nacional e pelas autoridades da área de saúde e sanitárias, cada qual no âmbito de suas competências. A norma sanitária não esgota a matéria nem afasta a ANPD.
 
 === bc-22
 gab: E
