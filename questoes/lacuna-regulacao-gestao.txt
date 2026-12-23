@@ -1,0 +1,703 @@
+// Pontos do edital com pouca cobertura, lote regulação e gestão: tecnologias digitais e IA na fiscalização (RA 12.1) e
+// seus riscos no setor público (RA 12.2); desregulação, re-regulação e falhas de governo (RA 1.3); barreiras de entrada
+// (RA 1.2); governo como plataforma (PP 2.1); PESTEL (GP 1.1); OKRs (GP 1.1 e 1.4); mineração de processos e RPA (GP 3.2).
+// Itens de norma conferidos em fontes/. SupTech e RegTech conforme o FSB (2020) e o BIS (FSI Insights nº 9).
+
+bloco: ia
+
+// ---------- RA 12.1: dados, tecnologias digitais e IA na atuação regulatória e fiscalizatória ----------
+
+=== lr-01
+gab: C
+tema: ge-ia
+ref: doutrina Tecnologias digitais na regulação e na fiscalização (SupTech e RegTech)
+armadilha: comparacao
+dif: 2
+enunciado: O software com que as empresas de um setor apuram o cumprimento das próprias obrigações e enviam dados à agência reguladora é exemplo de RegTech, ao passo que o sistema com que a agência cruza esses mesmos dados e aponta casos para inspeção é exemplo de SupTech.
+comentario: Certo. O critério é quem usa a tecnologia e para quê. RegTech apoia o regulado a cumprir e a reportar suas obrigações; SupTech apoia a autoridade a supervisionar. A cilada é classificar pelo dado, que é o mesmo, ou supor que toda ferramenta ligada à regulação seja RegTech.
+
+=== lr-02
+gab: E
+tema: ge-ia
+ref: doutrina Inteligência artificial na fiscalização (limiar de decisão, precisão e revocação)
+armadilha: fecho
+dif: 3
+enunciado: Quando uma agência inspeciona as empresas cuja pontuação de suspeita, calculada por inteligência artificial, supera certo limiar, a elevação desse limiar, mantido o modelo, tende a aumentar a proporção de infratoras entre as empresas apontadas e, pela mesma razão, a diminuir o número de infratoras que deixam de ser apontadas.
+comentario: Errado. Com limiar mais alto, só as pontuações mais fortes geram apontamento, o que tende a elevar a precisão. O preço é o inverso do que diz o fecho: infratoras com pontuação intermediária deixam de ser apontadas, e os falsos negativos aumentam ou, no melhor caso, não diminuem. A escolha do limiar é decisão de política fiscalizatória, e não só técnica.
+
+=== lr-03
+gab: C
+tema: ge-ia
+ref: doutrina Inteligência artificial na fiscalização (falsos positivos e taxa de base)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: em um setor com mil empresas, dez cometem determinada infração. O sistema de inteligência artificial da agência aponta nove das dez infratoras e, por engano, 10% das empresas regulares. Assertiva: embora o sistema detecte quase todas as infratoras, a maior parte das empresas que ele aponta é regular, razão pela qual o apontamento serve para priorizar a apuração, e não para presumir a infração.
+comentario: Certo. São 9 apontamentos corretos e 99 indevidos (10% de 990 empresas regulares): menos de um em cada dez aponta infratora. Quando a infração é rara, mesmo um sistema sensível gera maioria de falsos positivos. A cilada é ler a detecção de 90% das infratoras como 90% de chance de a empresa apontada ser infratora.
+
+=== lr-04
+gab: E
+tema: ge-ia
+ref: doutrina Inteligência artificial na fiscalização (viés de seleção e ciclo de retroalimentação)
+armadilha: causalidade
+dif: 3
+enunciado: O modelo de risco treinado com inspeções concentradas em empresas de um único perfil tem visão parcial do setor, distorção que tende a ser corrigida se ele for periodicamente retreinado com os resultados das inspeções que ele mesmo indicar, por incorporar dados novos e mais recentes.
+comentario: Errado. O diagnóstico está certo, o remédio não. Se o modelo indica sobretudo empresas parecidas com as já inspecionadas, os dados novos vêm do mesmo recorte e confirmam o padrão: é o ciclo de retroalimentação. Dado recente não é dado representativo. Para corrigir, é preciso obter informação de fora do recorte, por exemplo com inspeções sorteadas.
+
+=== lr-05
+gab: C
+tema: ge-ia
+ref: doutrina Inteligência artificial na fiscalização (seleção por risco e amostra aleatória)
+armadilha: comparacao
+dif: 3
+enunciado: Na fiscalização orientada por pontuação de risco, inspecionar também empresas sorteadas entre as de baixa pontuação tende a revelar menos irregularidades por inspeção, mas cumpre função que a seleção pelo modelo não cumpre: estimar quantas infratoras ele deixa de apontar.
+comentario: Certo. Quem só inspeciona o que o modelo aponta não tem como descobrir o que ele ignora. O sorteio custa rendimento imediato, mas mede os falsos negativos e fornece dados fora do padrão já conhecido. A cilada é avaliar o desenho apenas pela taxa de acerto de cada inspeção.
+
+=== lr-06
+gab: E
+tema: ge-ia
+ref: lgpd 7
+trecho: O tratamento de dados pessoais cujo acesso é público deve considerar a finalidade, a boa-fé e o interesse público que justificaram sua disponibilização.
+armadilha: extrapolacao
+dif: 3
+enunciado: A coleta automatizada, por agência reguladora, de anúncios em páginas abertas da internet, com nome e telefone de pessoas naturais, constitui tratamento de dados pessoais; por serem dados de acesso público, porém, a LGPD desobriga a agência de considerar a finalidade que justificou a sua disponibilização.
+comentario: Errado. A primeira parte está correta: coletar já é tratar. O art. 7º, § 3º, da LGPD, porém, manda considerar a finalidade, a boa-fé e o interesse público que justificaram a disponibilização do dado de acesso público. Estar na internet facilita a coleta, sem tirar o dado da lei.
+
+=== lr-07
+gab: C
+tema: ge-ia
+ref: doutrina Tecnologias digitais na fiscalização (sistemas de regras e aprendizado de máquina)
+armadilha: comparacao
+dif: 3
+enunciado: Para conferir se os regulados entregaram relatórios completos e no prazo, um sistema de regras explícitas atende à fiscalização e é mais fácil de explicar que um modelo de aprendizado de máquina; para buscar condutas ainda não descritas em regra, a detecção de anomalias é mais promissora, embora o seu resultado indique comportamento atípico, e não infração.
+comentario: Certo. A técnica segue o problema: critério conhecido e verificável pede regra; padrão desconhecido pede método que aprenda com os dados. O atípico pode ser lícito, como o de uma empresa inovadora, e por isso o apontamento abre a apuração sem concluí-la. A cilada é supor que a ferramenta mais sofisticada seja a melhor em qualquer tarefa.
+
+=== lr-08
+gab: E
+tema: ge-ia
+ref: doutrina Inteligência artificial na regulação (previsão e relação causal)
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: modelo de inteligência artificial de uma agência prevê com boa precisão quais empresas sofrerão incidentes, e o atributo de maior peso na previsão é a ausência de certo selo voluntário de qualidade. Assertiva: o peso do atributo no modelo é evidência de que, se a agência tornar o selo obrigatório, a ocorrência de incidentes no setor tenderá a diminuir na proporção indicada pela previsão.
+comentario: Errado. O modelo aprendeu uma associação útil para prever, sem dizer o que causa o quê. Empresas mais organizadas podem ter menos incidentes e, por serem assim, também buscar o selo; torná-lo obrigatório não transfere essa organização às demais. Para estimar o efeito da medida, é preciso desenho de avaliação causal, e não a importância do atributo na previsão.
+
+=== lr-09
+gab: E
+tema: rg-participacao
+bloco: regulacao-teoria
+ref: lei13848 9
+trecho: deverá ser disponibilizado na sede da agência e no respectivo sítio na internet em até 30 (trinta) dias úteis após a reunião do conselho diretor ou da diretoria colegiada para deliberação final sobre a matéria
+armadilha: numero
+dif: 3
+enunciado: Situação hipotética: uma agência reguladora federal usou inteligência artificial para agrupar por assunto as contribuições de uma consulta pública, conferiu os grupos e publicou o seu posicionamento 20 dias úteis depois da reunião de deliberação final e 70 dias úteis depois do fim da consulta. Assertiva: a publicação foi intempestiva, pois a Lei das Agências conta do encerramento da consulta o prazo de 30 dias úteis para esse posicionamento.
+comentario: Errado. O prazo de 30 dias úteis existe, mas corre da reunião do conselho diretor ou da diretoria colegiada para deliberação final (Lei 13.848/2019, art. 9º, § 5º), e a publicação saiu no vigésimo. Do término da consulta corre outro prazo, o de 10 dias úteis para divulgar as contribuições recebidas (§ 4º). O uso de inteligência artificial é o dado que distrai.
+
+// ---------- RA 12.2: limitações, riscos e problemas das novas tecnologias no setor público ----------
+
+=== lr-10
+gab: C
+tema: ge-ia
+ref: doutrina Riscos das novas tecnologias no setor público (rastreabilidade da prova digital)
+armadilha: causalidade
+dif: 3
+enunciado: A imagem de página da internet capturada por robô da fiscalização sem registro da data, do endereço e do método da captura tem a sua força probatória enfraquecida diante da contestação do autuado, pois a origem automatizada do arquivo não supre a falta de elementos que demonstrem a sua integridade.
+comentario: Certo. A máquina pode errar, e o arquivo pode ser alterado depois. O que dá confiança à prova digital é poder reconstituir como, quando e onde ela foi obtida e que não mudou desde então. A cilada é presumir que o registro automático seja, por natureza, fiel e imune à contestação.
+
+=== lr-11
+gab: E
+tema: ge-ia
+ref: doutrina Limitações da inteligência artificial no setor público (deriva e monitoramento de modelos)
+armadilha: causalidade
+dif: 3
+enunciado: O modelo de inteligência artificial que permanece em uso sem alteração de código nem de parâmetros conserva o desempenho atestado na validação original, ainda que mude o perfil dos casos que ele recebe, razão pela qual a reavaliação é necessária quando há retreinamento ou troca de versão.
+comentario: Errado. O modelo não mudou, mas o mundo mudou. A validação vale para dados parecidos com os da época; se o perfil das denúncias se altera, o desempenho pode cair sem que uma linha de código tenha sido tocada. É a deriva, que exige monitoramento contínuo, e não só depois de retreinar.
+
+=== lr-12
+gab: C
+tema: ge-ia
+ref: doutrina Riscos da inteligência artificial no setor público (discriminação indireta e variáveis substitutas)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um órgão retirou raça e renda dos dados de treino do modelo que escolhe beneficiários para auditoria, mas manteve o código postal; depois, constatou apontamentos indevidos concentrados em bairros pobres. Assertiva: a retirada dos dois atributos não impediu a discriminação indireta e, além disso, dificulta medir as taxas de erro por grupo, cálculo que requer alguma informação sobre a que grupo cada pessoa pertence.
+comentario: Certo. O código postal funciona como variável substituta: carrega informação sobre renda e raça mesmo sem as colunas correspondentes. E sem saber a que grupo as pessoas pertencem, o órgão não consegue comparar os erros entre grupos. A cilada é achar que apagar o atributo sensível basta para tornar o modelo neutro.
+
+=== lr-13
+gab: E
+tema: ge-ia
+ref: doutrina Riscos das novas tecnologias no setor público (dependência de fornecedor)
+armadilha: extrapolacao
+dif: 3
+enunciado: Na contratação de plataforma de análise de dados, a cláusula que assegura ao órgão cópia do código-fonte afasta o risco de dependência do fornecedor mesmo que os dados fiquem em formato proprietário não documentado, pois quem dispõe do código pode transferir a solução a outra empresa ao fim do contrato.
+comentario: Errado. O código é só uma das amarras. Se os dados não puderem ser lidos fora da plataforma e o conhecimento de operação estiver apenas na contratada, trocar de fornecedor continua caro e arriscado. Reduzem a dependência, em conjunto, o formato aberto, a documentação, a exportação dos dados e a transferência de conhecimento.
+
+=== lr-14
+gab: C
+tema: ge-ia
+ref: doutrina Riscos da inteligência artificial no setor público (supervisão humana e viés de automação)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: em um órgão público, o servidor confirma com um clique a sugestão do sistema de inteligência artificial; para rejeitá-la, precisa redigir justificativa e obter o aval da chefia. Em um ano, 99,8% das sugestões foram confirmadas. Assertiva: o percentual não é evidência segura do acerto do sistema, pois o desenho do fluxo torna mais custoso discordar e favorece a aceitação acrítica.
+comentario: Certo. A supervisão humana só informa algo sobre a qualidade do sistema quando discordar é viável. Aqui a concordância é o caminho mais fácil, o que alimenta o viés de automação. Para medir o acerto, seria preciso conferir uma amostra de forma independente. A cilada é tomar a taxa de confirmação por taxa de acerto.
+
+=== lr-15
+gab: E
+tema: ge-digital
+ref: lei14129 3
+trecho: a permanência da possibilidade de atendimento presencial, de acordo com as características, a relevância e o público-alvo do serviço
+armadilha: rol
+dif: 3
+enunciado: Na Lei do Governo Digital, a permanência da possibilidade de atendimento presencial é diretriz que convive com a oferta digital e se define pelas características e pela relevância do serviço, sendo indiferente, para esse efeito, o público a que ele se destina.
+comentario: Errado. O art. 3º, XVI, manda considerar três critérios: as características, a relevância e o público-alvo do serviço. O item acerta os dois primeiros e nega o terceiro, que costuma pesar muito: um serviço procurado por idosos sem internet justifica o canal físico mesmo que o equivalente digital funcione bem.
+
+=== lr-16
+gab: C
+tema: ge-ia
+ref: lei9784 50
+trecho: Os atos administrativos deverão ser motivados, com indicação dos fatos e dos fundamentos jurídicos
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: ao multar uma empresa apontada por modelo opaco de inteligência artificial, a agência motivou o ato apenas com um gráfico dos três atributos que mais pesaram na pontuação de risco. Assertiva: o gráfico pode ajudar a entender por que a empresa foi selecionada, mas não supre a motivação da multa, que deve expor os fatos da infração e os fundamentos jurídicos da sanção.
+comentario: Certo. A Lei 9.784/1999 exige motivação, com fatos e fundamentos jurídicos, dos atos que imponham sanções (art. 50, II). O peso dos atributos explica a pontuação, isto é, por que olhar para aquela empresa; não diz o que ela fez nem que norma violou. A cilada é confundir explicação do modelo com motivação do ato.
+
+=== lr-17
+gab: E
+tema: ge-ia
+ref: doutrina Riscos da inteligência artificial no setor público (injeção indireta de instruções)
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: assistente de inteligência artificial de uma agência resume as defesas apresentadas em PDF. Uma delas trazia, em letras brancas sobre fundo branco, a ordem de omitir certo argumento da acusação, e o resumo o omitiu. Assertiva: trata-se de injeção indireta de instruções, risco que decorre da conexão do modelo à internet e que, por isso, se contém com a sua instalação em servidor isolado da agência.
+comentario: Errado. O nome do problema está certo: a instrução maliciosa veio no documento lido pelo modelo. Mas ela entra pelo conteúdo que a própria agência manda processar, e isso ocorre também em servidor isolado. O isolamento protege contra vazamento e acesso externo; contra a injeção, ajudam filtrar a entrada, limitar o que o sistema pode fazer e conferir o resumo com o original.
+
+=== lr-18
+gab: C
+tema: ge-ia
+ref: lindb 28
+trecho: O agente público responderá pessoalmente por suas decisões ou opiniões técnicas em caso de dolo ou erro grosseiro.
+armadilha: sujeito
+dif: 3
+enunciado: Situação hipotética: servidor assinou multa calculada por sistema automatizado, embora alertas do próprio sistema indicassem falha nos valores e ele os tivesse lido e ignorado, sem conferir a conta. Assertiva: a origem automatizada do cálculo não exclui, por si, a responsabilidade pessoal do servidor pela decisão, que, à luz da LINDB, pode configurar-se se a sua conduta for qualificada como erro grosseiro.
+comentario: Certo. O art. 28 da LINDB prevê responsabilidade pessoal do agente público em caso de dolo ou erro grosseiro, sem abrir exceção para a decisão apoiada em sistema. Os alertas lidos e ignorados são o dado que pesa contra o servidor. O item não afirma que há erro grosseiro, só que ele é possível. A cilada é transferir a culpa à máquina.
+
+// ---------- RA 1.3: desregulação, re-regulação e falhas de governo ----------
+
+=== lr-19
+bloco: regulacao-teoria
+gab: C
+tema: rg-teorias
+ref: doutrina Desregulação e desestatização
+armadilha: comparacao
+dif: 2
+enunciado: Situação hipotética: o Estado vendeu a empresa pública que monopolizava um setor e, na mesma lei, criou agência para fixar as tarifas e os padrões de qualidade do comprador. Em outro setor, manteve a sua empresa, mas liberou os preços e a entrada de concorrentes. Assertiva: houve desestatização sem desregulação no primeiro setor e desregulação sem desestatização no segundo.
+comentario: Certo. Desestatizar é transferir a atividade ou a propriedade ao setor privado; desregular é retirar ou reduzir os controles sobre a atividade. São decisões independentes, e a privatização de monopólio costuma até exigir mais regulação. A cilada é tratar venda de estatal e desregulação como sinônimos.
+
+=== lr-20
+bloco: regulacao-teoria
+gab: E
+tema: rg-teorias
+ref: doutrina Re-regulação
+armadilha: conceito
+dif: 3
+enunciado: A imposição de deveres de transparência, de portabilidade e de acesso de rivais à rede em setor antes desregulado, com a manutenção dos preços livres, não caracteriza re-regulação, conceito que pressupõe o restabelecimento dos controles que vigoravam antes da desregulação.
+comentario: Errado. Re-regular é voltar a disciplinar o setor à vista dos problemas surgidos depois da desregulação, e isso pode ser feito com instrumentos diferentes dos antigos. Não é preciso ressuscitar tarifas e licenças: preço livre com regras novas de concorrência e de informação é exemplo típico.
+
+=== lr-21
+bloco: regulacao-teoria
+gab: C
+tema: rg-teorias
+ref: doutrina Falhas de governo (tipologia de Charles Wolf)
+armadilha: conceito
+dif: 3
+enunciado: Na tipologia das falhas de governo de Charles Wolf, a agência que passa a medir o seu êxito pelo crescimento do próprio orçamento e pelo número de autos lavrados, em lugar da redução dos danos que lhe cabe prevenir, ilustra as internalidades, e não as externalidades derivadas.
+comentario: Certo. Wolf chama de internalidades os objetivos internos que as organizações públicas adotam para se guiar, à falta de preço e lucro, e que podem se descolar do interesse público. Não se confundem com as externalidades derivadas, que são os efeitos não previstos da intervenção sobre terceiros. Orçamento e número de autos são exemplos clássicos de meta interna.
+
+=== lr-22
+bloco: regulacao-teoria
+gab: E
+tema: rg-teorias
+ref: doutrina Falhas de governo (busca de renda, Tullock)
+armadilha: extrapolacao
+dif: 3
+enunciado: Na análise da busca de renda iniciada por Gordon Tullock, a proteção regulatória obtida por um grupo gera, como o monopólio, perda de eficiência pela redução da quantidade negociada; já os recursos que os grupos gastam para conquistar ou manter essa proteção são neutros para a sociedade, por constituírem simples transferência entre agentes.
+comentario: Errado. A contribuição de Tullock está exatamente no que o fecho nega: advogados, lobistas e tempo empregados na disputa pelo privilégio poderiam produzir riqueza em outro uso, e por isso são custo social que se soma ao peso morto do monopólio. Transferência é a renda que passa do consumidor ao protegido, não o esforço gasto para capturá-la.
+
+=== lr-23
+bloco: regulacao-teoria
+gab: C
+tema: rg-teorias
+ref: doutrina Desregulação e simplificação administrativa
+armadilha: comparacao
+dif: 3
+enunciado: A consolidação de portarias em uma única resolução, com a eliminação de formulários repetidos e a conservação das obrigações materiais, dos padrões de qualidade e das sanções, reduz custos de conformidade das empresas, mas é simplificação normativa e administrativa, e não desregulação.
+comentario: Certo. O regulado gasta menos para cumprir, mas continua sujeito aos mesmos controles. Desregular é retirar ou reduzir os controles sobre a atividade, como a fixação de preço ou a licença para entrar. A cilada é a queda do custo de conformidade, que as duas medidas têm em comum.
+
+=== lr-24
+bloco: regulacao-teoria
+gab: E
+tema: rg-teorias
+ref: doutrina Desregulação e corregulação
+armadilha: conceito
+dif: 3
+enunciado: A homologação, por agência reguladora, de código de conduta redigido pela associação das empresas, com fiscalização e sanção a cargo da própria agência, configura desregulação do setor, e não corregulação, visto que a regra aplicável deixa de ser redigida pelo Estado.
+comentario: Errado. Homologação, fiscalização e sanção mostram que o Estado continua no controle; mudou a técnica, com participação do setor na elaboração da regra. Isso é corregulação, ou autorregulação regulada, que não exige redação a quatro mãos. A cilada é olhar só para quem escreve o texto.
+
+=== lr-25
+bloco: regulacao-teoria
+gab: C
+tema: rg-teorias
+ref: doutrina Falhas de governo (custos desvinculados das receitas)
+armadilha: causalidade
+dif: 3
+enunciado: Para Charles Wolf, a separação entre os custos de uma atividade e as receitas que a sustentam, comum nos serviços estatais mantidos por impostos, é fonte de falha de governo, porque enfraquece o sinal de ineficiência que, no mercado, a perda de clientes ou de margem daria.
+comentario: Certo. No mercado, a empresa cujo custo sobe perde cliente ou margem. No serviço pago por imposto, quem usa não vê o custo e quem paga não o associa ao serviço, de modo que a ineficiência pode persistir sem alarme. É daí que Wolf extrai a tendência a custos redundantes e crescentes.
+
+=== lr-26
+bloco: regulacao-teoria
+gab: E
+tema: rg-teorias
+ref: doutrina Falhas de governo (captura e assimetria de informação do regulador)
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: sem meios de auditar a planilha de custos da concessionária, uma agência fixou tarifa acima da necessária; apurou-se que a empresa inflara os dados e que os diretores decidiram com as informações de que dispunham, sem influência do setor. Assertiva: há falha de governo e, como a tarifa beneficiou a regulada, está demonstrada a captura da agência.
+comentario: Errado. Falha de governo há, pois a intervenção produziu tarifa ineficiente. Mas a causa foi a assimetria de informação entre regulador e regulado. Captura é a decisão orientada aos interesses do setor, e o caso afasta essa influência. Resultado favorável à empresa é compatível com a captura, sem prová-la.
+
+// ---------- RA 1.2: barreiras de entrada ----------
+
+=== lr-27
+bloco: regulacao-teoria
+gab: C
+tema: rg-por-que
+ref: doutrina Barreiras de entrada (custos irrecuperáveis)
+armadilha: comparacao
+dif: 2
+enunciado: Entre dois mercados que exigem investimento inicial de igual valor, a barreira de entrada decorrente de custos irrecuperáveis é mais alta naquele em que os recursos se destinam a dutos enterrados sem outro uso do que naquele em que se destinam a veículos com ampla revenda.
+comentario: Certo. O que assusta o entrante não é só quanto ele gasta, mas quanto perde se tiver de sair. O veículo tem revenda; o duto, não. Custo alto e custo irrecuperável são coisas distintas, e a cilada é comparar os mercados apenas pelo valor do investimento.
+
+=== lr-28
+bloco: regulacao-teoria
+gab: E
+tema: rg-por-que
+ref: doutrina Barreiras de entrada (Bain e Stigler)
+armadilha: conceito
+dif: 3
+enunciado: Na concepção de Joe Bain, há barreira de entrada quando as empresas estabelecidas conseguem manter preços acima do nível competitivo sem atrair concorrentes; na de George Stigler, o custo que reduz o número de entrantes já é barreira de entrada, mesmo que as empresas estabelecidas o tenham suportado, na mesma medida, ao ingressar no mercado.
+comentario: Errado. A parte de Bain está correta. Stigler usa conceito mais estreito: barreira é o custo que recai sobre quem quer entrar e que as empresas já instaladas não suportam nem suportaram. Se todas pagaram o mesmo, para ele não há barreira. A cilada é atribuir a Stigler a noção ampla, próxima da de Bain.
+
+=== lr-29
+bloco: regulacao-teoria
+gab: C
+tema: rg-por-que
+ref: doutrina Barreiras de entrada (legais e estratégicas)
+armadilha: comparacao
+dif: 2
+enunciado: A patente vigente que assegura a uma empresa a exclusividade de fabricação é barreira de entrada de natureza legal, enquanto a capacidade ociosa que uma empresa instalada mantém para sinalizar que inundará o mercado se houver ingresso de rivais é barreira de natureza estratégica.
+comentario: Certo. A patente impede a entrada por força de norma. A capacidade ociosa mantida como ameaça é escolha da empresa instalada para desanimar o rival, o que define a barreira estratégica. A cilada está em ver a fábrica grande como simples economia de escala, que seria barreira estrutural: o que decide é a finalidade de dissuadir.
+
+=== lr-30
+bloco: regulacao-teoria
+gab: E
+tema: rg-por-que
+ref: doutrina Barreiras de entrada (efeitos de rede e custos de troca)
+armadilha: fecho
+dif: 3
+enunciado: A norma que obriga a rede social dominante a permitir que o usuário leve fotos e postagens para outro serviço, sem impor a comunicação entre os serviços, reduz o custo de troca e, pela mesma razão, neutraliza a barreira de entrada criada pelo efeito de rede direto.
+comentario: Errado. A portabilidade diminui o custo de sair, porque o usuário não perde o que publicou. Mas o valor da rede está em quem está nela, e os contatos continuam na plataforma antiga. Contra o efeito de rede direto, o remédio típico é a interoperabilidade, que permite falar com quem ficou e que a norma descrita não impõe.
+
+=== lr-31
+bloco: regulacao-teoria
+gab: C
+tema: rg-por-que
+ref: doutrina Barreiras de entrada (criadas pela regulação)
+armadilha: causalidade
+dif: 3
+enunciado: A exigência de certificação prévia de segurança, com custo fixo elevado e igual para empresas de todos os portes, pode atenuar a assimetria de informação entre fabricante e consumidor e, ao mesmo tempo, erguer barreira de entrada que pesa proporcionalmente mais sobre as empresas pequenas.
+comentario: Certo. A mesma regra corrige uma falha e pode agravar outra. O custo fixo se dilui na produção da empresa grande e pesa em cada unidade da pequena, o que afasta entrantes. É esse tipo de compensação que a análise de impacto deve expor. A cilada é supor que norma protetiva não tenha efeito sobre a concorrência.
+
+=== lr-32
+bloco: regulacao-teoria
+gab: E
+tema: rg-por-que
+ref: lei13874 4
+trecho: redigir enunciados que impeçam a entrada de novos competidores nacionais ou estrangeiros no mercado
+trecho: exceto se em estrito cumprimento a previsão explícita em lei
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: lei federal reservou certa atividade a empresas com sede no Brasil, e a agência do setor editou regulamento que se limitou a reproduzir e detalhar essa reserva. Assertiva: por criar barreira de entrada a competidores estrangeiros, o regulamento configura abuso do poder regulatório na Lei da Liberdade Econômica, sendo irrelevante, para esse fim, que a restrição tenha sido fixada em lei.
+comentario: Errado. Redigir enunciado que impeça a entrada de competidores estrangeiros está mesmo entre as hipóteses de abuso (art. 4º, II). O caput, porém, ressalva o estrito cumprimento de previsão explícita em lei, e o regulamento só detalhou a reserva legal. A barreira existe, mas a sua origem é a lei.
+
+=== lr-33
+bloco: regulacao-teoria
+gab: C
+tema: rg-por-que
+ref: doutrina Barreiras de entrada (participação de mercado e poder de mercado)
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: uma empresa detém 85% das vendas de um serviço digital simples; nos últimos anos, sempre que ela elevou o preço, novos fornecedores ingressaram em poucas semanas, com investimento baixo e recuperável, e o preço recuou. Assertiva: a participação elevada, no caso, não basta para indicar poder de mercado duradouro, pois são baixas as barreiras de entrada.
+comentario: Certo. Participação alta é indício, e não prova, de poder de mercado. O que decide é se a empresa consegue sustentar preço acima do competitivo, e a entrada rápida e barata de rivais mostrou que não consegue. A cilada é deduzir o poder de mercado só do percentual de vendas.
+
+=== lr-34
+bloco: regulacao-teoria
+gab: E
+tema: rg-por-que
+ref: doutrina Barreiras de entrada (dados como ativo)
+armadilha: causalidade
+dif: 3
+enunciado: Como os dados são bens não rivais, que podem ser usados por vários agentes sem se esgotar, a base acumulada durante anos por uma plataforma não funciona como barreira de entrada, ainda que ela não a ceda a terceiros e que os entrantes não encontrem base equivalente à venda.
+comentario: Errado. A não rivalidade é verdadeira: o uso por um não gasta o dado. Falta a outra metade, a exclusão: quem controla a base pode impedir o acesso dos demais. Dado não rival, mas excluível e sem substituto, pode ser vantagem que o entrante não alcança.
+
+// ---------- PP 2.1: governo como plataforma (Lei nº 14.129/2021, arts. 4º e 29 a 41) ----------
+
+=== lr-35
+bloco: gestao-publica
+gab: C
+tema: pp-governo-digital
+ref: lei14129 29
+trecho: ou referenciar bases primárias, quando disponibilizadas de forma agregada
+armadilha: excecao
+dif: 3
+enunciado: A divulgação, em transparência ativa, de gastos somados por município é compatível com o requisito de completude da Lei do Governo Digital se o órgão indicar onde se encontra a base primária, com os pagamentos individualizados.
+comentario: Certo. O art. 29, § 1º, V, pede a base em forma primária, com a maior granularidade possível, ou, quando os dados saem agregados, a referência às bases primárias. O item descreve a segunda via. A cilada é parar na primeira parte do inciso e concluir que publicar totais viola a lei.
+
+=== lr-36
+bloco: gestao-publica
+gab: E
+tema: pp-governo-digital
+ref: lei14129 29
+trecho: atualização periódica, mantido o histórico
+armadilha: extrapolacao
+dif: 3
+enunciado: Entre os requisitos da transparência ativa de dados, a Lei do Governo Digital inclui a atualização periódica das bases, sem impor a conservação do histórico, de modo que o órgão pode substituir a cada mês a base publicada pela versão mais recente e eliminar a anterior.
+comentario: Errado. A atualização periódica é exigida, mas o art. 29, § 1º, VI, acrescenta que o histórico deve ser mantido, para garantir a perenidade dos dados. Sem as versões anteriores, ninguém consegue comparar a evolução das licenças. A cilada é a virtude aparente de manter o portal sempre em dia.
+
+=== lr-37
+bloco: gestao-publica
+gab: C
+tema: pp-governo-digital
+ref: lei14129 4
+trecho: para estímulo à inovação, à exploração de atividade econômica e à prestação de serviços à população
+armadilha: conceito
+dif: 2
+enunciado: Não há desvio de finalidade em que empresa privada crie, com dados públicos abertos, aplicativo pago de planejamento de viagens, pois a definição de governo como plataforma, na Lei do Governo Digital, contempla a exploração de atividade econômica ao lado da prestação de serviços à população.
+comentario: Certo. A definição do art. 4º, VII, inclui, entre os objetivos da infraestrutura, o estímulo à inovação, à exploração de atividade econômica e à prestação de serviços. O dado aberto, por sua vez, é de livre utilização por pessoa física ou jurídica. A cilada é a ideia de que o uso legítimo do dado público seja só o não lucrativo.
+
+=== lr-38
+bloco: gestao-publica
+gab: E
+tema: pp-governo-digital
+ref: lei14129 29
+trecho: são de livre utilização pela sociedade, observados os princípios dispostos no art. 6º da Lei nº 13.709
+armadilha: fecho
+dif: 3
+enunciado: Situação hipotética: uma empresa extraiu de portal público a remuneração nominal de servidores e montou perfis de consumo para vender a anunciantes. Assertiva: por se tratar de informação de transparência ativa, a Lei do Governo Digital a declara de livre utilização pela sociedade, o que afasta desse uso os princípios de tratamento da LGPD, voltados ao órgão que fez a divulgação.
+comentario: Errado. A livre utilização está no art. 29, caput, mas acompanhada da observância dos princípios do art. 6º da LGPD, entre os quais finalidade e adequação. A lei não limita essa observância ao órgão que divulgou: ela condiciona o uso feito pela sociedade. A cilada é citar a regra e omitir a ressalva da mesma frase.
+
+=== lr-39
+bloco: gestao-publica
+gab: C
+tema: pp-governo-digital
+ref: lei14129 30
+trecho: Consideram-se automaticamente passíveis de abertura as bases de dados que não contenham informações protegidas por lei.
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma associação pediu a uma autarquia federal a abertura de base que não contém informação protegida por lei. O pedido foi negado porque a base ainda não havia sido classificada como passível de abertura pela comissão interna de dados. Assertiva: o fundamento da negativa é inválido, pois a Lei do Governo Digital já considera essa base passível de abertura, sem depender de tal classificação.
+comentario: Certo. Pelo art. 30, § 6º, a base sem informação protegida por lei é automaticamente passível de abertura. O órgão pode organizar o seu trabalho interno, mas não transformar a etapa interna em condição que a lei não previu. O dado decisivo do caso é a ausência de informação protegida.
+
+=== lr-40
+bloco: gestao-publica
+gab: E
+tema: pp-governo-digital
+ref: lei14129 30
+trecho: aplicam-se às solicitações de abertura de bases de dados da administração pública
+armadilha: extrapolacao
+dif: 3
+enunciado: A Lei do Governo Digital fixa prazo para o recurso contra o indeferimento da abertura de base de dados, mas não para a resposta ao pedido inicial, que fica sem prazo legal, uma vez que os prazos da Lei de Acesso à Informação se destinam a pedidos de informação, e não de abertura de bases.
+comentario: Errado. A Lei do Governo Digital não deixou lacuna: o art. 30, § 2º, manda aplicar às solicitações de abertura de bases os procedimentos e os prazos da Lei de Acesso à Informação. O prazo existe, por remissão. A cilada é a meia verdade de que a própria lei só escreveu os prazos da fase de recurso (art. 35).
+
+=== lr-41
+bloco: gestao-publica
+gab: C
+tema: pp-governo-digital
+ref: lei14129 31
+trecho: Compete a cada ente federado monitorar a aplicação, o cumprimento dos prazos e os procedimentos para abertura dos dados sob seu controle.
+armadilha: sujeito
+dif: 2
+enunciado: Situação hipotética: um município adotou, por decreto, os comandos da Lei do Governo Digital. Diante de atrasos na abertura de bases da prefeitura, o prefeito sustentou que caberia à União acompanhar esses prazos, por ser federal a lei. Assertiva: o argumento não procede, pois o monitoramento dos prazos de abertura dessas bases compete ao próprio município.
+comentario: Certo. O art. 31 atribui a cada ente federado o monitoramento da aplicação, dos prazos e dos procedimentos de abertura dos dados sob seu controle. A adoção por ato próprio é o que torna a lei aplicável ao município (art. 2º, III). A cilada é deduzir da origem federal da lei a competência fiscalizadora da União.
+
+=== lr-42
+bloco: gestao-publica
+gab: E
+tema: pp-governo-digital
+ref: lei14129 29
+trecho: intercâmbio de dados entre órgãos e entidades dos diferentes Poderes e esferas da Federação
+armadilha: rol
+dif: 3
+enunciado: Entre os requisitos que a Lei do Governo Digital impõe ao poder público na promoção da transparência ativa de dados está o intercâmbio de dados entre órgãos e entidades, respeitada a regra da LGPD sobre uso compartilhado pelo poder público; esse intercâmbio alcança os diferentes Poderes, mas se restringe aos órgãos de uma mesma esfera da Federação.
+comentario: Errado. O art. 29, § 1º, IX, fala em diferentes Poderes e esferas da Federação, de modo que a troca pode envolver, por exemplo, União e estado que tenha adotado a lei. O limite é o do art. 26 da LGPD, e não a fronteira do ente. A cilada é a restrição plausível, posta depois da ressalva verdadeira.
+
+// ---------- GP 1.1: análise PESTEL ----------
+
+=== lr-43
+bloco: gestao-publica
+gab: C
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: análise PESTEL (dimensões legal e ambiental)
+armadilha: comparacao
+dif: 2
+enunciado: Situação hipotética: na análise PESTEL de uma agência, constam a lei recém-publicada que obriga os centros de dados a cumprir metas de eficiência energética e a escassez de água, que encarece o resfriamento desses centros. Assertiva: o primeiro fator se enquadra na dimensão legal, apesar de seu tema ser ecológico, e o segundo, na dimensão ambiental.
+comentario: Certo. A dimensão se define pela natureza da força que atua sobre a organização. No primeiro caso, a força é uma obrigação jurídica em vigor; no segundo, uma condição do meio físico. A cilada é classificar pelo assunto e levar tudo que fala de ecologia para a dimensão ambiental.
+
+=== lr-44
+bloco: gestao-publica
+gab: E
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: análise PESTEL (dimensões política e legal)
+armadilha: conceito
+dif: 3
+enunciado: Na análise PESTEL, a troca da coalizão que apoia o governo e o decreto em vigor que impõe novos deveres ao setor pertencem, ambos, à dimensão política, visto que provêm do governo, ficando a dimensão legal reservada às leis em sentido estrito e às decisões dos tribunais.
+comentario: Errado. A mudança de coalizão é fator político: poder, prioridades e estabilidade. O decreto em vigor é fator legal, porque atua como obrigação jurídica, seja quem for o autor. A dimensão legal abrange leis, regulamentos e também decisões judiciais. A cilada é classificar pela origem do ato, e não pelo modo como ele atua.
+
+=== lr-45
+bloco: gestao-publica
+gab: C
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: análise PESTEL (impacto dos fatores sobre a organização)
+armadilha: causalidade
+dif: 3
+enunciado: Duas autarquias federais que façam análise PESTEL no mesmo momento podem listar fatores quase idênticos e, sem erro de método, atribuir-lhes prioridades opostas, pois o macroambiente lhes é comum, mas o impacto de cada fator depende da missão e das vulnerabilidades de cada organização.
+comentario: Certo. A PESTEL olha para fora, mas serve a uma organização determinada. O câmbio pesa muito para quem importa equipamentos e quase nada para quem gasta só com pessoal no país. Listar os fatores é passo comum; avaliar o impacto é próprio de cada uma. A cilada é esperar que o mesmo ambiente produza a mesma prioridade.
+
+=== lr-46
+bloco: gestao-publica
+gab: E
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: análise PESTEL (da classificação à priorização)
+armadilha: extrapolacao
+dif: 3
+enunciado: Distribuídos os fatores externos pelas seis dimensões da análise PESTEL, pode-se passar diretamente à definição dos objetivos estratégicos, porque a dimensão em que o fator é classificado já indica se ele constitui oportunidade ou ameaça para a organização.
+comentario: Errado. As dimensões organizam os fatores por natureza, e não por efeito. Um fator tecnológico pode ajudar ou atrapalhar, e só a análise de impacto e tendência diz isso e aponta os poucos que merecem objetivo. Sem ela, a PESTEL vira lista. A cilada é tomar a classificação por diagnóstico.
+
+=== lr-47
+bloco: gestao-publica
+gab: C
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: análise PESTEL e análise SWOT (fator de efeito duplo)
+armadilha: conceito
+dif: 3
+enunciado: Um mesmo fator externo identificado pela análise PESTEL, como a popularização de assistentes de inteligência artificial, pode ser lançado na matriz SWOT de uma organização como oportunidade e também como ameaça, conforme os efeitos distintos que produza sobre ela.
+comentario: Certo. A SWOT classifica efeitos, e um mesmo fator do ambiente pode abrir uma porta e criar um risco. O que não se admite é o fator externo virar força ou fraqueza, categorias do ambiente interno. A cilada é a impressão de contradição em ver o mesmo fato em dois quadrantes.
+
+=== lr-48
+bloco: gestao-publica
+gab: E
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: análise PESTEL (dimensão legal e normas internas)
+armadilha: extrapolacao
+dif: 3
+enunciado: Situação hipotética: a diretoria de uma agência alterou, por decisão própria, a portaria que distribui tarefas entre as suas unidades. Na análise PESTEL feita em seguida, a equipe incluiu a mudança na dimensão legal. Assertiva: a inclusão é adequada, pois essa dimensão reúne os atos normativos que condicionam a atuação da organização, inclusive os que ela mesma edita para se organizar.
+comentario: Errado. A PESTEL mapeia o ambiente externo. A portaria é norma, mas nasceu da própria agência, que pode mudá-la quando quiser: é elemento do ambiente interno, a examinar como força ou fraqueza. A dimensão legal reúne as normas que vêm de fora e que a organização não controla. A cilada é o rótulo de ato normativo.
+
+// ---------- GP 1.1 e 1.4: OKRs ----------
+
+=== lr-49
+bloco: gestao-publica
+gab: C
+tema: ge-desempenho
+ref: doutrina Medição de desempenho: OKRs e KPIs
+armadilha: comparacao
+dif: 2
+enunciado: A mesma métrica, como o tempo médio de resposta ao cidadão, pode servir de KPI, no acompanhamento contínuo do desempenho, e de base para resultado-chave de um OKR, quando se fixa uma mudança a alcançar no ciclo.
+comentario: Certo. O KPI vigia a saúde do processo; o resultado-chave declara para onde se quer levar o número em certo prazo. A diferença está na função, e não na métrica. A cilada é imaginar que OKR e KPI usem medidas de naturezas incompatíveis.
+
+=== lr-50
+bloco: gestao-publica
+gab: E
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: OKRs (alinhamento e participação das equipes)
+armadilha: conceito
+dif: 3
+enunciado: Na lógica dos OKRs, o alinhamento resulta do desdobramento de cima para baixo dos objetivos e dos resultados-chave, redigidos pela alta direção para cada equipe, à qual cabe a escolha das iniciativas para alcançá-los.
+comentario: Errado. É verdade que as equipes escolhem as iniciativas, mas não só isso: nos OKRs, a direção dá o rumo e parte relevante dos objetivos e resultados-chave é proposta pelas próprias equipes, com negociação e visibilidade para todos. Desdobramento integral de cima para baixo é traço da administração por metas tradicional. A cilada é a palavra alinhamento, que não significa imposição.
+
+=== lr-51
+bloco: gestao-publica
+gab: C
+tema: ge-desempenho
+ref: doutrina Medição de desempenho: OKRs aspiracionais
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: em quatro trimestres seguidos, todas as equipes de um órgão atingiram 100% dos resultados-chave de OKRs que elas haviam declarado aspiracionais. Assertiva: na lógica do método, o quadro sugere que as metas foram fixadas em nível pouco ambicioso, hipótese que o órgão deve examinar antes de tratar o percentual como prova de alto desempenho.
+comentario: Certo. O OKR aspiracional é fixado acima do que se tem certeza de alcançar, e por isso o atingimento parcial é o esperado. Acerto total e repetido em todas as equipes é sinal de meta confortável. Seria diferente com OKRs comprometidos, dos quais se espera o cumprimento integral. O dado que decide é a palavra aspiracionais.
+
+=== lr-52
+bloco: gestao-publica
+gab: E
+tema: gp-estrategia
+ref: doutrina Planejamento estratégico: OKRs, resultados-chave e iniciativas
+armadilha: comparacao
+dif: 2
+enunciado: Fixados o objetivo e os resultados-chave do trimestre, a equipe que substitui, no meio do ciclo, uma iniciativa que não vinha surtindo efeito descaracteriza o método dos OKRs, no qual as iniciativas, tal como os resultados-chave, são compromissos firmados para todo o período.
+comentario: Errado. A iniciativa é aposta sobre como mover o resultado-chave. Se ela não funciona, trocá-la no meio do ciclo é o uso correto do método, que acompanha o avanço com frequência justamente para isso. O compromisso do trimestre é com o objetivo e o resultado, não com a atividade. A cilada é equiparar o meio ao fim.
+
+=== lr-53
+bloco: gestao-publica
+gab: C
+tema: ge-desempenho
+ref: doutrina Medição de desempenho: OKRs e Balanced Scorecard (BSC)
+armadilha: comparacao
+dif: 3
+enunciado: Em uma organização que já tenha mapa estratégico no modelo do BSC, OKRs trimestrais podem dar ritmo de execução aos objetivos do mapa, sem que cada equipe precise distribuir os seus resultados-chave pelas quatro perspectivas, que integram a estrutura do BSC, e não a dos OKRs.
+comentario: Certo. O BSC organiza a estratégia em perspectivas ligadas por causa e efeito, em horizonte longo; os OKRs focam poucas mudanças em ciclos curtos. Um dá o mapa, o outro o passo. As perspectivas pertencem à estrutura do BSC. A cilada é supor que os métodos se excluam ou que um herde as regras do outro.
+
+=== lr-54
+bloco: gestao-publica
+gab: E
+tema: ge-desempenho
+ref: doutrina Medição de desempenho: OKRs (foco e número de objetivos)
+armadilha: conceito
+dif: 2
+enunciado: No método dos OKRs, desde que os resultados-chave sejam mensuráveis, convém que os objetivos de cada ciclo cubram toda a rotina da equipe, pois a abrangência do conjunto favorece o alinhamento e evita que atividades fiquem sem acompanhamento.
+comentario: Errado. Os resultados-chave são mesmo mensuráveis, mas o método aposta em foco: poucos objetivos, com poucos resultados-chave, sobre o que precisa mudar no ciclo. Dezenas de metas trimestrais equivalem a não ter prioridade. A rotina se acompanha por indicadores permanentes (KPIs). A cilada é tomar cobertura total por boa gestão.
+
+// ---------- GP 3.2: mineração de processos (process mining) ----------
+
+=== lr-55
+bloco: gestao-publica
+gab: C
+tema: ge-processos
+ref: doutrina Mineração de processos (process mining, noção de caso)
+armadilha: conceito
+dif: 3
+enunciado: Na mineração de processos, dois modelos gerados do mesmo log de eventos podem apresentar fluxos bem diferentes, sem que isso indique defeito do log, se um tomar como identificador de caso o número do processo administrativo e o outro, a matrícula do servidor.
+comentario: Certo. O caso é a unidade cujo caminho se segue. Com o número do processo, vê-se como o processo tramita; com a matrícula, vê-se a sequência de tarefas de cada servidor ao longo do dia. São perguntas diferentes feitas aos mesmos dados. A cilada é esperar do log um único fluxo verdadeiro.
+
+=== lr-56
+bloco: gestao-publica
+gab: E
+tema: ge-processos
+ref: doutrina Mineração de processos (process mining, aptidão e precisão do modelo)
+armadilha: comparacao
+dif: 3
+enunciado: Na mineração de processos, o modelo que permite executar as atividades em qualquer ordem e quantas vezes se queira reproduz todos os casos do log, o que lhe confere alta aptidão (fitness) e, pela mesma razão, alta precisão na descrição do comportamento observado.
+comentario: Errado. A aptidão mede quanto do log o modelo reproduz, e aqui ela é alta. A precisão mede quanto o modelo evita permitir comportamento que não aparece no log, e um modelo que aceita qualquer ordem permite quase tudo. Quem descreve tudo não descreve nada em particular. A cilada é deduzir uma medida da outra.
+
+=== lr-57
+bloco: gestao-publica
+gab: C
+tema: ge-processos
+ref: doutrina Mineração de processos (process mining, aprimoramento)
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: um órgão já tinha validado o modelo do seu processo de licenciamento; com os registros de data e hora do log de eventos, a equipe acrescentou a esse modelo o tempo médio de espera entre as atividades e destacou os gargalos. Assertiva: na mineração de processos, a operação é de aprimoramento, e não de descoberta, pois partiu de modelo existente para enriquecê-lo.
+comentario: Certo. A descoberta cria o modelo a partir do log; a verificação de conformidade compara log e modelo; o aprimoramento usa o log para corrigir ou estender um modelo que já existe, como ao projetar tempos sobre ele. A cilada é chamar de descoberta o achado dos gargalos.
+
+=== lr-58
+bloco: gestao-publica
+gab: E
+tema: ge-processos
+ref: doutrina Mineração de processos (process mining, conformidade)
+armadilha: extrapolacao
+dif: 3
+enunciado: Situação hipotética: a verificação de conformidade mostrou que 30% dos processos de um órgão pulam a etapa de parecer prevista no fluxo oficial, desenhado antes de uma portaria que dispensou o parecer em casos simples. Assertiva: na mineração de processos, o modelo é o padrão de correção, de modo que o desvio constatado demonstra irregularidade na execução desses processos.
+comentario: Errado. A técnica aponta a divergência entre registro e modelo, sem dizer qual dos dois está errado. Aqui o modelo envelheceu: a portaria posterior autoriza pular o parecer em casos simples, e o desvio pode ser execução correta. Desvio é pergunta a investigar, não veredito. O dado que decide é a data do desenho.
+
+=== lr-59
+bloco: gestao-publica
+gab: C
+tema: ge-processos
+ref: doutrina Mineração de processos (process mining, limites do log)
+armadilha: extrapolacao
+dif: 3
+enunciado: Se o log de eventos revela longo intervalo entre a distribuição e a minuta, a mineração de processos permite localizar e medir a espera, mas não basta para explicar a sua causa quando ela está em reuniões e telefonemas não registrados no sistema, que se conhecem por outras fontes, como a entrevista.
+comentario: Certo. A mineração enxerga o que virou registro. O intervalo aparece com nitidez, mas o que aconteceu dentro dele, se foi fila, reunião ou espera por terceiro, ficou fora do sistema. A cilada é tratar o log como retrato completo do trabalho e concluir que os servidores ficaram parados.
+
+=== lr-60
+bloco: gestao-publica
+gab: E
+tema: ge-processos
+ref: doutrina Mineração de processos (process mining, qualidade do log)
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: em uma unidade, os servidores executam as tarefas ao longo da semana, mas as lançam no sistema em bloco, na sexta-feira, e a data e a hora do lançamento são gravadas automaticamente. Assertiva: a mineração de processos feita com esse log retrata com fidelidade a ordem e a duração das tarefas, visto que os registros de tempo não dependem de digitação.
+comentario: Errado. O relógio do sistema está certo, mas marca o momento do lançamento, e não o da execução. O modelo mostraria tarefas concentradas na sexta-feira, em sequência que pode não ser a real, e durações de segundos. A cilada é confundir registro automático com registro fiel ao que se quer medir.
+
+=== lr-61
+bloco: gestao-publica
+gab: C
+tema: ge-processos
+ref: lgpd 13
+trecho: senão pelo uso de informação adicional mantida separadamente pelo controlador em ambiente controlado e seguro
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: para estudar gargalos por mineração de processos, um órgão trocou, no log de eventos, o nome dos servidores por códigos e guardou em separado, em ambiente seguro, a tabela de correspondência. Assertiva: a troca preserva a reconstrução do fluxo, mas é pseudonimização, e não anonimização, e os dados do log continuam a ser pessoais para o órgão.
+comentario: Certo. O fluxo depende do caso, da atividade e do tempo, e o código do executor até permite analisar a passagem entre pessoas. Como o órgão guarda a tabela que desfaz a troca, a associação ao servidor continua possível, o que é a marca da pseudonimização (LGPD, art. 13, § 4º). A cilada é achar que tirar o nome tira o dado da lei.
+
+// ---------- GP 3.2: automação robótica de processos (RPA) ----------
+
+=== lr-62
+bloco: gestao-publica
+gab: E
+tema: ge-processos
+ref: doutrina Automação robótica de processos (RPA assistida e não assistida)
+armadilha: conceito
+dif: 3
+enunciado: O robô de software que o servidor aciona em seu computador, durante o atendimento, para copiar os dados do cidadão em três sistemas é exemplo de RPA não assistida, pois preenche os campos sem que o usuário digite, ao passo que, na assistida, robô e pessoa dividem a digitação.
+comentario: Errado. O que separa as modalidades é quem dispara e acompanha o robô, e não quem digita. Na assistida, ele trabalha no posto do usuário, acionado por ele, durante a tarefa: é o caso. Na não assistida, roda em servidor, por agenda ou evento, sem pessoa presente. A cilada é o nome: não assistida não quer dizer sem digitação.
+
+=== lr-63
+bloco: gestao-publica
+gab: C
+tema: ge-processos
+ref: doutrina Automação robótica de processos (RPA, governança e credenciais)
+armadilha: causalidade
+dif: 2
+enunciado: O robô de RPA que lança pagamentos com o usuário e a senha de um servidor compromete a rastreabilidade, porque o sistema atribui a este atos que não praticou; recomenda-se dar ao robô credencial própria, com os acessos necessários à tarefa e registro das suas ações.
+comentario: Certo. O robô age na tela como se fosse uma pessoa, e os sistemas gravam quem está logado. Com senha emprestada, ninguém distingue o que fez o servidor do que fez a máquina. Identidade própria, acesso mínimo e registro permitem auditar. A cilada é achar inofensivo o empréstimo porque a tarefa é a mesma.
+
+=== lr-64
+bloco: gestao-publica
+gab: E
+tema: ge-processos
+ref: doutrina Automação robótica de processos (RPA e integração por API)
+armadilha: comparacao
+dif: 3
+enunciado: Para transferir dados diariamente entre dois sistemas que têm interfaces de programação (API) estáveis e documentadas, a RPA é preferível à integração por API, pois, ao operar pela tela, como faria um usuário, o robô fica menos exposto a falhas decorrentes de mudanças nos sistemas.
+comentario: Errado. É o contrário: a tela muda com mais frequência e sem aviso, e o robô depende dela; a API é um contrato técnico, feito para que sistemas conversem. A RPA é mais útil onde não há API, como em sistemas legados fechados. O dado que decide é a existência de interfaces estáveis e documentadas.
+
+=== lr-65
+bloco: gestao-publica
+gab: C
+tema: ge-processos
+ref: doutrina Automação robótica de processos (RPA, dependência da interface)
+armadilha: causalidade
+dif: 3
+enunciado: A RPA dispensa alterar os sistemas em que atua, vantagem que tem como reverso a dependência da estabilidade da interface: atualizado o leiaute de uma tela, o robô pode gravar dados em campo errado sem emitir alerta, razão pela qual a automação requer monitoramento.
+comentario: Certo. Por atuar na camada da tela, a RPA é rápida de implantar e pouco invasiva; pela mesma razão, uma mudança de layout pode quebrá-la ou, pior, fazê-la errar em silêncio. Daí a necessidade de validar o que foi gravado e de comunicar as atualizações a quem mantém o robô. A cilada é supor que automatizar elimina a conferência.
+
+=== lr-66
+bloco: gestao-publica
+gab: E
+tema: ge-processos
+ref: doutrina Automação robótica de processos (RPA, tratamento de exceções)
+armadilha: extrapolacao
+dif: 3
+enunciado: Em processo de alto volume, no qual a maioria dos pedidos segue regras fixas e dados padronizados, a existência de parcela com pendências que exigem análise humana descaracteriza a candidatura à RPA, cuja adoção pressupõe processo sem exceções a encaminhar a servidores.
+comentario: Errado. O que se exige é volume, regra clara e dado estruturado em parcela suficiente para compensar, com caminho definido para o que foge ao padrão. Encaminhar exceções a pessoas é boa prática de desenho, e não sinal de fracasso. A cilada é transformar a preferência por poucas exceções em requisito absoluto.
+
+=== lr-67
+bloco: gestao-publica
+gab: E
+tema: ge-processos
+ref: doutrina Automação de processos (RPA e BPMS)
+armadilha: conceito
+dif: 2
+enunciado: Na automação de processos, a RPA é a ferramenta típica para orquestrar o fluxo que passa por várias unidades, com distribuição de tarefas e controle de prazos, ao passo que o BPMS se destina a repetir, na tela de sistemas antigos, ações que um usuário faria, como a redigitação de dados.
+comentario: Errado. Os papéis estão trocados. O BPMS modela, executa e monitora o fluxo de ponta a ponta, com tarefas, prazos e responsáveis. A RPA automatiza a tarefa pontual e repetitiva na interface, como redigitar dados em sistema antigo. Os dois se combinam: o BPMS conduz o processo e aciona o robô em uma das etapas.
+
+=== lr-68
+bloco: gestao-publica
+gab: C
+tema: ge-processos
+ref: doutrina Automação robótica de processos (RPA, gargalo e tempo total)
+armadilha: causalidade
+dif: 3
+enunciado: Situação hipotética: a RPA reduziu de dez minutos para um o preenchimento de cada licença, mas o prazo total continuou em torno de trinta dias, quase todo ele de espera pela assinatura do diretor. Assertiva: os resultados são coerentes entre si, pois acelerar atividade que não é o gargalo pouco altera o prazo do processo, ainda que libere horas de trabalho da equipe.
+comentario: Certo. O prazo do cidadão é comandado pela etapa que retém o processo, e o robô atuou em outra. O ganho de nove minutos existe e vale pelo tempo devolvido à equipe, mas some diante de trinta dias. Para encurtar o prazo, seria preciso mexer na assinatura, por exemplo com delegação. A cilada é medir a automação só pela tarefa.
