@@ -1,0 +1,549 @@
+bloco: gdpr
+// Regulação de plataformas no direito comparado e política brasileira de IA (Políticas Públicas Digitais, itens 6 e 4).
+// Textos oficiais conferidos em 23/12/2026, fora de fontes/: Online Safety Act 2023 (legislation.gov.uk, com as alterações
+// de 2026); Online Safety Act 2021, compilação de 3/12/2026, Leis n.os 83 e 117 de 2026 e regulamento de 2025 sobre idade
+// mínima (legislation.gov.au); Regulamento (UE) 2024/1689 consolidado em 27/7/2026 e Regulamento (UE) 2022/2065
+// (Serviço das Publicações da UE); EBIA, PBIA (gov.br/mcti) e Decreto n.º 12.308/2024 (planalto.gov.br).
+
+// Reino Unido: Online Safety Act 2023
+
+=== lp-01
+gab: C
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2023 (Reino Unido), serviços alcançados e deveres comuns
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um fórum de discussão sediado no Canadá, com equipe reduzida, tem os britânicos como público-alvo e não figura em nenhuma das categorias do registro mantido pelo Ofcom. Assertiva: ainda assim, o fórum deve avaliar os riscos de conteúdo ilegal em seu serviço, e seu porte pesa na definição das medidas proporcionais, e não na incidência desse dever.
+comentario: Certo. O vínculo com o Reino Unido existe quando os usuários britânicos são um dos mercados-alvo do serviço (seção 4), onde quer que esteja o provedor. A avaliação de risco de conteúdo ilegal cabe a todo serviço regulado de usuário para usuário (seções 7 e 9). A cilada é supor que só os serviços categorizados têm deveres: a categoria acrescenta obrigações, não inaugura o regime.
+
+=== lp-02
+gab: E
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2023 (Reino Unido), deveres dos serviços da Categoria 1
+armadilha: extrapolacao
+dif: 3
+enunciado: No Online Safety Act britânico, além dos deveres sobre conteúdo ilegal, comuns aos serviços regulados de usuário para usuário, todo provedor desses serviços deve oferecer aos adultos a opção de verificar a própria identidade e recursos para controlar a exposição a certos conteúdos, qualquer que seja o número de usuários ou o conjunto de funcionalidades do serviço.
+comentario: Errado. A opção de verificar a identidade (seção 64) e os recursos de controle para adultos (seção 15) são deveres dos serviços da Categoria 1, definida por número de usuários e funcionalidades. É assim que a lei britânica gradua: um núcleo comum a todos e uma camada adicional para os categorizados.
+
+=== lp-03
+gab: C
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2023 (Reino Unido), códigos de prática do Ofcom
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: uma rede social em operação no Reino Unido deixou de adotar medida recomendada em código de prática do Ofcom sobre conteúdo ilegal e implantou solução própria com o mesmo fim. Assertiva: a escolha não configura, por si, infração ao Online Safety Act, mas a empresa perde a segurança de ser tratada como cumpridora do dever, que a lei reserva a quem segue as medidas do código.
+comentario: Certo. Quem adota as medidas recomendadas é tratado como cumpridor do dever correspondente (seção 49). A lei também admite medidas alternativas, que o Ofcom examina caso a caso, com atenção à liberdade de expressão e à privacidade. O código funciona como porto seguro, e não como lista obrigatória; a cilada é ler a recomendação como comando.
+
+=== lp-04
+gab: E
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2023 (Reino Unido), teto da multa
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: o Ofcom apurou que uma plataforma com receita mundial qualificada de 100 milhões de libras no último exercício descumpriu dever de proteção de crianças previsto no Online Safety Act. Assertiva: nesse caso, a multa não pode ultrapassar 10 milhões de libras, valor que corresponde a 10% daquela receita.
+comentario: Errado. O teto é o maior entre 18 milhões de libras e 10% da receita mundial qualificada (Anexo 13 da lei). Como 10% dariam 10 milhões, vale o valor fixo, de 18 milhões. A conta do enunciado está certa; o que falta é comparar os dois limites e ficar com o mais alto.
+
+=== lp-05
+gab: E
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2023 (Reino Unido), conteúdo nocivo a crianças
+armadilha: conceito
+dif: 3
+enunciado: Pelo Online Safety Act, o conteúdo de bullying recebe o mesmo tratamento do conteúdo pornográfico e do que incentiva o suicídio: o serviço que o admite deve impedir o acesso de crianças de qualquer idade, com verificação ou estimativa etária altamente eficaz, em vez de proteger só as faixas etárias em que a avaliação apontar risco.
+comentario: Errado. Há dois degraus. Pornografia e incentivo a suicídio, autolesão e transtornos alimentares são conteúdo prioritário primário, a ser barrado a crianças de qualquer idade (seções 12 e 61). Bullying é conteúdo prioritário (seção 62): o dever é proteger as faixas etárias em que se apurou risco. O item sobe o bullying para o degrau mais rigoroso.
+
+=== lp-06
+gab: C
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2023 (Reino Unido), verificação de idade
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: os termos de uso de uma rede social britânica acessível a crianças proíbem pornografia a todos os usuários, adultos ou não, e a proibição é aplicada. Assertiva: quanto a esse tipo de conteúdo, o Online Safety Act não obriga a rede a usar verificação ou estimativa de idade, exigência que alcançaria uma concorrente também acessível a crianças que o permitisse a adultos.
+comentario: Certo. A verificação ou estimativa de idade altamente eficaz é exigida de quem admite o conteúdo prioritário primário no serviço; fica fora a hipótese em que os termos proíbem aquele tipo de conteúdo a todos os usuários (seção 12). A cilada é tratar a checagem de idade como dever geral de toda rede acessível a crianças.
+
+=== lp-07
+gab: E
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2023 (Reino Unido), medidas de interrupção do serviço
+armadilha: sujeito
+dif: 3
+enunciado: Diante de descumprimento continuado do Online Safety Act por plataforma sediada fora do Reino Unido, o Ofcom pode, por decisão própria, ordenar aos provedores de conexão que bloqueiem o acesso ao serviço, cabendo à empresa atingida levar a questão ao Judiciário se quiser reverter a medida.
+comentario: Errado. A restrição de acesso depende de ordem judicial: o Ofcom requer, e o tribunal decide (seções 144 e 146). O mesmo vale para a ordem dirigida a serviços auxiliares. A multa, sim, é imposta pelo próprio regulador, e daí vem a cilada de estender a ele a decisão de bloquear.
+
+=== lp-08
+gab: C
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2023 (Reino Unido) e Online Safety Act 2021 (Austrália), imagens íntimas
+armadilha: comparacao
+dif: 3
+enunciado: Quanto à divulgação não consentida de imagens íntimas, a lei britânica, com as alterações de 2026, impõe ao serviço de usuário para usuário retirar o conteúdo em até 48 horas da denúncia válida da vítima, ao passo que, na lei australiana, o prazo de 24 horas para a retirada corre da notificação expedida pelo eSafety Commissioner.
+comentario: Certo. No Reino Unido, o prazo conta do relato da pessoa retratada, ou de quem a representa, ao provedor (seção 10, com a redação dada pelo Crime and Policing Act 2026). Na Austrália, a autoridade recebe a queixa e expede a ordem de remoção, com 24 horas para cumprimento, prorrogáveis por ela (seção 77). A diferença está no ponto de partida: o dever do serviço de um lado, a ordem da autoridade do outro.
+
+=== lp-09
+gab: C
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2023 (Reino Unido) e Online Safety Act 2021 (Austrália), idade mínima nas redes
+armadilha: comparacao
+dif: 3
+enunciado: Em matéria de idade para uso de redes sociais, a lei australiana de segurança online define ela mesma o limite de 16 anos, enquanto a alteração feita em 2026 no Online Safety Act britânico não fixou idade em seu texto: autorizou o ministro a exigir, por regulamento, que serviços especificados impeçam ou restrinjam o acesso de crianças até a idade nele indicada.
+comentario: Certo. A lei australiana define como usuário com restrição etária a criança residente no país que não completou 16 anos (seção 5). A britânica ganhou a seção 214A, que delega ao Secretary of State a escolha dos serviços, das funções e da idade. A cilada é atribuir a definição ao Ofcom ou supor que os dois países usaram a mesma técnica legislativa.
+
+=== lp-10
+gab: E
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2023 (Reino Unido) e Regulamento dos Serviços Digitais (UE) 2022/2065, conteúdo ilegal
+armadilha: comparacao
+dif: 3
+enunciado: O Online Safety Act britânico e o Regulamento dos Serviços Digitais europeu coincidem ao tornar reativa a atuação da plataforma diante do conteúdo ilegal: nos dois, o dever da plataforma quanto a esse conteúdo surge quando ela é alertada de sua presença ou dela toma conhecimento, com a retirada rápida do material.
+comentario: Errado. A lei britânica vai além da reação. Exige medidas proporcionais para impedir que as pessoas encontrem conteúdo ilegal prioritário e para reduzir os riscos apontados na avaliação (seção 10), antes de qualquer alerta. O dever de retirada rápida após o aviso existe, mas é só uma parte. No regulamento europeu, as plataformas muito grandes também têm dever próprio de avaliar e mitigar riscos.
+
+=== lp-11
+gab: C
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2023 (Reino Unido), responsabilidade penal
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma rede social não impediu que crianças encontrassem conteúdo de incentivo à autolesão e foi autuada pelo Ofcom, que lhe impôs medidas corretivas em decisão de confirmação. Assertiva: a falha original é punível com multa, e o crime previsto no Online Safety Act para essa matéria só se configura se a empresa descumprir, sem justificativa razoável, as medidas impostas.
+comentario: Certo. A seção 138 pune como crime o descumprimento, sem justificativa razoável, de exigência fixada em decisão de confirmação relativa a dever de segurança online de crianças. A infração ao dever em si fica no campo administrativo, com multa e ordem de correção. A cilada é imaginar que toda falha na proteção de crianças já seja crime.
+
+=== lp-12
+gab: E
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2023 (Reino Unido), papel do Ofcom
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: uma adolescente britânica denunciou à rede social uma publicação que a humilhava, não obteve resposta e recorreu ao Ofcom. Assertiva: o caminho é o mesmo previsto na lei australiana: recebida a queixa individual, o Ofcom deve verificar se a publicação é ofensiva e notificar a rede para que a remova em 24 horas.
+comentario: Errado. Esse é o desenho australiano, em que o eSafety Commissioner recebe queixas individuais e expede ordens de remoção. A lei britânica regula sistemas e processos: impõe deveres de cuidado aos serviços, e o Ofcom apura se a plataforma os cumpre, podendo multar e impor correções (seções 130 a 133). Ela não cria um rito de ordem de remoção por queixa individual de bullying. A troca é entre regular o sistema e ordenar a retirada de cada peça.
+
+// Austrália: Online Safety Act 2021, na redação vigente em dezembro de 2026
+
+=== lp-13
+gab: E
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2021 (Austrália), idade mínima nas redes
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: os pais de uma estudante de 14 anos, residente em Sydney, autorizaram por escrito que ela mantivesse conta em rede social sujeita à restrição etária da lei australiana. Assertiva: a autorização afasta, para essa conta, o dever de a plataforma adotar medidas razoáveis para impedi-la, pois a idade mínima protege a criança cuja família não acompanha o uso.
+comentario: Errado. A seção 63D obriga a plataforma a adotar medidas razoáveis para que menores de 16 anos não tenham conta e não abre exceção para o consentimento dos pais. Também não há pena para a família ou para a criança: o dever é da empresa. A cilada traz para a Austrália a lógica do consentimento parental, comum em leis de proteção de dados.
+
+=== lp-14
+gab: C
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2021 (Austrália), idade mínima nas redes
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: antes de entrar em vigor a exigência australiana de idade mínima, uma adolescente de 13 anos residente no país já tinha conta em rede social alcançada pela regra. Assertiva: a plataforma deve adotar medidas razoáveis também em relação a essa conta, já que a obrigação não se limita aos cadastros feitos depois de sua entrada em vigor.
+comentario: Certo. A lei diz que a obrigação alcança as contas existentes no dia em que passou a produzir efeitos ou depois dele, inclusive as criadas antes (seção 63E). A cilada está na ideia intuitiva de direito adquirido à conta antiga ou de regra só para novos cadastros.
+
+=== lp-15
+gab: C
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2021 (Austrália), idade mínima nas redes
+armadilha: extrapolacao
+dif: 3
+enunciado: A regra australiana de idade mínima dirige-se à titularidade de conta: a plataforma alcançada deve tomar medidas razoáveis para que menores de 16 anos residentes no país não a tenham, de modo que não viola esse dever a exibição de vídeos públicos a uma adolescente que navega sem estar cadastrada.
+comentario: Certo. O dever da seção 63D é impedir que usuários com restrição etária tenham contas. A lei não proíbe a criança de ver o conteúdo aberto ao público sem cadastro. A cilada é ler a regra, muito chamada de banimento, como vedação de qualquer contato com a rede; outros deveres sobre conteúdo nocivo continuam valendo por normas próprias.
+
+=== lp-16
+gab: E
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2021 (Austrália), verificação de idade e privacidade
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: para cumprir a regra australiana de idade mínima, uma rede social passou a exigir de todos os usuários a imagem de documento oficial de identidade, sem oferecer outro meio de comprovação. Assertiva: o procedimento é regular, pois a lei exige medidas razoáveis e deixa à plataforma a escolha do método, inclusive como via única.
+comentario: Errado. A seção 63DB veda recolher documento oficial de identificação para esse fim, salvo se a plataforma oferecer meio alternativo razoável de comprovar a idade. O documento pode ser uma opção, não a via única. A flexibilidade das medidas razoáveis existe, mas tem esse limite, posto em favor da privacidade.
+
+=== lp-17
+gab: C
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2021 (Austrália), serviços excluídos da idade mínima
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: um aplicativo popular entre adolescentes australianos tem como finalidade principal a troca de mensagens e chamadas de vídeo, e exibe anúncios para se financiar. Assertiva: o serviço está fora da regra que exige medidas para impedir contas de menores de 16 anos, e a exibição de publicidade não altera esse enquadramento.
+comentario: Certo. O regulamento ministerial de 2025 exclui os serviços cuja finalidade única ou principal é a comunicação por mensagem, e-mail ou chamada, assim como jogos online, educação e saúde, entre outros, e manda desconsiderar a finalidade publicitária na classificação. A popularidade entre adolescentes é o dado que distrai: o critério é a finalidade do serviço.
+
+=== lp-18
+gab: E
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2021 (Austrália), ciberbullying e abuso contra adulto
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: um australiano de 40 anos foi alvo de postagens que o ridicularizavam gravemente, sem indício de que o autor quisesse causar-lhe dano sério. Assertiva: demonstrado que o material tende a humilhá-lo seriamente, o eSafety Commissioner pode ordenar a remoção, pois a lei usa o mesmo critério para crianças e adultos.
+comentario: Errado. O patamar para adultos é mais alto. Para a criança, basta que o material provavelmente vise a ela e tenda a ameaçá-la, intimidá-la, assediá-la ou humilhá-la seriamente (seção 6). Para o adulto, exige-se provável intenção de causar dano sério e que o material seja ameaçador, assediador ou ofensivo (seção 7). O item aplica ao adulto a régua da criança.
+
+=== lp-19
+gab: C
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2021 (Austrália), ordem de remoção
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma estudante australiana de 12 anos sofre ciberbullying em rede social que mantém canal de denúncias eficaz. A mãe quer do eSafety Commissioner uma ordem de remoção. Assertiva: em regra, o material deve ter sido antes denunciado à própria rede e não retirado em 24 horas, etapa dispensável pela autoridade se houver, por exemplo, risco de novo dano.
+comentario: Certo. A ordem de remoção de ciberbullying pressupõe denúncia prévia ao serviço, não atendida em 24 horas (seção 65). Desde dezembro de 2026, a autoridade pode dispensar a etapa quando o serviço não tem canal funcional ou quando a espera traria risco previsível de mais dano. O detalhe do canal eficaz serve para manter o caso na regra geral.
+
+=== lp-20
+gab: E
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2021 (Austrália), imagens íntimas
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma mulher residente na Austrália consentiu que o ex-namorado publicasse uma foto íntima sua em rede social e, meses depois, quer retirá-la. Assertiva: como houve consentimento na publicação, a lei australiana não lhe oferece via perante o eSafety Commissioner, restando-lhe negociar com o autor da postagem ou acionar o Judiciário.
+comentario: Errado. Quem consentiu e mudou de ideia pode apresentar ao Commissioner uma notificação de objeção, ainda que tenha concordado antes (seção 33), e ela permite expedir ordem de remoção (seção 77). O consentimento importa em outro ponto: afasta a penalidade civil de quem publicou (seção 75). A cilada mistura a punição do autor com a retirada da imagem.
+
+=== lp-21
+gab: C
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2021 (Austrália), sujeitos responsáveis
+armadilha: sujeito
+dif: 2
+enunciado: No regime australiano sobre imagens íntimas divulgadas sem consentimento, a resposta não recai só sobre a rede social: quem publica, ou ameaça publicar, a imagem pode sofrer penalidade civil, e a ordem de remoção pode ser dirigida ao serviço, à hospedagem do conteúdo ou ao próprio usuário que o publicou.
+comentario: Certo. A seção 75 proíbe publicar ou ameaçar publicar a imagem, com penalidade civil, e as seções 77 a 79 permitem a ordem de remoção ao serviço, ao usuário e ao provedor de hospedagem. A cilada é transportar para cá a regra da idade mínima, em que o dever é só da plataforma.
+
+=== lp-22
+gab: E
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2021 (Austrália), aplicação das penalidades
+armadilha: sujeito
+dif: 3
+enunciado: Na Austrália, constatado que uma rede social não adotou medidas razoáveis para impedir contas de menores de 16 anos, o eSafety Commissioner fixa e aplica, em decisão administrativa, a penalidade civil até o teto legal, tal como o Ofcom faz com as multas do Online Safety Act britânico.
+comentario: Errado. A penalidade civil australiana é imposta por tribunal, a pedido do Commissioner, que é o legitimado para requerê-la (seção 162). A autoridade dispõe de meios próprios, como notificações de infração de valor menor, compromissos e advertências. No Reino Unido, a multa é aplicada pelo próprio Ofcom. O item iguala os dois modelos justamente no que os separa.
+
+=== lp-23
+gab: E
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2021 (Austrália), dever digital de cuidado
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: em dezembro de 2026, logo após a sanção da lei que inseriu o dever digital de cuidado no Online Safety Act australiano, uma plataforma foi acusada de não ter avaliado os riscos de seu serviço. Assertiva: o novo dever já lhe é exigível, uma vez que suas regras entraram em vigor no dia seguinte ao da sanção.
+comentario: Errado. No dia seguinte à sanção entraram em vigor as regras sobre ordens de remoção e aumento de penalidades. O dever digital de cuidado e a avaliação de riscos têm vigência diferida e só valem a partir de 2 de dezembro de 2027 (Lei n.º 117, de 2026, seção 2). A reforma aproxima a Austrália do modelo britânico, mas não de imediato.
+
+=== lp-24
+gab: C
+tema: pp-plataformas
+ref: doutrina Online Safety Act 2021 (Austrália), privacidade na verificação de idade
+armadilha: sujeito
+dif: 3
+enunciado: Situação hipotética: uma rede social recolheu selfies para estimar a idade de seus usuários na Austrália e, feita a checagem, conservou as imagens para treinar outros produtos, sem consentimento dos titulares. Assertiva: além do tema da segurança online, a conduta é tratada como interferência na privacidade, matéria da autoridade de informação, distinta do eSafety Commissioner.
+comentario: Certo. A informação recolhida para verificar a idade deve ser destruída depois de usada para esse fim, e o uso diverso, sem base prevista, é considerado interferência na privacidade nos termos do Privacy Act (seção 63F). Quem atua nesse ponto é o Information Commissioner (seção 63K). A cilada é concentrar tudo na autoridade de segurança online.
+
+// União Europeia: Regulamento da Inteligência Artificial, na versão consolidada de 27/7/2026 (alterado pelo Regulamento (UE) 2026/1744)
+
+=== lp-25
+gab: C
+tema: pp-plataformas
+ref: doutrina Regulamento da Inteligência Artificial (UE) 2024/1689, datas de aplicação
+armadilha: revogado
+dif: 3
+enunciado: Situação hipotética: em janeiro de 2027, uma empresa que oferece na União Europeia um sistema de IA para triagem de candidatos a emprego sustenta que ainda não lhe são exigíveis os requisitos de alto risco do Regulamento da Inteligência Artificial. Assertiva: a empresa tem razão, porque a alteração de 2026 adiou esses requisitos, embora as práticas proibidas já estivessem vedadas desde 2025.
+comentario: Certo. O art. 113, na redação do Regulamento (UE) 2026/1744, leva as regras de alto risco dos sistemas do Anexo III, como os de recrutamento, para 2 de dezembro de 2027, e as dos sistemas ligados a produtos regulados, para 2 de agosto de 2028. As proibições originais do art. 5º se aplicam desde 2 de fevereiro de 2025. Quem estudou pela data anterior, 2 de agosto de 2026, erra.
+
+=== lp-26
+gab: E
+tema: pp-plataformas
+ref: doutrina Regulamento da Inteligência Artificial (UE) 2024/1689, práticas proibidas
+armadilha: extrapolacao
+dif: 3
+enunciado: Situação hipotética: uma seguradora privada usa IA para pontuar pessoas pelo comportamento em redes sociais ao longo do tempo e, com base nessa nota, nega-lhes serviços sem relação com o contexto dos dados. Assertiva: a prática não é proibida pelo Regulamento da Inteligência Artificial europeu, cuja vedação da pontuação social se dirige às autoridades públicas.
+comentario: Errado. A proibição da pontuação social (art. 5º, n.º 1, c) alcança a oferta e o uso do sistema por qualquer agente, público ou privado, quando a nota leva a tratamento desfavorável em contexto alheio ao dos dados ou desproporcionado. A associação do tema com o Estado é que arma a cilada.
+
+=== lp-27
+gab: C
+tema: pp-plataformas
+ref: doutrina Regulamento da Inteligência Artificial (UE) 2024/1689, exceção à classificação de alto risco
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: na seleção de pessoal, uma ferramenta de IA apenas converte currículos de formatos variados em um formulário padronizado, sem pontuar, comparar ou traçar perfil dos candidatos. Assertiva: embora o recrutamento esteja entre as áreas de alto risco do Regulamento da Inteligência Artificial europeu, essa ferramenta pode ficar fora dessa classificação.
+comentario: Certo. O art. 6º, n.º 3, afasta o alto risco quando o sistema, mesmo em área do Anexo III, executa tarefa processual restrita e não influencia de modo significativo a decisão. O prestador documenta essa avaliação. A cilada é classificar pela área, sem olhar o que o sistema faz; se houvesse definição de perfis, o alto risco se manteria.
+
+=== lp-28
+gab: E
+tema: pp-plataformas
+ref: doutrina Regulamento da Inteligência Artificial (UE) 2024/1689, definição de perfis
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: um sistema de IA usado em recrutamento na União Europeia traça o perfil de cada candidato, com previsões sobre desempenho e comportamento, e o entrega ao recrutador como preparação da entrevista. Assertiva: por executar tarefa apenas preparatória da decisão humana, o sistema se livra da classificação de alto risco.
+comentario: Errado. A tarefa preparatória é uma das hipóteses que podem afastar o alto risco, mas a exceção tem limite: o sistema do Anexo III que define perfis de pessoas é sempre de alto risco (art. 6º, n.º 3, último parágrafo). A presença do recrutador humano não muda isso.
+
+=== lp-29
+gab: E
+tema: pp-plataformas
+ref: doutrina Regulamento da Inteligência Artificial (UE) 2024/1689, crédito e fraude
+armadilha: rol
+dif: 3
+enunciado: Situação hipotética: um banco europeu utiliza IA com o único fim de detectar fraudes em transações, sem avaliar a capacidade de pagamento dos clientes. Assertiva: por operar no setor de crédito e tratar dados financeiros de pessoas, o sistema é de alto risco pelo Regulamento da Inteligência Artificial, ao lado dos que calculam pontuação de crédito.
+comentario: Errado. O Anexo III, ponto 5, classifica como de alto risco a avaliação de solvabilidade e a pontuação de crédito de pessoas, com ressalva expressa dos sistemas usados para detectar fraude financeira. O que conta é a finalidade do sistema, e não o setor de quem o usa.
+
+=== lp-30
+gab: C
+tema: pp-plataformas
+ref: doutrina Regulamento da Inteligência Artificial (UE) 2024/1689, alcance territorial
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma empresa brasileira, sem estabelecimento na União Europeia, opera em São Paulo sistema de IA que avalia candidatos a vagas de uma cliente portuguesa, à qual envia o resultado para uso na contratação em Lisboa. Assertiva: a empresa pode estar sujeita ao Regulamento da Inteligência Artificial europeu, mesmo com todo o processamento feito no Brasil.
+comentario: Certo. O regulamento alcança prestadores e responsáveis pela implantação situados em país terceiro quando o resultado produzido pelo sistema é utilizado na União (art. 2º, n.º 1, c). O lugar do processamento e a sede são os dados que distraem.
+
+=== lp-31
+gab: E
+tema: pp-plataformas
+ref: doutrina Regulamento da Inteligência Artificial (UE) 2024/1689, transparência
+armadilha: sujeito
+dif: 3
+enunciado: Situação hipotética: uma agência de publicidade usou ferramenta de IA de outra empresa para criar vídeo realista em que um ator parece dizer o que nunca disse, e o divulgou na União Europeia. Assertiva: o dever de revelar ao público que o vídeo é artificial cabe à empresa que desenvolveu a ferramenta, e não à agência, mera usuária do sistema.
+comentario: Errado. O art. 50 divide as tarefas. O prestador da ferramenta garante a marcação legível por máquina do conteúdo sintético; quem usa o sistema para gerar uma falsificação profunda, aqui a agência, é que deve revelar que o conteúdo é artificial. O uso profissional faz dela responsável pela implantação, e não usuária sem deveres.
+
+=== lp-32
+gab: C
+tema: pp-plataformas
+ref: doutrina Regulamento da Inteligência Artificial (UE) 2024/1689, fiscalização dos modelos de uso geral
+armadilha: sujeito
+dif: 2
+enunciado: No Regulamento da Inteligência Artificial europeu, a fiscalização é repartida: os deveres próprios dos prestadores de modelos de IA de uso geral são supervisionados com exclusividade pela Comissão Europeia, por meio de seu Serviço para a IA, enquanto os sistemas de alto risco ficam, em regra, com autoridades designadas pelos Estados-membros.
+comentario: Certo. O art. 88 dá à Comissão poderes exclusivos sobre o capítulo dos modelos de uso geral, exercidos pelo Serviço para a IA. Para os sistemas, a regra é a fiscalização nacional (arts. 70 e 74), com exceções em favor da Comissão ampliadas em 2026 (art. 75), daí o em regra. A cilada é escolher um só fiscal para tudo.
+
+=== lp-33
+gab: E
+tema: pp-plataformas
+ref: doutrina Regulamento da Inteligência Artificial (UE) 2024/1689, sanções
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma startup europeia, enquadrada como pequena empresa e com faturamento mundial anual de 10 milhões de euros, colocou no mercado sistema de IA que incorre em prática proibida pelo Regulamento da Inteligência Artificial. Assertiva: o teto da multa aplicável é de 35 milhões de euros, já que prevalece o maior entre esse valor e 7% do faturamento.
+comentario: Errado. A regra do maior valor vale para as empresas em geral (art. 99, n.º 3). Para pequenas e médias empresas, inclusive startups, o teto é o menor dos dois (art. 99, n.º 6): 7% de 10 milhões, ou seja, 700 mil euros. O porte, dado no início do caso, inverte o critério.
+
+=== lp-34
+gab: C
+tema: pp-plataformas
+ref: doutrina Regulamento da Inteligência Artificial (UE) 2024/1689, práticas proibidas incluídas em 2026
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: na segunda quinzena de dezembro de 2026, uma empresa oferece na União Europeia aplicativo de IA cuja finalidade é gerar imagens realistas de pessoas identificáveis nuas, sem consentimento delas. Assertiva: a oferta é prática proibida pelo Regulamento da Inteligência Artificial, e não apenas uso sujeito ao dever de rotular o conteúdo como artificial.
+comentario: Certo. O Regulamento (UE) 2026/1744 acrescentou ao art. 5º a proibição dos sistemas que geram imagens íntimas realistas de pessoa identificável sem consentimento, aplicável desde 2 de dezembro de 2026 (art. 113). A cilada é lembrar só do dever de transparência das falsificações profundas, que cuida dos usos lícitos.
+
+=== lp-35
+gab: E
+tema: pp-plataformas
+ref: doutrina Regulamento da Inteligência Artificial (UE) 2024/1689, reconhecimento de emoções
+armadilha: fecho
+dif: 3
+enunciado: Situação hipotética: uma empresa de mergulho industrial na União Europeia usa IA para inferir medo e ansiedade dos empregados durante as operações, com o fim de interrompê-las por segurança. Assertiva: a finalidade de segurança afasta a proibição de inferir emoções no trabalho e coloca o sistema no nível de risco mínimo, sem requisitos próprios.
+comentario: Errado. A primeira parte está certa: razões médicas ou de segurança afastam a proibição (art. 5º, n.º 1, f). O erro vem no fim: o reconhecimento de emoções permitido figura no Anexo III como de alto risco, com os requisitos dessa classe, e ainda exige informar as pessoas expostas (art. 50). Sair do proibido não é cair no mínimo.
+
+=== lp-36
+gab: C
+tema: pp-plataformas
+ref: doutrina Regulamento da Inteligência Artificial (UE) 2024/1689, avaliação de impacto nos direitos fundamentais
+armadilha: sujeito
+dif: 3
+enunciado: Situação hipotética: um município europeu contratou de empresa privada sistema de IA de alto risco para decidir quem tem direito a benefício assistencial. Assertiva: pelo Regulamento da Inteligência Artificial, é o município, na condição de quem implanta o sistema, que deve avaliar previamente o impacto do uso sobre os direitos fundamentais, ainda que a avaliação de conformidade caiba à empresa.
+comentario: Certo. O art. 27 atribui a avaliação de impacto sobre direitos fundamentais ao responsável pela implantação que seja organismo público, antes do uso do sistema. A avaliação de conformidade é obrigação do prestador, antes de colocá-lo no mercado (arts. 16 e 43). A cilada é empurrar tudo para o desenvolvedor. A exigência acompanha o calendário do alto risco.
+
+=== lp-37
+gab: C
+tema: pp-plataformas
+ref: doutrina Regulamento da Inteligência Artificial (UE) 2024/1689, identificação biométrica em tempo real
+armadilha: excecao
+dif: 3
+enunciado: No Regulamento da Inteligência Artificial europeu, o uso policial de identificação biométrica a distância em tempo real em espaços acessíveis ao público é proibido como regra, mas admite finalidades estritas, como a busca de pessoa desaparecida, com autorização prévia de autoridade judicial ou administrativa independente, que pode ser pedida depois do início do uso em caso de urgência.
+comentario: Certo. É proibição com exceções (art. 5º, n.os 1, h, 2 e 3). A autorização é prévia, salvo urgência justificada, em que o pedido deve ser feito em até 24 horas; negada, o uso para e os dados são eliminados. A cilada é tratá-la como vedação total ou como simples hipótese de alto risco.
+
+=== lp-38
+gab: E
+tema: pp-plataformas
+ref: doutrina Regulamento da Inteligência Artificial (UE) 2024/1689, código aberto
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: um grupo de pesquisadores lançou na União Europeia, sob licença gratuita e de código aberto, sistema de IA pronto para uso na seleção de candidatos a universidades, com definição de perfis. Assertiva: por ser gratuito e aberto, o sistema está fora do alcance do Regulamento da Inteligência Artificial, voltado às ofertas de natureza comercial.
+comentario: Errado. A exclusão do código aberto não vale para sistemas oferecidos como de alto risco, nem para os que caem nas práticas proibidas ou nos deveres de transparência (art. 2º, n.º 12). A seleção para instituições de ensino está no Anexo III e, havendo definição de perfis, é sempre de alto risco. A licença não apaga o risco do uso.
+
+// União Europeia: Regulamento dos Serviços Digitais
+
+=== lp-39
+gab: C
+tema: pp-plataformas
+ref: doutrina Regulamento dos Serviços Digitais (UE) 2022/2065, pequenas empresas
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma pequena empresa mantém na União Europeia plataforma online com poucos milhares de usuários, que publicam e comentam anúncios. Assertiva: o Regulamento dos Serviços Digitais a dispensa, em regra, dos deveres próprios das plataformas, como o sistema interno de reclamações, mas não de manter mecanismo para receber notificações de conteúdo ilegal.
+comentario: Certo. A exclusão das micro e pequenas empresas atinge a seção das plataformas online (art. 19). O mecanismo de notificação e ação pertence à camada anterior, a dos serviços de hospedagem (art. 16), que não tem essa dispensa. Como as camadas se acumulam, a empresa sai de um andar e permanece no de baixo.
+
+=== lp-40
+gab: E
+tema: pp-plataformas
+ref: doutrina Regulamento dos Serviços Digitais (UE) 2022/2065, sinalizadores de confiança
+armadilha: extrapolacao
+dif: 3
+enunciado: Situação hipotética: entidade reconhecida como sinalizadora de confiança, atuando em sua área de especialidade, notificou plataforma online de conteúdo que considera ilegal. Assertiva: pelo Regulamento dos Serviços Digitais, esse reconhecimento vincula a plataforma, que deve remover o material e só depois examinar eventual contestação de quem o publicou.
+comentario: Errado. O selo dá prioridade: a notificação passa à frente e deve ser decidida sem demora indevida (art. 22). A decisão continua sendo da plataforma, que avalia se o conteúdo é ilegal. A cilada troca prioridade no tratamento por força obrigatória. Quem concede o selo é o coordenador dos serviços digitais nacional.
+
+=== lp-41
+gab: C
+tema: pp-plataformas
+ref: doutrina Regulamento dos Serviços Digitais (UE) 2022/2065, sistemas de recomendação
+armadilha: comparacao
+dif: 2
+enunciado: O Regulamento dos Serviços Digitais gradua os deveres sobre sistemas de recomendação: às plataformas online em geral impõe explicar nos termos de uso os principais parâmetros empregados, e às de muito grande dimensão exige, além disso, ao menos uma opção de recomendação que não se baseie na definição de perfis do usuário.
+comentario: Certo. A transparência dos parâmetros está no art. 27, para as plataformas; a opção sem perfilamento está no art. 38, só para plataformas e motores de busca muito grandes. A cilada seria levar a segunda obrigação a todas ou supor que o perfilamento foi proibido: ele segue permitido, desde que haja alternativa.
+
+=== lp-42
+gab: E
+tema: pp-plataformas
+ref: doutrina Regulamento dos Serviços Digitais (UE) 2022/2065, competência da Comissão
+armadilha: sujeito
+dif: 3
+enunciado: Situação hipotética: uma plataforma designada como de muito grande dimensão, com estabelecimento principal na Irlanda, deixou de avaliar os riscos sistêmicos de seu serviço. Assertiva: cabe ao coordenador dos serviços digitais irlandês apurar essa infração específica, por ser a autoridade do Estado-membro do estabelecimento principal.
+comentario: Errado. A regra do país do estabelecimento existe (art. 56, n.º 1), mas cede quanto aos deveres reforçados das plataformas muito grandes, entre eles a avaliação de riscos sistêmicos: a competência é exclusiva da Comissão Europeia (art. 56, n.º 2). A cilada é aplicar a regra geral, familiar a quem conhece a autoridade principal do RGPD.
+
+=== lp-43
+gab: C
+tema: pp-plataformas
+ref: doutrina Regulamento dos Serviços Digitais (UE) 2022/2065, resolução extrajudicial
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: um usuário teve a conta suspensa por plataforma online na União Europeia e levou o caso a organismo certificado de resolução extrajudicial de litígios, que lhe deu razão. Assertiva: pelo Regulamento dos Serviços Digitais, a plataforma deve participar do procedimento de boa-fé, mas não fica juridicamente obrigada a acatar a solução indicada.
+comentario: Certo. O art. 21 garante ao usuário o acesso ao organismo certificado e exige boa-fé das partes, mas diz que ele não pode impor solução vinculativa. O caminho judicial permanece aberto. A cilada é equiparar o procedimento a uma arbitragem.
+
+=== lp-44
+gab: E
+tema: pp-plataformas
+ref: doutrina Regulamento dos Serviços Digitais (UE) 2022/2065, proteção de menores
+armadilha: extrapolacao
+dif: 3
+enunciado: Situação hipotética: uma rede social acessível a adolescentes na União Europeia passou a colher documentos de todos os usuários para saber quem é menor e, assim, deixar de lhe exibir publicidade baseada em perfis. Assertiva: a coleta decorre de exigência do Regulamento dos Serviços Digitais, que obriga a tratar dados adicionais para apurar a idade.
+comentario: Errado. O regulamento proíbe essa publicidade quando a plataforma sabe, com razoável certeza, que o usuário é menor, mas esclarece que cumprir o artigo não obriga a tratar dados pessoais adicionais para avaliar a idade (art. 28, n.os 2 e 3). A cilada converte uma vedação sobre anúncios em dever de identificar todo mundo.
+
+=== lp-45
+gab: E
+tema: pp-plataformas
+ref: doutrina Regulamento dos Serviços Digitais (UE) 2022/2065, transparência da publicidade
+armadilha: comparacao
+dif: 3
+enunciado: Pelo Regulamento dos Serviços Digitais, toda plataforma online que exiba anúncios deve permitir que o usuário identifique a publicidade e quem a paga, além de manter repositório público e pesquisável dos anúncios veiculados, ao passo que a auditoria independente e a avaliação de riscos sistêmicos só são exigidas dos serviços de muito grande dimensão.
+comentario: Errado. A identificação do anúncio e do pagador é dever das plataformas online (art. 26). O repositório público de anúncios pertence à camada das muito grandes (art. 39), junto com avaliação de riscos (art. 34), auditoria (art. 37) e acesso de pesquisadores a dados (art. 40). O item desce o repositório um degrau.
+
+=== lp-46
+gab: C
+tema: pp-plataformas
+ref: doutrina Regulamento dos Serviços Digitais (UE) 2022/2065, suspeita de crime
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: ao tratar uma denúncia, um serviço de hospedagem na União Europeia encontrou mensagens que levantam suspeita de plano de homicídio. Assertiva: o Regulamento dos Serviços Digitais obriga o serviço a informar imediatamente a suspeita às autoridades policiais ou judiciais, sem que isso signifique dever geral de vigiar o que os usuários armazenam.
+comentario: Certo. O art. 18 manda comunicar de imediato a suspeita de crime que ameace a vida ou a segurança de pessoas quando o serviço toma conhecimento dela. O dever nasce do conhecimento, e não de uma busca ativa, vedada como obrigação geral pelo art. 8º. As duas regras convivem, e a cilada é achar que uma anula a outra.
+
+=== lp-47
+gab: E
+tema: pp-plataformas
+ref: doutrina Regulamento dos Serviços Digitais (UE) 2022/2065 e Online Safety Act 2023 (Reino Unido), conteúdo nocivo a crianças
+armadilha: comparacao
+dif: 3
+enunciado: Tanto o Online Safety Act britânico quanto o Regulamento dos Serviços Digitais europeu trazem, em seu próprio texto, catálogo de conteúdos lícitos mas nocivos a crianças, escalonado por gravidade, e obrigam os serviços acessíveis a elas a impedir que encontrem os da faixa mais grave.
+comentario: Errado. O catálogo escalonado é do modelo britânico (seções 60 a 62). O regulamento europeu exige das plataformas acessíveis a menores medidas adequadas e proporcionadas de privacidade, proteção e segurança (art. 28) e, das muito grandes, a avaliação de riscos para menores (art. 34), sem listar conteúdos lícitos a barrar.
+
+=== lp-48
+gab: C
+tema: pp-plataformas
+ref: doutrina Regulamento dos Serviços Digitais (UE) 2022/2065 e Regulamento da Inteligência Artificial (UE) 2024/1689, autoridade competente
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: em dezembro de 2026, uma plataforma designada como de muito grande dimensão pelo Regulamento dos Serviços Digitais desenvolveu e integrou ao próprio serviço um sistema de IA. Assertiva: também a supervisão desse sistema com base no Regulamento da Inteligência Artificial cabe ao nível europeu, e não à autoridade nacional do país em que a empresa se estabeleceu.
+comentario: Certo. O art. 75 do Regulamento da Inteligência Artificial, na redação de 2026, dá ao Serviço para a IA, da Comissão, competência exclusiva sobre sistemas que sejam ou integrem plataforma muito grande designada, quanto ao prestador. É exceção à regra da fiscalização nacional e casa com o Regulamento dos Serviços Digitais, em que a Comissão já supervisiona essas plataformas.
+
+// Brasil: Estratégia Brasileira de Inteligência Artificial (EBIA) e Plano Brasileiro de Inteligência Artificial (PBIA)
+
+=== lp-49
+gab: C
+bloco: gestao-publica
+tema: pp-setoriais
+ref: doutrina Plano Brasileiro de Inteligência Artificial (PBIA), investimentos
+armadilha: comparacao
+dif: 3
+enunciado: O Plano Brasileiro de Inteligência Artificial 2024-2028 prevê a aquisição de um supercomputador, mas a maior parcela dos recursos previstos não está no eixo de infraestrutura e desenvolvimento de IA, mas no de IA para inovação empresarial, que concentra mais da metade do total.
+comentario: Certo. No quadro de investimentos do plano, o eixo de inovação empresarial responde por 13,79 dos 23,03 bilhões de reais previstos (quase 60%), contra 5,79 bilhões do eixo de infraestrutura e desenvolvimento, em que está o supercomputador. O eixo de apoio à regulação e à governança é o menor. A cilada é medir o peso do eixo pela fama da ação.
+
+=== lp-50
+gab: E
+bloco: gestao-publica
+tema: pp-setoriais
+ref: doutrina Estratégia Brasileira de Inteligência Artificial (EBIA), eixos
+armadilha: conceito
+dif: 3
+enunciado: Na Estratégia Brasileira de Inteligência Artificial, a aplicação da IA no poder público é eixo transversal, por alcançar todos os órgãos da administração, e se junta aos eixos de legislação, regulação e uso ético, de governança de IA e de aspectos internacionais, ficando entre os verticais temas como educação, força de trabalho e segurança pública.
+comentario: Errado. São três os eixos transversais: legislação, regulação e uso ético; governança de IA; e aspectos internacionais. A aplicação no poder público é um dos seis eixos verticais, ao lado da aplicação nos setores produtivos, da pesquisa e inovação, das qualificações, da força de trabalho e da segurança pública. A justificativa parece lógica, mas não é a da estratégia.
+
+=== lp-51
+gab: C
+bloco: gestao-publica
+tema: pp-setoriais
+ref: doutrina Plano Brasileiro de Inteligência Artificial (PBIA), tipos de ação
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um ministério quer propor, no âmbito do Plano Brasileiro de Inteligência Artificial, o uso de ferramenta de IA já desenvolvida para reduzir filas em um serviço, com resultado esperado em menos de um ano. Assertiva: pelo desenho do plano, a proposta tem perfil de ação de impacto imediato, e não de ação estruturante, voltada a criar capacidades em médio e longo prazo.
+comentario: Certo. O plano combina dois tipos de ação. As de impacto imediato usam ferramentas prontas ou em estágio avançado para problemas bem definidos, com resultados muitas vezes verificáveis em até 12 meses. As estruturantes, organizadas em cinco eixos, formam capacidades e concentram cerca de 98% dos recursos. O prazo e a maturidade da ferramenta decidem o caso.
+
+=== lp-52
+gab: E
+bloco: gestao-publica
+tema: pp-setoriais
+ref: doutrina Plano Brasileiro de Inteligência Artificial (PBIA), natureza
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: uma empresa privada lançou assistente virtual sem adotar metodologia de avaliação de riscos. Assertiva: como o eixo 5 do Plano Brasileiro de Inteligência Artificial trata do processo regulatório e da governança de IA, o órgão federal responsável pela matéria pode autuá-la por descumprir o plano.
+comentario: Errado. O plano organiza ações e investimentos do Estado; não cria obrigação nem sanção para particulares. O eixo 5 apoia a construção do marco regulatório, com estudos e metodologias, mas não faz as vezes dele. Punir exige lei: se houver dados pessoais em jogo, por exemplo, a base é a LGPD, e não o plano.
+
+=== lp-53
+gab: C
+bloco: gestao-publica
+tema: pp-setoriais
+ref: doutrina Plano Brasileiro de Inteligência Artificial (PBIA), governança do plano; Decreto n.º 12.308/2024
+armadilha: sujeito
+dif: 3
+enunciado: O Plano Brasileiro de Inteligência Artificial confia a coordenação de sua governança ao Comitê Interministerial para a Transformação Digital, colegiado de natureza consultiva que assessora o Presidente da República, e não a uma autoridade reguladora de IA com poder de editar normas e aplicar sanções às empresas.
+comentario: Certo. O texto do plano aponta o CITDigital como coordenador da estrutura de governança. O Decreto n.º 12.308/2024 (arts. 1º e 2º) o define como órgão consultivo, com Secretaria-Executiva na Casa Civil. Governança do plano é acompanhamento de política pública, e não fiscalização do mercado: essa é a distinção cobrada.
+
+=== lp-54
+gab: E
+bloco: gestao-publica
+tema: pp-setoriais
+ref: doutrina Plano Brasileiro de Inteligência Artificial (PBIA), fontes de recursos
+armadilha: extrapolacao
+dif: 3
+enunciado: Os cerca de R$ 23 bilhões previstos no Plano Brasileiro de Inteligência Artificial para o período de 2024 a 2028 correspondem a dotações do orçamento da União reservadas a ações de IA, de modo que o montante não computa operações de crédito nem a contrapartida de investimento privado.
+comentario: Errado. O próprio plano informa que os recursos vêm de várias fontes, entre elas crédito, fundos públicos e contrapartida de investimento privado. O número é previsão de investimento somada, não dotação orçamentária. A cilada está em ler valor anunciado em plano como despesa já autorizada em lei orçamentária.
+
+=== lp-55
+gab: C
+bloco: gestao-publica
+tema: pp-setoriais
+ref: lgpd 20
+trecho: O titular dos dados tem direito a solicitar a revisão de decisões tomadas unicamente com base em tratamento automatizado de dados pessoais
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um banco nega crédito por decisão unicamente automatizada e responde ao cliente que o pedido de revisão não tem amparo, porque o Brasil só dispõe de estratégia e plano de inteligência artificial. Assertiva: a resposta é infundada: esses documentos de fato não obrigam o banco, mas o direito de pedir a revisão decorre da LGPD.
+comentario: Certo. A EBIA e o PBIA orientam a ação do Estado e não obrigam o banco. O direito de solicitar a revisão de decisão tomada unicamente com base em tratamento automatizado, inclusive sobre crédito, está no art. 20 da LGPD, que não depende de um marco legal específico de IA. O item exige separar instrumento de planejamento e lei.
+
+=== lp-56
+gab: E
+bloco: gestao-publica
+tema: pp-setoriais
+ref: doutrina Estratégia Brasileira de Inteligência Artificial (EBIA), elaboração
+armadilha: comparacao
+dif: 2
+enunciado: A Estratégia Brasileira de Inteligência Artificial de 2021 foi construída a partir de consultoria especializada e de comparação com experiências nacionais e estrangeiras, sem etapa de consulta à sociedade, o que a distingue de políticas digitais formuladas com participação aberta ao público.
+comentario: Errado. Houve as duas etapas citadas e uma terceira: consulta pública em plataforma eletrônica do governo federal, entre dezembro de 2019 e março de 2020, com cerca de mil contribuições. A omissão de uma etapa, seguida de conclusão que soa como crítica razoável, é a armadilha.
+
+=== lp-57
+gab: C
+bloco: gestao-publica
+tema: pp-setoriais
+ref: doutrina Plano Brasileiro de Inteligência Artificial (PBIA) e Regulamento da Inteligência Artificial (UE) 2024/1689, instrumentos
+armadilha: comparacao
+dif: 2
+enunciado: O Regulamento da Inteligência Artificial europeu e o Plano Brasileiro de Inteligência Artificial recorrem a instrumentos distintos de política pública: o primeiro condiciona a conduta de quem desenvolve e usa sistemas, com proibições, requisitos e multas; o segundo mobiliza investimento, formação e serviços públicos e trata a regulação como processo a apoiar.
+comentario: Certo. O regulamento europeu é norma obrigatória, de comando e controle, graduada por risco (arts. 5º, 6º e 99). O plano brasileiro é instrumento de planejamento e fomento, em cinco eixos, e o quinto se limita a apoiar o processo regulatório e de governança. A cilada é tratá-los como versões nacionais de um mesmo tipo de norma.
+
+=== lp-58
+gab: E
+bloco: gestao-publica
+tema: pp-setoriais
+ref: doutrina Estratégia Brasileira de Inteligência Artificial (EBIA), competência; Portaria MCTI n.º 4.617/2021
+armadilha: sujeito
+dif: 2
+enunciado: Por envolver o uso ético de dados e a proteção de direitos, a portaria que instituiu a Estratégia Brasileira de Inteligência Artificial atribuiu à ANPD a tarefa de criar as instâncias de governança da estratégia e de monitorar e atualizar suas ações, reservando ao Ministério da Ciência, Tecnologia e Inovação o fomento à pesquisa.
+comentario: Errado. A Portaria MCTI n.º 4.617/2021 deu ao próprio Ministério a tarefa de criar as instâncias de governança para priorizar, implantar, monitorar e atualizar as ações da estratégia. A ANPD atua na IA pelo lado dos dados pessoais, com base na LGPD, e não como gestora da EBIA. A troca do sujeito vem coberta por uma razão plausível.
