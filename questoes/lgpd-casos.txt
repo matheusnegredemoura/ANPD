@@ -56,10 +56,10 @@ ref: res15 6, § 1º
 trecho: O prazo a que se refere o caput será contado do conhecimento pelo controlador de que o incidente afetou dados pessoais
 apoio: @FARMA
 comando: Considerando essa situação hipotética e a regulamentação da ANPD sobre incidentes de segurança, julgue os itens a seguir.
-armadilha: numero
-dif: 2
-enunciado: O prazo para comunicar o incidente à ANPD começou a correr no fim de semana em que o ataque se iniciou, independentemente de quando a empresa soube que dados pessoais haviam sido afetados.
-comentario: O marco é o conhecimento, pelo controlador, de que o incidente afetou dados pessoais (art. 6º, § 1º), não a data do ataque. No GDPR também se conta do conhecimento (72 horas, art. 33). A data da ocorrência entra só como informação da comunicação (inciso VII).
+armadilha: conceito
+dif: 3
+enunciado: O prazo para a comunicação à ANPD, de três dias úteis para empresa desse porte, já estava em curso quando a equipe de tecnologia confirmou que a base de clientes havia sido copiada, pois seu termo inicial é a ocorrência do incidente, cuja data, quando possível determiná-la, deve constar da comunicação.
+comentario: Errado. O prazo conta do conhecimento, pelo controlador, de que o incidente afetou dados pessoais (art. 6º, § 1º), o que ocorreu na segunda-feira, e não do início do ataque. A data da ocorrência de fato integra a comunicação (§ 2º, VII), mas como informação, sem servir de marco. No GDPR também se conta do conhecimento (72 horas, art. 33).
 
 === cs-inc-05
 gab: E
@@ -180,8 +180,8 @@ apoio: @CREDITO
 comando: Com base nessa situação hipotética e na Lei n.º 13.709/2018, julgue os itens que se seguem.
 armadilha: revogado
 dif: 3
-enunciado: A LGPD exige que a revisão solicitada por Carlos seja realizada por pessoa natural.
-comentario: A redação original de 2018 previa revisão “por pessoa natural”; a MP 869/2018 retirou a expressão e o § 3º que a reintroduzia na Lei 13.853/2019 foi vetado. Hoje a LGPD garante a revisão, mas não exige que seja humana. No GDPR (art. 22), há direito de obter intervenção humana.
+enunciado: Carlos tem direito de solicitar a revisão da negativa, tomada unicamente com base em tratamento automatizado, e a fintech descumprirá a LGPD se submeter o caso a outro sistema, sem a participação de pessoa natural, pois a exigência de revisão humana, constante da redação original de 2018, foi restabelecida pela Lei nº 13.853/2019.
+comentario: Errado. O direito à revisão existe (art. 20, caput), mas a exigência de que ela seja feita por pessoa natural não está em vigor: a MP 869/2018 retirou a expressão, e o § 3º, que a traria de volta na Lei 13.853/2019, foi vetado. O item troca o veto por um restabelecimento. No GDPR (art. 22), há direito de obter intervenção humana.
 
 === cs-dec-05
 gab: C
@@ -254,9 +254,9 @@ trecho: a infração for leve ou média e não caracterizar reincidência espec�
 apoio: @PERFIS
 comando: Considerando essa situação hipotética e o Regulamento de Dosimetria e Aplicação de Sanções Administrativas da ANPD, julgue os itens a seguir.
 armadilha: conceito
-dif: 2
-enunciado: Como a empresa não tinha condenações anteriores, a ANPD só poderia aplicar-lhe advertência.
-comentario: A advertência cabe para infração leve ou média sem reincidência específica, ou quando houver necessidade de medidas corretivas (art. 9º). Infração grave leva à multa simples (art. 10, II). Ser primário não rebaixa a gravidade.
+dif: 3
+enunciado: Como não havia reincidência específica e a prática cessou por iniciativa da própria empresa, a infração comporta a sanção de advertência, mesmo que não haja medida corretiva a impor, ficando a multa simples para o caso de nova infração.
+comentario: Errado. Sem medida corretiva a impor, a advertência depende de a infração ser leve ou média, além da falta de reincidência específica (art. 9º, I). A do caso é grave: tratamento em larga escala, sem hipótese legal e com vantagem econômica (art. 8º, § 3º, I), o que leva à multa simples (art. 10, II). Primariedade e cessação espontânea não rebaixam a gravidade; a cessação só atenua o valor da multa.
 
 === cs-dos-03
 gab: C
@@ -374,9 +374,9 @@ trecho: Fica reconhecida a União Europeia como organismo internacional que prop
 apoio: @NUVEM
 comando: Considerando essa situação hipotética e a regulamentação da ANPD sobre transferência internacional de dados, julgue os itens a seguir.
 armadilha: conceito
-dif: 2
-enunciado: Se o provedor estivesse sediado em um Estado membro da União Europeia, a transferência continuaria a depender de cláusulas-padrão, porque a decisão de adequação da ANPD sobre a União Europeia alcança apenas dados de cidadãos europeus.
-comentario: A Resolução 32/2026 reconhece a União Europeia como organismo que proporciona proteção adequada e autoriza transferências com base no art. 33, I, da LGPD para todos os Estados membros, os três países do EEE e as instituições da UE. O critério é o destino da transferência, não a nacionalidade dos titulares.
+dif: 3
+enunciado: Se o provedor estivesse sediado em um Estado membro da União Europeia, a decisão de adequação da ANPD não serviria de fundamento para a transferência, que continuaria a depender das cláusulas-padrão, porque os dados pertencem a estudantes brasileiros, e não a titulares protegidos pela legislação europeia.
+comentario: Errado. A Resolução 32/2026 autoriza transferências com base no art. 33, I, da LGPD para todos os Estados membros da União Europeia. O que conta é o destino dos dados, e não a nacionalidade dos titulares: a decisão existe justamente para dados que saem do Brasil.
 
 === cs-tin-05
 gab: C
@@ -395,8 +395,8 @@ ref: res32 2
 trecho: Esta decisão de adequação não se aplica às transferências internacionais de dados realizadas para fins exclusivos de segurança pública, defesa nacional, segurança do Estado ou atividades de investigação e repressão de infrações penais
 armadilha: excecao
 dif: 3
-enunciado: A decisão de adequação da ANPD sobre a União Europeia não alcança transferências feitas exclusivamente para segurança pública ou repressão penal, e, por isso, essas transferências ficam proibidas.
-comentario: Errado. A primeira parte está certa (Resolução 32/2026, art. 2º), mas a exclusão não proíbe nada: essas finalidades ficam para legislação específica, como prevê o art. 4º, III, da LGPD.
+enunciado: Situação hipotética: um órgão brasileiro pretende enviar a autoridade policial de um Estado membro da União Europeia dados pessoais para fins exclusivos de repressão de infrações penais. Assertiva: a transferência pode apoiar-se na decisão de adequação da ANPD, que reconhece a proteção oferecida pela União Europeia e alcança todos os seus Estados membros.
+comentario: Errado. A decisão alcança todos os Estados membros, mas não se aplica a transferências com fins exclusivos de segurança pública, defesa nacional, segurança do Estado ou investigação e repressão penal (Resolução 32/2026, art. 2º). A finalidade, e não o destino, exclui o caso. A exclusão também não proíbe a transferência: esses tratamentos são regidos por legislação específica (LGPD, art. 4º, III e § 1º).
 
 === cs-tin-07
 gab: E
@@ -472,9 +472,9 @@ trecho: A suspensão do processo terá início após a assinatura do termo de aj
 apoio: @PAS
 comando: Considerando essa situação hipotética e o Regulamento do Processo de Fiscalização e do Processo Administrativo Sancionador da ANPD (Resolução CD/ANPD n.º 1/2021), julgue os itens a seguir.
 armadilha: excecao
-dif: 2
-enunciado: A simples apresentação da proposta de termo de ajustamento de conduta suspendeu o processo sancionador.
-comentario: A suspensão só começa com a assinatura do termo (art. 43, § 2º). Até lá, o processo segue: por isso a empresa fez bem em apresentar defesa no prazo.
+dif: 3
+enunciado: Com a apresentação da proposta de termo de ajustamento de conduta, o processo sancionador ficou suspenso até a deliberação do Conselho Diretor, embora seu arquivamento dependa da posterior verificação do cumprimento integral do termo.
+comentario: Errado. A suspensão começa com a assinatura do termo (art. 43, § 2º), e não com a proposta. Enquanto o Conselho Diretor delibera, os prazos correm, e por isso a empresa fez bem em apresentar defesa. A parte final está certa: o arquivamento vem depois de verificado o cumprimento integral (§ 3º).
 
 === cs-pas-05
 gab: C
@@ -496,9 +496,9 @@ trecho: Transcorrido o prazo de defesa, independentemente da sua apresentação,
 apoio: @PAS
 comando: Considerando essa situação hipotética e o Regulamento do Processo de Fiscalização e do Processo Administrativo Sancionador da ANPD (Resolução CD/ANPD n.º 1/2021), julgue os itens a seguir.
 armadilha: extrapolacao
-dif: 2
-enunciado: Se a empresa não tivesse apresentado defesa, o processo ficaria paralisado até que ela se manifestasse.
-comentario: O processo é impulsionado de ofício: transcorrido o prazo, com ou sem defesa, elabora-se o relatório de instrução (art. 54). O revel pode intervir em qualquer fase, sem repetição de atos (art. 50, parágrafo único).
+dif: 3
+enunciado: Se a empresa tivesse deixado transcorrer o prazo sem apresentar defesa, o processo seguiria diretamente para a decisão de primeira instância, sem relatório de instrução, peça cuja função é examinar os argumentos do autuado.
+comentario: Errado. O relatório de instrução é elaborado com ou sem defesa, porque serve para subsidiar a decisão de primeira instância, e não para responder ao autuado (art. 54). O revel ainda pode intervir em qualquer fase, sem direito à repetição de atos já praticados (art. 50, parágrafo único).
 
 === cs-pas-07
 gab: C
@@ -544,9 +544,9 @@ trecho: interpor recurso administrativo ao Conselho Diretor, como instância adm
 apoio: @PAS
 comando: Considerando essa situação hipotética e o Regulamento do Processo de Fiscalização e do Processo Administrativo Sancionador da ANPD (Resolução CD/ANPD n.º 1/2021), julgue os itens a seguir.
 armadilha: caso
-dif: 2
-enunciado: Da decisão de primeira instância, a empresa poderá interpor recurso administrativo ao Conselho Diretor, como instância administrativa máxima, no prazo de dez dias úteis contados da intimação.
-comentario: Art. 58. O recurso é dirigido à autoridade que proferiu a decisão (§ 2º), que pode reconsiderar antes de encaminhá-lo, como na Lei 9.784.
+dif: 3
+enunciado: Se for sancionada, a empresa terá dez dias úteis, contados da intimação da decisão, para recorrer; embora o julgamento caiba ao Conselho Diretor, instância administrativa máxima, a peça deverá ser dirigida à autoridade que proferiu a decisão.
+comentario: Certo. O art. 58 dá dez dias úteis para o recurso ao Conselho Diretor, e o § 2º manda dirigi-lo à autoridade que decidiu. Destinatário da petição e órgão julgador são diferentes, detalhe que faz o item parecer contraditório.
 
 === cs-pas-11
 gab: E
