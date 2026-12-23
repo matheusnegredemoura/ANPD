@@ -3,13 +3,13 @@
 // (RA 1.2); governo como plataforma (PP 2.1); PESTEL (GP 1.1); OKRs (GP 1.1 e 1.4); mineração de processos e RPA (GP 3.2).
 // Itens de norma conferidos em fontes/. SupTech e RegTech conforme o FSB (2020) e o BIS (FSI Insights nº 9).
 
-bloco: ia
+bloco: regulacao-teoria
 
 // ---------- RA 12.1: dados, tecnologias digitais e IA na atuação regulatória e fiscalizatória ----------
 
 === lr-01
 gab: C
-tema: ge-ia
+tema: rg-tecnologia
 ref: doutrina Tecnologias digitais na regulação e na fiscalização (SupTech e RegTech)
 armadilha: comparacao
 dif: 2
@@ -18,7 +18,7 @@ comentario: Certo. O critério é quem usa a tecnologia e para quê. RegTech apo
 
 === lr-02
 gab: E
-tema: ge-ia
+tema: rg-tecnologia
 ref: doutrina Inteligência artificial na fiscalização (limiar de decisão, precisão e revocação)
 armadilha: fecho
 dif: 3
@@ -27,7 +27,7 @@ comentario: Errado. Com limiar mais alto, só as pontuações mais fortes geram 
 
 === lr-03
 gab: C
-tema: ge-ia
+tema: rg-tecnologia
 ref: doutrina Inteligência artificial na fiscalização (falsos positivos e taxa de base)
 armadilha: caso
 dif: 3
@@ -36,7 +36,7 @@ comentario: Certo. São 9 apontamentos corretos e 99 indevidos (10% de 990 empre
 
 === lr-04
 gab: E
-tema: ge-ia
+tema: rg-tecnologia
 ref: doutrina Inteligência artificial na fiscalização (viés de seleção e ciclo de retroalimentação)
 armadilha: causalidade
 dif: 3
@@ -45,7 +45,7 @@ comentario: Errado. O diagnóstico está certo, o remédio não. Se o modelo ind
 
 === lr-05
 gab: C
-tema: ge-ia
+tema: rg-tecnologia
 ref: doutrina Inteligência artificial na fiscalização (seleção por risco e amostra aleatória)
 armadilha: comparacao
 dif: 3
@@ -54,7 +54,7 @@ comentario: Certo. Quem só inspeciona o que o modelo aponta não tem como desco
 
 === lr-06
 gab: E
-tema: ge-ia
+tema: rg-tecnologia
 ref: lgpd 7
 trecho: O tratamento de dados pessoais cujo acesso é público deve considerar a finalidade, a boa-fé e o interesse público que justificaram sua disponibilização.
 armadilha: extrapolacao
@@ -64,7 +64,7 @@ comentario: Errado. A primeira parte está correta: coletar já é tratar. O art
 
 === lr-07
 gab: C
-tema: ge-ia
+tema: rg-tecnologia
 ref: doutrina Tecnologias digitais na fiscalização (sistemas de regras e aprendizado de máquina)
 armadilha: comparacao
 dif: 3
@@ -73,7 +73,7 @@ comentario: Certo. A técnica segue o problema: critério conhecido e verificáv
 
 === lr-08
 gab: E
-tema: ge-ia
+tema: rg-tecnologia
 ref: doutrina Inteligência artificial na regulação (previsão e relação causal)
 armadilha: causalidade
 dif: 3
@@ -82,8 +82,7 @@ comentario: Errado. O modelo aprendeu uma associação útil para prever, sem di
 
 === lr-09
 gab: E
-tema: rg-participacao
-bloco: regulacao-teoria
+tema: rg-tecnologia
 ref: lei13848 9
 trecho: deverá ser disponibilizado na sede da agência e no respectivo sítio na internet em até 30 (trinta) dias úteis após a reunião do conselho diretor ou da diretoria colegiada para deliberação final sobre a matéria
 armadilha: numero
@@ -95,7 +94,7 @@ comentario: Errado. O prazo de 30 dias úteis existe, mas corre da reunião do c
 
 === lr-10
 gab: C
-tema: ge-ia
+tema: rg-tecnologia
 ref: doutrina Riscos das novas tecnologias no setor público (rastreabilidade da prova digital)
 armadilha: causalidade
 dif: 3
@@ -104,7 +103,7 @@ comentario: Certo. A máquina pode errar, e o arquivo pode ser alterado depois. 
 
 === lr-11
 gab: E
-tema: ge-ia
+tema: rg-tecnologia
 ref: doutrina Limitações da inteligência artificial no setor público (deriva e monitoramento de modelos)
 armadilha: causalidade
 dif: 3
@@ -113,7 +112,7 @@ comentario: Errado. O modelo não mudou, mas o mundo mudou. A validação vale p
 
 === lr-12
 gab: C
-tema: ge-ia
+tema: rg-tecnologia
 ref: doutrina Riscos da inteligência artificial no setor público (discriminação indireta e variáveis substitutas)
 armadilha: caso
 dif: 3
@@ -122,7 +121,7 @@ comentario: Certo. O código postal funciona como variável substituta: carrega 
 
 === lr-13
 gab: E
-tema: ge-ia
+tema: rg-tecnologia
 ref: doutrina Riscos das novas tecnologias no setor público (dependência de fornecedor)
 armadilha: extrapolacao
 dif: 3
@@ -131,7 +130,7 @@ comentario: Errado. O código é só uma das amarras. Se os dados não puderem s
 
 === lr-14
 gab: C
-tema: ge-ia
+tema: rg-tecnologia
 ref: doutrina Riscos da inteligência artificial no setor público (supervisão humana e viés de automação)
 armadilha: caso
 dif: 3
@@ -140,7 +139,7 @@ comentario: Certo. A supervisão humana só informa algo sobre a qualidade do si
 
 === lr-15
 gab: E
-tema: ge-digital
+tema: rg-tecnologia
 ref: lei14129 3
 trecho: a permanência da possibilidade de atendimento presencial, de acordo com as características, a relevância e o público-alvo do serviço
 armadilha: rol
@@ -150,7 +149,7 @@ comentario: Errado. O art. 3º, XVI, manda considerar três critérios: as carac
 
 === lr-16
 gab: C
-tema: ge-ia
+tema: rg-tecnologia
 ref: lei9784 50
 trecho: Os atos administrativos deverão ser motivados, com indicação dos fatos e dos fundamentos jurídicos
 armadilha: caso
@@ -160,7 +159,7 @@ comentario: Certo. A Lei 9.784/1999 exige motivação, com fatos e fundamentos j
 
 === lr-17
 gab: E
-tema: ge-ia
+tema: rg-tecnologia
 ref: doutrina Riscos da inteligência artificial no setor público (injeção indireta de instruções)
 armadilha: causalidade
 dif: 3
@@ -169,7 +168,7 @@ comentario: Errado. O nome do problema está certo: a instrução maliciosa veio
 
 === lr-18
 gab: C
-tema: ge-ia
+tema: rg-tecnologia
 ref: lindb 28
 trecho: O agente público responderá pessoalmente por suas decisões ou opiniões técnicas em caso de dolo ou erro grosseiro.
 armadilha: sujeito
