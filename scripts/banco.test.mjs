@@ -40,6 +40,14 @@ test('dados do build cobrem blocos, lei e cronograma', () => {
   const temas = new Set(d.discursivas.temas.map((t) => t.id));
   const discs = d.cronograma.fases.flatMap((f) => f.semanas.flatMap((s) => s.dias)).filter((x) => x.disc);
   for (const x of discs) assert.ok(temas.has(x.disc), x.data + ' ' + x.disc);
+  // Do plano refeito pelo edital em diante, a discursiva do dia segue o formato da prova (edital, item 9.1): redação
+  // (conhecimentos básicos) ou questão com situação-problema (específicos), até 20 linhas e 20 pontos, desconto 4 × NE ÷ TL
+  const tema = new Map(d.discursivas.temas.map((t) => [t.id, t]));
+  for (const x of discs.filter((y) => y.data >= d.cronograma.atrasoDesde)) {
+    const t = tema.get(x.disc);
+    assert.ok(['redacao', 'situacao'].includes(t.parte) && t.linhas === 20 && t.pontos === 20 && t.fatorErro === 4 && !t.fora, x.data + ' ' + x.disc + ' fora do formato do edital');
+  }
+  assert.ok(d.discursivas.temas.filter((t) => t.parte === 'redacao').length >= 2 && d.discursivas.temas.filter((t) => t.parte === 'situacao').length >= 2);
   const semana = (iso) => { const t = Date.parse(iso + 'T12:00:00Z') / 86400000; return Math.floor((t - 4) / 7); };
   const porSemana = new Map();
   for (const x of discs) porSemana.set(semana(x.data), (porSemana.get(semana(x.data)) || 0) + 1);

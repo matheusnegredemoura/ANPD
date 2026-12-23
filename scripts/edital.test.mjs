@@ -92,3 +92,37 @@ test('disciplina do edital (q.ed): toda questão do cargo 3 tem uma, na parte da
   const COTAS = { LP: 11, EP: 6, RA: 9, DA: 10, PD: 14, GR: 13, MP: 18, PP: 11, GP: 20, DC: 8 };
   for (const [s, k] of Object.entries(COTAS)) assert.ok(qs.filter((q) => q.ed === s && !q.al).length >= k, s);
 });
+
+// Ciclo semanal do mentor (dados/mentor.json, metodo.ciclo25h): as horas seguem os pesos da prova do cargo 3. A
+// discursiva tem bloco próprio; as outras horas se repartem pelos itens estimados de cada disciplina do painel
+// (PADRAO_EDITAL, em src/js/01-dados.js), com folga de meia hora pelo arredondamento.
+test('ciclo semanal do mentor: soma 25 h, sem bloco órfão, na proporção dos itens da prova', async () => {
+  const fs = await import('node:fs');
+  const raiz = new URL('..', import.meta.url);
+  const ciclo = JSON.parse(fs.readFileSync(new URL('dados/mentor.json', raiz), 'utf8')).metodo.ciclo25h;
+  const fonte = fs.readFileSync(new URL('src/js/01-dados.js', raiz), 'utf8');
+  const padrao = new Function('return ' + /const PADRAO_EDITAL = (\{[\s\S]*?\n\});/.exec(fonte)[1])();
+  const itens = {};
+  for (const parte of [padrao.basica, padrao.especifica]) for (const [d, n] of Object.entries(parte)) itens[d] = (itens[d] || 0) + n;
+  const total = Object.values(itens).reduce((a, b) => a + b, 0);
+  assert.equal(total, 120);
+  assert.equal(ciclo.reduce((n, c) => n + c.horas, 0), 25);
+  const blocos = JSON.parse(fs.readFileSync(new URL('questoes/blocos.json', raiz), 'utf8')).blocos;
+  const fora = new Set(JSON.parse(fs.readFileSync(new URL('dados/fora-do-edital.json', raiz), 'utf8')).blocos.map((b) => b.id));
+  const disc = new Map(blocos.map((b) => [b.id, b.disciplina]));
+  for (const c of ciclo) {
+    assert.ok(disc.has(c.bloco) && !fora.has(c.bloco), c.id + ': bloco fora do edital ou inexistente');
+    assert.equal(disc.get(c.bloco), c.disc, c.id + ': o bloco do botão Treinar não é da disciplina da linha');
+  }
+  const objetiva = ciclo.filter((c) => c.discs.length), discursiva = ciclo.filter((c) => !c.discs.length);
+  assert.equal(discursiva.length, 1);
+  assert.ok(discursiva[0].horas >= 2.5 && /[Dd]iscursiva/.test(discursiva[0].materia), 'discursiva com menos de 2h30');
+  // toda disciplina com item na prova aparece uma vez, e só elas
+  const cobertas = objetiva.flatMap((c) => c.discs);
+  assert.deepEqual([...cobertas].sort(), Object.keys(itens).filter((d) => itens[d] > 0).sort());
+  const horasObj = objetiva.reduce((n, c) => n + c.horas, 0);
+  for (const c of objetiva) {
+    const n = c.discs.reduce((s, d) => s + itens[d], 0), devido = (n / total) * horasObj;
+    assert.ok(Math.abs(c.horas - devido) <= 0.5, c.id + ': ' + c.horas + ' h para ' + n + ' itens (proporcional: ' + devido.toFixed(2) + ' h)');
+  }
+});

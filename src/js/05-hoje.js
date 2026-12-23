@@ -296,6 +296,7 @@ function leituraAtrasadaDoDia(dia, lidos) {
 // itens ou mais com tempo. Ficam à vista abaixo do roteiro até serem cumpridas e não entram na contagem do roteiro do
 // dia (que fecha completo sem elas). O simulado do plano na semana também cumpre a cota.
 const SIM_SEMANA_N = 30;
+function formatoEditalDisc(t) { return (t.parte === 'redacao' || t.parte === 'situacao') && t.linhas === 20 && t.pontos === 20; }
 function cotaSemana() {
   const sem = semanaAtual(), fim = isoDeNum(diaNum(sem) + 6);
   const discOk = Object.values(S.disc).some((st) => (st.tentativas || []).some((x) => x.d >= sem));
@@ -304,7 +305,11 @@ function cotaSemana() {
   // Entre os menos treinados, primeiro os temas com espelho oficial da banca: são a única régua externa de severidade
   const oficial = (t) => (/^oficial-/.test(t.id) ? 0 : 1);
   // Tema marcado como fora do cargo 3 (campo fora) não entra no rodízio
-  const tema = TEMAS_DISC.filter((t) => !t.fora).sort((a, b) => tent(a.id) - tent(b.id) || oficial(a) - oficial(b))[0];
+  // Formato do edital primeiro (item 9.1: redação e questão com situação-problema, até 20 linhas e 20 pontos cada; são
+  // os temas com `parte`). Os de outros formatos (30 ou 50 linhas, 10 ou 30 pontos) ficam como treino extra na página
+  // de discursivas e só seriam sugeridos se não houvesse nenhum no formato
+  const noFormato = (t) => (formatoEditalDisc(t) ? 0 : 1);
+  const tema = TEMAS_DISC.filter((t) => !t.fora).sort((a, b) => noFormato(a) - noFormato(b) || tent(a.id) - tent(b.id) || oficial(a) - oficial(b))[0];
   const simPlano = DIAS.find((x) => x.modo === 'simulado' && x.data >= hojeISO() && x.data <= fim);
   const chaveSim = 'sim:' + sem;
   return [
@@ -432,7 +437,11 @@ function botaoRecuperar(p) {
 function notaForaDoAtraso() {
   const antes = diasAntesDoAtraso(), ontem = DIAS.find((d) => d.data === isoDeNum(HOJE() - 1));
   let t = '';
-  if (antes.length) t += '<p class="pequeno">Os ' + pl(antes.length, 'dia', 'dias') + ' do plano de ' + esc(fmtData(antes[0].data, { day: '2-digit', month: '2-digit' })) + ' a ' + esc(fmtData(antes[antes.length - 1].data, { day: '2-digit', month: '2-digit' })) + ' ficaram fora do atraso porque o seu perfil começou em ' + esc(fmtData(inicioAtraso(), { day: '2-digit', month: '2-digit' })) + '. <button class="linkish" data-acao="atraso-desde-inicio">Incluir esses dias no atraso</button></p>';
+  if (antes.length) {
+    const dm = (iso) => esc(fmtData(iso, { day: '2-digit', month: '2-digit' })), um = antes.length === 1;
+    t += '<p class="pequeno">' + (um ? 'O dia ' + dm(antes[0].data) + ' do plano ficou' : 'Os ' + antes.length + ' dias do plano de ' + dm(antes[0].data) + ' a ' + dm(antes[antes.length - 1].data) + ' ficaram') +
+      ' fora do atraso porque o seu perfil começou em ' + dm(inicioAtraso()) + '. <button class="linkish" data-acao="atraso-desde-inicio">' + (um ? 'Incluir esse dia no atraso' : 'Incluir esses dias no atraso') + '</button></p>';
+  }
   if (ontem && ontem.modo === 'revisao' && !S.perfil.feitos[ontem.data] && ontem.data >= inicioAtraso()) t += '<p class="pequeno mudo">A revisão de ontem não vira atraso: o que venceu continua na lista curta e entra na próxima revisão.</p>';
   return t;
 }
