@@ -327,9 +327,11 @@ async function executarAcao(a, alvo) {
       if (sessao) fecharSessao(true);
       fecharFolha(); UI.subtema = alvo.dataset.st || null; if (UI.subtema) UI.stUltimo = UI.subtema; UI.mais = 'trilha'; salvarUI(); if (UI.vista !== 'mais') ir('mais'); else renderMais(); window.scrollTo(0, 0); break;
     case 'aula-folha':
-      marcarEstudado(alvo.dataset.st);
-      if (alvo.dataset.marca && !S.perfil.feitos['aula:' + hojeISO()]) { S.perfil.feitos['aula:' + hojeISO()] = 1; Store.salvar('perfil'); }
-      folhaAula(alvo.dataset.st); break;
+      folhaAula(alvo.dataset.st, { estudado: true, hoje: !!alvo.dataset.marca }); break;
+    // Aula longa em etapas (11c-etapas-aula.js)
+    case 'aula-parte': andarAula(alvo); break;
+    case 'aula-inteira': verAulaInteira(alvo); break;
+    case 'aula-em-partes': lerAulaEmPartes(alvo); break;
     case 'st-lei': case 'st-aula': abrirSubtemaEm(alvo.dataset.st, a === 'st-lei' ? 'lei' : 'aula'); break;
     case 'trilha-sessao': {
       const st = SUBTEMAS.get(alvo.dataset.st), tipo = alvo.dataset.tipo;

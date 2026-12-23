@@ -250,7 +250,7 @@ function folhaPontos() {
 // artigo, a aula do subtema
 function lerPonto(k) {
   const p = pontos().get(k);
-  if (k.startsWith('tm:')) { notarLeitura(k); Store.salvar('perfil'); folhaAula(k.slice(3)); if (UI.vista === 'hoje') renderHoje(); return; }
+  if (k.startsWith('tm:')) { folhaAula(k.slice(3)); if (UI.vista === 'hoje') renderHoje(); return; }
   if (!ARTI.get(k)) return;
   marcarLido(k);
   const n = p ? p.n : 0;

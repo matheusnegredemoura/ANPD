@@ -1762,3 +1762,16 @@ button.mod-linha:focus-visible{outline:2px solid var(--accent);outline-offset:1p
 /* Tempo de leitura na linha do "voltar" (aula da trilha, glossário, Cebraspe, pesquisa, discursiva) */
 #vista-mais{position:relative}
 .crono-topo{position:absolute;top:5px;right:0}
+
+/* Aula longa em etapas (11c-etapas-aula.js): só a parte atual; a ideia central e o mapa abrem a primeira; o que vem
+   depois da aula (pontos-chave, Seguir) espera a última */
+.etapas-topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px;scroll-margin-top:76px}
+.etapas-topo .linkish{min-height:44px;padding:0 2px}
+.licao.etapas>section.parte:not(.atual){display:none}
+.licao.etapas:not([data-parte="0"])>:is(.ideia,.mapa){display:none}
+.licao.etapas:not([data-parte="0"])>section.parte.atual{margin-top:0;padding-top:0;border-top:0}
+.licao.etapas>section.parte h3:focus{outline:none}
+.etapas-nav{margin-top:20px}
+.etapas-nav:empty,.licao:not(.etapas)>.etapas-nav{display:none}
+.etapas-nav .btn.primario{flex:1 1 auto}
+.licao.etapas[data-parte]:not(.no-fim)~*{display:none}
