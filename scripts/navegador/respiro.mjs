@@ -8,7 +8,7 @@ const browser = await abrirNavegador();
 const { conferir, passo, fim } = placar();
 const simples = (q) => !q.al && q.ap == null;
 const longo = banco().Q.find((q) => simples(q) && q.c.length > 600 && /^(Errado|Certo)\./.test(q.c));
-const citado = banco().Q.find((q) => simples(q) && /“[^“”]{90,}”[.;:]?( [A-ZÀ-Ú“(]|$)/.test(q.c));
+const citado = banco().Q.find((q) => simples(q) && /“[^“”]{80,}”[.;:]?( [A-ZÀ-Ú“(]|$)/.test(q.c));
 const curto = banco().Q.find((q) => simples(q) && q.c.length < 120);
 
 for (const tema of ['claro', 'escuro']) {
@@ -44,7 +44,7 @@ for (const tema of ['claro', 'escuro']) {
   });
   await passo(tema + ': citação literal longa vira bloco em itálico', async () => {
     const m = await abrir(citado.id);
-    conferir('bloco de citação com as aspas', /^“.{90,}”\.?$/.test(m.bloco), m.bloco.slice(0, 60));
+    conferir('bloco de citação com as aspas', /^“.{80,}”\.?$/.test(m.bloco), m.bloco.slice(0, 60));
     conferir('em itálico', m.italico === 'italic', m.italico);
     conferir('não estoura a largura do celular', m.sobra <= 0 && m.folga, String(m.sobra));
     await fechar();

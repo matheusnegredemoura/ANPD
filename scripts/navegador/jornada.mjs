@@ -13,6 +13,7 @@ import { APP, abrirNavegador, placar, vigiarErros, abrirRoteiro } from './comum.
 // A Jornada começa recolhida na tela Hoje: abre o resumo antes de clicar dentro dela
 const abrirJornada = async (p) => { if (!(await p.locator('details[data-det="jornada"][open]').count())) await p.click('.jornada-resumo'); };
 import { lerTodas } from '../lib/questoes.mjs';
+import { banco } from './semente.mjs';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = fileURLToPath(new URL('../..', import.meta.url));
@@ -77,6 +78,8 @@ await passo('missões cumpridas pelo que já foi feito no dia abrem o baú', asy
 });
 
 // Gabarito tirado do próprio banco, para o teste acertar ou errar de propósito
+// Semear histórico só com item que está no painel: o que ficou fora do edital segue no repositório e não conta no app
+const NO_PAINEL = new Set(banco().Q.map((q) => q.id));
 const GAB = new Map(lerTodas(RAIZ).map((q) => [q.id, q.gab]));
 async function responder(p, certo) {
   const id = (await p.textContent('.item-num')).trim(), g = GAB.get(id);
@@ -170,7 +173,7 @@ await passo('estudar a matéria por outro caminho dá baixa no dia perdido, e o 
   await ctx.clock.install({ time: new Date('2026-10-14T10:00:00') });
   const terca = Math.round(Date.UTC(2026, 9, 13) / 864e5);
   const itens = {};
-  for (const q of lerTodas(RAIZ).filter((x) => x.bloco === 'lgpd-55' && !(x.alt && x.alt.length)).slice(0, 13)) itens[q.id] = [4, terca + 16, 1, 0, terca, 0, 0, 1];
+  for (const q of lerTodas(RAIZ).filter((x) => x.bloco === 'lgpd-55' && NO_PAINEL.has(x.id) && !(x.alt && x.alt.length)).slice(0, 13)) itens[q.id] = [4, terca + 16, 1, 0, terca, 0, 0, 1];
   await ctx.addInitScript((itens) => {
     if (sessionStorage.getItem('semeado')) return;
     sessionStorage.setItem('semeado', '1');
@@ -243,7 +246,7 @@ await passo('dia com várias matérias só dá baixa quando cada uma é estudada
   await ctx.clock.install({ time: new Date('2026-10-12T10:00:00') });
   const dom = Math.round(Date.UTC(2026, 9, 11) / 864e5);
   const itens = {};
-  for (const q of lerTodas(RAIZ).filter((x) => x.bloco === 'portugues' && !(x.alt && x.alt.length)).slice(0, 13)) itens[q.id] = [4, dom + 16, 1, 0, dom, 0, 0, 1];
+  for (const q of lerTodas(RAIZ).filter((x) => x.bloco === 'portugues' && NO_PAINEL.has(x.id) && !(x.alt && x.alt.length)).slice(0, 13)) itens[q.id] = [4, dom + 16, 1, 0, dom, 0, 0, 1];
   await ctx.addInitScript((itens) => {
     if (sessionStorage.getItem('semeado')) return;
     sessionStorage.setItem('semeado', '1');

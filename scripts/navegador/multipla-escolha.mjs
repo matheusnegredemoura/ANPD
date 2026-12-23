@@ -65,8 +65,8 @@ await passo('AGEPAR 2026: caderno próprio no simulado e gabarito preliminar avi
   const botao = p.locator('[data-acao="simulado-prova"][data-pref="ag26-"]');
   const rotulo = await botao.textContent();
   const n = Number(rotulo.match(/(\d+) itens/)?.[1]);
-  // O caderno da AGEPAR tinha orçamento, contabilidade e concessões, que não estão no edital do cargo 3: ficam os 33 itens que caem
-  if (!(n >= 30)) throw new Error('botão da AGEPAR sem os itens: ' + rotulo);
+  // O caderno da AGEPAR tinha orçamento, contabilidade e concessões, que não estão no edital do cargo 3: nem gestão de pessoas, finanças corporativas e teorias da administração: ficam os 28 que caem
+  if (!(n >= 25)) throw new Error('botão da AGEPAR sem os itens: ' + rotulo);
   await botao.click();
   await p.waitForSelector('#sessao:not([hidden])');
   if ((await p.locator('.tira i').count()) !== n) throw new Error('sessão não tem os ' + n + ' itens');
