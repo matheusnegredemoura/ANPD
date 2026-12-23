@@ -53,10 +53,10 @@ comentario: Certo. Pedido que exige trabalho adicional de análise, interpretaç
 gab: E
 ref: dec7724 16
 trecho: mediante justificativa encaminhada ao requerente antes do término do prazo inicial de vinte dias
-armadilha: numero
-dif: 1
-enunciado: Não sendo possível o acesso imediato, o órgão tem trinta dias para responder ao pedido, prorrogáveis por mais quinze mediante justificativa.
-comentario: Errado. O prazo é de até vinte dias (art. 15, § 1º), prorrogável por dez, com justificativa enviada ao requerente antes do término do prazo inicial (art. 16).
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: vinte e dois dias depois de receber pedido de acesso à informação, um órgão federal enviou ao requerente justificativa para prorrogar a resposta por dez dias. Assertiva: a prorrogação é regular, pois o Decreto nº 7.724/2012 a admite por esse período, mediante justificativa ao requerente, que pode ser enviada enquanto o pedido não for respondido.
+comentario: Errado. O prazo inicial é de até 20 dias (art. 15, § 1º), e a justificativa da prorrogação por mais 10 deve ser encaminhada antes do término dele (art. 16). No caso, foi enviada depois de vencido o prazo.
 
 === d77-07
 gab: C
@@ -80,10 +80,10 @@ comentario: Errado. Os dez dias contam da comprovação do pagamento ou da entre
 gab: C
 ref: dec7724 19
 trecho: As razões de negativa de acesso a informação classificada indicarão o fundamento legal da classificação, a autoridade que a classificou e o código de indexação do documento classificado.
-armadilha: rol
-dif: 2
-enunciado: Ao negar acesso a informação classificada, o órgão deve informar o fundamento legal da classificação, a autoridade classificadora e o código de indexação do documento, além da possibilidade de recurso e de pedido de desclassificação.
-comentario: Certo. Art. 19, I a III e § 1º.
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: ao negar acesso a documento classificado, um órgão comunicou ao requerente o fundamento legal da classificação, a autoridade que a fez e as vias de recurso e de desclassificação, mas omitiu o código de indexação, por considerá-lo protegido pelo mesmo sigilo. Assertiva: a comunicação não atende ao Decreto nº 7.724/2012.
+comentario: Certo. As razões da negativa de acesso a informação classificada devem trazer também o código de indexação do documento (art. 19, § 1º), além do fundamento legal e da autoridade classificadora. O código identifica o documento sem revelar o conteúdo.
 
 === d77-10
 gab: E
@@ -124,11 +124,11 @@ comentario: Certo. Art. 22, caput e § 1º. A omissão gera reclamação, e não
 === d77-14
 gab: E
 ref: dec7724 28
-trecho: grau secreto: quinze anos
-armadilha: numero
-dif: 1
-enunciado: Pelo Decreto 7.724/2012, os prazos máximos de classificação são de vinte e cinco anos para o grau ultrassecreto, dez para o secreto e cinco para o reservado.
-comentario: Errado. O grau secreto vai até quinze anos (art. 28, II). O termo final também pode ser um evento, dentro dos prazos máximos (§ 1º).
+trecho: observados os prazos máximos de classificação
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: informação classificada no grau secreto teve como termo final de restrição a conclusão de uma negociação internacional, que não havia ocorrido depois de quinze anos. Assertiva: a restrição de acesso subsiste, pois, quando se adota evento como termo final, a duração do sigilo deixa de se sujeitar ao prazo máximo do grau.
+comentario: Errado. O termo final pode ser um evento, mas observados os prazos máximos de classificação (art. 28, § 1º, do Decreto 7.724/2012). No grau secreto, o máximo é de 15 anos (II); decorrido esse prazo, a restrição termina, ainda que o evento não tenha ocorrido.
 
 === d77-15
 gab: C

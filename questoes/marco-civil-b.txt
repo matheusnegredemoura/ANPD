@@ -59,10 +59,10 @@ gab: E
 tema: mc-base
 ref: mci 16
 trecho: dos registros de acesso a outras aplicações de internet sem que o titular dos dados tenha consentido previamente
-armadilha: extrapolacao
+armadilha: conceito
 dif: 3
-enunciado: Na provisão de aplicações de internet gratuitas, o provedor pode guardar os registros de acesso do usuário a outras aplicações de internet, independentemente de consentimento, por se tratar de serviço sem contraprestação.
-comentario: Errado. O art. 16 vale para provisão onerosa ou gratuita e veda a guarda dos registros de acesso a outras aplicações sem consentimento prévio do titular, bem como de dados excessivos em relação à finalidade.
+enunciado: Situação hipotética: o provedor de um aplicativo gratuito passou a guardar os registros de acesso de seus usuários a outras aplicações de internet e, dias depois, obteve de todos o consentimento para essa guarda. Assertiva: pelo Marco Civil da Internet, a anuência posterior tornou lícita a guarda desde o início, inclusive quanto aos registros já reunidos.
+comentario: Errado. O art. 16, I, veda a guarda dos registros de acesso a outras aplicações sem que o titular tenha consentido previamente, seja a aplicação onerosa ou gratuita. O consentimento posterior não alcança os registros colhidos antes dele.
 
 === mc2-07
 gab: C
@@ -245,9 +245,9 @@ tema: mc-anpd
 ref: dec8771 19-A
 trecho: A Agência Nacional de Proteção de Dados – ANPD atuará na regulação, na fiscalização e na apuração de infrações quanto à garantia dos direitos dos usuários e ao cumprimento dos deveres dos provedores de aplicações de internet
 armadilha: sujeito
-dif: 2
-enunciado: Pelo Decreto nº 8.771/2016, com a redação de 2026, a fiscalização dos deveres dos provedores de aplicações de internet quanto a moderação de conteúdo compete exclusivamente à Anatel.
-comentario: Errado. A ANPD atua na regulação, fiscalização e apuração de infrações quanto aos direitos dos usuários e aos deveres dos provedores de aplicações, em especial os dos arts. 16-A a 16-P (art. 19-A). A Anatel atua nos termos da legislação de telecomunicações (art. 17); a Senacon, nas relações de consumo (art. 18); o SBDC, na ordem econômica (art. 19).
+dif: 3
+enunciado: Pelo Decreto nº 8.771/2016, com a redação de 2026, a ANPD atua na regulação, na fiscalização e na apuração de infrações quanto aos direitos dos usuários e aos deveres dos provedores de aplicações de internet, o que abrange as infrações à ordem econômica por eles cometidas, antes a cargo do Sistema Brasileiro de Defesa da Concorrência.
+comentario: Errado. A competência da ANPD está no art. 19-A, mas as infrações à ordem econômica continuam com o Sistema Brasileiro de Defesa da Concorrência (art. 19). Também permanecem as atribuições da Anatel (art. 17) e da Secretaria Nacional do Consumidor (art. 18).
 
 === mc2-25
 gab: C
@@ -285,7 +285,7 @@ gab: E
 tema: mc-deveres
 ref: dec8771 16-H
 trecho: deverão encaminhar o conteúdo e as informações necessárias à identificação da autoria e da materialidade dos crimes ao Poder Público
-armadilha: interpretacao
-dif: 2
-enunciado: Ao concluir que um conteúdo configura crime, o provedor de aplicações deve apenas removê-lo, sendo-lhe vedado encaminhar ao Poder Público informações sobre autoria sem ordem judicial prévia.
-comentario: Errado. O art. 16-H manda o provedor encaminhar ao Poder Público o conteúdo e as informações necessárias à identificação da autoria e da materialidade, na forma de ato do Ministro da Justiça e Segurança Pública.
+armadilha: fecho
+dif: 3
+enunciado: Ao concluir pela existência de conteúdo relativo às condutas criminosas de que trata o Decreto nº 8.771/2016, o provedor de aplicações de internet deve encaminhar ao Poder Público o conteúdo e as informações necessárias à identificação da materialidade do crime, ficando o envio das relativas à autoria condicionado a ordem judicial.
+comentario: Errado. O art. 16-H inclui no encaminhamento as informações necessárias à identificação da autoria e da materialidade, sem condicionar as primeiras a ordem judicial. A forma de cumprimento é disciplinada por ato do Ministro da Justiça e Segurança Pública (parágrafo único).
