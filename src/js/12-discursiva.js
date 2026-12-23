@@ -216,6 +216,12 @@ function lerEdital() {
   if (prova) ed.prova = prova;
   return { ed };
 }
+// Tempos da abertura, contados de quando a página começou a carregar. O que o app do Claude gasta antes disso não entra:
+// é a diferença entre o tempo que a pessoa sente e o da tela Hoje
+function temposDaAbertura() {
+  const t = (n) => { const m = performance.getEntriesByName('painel:' + n)[0]; return m ? (m.startTime / 1000).toFixed(1).replace('.', ',') + ' s' : null; };
+  return [['código chegou', 'codigo'], ['Hoje', 'primeira-tela'], ['textos', 'textos'], ['conta', 'conta']].map(([r, n]) => t(n) && r + ' ' + t(n)).filter(Boolean).join(' · ');
+}
 function renderAjustes() {
   const metas = [30, 60, 90, 120, 150], novos = [5, 10, 15, 20, 30], auto = metaAuto();
   const dg = Store.diag;
@@ -243,6 +249,7 @@ function renderAjustes() {
     linha('Leitura do progresso salvo', dg.leitura, st(dg.leitura)) +
     linha('Última gravação', dg.gravacao, st(dg.gravacao)) +
     linha('Cópia neste navegador', dg.navegador, st(dg.navegador)) +
+    linha('Tempo de abertura', temposDaAbertura(), null) +
     linha('Erros nesta abertura', ERROS.length ? ERROS.length + ' · o último: ' + ERROS[0].m : 'nenhum', !ERROS.length) +
     (Object.keys(Store.tamanhos).length ? (() => { const [n, t] = Object.entries(Store.tamanhos).sort((a, b) => b[1] - a[1])[0]; return linha('Maior documento enviado', n + ' · ' + Math.round(t / 1024) + ' KB de 256', t <= LIMITE_DOC); })() : '') +
     '</tbody></table></div><p class="pequeno">Se o banco aparecer como indisponível: abra o app pelo link do claude.ai com a sua conta conectada (não por arquivo baixado), no navegador ou no app do Claude, e confira as permissões do artifact. Enquanto isso, o progresso fica neste navegador e o backup em arquivo garante que nada se perca.</p>' +

@@ -353,6 +353,7 @@ const Store = {
       DOCS.forEach((n) => { this.refs[n] = col.doc(n); });
       const snaps = await Promise.all(DOCS.map((n) => this.refs[n].get()));
       this.diag.leitura = 'ok';
+      performance.mark('painel:conta');
       this.modo = 'nuvem';
       if (!snaps.some((s) => s.exists)) DOCS.forEach((n) => this.gravar(n));
       else {

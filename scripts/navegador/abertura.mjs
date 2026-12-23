@@ -52,6 +52,14 @@ await passo('com os textos no lugar, artigo e questão abrem com o texto', async
   await p.click('.aba[data-vista="hoje"]');
 });
 
+await passo('Ajustes mostra os tempos da abertura', async () => {
+  await p.click('.aba[data-vista="mais"]');
+  await p.locator('[data-acao="mais"][data-sub="ajustes"]').first().click();
+  const t = await p.locator('table.diag tr', { hasText: 'Tempo de abertura' }).innerText();
+  conferir('código, Hoje e textos em segundos', /código chegou \d+,\d s · Hoje \d+,\d s · textos \d+,\d s/.test(t), t);
+  await p.click('.aba[data-vista="hoje"]');
+});
+
 await passo('toque dado antes de os textos chegarem vale quando eles chegam', async () => {
   await p.evaluate(() => sessionStorage.setItem('tocar', '1'));
   await p.gotoSemEsperar(APP);

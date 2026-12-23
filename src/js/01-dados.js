@@ -29,6 +29,7 @@ if (typeof DecompressionStream !== 'function') {
 }
 // Abertura rápida: o pacote vem em dois blocos (scripts/build.mjs, dividir). Este, o núcleo, é o que a primeira tela usa;
 // os textos longos vêm depois do código no arquivo e são lidos com a tela já desenhada (carregarTextos, abaixo)
+performance.mark('painel:codigo');
 const D = JSON.parse(await lerDados('dados'));
 performance.mark('painel:nucleo');
 // O pacote chega enxuto (scripts/build.mjs, empacotar); aqui volta à forma completa antes de qualquer uso
@@ -620,7 +621,14 @@ let hojeT = 0, hojeN = 0;
 const HOJE = () => { const t = Date.now(); if (t - hojeT > 1000 || t < hojeT) { hojeT = t; hojeN = diaNum(hojeISO()); } return hojeN; };
 function diaSemana(iso) { return new Date(iso + 'T12:00:00').getDay(); }
 function inicial(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-function fmtData(iso, op) { return inicial(new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', op)); }
+// Criar o formatador de data é o que custa: um por formato, reaproveitado
+const FMT_DATA = new Map();
+function fmtData(iso, op) {
+  const k = JSON.stringify(op || null);
+  let f = FMT_DATA.get(k);
+  if (!f) FMT_DATA.set(k, f = new Intl.DateTimeFormat('pt-BR', op));
+  return inicial(f.format(new Date(iso + 'T12:00:00')));
+}
 function embaralhar(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function semAcento(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
 function pl(n, s, p) { return (typeof n === 'number' && Math.abs(n) >= 1000 ? fmtNum(n) : n) + ' ' + (n === 1 ? s : p); }

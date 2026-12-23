@@ -21,7 +21,15 @@ function metodologiaEco(q) { return CRIT().metodologiaEco(q); }
 // Antes de os textos longos chegarem (abertura rápida, 01-dados.js), o enunciado não pode ser lido: a régua recebe o
 // item sem ele e não aplica os termos. No painel gerado dá no mesmo, porque todo item embutido já passou pela régua
 // com o enunciado, no build
-function itemNoEdital(q) { return CRIT().item(TEXTOS_OK ? q : { id: q.id, b: q.b, l: q.l, art: q.art, r: q.r, tm: q.tm }); }
+// A resposta de um item não muda na mesma fase (sem e com os textos): fica guardada, porque a primeira tela pergunta pelo
+// banco inteiro várias vezes
+const NO_EDITAL = [new WeakMap(), new WeakMap()];
+function itemNoEdital(q) {
+  const m = NO_EDITAL[TEXTOS_OK ? 1 : 0];
+  let v = m.get(q);
+  if (v === undefined) m.set(q, v = CRIT().item(TEXTOS_OK ? q : { id: q.id, b: q.b, l: q.l, art: q.art, r: q.r, tm: q.tm }));
+  return v;
+}
 // No simulado, o bloco economia preenche a cota da Metodologia (P2): as falhas de mercado, que são da P1, ficam de fora
 function itemNoSimulado(q) { return itemNoEdital(q) && (q.b !== 'economia' || metodologiaEco(q)); }
 
@@ -831,11 +839,13 @@ function ordemDesafio(lista) {
 // agenda do item original (acertou a regra numa questão nova: ele sobe; errou: volta ao começo), sem somar acerto ou
 // erro nele. Sem gêmeo inédito, volta o próprio item. Fora: itens presos a texto e os da reserva de medida.
 // O critério de quem pode ser gêmeo de quem fica em 03c-gemeo.js (gruposGemeo), testado em scripts/gemeo.test.mjs.
-const POR_REF = gruposGemeo(Q, BLOCOS.map((b) => b.nome));
+// Montado no primeiro uso: a abertura não precisa dele
+let POR_REF = null;
+function porRef() { return POR_REF || (POR_REF = gruposGemeo(Q, BLOCOS.map((b) => b.nome))); }
 function gemeoDe(q, usados) {
-  const r = rec(q.id), k = chaveGemeo(q, POR_REF.nomes);
+  const r = rec(q.id), k = chaveGemeo(q, porRef().nomes);
   if (!r || !(r[3] > 0) || !k) return null;
-  const c = (POR_REF.get(k) || []).filter((x) => x.id !== q.id && !SEM_REPETICAO.has(x.id) && !usados.has(x.id) && !naReserva(x.id) && !(rec(x.id) && rec(x.id)[0] >= 0));
+  const c = (porRef().get(k) || []).filter((x) => x.id !== q.id && !SEM_REPETICAO.has(x.id) && !usados.has(x.id) && !naReserva(x.id) && !(rec(x.id) && rec(x.id)[0] >= 0));
   return c.find((x) => x.g !== q.g) || c[0] || null;
 }
 function trocarPorGemeos(itens) {
