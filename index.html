@@ -2884,11 +2884,11 @@ const Store = {
 // não a leitura. No lugar deles, as sessões trazem textos inéditos. O erro continua contando nas estatísticas.
 const SEM_REPETICAO = new Set(Q.filter((q) => q.ap != null && (BI.get(q.b) || {}).disciplina === 'linguas').map((q) => q.id));
 function rec(id) { return S.itens[id]; }
-// Blocos que a pessoa já domina (12/2026: inglês). Continuam no banco, no simulado e no treino escolhido à mão, mas o
-// painel não os empurra: saem da dose, das intercaladas, do "maior retorno" e dos alertas de perda. A escolha fica no
-// perfil (Ajustes → Matérias que você já domina); sem escolha, vale inglês
-const DOMINADOS_PADRAO = ['ingles'];
-function blocosDominados() { const l = S.perfil.dominados; return Array.isArray(l) ? l : DOMINADOS_PADRAO; }
+// Blocos que a pessoa já domina: o painel não os empurra (dose, intercaladas, "maior retorno", alertas de perda).
+// 12/2026: recurso aposentado. Existia para tirar inglês da dose; inglês saiu do painel (não está no edital) e sobrava
+// só Português como opção, que é matéria de prova e não deve sair da dose. A escolha antiga fica guardada no perfil
+// (S.perfil.dominados), sem efeito.
+function blocosDominados() { return []; }
 function blocoDominado(b) { return blocosDominados().includes(b); }
 // Fora do foco: dominado ou fora do conteúdo do edital do cargo 3 (BLOCOS_FORA_EDITAL). O painel não empurra esses
 // blocos (dose, intercaladas, simulado, revisão, cards, "maior retorno"), mas eles seguem no banco e no treino à mão
@@ -7925,7 +7925,7 @@ function menuMais() {
     pesquisar: ['pesquisar', 'tint-gold', 'Para pesquisar', pend ? pl(pend, 'tema pendente', 'temas pendentes') + ' na sua lista' : 'Temas e termos para entender melhor'],
     glossario: ['glossario', 'tint-indigo', 'Glossário', GLOSS.length + ' termos com definição e busca sugerida'],
     contestacoes: ['contestacoes', 'tint-red', 'Minhas contestações', CONTEST.length ? pl(CONTEST.length, 'contestação', 'contestações') + ', ' + CONTEST.filter((c) => c.status === 'aberta' || c.status === 'pendente').length + ' em aberto' : 'Itens que você apontou como errados e a resposta'],
-    ajustes: ['ajustes', 'tint-green', 'Ajustes, backup e diagnóstico', 'Metas, matérias que você já domina, salvar progresso em arquivo, conferir a gravação']
+    ajustes: ['ajustes', 'tint-green', 'Ajustes, backup e diagnóstico', 'Metas, salvar progresso em arquivo, conferir a gravação']
   };
   const ferrBtn = ([sub, tint, tt, d]) => '<button ' + (sub[0] === '!' ? 'data-acao="imprimir-folha-vespera"' : 'data-acao="mais" data-sub="' + sub + '"') + '><span class="ic ' + tint + '" aria-hidden="true">' + ICONES_MAIS[sub.replace('!', '')] + '</span><span class="tx"><b>' + tt + '</b><span class="s">' + d + '</span></span><span class="mudo" aria-hidden="true">›</span></button>';
   const [pProg, pPlano, pRaio, pPers] = paineis;
@@ -9531,14 +9531,8 @@ function renderAjustes() {
     '<div class="cartao"><h2>Recomeçar do zero</h2><p class="pequeno mudo">Apaga XP, respostas, cards, sequência, simulados, discursivas e lista de pesquisa.</p><div id="zona-zerar"><button class="btn" data-acao="zerar">Zerar progresso</button></div></div>';
 }
 
-// Matérias que a pessoa já domina: continuam no simulado e no treino escolhido, mas o painel não as empurra
-function cartaoDominados() {
-  const bs = ['ingles', 'portugues'].filter((b) => !foraDoEdital(b) && BI.get(b) && (POR_BLOCO.get(b) || []).length);
-  if (!bs.length) return '';
-  return '<div class="cartao"><div class="campo"><span class="rot">Matérias que você já domina</span><div class="chips">' +
-    bs.map((b) => '<button class="chip" data-acao="dominado" data-bloco="' + b + '" aria-pressed="' + blocoDominado(b) + '">' + esc(nomeBloco(b)) + '</button>').join('') + '</div>' +
-    '<p class="pequeno mudo">Marcada, a matéria sai da dose, do treino intercalado, do “maior retorno” e dos alertas de perda. Continua no banco, no simulado e no treino que você escolher.</p></div></div>';
-}
+// "Matérias que você já domina": aposentado em 12/2026 (ver blocosDominados, 03-regras.js)
+function cartaoDominados() { return ''; }
 
 /* ================= Fase, degrau e checklist do mentor ================= */
 // Metas marcadas na semana: só as chaves numéricas (a do bônus fica de fora)
@@ -9893,11 +9887,6 @@ async function executar(a, alvo) {
     case 'limpar-busca-q': UI.buscaQ = ''; renderQuestoes(); break;
     case 'limpar-busca-mais': UI.maisFiltro = ''; renderMais(); break;
     case 'abrir-roteiro-hoje': abrirRoteiroHoje(); break;
-    case 'dominado': {
-      const b = alvo.dataset.bloco, l = blocosDominados().slice(), i = l.indexOf(b);
-      if (i >= 0) l.splice(i, 1); else l.push(b);
-      S.perfil.dominados = l; Store.salvar('perfil'); renderMais(); break;
-    }
     // Lei seca: todos os capítulos abertos (escolha deste aparelho, para todas as normas) ou de volta ao padrão
     case 'capitulos-todos': UI.lCaps = UI.lCaps && UI.lCaps.todas ? {} : { todas: true }; gravarLocais(); renderLei(); break;
     case 'treinar-disciplina': {
