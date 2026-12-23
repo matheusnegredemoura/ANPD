@@ -49,7 +49,9 @@ function sairGuardando() {
   if (p) avisar('II', 'Sessão guardada', resumoPausa(p).replace(/^./, (c) => c.toUpperCase()) + '. Toque em Continuar para seguir de onde parou.');
   else if (cards) avisar('C', 'Cards salvos', 'Os que você avaliou ficam salvos; os outros continuam na fila.');
 }
-async function executar(a, alvo) {
+// As gravações da cópia do navegador pedidas durante uma ação saem juntas, no fim da parte síncrona dela
+function executar(a, alvo) { return Store.lote(() => executarAcao(a, alvo)); }
+async function executarAcao(a, alvo) {
   switch (a) {
     case 'ir':
       // A aba Mais sempre abre o menu do Mais, não a última página aberta lá dentro

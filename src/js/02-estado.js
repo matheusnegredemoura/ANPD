@@ -207,6 +207,8 @@ function lerDoc(s) {
 }
 // O progresso fica no banco do Artifact (por usuário) e, sempre, também neste navegador.
 // Na abertura, a cópia da conta e a deste navegador são mescladas (mesclarDoc): nenhuma apaga a outra.
+// Erros da conta que não se resolvem tentando de novo sozinho
+const SEM_VOLTA = ['invalid_argument', 'transform_error', 'revoked', 'not_granted', 'capability_disabled', 'capability_removed'];
 const Store = {
   modo: 'local', dev: Math.random().toString(36).slice(2, 10), refs: {}, timer: {}, gravando: {}, fila: {}, ultimoT: {}, tGravou: {}, erro: null,
   // Partes do histórico de questões com resposta nova desde a última gravação; tamanho de cada documento enviado
@@ -216,6 +218,15 @@ const Store = {
   // Até a conta ser lida, nada do navegador conta como mais novo que ela: as mudanças ficam marcadas em "sujo"
   carregando: true, sujo: {}, localLido: false, localReal: false,
   diag: { claude: false, db: '—', user: '—', id: '—', leitura: '—', gravacao: '—', navegador: '—' },
+  // Escuta de cada documento da conta: a função que a cancela, a marca da escuta que vale (uma notificação de escuta
+  // antiga é ignorada), as tentativas seguidas de refazer uma que caiu e o temporizador da próxima
+  cancelar: {}, escuta: {}, quedas: {}, timerEscuta: {},
+  // Várias mudanças na mesma ação (ou a junção dos documentos na abertura) gravam a cópia do navegador uma vez só, no fim
+  emLote: 0, localPendente: false,
+  lote(fn) {
+    this.emLote++;
+    try { return fn(); } finally { if (!--this.emLote && this.localPendente) { this.localPendente = false; this.guardarLocal(); } }
+  },
   carregarLocal() {
     this.localLido = true;
     const l = lerLS(CHAVE_LOCAL);
@@ -233,6 +244,7 @@ const Store = {
   guardarLocal() {
     // Antes de ler a cópia do navegador, gravar aqui apagaria o progresso guardado nele
     if (!this.localLido) return;
+    if (this.emLote) { this.localPendente = true; return; }
     const ok = gravarLS(CHAVE_LOCAL, { perfil: S.perfil, itens: S.itens, cards: S.cards, simulados: S.simulados, pesquisa: S.pesquisa, disc: S.disc, t: this.tLocal });
     const antes = this.diag.navegador;
     this.diag.navegador = ok ? 'ok' : 'bloqueado';
@@ -277,8 +289,52 @@ const Store = {
     if (JSON.stringify(this.dados(n)) !== antes) { this.tLocal[n] = Date.now(); this.guardarLocal(); this.gravar(n); }
     else { this.tLocal[n] = corpo.t || this.tLocal[n]; this.guardarLocal(); }
   },
+  // Uma escuta por documento: assinar de novo (nova tentativa depois de falha, escuta refeita) cancela a anterior
+  desassinar(n) {
+    clearTimeout(this.timerEscuta[n]); this.timerEscuta[n] = null;
+    const off = this.cancelar[n];
+    this.cancelar[n] = null; this.escuta[n] = null;
+    if (typeof off === 'function') { try { off(); } catch (e) { /* a escuta já tinha acabado */ } }
+  },
+  assinar(n) {
+    this.desassinar(n);
+    const marca = {};
+    this.escuta[n] = marca;
+    const off = this.refs[n].onSnapshot((s) => {
+      if (this.escuta[n] !== marca) return;
+      this.quedas[n] = 0;
+      const d = lerDoc(s);
+      if (!d || d.dev === this.dev) return;
+      // Com gravação pendente aqui, ou recém-feita (a do outro aparelho pode ter saído antes de ver a daqui), junta as
+      // duas; sem nada recente, adota a do outro aparelho
+      const recente = Date.now() - (this.tGravou[n] || 0) < 15000;
+      // Cópia de antes de zerar ou restaurar (época mais velha que a daqui) chegando atrasada: fica de fora
+      if ((d.ep || 0) < (S.perfil.ep || 0)) return;
+      const antes = JSON.stringify(this.dados(n));
+      if ((this.timer[n] || this.gravando[n] || recente) && (d.ep || 0) === (S.perfil.ep || 0)) this.mesclar(n, d, true); else this.aplicar(n, d);
+      // A primeira notificação repete o que a leitura inicial já trouxe: sem mudança aqui, nada a redesenhar
+      if (JSON.stringify(this.dados(n)) !== antes) renderTudo();
+    }, (e) => {
+      console.warn('assinatura encerrada', n, e && e.code);
+      if (this.escuta[n] !== marca) return;
+      this.desassinar(n);
+      // Escuta que caiu é refeita (a primeira notificação da nova traz o que mudou no intervalo), com espera crescente
+      // até um minuto. Sem permissão ou fora da conta, não adianta insistir: a nova tentativa fica com o botão de Ajustes
+      if (this.modo !== 'nuvem' || (e && SEM_VOLTA.includes(e.code))) return;
+      const k = this.quedas[n] = (this.quedas[n] || 0) + 1;
+      this.timerEscuta[n] = setTimeout(() => {
+        this.timerEscuta[n] = null;
+        if (this.modo !== 'nuvem' || !this.refs[n]) return;
+        try { this.assinar(n); } catch (er) { console.warn('assinatura não refeita', n, er && er.code); }
+      }, Math.min(60000, 2000 * Math.pow(2, k - 1)) + Math.random() * 1000);
+    });
+    if (this.escuta[n] === marca) this.cancelar[n] = off;
+    else if (typeof off === 'function') { try { off(); } catch (e) { /* idem */ } }
+  },
   async iniciar() {
     this.carregando = true;
+    // Nova tentativa (botão de Ajustes): as escutas da tentativa anterior saem antes de qualquer outra coisa
+    DOCS.forEach((n) => this.desassinar(n));
     if (!this.localLido) this.carregarLocal();
     const c = window.claude;
     this.diag.claude = !!(c && typeof c.use === 'function');
@@ -303,7 +359,7 @@ const Store = {
         // Zerar ou restaurar backup muda a "época" (perfil.ep): entre épocas diferentes vale a mais nova, inteira
         const epLocal = S.perfil.ep || 0;
         const docs = snaps.map(lerDoc), dp = docs[DOCS.indexOf('perfil')], epNuvem = (dp && dp.dados && dp.dados.ep) || 0;
-        docs.forEach((d, i) => {
+        this.lote(() => docs.forEach((d, i) => {
           const n = DOCS[i];
           if (epLocal > epNuvem) this.gravar(n);
           // Época mais nova na conta (zerou ou restaurou em outro aparelho): documento que lá não existe conta como vazio,
@@ -311,23 +367,9 @@ const Store = {
           else if (epNuvem > epLocal) { if (d && d.dados) this.aplicar(n, d); else { this.definir(n, {}); this.guardarLocal(); } }
           else if (!d || !d.dados) this.gravar(n);
           else this.mesclar(n, d, this.localReal && !!this.tLocal[n] && !!d.t && this.tLocal[n] > d.t);
-        });
+        }));
       }
-      DOCS.forEach((n) => {
-        this.refs[n].onSnapshot((s) => {
-          const d = lerDoc(s);
-          if (!d || d.dev === this.dev) return;
-          // Com gravação pendente aqui, ou recém-feita (a do outro aparelho pode ter saído antes de ver a daqui), junta as
-          // duas; sem nada recente, adota a do outro aparelho
-          const recente = Date.now() - (this.tGravou[n] || 0) < 15000;
-          // Cópia de antes de zerar ou restaurar (época mais velha que a daqui) chegando atrasada: fica de fora
-          if ((d.ep || 0) < (S.perfil.ep || 0)) return;
-          const antes = JSON.stringify(this.dados(n));
-          if ((this.timer[n] || this.gravando[n] || recente) && (d.ep || 0) === (S.perfil.ep || 0)) this.mesclar(n, d, true); else this.aplicar(n, d);
-          // A primeira notificação repete o que a leitura inicial já trouxe: sem mudança aqui, nada a redesenhar
-          if (JSON.stringify(this.dados(n)) !== antes) renderTudo();
-        }, (e) => { console.warn('assinatura encerrada', n, e && e.code); });
-      });
+      DOCS.forEach((n) => this.assinar(n));
     } catch (e) {
       console.warn('banco indisponível, usando o navegador', e);
       this.diag.leitura = 'erro ' + ((e && e.code) || '');
@@ -394,7 +436,7 @@ const Store = {
     } catch (e) {
       this.erro = (e && e.code) || 'erro';
       this.diag.gravacao = 'erro ' + this.erro;
-      if (e && ['invalid_argument', 'transform_error', 'revoked', 'not_granted', 'capability_disabled', 'capability_removed'].includes(e.code)) this.modo = 'local';
+      if (e && SEM_VOLTA.includes(e.code)) this.modo = 'local';
       if (e && (e.code === 'unavailable' || e.code === 'resource_exhausted')) setTimeout(() => this.salvar(n), 3000 + Math.random() * 3000);
       atualizarRodapeSync();
     } finally {

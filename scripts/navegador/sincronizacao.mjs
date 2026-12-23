@@ -28,13 +28,17 @@ async function cenario(nome, { nuvem, tNuvem, local, ui, atrasoMs = 0, acao, epN
     }
     window.__nuvem = JSON.parse(JSON.stringify(nuvem));
     window.__sets = [];
+    // Escutas registradas (viva: false depois de cancelada), falha forçada na gravação e gravações na cópia do navegador
+    window.__ass = []; window.__falhaSet = null; window.__ls = 0;
+    const gravarItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) { if (k === 'painel-anpd-v3') window.__ls++; return gravarItem.call(this, k, v); };
     const espera = (ms) => new Promise((r) => setTimeout(r, ms));
     // Como no claude.ai: o documento lido do banco vem congelado, inclusive por dentro
     const congelar = (o) => { if (o && typeof o === 'object') { Object.values(o).forEach(congelar); Object.freeze(o); } return o; };
     const doc = (n) => ({
       get: async () => { await espera(atrasoMs); const d = window.__nuvem[n]; return { exists: !!d, data: () => (d ? congelar({ dev: 'outro', t: tNuvem, v: 3, ep: epNuvem || 0, dados: JSON.parse(JSON.stringify(d)) }) : null) }; },
-      set: async (v) => { window.__sets.push(n); window.__nuvem[n] = JSON.parse(JSON.stringify(v.dados)); },
-      onSnapshot: () => () => {},
+      set: async (v) => { if (window.__falhaSet) throw Object.assign(new Error('falha'), { code: window.__falhaSet }); window.__sets.push(n); window.__nuvem[n] = JSON.parse(JSON.stringify(v.dados)); },
+      onSnapshot: (ok, err) => { const a = { n, ok, err, viva: true }; window.__ass.push(a); return () => { a.viva = false; }; },
     });
     const vazio = { get: async () => ({ docs: [] }), where: () => vazio, doc };
     window.claude = { use: async (nome) => (nome === 'db' ? { collection: () => vazio } : nome === 'user' ? { id: async () => 'u1' } : null) };
@@ -209,6 +213,64 @@ await cenario('Conta mais nova com o dia de hoje: leitura e baixa de dia ficam g
     local: { perfil: perfil({ xp: 650 }), itens: {}, cards: {}, simulados: [], pesquisa: {}, disc: {}, t: tl(agora - 600e3) },
   }, (r) => {
     conferir('o recomeço da conta não some', (r.local.perfil.recomecos || []).length === 1 && (r.nuvem.perfil.recomecos || []).length === 1, JSON.stringify(r.local.perfil.recomecos));
+  });
+}
+
+// Escutas da conta e gravações repetidas (auditoria de 12/2026)
+{
+  const tl = (x) => ({ perfil: x, itens: x, cards: x, simulados: x, pesquisa: x, discursivas: x });
+  const localVelho = () => ({ perfil: perfil({ xp: 100 }), itens: {}, cards: {}, simulados: [], pesquisa: {}, disc: {}, t: tl(agora - 86400e3) });
+  const escutas = (p) => p.evaluate(() => { const r = {}; for (const a of window.__ass) { r[a.n] = r[a.n] || { total: 0, vivas: 0 }; r[a.n].total++; if (a.viva) r[a.n].vivas++; } return r; });
+  // Notificação "de outro aparelho" pela escuta viva (ou pela cancelada, que um banco de verdade não chamaria mais)
+  const notificar = (p, n, dados, viva) => p.evaluate(({ n, dados, viva }) => {
+    const a = window.__ass.filter((x) => x.n === n && x.viva === viva).pop();
+    if (a) a.ok({ exists: true, data: () => ({ dev: 'outro', t: Date.now() + 60000, v: 3, ep: 0, dados }) });
+    return !!a;
+  }, { n, dados, viva });
+  const xpLocal = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).perfil.xp);
+
+  await cenario('Abertura com a conta: a cópia do navegador não é regravada a cada documento', {
+    nuvem: nuvemBase, tNuvem: agora - 600e3, local: localVelho(),
+    acao: async (p) => { await p.waitForTimeout(1200); p.__ls = await p.evaluate(() => window.__ls); },
+  }, async (r, p) => {
+    conferir('no máximo 4 gravações do navegador na abertura (eram 9 ou mais, uma por documento)', p.__ls >= 1 && p.__ls <= 4, String(p.__ls));
+    conferir('o progresso da conta chegou ao navegador', r.local.perfil.xp === 500 && r.local.simulados.length === 1, 'xp=' + r.local.perfil.xp);
+    const e = await escutas(p);
+    conferir('uma escuta por documento', Object.keys(e).length === 9 && Object.values(e).every((x) => x.total === 1 && x.vivas === 1), JSON.stringify(e));
+  });
+
+  await cenario('Nova tentativa depois de falha na gravação: a escuta antiga é cancelada', {
+    nuvem: nuvemBase, tNuvem: agora - 600e3, local: localVelho(),
+    acao: async (p) => {
+      await p.waitForTimeout(800);
+      await p.evaluate(() => { window.__falhaSet = 'revoked'; document.querySelector('[data-acao="tema-alternar"]').click(); });
+      await p.waitForTimeout(1800);
+      await p.evaluate(() => { window.__falhaSet = null; const b = document.createElement('button'); b.dataset.acao = 'tentar-gravar'; b.hidden = true; document.body.appendChild(b); b.click(); });
+    },
+  }, async (r, p) => {
+    const e = await escutas(p);
+    conferir('duas tentativas registraram escuta, e só a nova continua viva', Object.keys(e).length === 9 && Object.values(e).every((x) => x.total === 2 && x.vivas === 1), JSON.stringify(e));
+    conferir('a nova tentativa voltou a gravar na conta', r.sets.includes('perfil'), r.sets.join(','));
+    await notificar(p, 'perfil', perfil({ xp: 77777 }), false);
+    conferir('notificação da escuta cancelada é ignorada', (await xpLocal(p)) !== 77777, String(await xpLocal(p)));
+    await notificar(p, 'perfil', perfil({ xp: 4321 }), true);
+    conferir('a escuta viva continua trazendo o outro aparelho', (await xpLocal(p)) === 4321, String(await xpLocal(p)));
+  });
+
+  await cenario('Escuta que cai é refeita; sem permissão, não', {
+    nuvem: nuvemBase, tNuvem: agora - 600e3, local: localVelho(),
+    acao: async (p) => {
+      await p.waitForTimeout(800);
+      await p.evaluate(() => { for (const [n, code] of [['perfil', 'unavailable'], ['cards', 'revoked']]) window.__ass.find((x) => x.n === n).err({ code }); });
+      await p.waitForTimeout(3500);
+    },
+  }, async (r, p) => {
+    const e = await escutas(p);
+    conferir('perfil: a escuta que caiu foi cancelada e refeita', e.perfil.total === 2 && e.perfil.vivas === 1, JSON.stringify(e.perfil));
+    conferir('cards (permissão revogada): cancelada e não refeita', e.cards.total === 1 && e.cards.vivas === 0, JSON.stringify(e.cards));
+    conferir('as outras seguem com uma escuta só', Object.entries(e).every(([n, x]) => n === 'perfil' || n === 'cards' || (x.total === 1 && x.vivas === 1)), JSON.stringify(e));
+    await notificar(p, 'perfil', perfil({ xp: 4321 }), true);
+    conferir('a escuta refeita traz o que o outro aparelho gravou', (await xpLocal(p)) === 4321, String(await xpLocal(p)));
   });
 }
 
