@@ -135,3 +135,13 @@ test('nada de programação, banco de dados, mineração ou algoritmo de aprendi
     .filter(([id, t]) => id !== 'pf25-71' && TI.test(t || '')).map(([id]) => id); // pf25-71: conceito de dado estruturado
   assert.deepEqual(vazou, []);
 });
+
+// 23/12/2026: auditoria item a item contra o edital. Assuntos que nenhum item do cargo 3 sustenta e que tinham passado
+test('nada de Agenda 2030, DMA, auditoria governamental, gestão de pessoas, teoria dos jogos ou estratégia empresarial', () => {
+  const FORA_CARGO = /Agenda 2030|\bODS\b|\bESG\b|\bDMA\b|Regulamento dos Mercados Digitais|\bNBASP\b|achados? de auditoria|matriz de planejamento|equil[íi]brio de Nash|dilema do prisioneiro|cinco forças|matriz BCG|Maslow|Herzberg|Fayol|unbundling|gestão por competências/i;
+  const vazou = [...d.questoes.map((q) => [q.id, q.e + ' ' + q.c]), ...d.cloze.map((n) => [n.id, n.t]), ...d.glossario.map((g) => [g.t, g.t + ' ' + g.d]), ...d.trilhas.flatMap((t) => t.subtemas.map((s) => [s.id, JSON.stringify(s)]))]
+    .filter(([, t]) => FORA_CARGO.test(t || '')).map(([id]) => id);
+  assert.deepEqual(vazou, []);
+  // Conflito de interesses: só arts. 3º a 5º, 8º e 10 (com as remissões aos arts. 2º e 6º, I)
+  assert.deepEqual(d.questoes.filter((q) => q.l === 'lei12813' && !['2', '3', '4', '5', '6', '8', '10'].includes(q.art)).map((q) => q.id), []);
+});
