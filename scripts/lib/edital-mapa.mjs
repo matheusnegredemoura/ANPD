@@ -61,9 +61,9 @@ export const MAPA = {
   'RA 11': { s: ['rg-agencias', 'reg-agencias'], t: ['federa|Uni[ãa]o|Anatel|Aneel|ANP|ANS|Anvisa|ANA|Ancine|ANTT|Antaq|ANAC|ANM|ANPD|agências? (?:reguladoras? )?federa'] },
   'RA 11.1': { n: ['lei13848:1..3'], s: ['rg-agencias', 'reg-agencias'], t: ['autarquia|natureza jur[íi]dica|estrutura|fun[çc][ãa]o|compet[êe]ncia'] },
   'RA 11.2': { n: ['lei13848:3'], s: ['rg-agencias', 'reg-agencias'], t: ['autonomia|poder normativo|independ[êe]ncia|aus[êe]ncia de tutela|subordina[çc][ãa]o hier[áa]rquica|normatiza'] },
-  'RA 12': { b: ['ia', 'regulacao-teoria', 'gestao-publica'], t: ['transforma[çc][ãa]o digital'] },
-  'RA 12.1': { b: ['ia', 'regulacao-teoria', 'gestao-publica'], t: ['intelig[êe]ncia artificial|\\bIA\\b|algoritm|tecnologias? digita|SupTech|RegTech|ci[êe]ncia de dados|big data|aprendizado de m[áa]quina|automa[çc][ãa]o', 'regula|fiscaliza|setor p[úu]blico|administra[çc][ãa]o p[úu]blica|governo|ag[êe]ncia|[óo]rg[ãa]o p[úu]blico'] },
-  'RA 12.2': { b: ['ia'], s: ['dados-ia'], t: ['risco|vi[ée]s|discrimina|opacidade|explicab|limita|alucina|erro|seguran[çc]a|ataque|injeção|deepfake'] },
+  'RA 12': { s: ['rg-tecnologia'], b: ['ia', 'regulacao-teoria', 'gestao-publica'], t: ['transforma[çc][ãa]o digital'] },
+  'RA 12.1': { s: ['rg-tecnologia'], b: ['ia', 'regulacao-teoria', 'gestao-publica'], t: ['intelig[êe]ncia artificial|\\bIA\\b|algoritm|tecnologias? digita|SupTech|RegTech|ci[êe]ncia de dados|big data|aprendizado de m[áa]quina|automa[çc][ãa]o|rob[ôo]', 'regula|fiscaliza|setor p[úu]blico|administra[çc][ãa]o p[úu]blica|governo|ag[êe]ncia|[óo]rg[ãa]o p[úu]blico'] },
+  'RA 12.2': { b: ['ia'], s: ['rg-tecnologia'], t: ['risco|vi[ée]s|discrimina|opacidade|explica|transpar[êe]ncia|atendimento presencial|limita|alucina|erro|seguran[çc]a|ataque|injeção|deepfake'] },
   'RA 13': { n: ['lindb:20..30', 'dec9830'], s: ['adm-lindb'] },
   'RA 14': { n: ['lei13874'] },
 
@@ -177,7 +177,7 @@ export const MAPA = {
   'MP 3.4': { b: ['economia', 'dados-bi'], s: ['gp-dados', 'ec-estatistica'], t: ['coleta|amostragem|amostra|tratamento de dados|limpeza|question[áa]rio|entrevista|\\bETL\\b|minera[çc][ãa]o|outlier|dados faltantes'] },
   'MP 4.1': { b: ['economia', 'dados-bi'], s: ['ec-estatistica', 'ec-avaliacao'], t: ['correla|causal|causalidade|contrafactual|esp[úu]ri|confus[ãa]o|vari[áa]vel omitida'] },
   'MP 4.2': { b: ['economia', 'dados-bi'], s: ['ec-estatistica'], t: ['regress|infer[êe]ncia|intervalo de confian|teste de hip[óo]tese|p-valor|valor-p|signific[âa]ncia|estimador|m[íi]nimos quadrados|erro (?:do )?tipo'] },
-  'MP 4.3': { b: ['economia', 'dados-bi', 'ia'], s: ['ec-estatistica', 'gp-dados', 'dados-ia'], t: ['padr[õo]es|tend[êe]ncia|s[ée]ries? tempora|minera[çc][ãa]o|cluster|agrupamento|sazonal|classifica[çc][ãa]o'] },
+  'MP 4.3': { b: ['economia', 'dados-bi', 'ia'], s: ['ec-estatistica', 'gp-dados'], t: ['padr[õo]es|tend[êe]ncia|s[ée]ries? tempora|minera[çc][ãa]o|cluster|agrupamento|sazonal|classifica[çc][ãa]o'] },
   'MP 4.4': { b: ['economia', 'dados-bi'], s: ['ec-estatistica', 'ec-avaliacao'], t: ['validade (?:interna|externa)|vi[ée]s|limita[çc]|endogeneidade|vari[áa]vel omitida|sele[çc][ãa]o amostral|confiabilidade|generaliza'] },
   'MP 5': { s: ['ec-avaliacao', 'gp-politicas'], t: ['avalia[çc][ãa]o de pol[íi]ticas|avalia[çc][ãa]o (?:ex ante|ex post)'] },
   'MP 5.1': { s: ['ec-avaliacao', 'gp-estrategia'], b: ['gestao-publica', 'economia'], t: ['indicador|m[ée]trica|\\bKPI|desempenho|efici[êe]ncia|efic[áa]cia|efetividade'] },
@@ -229,7 +229,7 @@ export const MAPA = {
   'GP 6.2': { s: ['ge-digital'], b: ['gestao-publica'], n: ['lei14129:18..19'], t: ['usu[áa]rio|design de servi[çc]o|jornada|experi[êe]ncia do usu|\\bUX\\b|acessibilidade|linguagem simples'] },
   'GP 6.3': { s: ['gp-dados'], b: ['dados-bi'], n: ['lei14129:29..41', 'dec13201'], t: ['dado|interoperab|evid[êe]ncia|governan[çc]a de dados|qualidade de dados'] },
   'GP 6.4': { s: ['ge-digital'], b: ['gestao-publica'], t: ['digitaliza|automa[çc][ãa]o|redesenho|\\bRPA\\b|processo eletr[ôo]nico'] },
-  'GP 6.5': { b: ['ia'], s: ['dados-ia', 'ge-ia'], t: ['IA generativa|generativ|supervis[ãa]o humana|alucina|verifica[çc][ãa]o|setor p[úu]blico|administra[çc][ãa]o p[úu]blica|sigil|\\bLLM|modelos? de linguagem|prompt'] },
+  'GP 6.5': { b: ['ia'], s: ['ge-ia'], t: ['IA generativa|generativ|supervis[ãa]o humana|alucina|verifica[çc][ãa]o|setor p[úu]blico|administra[çc][ãa]o p[úu]blica|sigil|\\bLLM|modelos? de linguagem|prompt'] },
 
   // ---------- Direito constitucional e administrativo ----------
   'DC 1': { s: ['adm-principios', 'adm-poderes', 'const-adm-publica'], n: ['cf88:37'] },

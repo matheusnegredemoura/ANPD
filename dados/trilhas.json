@@ -3956,18 +3956,19 @@
     {
       "id": "regulacao",
       "nome": "Regulação do zero",
-      "resumo": "Por que o Estado regula, como funcionam as agências e como a ANPD fiscaliza, na ordem em que a matéria faz sentido para quem começa.",
+      "resumo": "Por que o Estado regula, como funcionam as agências, como a ANPD fiscaliza e o que a tecnologia muda nisso, na ordem em que a matéria faz sentido para quem começa.",
       "subtemas": [
         {
           "id": "rg-por-que",
           "nome": "Por que e como o Estado regula",
-          "resumo": "Ordem econômica na Constituição, formas de atuação do Estado e as falhas de mercado que justificam regular.",
+          "resumo": "Ordem econômica na Constituição, formas de atuação do Estado, falhas de mercado e barreiras de entrada, falhas de governo, desregulação e re-regulação.",
           "simples": "No Brasil, a regra é a livre iniciativa: quem produz e vende são as empresas, e o Estado só explora atividade econômica diretamente em casos excepcionais (CF, art. 173). No resto, ele atua como regulador: fiscaliza, incentiva e planeja (art. 174). Regular faz sentido quando o mercado sozinho falha: no monopólio natural, quando uma atividade prejudica terceiros (externalidade), quando ninguém tem incentivo para pagar por algo de uso comum (bens públicos) ou quando um lado sabe muito mais que o outro (assimetria de informação).",
           "artigos": [
             "cf88:170",
             "cf88:173",
             "cf88:174",
-            "cf88:175"
+            "cf88:175",
+            "lei13874:4"
           ],
           "licao": {
             "ideia": "Na Constituição, a regra é a **livre iniciativa**: o Estado só explora atividade econômica diretamente em casos excepcionais e, no mais, atua como **agente normativo e regulador**. Regular se justifica quando o mercado sozinho falha: monopólio natural, externalidades, bens públicos e assimetria de informação.",
@@ -4002,15 +4003,25 @@
                   "f": [
                     "monopólio natural",
                     "externalidades",
-                    "bens públicos",
-                    "assimetria de informação"
+                    "bens públicos e bens comuns",
+                    "assimetria de informação",
+                    "barreiras de entrada"
                   ]
                 },
                 {
                   "t": "Falhas de governo",
                   "f": [
-                    "captura",
-                    "custo e excesso de regras"
+                    "meta interna no lugar do fim público",
+                    "efeito não previsto",
+                    "custo sem sinal",
+                    "captura"
+                  ]
+                },
+                {
+                  "t": "Mudar a dose",
+                  "f": [
+                    "desregular: retirar controles",
+                    "re-regular: voltar a disciplinar"
                   ]
                 }
               ]
@@ -4074,6 +4085,11 @@
                       "iluminação pública, defesa nacional"
                     ],
                     [
+                      "**bem comum** (recurso comum)",
+                      "rival, mas de acesso difícil de impedir: cada um usa o máximo que pode, e o recurso se esgota",
+                      "cardume em mar aberto, água subterrânea"
+                    ],
+                    [
                       "**assimetria de informação**",
                       "uma parte sabe muito mais que a outra",
                       "o titular não sabe o que a empresa faz com seus dados"
@@ -4082,6 +4098,98 @@
                 },
                 "atencao": "Assimetria de informação tem dois efeitos clássicos: **seleção adversa** (informação escondida **antes** do contrato) e **risco moral** (comportamento escondido **depois** do contrato).",
                 "porque": "Em cada falha, o preço deixa de transmitir a informação certa e o mercado entrega quantidade ou qualidade erradas. A proteção de dados é um caso típico de assimetria e de externalidade: o titular não vê o tratamento, e o dano de um incidente se espalha."
+              },
+              {
+                "t": "Barreiras de entrada",
+                "texto": "**Barreira de entrada** é o que dificulta a chegada de um concorrente novo. Sem a ameaça de novos rivais, quem já está no mercado pode cobrar mais e melhorar menos.",
+                "tabela": {
+                  "cab": [
+                    "Tipo",
+                    "De onde vem",
+                    "Exemplo"
+                  ],
+                  "linhas": [
+                    [
+                      "**Estrutural**",
+                      "do próprio mercado: tecnologia, custo, tamanho",
+                      "economia de escala, efeito de rede, investimento irrecuperável"
+                    ],
+                    [
+                      "**Legal**",
+                      "de uma norma ou de um ato do Estado",
+                      "patente, licença, exigência de autorização"
+                    ],
+                    [
+                      "**Estratégica**",
+                      "de conduta da empresa instalada para **desanimar** o rival",
+                      "contrato de exclusividade longo, excesso de capacidade mantido como ameaça"
+                    ]
+                  ]
+                },
+                "depois": "Dois autores: para **Bain**, a barreira é o que permite à empresa instalada cobrar acima do preço competitivo sem atrair rivais. Para **Stigler**, a noção é mais estreita: só é barreira o custo que o **novato** suporta e o **instalado não** suportou.",
+                "atencao": "Fatia de mercado grande é **indício**, não prova, de poder de mercado. Se entrar é fácil e barato, o preço alto atrai rivais e não se sustenta."
+              },
+              {
+                "t": "Custo fixo × custo irrecuperável",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Custo fixo",
+                    "Custo irrecuperável (afundado)"
+                  ],
+                  "linhas": [
+                    [
+                      "O que é",
+                      "não muda com a quantidade produzida",
+                      "não volta se a empresa desistir"
+                    ],
+                    [
+                      "Pergunta",
+                      "quanto pago mesmo sem produzir?",
+                      "quanto perco se sair?"
+                    ],
+                    [
+                      "Exemplo",
+                      "o aluguel do galpão, que se pode devolver",
+                      "o túnel escavado, que só serve ali"
+                    ]
+                  ]
+                },
+                "porque": "O que mais assusta o novato é o que ele **não recupera**. Máquina que se revende bem custa caro, mas prende pouco.",
+                "atencao": "O custo fixo pesa mais no pequeno, porque se divide por menos unidades. Por isso uma exigência igual para todos, criada para proteger o consumidor, pode também **afastar pequenos concorrentes**. A mesma regra corrige uma falha e agrava outra."
+              },
+              {
+                "t": "Rede, troca e dados: as barreiras do mercado digital",
+                "lista": [
+                  "**Efeito de rede**: o serviço vale mais quanto mais gente usa. O novato chega vazio, e ninguém quer ser o primeiro.",
+                  "**Custo de troca**: o que o usuário perde ao mudar de serviço, como histórico, arquivos e reputação.",
+                  "**Dados acumulados**: o uso por um não gasta o dado, mas o dono pode **impedir o acesso** dos outros. Se não há base equivalente, vira vantagem difícil de alcançar."
+                ],
+                "tabela": {
+                  "cab": [
+                    "Remédio",
+                    "O que faz",
+                    "Ataca"
+                  ],
+                  "linhas": [
+                    [
+                      "**Portabilidade**",
+                      "o usuário leva os seus dados",
+                      "o custo de troca"
+                    ],
+                    [
+                      "**Interoperabilidade**",
+                      "os serviços conversam entre si",
+                      "o efeito de rede"
+                    ]
+                  ]
+                },
+                "atencao": "Levar os arquivos não leva os amigos: a portabilidade sozinha não vence o efeito de rede."
+              },
+              {
+                "t": "Quando a barreira nasce da própria norma",
+                "texto": "A Lei da Liberdade Econômica manda a administração evitar o **abuso do poder regulatório**. Entre as condutas proibidas, está redigir enunciados que **impeçam a entrada de novos competidores** nacionais ou estrangeiros (Lei 13.874, art. 4º, II).",
+                "atencao": "O mesmo artigo ressalva o que se faz em **estrito cumprimento a previsão explícita em lei**. Se a restrição está na lei e o regulamento só a cumpre, a barreira existe, mas o abuso não."
               },
               {
                 "t": "Formas e tipos de regulação",
@@ -4105,8 +4213,87 @@
                     ]
                   ]
                 },
-                "depois": "Regular também pode falhar (falhas de governo): custo excessivo, regra que não resolve o problema e captura do regulador. Daí as ferramentas das próximas aulas, como a AIR e a participação social.",
+                "depois": "A corregulação fica no meio: o setor ajuda a escrever a regra, e o Estado aprova, fiscaliza e pode punir.",
                 "ex": "A ANPD faz regulação transversal: a LGPD vale para bancos, hospitais, aplicativos e governo ao mesmo tempo, por isso a lei manda a ANPD se articular com os reguladores setoriais (art. 55-J, § 3º)."
+              },
+              {
+                "t": "Falhas de governo",
+                "texto": "O mercado falha, e o Estado também. **Falha de governo** é a intervenção que não resolve o problema, custa mais do que vale ou cria outro. Charles Wolf organizou as causas mais citadas:",
+                "tabela": {
+                  "cab": [
+                    "Causa (Wolf)",
+                    "Em palavras simples",
+                    "Sinal"
+                  ],
+                  "linhas": [
+                    [
+                      "**Custo separado da receita**",
+                      "quem paga o imposto não é quem usa o serviço, e ninguém percebe o desperdício",
+                      "o gasto sobe, a qualidade não, e ninguém reclama"
+                    ],
+                    [
+                      "**Internalidades**",
+                      "o órgão troca o fim público por metas próprias",
+                      "festejar o tamanho da equipe em vez do problema resolvido"
+                    ],
+                    [
+                      "**Externalidades derivadas**",
+                      "a intervenção causa efeito que não se previu, sobre terceiros",
+                      "a regra protege um grupo e encarece o serviço de outro"
+                    ],
+                    [
+                      "**Desigualdade de poder**",
+                      "a intervenção dá a alguns o poder de distribuir vantagens",
+                      "favorecimento de quem tem acesso"
+                    ]
+                  ]
+                },
+                "lista": [
+                  "**Captura**: o regulador passa a decidir pelo interesse do setor regulado.",
+                  "**Busca de renda** (Tullock): grupos gastam para conseguir ou manter um privilégio. O gasto em si já é perda para a sociedade, porque esse esforço não produz nada; soma-se à perda causada pelo privilégio."
+                ],
+                "atencao": "Tarifa que favoreceu a empresa **não prova** captura. A agência pode ter errado porque a empresa sabia mais do que ela (assimetria de informação). Captura é decidir **orientado pelo interesse** do setor.",
+                "porque": "Achar uma falha de mercado não basta para regular: é preciso comparar o mercado imperfeito com o governo imperfeito. É para isso que serve a análise de impacto regulatório (AIR)."
+              },
+              {
+                "t": "Regular, desregular e re-regular",
+                "tabela": {
+                  "cab": [
+                    "Conceito",
+                    "O que é"
+                  ],
+                  "linhas": [
+                    [
+                      "**Regulação**",
+                      "o Estado disciplina e controla a atividade"
+                    ],
+                    [
+                      "**Desregulação**",
+                      "o Estado **retira ou reduz** controles, como o de preço ou o de entrada"
+                    ],
+                    [
+                      "**Re-regulação**",
+                      "o Estado **volta a disciplinar** o setor diante dos problemas surgidos, com os controles antigos **ou com outros novos**"
+                    ]
+                  ]
+                },
+                "par": [
+                  {
+                    "nao": "Vendeu a estatal, logo desregulou.",
+                    "sim": "Vender a estatal é **desestatizar**. Se o comprador fica sob tarifa e metas da agência, há desestatização com regulação.",
+                    "porque": "Uma decisão é sobre **quem** faz a atividade; a outra, sobre **quanto controle** há sobre ela. Uma pode existir sem a outra."
+                  },
+                  {
+                    "nao": "Juntou as normas e acabou com o formulário repetido, logo desregulou.",
+                    "sim": "Isso é **simplificação**: cumprir ficou mais barato, mas as obrigações continuam.",
+                    "porque": "Só há desregulação quando sai o **controle**, não a papelada."
+                  },
+                  {
+                    "nao": "O setor escreveu o código de conduta, logo o Estado saiu.",
+                    "sim": "Se o Estado homologa, fiscaliza e pune, é **corregulação**.",
+                    "porque": "Olhe quem **controla**, não quem redige."
+                  }
+                ]
               }
             ]
           },
@@ -4115,13 +4302,23 @@
             "Exploração direta pelo Estado só por segurança nacional ou relevante interesse coletivo (art. 173).",
             "Estado regulador: fiscalização, incentivo e planejamento (determinante para o público, indicativo para o privado).",
             "Falhas de mercado: monopólio natural, externalidades, bens públicos e assimetria de informação.",
-            "Seleção adversa é antes do contrato; risco moral, depois."
+            "Seleção adversa é antes do contrato; risco moral, depois.",
+            "Bem público: não rival e não excludente. Bem comum: **rival** e difícil de excluir, por isso se esgota.",
+            "Barreira de entrada: estrutural (do mercado), legal (da norma) ou estratégica (de conduta para afastar rivais).",
+            "Custo irrecuperável é o que se perde ao sair; é ele que mais trava a entrada.",
+            "Falhas de governo (Wolf): custo separado da receita, internalidades, externalidades derivadas e desigualdade de poder.",
+            "Desregular é retirar controle; desestatizar é passar a atividade ao setor privado; re-regular é voltar a disciplinar, sem precisar repetir a regra antiga."
           ],
           "armadilhas": [
             "Dizer que o planejamento estatal é determinante para o setor privado.",
             "Tratar monopólio natural como monopólio criado por lei.",
             "Trocar seleção adversa por risco moral.",
-            "Dizer que a exploração direta de atividade econômica pelo Estado é livre."
+            "Dizer que a exploração direta de atividade econômica pelo Estado é livre.",
+            "Tratar investimento alto como sinônimo de custo irrecuperável.",
+            "Deduzir poder de mercado só da fatia de vendas, sem olhar se é fácil entrar.",
+            "Confundir internalidades (metas internas do órgão) com externalidades (efeitos sobre terceiros).",
+            "Tratar privatização ou simplificação de normas como desregulação.",
+            "Dizer que decisão favorável à empresa prova a captura da agência."
           ],
           "blocos": [
             "regulacao-teoria",
@@ -4738,6 +4935,393 @@
             "orientação",
             "preventiv",
             "repressiv"
+          ]
+        },
+        {
+          "id": "rg-tecnologia",
+          "nome": "Transformação digital e regulação: dados e IA na fiscalização",
+          "resumo": "Como a agência usa dados, robôs e inteligência artificial para regular e fiscalizar, e o que pode dar errado: dado ruim, alarme falso, viés, modelo que envelhece, decisão sem motivo e dependência do fornecedor.",
+          "simples": "Uma agência tem poucos fiscais e milhares de empresas para acompanhar. A tecnologia ajuda a escolher onde olhar primeiro: o sistema recebe dados das empresas, compara, dá uma nota de risco e avisa quando algo foge do comum. Mas o aviso é só uma pista. O sistema aprende com dados do passado, que podem ser ruins ou parciais, e acusa muita gente que está em ordem. Por isso o fiscal apura antes de punir, a decisão explica os fatos e a norma, e quem não usa internet continua sendo atendido.",
+          "artigos": [
+            "lei14129:3",
+            "lei13848:9",
+            "lei9784:50",
+            "lindb:28",
+            "lgpd:7",
+            "lgpd:20"
+          ],
+          "licao": {
+            "ideia": "A tecnologia ajuda a agência a decidir **onde olhar**; ela não decide **quem é culpado**. O sistema aponta, a pessoa apura, e o ato continua precisando de fatos, de norma e de alguém que responda por ele.",
+            "mapa": {
+              "centro": "Tecnologia na regulação",
+              "ramos": [
+                {
+                  "t": "Quem usa",
+                  "f": [
+                    "SupTech: a autoridade",
+                    "RegTech: a empresa regulada"
+                  ]
+                },
+                {
+                  "t": "Para quê",
+                  "f": [
+                    "receber e cruzar dados",
+                    "escolher por risco",
+                    "vigiar e triar"
+                  ]
+                },
+                {
+                  "t": "Erros do sistema",
+                  "f": [
+                    "alarme falso",
+                    "infrator que escapa",
+                    "limiar: troca um pelo outro"
+                  ]
+                },
+                {
+                  "t": "Problemas do dado",
+                  "f": [
+                    "qualidade ruim",
+                    "viés e variável substituta",
+                    "retroalimentação",
+                    "deriva"
+                  ]
+                },
+                {
+                  "t": "Problemas do ato",
+                  "f": [
+                    "opacidade × motivação",
+                    "supervisão só no papel",
+                    "prova sem registro"
+                  ]
+                },
+                {
+                  "t": "Problemas do órgão",
+                  "f": [
+                    "dependência do fornecedor",
+                    "exclusão digital"
+                  ]
+                }
+              ]
+            },
+            "partes": [
+              {
+                "t": "O que muda quando a regulação fica digital",
+                "texto": "Digitalizar é trocar o papel pela tela. **Transformação digital** é mudar o modo de trabalhar: em vez de esperar o relatório anual e a denúncia, a agência recebe dados o ano todo e age antes de o problema crescer.",
+                "tabela": {
+                  "cab": [
+                    "Etapa",
+                    "Antes",
+                    "Com dados e tecnologia"
+                  ],
+                  "linhas": [
+                    [
+                      "Receber informação",
+                      "formulário e ofício",
+                      "envio automático, em formato padrão"
+                    ],
+                    [
+                      "Escolher quem fiscalizar",
+                      "rodízio ou denúncia",
+                      "**nota de risco** de cada empresa"
+                    ],
+                    [
+                      "Acompanhar",
+                      "visita de tempos em tempos",
+                      "**monitoramento** contínuo, com alertas"
+                    ],
+                    [
+                      "Tratar denúncias",
+                      "leitura uma a uma, por ordem de chegada",
+                      "**triagem** automática por assunto e urgência"
+                    ],
+                    [
+                      "Regular",
+                      "opinião e estudo pontual",
+                      "evidência sobre o efeito da norma"
+                    ]
+                  ]
+                },
+                "porque": "O número de fiscais não cresce no ritmo do mercado. Usar dados serve para gastar o tempo deles onde o risco é maior."
+              },
+              {
+                "t": "SupTech × RegTech",
+                "texto": "**Regra:** pergunte **quem usa** a ferramenta e **para quê**.",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "SupTech",
+                    "RegTech"
+                  ],
+                  "linhas": [
+                    [
+                      "De onde vem o nome",
+                      "tecnologia de **supervisão**",
+                      "tecnologia de **regulação**"
+                    ],
+                    [
+                      "Quem usa",
+                      "a **autoridade**",
+                      "a **empresa regulada**"
+                    ],
+                    [
+                      "Para quê",
+                      "supervisionar e fiscalizar",
+                      "cumprir as obrigações e prestar contas"
+                    ],
+                    [
+                      "Exemplo",
+                      "painel da agência que compara as empresas e acende alertas",
+                      "programa da empresa que confere prazos e monta o relatório obrigatório"
+                    ]
+                  ]
+                },
+                "mnemo": "**Sup** de **sup**ervisor. A outra fica com o regulado.",
+                "atencao": "Os mesmos dados podem passar pelas duas: a empresa os envia com RegTech, e a agência os analisa com SupTech. O dado não define o nome; o usuário define. Há textos que usam RegTech em sentido amplo, para toda tecnologia ligada à regulação; no par, vale a divisão da tabela."
+              },
+              {
+                "t": "Regra escrita × modelo que aprende",
+                "texto": "Nem toda ferramenta é inteligência artificial que aprende. O problema escolhe a técnica.",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Sistema de regras",
+                    "Aprendizado de máquina"
+                  ],
+                  "linhas": [
+                    [
+                      "Como funciona",
+                      "alguém escreve o critério: “se passou do prazo, avise”",
+                      "o sistema tira o padrão de exemplos do passado"
+                    ],
+                    [
+                      "Bom para",
+                      "o que já se sabe conferir: prazo, campo vazio, valor acima do teto",
+                      "o que ninguém soube descrever: combinações e comportamentos novos"
+                    ],
+                    [
+                      "Explicar o resultado",
+                      "fácil: aponta-se a regra",
+                      "mais difícil"
+                    ]
+                  ]
+                },
+                "depois": "A **detecção de anomalias** procura o que foge do padrão. Fugir do padrão não é infringir: a empresa pode só ser diferente das outras.",
+                "atencao": "Prever não é explicar. Se o modelo descobre que empresas com certa característica têm mais problemas, isso mostra que as duas coisas **andam juntas**, não que uma **causa** a outra. Obrigar todas a mudar a característica pode não resolver nada."
+              },
+              {
+                "t": "Escolher por risco sem ficar cego",
+                "texto": "**Fiscalização baseada em risco** é dar mais atenção a quem tem mais chance de causar dano ou pode causar dano maior. O sistema calcula uma nota, e a agência olha primeiro as mais altas.",
+                "passos": [
+                  "**Juntar** os dados: denúncias, incidentes, histórico, tamanho, tipo de dado tratado.",
+                  "**Dar a nota** de risco a cada empresa.",
+                  "**Fiscalizar** as notas mais altas.",
+                  "**Sortear** algumas de nota baixa e fiscalizar também.",
+                  "**Comparar** o que se encontrou com a nota e corrigir o modelo."
+                ],
+                "porque": "O sorteio parece desperdício, porque acha menos irregularidade. Mas é ele que mostra **o que o modelo não vê**. Quem só olha onde o sistema aponta nunca descobre o que ele deixou passar."
+              },
+              {
+                "t": "Alarme falso e infrator que escapa",
+                "tabela": {
+                  "cab": [
+                    "Erro",
+                    "O que houve",
+                    "Quem paga"
+                  ],
+                  "linhas": [
+                    [
+                      "**Falso positivo**",
+                      "o sistema apontou, mas a empresa estava em ordem",
+                      "a empresa regular e o tempo do fiscal"
+                    ],
+                    [
+                      "**Falso negativo**",
+                      "a empresa infringiu, e o sistema não apontou",
+                      "a sociedade"
+                    ]
+                  ]
+                },
+                "texto": "O sistema erra de dois jeitos, e diminuir um costuma aumentar o outro. O **limiar** é a nota a partir da qual ele aponta.",
+                "lista": [
+                  "**Subir o limiar**: menos apontamentos, em geral mais certeiros; em troca, mais infratores escapam.",
+                  "**Baixar o limiar**: escapam menos infratores; em troca, mais alarme falso.",
+                  "Escolher o limiar é decidir **qual erro custa mais**. É decisão da agência, não do programador."
+                ],
+                "atencao": "Dois números parecidos: **precisão** é, dos apontados, quantos eram mesmo infratores; **revocação** (ou sensibilidade) é, dos infratores que existem, quantos foram apontados."
+              },
+              {
+                "t": "A conta que engana: a taxa de base",
+                "texto": "**Taxa de base** é quão comum a infração é no setor inteiro. Se ela é rara, até um bom sistema acusa mais inocente do que culpado.",
+                "ex": "Um setor tem **2.000 empresas**, e **40** são irregulares. O sistema acha 36 das 40 (90%) e aponta por engano 5% das 1.960 regulares, que são **98**. Total de apontadas: 36 + 98 = **134**. Só 36 em 134, perto de **27%**, são irregulares.",
+                "porque": "São poucos culpados e muitos inocentes: um erro pequeno sobre um grupo enorme dá um número grande.",
+                "atencao": "“O sistema acha 90% dos infratores” **não** quer dizer “quem foi apontado tem 90% de chance de ser infrator”. O apontamento serve para **abrir a apuração**, nunca para presumir a culpa."
+              },
+              {
+                "t": "Quando o problema está nos dados",
+                "tabela": {
+                  "cab": [
+                    "Problema",
+                    "O que acontece",
+                    "O que ajuda"
+                  ],
+                  "linhas": [
+                    [
+                      "**Qualidade do dado**",
+                      "campo vazio, cadastro velho, erro de digitação: a conclusão sai errada",
+                      "conferir a origem e corrigir a base"
+                    ],
+                    [
+                      "**Viés**",
+                      "o passado foi parcial, e o modelo repete a parcialidade",
+                      "checar se os grupos estão bem representados e comparar os erros entre eles"
+                    ],
+                    [
+                      "**Variável substituta** (proxy)",
+                      "tirou-se a coluna sensível, mas outra conta a mesma história: a escola ou o endereço revelam a renda",
+                      "testar o resultado por grupo, não só apagar a coluna"
+                    ],
+                    [
+                      "**Retroalimentação**",
+                      "o modelo manda olhar sempre os mesmos, encontra problema neles e “confirma” que são os piores",
+                      "trazer dado de fora do círculo, como o do sorteio"
+                    ],
+                    [
+                      "**Deriva**",
+                      "o mundo mudou e o modelo ficou igual: ele envelhece sem ninguém mexer nele",
+                      "medir o acerto o tempo todo, não só na estreia"
+                    ]
+                  ]
+                },
+                "atencao": "Dado **novo** não é dado **representativo**: treinar de novo com o que o próprio modelo escolheu reforça o vício. E, para medir se um grupo sofre mais erro, é preciso alguma informação sobre quem é de cada grupo."
+              },
+              {
+                "t": "Opacidade: explicar o modelo não é motivar o ato",
+                "texto": "**Opacidade** é não se conseguir entender por que o modelo chegou à resposta (a “caixa-preta”). Há técnicas que mostram o que mais pesou na nota. Elas ajudam, mas respondem a outra pergunta.",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Explicação do modelo",
+                    "Motivação do ato"
+                  ],
+                  "linhas": [
+                    [
+                      "Pergunta",
+                      "por que o sistema apontou esta empresa?",
+                      "o que ela fez e que norma descumpriu?"
+                    ],
+                    [
+                      "Conteúdo",
+                      "os fatores que mais pesaram",
+                      "os **fatos** e os **fundamentos jurídicos**"
+                    ],
+                    [
+                      "De onde vem o dever",
+                      "boa prática; nas decisões automatizadas com dados pessoais, a LGPD manda informar critérios e procedimentos (art. 20, § 1º)",
+                      "Lei 9.784, art. 50: entre outros, atos que imponham deveres ou **sanções** (II)"
+                    ]
+                  ]
+                },
+                "atencao": "“O sistema indicou” não é motivo de multa. O apontamento explica **por que se olhou**; só a apuração mostra **por que se puniu**."
+              },
+              {
+                "t": "Supervisão humana de verdade",
+                "texto": "Pôr uma pessoa para clicar em “aprovar” não basta. **Viés de automação** é a tendência de aceitar o que a máquina diz sem conferir.",
+                "par": [
+                  {
+                    "nao": "O servidor vê só a nota final, tem segundos por caso e precisa se justificar quando discorda.",
+                    "sim": "O servidor vê os documentos do caso, tem tempo e pode discordar com a mesma facilidade com que concorda.",
+                    "porque": "Se discordar é difícil, todo mundo concorda. A taxa de concordância passa a medir o cansaço, não o acerto do sistema."
+                  }
+                ],
+                "depois": "Para saber se o sistema acerta, confira uma amostra **sem olhar antes** a resposta dele.",
+                "atencao": "A culpa não passa para a máquina. O agente público responde pessoalmente por suas decisões ou opiniões técnicas em caso de **dolo ou erro grosseiro** (LINDB, art. 28). Usar o sistema não é, por si, erro grosseiro; ignorar um aviso claro de falha pode ser."
+              },
+              {
+                "t": "Prova, segurança e fornecedor",
+                "tabela": {
+                  "cab": [
+                    "Risco",
+                    "Em palavras simples",
+                    "Cuidado"
+                  ],
+                  "linhas": [
+                    [
+                      "**Prova digital frágil**",
+                      "o robô salvou a tela, mas ninguém sabe quando, onde nem como",
+                      "guardar data, endereço, método e um meio de mostrar que o arquivo não mudou"
+                    ],
+                    [
+                      "**Instrução escondida**",
+                      "um documento enviado por terceiro traz uma ordem disfarçada para o assistente de IA (injeção de instruções)",
+                      "filtrar o que entra, limitar o que o sistema pode fazer e conferir com o original; isolar da internet não resolve, porque a ordem vem **dentro do documento**"
+                    ],
+                    [
+                      "**Dependência do fornecedor**",
+                      "trocar de empresa fica caro demais, e o órgão vira refém",
+                      "formato aberto, documentação, exportação dos dados e repasse do conhecimento"
+                    ]
+                  ]
+                },
+                "atencao": "Na dependência, nenhuma garantia sozinha resolve. Ter o código não adianta se ninguém consegue ler os dados ou operar o sistema."
+              },
+              {
+                "t": "A tecnologia não muda a regra",
+                "texto": "Na prova, o robô e a IA costumam ser o dado que distrai. A lei continua a mesma.",
+                "tabela": {
+                  "cab": [
+                    "Situação",
+                    "Regra que continua valendo"
+                  ],
+                  "linhas": [
+                    [
+                      "O robô coleta dado pessoal de página aberta",
+                      "é tratamento de dados: deve considerar a **finalidade**, a **boa-fé** e o **interesse público** que justificaram a publicação (LGPD, art. 7º, § 3º)"
+                    ],
+                    [
+                      "A IA organiza as contribuições da consulta pública",
+                      "os prazos não mudam: contribuições divulgadas em até **10 dias úteis** do fim da consulta; posição da agência em até **30 dias úteis** da **reunião** de deliberação final (Lei 13.848, art. 9º, §§ 4º e 5º)"
+                    ],
+                    [
+                      "O serviço foi para o aplicativo",
+                      "permanece a **possibilidade de atendimento presencial**, conforme as características, a relevância e o **público-alvo** do serviço (Lei 14.129, art. 3º, XVI)"
+                    ],
+                    [
+                      "O sistema decide sozinho, com dados pessoais, algo que afeta os interesses da pessoa",
+                      "ela pode pedir a **revisão** (LGPD, art. 20)"
+                    ]
+                  ]
+                },
+                "porque": "**Exclusão digital** é ficar sem o serviço por não ter internet, aparelho ou prática. Quem mais precisa do Estado costuma ser quem menos consegue usar o aplicativo."
+              },
+              {
+                "t": "Agora você",
+                "itens": [
+                  "lr-07",
+                  "lr-11",
+                  "lr-16"
+                ]
+              }
+            ]
+          },
+          "chave": [
+            "SupTech é da **autoridade**, para supervisionar; RegTech é da **empresa**, para cumprir e prestar contas.",
+            "O apontamento do sistema **prioriza** a apuração; não prova a infração.",
+            "Infração rara: mesmo um bom sistema pode apontar mais empresas regulares do que infratoras (taxa de base).",
+            "Subir o limiar reduz o alarme falso e deixa escapar mais infratores; baixar faz o contrário.",
+            "Sortear parte das fiscalizações mostra o que o modelo não vê e quebra a retroalimentação.",
+            "Deriva: o modelo não mudou, mas o mundo mudou. Medir o acerto é tarefa permanente.",
+            "Explicação do modelo **não substitui** a motivação do ato: fatos e fundamentos jurídicos (Lei 9.784, art. 50).",
+            "Quem assina responde por dolo ou erro grosseiro (LINDB, art. 28), com ou sem sistema."
+          ],
+          "armadilhas": [
+            "Chamar de RegTech toda ferramenta que envolva regulação: se quem usa é a agência, para fiscalizar, é SupTech.",
+            "Ler “encontra 90% dos infratores” como “90% dos apontados são infratores”.",
+            "Dizer que apagar raça ou renda dos dados acaba com a discriminação: outra variável pode fazer o papel delas.",
+            "Dizer que basta treinar de novo com dados recentes para corrigir o viés: se o próprio modelo escolheu os dados, o vício continua.",
+            "Dizer que a validação inicial vale para sempre se ninguém mexeu no modelo.",
+            "Tratar a pessoa que só confirma a tela como supervisão humana efetiva.",
+            "Tomar a associação que o modelo achou por relação de causa e efeito."
           ]
         }
       ]
@@ -10192,7 +10776,7 @@
         {
           "id": "gp-estrategia",
           "nome": "Gestão estratégica, indicadores e governança pública",
-          "resumo": "Planejamento estratégico, SWOT, BSC e os princípios de governança do Decreto 9.203/2017.",
+          "resumo": "Planejamento estratégico, estratégia deliberada e emergente, SWOT, PESTEL, OKR, BSC e os princípios de governança do Decreto 9.203/2017.",
           "simples": "Planejar estrategicamente é responder a três perguntas: aonde queremos chegar (missão e visão), onde estamos (análise SWOT, com forças e fraquezas internas e oportunidades e ameaças externas) e como medir o caminho (indicadores e Balanced Scorecard). No setor público, a governança avalia, direciona e monitora a gestão, para que ela sirva à sociedade; a gestão executa. O Decreto 9.203/2017 traz os princípios da governança pública federal.",
           "artigos": [
             "dec9203:3"
@@ -10207,14 +10791,15 @@
                   "f": [
                     "missão",
                     "visão",
-                    "valores"
+                    "valores",
+                    "estratégia deliberada × emergente"
                   ]
                 },
                 {
-                  "t": "Diagnóstico (SWOT)",
+                  "t": "Diagnóstico",
                   "f": [
-                    "forças e fraquezas: internas",
-                    "oportunidades e ameaças: externas"
+                    "SWOT: dentro e fora",
+                    "PESTEL: só fora, seis dimensões"
                   ]
                 },
                 {
@@ -10224,6 +10809,14 @@
                     "clientes",
                     "processos internos",
                     "aprendizado e crescimento"
+                  ]
+                },
+                {
+                  "t": "OKR",
+                  "f": [
+                    "objetivo em palavras",
+                    "resultado-chave em número",
+                    "iniciativa pode mudar"
                   ]
                 },
                 {
@@ -10249,6 +10842,30 @@
             },
             "partes": [
               {
+                "t": "Estratégia deliberada × emergente",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Deliberada",
+                    "Emergente"
+                  ],
+                  "linhas": [
+                    [
+                      "Como nasce",
+                      "é **planejada** antes e executada como se pensou",
+                      "**surge no caminho**, da prática e das respostas ao que aparece"
+                    ],
+                    [
+                      "Exemplo",
+                      "o plano de quatro anos previa abrir atendimento por vídeo, e ele foi aberto",
+                      "uma equipe testou o vídeo numa emergência, deu certo, e o órgão adotou"
+                    ]
+                  ]
+                },
+                "depois": "A distinção é de **Mintzberg**. A estratégia que se vê na prática costuma misturar as duas: parte do que se planejou, parte do que se aprendeu.",
+                "atencao": "Emergente **não** é falta de estratégia nem improviso sem rumo: é um padrão que se formou sem ter sido planejado."
+              },
+              {
                 "t": "SWOT",
                 "tabela": {
                   "cab": [
@@ -10272,10 +10889,101 @@
                 "atencao": "Lei nova que amplia as competências da agência é **oportunidade** (externa), não força. Quadro técnico qualificado é **força** (interna)."
               },
               {
+                "t": "PESTEL: o que acontece lá fora",
+                "texto": "A **PESTEL** é uma lista de seis lugares para olhar **fora** da organização. Cada letra é um tipo de força.",
+                "tabela": {
+                  "cab": [
+                    "Letra",
+                    "Dimensão",
+                    "Exemplo para uma agência"
+                  ],
+                  "linhas": [
+                    [
+                      "**P**",
+                      "política",
+                      "mudança de governo e de prioridades"
+                    ],
+                    [
+                      "**E**",
+                      "econômica",
+                      "inflação, juros, corte de orçamento"
+                    ],
+                    [
+                      "**S**",
+                      "social",
+                      "envelhecimento da população, novos hábitos"
+                    ],
+                    [
+                      "**T**",
+                      "tecnológica",
+                      "popularização de uma ferramenta nova"
+                    ],
+                    [
+                      "**E**",
+                      "ecológica (ambiental)",
+                      "seca, calor, desastre natural"
+                    ],
+                    [
+                      "**L**",
+                      "legal",
+                      "lei, decreto e decisão judicial; também o projeto que pode mudá-los"
+                    ]
+                  ]
+                },
+                "mnemo": "Classifique pela **força que age**, não pelo assunto nem por quem fez. Lei que obriga a reduzir poluição é **legal**, porque age como obrigação.",
+                "atencao": "Política × legal: disputa, apoio e prioridade são **política**; a norma é **legal**, mesmo que tenha vindo do governo. E norma **interna** do próprio órgão não entra: a PESTEL só olha para fora."
+              },
+              {
+                "t": "Da PESTEL para a SWOT",
+                "passos": [
+                  "**Listar** os fatores externos nas seis dimensões.",
+                  "**Avaliar** o impacto e a tendência de cada um **para aquele órgão**.",
+                  "**Ficar** com os poucos que importam.",
+                  "**Levar** esses para a SWOT, como oportunidade ou ameaça.",
+                  "**Completar** a SWOT com o que é de dentro: forças e fraquezas."
+                ],
+                "porque": "A letra diz a **natureza** do fator, não se ele é bom ou ruim. Dois órgãos podem ter a mesma lista e prioridades diferentes, porque o mesmo fato pesa de modo diferente em cada um.",
+                "atencao": "Um mesmo fator externo pode ser oportunidade **e** ameaça, se tem dois efeitos. O que não pode é fator externo virar força ou fraqueza."
+              },
+              {
                 "t": "Balanced Scorecard (Kaplan e Norton)",
                 "texto": "Traduz a estratégia em objetivos e indicadores em **quatro perspectivas** ligadas por relações de causa e efeito: **aprendizado e crescimento** sustenta **processos internos**, que geram valor para os **clientes**, que leva aos resultados **financeiros**.",
                 "depois": "No setor público, costuma-se colocar a **sociedade** (ou o cidadão) no topo e tratar o financeiro como meio, porque o objetivo não é lucro.",
                 "porque": "Indicadores só financeiros olham para trás. O BSC acrescenta indicadores que antecipam o desempenho, como capacitação e qualidade dos processos."
+              },
+              {
+                "t": "OKR: objetivo, resultado-chave e iniciativa",
+                "texto": "**OKR** quer dizer objetivos e resultados-chave (objectives and key results). É um método **ágil**: ciclo curto, em geral de três meses, e poucas prioridades.",
+                "tabela": {
+                  "cab": [
+                    "Peça",
+                    "Pergunta",
+                    "Exemplo",
+                    "Muda no meio do ciclo?"
+                  ],
+                  "linhas": [
+                    [
+                      "**Objetivo**",
+                      "aonde queremos chegar? (em palavras)",
+                      "tornar a denúncia fácil de fazer",
+                      "em regra, não"
+                    ],
+                    [
+                      "**Resultado-chave**",
+                      "como saberemos que chegamos? (em número)",
+                      "subir de 50% para 75% as denúncias enviadas sem erro",
+                      "em regra, não"
+                    ],
+                    [
+                      "**Iniciativa**",
+                      "o que vamos tentar?",
+                      "refazer a tela de envio",
+                      "**sim**, se não estiver funcionando"
+                    ]
+                  ]
+                },
+                "depois": "A direção dá o rumo, e boa parte dos objetivos e resultados-chave é **proposta pelas equipes**, combinada com a direção e visível a todos.",
+                "atencao": "Alinhamento não é imposição: OKR todo escrito pela chefia e só distribuído volta a ser meta tradicional. A medição com OKR está na aula **Medição de desempenho**."
               },
               {
                 "t": "Governança pública (Decreto 9.203/2017)",
@@ -10442,7 +11150,11 @@
             "Governabilidade: apoio político e legitimidade. Governança: capacidade de formular e implementar.",
             "Governança avalia, direciona e monitora; gestão planeja, executa e controla.",
             "Teoria da agência: a sociedade é o principal; os agentes públicos, os agentes; a assimetria de informação favorece o agente.",
-            "Decreto 9.203, art. 5º: liderança (integridade, competência, responsabilidade e motivação), estratégia e controle."
+            "Decreto 9.203, art. 5º: liderança (integridade, competência, responsabilidade e motivação), estratégia e controle.",
+            "Estratégia deliberada é a planejada; emergente é o padrão que surge na prática (Mintzberg).",
+            "PESTEL: política, econômica, social, tecnológica, ecológica e legal; olha só o **ambiente externo**.",
+            "A PESTEL classifica a natureza do fator; a SWOT diz o efeito dele sobre o órgão.",
+            "OKR: objetivo em palavras, resultado-chave em número, iniciativa que pode ser trocada no meio do ciclo."
           ],
           "armadilhas": [
             "Classificar mudança na lei, externa, como força.",
@@ -10451,7 +11163,10 @@
             "Confundir governança com gestão.",
             "Trocar governabilidade (legitimidade e apoio político) por governança (capacidade de implementar).",
             "Pôr motivação ou competência entre os princípios da governança: são condições mínimas da liderança.",
-            "Dizer que o Comitê Interministerial de Governança executa a política de governança: ele assessora o Presidente da República."
+            "Dizer que o Comitê Interministerial de Governança executa a política de governança: ele assessora o Presidente da República.",
+            "Classificar na PESTEL pelo assunto ou pelo autor do ato, e não pela força que age sobre o órgão.",
+            "Pôr norma interna do próprio órgão na dimensão legal da PESTEL.",
+            "Tratar a iniciativa do OKR como compromisso fixo do trimestre."
           ],
           "blocos": [
             "gestao-publica"
@@ -10969,6 +11684,35 @@
                 "atencao": "Resultado-chave mede **resultado**, não tarefa: \"publicar o guia\" é tarefa; \"reduzir de 40 para 25 dias o prazo de resposta\" é resultado-chave. BSC e OKRs **não se excluem**: o OKR pode dar ritmo trimestral aos objetivos do mapa."
               },
               {
+                "t": "OKR na medição: quatro pontos que a banca cobra",
+                "tabela": {
+                  "cab": [
+                    "Par",
+                    "Diferença"
+                  ],
+                  "linhas": [
+                    [
+                      "**KPI** × resultado-chave",
+                      "o KPI **vigia** o número o ano todo; o resultado-chave quer **mudar** o número até uma data. A mesma medida pode servir aos dois"
+                    ],
+                    [
+                      "**Comprometido** × **aspiracional**",
+                      "do comprometido se espera cumprir tudo; o aspiracional é ambicioso de propósito, e chegar perto já é bom resultado"
+                    ],
+                    [
+                      "**Foco** × cobertura",
+                      "poucos objetivos, com poucos resultados-chave cada; a rotina fica com os KPIs"
+                    ],
+                    [
+                      "OKR × perspectivas do **BSC**",
+                      "distribuir objetivos em quatro perspectivas é regra do BSC, não do OKR"
+                    ]
+                  ]
+                },
+                "ex": "O órgão acompanha sempre o percentual de chamadas atendidas (KPI). Num trimestre, decide levá-lo de 70% para 85%: agora ele é também resultado-chave.",
+                "atencao": "Bater 100% de metas **aspiracionais**, sempre, não é sinal de excelência: sugere que elas eram fáceis demais."
+              },
+              {
                 "t": "BI e gestão orientada por dados",
                 "texto": "**Business Intelligence** é o conjunto de processos e ferramentas que transforma dados dispersos em informação para a decisão. **Gestão orientada por dados** (data-driven) é decidir com base nessa evidência, não em intuição ou costume.",
                 "passos": [
@@ -11014,14 +11758,16 @@
             "Cadeia de valor: insumo, processo, produto, resultado, impacto.",
             "Economicidade: custo dos insumos; eficiência: insumo × produto; eficácia: meta; efetividade: mudança na realidade.",
             "BSC: quatro perspectivas com causa e efeito; no setor público, sociedade no topo.",
-            "OKR: objetivo qualitativo + resultados-chave mensuráveis, em ciclos curtos."
+            "OKR: objetivo qualitativo + resultados-chave mensuráveis, em ciclos curtos.",
+            "KPI acompanha sempre; resultado-chave marca uma mudança no ciclo. OKR aspiracional não se espera cumprir por inteiro."
           ],
           "armadilhas": [
             "A banca diz que eficácia é a relação entre recursos e produtos; o certo é que isso é eficiência, e eficácia é o alcance das metas.",
             "A banca diz que cumprir todas as metas prova efetividade; o certo é que efetividade exige mudança na realidade do público-alvo.",
             "A banca chama de indicador de resultado o número de fiscalizações feitas; o certo é que isso é produto.",
             "A banca diz que o resultado-chave do OKR é qualitativo e o objetivo é numérico; o certo é o inverso.",
-            "A banca diz que o BSC foi criado para substituir os indicadores financeiros; o certo é que ele os mantém e os equilibra com indicadores não financeiros."
+            "A banca diz que o BSC foi criado para substituir os indicadores financeiros; o certo é que ele os mantém e os equilibra com indicadores não financeiros.",
+            "A banca diz que muitos objetivos dão mais alinhamento ao OKR; o certo é que o método aposta em poucos, e a rotina fica com os KPIs."
           ]
         },
         {
@@ -11294,7 +12040,8 @@
           "artigos": [
             "dec9203:2",
             "lei14129:3",
-            "lei14129:5"
+            "lei14129:5",
+            "lgpd:13"
           ],
           "licao": {
             "ideia": "Qualidade é **gerar valor para quem recebe o serviço** e melhorar sem parar (PDCA). O valor chega ao cidadão por **processos** que cortam a organização de ponta a ponta: a gestão por processos (**BPM**) os desenha (BPMN), enxuga (Lean), mede (process mining) e automatiza (RPA).",
@@ -11502,6 +12249,134 @@
                 "porque": "Automatizar um processo ruim só faz o erro andar mais rápido. Primeiro se analisa e redesenha; depois se automatiza."
               },
               {
+                "t": "Process mining: o que é preciso para o log falar",
+                "texto": "Todo sistema guarda um histórico do que foi feito, o **log de eventos**. Para reconstruir o caminho, cada linha precisa de três coisas:",
+                "tabela": {
+                  "cab": [
+                    "Elemento",
+                    "Pergunta",
+                    "Exemplo"
+                  ],
+                  "linhas": [
+                    [
+                      "**Caso**",
+                      "o caminho **de quem** estou seguindo?",
+                      "pedido nº 312"
+                    ],
+                    [
+                      "**Atividade**",
+                      "o que foi feito?",
+                      "conferir documentos"
+                    ],
+                    [
+                      "**Tempo**",
+                      "quando?",
+                      "4 de março, 10h20"
+                    ]
+                  ]
+                },
+                "lista": [
+                  "**Descoberta**: parte só do log e **cria** o desenho do processo.",
+                  "**Conformidade**: **compara** o log com um desenho que já existe.",
+                  "**Aprimoramento**: usa o log para **corrigir ou completar** um desenho que já existe, como marcar nele os tempos e os gargalos."
+                ],
+                "atencao": "Trocar o **caso** troca a pergunta. Seguir o pedido mostra o caminho do pedido; seguir o servidor mostra o dia de trabalho dele. Os dois desenhos podem estar certos."
+              },
+              {
+                "t": "Process mining: até onde o log vai",
+                "tabela": {
+                  "cab": [
+                    "Limite",
+                    "Por quê"
+                  ],
+                  "linhas": [
+                    [
+                      "Só vê o que virou registro",
+                      "telefonema, reunião e conversa ficam fora; ele mostra **onde** o processo para, não **por que**"
+                    ],
+                    [
+                      "Pode registrar a hora errada",
+                      "se a tarefa é feita na segunda e lançada na quinta, o log mostra quinta, mesmo que o relógio seja automático"
+                    ],
+                    [
+                      "Desvio não é prova de irregularidade",
+                      "o desenho oficial pode estar velho; o desvio abre a pergunta, e alguém investiga"
+                    ],
+                    [
+                      "O log pode ter dado pessoal",
+                      "trocar o nome por código, com a tabela guardada à parte, é **pseudonimização**: para o órgão, o dado continua pessoal (LGPD, art. 13, § 4º)"
+                    ]
+                  ]
+                },
+                "depois": "Duas notas para o desenho obtido: **aptidão** (fitness) é quanto do log ele consegue reproduzir; **precisão** é quanto ele evita permitir o que nunca aconteceu.",
+                "atencao": "Uma nota não garante a outra. Um mapa que aceita qualquer caminho tem aptidão alta e precisão baixa: cabe tudo nele, e por isso ele não explica nada."
+              },
+              {
+                "t": "RPA assistida × não assistida",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Assistida",
+                    "Não assistida"
+                  ],
+                  "linhas": [
+                    [
+                      "Quem dispara",
+                      "a **pessoa**, durante a tarefa dela",
+                      "um **horário** ou um **evento**, sem ninguém presente"
+                    ],
+                    [
+                      "Onde roda",
+                      "no computador do servidor",
+                      "em servidor ou máquina própria"
+                    ],
+                    [
+                      "Exemplo",
+                      "ao montar um ofício, o servidor aciona o robô, que busca o endereço no cadastro",
+                      "toda madrugada, o robô baixa os extratos"
+                    ]
+                  ]
+                },
+                "atencao": "Nas duas, quem digita é o robô. O que muda é **quem dá a partida e acompanha**.",
+                "depois": "O robô deve ter **usuário próprio**, só com o acesso de que precisa, e deixar registro do que faz. Com a senha de um servidor, o sistema atribui a ele o que a máquina fez."
+              },
+              {
+                "t": "Quando usar RPA e quando não usar",
+                "tabela": {
+                  "cab": [
+                    "Situação",
+                    "O que cai melhor"
+                  ],
+                  "linhas": [
+                    [
+                      "Tarefa repetida, de grande volume, com regra clara, em sistema antigo e fechado",
+                      "**RPA**"
+                    ],
+                    [
+                      "Dois sistemas que têm **API** (a porta feita para sistemas conversarem) estável e documentada",
+                      "integração por **API**: a tela muda mais e quebra o robô"
+                    ],
+                    [
+                      "Conduzir o processo inteiro, com prazos, tarefas e várias unidades",
+                      "**BPMS**, que pode acionar um robô numa das etapas"
+                    ],
+                    [
+                      "Caso que pede análise e julgamento",
+                      "**pessoa**"
+                    ],
+                    [
+                      "Etapa inútil ou processo mal desenhado",
+                      "**eliminar ou redesenhar** antes de automatizar"
+                    ]
+                  ]
+                },
+                "lista": [
+                  "**Exceção não impede** a RPA: o robô faz o que é padrão e encaminha o resto a uma pessoa.",
+                  "**Mudou a tela, mudou tudo**: o robô pode parar ou, pior, errar calado. Alguém precisa conferir o que ele gravou.",
+                  "**Olhe o gargalo**: acelerar uma etapa que não segura o processo economiza trabalho, mas quase não muda o prazo final."
+                ]
+              },
+              {
                 "t": "Ferramentas de processo no governo digital",
                 "texto": "A Lei 14.129/2021 põe entre os princípios do governo digital **o uso da tecnologia para otimizar processos de trabalho** (art. 3º, VIII) e manda a administração usar **soluções digitais** para a gestão e para o trâmite de **processos administrativos eletrônicos** (art. 5º).",
                 "lista": [
@@ -11518,7 +12393,11 @@
             "PDCA: planejar, executar, verificar, agir; padronizar e corrigir ficam no Act.",
             "Valor público: respostas efetivas e úteis às necessidades de interesse público (Decreto 9.203, art. 2º, II).",
             "BPMN: evento é círculo, atividade é retângulo arredondado, gateway é losango; exclusivo (um caminho), paralelo (todos), inclusivo (um ou mais).",
-            "Process mining lê logs para descobrir, conferir e aprimorar; RPA imita ações humanas em tarefas repetitivas com regras."
+            "Process mining lê logs para descobrir, conferir e aprimorar; RPA imita ações humanas em tarefas repetitivas com regras.",
+            "Log de eventos: caso, atividade e tempo. O caso escolhido define o caminho que se vê.",
+            "Descoberta cria o modelo; conformidade compara; aprimoramento melhora o que já existe.",
+            "RPA assistida: a pessoa aciona. Não assistida: roda por horário ou evento.",
+            "Havendo API estável, prefira a integração; para o processo de ponta a ponta, BPMS."
           ],
           "armadilhas": [
             "A banca põe a padronização na etapa Check do PDCA; o certo é na etapa Act.",
@@ -11526,7 +12405,10 @@
             "A banca diz que o gateway paralelo escolhe um entre vários caminhos; o certo é que esse é o exclusivo, e o paralelo ativa todos.",
             "A banca diz que o Lean busca a produção empurrada, por previsão; o certo é a produção puxada pela demanda.",
             "A banca diz que o RPA exige reescrever os sistemas legados ou que aprende sozinho; o certo é que atua pela interface e segue regras.",
-            "A banca diz que a gestão de processos não envolve automação; o certo é que a automação é um dos meios do BPM, sem se confundir com ele."
+            "A banca diz que a gestão de processos não envolve automação; o certo é que a automação é um dos meios do BPM, sem se confundir com ele.",
+            "A banca diz que o desvio achado no process mining prova irregularidade; o certo é que o modelo pode estar desatualizado, e o desvio pede investigação.",
+            "A banca diz que RPA não assistida é aquela em que ninguém digita; o certo é que ela roda sem pessoa que a acione.",
+            "A banca diz que a existência de exceções impede a RPA; o certo é que elas são encaminhadas a uma pessoa."
           ]
         },
         {
@@ -15290,7 +16172,16 @@
             "lei14129:28",
             "lei14129:29",
             "lei14129:30",
+            "lei14129:31",
+            "lei14129:32",
+            "lei14129:33",
+            "lei14129:34",
             "lei14129:35",
+            "lei14129:36",
+            "lei14129:38",
+            "lei14129:39",
+            "lei14129:40",
+            "lei14129:41",
             "lei14129:42",
             "lei14129:44",
             "lei14129:47",
@@ -15422,7 +16313,7 @@
                     ],
                     [
                       "**Governo como plataforma**",
-                      "infraestrutura tecnológica que facilita o uso de dados de acesso público e a interação entre agentes, para estimular inovação e serviços"
+                      "infraestrutura tecnológica que facilita o uso de dados de acesso público e a interação entre agentes, para estimular a **inovação**, a **exploração de atividade econômica** e a **prestação de serviços** à população"
                     ],
                     [
                       "**Plataformas de governo digital**",
@@ -15515,15 +16406,97 @@
                 "atencao": "A exigência de assinatura eletrônica **não se aplica às hipóteses legais de anonimato** (art. 7º, § 2º)."
               },
               {
-                "t": "Governo como plataforma: dados abertos e interoperabilidade",
-                "texto": "Os dados disponibilizados pelos prestadores de serviços públicos e as informações de transparência ativa são de **livre utilização pela sociedade**, observados os princípios da LGPD (art. 29).",
+                "t": "Governo como plataforma: a ideia",
+                "texto": "Pense numa estrada: o governo constrói, e cada um passa com o seu carro. No **governo como plataforma**, a estrada são os dados e os sistemas públicos, e quem passa são cidadãos, empresas, pesquisadores e outros órgãos (art. 4º, VII).",
+                "ex": "Um órgão abre os dados do clima. Uma empresa cria um aplicativo pago para agricultores, e uma universidade faz uma pesquisa. Os dois usos são legítimos.",
+                "depois": "Os dados dos prestadores de serviços públicos e a informação de transparência ativa são de **livre utilização pela sociedade**, observados os princípios do art. 6º da LGPD (art. 29).",
+                "atencao": "**Lucrar** com dado aberto não é desvio: a lei cita a exploração de atividade econômica. Mas livre utilização **não afasta a LGPD**: se há dado pessoal, quem o reutiliza também observa finalidade, adequação e os demais princípios."
+              },
+              {
+                "t": "Como o dado deve ser publicado (art. 29, § 1º)",
+                "tabela": {
+                  "cab": [
+                    "Requisito",
+                    "O que a lei pede"
+                  ],
+                  "linhas": [
+                    [
+                      "Publicidade",
+                      "bases **não pessoais**: publicidade é o preceito geral, sigilo é a exceção (I)"
+                    ],
+                    [
+                      "Formato",
+                      "legível por máquina e em **formato aberto** (II), com uso irrestrito (IV)"
+                    ],
+                    [
+                      "Descrição",
+                      "explicar a estrutura e o sentido dos dados, com a sua qualidade (III)"
+                    ],
+                    [
+                      "Completude",
+                      "dado **primário**, o mais detalhado possível, **ou** o agregado com **referência à base primária** (V)"
+                    ],
+                    [
+                      "Atualização",
+                      "periódica, **mantido o histórico** (VI)"
+                    ],
+                    [
+                      "Intercâmbio",
+                      "entre órgãos de diferentes **Poderes e esferas da Federação**, respeitado o art. 26 da LGPD (IX)"
+                    ]
+                  ]
+                },
+                "atencao": "Duas meias verdades: publicar só o total viola a lei (**não**, se houver referência à base primária) e basta manter a versão mais nova (**não**, o histórico fica)."
+              },
+              {
+                "t": "Pedir a abertura de uma base (arts. 30 a 36)",
                 "passos": [
-                  "**Qualquer interessado** pede a abertura de uma base de dados, sem precisar dizer o motivo (art. 30).",
-                  "O pedido segue os procedimentos e os **prazos da LAI**.",
-                  "Negado o pedido, cabe recurso em **10 dias**, e a autoridade superior se manifesta em **5 dias** (art. 35)."
+                  "**Qualquer interessado** pede, com seu contato e a base que quer. É **vedado** exigir os motivos (art. 30, § 4º), e ele pode pedir que sua identidade seja preservada (§ 1º).",
+                  "O órgão segue os procedimentos e os **prazos da LAI** (art. 30, § 2º): acesso imediato ou resposta em até 20 dias, prorrogáveis por mais 10 com justificativa (LAI, art. 11).",
+                  "O pedido só se considera **atendido** com o aviso ao requerente de que a base está disponível e catalogada no site oficial (art. 33).",
+                  "Negado, ele recebe o **inteiro teor** da decisão (art. 34) e recorre em **10 dias**; a autoridade superior decide em **5 dias** (art. 35)."
                 ],
-                "depois": "Na **interoperabilidade**, os órgãos gerem suas ferramentas para que os sistemas troquem dados, respeitadas as restrições legais, a segurança e a LGPD. Base nova só pode ser criada quando esgotadas as possibilidades de usar os registros de referência existentes (art. 40, § 2º).",
-                "atencao": "Inconsistência na base **não impede** a abertura (art. 32). O órgão deve eliminar a replicação de registros de dados, **exceto por razões de desempenho ou de segurança** (art. 24, V)."
+                "lista": [
+                  "Base **sem informação protegida por lei** é **automaticamente** passível de abertura (art. 30, § 6º): não depende de classificação prévia do órgão.",
+                  "**Inconsistência** na base não impede a abertura (art. 32).",
+                  "Negar ou prorrogar por **custo** exige análise técnica da inviabilidade orçamentária (art. 34, parágrafo único).",
+                  "Pedidos e respostas formam, eles mesmos, uma base aberta (art. 30, § 5º).",
+                  "Dado protegido por sigilo só pode sair para pesquisa e avaliação de políticas depois de **anonimizado** (art. 36).",
+                  "**Cada ente** monitora a abertura dos dados sob seu controle (art. 31), não a União por todos."
+                ]
+              },
+              {
+                "t": "Interoperabilidade: sistemas que conversam (arts. 38 a 41)",
+                "texto": "**Interoperabilidade** é um sistema conseguir usar a informação do outro. É o que evita pedir ao cidadão a certidão que o governo já tem.",
+                "tabela": {
+                  "cab": [
+                    "Ponto",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "Limites (art. 38)",
+                      "restrições legais, segurança, limitações tecnológicas, relação custo-benefício e proteção de dados pessoais"
+                    ],
+                    [
+                      "Para que serve (art. 39)",
+                      "melhorar políticas públicas, dar confiança aos cadastros, unificar a identificação do cidadão e tratar dados a partir do **CPF**"
+                    ],
+                    [
+                      "Registros de referência (art. 40)",
+                      "a pessoa pode **verificar** se seus dados estão certos e **monitorar o acesso** a eles (§ 1º)"
+                    ],
+                    [
+                      "Base nova (art. 40, § 2º)",
+                      "só quando **esgotadas** as possibilidades de usar os registros que já existem"
+                    ],
+                    [
+                      "Custo de adaptação (art. 41)",
+                      "de cada órgão ou entidade"
+                    ]
+                  ]
+                },
+                "atencao": "Interoperar não é liberar geral: aos dados pessoais trocados aplica-se a LGPD (art. 39, parágrafo único). O órgão deve eliminar a replicação de registros, **exceto por razões de desempenho ou de segurança** (art. 24, V)."
               },
               {
                 "t": "Laboratórios de inovação, governança, riscos e auditoria",
@@ -15563,7 +16536,10 @@
             "A Estratégia Nacional de Governo Digital é editada pelo Poder Executivo federal; estratégia do ente e redes de conhecimento são faculdades.",
             "CPF ou CNPJ é número suficiente de identificação; o acesso às plataformas é gratuito.",
             "Abertura de base: qualquer interessado, sem motivar, com os prazos da LAI; recurso em 10 dias e resposta em 5.",
-            "Governança com decisão baseada em evidências; controles proporcionais aos riscos; auditoria interna baseada em risco."
+            "Governança com decisão baseada em evidências; controles proporcionais aos riscos; auditoria interna baseada em risco.",
+            "Dado agregado pode, com referência à base primária; atualização periódica, **mantido o histórico** (art. 29, § 1º, V e VI).",
+            "Base sem informação protegida por lei é automaticamente passível de abertura (art. 30, § 6º).",
+            "Base nova só depois de esgotado o uso dos registros de referência existentes (art. 40, § 2º)."
           ],
           "armadilhas": [
             "A banca diz que a lei se aplica automaticamente a estados e municípios; o certo é só se a adotarem por ato normativo próprio.",
@@ -15573,7 +16549,9 @@
             "A banca diz que os entes devem instituir laboratórios de inovação; o certo é que poderão.",
             "A banca diz que a desistência da comunicação eletrônica depende de justificativa; o certo é a qualquer momento e sem fundamentação.",
             "A banca diz que o ato processual eletrônico se considera realizado quando o cidadão envia os dados; o certo é no dia e na hora do recebimento pelo sistema do órgão.",
-            "A banca diz que as redes de conhecimento se restringem a órgãos federais; o certo é que podem participar todos os órgãos e entidades do art. 2º, inclusive dos entes federados."
+            "A banca diz que as redes de conhecimento se restringem a órgãos federais; o certo é que podem participar todos os órgãos e entidades do art. 2º, inclusive dos entes federados.",
+            "A banca diz que o uso livre do dado aberto afasta a LGPD; o certo é que os princípios do art. 6º continuam valendo.",
+            "A banca diz que não há prazo para responder ao pedido de abertura; o certo é que valem os prazos da LAI."
           ]
         },
         {
@@ -18948,7 +19926,9 @@
             "dec1171:XVI",
             "dec1171:XVIII",
             "dec1171:XXII",
-            "dec1171:XXIV"
+            "dec1171:XXIV",
+            "lindb:20",
+            "lai:31"
           ],
           "licao": {
             "ideia": "Para o Código de Ética, não basta o ato ser legal: o servidor decide principalmente entre **o honesto e o desonesto**, e o fim é sempre **o bem comum**. O Código traz regras deontológicas, deveres e vedações; a comissão de ética orienta e só aplica **censura**.",
@@ -18958,9 +19938,9 @@
                 {
                   "t": "Valores",
                   "f": [
-                    "interesse público: o bem comum",
+                    "interesse público: primário × secundário",
                     "dignidade",
-                    "justiça",
+                    "justiça: igualdade material",
                     "responsabilidade"
                   ]
                 },
@@ -18969,7 +19949,8 @@
                   "f": [
                     "deveres",
                     "consequências",
-                    "virtudes"
+                    "virtudes",
+                    "o que classifica é o motivo"
                   ]
                 },
                 {
@@ -19136,7 +20117,78 @@
                   ]
                 },
                 "depois": "O Código combina as três. A última coluna é leitura didática: o Decreto não usa os nomes dessas correntes.",
-                "mnemo": "Dever olha a **regra**; consequência olha o **resultado**; virtude olha o **caráter**."
+                "mnemo": "Dever olha a **regra**; consequência olha o **resultado**; virtude olha o **caráter**.",
+                "atencao": "O que classifica o raciocínio é o **motivo que a pessoa dá**, não o que ela fez. Duas pessoas devolvem a mesma carteira: “ficar com ela seria errado” é dever; “se descobrirem, o órgão perde a confiança” é consequência; “é o que uma pessoa honesta faz” é virtude. E a ética do dever **não ignora** os resultados: ela só nega que eles, sozinhos, decidam."
+              },
+              {
+                "t": "Convicção × responsabilidade (Max Weber)",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Ética da convicção",
+                    "Ética da responsabilidade"
+                  ],
+                  "linhas": [
+                    [
+                      "Pergunta",
+                      "qual é o meu **princípio**?",
+                      "quais são os **efeitos previsíveis** do que vou fazer?"
+                    ],
+                    [
+                      "Se der errado",
+                      "a culpa é do mundo ou dos outros; eu fui fiel ao princípio",
+                      "eu **respondo** pelo que podia prever"
+                    ],
+                    [
+                      "Exemplo",
+                      "“digo tudo a todos agora, haja o que houver”",
+                      "“digo a verdade, no momento e do modo que evitam pânico, e assumo a escolha”"
+                    ]
+                  ]
+                },
+                "mnemo": "**Responsabilidade** é **responder** pelo resultado.",
+                "atencao": "Weber avisa: a convicção não é falta de responsabilidade, e a responsabilidade **não é falta de princípios**. Quem pesa os efeitos também tem convicções; só não para nelas."
+              },
+              {
+                "t": "Interesse público primário × secundário",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Primário",
+                    "Secundário"
+                  ],
+                  "linhas": [
+                    [
+                      "De quem é",
+                      "da **coletividade**",
+                      "do **Estado como pessoa jurídica**"
+                    ],
+                    [
+                      "Exemplo",
+                      "cumprir a lei, respeitar direitos, prestar o serviço",
+                      "arrecadar mais, gastar menos, ganhar a ação"
+                    ],
+                    [
+                      "Quando vale",
+                      "é o fim da administração",
+                      "só quando **não contraria** o primário"
+                    ]
+                  ]
+                },
+                "ex": "O órgão sabe que perdeu a causa, mas pensa em recorrer só para adiar o pagamento. Adiar alivia o caixa (secundário); pagar o que é devido cumpre a lei (primário). Vence o primário.",
+                "atencao": "Bom para o cofre não é o mesmo que bom para o público. A distinção é da doutrina; o Código de Ética fala em **bem comum**."
+              },
+              {
+                "t": "Justiça: igualdade formal × material",
+                "texto": "**Igualdade formal** é a mesma regra para todos. **Igualdade material** é tratar igualmente os iguais e de modo diferente quem está em situação diferente, **na medida da diferença**.",
+                "par": [
+                  {
+                    "nao": "Atendi primeiro porque fui com a cara da pessoa.",
+                    "sim": "Atendi primeiro porque o regulamento, publicado, dá prioridade a quem corre risco.",
+                    "porque": "A prioridade é justa quando tem critério **relevante**, fixado **antes**, **divulgado** e aplicado a **todos**. Sem isso, é favorecimento."
+                  }
+                ],
+                "atencao": "O Código veda deixar que simpatias e antipatias interfiram no trato com o público (XV, “f”), **mesmo sem amizade nem vantagem**. E manda respeitar a capacidade e as limitações individuais de cada usuário (XIV, “g”): a regra igual para todos não dispensa ajudar quem não consegue cumpri-la sozinho."
               },
               {
                 "t": "Quando os valores entram em conflito",
@@ -19169,11 +20221,27 @@
                     [
                       "Greve × coletividade",
                       "no exercício do direito de greve, zelar pelas exigências da defesa da vida e da segurança coletiva (XIV, “j”)"
+                    ],
+                    [
+                      "Verdade × vida privada",
+                      "o direito à verdade (VIII) não abre a vida alheia: informação sobre intimidade e vida privada tem acesso restrito, **mesmo sem classificação de sigilo** (LAI, art. 31, § 1º)"
                     ]
                   ]
                 },
                 "ex": "O chefe pede a um servidor que \"segure\" um processo para favorecer uma empresa conhecida. O Código manda resistir à pressão e denunciá-la (XIV, “i”) e veda usar de artifícios para procrastinar o exercício regular de direito (XV, “d”).",
                 "texto": "Decidir é, muitas vezes, escolher entre dois valores legítimos. O Código dá o critério para os choques mais comuns."
+              },
+              {
+                "t": "Como justificar a escolha: LINDB, art. 20",
+                "texto": "Palavras como dignidade e interesse público são amplas: cabem nos dois lados da discussão. Por isso a LINDB diz que **não se decidirá com base em valores jurídicos abstratos sem que sejam consideradas as consequências práticas da decisão** (art. 20).",
+                "passos": [
+                  "Diga **quais valores** estão em choque.",
+                  "Levante as **consequências práticas** de cada caminho.",
+                  "Compare as **alternativas possíveis** e procure a que preserva mais de cada valor.",
+                  "Escreva por que a medida é **necessária e adequada** (art. 20, parágrafo único)."
+                ],
+                "ex": "Rapidez ou segurança? Entre liberar um pedido sem olhar e deixá-lo parado, há o meio: conferir só o ponto de risco, liberar o resto e escrever por quê.",
+                "atencao": "O artigo **não proíbe** decidir com base em valores nem manda olhar só o resultado: as consequências **se somam** aos valores. Vale nas esferas **administrativa, controladora e judicial**."
               },
               {
                 "t": "Deveres × vedações que mais aparecem em prova",
@@ -19345,7 +20413,11 @@
             "Conceito amplo de servidor: vínculo permanente, temporário ou excepcional, **ainda que sem retribuição financeira** (item XXIV).",
             "Moral é o costume aceito pelo grupo; ética é a reflexão sobre ele. Virtude é disposição de caráter formada pelo hábito.",
             "Tratar mal o usuário é dano moral (IX); longas filas e atrasos são grave dano moral (X); rapidez, perfeição e rendimento servem para evitá-lo (XIV, “b”).",
-            "Boa intenção não afasta a falta: não se omite nem se falseia a verdade (VIII) e não se recebe vantagem de qualquer espécie (XV, “g”)."
+            "Boa intenção não afasta a falta: não se omite nem se falseia a verdade (VIII) e não se recebe vantagem de qualquer espécie (XV, “g”).",
+            "O que classifica o raciocínio ético é o **motivo invocado**, não a conduta.",
+            "Weber: convicção é fidelidade ao princípio; responsabilidade é responder pelos efeitos previsíveis, sem abrir mão de princípios.",
+            "Interesse público primário é o da coletividade; o secundário, do Estado como pessoa jurídica, não vale contra o primário.",
+            "LINDB, art. 20: valor abstrato só decide junto com as consequências práticas, com motivação da necessidade e da adequação."
           ],
           "armadilhas": [
             "A banca diz que o Código só alcança a conduta durante o expediente; o certo é que vale no exercício do cargo ou fora dele.",
@@ -19354,7 +20426,10 @@
             "A banca diz que servidor, para o Código, é só o estatutário remunerado; o certo é o conceito amplo, que inclui vínculo temporário e sem retribuição financeira.",
             "A banca diz que o servidor pode omitir a verdade para poupar o cidadão; o certo é que não pode omiti-la nem falseá-la, ainda que contrária aos interesses da própria pessoa.",
             "A banca diz que a vedação de receber vantagem só alcança valores expressivos; o certo é que a alínea “g” fala em vantagem de qualquer espécie e alcança até o ato de solicitar ou sugerir.",
-            "A banca diz que a ética é o conjunto de costumes de um grupo e a moral, a reflexão sobre eles; o certo é o inverso."
+            "A banca diz que a ética é o conjunto de costumes de um grupo e a moral, a reflexão sobre eles; o certo é o inverso.",
+            "A banca diz que cumprir o dever revela sempre raciocínio deontológico; o certo é olhar o motivo: quem cumpre por medo do prejuízo raciocina pela consequência.",
+            "A banca inverte Weber: põe os efeitos previsíveis na ética da convicção; o certo é que eles são da ética da responsabilidade.",
+            "A banca diz que a LINDB proibiu decidir com base em valores abstratos; o certo é que proibiu fazê-lo sem considerar as consequências práticas."
           ]
         },
         {

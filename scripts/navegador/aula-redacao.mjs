@@ -1,7 +1,7 @@
 // Trilha de redação oficial: a aula do padrão ofício (ro-oficio) tem o ofício-modelo anotado (o número abre a regra da
 // parte), o exercício "ache o erro" (três linhas erradas) e três itens de prova respondidos ali mesmo, com a resposta
 // gravada uma única vez pelo mesmo caminho da sessão. Nada estoura a largura do celular, no tema claro e no escuro, e
-// uma aula antiga (ep-fundamentos), que não usa as partes novas, abre como antes.
+// uma aula antiga (ep-deveres), que não usa as partes novas, abre como antes.
 import { readFileSync } from 'node:fs';
 import { APP, abrirNavegador, foto, placar, vigiarErros } from './comum.mjs';
 
@@ -115,10 +115,10 @@ for (const id of ['ro-atributos', 'ro-tratamento']) {
 
 // Aula antiga: nenhuma parte nova, uma seção por parte da lição
 {
-  const { ctx, p } = await abrirSubtema('light', 'ep-fundamentos');
-  const st = subtema('ep-fundamentos');
-  conferir('aula antiga (ep-fundamentos) não ganha par, modelo nem item embutido', (await p.locator('#aula-ep-fundamentos :is(.par-aula, .modelo, .itens-aula)').count()) === 0);
-  conferir('aula antiga mantém uma seção por parte (' + st.licao.partes.length + ')', (await p.locator('#aula-ep-fundamentos .parte').count()) === st.licao.partes.length, String(await p.locator('#aula-ep-fundamentos .parte').count()));
+  const { ctx, p } = await abrirSubtema('light', 'ep-deveres');
+  const st = subtema('ep-deveres');
+  conferir('aula antiga (ep-deveres) não ganha par, modelo nem item embutido', (await p.locator('#aula-ep-deveres :is(.par-aula, .modelo, .itens-aula)').count()) === 0);
+  conferir('aula antiga mantém uma seção por parte (' + st.licao.partes.length + ')', (await p.locator('#aula-ep-deveres .parte').count()) === st.licao.partes.length, String(await p.locator('#aula-ep-deveres .parte').count()));
   await ctx.close();
 }
 
