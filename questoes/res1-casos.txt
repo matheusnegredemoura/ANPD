@@ -121,10 +121,10 @@ ref: res1 8
 trecho: são contados em dias úteis, excluído o dia do começo e incluído o dia de vencimento
 apoio: @REQUER
 comando: Com base nessa situação hipotética e no Regulamento do Processo de Fiscalização e do Processo Administrativo Sancionador da ANPD (Resolução CD/ANPD n.º 1/2021), julgue os itens seguintes.
-armadilha: numero
-dif: 1
-enunciado: Os prazos do regulamento, como o da solicitação de regularização, contam-se em dias corridos, incluído o dia do começo.
-comentario: Errado. Art. 8º: dias úteis, a partir da ciência oficial, excluído o dia do começo e incluído o do vencimento.
+armadilha: fecho
+dif: 3
+enunciado: O prazo de vinte dias úteis fixado na solicitação de regularização começa a correr a partir da ciência oficial da operadora e, se não houver expediente na sede da ANPD no dia do vencimento, prorroga-se para o primeiro dia útil seguinte; na contagem, incluem-se o dia do começo e o do vencimento.
+comentario: Errado. O dia do começo é excluído; só o do vencimento é incluído (art. 8º da Resolução CD/ANPD 1/2021). Estão corretos o início a partir da ciência oficial, a contagem em dias úteis e a prorrogação quando não há expediente no vencimento (§ 1º).
 
 === fz-11
 gab: E
@@ -242,9 +242,9 @@ trecho: O recurso administrativo terá efeito suspensivo limitado à matéria co
 apoio: @SANCIONA
 comando: Com base nessa situação hipotética e no Regulamento do Processo de Fiscalização e do Processo Administrativo Sancionador da ANPD (Resolução CD/ANPD n.º 1/2021), julgue os itens seguintes.
 armadilha: extrapolacao
-dif: 2
-enunciado: O recurso da operadora suspende toda a decisão recorrida, inclusive na parte que ela não contestou.
-comentario: Errado. Art. 60: o efeito suspensivo limita-se à matéria contestada, ressalvado o fundado receio de prejuízo de difícil ou incerta reparação.
+dif: 3
+enunciado: Se, no recurso, a operadora tiver contestado o valor da multa, mas não a conclusão de que houve infração, o efeito suspensivo alcançará também essa parte da decisão, mesmo que da execução não resulte receio de prejuízo de difícil reparação, porque o recurso devolve ao Conselho Diretor o exame integral do processo.
+comentario: Errado. O efeito suspensivo limita-se à matéria contestada (art. 60 da Resolução CD/ANPD 1/2021). A ressalva é o fundado receio de prejuízo de difícil ou incerta reparação, que o próprio item afasta. A parte não impugnada, portanto, não fica suspensa.
 
 === fz-21
 gab: C
@@ -314,9 +314,9 @@ trecho: A apresentação de pedido de revisão não suspenderá os efeitos da sa
 apoio: @SANCIONA
 comando: Com base nessa situação hipotética e no Regulamento do Processo de Fiscalização e do Processo Administrativo Sancionador da ANPD (Resolução CD/ANPD n.º 1/2021), julgue os itens seguintes.
 armadilha: conceito
-dif: 2
-enunciado: O pedido de revisão suspende automaticamente a cobrança da multa aplicada por decisão transitada em julgado.
-comentario: Errado. Art. 69, § 2º: a revisão não suspende os efeitos da sanção, inclusive a constituição, a cobrança e a execução do crédito da multa.
+dif: 3
+enunciado: Transitada em julgado a multa, a operadora poderá pedir sua revisão a qualquer tempo, se surgirem fatos novos suscetíveis de justificar a inadequação da sanção; a apresentação do pedido suspenderá a cobrança do crédito até que a Coordenação-Geral de Fiscalização exerça o juízo de admissibilidade.
+comentario: Errado. O pedido de revisão não suspende os efeitos da sanção, o que inclui a constituição, a cobrança e a execução do crédito da multa (art. 69, § 2º), nem mesmo até a admissibilidade, que de fato cabe à Coordenação-Geral (§ 3º). O cabimento a qualquer tempo por fatos novos está no art. 68.
 
 === fz-27
 gab: C
@@ -326,9 +326,9 @@ trecho: O não conhecimento do recurso não impede a ANPD de rever de ofício o 
 apoio: @SANCIONA
 comando: Com base nessa situação hipotética e no Regulamento do Processo de Fiscalização e do Processo Administrativo Sancionador da ANPD (Resolução CD/ANPD n.º 1/2021), julgue os itens seguintes.
 armadilha: caso
-dif: 2
-enunciado: Ainda que o recurso não seja conhecido por intempestividade, a ANPD pode rever de ofício ato ilegal.
-comentario: Art. 61, parágrafo único. É a autotutela, também presente no art. 63, § 2º, da Lei 9.784/1999.
+dif: 3
+enunciado: Se a operadora tivesse recorrido fora do prazo, o recurso não seria conhecido; ainda assim, constatado que a multa fora aplicada em desacordo com a lei, a ANPD não estaria impedida de rever o ato por iniciativa própria.
+comentario: Certo. A intempestividade impede o conhecimento do recurso (art. 61, I), mas não a revisão de ofício do ato ilegal (parágrafo único). É a autotutela, também presente no art. 63, § 2º, da Lei 9.784/1999.
 
 === fz-28
 gab: C

@@ -10,13 +10,13 @@ apoio_AUTONOMIA: Uma agência reguladora federal pretende realizar concurso púb
 gab: E
 bloco: lei-13848
 ref: lei13848 8
-trecho: com antecedência mínima de 3 (três) dias úteis
+trecho: às matérias urgentes e relevantes, a critério do presidente, diretor-presidente ou diretor-geral, cuja deliberação não possa submeter-se aos prazos neles estabelecidos
 apoio: @NORMA
 comando: Com base nessa situação hipotética e na Lei n.º 13.848/2019, julgue os itens a seguir.
-armadilha: numero
-dif: 1
-enunciado: A divulgação da pauta da reunião deliberativa observou a antecedência mínima exigida pela lei.
-comentario: Errado. Art. 8º, § 1º: a pauta deve ser divulgada no sítio da agência com antecedência mínima de três dias úteis. Dois dias úteis não bastam.
+armadilha: excecao
+dif: 3
+enunciado: A antecedência com que se divulgou a pauta seria suficiente se o diretor-presidente considerasse urgente e relevante a proposta de resolução, ainda que a deliberação sobre ela pudesse aguardar o prazo legal.
+comentario: Errado. A pauta saiu dois dias úteis antes, e o art. 8º, § 1º, exige três. O § 5º afasta essa antecedência quando a matéria é urgente e relevante e, além disso, sua deliberação não pode submeter-se aos prazos. Se a proposta podia esperar, falta esse requisito, e o juízo do diretor-presidente não o supre.
 
 === rgc-02
 gab: E
@@ -49,10 +49,10 @@ ref: lei13848 7
 trecho: deliberará por maioria absoluta dos votos de seus membros
 apoio: @NORMA
 comando: Com base nessa situação hipotética e na Lei n.º 13.848/2019, julgue os itens a seguir.
-armadilha: numero
-dif: 1
-enunciado: A decisão tomada por três dos cinco diretores atende à exigência legal de maioria absoluta dos votos dos membros do colegiado.
-comentario: Art. 7º, § 1º. Maioria absoluta é mais da metade dos membros do colegiado, e não dos presentes: com cinco membros, três votos.
+armadilha: caso
+dif: 3
+enunciado: Os três votos colhidos bastam para dar continuidade ao procedimento, e a conclusão seria a mesma se os outros dois diretores tivessem faltado à reunião, pois o quórum legal de votação se apura sobre a composição do colegiado.
+comentario: Certo. O art. 7º, § 1º, exige maioria absoluta dos votos dos membros, e não dos presentes. Com cinco membros, a maioria absoluta é de três votos, estejam os demais presentes ou ausentes.
 
 === rgc-06
 gab: C
@@ -122,9 +122,9 @@ trecho: titular de mandato no Poder Legislativo de qualquer ente da federação,
 apoio: @VAGA
 comando: Com base nessa situação hipotética e na Lei n.º 9.986/2000, com as alterações da Lei n.º 13.848/2019, julgue os itens a seguir.
 armadilha: excecao
-dif: 1
-enunciado: A indicação do deputado federal é admitida, porque ele está licenciado do mandato.
-comentario: Errado. Art. 8º-A, I: a vedação alcança o titular de mandato no Poder Legislativo de qualquer ente, “ainda que licenciados dos cargos”.
+dif: 3
+enunciado: O impedimento do ex-coordenador de campanha decorre de atuação recente e cessa com o decurso do prazo legal; o do deputado decorre do exercício atual da função parlamentar e, por isso, não subsiste durante a licença do mandato.
+comentario: Errado. A primeira parte está certa: o art. 8º-A, II, olha os últimos 36 meses. O erro está no deputado: o inciso I alcança o titular de mandato legislativo ainda que licenciado. O que pesa é a titularidade do mandato, e não o exercício da função.
 
 === rgc-14
 gab: C
@@ -142,13 +142,13 @@ comentario: Certo. Art. 8º-A, II, da Lei 9.986/2000: é vedada a indicação de
 gab: E
 bloco: lei-13848
 ref: lei9986 8
-trecho: por período de 6 (seis) meses, contados da exoneração ou do término de seu mandato, assegurada a remuneração compensatória
+trecho: ficam impedidos de exercer atividade ou de prestar qualquer serviço no setor regulado pela respectiva agência
 apoio: @VAGA
 comando: Com base nessa situação hipotética e na Lei n.º 9.986/2000, com as alterações da Lei n.º 13.848/2019, julgue os itens a seguir.
-armadilha: numero
-dif: 1
-enunciado: O ex-diretor pode assumir o emprego na empresa do setor regulado no mês seguinte ao término do mandato, desde que renuncie à remuneração compensatória.
-comentario: Errado. Art. 8º: o impedimento de atuar no setor regulado dura seis meses, contados da exoneração ou do término do mandato. Renunciar à remuneração compensatória não encurta a quarentena.
+armadilha: extrapolacao
+dif: 3
+enunciado: Nos seis meses seguintes ao término do mandato, o ex-diretor tem direito a remuneração compensatória, mas o impedimento se limita às empresas que tiveram processo sob sua relatoria, de modo que ele pode aceitar o convite se a empresa não estiver nessa situação.
+comentario: Errado. O prazo e a remuneração compensatória estão corretos. O erro está no alcance: o art. 8º da Lei 9.986 impede atividade ou serviço no setor regulado pela agência, e não só nas empresas com que o diretor lidou. A empresa do convite é do setor, e isso basta.
 
 === rgc-16
 gab: C
@@ -183,8 +183,8 @@ apoio: @VAGA
 comando: Com base nessa situação hipotética e na Lei n.º 9.986/2000, com as alterações da Lei n.º 13.848/2019, julgue os itens a seguir.
 armadilha: excecao
 dif: 3
-enunciado: A elaboração do parecer seria lícita se o diretor o redigisse apenas em tese, sem examinar caso concreto da empresa, porque a vedação legal alcança a consultoria, e não a manifestação sobre matéria da especialização.
-comentario: Errado. Art. 8º-B, IV: é vedado emitir parecer sobre matéria de sua especialização, ainda que em tese, ou atuar como consultor de qualquer tipo de empresa. A exceção do item não existe.
+enunciado: O diretor que leciona pode elaborar o parecer encomendado, desde que haja compatibilidade de horários com o cargo, pois a ressalva legal em favor do magistério alcança os trabalhos técnicos ligados à disciplina lecionada.
+comentario: Errado. A ressalva do art. 8º-B, II, cobre o exercício do magistério, com compatibilidade de horários, e não se estende a trabalho para empresa. O inciso IV veda, sem exceção, emitir parecer sobre matéria da especialização, ainda que em tese.
 
 === rgc-19
 gab: C
@@ -194,9 +194,9 @@ trecho: por infringência de quaisquer das vedações previstas no art. 8º-B de
 apoio: @VAGA
 comando: Com base nessa situação hipotética e na Lei n.º 9.986/2000, com as alterações da Lei n.º 13.848/2019, julgue os itens a seguir.
 armadilha: caso
-dif: 2
-enunciado: A violação da vedação de emitir parecer sobre matéria de sua especialização é causa de perda do mandato.
-comentario: Art. 9º, III. As outras causas são renúncia e condenação judicial transitada em julgado ou em processo administrativo disciplinar.
+dif: 3
+enunciado: Se o diretor que leciona elaborar o parecer encomendado, a violação constituirá, por si, causa legal de perda do mandato, distinta da condenação em processo administrativo disciplinar.
+comentario: Certo. O art. 8º-B, IV, da Lei 9.986 veda emitir parecer sobre matéria da especialização, e o art. 9º, III, faz da violação dessas vedações uma causa própria de perda do mandato, ao lado da renúncia (I) e da condenação judicial definitiva ou em processo disciplinar (II). A ressalva do magistério não cobre o parecer.
 
 === rgc-20
 gab: C
@@ -214,13 +214,13 @@ comentario: Certo. Art. 10, caput e § 7º. Passado esse prazo, convoca-se o sub
 gab: E
 bloco: lei-13848
 ref: lei9986 10
-trecho: O mesmo substituto não exercerá interinamente o cargo por mais de 180 (cento e oitenta) dias contínuos
+trecho: devendo ser convocado outro substituto, na ordem da lista
 apoio: @VAGA
 comando: Com base nessa situação hipotética e na Lei n.º 9.986/2000, com as alterações da Lei n.º 13.848/2019, julgue os itens a seguir.
-armadilha: numero
-dif: 1
-enunciado: O mesmo substituto pode exercer interinamente o cargo durante todo o período da vacância, qualquer que seja sua duração.
-comentario: Errado. Art. 10, § 7º: o mesmo substituto não exerce o cargo por mais de 180 dias contínuos; depois disso, convoca-se o seguinte da lista.
+armadilha: sujeito
+dif: 3
+enunciado: Havendo lista de substituição regularmente designada, se a vacância ultrapassar cento e oitenta dias contínuos, o substituto em exercício dará lugar a outro integrante da lista, escolhido pelo critério do maior tempo de exercício na função.
+comentario: Errado. O limite de 180 dias contínuos e a troca do substituto estão certos (art. 10, § 7º), mas a convocação segue a ordem da lista. O maior tempo de exercício na função é o critério do § 3º, usado quando a lista não foi designada até 31 de janeiro.
 
 === rgc-22
 gab: C
@@ -254,9 +254,9 @@ trecho: estende-se também aos parentes consanguíneos ou afins até o terceiro 
 apoio: @VAGA
 comando: Com base nessa situação hipotética e na Lei n.º 9.986/2000, com as alterações da Lei n.º 13.848/2019, julgue os itens a seguir.
 armadilha: excecao
-dif: 2
-enunciado: A vedação de indicar ministro de Estado para o colegiado não alcança os parentes do ministro.
-comentario: Errado. Art. 8º-A, parágrafo único: a vedação do inciso I estende-se aos parentes consanguíneos ou afins até o terceiro grau.
+dif: 3
+enunciado: Se, no lugar do deputado, fosse cogitado o irmão da esposa dele, sem mandato nem vínculo partidário, a indicação seria possível, já que a vedação se estende aos parentes consanguíneos do parlamentar, e não aos parentes por afinidade.
+comentario: Errado. O art. 8º-A, parágrafo único, estende a vedação do inciso I aos parentes consanguíneos ou afins até o terceiro grau. O cunhado é parente por afinidade em segundo grau e está alcançado, mesmo sem mandato ou partido.
 
 === rgc-25
 gab: C

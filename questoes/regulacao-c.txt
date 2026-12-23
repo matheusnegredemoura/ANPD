@@ -40,9 +40,9 @@ ref: lei13848 8, § 6º
 trecho: Não se aplica o disposto neste artigo às deliberações do conselho diretor ou da diretoria colegiada que envolvam:
 trecho: matéria de natureza administrativa
 armadilha: excecao
-dif: 2
-enunciado: A exigência de reuniões públicas e gravadas alcança todas as deliberações do colegiado da agência reguladora, inclusive as que tratam de matéria de natureza administrativa, ressalvados apenas os documentos classificados como sigilosos.
-comentario: Errado. O art. 8º, § 6º, afasta a regra em dois casos: documentos classificados como sigilosos e matéria de natureza administrativa. O item reduziu o rol a um só.
+dif: 3
+enunciado: Situação hipotética: a diretoria colegiada de uma agência reguladora deliberou, em reunião sem gravação e sem acesso público, sobre o remanejamento de servidores entre suas unidades, matéria de natureza administrativa sem documento classificado como sigiloso. Assertiva: a reunião descumpriu a Lei nº 13.848/2019, pois a exceção à publicidade e à gravação das reuniões deliberativas tem por fundamento o sigilo dos documentos examinados.
+comentario: Errado. O art. 8º, § 6º, da Lei nº 13.848/2019 afasta as regras do artigo em duas hipóteses independentes: documentos classificados como sigilosos e matéria de natureza administrativa. O remanejamento interno de servidores se enquadra na segunda, que não depende de haver sigilo.
 
 === ag3-05
 gab: C
@@ -92,8 +92,8 @@ ref: lei13848 10, § 3º
 trecho: para outras propostas submetidas a audiência pública, a nota técnica ou o documento equivalente que as tenha fundamentado.
 armadilha: extrapolacao
 dif: 3
-enunciado: Por exigência da Lei nº 13.848/2019, somente propostas de ato normativo podem ser submetidas a audiência pública, razão pela qual o relatório de AIR é documento obrigatório em toda audiência.
-comentario: Errado. O art. 10, § 3º, distingue: para propostas de ato normativo, disponibiliza-se o relatório de AIR e o material técnico; para outras propostas submetidas a audiência pública, a nota técnica ou documento equivalente. Logo, a audiência também serve a matérias não normativas.
+enunciado: Situação hipotética: uma agência reguladora convocou audiência pública sobre proposta sem caráter normativo e disponibilizou, com a antecedência legal, a nota técnica que a fundamentou, sem relatório de AIR. Assertiva: a documentação é insuficiente à luz da Lei nº 13.848/2019, que exige o relatório de AIR nas propostas levadas a audiência pública e admite a nota técnica como complemento dele, e não em seu lugar.
+comentario: Errado. A lei separa os casos (Lei nº 13.848/2019, art. 10, § 3º). Para proposta de ato normativo, exigem-se o relatório de AIR, os estudos, os dados e o material técnico; para as outras propostas, a nota técnica ou documento equivalente. Como a proposta do caso não é normativa, a documentação está completa.
 
 === ag3-10
 gab: C
@@ -244,9 +244,9 @@ tema: reg-agencias
 ref: lei13848 30
 trecho: As agências reguladoras poderão constituir comitês para o intercâmbio de experiências e informações entre si ou com os órgãos integrantes do Sistema Brasileiro de Defesa da Concorrência (SBDC)
 armadilha: conceito
-dif: 2
-enunciado: Para trocar experiências e informações e buscar orientações e procedimentos comuns, as agências reguladoras podem formar comitês entre si ou com os órgãos do Sistema Brasileiro de Defesa da Concorrência.
-comentario: Art. 30. Os comitês também permitem a consulta recíproca na edição de normas que mudem as condições dos setores regulados.
+dif: 3
+enunciado: Ao preparar norma que mudará as condições de um setor regulado, uma agência reguladora pode consultar outra, e ser por ela consultada, por meio de comitê constituído entre ambas, instância em que também se podem estabelecer orientações e procedimentos comuns, ainda que nenhum órgão do Sistema Brasileiro de Defesa da Concorrência participe do comitê.
+comentario: Certo. O art. 30 da Lei nº 13.848/2019 permite comitês das agências entre si ou com os órgãos do SBDC: a participação destes é alternativa, e não requisito. Entre as finalidades estão as orientações e os procedimentos comuns e a consulta recíproca na edição de normas que mudem as condições dos setores regulados.
 
 === ag3-27
 gab: C
@@ -327,8 +327,8 @@ ref: dec10411 2
 trecho: além dos custos que devam ser incorridos pelo órgão ou pela entidade competente para monitorar e fiscalizar o cumprimento dessas novas exigências e obrigações
 armadilha: conceito
 dif: 3
-enunciado: Para o Decreto nº 10.411/2020, custos regulatórios são apenas os custos diretos que os agentes econômicos terão para cumprir as novas obrigações, excluídos os custos do próprio órgão regulador para fiscalizá-las.
-comentario: Errado. O art. 2º, IV, inclui custos diretos e indiretos dos agentes econômicos, dos usuários e, se for o caso, de outros órgãos públicos, além dos custos do próprio órgão para monitorar e fiscalizar o cumprimento.
+enunciado: Situação hipotética: ao estimar os custos regulatórios de nova obrigação, a equipe de uma agência computou os custos diretos e indiretos dos agentes econômicos, dos usuários e de outros órgãos públicos para se adequarem à regra, mas não os gastos da própria agência para fiscalizá-la. Assertiva: a exclusão está de acordo com o Decreto nº 10.411/2020, que define custos regulatórios como os de conformidade com a exigência, suportados por quem deve cumpri-la.
+comentario: Errado. O conceito do art. 2º, IV, do Decreto nº 10.411/2020 tem duas parcelas: os custos de conformidade, que a equipe computou corretamente, e os que o próprio órgão ou entidade terá para monitorar e fiscalizar o cumprimento. A segunda parcela ficou de fora, e a estimativa está incompleta.
 
 === air2-04
 bloco: regulacao-teoria
@@ -365,10 +365,10 @@ bloco: regulacao-teoria
 gab: E
 ref: dec10411 4
 trecho: ato normativo que vise a manter a convergência a padrões internacionais
-armadilha: rol
-dif: 2
-enunciado: A convergência a padrões internacionais é hipótese em que a AIR não se aplica, independentemente de decisão do órgão competente, tal como ocorre com os atos de efeitos concretos.
-comentario: Errado. Convergência a padrões internacionais é hipótese de dispensa (art. 4º, VI), que exige decisão fundamentada. Os atos de efeitos concretos estão no rol de não incidência (art. 3º, § 2º, II), que dispensa decisão.
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: para manter a convergência a padrão internacional, uma agência reguladora editou ato normativo sem AIR e elaborou nota técnica que fundamentou a proposta, mas não proferiu decisão sobre a dispensa. Assertiva: o procedimento atende ao Decreto nº 10.411/2020, pois, nessa hipótese, a nota técnica ocupa o lugar da AIR e torna desnecessária decisão específica do órgão competente.
+comentario: Errado. A convergência a padrões internacionais é hipótese de dispensa, e não de inaplicabilidade (Decreto nº 10.411/2020, art. 4º, VI). A dispensa exige decisão fundamentada do órgão ou da entidade (caput), e a nota técnica é exigência adicional (§ 1º), que não a substitui. Situação diferente é a dos atos do art. 3º, § 2º, aos quais a AIR não se aplica.
 
 === air2-08
 bloco: regulacao-teoria

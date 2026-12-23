@@ -55,8 +55,8 @@ tema: ge-processos
 ref: doutrina
 armadilha: comparacao
 dif: 3
-enunciado: Situação hipotética: em diagrama BPMN, um pedido segue para aprovação automática ou para análise manual, conforme o valor, nunca para ambas. Assertiva: o elemento adequado para essa decisão é o gateway paralelo.
-comentario: Errado. O exclusivo (XOR, losango com X ou vazio) segue apenas um caminho, conforme a condição. Ativar todos os caminhos ao mesmo tempo é próprio do gateway paralelo (AND, losango com +); o inclusivo (OR, losango com círculo) ativa um ou mais.
+enunciado: Situação hipotética: em um processo modelado em BPMN, os pareceres técnico e jurídico são elaborados ao mesmo tempo, e a decisão só pode ser tomada depois de concluídos os dois. Assertiva: para representar essa espera, os dois caminhos devem convergir em um gateway exclusivo, que retém o fluxo até a chegada de ambos.
+comentario: Errado. Quem sincroniza é o gateway paralelo (losango com +): na convergência, ele aguarda todos os caminhos. O exclusivo (losango com X ou vazio) deixa passar cada caminho assim que chega, e a decisão poderia começar com um só parecer pronto.
 
 === gd-07
 gab: C
@@ -221,9 +221,9 @@ gab: E
 tema: ge-projetos
 ref: doutrina
 armadilha: conceito
-dif: 2
-enunciado: Situação hipotética: no projeto de novo portal de serviços, o gerente considerou partes interessadas apenas a equipe e o patrocinador, deixando de fora os usuários do portal. Assertiva: o entendimento está correto.
-comentario: Errado. Parte interessada é qualquer pessoa, grupo ou organização que afete, seja afetada ou se perceba afetada pelo projeto: usuários, órgãos de controle, fornecedores, sociedade.
+dif: 3
+enunciado: Situação hipotética: no projeto de um novo portal de serviços, um sindicato alega que os atendentes serão prejudicados. Estudo técnico concluiu que não haverá esse efeito, e o gerente deixou o sindicato fora do registro de partes interessadas. Assertiva: a exclusão é adequada, pois parte interessada é quem pode influir no projeto ou é por ele efetivamente afetado.
+comentario: Errado. O conceito usual em gestão de projetos abrange quem pode afetar o projeto, quem é afetado e também quem se percebe afetado por ele. A percepção do sindicato basta para incluí-lo no registro e planejar seu engajamento, mesmo que o estudo não confirme o prejuízo.
 
 === gd-26
 gab: C
@@ -336,10 +336,10 @@ comentario: Certo. Parar de começar e começar a terminar.
 gab: E
 tema: ge-projetos
 ref: doutrina
-armadilha: extrapolacao
-dif: 2
-enunciado: A adoção do método Kanban exige organizar o trabalho em iterações de duração fixa (sprints), como no Scrum.
-comentario: Errado. Sprints são do Scrum. O Kanban opera em fluxo contínuo, sem iterações obrigatórias, e parte dos papéis e processos que a organização já tem.
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: na equipe de um projeto conduzido com o método Kanban, a coluna de revisão atingiu o limite de trabalho em andamento, e um integrante que concluiu sua tarefa quer enviar outra para essa coluna. Assertiva: segundo o método, o item deve ser admitido, porque o limite orienta o planejamento, e parar o fluxo de entrada reduz a produtividade da equipe.
+comentario: Errado. No Kanban, o limite de trabalho em andamento restringe de fato a entrada na coluna: novo item só é puxado quando abre vaga. O bloqueio expõe o gargalo e leva a equipe a ajudar na revisão, em vez de acumular tarefas iniciadas.
 
 === gd-39
 gab: C

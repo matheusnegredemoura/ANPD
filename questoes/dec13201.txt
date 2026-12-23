@@ -43,8 +43,8 @@ ref: dec13201 2, VIII
 trecho: situada fora do território brasileiro ou submetida a jurisdição diversa da brasileira
 armadilha: conceito
 dif: 3
-enunciado: Situação hipotética: uma autarquia federal contratou serviço de nuvem cujos servidores ficam em território nacional, mas que se submete à jurisdição de outro país. Assertiva: para o Decreto nº 13.201/2026, essa infraestrutura não é ambiente internacional, porque o conceito adota apenas o critério territorial.
-comentario: Errado. O conceito tem dois critérios alternativos: infraestrutura fora do território brasileiro ou submetida a jurisdição diversa da brasileira (art. 2º, VIII). O servidor no Brasil, sob jurisdição estrangeira, é ambiente internacional.
+enunciado: Situação hipotética: uma autarquia federal contratou de empresa privada serviço de nuvem cuja infraestrutura fica em Brasília, mas está submetida à jurisdição de outro país. Assertiva: para o Decreto nº 13.201/2026, trata-se de ambiente externo, mas não de ambiente internacional, que pressupõe infraestrutura situada fora do território brasileiro.
+comentario: Errado. O art. 2º, VIII, traz dois critérios alternativos para o ambiente internacional: estar fora do território brasileiro ou estar submetida a jurisdição diversa da brasileira. O segundo basta no caso. Ser também ambiente externo (inciso VII), por estar fora dos limites organizacionais da administração, não muda isso.
 
 === d132-05
 gab: E
@@ -122,10 +122,10 @@ gab: E
 tema: gp-dados
 ref: dec13201 11, parágrafo único
 trecho: será a ele atribuída, preferencialmente, a função de instância estratégica
-armadilha: absoluto
+armadilha: excecao
 dif: 3
-enunciado: Situação hipotética: uma fundação pública federal que já possui Comitê de Governança Digital criou, em sua Política Interna de Governança de Dados, outro comitê de nível estratégico para servir de instância estratégica. Assertiva: a solução contraria o Decreto nº 13.201/2026, que atribui necessariamente essa função ao Comitê de Governança Digital onde ele existir.
-comentario: Errado. A atribuição ao Comitê de Governança Digital é preferencial, não obrigatória (art. 11, parágrafo único). A instância estratégica é um comitê de nível estratégico instituído no âmbito da Política Interna de Governança de Dados (caput).
+enunciado: Situação hipotética: uma fundação pública federal que já tinha Comitê de Governança Digital instituiu, em sua Política Interna de Governança de Dados, outro comitê de nível estratégico, para servir de instância estratégica. Assertiva: a solução contraria o Decreto nº 13.201/2026, segundo o qual, onde já houver Comitê de Governança Digital, a ele caberá essa função, sem margem para escolha diversa.
+comentario: Errado. O art. 11, parágrafo único, atribui a função ao Comitê de Governança Digital preferencialmente, o que deixa margem para outra solução. O comitê criado atende ao caput: nível estratégico e instituição na Política Interna de Governança de Dados.
 
 === d132-13
 gab: C
@@ -254,8 +254,8 @@ ref: dec13201 32, parágrafo único
 trecho: exceto mediante autorização prévia e expressa do cedente de dados
 armadilha: caso
 dif: 3
-enunciado: Situação hipotética: um órgão federal recebeu, por interoperabilidade, dados com restrição de acesso geridos por uma autarquia e os repassou a outro ministério, comunicando o fato à autarquia na semana seguinte. Assertiva: o repasse foi regular, pois o Decreto nº 13.201/2026 exige apenas que o recebedor informe o cedente sobre novos compartilhamentos entre órgãos federais.
-comentario: Errado. O recebedor não pode compartilhar com outros órgãos ou entidades os dados não acessíveis ao público a que teve acesso, salvo com autorização do cedente, que deve ser prévia e expressa (art. 32, parágrafo único). A comunicação posterior não supre a autorização.
+enunciado: Situação hipotética: um órgão federal recebeu de uma autarquia, por interoperabilidade, dados com restrição de acesso e os repassou a um ministério, impondo a este as mesmas restrições e comunicando o fato à autarquia logo depois. Assertiva: o repasse foi regular, porque o recebedor manteve as restrições aplicáveis ao cedente e lhe deu ciência do novo compartilhamento.
+comentario: Errado. Manter as restrições de acesso é dever do recebedor (Decreto nº 13.201/2026, art. 32, II), mas não o autoriza a repassar os dados. O parágrafo único exige autorização prévia e expressa do cedente, que a comunicação posterior não supre.
 
 === d132-26
 gab: C
@@ -272,10 +272,10 @@ gab: E
 tema: gp-dados
 ref: dec13201 33, I
 trecho: suas respectivas decisões de deferimento ou indeferimento
-armadilha: extrapolacao
+armadilha: rol
 dif: 3
-enunciado: O cedente de dados deve divulgar, em transparência ativa, os mecanismos de interoperabilidade que disponibiliza, os registros de referência sob sua responsabilidade e, quanto às solicitações de compartilhamento recebidas, apenas as que tiverem sido deferidas.
-comentario: Errado. A divulgação alcança as solicitações recebidas e as respectivas decisões, de deferimento ou de indeferimento, depois de concluída a avaliação (art. 33, I, b). O cedente também mantém canal eletrônico específico, simplificado e gratuito, para o interessado pedir informações sobre solicitações e decisões e a correção de dados dos registros de referência (inciso VII).
+enunciado: Pelo Decreto nº 13.201/2026, o cedente deve manter em transparência ativa os registros de referência sob sua responsabilidade e as solicitações de compartilhamento que deferiu; as solicitações indeferidas não integram essa divulgação e são informadas a quem as consultar pelo canal eletrônico específico.
+comentario: Errado. O art. 33, I, b, põe em transparência ativa as solicitações recebidas e as respectivas decisões, de deferimento ou de indeferimento, depois de concluída a avaliação. O canal eletrônico do inciso VII existe, mas não substitui essa divulgação.
 
 === d132-28
 gab: C

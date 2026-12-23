@@ -8,11 +8,12 @@ bloco: gestao-publica
 gab: C
 tema: ge-digital
 ref: lei14129 1
-trecho: Na aplicação desta Lei deverá ser observado o disposto nas Leis nºs 12.527, de 18 de novembro de 2011 (Lei de Acesso à Informação), 13.460, de 26 de junho de 2017, 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais)
-armadilha: conceito
-dif: 1
-enunciado: A Lei do Governo Digital manda aplicar, em conjunto com ela, a LAI, a lei de defesa do usuário de serviços públicos e a LGPD, entre outras normas.
-comentario: Certo. Art. 1º, parágrafo único, que também cita o Código Tributário Nacional e a Lei Complementar 105/2001 (sigilo bancário). O objeto da lei é a eficiência da administração pela desburocratização, pela inovação, pela transformação digital e pela participação do cidadão (art. 1º, caput).
+trecho: Na aplicação desta Lei deverá ser observado o disposto nas Leis nºs 12.527
+trecho: e na Lei Complementar nº 105, de 10 de janeiro de 2001
+armadilha: rol
+dif: 2
+enunciado: Ao aplicar a Lei do Governo Digital, o órgão público deve observar não só a Lei de Acesso à Informação e a LGPD, mas também o Código Tributário Nacional e a lei complementar que trata do sigilo das operações de instituições financeiras.
+comentario: Certo. O art. 1º, parágrafo único, cita a LAI, a Lei 13.460/2017, a LGPD, o Código Tributário Nacional e a Lei Complementar 105/2001, que é a do sigilo bancário. As duas últimas são as menos lembradas: a digitalização dos serviços não afasta os sigilos fiscal e bancário.
 
 === gv-17
 gab: E
@@ -30,9 +31,9 @@ tema: pp-governo-digital
 ref: lei14129 4
 trecho: transparência ativa: disponibilização de dados pela administração pública independentemente de solicitações
 armadilha: conceito
-dif: 1
-enunciado: Na Lei do Governo Digital, transparência ativa é a divulgação de dados pela administração sem que ninguém precise pedi-los.
-comentario: Certo. Art. 4º, XI. O pedido de abertura de base (art. 30) é o caminho para o que ainda não está em transparência ativa.
+dif: 3
+enunciado: Situação hipotética: um ministério publicou por iniciativa própria uma base de dados que ninguém havia requerido; outro abriu base semelhante em atendimento ao pedido de um pesquisador. Assertiva: apenas a primeira divulgação corresponde ao conceito de transparência ativa da Lei do Governo Digital.
+comentario: Certo. Transparência ativa é a disponibilização de dados que não depende de solicitação (art. 4º, XI). A abertura feita em resposta a requerimento segue o procedimento do pedido de abertura de base (art. 30), com os prazos da LAI. O “apenas” não torna o item errado: o que distingue as duas situações é a provocação.
 
 === gv-19
 gab: E
@@ -48,11 +49,11 @@ comentario: Errado. A definição do item é a de plataformas de governo digital
 gab: E
 tema: ge-digital
 ref: lei14129 6
-trecho: os atos processuais deverão ser realizados em meio eletrônico, exceto se o usuário solicitar de forma diversa
-armadilha: absoluto
-dif: 2
-enunciado: Nos processos administrativos eletrônicos, os atos processuais devem ser praticados em meio eletrônico em qualquer hipótese, vedada a prática em papel mesmo quando o sistema estiver indisponível.
-comentario: Errado. A regra admite exceções: pedido do usuário, inviabilidade, indisponibilidade do meio eletrônico ou risco de dano relevante à celeridade. Nesses casos, o ato segue as regras do processo em papel, e o documento-base é digitalizado depois (art. 6º e parágrafo único).
+trecho: desde que posteriormente o documento-base correspondente seja digitalizado
+armadilha: fecho
+dif: 3
+enunciado: Situação hipotética: durante a indisponibilidade do sistema de processo eletrônico, um órgão praticou ato processual em papel. Assertiva: a Lei do Governo Digital admite a prática do ato nessas condições e, como ele segue as regras aplicáveis aos processos em papel, dispensa a digitalização posterior do documento-base.
+comentario: Errado. A indisponibilidade do meio eletrônico é uma das exceções do art. 6º, e o ato pode seguir as regras do papel, mas sob condição: o documento-base tem de ser digitalizado depois (parágrafo único). As outras exceções são o pedido do usuário, a inviabilidade e o risco de dano relevante à celeridade.
 
 === gv-21
 gab: C
@@ -79,10 +80,10 @@ gab: C
 tema: ge-digital
 ref: lei14129 9
 trecho: O acesso à íntegra do processo para vista pessoal do interessado poderá ocorrer por intermédio da disponibilização de sistema informatizado de gestão ou por acesso à cópia do documento, preferencialmente em meio eletrônico
-armadilha: conceito
-dif: 1
-enunciado: A vista da íntegra do processo pelo interessado pode dar-se pelo próprio sistema informatizado de gestão ou por cópia, de preferência eletrônica.
-comentario: Certo. Art. 9º. A restrição de acesso por sigilo segue a LAI (art. 10).
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: o interessado pediu vista da íntegra de processo administrativo, e o órgão, que não franqueia seu sistema informatizado ao público externo, forneceu-lhe cópia digital dos autos. Assertiva: o procedimento está de acordo com a Lei do Governo Digital, que não obriga o órgão a abrir o próprio sistema para esse fim.
+comentario: Certo. O art. 9º admite dois caminhos para a vista pessoal: o sistema informatizado de gestão ou a cópia do documento, de preferência eletrônica. São alternativas, e a cópia digital basta. Eventual restrição por sigilo segue a LAI (art. 10).
 
 === gv-24
 gab: E
@@ -148,10 +149,10 @@ gab: E
 tema: pp-governo-digital
 ref: lei14129 24
 trecho: eliminar a replicação de registros de dados, exceto por razões de desempenho ou de segurança
-armadilha: absoluto
+armadilha: excecao
 dif: 3
-enunciado: Órgão que presta serviço digital deve eliminar a replicação de registros de dados, sem exceção, porque a interoperabilidade dispensa cópias de bases mesmo por motivo de segurança.
-comentario: Errado. A replicação pode ser mantida por razões de desempenho ou de segurança (art. 24, V). O mesmo artigo manda eliminar exigências desnecessárias de documentos, inclusive por interoperabilidade (inciso IV).
+enunciado: Situação hipotética: por razões de segurança, um órgão que presta serviço digital mantém réplica dos registros de outro órgão, com o qual tem plena interoperabilidade. Assertiva: a Lei do Governo Digital impõe a eliminação da réplica, porque, havendo interoperabilidade, cessa a justificativa para a replicação de registros de dados.
+comentario: Errado. O dever de eliminar a replicação ressalva as razões de desempenho ou de segurança (art. 24, V), sem condicionar a ressalva à falta de interoperabilidade. No caso, a razão de segurança autoriza manter a réplica.
 
 === gv-31
 gab: C
@@ -168,10 +169,10 @@ gab: E
 tema: ge-digital
 ref: lei14129 27
 trecho: gratuidade no acesso às Plataformas de Governo Digital
-armadilha: conceito
-dif: 1
-enunciado: Entre os direitos do usuário da prestação digital está o acesso às Plataformas de Governo Digital mediante tarifa módica, fixada por cada ente.
-comentario: Errado. O acesso às Plataformas de Governo Digital é gratuito (art. 27, I). O usuário também tem direito a protocolo das solicitações e a indicar canal preferencial de comunicação (incisos IV e V).
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma autarquia federal passou a cobrar pelo acesso à sua plataforma de governo digital valor limitado ao custo de manutenção do sistema. Assertiva: a cobrança é compatível com a Lei do Governo Digital, que garante ao usuário o protocolo das solicitações e a indicação de canal preferencial de comunicação, mas não a gratuidade desse acesso.
+comentario: Errado. A gratuidade no acesso às Plataformas de Governo Digital abre a lista de direitos do usuário (art. 27, I), e a lei não ressalva a cobrança pelo custo. Protocolo e canal preferencial de comunicação também estão no rol (IV e V).
 
 === gv-33
 gab: C
@@ -209,9 +210,9 @@ tema: gp-dados
 ref: lei14129 40
 trecho: Nova base de dados somente poderá ser criada quando forem esgotadas as possibilidades de utilização dos registros de referência existentes.
 armadilha: extrapolacao
-dif: 2
-enunciado: Pela Lei do Governo Digital, o órgão pode criar nova base de dados sempre que julgar conveniente, desde que dê publicidade a ela e a torne interoperável com os registros de referência.
-comentario: Errado. Nova base só pode ser criada depois de esgotadas as possibilidades de usar os registros de referência existentes (art. 40, § 2º). As pessoas podem conferir a exatidão de seus dados nesses registros e monitorar o acesso a eles (§ 1º).
+dif: 3
+enunciado: Situação hipotética: para oferecer novo serviço digital, um órgão criou base cadastral própria, embora os registros de referência existentes já contivessem os dados necessários. Assertiva: a criação atende à Lei do Governo Digital, desde que a nova base seja interoperável e permita às pessoas verificar a exatidão de seus dados e monitorar o acesso a eles.
+comentario: Errado. Nova base de dados pressupõe o esgotamento das possibilidades de uso dos registros de referência existentes (art. 40, § 2º), o que não ocorreu. Interoperabilidade, verificação da exatidão e monitoramento do acesso são exigências reais do artigo (caput e § 1º), mas não suprem essa condição.
 
 === gv-37
 gab: C
