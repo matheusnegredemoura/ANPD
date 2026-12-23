@@ -96,9 +96,10 @@
       "motivo": "Direito constitucional e administrativo do cargo 3 é estreito (DC 4 Organização do Estado: organização político-administrativa, Estado federal, União; DC 5 Administração pública: disposições gerais e servidores). Fora dessas faixas a Constituição só fica onde outro item a sustenta. Não estrita: item de tema mantido (por exemplo poderes administrativos citando o art. 84) fica pelo tema.",
       "manter": [
         {
-          "arts": "1..4",
+          "arts": "1",
+          "termos": "uni[ãa]o indissol|federa[çt]|federativ",
           "edital": "DC 4.2",
-          "obs": "Estado federal brasileiro: forma federativa e princípios fundamentais (arts. 2º a 4º mantidos na dúvida)"
+          "obs": "Estado federal brasileiro: forma federativa (união indissolúvel, vedação de secessão)"
         },
         {
           "arts": "5",
@@ -141,14 +142,24 @@
           "obs": "PPA, LDO e LOA como instrumentos de planejamento: o que é cada lei e como se encadeiam (o resto do orçamento público segue fora: bloco orcamento)"
         },
         {
-          "arts": "170..174",
+          "arts": "227",
+          "edital": "PD 3.1",
+          "obs": "doutrina da proteção integral"
+        },
+        {
+          "arts": "170",
           "edital": "RA 1",
           "obs": "ordem econômica e o Estado como agente normativo e regulador"
         },
         {
-          "arts": "227",
-          "edital": "PD 3.1",
-          "obs": "doutrina da proteção integral"
+          "arts": "173",
+          "edital": "RA 1",
+          "obs": "ordem econômica e o Estado como agente normativo e regulador"
+        },
+        {
+          "arts": "174",
+          "edital": "RA 1",
+          "obs": "ordem econômica e o Estado como agente normativo e regulador"
         }
       ]
     },
@@ -196,6 +207,112 @@
           "arts": "100",
           "edital": "PD 3.1 e PD 3.2",
           "obs": "princípios da proteção integral e do interesse superior"
+        }
+      ]
+    },
+    {
+      "norma": "lei12813",
+      "estrita": true,
+      "motivo": "O edital limita a Lei de Conflito de Interesses aos arts. 3º a 5º, 8º e 10.",
+      "manter": [
+        {
+          "arts": "3..5",
+          "edital": "EP 3.1"
+        },
+        {
+          "arts": "8",
+          "edital": "EP 3.1"
+        },
+        {
+          "arts": "10",
+          "edital": "EP 3.1"
+        },
+        {
+          "arts": "2",
+          "edital": "EP 3.1",
+          "obs": "cargos a que os arts. 5º, 8º e 10 remetem"
+        },
+        {
+          "arts": "6",
+          "edital": "EP 3.1",
+          "obs": "só o inciso I, a que o art. 10 remete; os itens do inciso II saem por id"
+        }
+      ]
+    },
+    {
+      "norma": "lei10871",
+      "estrita": true,
+      "motivo": "A lei não é citada: entra só pelo que a Lei 15.352/2026, citada, altera nela.",
+      "manter": [
+        {
+          "arts": "1..3",
+          "edital": "DC 3.1"
+        },
+        {
+          "arts": "14",
+          "edital": "DC 3.1"
+        }
+      ]
+    },
+    {
+      "norma": "lei9507",
+      "estrita": true,
+      "motivo": "Do habeas data ficam cabimento e fase administrativa; o rito judicial e a competência não constam.",
+      "manter": [
+        {
+          "arts": "1..8",
+          "edital": "DA 7.2; PD 2.5"
+        },
+        {
+          "arts": "21",
+          "edital": "DA 7.2"
+        }
+      ]
+    },
+    {
+      "norma": "gdpr",
+      "estrita": true,
+      "motivo": "O edital pede noções da experiência europeia: ficam conceitos, princípios, bases, direitos, deveres, autoridade, cooperação em linhas gerais, responsabilidade e multas; saem procedimento entre autoridades, organização do Comité e disposições finais.",
+      "manter": [
+        {
+          "arts": "1..52",
+          "edital": "PP 6"
+        },
+        {
+          "arts": "56",
+          "edital": "PP 6"
+        },
+        {
+          "arts": "58",
+          "edital": "PP 6"
+        },
+        {
+          "arts": "63",
+          "edital": "PP 6"
+        },
+        {
+          "arts": "68",
+          "edital": "PP 6"
+        },
+        {
+          "arts": "77",
+          "edital": "PP 6"
+        },
+        {
+          "arts": "80",
+          "edital": "PP 6"
+        },
+        {
+          "arts": "82",
+          "edital": "PP 6"
+        },
+        {
+          "arts": "83",
+          "edital": "PP 6"
+        },
+        {
+          "arts": "99",
+          "edital": "PP 6"
         }
       ]
     }
@@ -300,6 +417,11 @@
       "id": "en-referencia",
       "motivo": "Idem.",
       "edital": "LP"
+    },
+    {
+      "id": "const-principios",
+      "motivo": "Princípios fundamentais (fundamentos, separação dos Poderes, objetivos, relações internacionais) não constam; a forma federativa fica no tema const-organizacao.",
+      "edital": "DC 4.1 a DC 4.2"
     }
   ],
   "temasParciais": [
@@ -1073,6 +1195,1336 @@
         "id": "cz-dfd2ur",
         "motivo": "Conhecimento de TI (governança de TI, SQL, treino de modelos): não consta.",
         "edital": "GP 1.4; GP 6.3; GP 6.5"
+      },
+      {
+        "id": "tce-mg-2026-074",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tce-mg-2026-077",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tce-mg-2026-078",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tce-mg-2026-079",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tce-mg-2026-080",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tce-ms-2025-089",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tce-ms-2025-090",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tce-ms-2025-091",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tce-ms-2025-092",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tce-ms-2025-093",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tce-ms-2025-094",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tce-ms-2025-095",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tce-ms-2025-096",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tce-ms-2025-097",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tce-ms-2025-098",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tce-ms-2025-099",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tce-ms-2025-100",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tcu-aufc-2026-086",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tcu-aufc-2026-090",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tcu-aufc-2026-091",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tcu-aufc-2026-093",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tcu-aufc-2026-094",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tcu-aufc-2026-095",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tcu-aufc-2026-096",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tcu-aufc-2026-097",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tcu-aufc-2026-098",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tcu-aufc-2026-099",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "tcu-aufc-2026-100",
+        "motivo": "Técnica de auditoria governamental (NBASP, matriz de planejamento, testes, evidência, achado, relatório): matéria de auditor de tribunal de contas. O edital pede controles preventivos/detectivos/corretivos, monitoramento e controle interno/externo, não o método do auditor.",
+        "edital": "GR 3 a GR 3.3; GR 4.5; GP 4.3; DA 7"
+      },
+      {
+        "id": "gp-30",
+        "motivo": "Agenda 2030/ODS e ESG: nenhum item cita ou desdobra.",
+        "edital": "GP 1 a GP 6.5; PP 1 a PP 7"
+      },
+      {
+        "id": "ge-37",
+        "motivo": "Agenda 2030/ODS e ESG: nenhum item cita ou desdobra.",
+        "edital": "GP 1 a GP 6.5; PP 1 a PP 7"
+      },
+      {
+        "id": "ge-38",
+        "motivo": "Agenda 2030/ODS e ESG: nenhum item cita ou desdobra.",
+        "edital": "GP 1 a GP 6.5; PP 1 a PP 7"
+      },
+      {
+        "id": "ge-39",
+        "motivo": "Agenda 2030/ODS e ESG: nenhum item cita ou desdobra.",
+        "edital": "GP 1 a GP 6.5; PP 1 a PP 7"
+      },
+      {
+        "id": "ge-40",
+        "motivo": "Agenda 2030/ODS e ESG: nenhum item cita ou desdobra.",
+        "edital": "GP 1 a GP 6.5; PP 1 a PP 7"
+      },
+      {
+        "id": "an24-74",
+        "motivo": "Agenda 2030/ODS e ESG: nenhum item cita ou desdobra.",
+        "edital": "GP 1 a GP 6.5; PP 1 a PP 7"
+      },
+      {
+        "id": "an24-75",
+        "motivo": "Agenda 2030/ODS e ESG: nenhum item cita ou desdobra.",
+        "edital": "GP 1 a GP 6.5; PP 1 a PP 7"
+      },
+      {
+        "id": "an24-77",
+        "motivo": "Agenda 2030/ODS e ESG: nenhum item cita ou desdobra.",
+        "edital": "GP 1 a GP 6.5; PP 1 a PP 7"
+      },
+      {
+        "id": "tce-mg-2026-028",
+        "motivo": "Agenda 2030/ODS e ESG: nenhum item cita ou desdobra.",
+        "edital": "GP 1 a GP 6.5; PP 1 a PP 7"
+      },
+      {
+        "id": "tcu-aufc-2026-060",
+        "motivo": "Agenda 2030/ODS e ESG: nenhum item cita ou desdobra.",
+        "edital": "GP 1 a GP 6.5; PP 1 a PP 7"
+      },
+      {
+        "id": "an24-80",
+        "motivo": "Streaming OTT e perfil do \"consumidor 4.0\": mercado e marketing, não política pública digital.",
+        "edital": "PP 5; PP 6; GP 6"
+      },
+      {
+        "id": "an24-85",
+        "motivo": "Streaming OTT e perfil do \"consumidor 4.0\": mercado e marketing, não política pública digital.",
+        "edital": "PP 5; PP 6; GP 6"
+      },
+      {
+        "id": "gp-19",
+        "motivo": "Gestão de pessoas (competências, motivação, liderança, avaliação 360, PNDP): não consta de Gestão pública do cargo 3.",
+        "edital": "GP 1 a GP 6.5"
+      },
+      {
+        "id": "ge-28",
+        "motivo": "Gestão de pessoas (competências, motivação, liderança, avaliação 360, PNDP): não consta de Gestão pública do cargo 3.",
+        "edital": "GP 1 a GP 6.5"
+      },
+      {
+        "id": "ge-29",
+        "motivo": "Gestão de pessoas (competências, motivação, liderança, avaliação 360, PNDP): não consta de Gestão pública do cargo 3.",
+        "edital": "GP 1 a GP 6.5"
+      },
+      {
+        "id": "ge-30",
+        "motivo": "Gestão de pessoas (competências, motivação, liderança, avaliação 360, PNDP): não consta de Gestão pública do cargo 3.",
+        "edital": "GP 1 a GP 6.5"
+      },
+      {
+        "id": "ge-31",
+        "motivo": "Gestão de pessoas (competências, motivação, liderança, avaliação 360, PNDP): não consta de Gestão pública do cargo 3.",
+        "edital": "GP 1 a GP 6.5"
+      },
+      {
+        "id": "ge-32",
+        "motivo": "Gestão de pessoas (competências, motivação, liderança, avaliação 360, PNDP): não consta de Gestão pública do cargo 3.",
+        "edital": "GP 1 a GP 6.5"
+      },
+      {
+        "id": "ge-33",
+        "motivo": "Gestão de pessoas (competências, motivação, liderança, avaliação 360, PNDP): não consta de Gestão pública do cargo 3.",
+        "edital": "GP 1 a GP 6.5"
+      },
+      {
+        "id": "ge-34",
+        "motivo": "Gestão de pessoas (competências, motivação, liderança, avaliação 360, PNDP): não consta de Gestão pública do cargo 3.",
+        "edital": "GP 1 a GP 6.5"
+      },
+      {
+        "id": "ge-35",
+        "motivo": "Gestão de pessoas (competências, motivação, liderança, avaliação 360, PNDP): não consta de Gestão pública do cargo 3.",
+        "edital": "GP 1 a GP 6.5"
+      },
+      {
+        "id": "ge-36",
+        "motivo": "Gestão de pessoas (competências, motivação, liderança, avaliação 360, PNDP): não consta de Gestão pública do cargo 3.",
+        "edital": "GP 1 a GP 6.5"
+      },
+      {
+        "id": "ag26-adm-29",
+        "motivo": "Gestão de pessoas (competências, motivação, liderança, avaliação 360, PNDP): não consta de Gestão pública do cargo 3.",
+        "edital": "GP 1 a GP 6.5"
+      },
+      {
+        "id": "tcu-aufc-2026-055",
+        "motivo": "Gestão de pessoas (competências, motivação, liderança, avaliação 360, PNDP): não consta de Gestão pública do cargo 3.",
+        "edital": "GP 1 a GP 6.5"
+      },
+      {
+        "id": "tcu-aufc-2026-056",
+        "motivo": "Gestão de pessoas (competências, motivação, liderança, avaliação 360, PNDP): não consta de Gestão pública do cargo 3.",
+        "edital": "GP 1 a GP 6.5"
+      },
+      {
+        "id": "anvisa-2024-cebraspe-054",
+        "motivo": "Gestão de pessoas (competências, motivação, liderança, avaliação 360, PNDP): não consta de Gestão pública do cargo 3.",
+        "edital": "GP 1 a GP 6.5"
+      },
+      {
+        "id": "gp-18",
+        "motivo": "Gestão do conhecimento (SECI, comunidades de prática): não consta; \"Produção de conhecimento\" (MP) é método de pesquisa.",
+        "edital": "GP 1 a GP 6.5; MP"
+      },
+      {
+        "id": "ge-23",
+        "motivo": "Gestão do conhecimento (SECI, comunidades de prática): não consta; \"Produção de conhecimento\" (MP) é método de pesquisa.",
+        "edital": "GP 1 a GP 6.5; MP"
+      },
+      {
+        "id": "ge-24",
+        "motivo": "Gestão do conhecimento (SECI, comunidades de prática): não consta; \"Produção de conhecimento\" (MP) é método de pesquisa.",
+        "edital": "GP 1 a GP 6.5; MP"
+      },
+      {
+        "id": "ge-25",
+        "motivo": "Gestão do conhecimento (SECI, comunidades de prática): não consta; \"Produção de conhecimento\" (MP) é método de pesquisa.",
+        "edital": "GP 1 a GP 6.5; MP"
+      },
+      {
+        "id": "ge-26",
+        "motivo": "Gestão do conhecimento (SECI, comunidades de prática): não consta; \"Produção de conhecimento\" (MP) é método de pesquisa.",
+        "edital": "GP 1 a GP 6.5; MP"
+      },
+      {
+        "id": "tcu-aufc-2026-052",
+        "motivo": "Teoria geral da administração (Fayol, unidade de comando/direção, contingencial, departamentalização): não consta.",
+        "edital": "GP 1.1; GP 3"
+      },
+      {
+        "id": "pce-78",
+        "motivo": "Teoria geral da administração (Fayol, unidade de comando/direção, contingencial, departamentalização): não consta.",
+        "edital": "GP 1.1; GP 3"
+      },
+      {
+        "id": "pss-300-31",
+        "motivo": "Teoria geral da administração (Fayol, unidade de comando/direção, contingencial, departamentalização): não consta.",
+        "edital": "GP 1.1; GP 3"
+      },
+      {
+        "id": "ag26-adm-27",
+        "motivo": "Teoria geral da administração (Fayol, unidade de comando/direção, contingencial, departamentalização): não consta.",
+        "edital": "GP 1.1; GP 3"
+      },
+      {
+        "id": "rv-x43",
+        "motivo": "Teoria geral da administração (Fayol, unidade de comando/direção, contingencial, departamentalização): não consta.",
+        "edital": "GP 1.1; GP 3"
+      },
+      {
+        "id": "trf6-79",
+        "motivo": "Teoria geral da administração (Fayol, unidade de comando/direção, contingencial, departamentalização): não consta.",
+        "edital": "GP 1.1; GP 3"
+      },
+      {
+        "id": "tcu-aufc-2026-061",
+        "motivo": "Administração de materiais: não consta.",
+        "edital": "GP 1 a GP 6.5"
+      },
+      {
+        "id": "anvisa-2024-cebraspe-104",
+        "motivo": "PDTIC, alinhamento estratégico de TI e governança de TI: mesma matéria de COBIT/ITIL, já retirada.",
+        "edital": "GP 1.2; GP 6"
+      },
+      {
+        "id": "anvisa-2024-cebraspe-105",
+        "motivo": "PDTIC, alinhamento estratégico de TI e governança de TI: mesma matéria de COBIT/ITIL, já retirada.",
+        "edital": "GP 1.2; GP 6"
+      },
+      {
+        "id": "anvisa-2024-cebraspe-106",
+        "motivo": "PDTIC, alinhamento estratégico de TI e governança de TI: mesma matéria de COBIT/ITIL, já retirada.",
+        "edital": "GP 1.2; GP 6"
+      },
+      {
+        "id": "tce-rn-2026-110",
+        "motivo": "PDTIC, alinhamento estratégico de TI e governança de TI: mesma matéria de COBIT/ITIL, já retirada.",
+        "edital": "GP 1.2; GP 6"
+      },
+      {
+        "id": "rv-x08",
+        "motivo": "PDTIC, alinhamento estratégico de TI e governança de TI: mesma matéria de COBIT/ITIL, já retirada.",
+        "edital": "GP 1.2; GP 6"
+      },
+      {
+        "id": "anvisa-2024-cebraspe-011",
+        "motivo": "Vulnerabilidade socioespacial urbana: o edital só trata de grupos vulneráveis no ambiente digital.",
+        "edital": "PP 5; GR 2.2"
+      },
+      {
+        "id": "anvisa-2024-cebraspe-012",
+        "motivo": "Vulnerabilidade socioespacial urbana: o edital só trata de grupos vulneráveis no ambiente digital.",
+        "edital": "PP 5; GR 2.2"
+      },
+      {
+        "id": "anvisa-2024-cebraspe-013",
+        "motivo": "Vulnerabilidade socioespacial urbana: o edital só trata de grupos vulneráveis no ambiente digital.",
+        "edital": "PP 5; GR 2.2"
+      },
+      {
+        "id": "anvisa-2024-cebraspe-044",
+        "motivo": "Rito das infrações sanitárias, conceitos de vigilância sanitária e política interna de inovação da ANVISA: matéria daquele concurso.",
+        "edital": "DA 4.1; DA 8; RA 11; GP 5"
+      },
+      {
+        "id": "anvisa-2024-cebraspe-049",
+        "motivo": "Rito das infrações sanitárias, conceitos de vigilância sanitária e política interna de inovação da ANVISA: matéria daquele concurso.",
+        "edital": "DA 4.1; DA 8; RA 11; GP 5"
+      },
+      {
+        "id": "anvisa-2024-cebraspe-053",
+        "motivo": "Rito das infrações sanitárias, conceitos de vigilância sanitária e política interna de inovação da ANVISA: matéria daquele concurso.",
+        "edital": "DA 4.1; DA 8; RA 11; GP 5"
+      },
+      {
+        "id": "tce-mg-2026-072",
+        "motivo": "Crimes contra a administração e as finanças públicas (Código Penal): não consta.",
+        "edital": "EP 1 a EP 3.2; DA 7.4"
+      },
+      {
+        "id": "tce-rn-2026-018",
+        "motivo": "Lei Orgânica do TCE/RN: norma estadual não citada.",
+        "edital": "DA 7.3; GP 4.3"
+      },
+      {
+        "id": "ag26-adm-50",
+        "motivo": "Estrutura de capital, avaliação de empresas, matemática financeira de investimentos, CAPM e WACC: não constam. VPL/TIR/payback de projeto ficam (GP 2.1).",
+        "edital": "GP 2.1; RA 1.2"
+      },
+      {
+        "id": "ag26-adm-51",
+        "motivo": "Estrutura de capital, avaliação de empresas, matemática financeira de investimentos, CAPM e WACC: não constam. VPL/TIR/payback de projeto ficam (GP 2.1).",
+        "edital": "GP 2.1; RA 1.2"
+      },
+      {
+        "id": "ag26-adm-52",
+        "motivo": "Estrutura de capital, avaliação de empresas, matemática financeira de investimentos, CAPM e WACC: não constam. VPL/TIR/payback de projeto ficam (GP 2.1).",
+        "edital": "GP 2.1; RA 1.2"
+      },
+      {
+        "id": "bm-14",
+        "motivo": "Estrutura de capital, avaliação de empresas, matemática financeira de investimentos, CAPM e WACC: não constam. VPL/TIR/payback de projeto ficam (GP 2.1).",
+        "edital": "GP 2.1; RA 1.2"
+      },
+      {
+        "id": "bm-15",
+        "motivo": "Estrutura de capital, avaliação de empresas, matemática financeira de investimentos, CAPM e WACC: não constam. VPL/TIR/payback de projeto ficam (GP 2.1).",
+        "edital": "GP 2.1; RA 1.2"
+      },
+      {
+        "id": "bm-11",
+        "motivo": "Fronteira de eficiência (DEA/SFA), Malmquist, preços de Ramsey e ótimo em concorrência perfeita: microeconomia da regulação, muito fora de \"conceitos básicos\". Tarifas são de outro cargo.",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "bm-12",
+        "motivo": "Fronteira de eficiência (DEA/SFA), Malmquist, preços de Ramsey e ótimo em concorrência perfeita: microeconomia da regulação, muito fora de \"conceitos básicos\". Tarifas são de outro cargo.",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "bm-19",
+        "motivo": "Fronteira de eficiência (DEA/SFA), Malmquist, preços de Ramsey e ótimo em concorrência perfeita: microeconomia da regulação, muito fora de \"conceitos básicos\". Tarifas são de outro cargo.",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "ecr-01",
+        "motivo": "Fronteira de eficiência (DEA/SFA), Malmquist, preços de Ramsey e ótimo em concorrência perfeita: microeconomia da regulação, muito fora de \"conceitos básicos\". Tarifas são de outro cargo.",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "tj-01",
+        "motivo": "Teoria dos jogos pura (Nash, estratégia dominante, soma zero, indução retroativa): não consta. Ficam os itens que a ligam à regulação responsiva.",
+        "edital": "RA 1.2; RA 9"
+      },
+      {
+        "id": "tj-02",
+        "motivo": "Teoria dos jogos pura (Nash, estratégia dominante, soma zero, indução retroativa): não consta. Ficam os itens que a ligam à regulação responsiva.",
+        "edital": "RA 1.2; RA 9"
+      },
+      {
+        "id": "tj-03",
+        "motivo": "Teoria dos jogos pura (Nash, estratégia dominante, soma zero, indução retroativa): não consta. Ficam os itens que a ligam à regulação responsiva.",
+        "edital": "RA 1.2; RA 9"
+      },
+      {
+        "id": "tj-04",
+        "motivo": "Teoria dos jogos pura (Nash, estratégia dominante, soma zero, indução retroativa): não consta. Ficam os itens que a ligam à regulação responsiva.",
+        "edital": "RA 1.2; RA 9"
+      },
+      {
+        "id": "tj-05",
+        "motivo": "Teoria dos jogos pura (Nash, estratégia dominante, soma zero, indução retroativa): não consta. Ficam os itens que a ligam à regulação responsiva.",
+        "edital": "RA 1.2; RA 9"
+      },
+      {
+        "id": "tj-10",
+        "motivo": "Teoria dos jogos pura (Nash, estratégia dominante, soma zero, indução retroativa): não consta. Ficam os itens que a ligam à regulação responsiva.",
+        "edital": "RA 1.2; RA 9"
+      },
+      {
+        "id": "tj-11",
+        "motivo": "Teoria dos jogos pura (Nash, estratégia dominante, soma zero, indução retroativa): não consta. Ficam os itens que a ligam à regulação responsiva.",
+        "edital": "RA 1.2; RA 9"
+      },
+      {
+        "id": "rdx2-10",
+        "motivo": "Contrato de concessão (reajuste × revisão, modicidade, regulação por contrato, contratos incompletos, hold-up): a Lei 8.987 e concessões já foram retiradas; estes itens escaparam por estar no bloco regulacao-teoria.",
+        "edital": "RA 1 a RA 4; DA 1 a DA 11"
+      },
+      {
+        "id": "rdx2-17",
+        "motivo": "Contrato de concessão (reajuste × revisão, modicidade, regulação por contrato, contratos incompletos, hold-up): a Lei 8.987 e concessões já foram retiradas; estes itens escaparam por estar no bloco regulacao-teoria.",
+        "edital": "RA 1 a RA 4; DA 1 a DA 11"
+      },
+      {
+        "id": "rdx2-18",
+        "motivo": "Contrato de concessão (reajuste × revisão, modicidade, regulação por contrato, contratos incompletos, hold-up): a Lei 8.987 e concessões já foram retiradas; estes itens escaparam por estar no bloco regulacao-teoria.",
+        "edital": "RA 1 a RA 4; DA 1 a DA 11"
+      },
+      {
+        "id": "rdx4-07",
+        "motivo": "Contrato de concessão (reajuste × revisão, modicidade, regulação por contrato, contratos incompletos, hold-up): a Lei 8.987 e concessões já foram retiradas; estes itens escaparam por estar no bloco regulacao-teoria.",
+        "edital": "RA 1 a RA 4; DA 1 a DA 11"
+      },
+      {
+        "id": "rdx4-08",
+        "motivo": "Contrato de concessão (reajuste × revisão, modicidade, regulação por contrato, contratos incompletos, hold-up): a Lei 8.987 e concessões já foram retiradas; estes itens escaparam por estar no bloco regulacao-teoria.",
+        "edital": "RA 1 a RA 4; DA 1 a DA 11"
+      },
+      {
+        "id": "bm-13",
+        "motivo": "Contrato de concessão (reajuste × revisão, modicidade, regulação por contrato, contratos incompletos, hold-up): a Lei 8.987 e concessões já foram retiradas; estes itens escaparam por estar no bloco regulacao-teoria.",
+        "edital": "RA 1 a RA 4; DA 1 a DA 11"
+      },
+      {
+        "id": "eu-02",
+        "motivo": "Regulamento dos Mercados Digitais (DMA): PP 6 lista em parênteses fechado RGPD, DSA e Regulamento da IA. Mesmo critério que retirou a Convenção 108+.",
+        "edital": "PP 6"
+      },
+      {
+        "id": "eu-07",
+        "motivo": "Regulamento dos Mercados Digitais (DMA): PP 6 lista em parênteses fechado RGPD, DSA e Regulamento da IA. Mesmo critério que retirou a Convenção 108+.",
+        "edital": "PP 6"
+      },
+      {
+        "id": "eu-08",
+        "motivo": "Regulamento dos Mercados Digitais (DMA): PP 6 lista em parênteses fechado RGPD, DSA e Regulamento da IA. Mesmo critério que retirou a Convenção 108+.",
+        "edital": "PP 6"
+      },
+      {
+        "id": "eu-11",
+        "motivo": "Regulamento dos Mercados Digitais (DMA): PP 6 lista em parênteses fechado RGPD, DSA e Regulamento da IA. Mesmo critério que retirou a Convenção 108+.",
+        "edital": "PP 6"
+      },
+      {
+        "id": "dc-rem-14",
+        "motivo": "Habeas corpus/liberdade de locomoção e mandado de segurança contra ato judicial: não são controle judicial da administração.",
+        "edital": "DA 7.2; DC 1 a DC 5.2"
+      },
+      {
+        "id": "anac-29",
+        "motivo": "Habeas corpus/liberdade de locomoção e mandado de segurança contra ato judicial: não são controle judicial da administração.",
+        "edital": "DA 7.2; DC 1 a DC 5.2"
+      },
+      {
+        "id": "rv-c09",
+        "motivo": "Habeas corpus/liberdade de locomoção e mandado de segurança contra ato judicial: não são controle judicial da administração.",
+        "edital": "DA 7.2; DC 1 a DC 5.2"
+      },
+      {
+        "id": "dc-dir-06",
+        "motivo": "Sigilo da fonte (liberdade de informação): direito fundamental fora de privacidade e proteção de dados.",
+        "edital": "PD 1.1; PD 1.2"
+      },
+      {
+        "id": "dc-pri-13",
+        "motivo": "Pluralismo político e rol de fundamentos/relações internacionais: princípios fundamentais não são item de DC.",
+        "edital": "DC 1 a DC 5.2"
+      },
+      {
+        "id": "trf6-64",
+        "motivo": "Pluralismo político e rol de fundamentos/relações internacionais: princípios fundamentais não são item de DC.",
+        "edital": "DC 1 a DC 5.2"
+      },
+      {
+        "id": "bm-16",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rd-09",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rd-11",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rd-12",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "bm-22",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "ec4-04",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "ec6-02",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "ec6-03",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rdx2-11",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rdx4-13",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rx3-06",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rx3-07",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rx3-08",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rx5-08",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rx5-09",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rdx5-11",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rx3-18",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rv-w06",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rv-w09",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rv-w17",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rv-w42",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rv-w43",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rdx2-02",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rdx2-13",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rd-07",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "rdx2-01",
+        "motivo": "Regulação tarifária (preço-teto, taxa de retorno, Averch-Johnson, yardstick, fator X, subsídio cruzado). Só cabe por \"regulação econômica\" e \"estratégias regulatórias\".",
+        "edital": "RA 1.2; RA 4"
+      },
+      {
+        "id": "an24-95",
+        "motivo": "Infraestruturas essenciais, unbundling, assimetria regulatória, economias de escala/escopo, multi-homing: economia de redes.",
+        "edital": "RA 1.2; RA 4; PP 6"
+      },
+      {
+        "id": "rdx2-08",
+        "motivo": "Infraestruturas essenciais, unbundling, assimetria regulatória, economias de escala/escopo, multi-homing: economia de redes.",
+        "edital": "RA 1.2; RA 4; PP 6"
+      },
+      {
+        "id": "rdx2-09",
+        "motivo": "Infraestruturas essenciais, unbundling, assimetria regulatória, economias de escala/escopo, multi-homing: economia de redes.",
+        "edital": "RA 1.2; RA 4; PP 6"
+      },
+      {
+        "id": "rdx4-11",
+        "motivo": "Infraestruturas essenciais, unbundling, assimetria regulatória, economias de escala/escopo, multi-homing: economia de redes.",
+        "edital": "RA 1.2; RA 4; PP 6"
+      },
+      {
+        "id": "ec5-14",
+        "motivo": "Infraestruturas essenciais, unbundling, assimetria regulatória, economias de escala/escopo, multi-homing: economia de redes.",
+        "edital": "RA 1.2; RA 4; PP 6"
+      },
+      {
+        "id": "rv-w07",
+        "motivo": "Defesa da concorrência só entra pela interação com o Cade (Lei 13.848, arts. 25 a 28) e pela livre concorrência.",
+        "edital": "RA 1.2; RA 2; RA 14"
+      },
+      {
+        "id": "rv-w49",
+        "motivo": "Defesa da concorrência só entra pela interação com o Cade (Lei 13.848, arts. 25 a 28) e pela livre concorrência.",
+        "edital": "RA 1.2; RA 2; RA 14"
+      },
+      {
+        "id": "rv-w19",
+        "motivo": "Defesa da concorrência só entra pela interação com o Cade (Lei 13.848, arts. 25 a 28) e pela livre concorrência.",
+        "edital": "RA 1.2; RA 2; RA 14"
+      },
+      {
+        "id": "rv-w27",
+        "motivo": "Defesa da concorrência só entra pela interação com o Cade (Lei 13.848, arts. 25 a 28) e pela livre concorrência.",
+        "edital": "RA 1.2; RA 2; RA 14"
+      },
+      {
+        "id": "rv-w26",
+        "motivo": "Defesa da concorrência só entra pela interação com o Cade (Lei 13.848, arts. 25 a 28) e pela livre concorrência.",
+        "edital": "RA 1.2; RA 2; RA 14"
+      },
+      {
+        "id": "tj-06",
+        "motivo": "Jogos repetidos: só como base do tit-for-tat responsivo.",
+        "edital": "RA 9"
+      },
+      {
+        "id": "gc-35",
+        "motivo": "Patrimonialismo, burocracia, NGP e reformas administrativas: o edital não tem o item; cabe por \"Gestão Contemporânea\" e \"gestão orientada para resultados\".",
+        "edital": "GP 1; GP 1.2; GP 3.1"
+      },
+      {
+        "id": "gc-36",
+        "motivo": "Patrimonialismo, burocracia, NGP e reformas administrativas: o edital não tem o item; cabe por \"Gestão Contemporânea\" e \"gestão orientada para resultados\".",
+        "edital": "GP 1; GP 1.2; GP 3.1"
+      },
+      {
+        "id": "rv-x40",
+        "motivo": "Patrimonialismo, burocracia, NGP e reformas administrativas: o edital não tem o item; cabe por \"Gestão Contemporânea\" e \"gestão orientada para resultados\".",
+        "edital": "GP 1; GP 1.2; GP 3.1"
+      },
+      {
+        "id": "rv-x41",
+        "motivo": "Patrimonialismo, burocracia, NGP e reformas administrativas: o edital não tem o item; cabe por \"Gestão Contemporânea\" e \"gestão orientada para resultados\".",
+        "edital": "GP 1; GP 1.2; GP 3.1"
+      },
+      {
+        "id": "rv-x42",
+        "motivo": "Patrimonialismo, burocracia, NGP e reformas administrativas: o edital não tem o item; cabe por \"Gestão Contemporânea\" e \"gestão orientada para resultados\".",
+        "edital": "GP 1; GP 1.2; GP 3.1"
+      },
+      {
+        "id": "rv-x44",
+        "motivo": "Patrimonialismo, burocracia, NGP e reformas administrativas: o edital não tem o item; cabe por \"Gestão Contemporânea\" e \"gestão orientada para resultados\".",
+        "edital": "GP 1; GP 1.2; GP 3.1"
+      },
+      {
+        "id": "rv-x45",
+        "motivo": "Patrimonialismo, burocracia, NGP e reformas administrativas: o edital não tem o item; cabe por \"Gestão Contemporânea\" e \"gestão orientada para resultados\".",
+        "edital": "GP 1; GP 1.2; GP 3.1"
+      },
+      {
+        "id": "rv-x46",
+        "motivo": "Patrimonialismo, burocracia, NGP e reformas administrativas: o edital não tem o item; cabe por \"Gestão Contemporânea\" e \"gestão orientada para resultados\".",
+        "edital": "GP 1; GP 1.2; GP 3.1"
+      },
+      {
+        "id": "rv-x48",
+        "motivo": "Patrimonialismo, burocracia, NGP e reformas administrativas: o edital não tem o item; cabe por \"Gestão Contemporânea\" e \"gestão orientada para resultados\".",
+        "edital": "GP 1; GP 1.2; GP 3.1"
+      },
+      {
+        "id": "rv-x49",
+        "motivo": "Patrimonialismo, burocracia, NGP e reformas administrativas: o edital não tem o item; cabe por \"Gestão Contemporânea\" e \"gestão orientada para resultados\".",
+        "edital": "GP 1; GP 1.2; GP 3.1"
+      },
+      {
+        "id": "rv-x50",
+        "motivo": "Patrimonialismo, burocracia, NGP e reformas administrativas: o edital não tem o item; cabe por \"Gestão Contemporânea\" e \"gestão orientada para resultados\".",
+        "edital": "GP 1; GP 1.2; GP 3.1"
+      },
+      {
+        "id": "rv-x51",
+        "motivo": "Patrimonialismo, burocracia, NGP e reformas administrativas: o edital não tem o item; cabe por \"Gestão Contemporânea\" e \"gestão orientada para resultados\".",
+        "edital": "GP 1; GP 1.2; GP 3.1"
+      },
+      {
+        "id": "rv-x52",
+        "motivo": "Patrimonialismo, burocracia, NGP e reformas administrativas: o edital não tem o item; cabe por \"Gestão Contemporânea\" e \"gestão orientada para resultados\".",
+        "edital": "GP 1; GP 1.2; GP 3.1"
+      },
+      {
+        "id": "rv-q93",
+        "motivo": "Patrimonialismo, burocracia, NGP e reformas administrativas: o edital não tem o item; cabe por \"Gestão Contemporânea\" e \"gestão orientada para resultados\".",
+        "edital": "GP 1; GP 1.2; GP 3.1"
+      },
+      {
+        "id": "trf6-76",
+        "motivo": "Patrimonialismo, burocracia, NGP e reformas administrativas: o edital não tem o item; cabe por \"Gestão Contemporânea\" e \"gestão orientada para resultados\".",
+        "edital": "GP 1; GP 1.2; GP 3.1"
+      },
+      {
+        "id": "ge-01",
+        "motivo": "Porter e matriz BCG: o edital lista SWOT e PESTEL como métodos clássicos do setor público.",
+        "edital": "GP 1.1"
+      },
+      {
+        "id": "ge-02",
+        "motivo": "Porter e matriz BCG: o edital lista SWOT e PESTEL como métodos clássicos do setor público.",
+        "edital": "GP 1.1"
+      },
+      {
+        "id": "ge-03",
+        "motivo": "Porter e matriz BCG: o edital lista SWOT e PESTEL como métodos clássicos do setor público.",
+        "edital": "GP 1.1"
+      },
+      {
+        "id": "ge-04",
+        "motivo": "Porter e matriz BCG: o edital lista SWOT e PESTEL como métodos clássicos do setor público.",
+        "edital": "GP 1.1"
+      },
+      {
+        "id": "ge-41",
+        "motivo": "Lewin, Kotter e Schein: só por inovação/mentalidade digital.",
+        "edital": "GP 5; GP 6"
+      },
+      {
+        "id": "ge-42",
+        "motivo": "Lewin, Kotter e Schein: só por inovação/mentalidade digital.",
+        "edital": "GP 5; GP 6"
+      },
+      {
+        "id": "ge-43",
+        "motivo": "Lewin, Kotter e Schein: só por inovação/mentalidade digital.",
+        "edital": "GP 5; GP 6"
+      },
+      {
+        "id": "tcu-aufc-2026-087",
+        "motivo": "Instrumentos de fiscalização e papel da auditoria no controle interno/externo.",
+        "edital": "GP 4.3; DA 7.3"
+      },
+      {
+        "id": "tcu-aufc-2026-088",
+        "motivo": "Instrumentos de fiscalização e papel da auditoria no controle interno/externo.",
+        "edital": "GP 4.3; DA 7.3"
+      },
+      {
+        "id": "tcu-aufc-2026-092",
+        "motivo": "Instrumentos de fiscalização e papel da auditoria no controle interno/externo.",
+        "edital": "GP 4.3; DA 7.3"
+      },
+      {
+        "id": "rc-26",
+        "motivo": "Continuidade de negócios (BIA, RTO, RPO).",
+        "edital": "GR 3; GR 4"
+      },
+      {
+        "id": "rc-27",
+        "motivo": "Continuidade de negócios (BIA, RTO, RPO).",
+        "edital": "GR 3; GR 4"
+      },
+      {
+        "id": "anvisa-2024-cebraspe-042",
+        "motivo": "Estrutura e funções da ANVISA: cabe em \"Entidades reguladoras federais no Brasil\".",
+        "edital": "RA 11; RA 11.1"
+      },
+      {
+        "id": "anvisa-2024-cebraspe-043",
+        "motivo": "Estrutura e funções da ANVISA: cabe em \"Entidades reguladoras federais no Brasil\".",
+        "edital": "RA 11; RA 11.1"
+      },
+      {
+        "id": "anvisa-2024-cebraspe-046",
+        "motivo": "Estrutura e funções da ANVISA: cabe em \"Entidades reguladoras federais no Brasil\".",
+        "edital": "RA 11; RA 11.1"
+      },
+      {
+        "id": "tcu-aufc-2026-082",
+        "motivo": "OS/OSCIP não integram a administração direta ou indireta.",
+        "edital": "DA 6"
+      },
+      {
+        "id": "tcu-aufc-2026-084",
+        "motivo": "OS/OSCIP não integram a administração direta ou indireta.",
+        "edital": "DA 6"
+      },
+      {
+        "id": "tce-mg-2026-031",
+        "motivo": "Convênio não consta; consórcio público como associação pública é administração indireta.",
+        "edital": "DA 6.2; GP 4.2"
+      },
+      {
+        "id": "tce-ms-2025-047",
+        "motivo": "Convênio não consta; consórcio público como associação pública é administração indireta.",
+        "edital": "DA 6.2; GP 4.2"
+      },
+      {
+        "id": "rv-c08",
+        "motivo": "Detalhe processual de ação popular/MS e mandado de injunção.",
+        "edital": "DA 7.2"
+      },
+      {
+        "id": "rv-c10",
+        "motivo": "Detalhe processual de ação popular/MS e mandado de injunção.",
+        "edital": "DA 7.2"
+      },
+      {
+        "id": "jur-11",
+        "motivo": "Detalhe processual de ação popular/MS e mandado de injunção.",
+        "edital": "DA 7.2"
+      },
+      {
+        "id": "tce-mg-2026-044",
+        "motivo": "Detalhe processual de ação popular/MS e mandado de injunção.",
+        "edital": "DA 7.2"
+      },
+      {
+        "id": "dc-rem-11",
+        "motivo": "Detalhe processual de ação popular/MS e mandado de injunção.",
+        "edital": "DA 7.2"
+      },
+      {
+        "id": "dc8-28",
+        "motivo": "Detalhe processual de ação popular/MS e mandado de injunção.",
+        "edital": "DA 7.2"
+      },
+      {
+        "id": "cf2-03",
+        "motivo": "Interceptação em ação de improbidade, poderes de CPI e questão geral de direitos fundamentais: só parte toca privacidade.",
+        "edital": "PD 1.1"
+      },
+      {
+        "id": "rv-q75",
+        "motivo": "Interceptação em ação de improbidade, poderes de CPI e questão geral de direitos fundamentais: só parte toca privacidade.",
+        "edital": "PD 1.1"
+      },
+      {
+        "id": "dc-pri-15",
+        "motivo": "Só a forma de Estado (federação) está no edital.",
+        "edital": "DC 4.2"
+      },
+      {
+        "id": "pf25-18",
+        "motivo": "Só a forma de Estado (federação) está no edital.",
+        "edital": "DC 4.2"
+      },
+      {
+        "id": "oef-14",
+        "motivo": "Finanças da Câmara, eleição de prefeito, imunidade de vereador, foro e imunidade tributária: cabem só por leitura larga de \"organização político-administrativa\".",
+        "edital": "DC 4.1; DA 6.3"
+      },
+      {
+        "id": "oef-15",
+        "motivo": "Finanças da Câmara, eleição de prefeito, imunidade de vereador, foro e imunidade tributária: cabem só por leitura larga de \"organização político-administrativa\".",
+        "edital": "DC 4.1; DA 6.3"
+      },
+      {
+        "id": "oef-11",
+        "motivo": "Finanças da Câmara, eleição de prefeito, imunidade de vereador, foro e imunidade tributária: cabem só por leitura larga de \"organização político-administrativa\".",
+        "edital": "DC 4.1; DA 6.3"
+      },
+      {
+        "id": "oef-12",
+        "motivo": "Finanças da Câmara, eleição de prefeito, imunidade de vereador, foro e imunidade tributária: cabem só por leitura larga de \"organização político-administrativa\".",
+        "edital": "DC 4.1; DA 6.3"
+      },
+      {
+        "id": "oef-13",
+        "motivo": "Finanças da Câmara, eleição de prefeito, imunidade de vereador, foro e imunidade tributária: cabem só por leitura larga de \"organização político-administrativa\".",
+        "edital": "DC 4.1; DA 6.3"
+      },
+      {
+        "id": "an24-79",
+        "motivo": "Problemas éticos das redes e inclusão digital pelo rótulo ODS.",
+        "edital": "PP 5"
+      },
+      {
+        "id": "an24-76",
+        "motivo": "Problemas éticos das redes e inclusão digital pelo rótulo ODS.",
+        "edital": "PP 5"
+      },
+      {
+        "id": "dd-12",
+        "motivo": "BI está no edital, mas modelagem dimensional, OLTP/OLAP, SCD e floco de neve são construção técnica.",
+        "edital": "GP 1.4; GP 6.3"
+      },
+      {
+        "id": "dd-29",
+        "motivo": "BI está no edital, mas modelagem dimensional, OLTP/OLAP, SCD e floco de neve são construção técnica.",
+        "edital": "GP 1.4; GP 6.3"
+      },
+      {
+        "id": "dd-32",
+        "motivo": "BI está no edital, mas modelagem dimensional, OLTP/OLAP, SCD e floco de neve são construção técnica.",
+        "edital": "GP 1.4; GP 6.3"
+      },
+      {
+        "id": "tce-rn-2026-066",
+        "motivo": "Levantamento de requisitos e INVEST: engenharia de software.",
+        "edital": "GP 2"
+      },
+      {
+        "id": "tce-rn-2026-069",
+        "motivo": "Levantamento de requisitos e INVEST: engenharia de software.",
+        "edital": "GP 2"
+      },
+      {
+        "id": "tce-rn-2026-095",
+        "motivo": "Funcionamento técnico de modelos no limite do uso de IA no setor público.",
+        "edital": "GP 6.5; GR 2.2"
+      },
+      {
+        "id": "ax-05",
+        "motivo": "O edital limita a lei aos arts. 3º a 5º, 8º e 10.",
+        "edital": "EP 3.1"
+      },
+      {
+        "id": "eti-07",
+        "motivo": "O edital limita a lei aos arts. 3º a 5º, 8º e 10.",
+        "edital": "EP 3.1"
+      },
+      {
+        "id": "ci-08",
+        "motivo": "O edital limita a lei aos arts. 3º a 5º, 8º e 10.",
+        "edital": "EP 3.1"
+      },
+      {
+        "id": "ci-09",
+        "motivo": "O edital limita a lei aos arts. 3º a 5º, 8º e 10.",
+        "edital": "EP 3.1"
+      },
+      {
+        "id": "ci-12",
+        "motivo": "O edital limita a lei aos arts. 3º a 5º, 8º e 10.",
+        "edital": "EP 3.1"
+      },
+      {
+        "id": "ci-13",
+        "motivo": "O edital limita a lei aos arts. 3º a 5º, 8º e 10.",
+        "edital": "EP 3.1"
+      },
+      {
+        "id": "ci-14",
+        "motivo": "O edital limita a lei aos arts. 3º a 5º, 8º e 10.",
+        "edital": "EP 3.1"
+      },
+      {
+        "id": "ci-15",
+        "motivo": "O edital limita a lei aos arts. 3º a 5º, 8º e 10.",
+        "edital": "EP 3.1"
+      },
+      {
+        "id": "da-eti-03",
+        "motivo": "O edital limita a lei aos arts. 3º a 5º, 8º e 10.",
+        "edital": "EP 3.1"
+      },
+      {
+        "id": "da-eti-04",
+        "motivo": "O edital limita a lei aos arts. 3º a 5º, 8º e 10.",
+        "edital": "EP 3.1"
+      },
+      {
+        "id": "eti3-01",
+        "motivo": "O edital limita a lei aos arts. 3º a 5º, 8º e 10.",
+        "edital": "EP 3.1"
+      },
+      {
+        "id": "eti3-07",
+        "motivo": "O edital limita a lei aos arts. 3º a 5º, 8º e 10.",
+        "edital": "EP 3.1"
+      },
+      {
+        "id": "eti3-08",
+        "motivo": "O edital limita a lei aos arts. 3º a 5º, 8º e 10.",
+        "edital": "EP 3.1"
+      },
+      {
+        "id": "imp-09",
+        "motivo": "O edital limita a lei aos arts. 3º a 5º, 8º e 10.",
+        "edital": "EP 3.1"
+      },
+      {
+        "id": "dc-pri-02",
+        "motivo": "Objetivos fundamentais e princípios das relações internacionais não são desdobramento de \"Estado federal brasileiro\" nem de \"organização político-administrativa\"; contesta a decisão de mantidosNaDuvida.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "dc-pri-03",
+        "motivo": "Objetivos fundamentais e princípios das relações internacionais não são desdobramento de \"Estado federal brasileiro\" nem de \"organização político-administrativa\"; contesta a decisão de mantidosNaDuvida.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "dc-pri-08",
+        "motivo": "Objetivos fundamentais e princípios das relações internacionais não são desdobramento de \"Estado federal brasileiro\" nem de \"organização político-administrativa\"; contesta a decisão de mantidosNaDuvida.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "dc-pri-09",
+        "motivo": "Objetivos fundamentais e princípios das relações internacionais não são desdobramento de \"Estado federal brasileiro\" nem de \"organização político-administrativa\"; contesta a decisão de mantidosNaDuvida.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "dc-pri-10",
+        "motivo": "Objetivos fundamentais e princípios das relações internacionais não são desdobramento de \"Estado federal brasileiro\" nem de \"organização político-administrativa\"; contesta a decisão de mantidosNaDuvida.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "dc-pri-11",
+        "motivo": "Objetivos fundamentais e princípios das relações internacionais não são desdobramento de \"Estado federal brasileiro\" nem de \"organização político-administrativa\"; contesta a decisão de mantidosNaDuvida.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "dc-pri-12",
+        "motivo": "Objetivos fundamentais e princípios das relações internacionais não são desdobramento de \"Estado federal brasileiro\" nem de \"organização político-administrativa\"; contesta a decisão de mantidosNaDuvida.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "dc-pri-17",
+        "motivo": "Objetivos fundamentais e princípios das relações internacionais não são desdobramento de \"Estado federal brasileiro\" nem de \"organização político-administrativa\"; contesta a decisão de mantidosNaDuvida.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "dc-pri-18",
+        "motivo": "Objetivos fundamentais e princípios das relações internacionais não são desdobramento de \"Estado federal brasileiro\" nem de \"organização político-administrativa\"; contesta a decisão de mantidosNaDuvida.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "dc-pri-23",
+        "motivo": "Objetivos fundamentais e princípios das relações internacionais não são desdobramento de \"Estado federal brasileiro\" nem de \"organização político-administrativa\"; contesta a decisão de mantidosNaDuvida.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "dc-pri-24",
+        "motivo": "Objetivos fundamentais e princípios das relações internacionais não são desdobramento de \"Estado federal brasileiro\" nem de \"organização político-administrativa\"; contesta a decisão de mantidosNaDuvida.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "dc8-26",
+        "motivo": "Objetivos fundamentais e princípios das relações internacionais não são desdobramento de \"Estado federal brasileiro\" nem de \"organização político-administrativa\"; contesta a decisão de mantidosNaDuvida.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "gg-15",
+        "motivo": "Objetivos fundamentais e princípios das relações internacionais não são desdobramento de \"Estado federal brasileiro\" nem de \"organização político-administrativa\"; contesta a decisão de mantidosNaDuvida.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "gg-18",
+        "motivo": "Objetivos fundamentais e princípios das relações internacionais não são desdobramento de \"Estado federal brasileiro\" nem de \"organização político-administrativa\"; contesta a decisão de mantidosNaDuvida.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "cex-04",
+        "motivo": "Investimento estrangeiro e remessa de lucros não são papel regulador do Estado.",
+        "edital": "RA 1"
+      },
+      {
+        "id": "ex3-01",
+        "motivo": "Marco legal dos jogos: fomento da indústria não consta (só a proteção de crianças e adolescentes).",
+        "edital": "PD 3.9"
+      },
+      {
+        "id": "ex3-03",
+        "motivo": "Marco legal dos jogos: fomento da indústria não consta (só a proteção de crianças e adolescentes).",
+        "edital": "PD 3.9"
+      },
+      {
+        "id": "dl-22",
+        "motivo": "Decreto-Lei 200: órgão colegiado consultivo e ordenador de despesas não constam (ficam organização, supervisão, delegação e avocação).",
+        "edital": "DA 6; DA 9.2"
+      },
+      {
+        "id": "dl-23",
+        "motivo": "Decreto-Lei 200: órgão colegiado consultivo e ordenador de despesas não constam (ficam organização, supervisão, delegação e avocação).",
+        "edital": "DA 6; DA 9.2"
+      },
+      {
+        "id": "dc-pri-01",
+        "motivo": "Fundamentos da República e separação dos Poderes não constam: de princípios fundamentais só a forma federativa.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "dc-pri-04",
+        "motivo": "Fundamentos da República e separação dos Poderes não constam: de princípios fundamentais só a forma federativa.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "dc-pri-06",
+        "motivo": "Fundamentos da República e separação dos Poderes não constam: de princípios fundamentais só a forma federativa.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "dc-pri-07",
+        "motivo": "Fundamentos da República e separação dos Poderes não constam: de princípios fundamentais só a forma federativa.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "dc-pri-22",
+        "motivo": "Fundamentos da República e separação dos Poderes não constam: de princípios fundamentais só a forma federativa.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "dc8-24",
+        "motivo": "Fundamentos da República e separação dos Poderes não constam: de princípios fundamentais só a forma federativa.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "dc8-25",
+        "motivo": "Fundamentos da República e separação dos Poderes não constam: de princípios fundamentais só a forma federativa.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "rv-c32",
+        "motivo": "Fundamentos da República e separação dos Poderes não constam: de princípios fundamentais só a forma federativa.",
+        "edital": "DC 4.1; DC 4.2"
+      },
+      {
+        "id": "gd5-04",
+        "motivo": "Detalhe dos poderes da autoridade de controlo, além de noções do RGPD.",
+        "edital": "PP 6"
+      },
+      {
+        "id": "gd5-07",
+        "motivo": "Detalhe dos poderes da autoridade de controlo, além de noções do RGPD.",
+        "edital": "PP 6"
+      },
+      {
+        "id": "cz-1dygxw",
+        "motivo": "ODS e ESG não constam.",
+        "edital": "GP; PP"
+      },
+      {
+        "id": "cz-3yib1n",
+        "motivo": "ODS e ESG não constam.",
+        "edital": "GP; PP"
+      },
+      {
+        "id": "cz-1vmlj8j",
+        "motivo": "ACID e formas normais: banco de dados, já retirado das questões.",
+        "edital": "GP 1.4; GP 6.3"
+      },
+      {
+        "id": "cz-1lfbw9x",
+        "motivo": "ACID e formas normais: banco de dados, já retirado das questões.",
+        "edital": "GP 1.4; GP 6.3"
+      },
+      {
+        "id": "cz-mekpqm",
+        "motivo": "ACID e formas normais: banco de dados, já retirado das questões.",
+        "edital": "GP 1.4; GP 6.3"
+      },
+      {
+        "id": "cz-3xzrjr",
+        "motivo": "Teoria dos jogos não consta.",
+        "edital": "RA 1.2; RA 9"
+      },
+      {
+        "id": "cz-1xyu2w8",
+        "motivo": "Teoria dos jogos não consta.",
+        "edital": "RA 1.2; RA 9"
+      },
+      {
+        "id": "cz-432abn",
+        "motivo": "Teoria dos jogos não consta.",
+        "edital": "RA 1.2; RA 9"
+      },
+      {
+        "id": "cz-rwysmy",
+        "motivo": "Aprendizado de máquina por dentro, já retirado das questões.",
+        "edital": "GP 6.5"
+      },
+      {
+        "id": "cz-mp021z",
+        "motivo": "Aprendizado de máquina por dentro, já retirado das questões.",
+        "edital": "GP 6.5"
+      },
+      {
+        "id": "cz-1kpg4q1",
+        "motivo": "Lei 12.813, art. 6º, II (seis meses): fora da faixa do edital.",
+        "edital": "EP 3.1"
+      },
+      {
+        "id": "cz-s0vu2w",
+        "motivo": "Lei 12.813, art. 6º, II (seis meses): fora da faixa do edital.",
+        "edital": "EP 3.1"
+      },
+      {
+        "id": "cz-19oa06e",
+        "motivo": "Regulação tarifária em detalhe não consta (ficam preço-teto e taxa de retorno como estratégia regulatória).",
+        "edital": "RA 4"
+      },
+      {
+        "id": "cz-1yw4g4d",
+        "motivo": "Regulação tarifária em detalhe não consta (ficam preço-teto e taxa de retorno como estratégia regulatória).",
+        "edital": "RA 4"
+      },
+      {
+        "id": "cz-1d4ph35",
+        "motivo": "Construção técnica de BI não consta.",
+        "edital": "GP 1.4"
+      },
+      {
+        "id": "cz-6t0d",
+        "motivo": "Construção técnica de BI não consta.",
+        "edital": "GP 1.4"
+      },
+      {
+        "id": "cz-it5pym",
+        "motivo": "Construção técnica de BI não consta.",
+        "edital": "GP 1.4"
+      },
+      {
+        "id": "cz-uji8gb",
+        "motivo": "Funcionamento interno de modelo de IA não consta.",
+        "edital": "GP 6.5"
       }
     ],
     "manter": [
@@ -1105,6 +2557,21 @@
         "id": "ec3-04",
         "motivo": "Custos afundados na decisão sobre continuar um projeto: avaliação de projetos, não microeconomia.",
         "edital": "GP 2.1"
+      },
+      {
+        "id": "dc-pri-16",
+        "motivo": "Forma de Estado (federação).",
+        "edital": "DC 4.2"
+      },
+      {
+        "id": "dc-pri-14",
+        "motivo": "Dignidade como fundamento da disciplina da proteção de dados (LGPD, art. 2º, VII).",
+        "edital": "PD 2.1"
+      },
+      {
+        "id": "anac-17",
+        "motivo": "Regras constitucionais aplicáveis a servidor de agência.",
+        "edital": "DA 3.2; DC 5.2"
       }
     ]
   },
@@ -1253,6 +2720,46 @@
       "termo": "Banco NoSQL de documentos",
       "motivo": "Banco de dados: conhecimento de TI.",
       "edital": "GP 6.3"
+    },
+    {
+      "termo": "Ransomware",
+      "motivo": "Segurança da informação, já retirada.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Engenharia social",
+      "motivo": "Idem.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Exfiltração de dados",
+      "motivo": "Idem.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Avaliação de riscos (ISO 27005)",
+      "motivo": "Idem; a gestão de riscos do edital é a geral.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Autenticação multifator",
+      "motivo": "Idem.",
+      "edital": "PD 2.9"
+    },
+    {
+      "termo": "Aquisição predatória (killer acquisition)",
+      "motivo": "Direito da concorrência em mercados digitais: não consta.",
+      "edital": "RA 1.2"
+    },
+    {
+      "termo": "Múltipla filiação e tipping",
+      "motivo": "Economia de plataformas: não consta.",
+      "edital": "RA 1.2"
+    },
+    {
+      "termo": "Mercados de dois lados",
+      "motivo": "Idem.",
+      "edital": "PD 2.9"
     }
   ],
   "discursivas": [
@@ -1331,8 +2838,8 @@
       "edital": "DC 5.1"
     },
     {
-      "o_que": "Lei 10.871/2004 (carreiras das agências; tema reg-carreiras)",
-      "justificativa": "A Lei 15.352/2026, citada no edital, cria a carreira da ANPD alterando a Lei 10.871 (arts. 2º e 3º).",
+      "o_que": "Lei 10.871/2004, só arts. 1º a 3º e 14",
+      "justificativa": "A Lei 15.352/2026, citada no edital, cria a carreira da ANPD alterando esses dispositivos.",
       "edital": "DC 3.1"
     },
     {
@@ -1356,8 +2863,8 @@
       "edital": "DA 3.1, DA 8.1, GP 4.1, DA 11, RA 14, PP 2.1, DA 6"
     },
     {
-      "o_que": "CF arts. 2º a 4º e 25 a 33",
-      "justificativa": "'Estado federal brasileiro' e 'organização político-administrativa' são genéricos o bastante.",
+      "o_que": "CF arts. 25 a 33 (Estados, Municípios e DF)",
+      "justificativa": "Parte de 'organização político-administrativa' e 'Estado federal brasileiro'. Os arts. 2º a 4º, antes mantidos, saíram em 23/12/2026: não decorrem desses itens.",
       "edital": "DC 4.1 e DC 4.2"
     },
     {

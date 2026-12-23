@@ -238,7 +238,7 @@ export const MAPA = {
   'DC 3.1': { n: ['lei15352'] },
   'DC 4': { s: ['const-organizacao'] },
   'DC 4.1': { n: ['cf88:18..19'], s: ['const-organizacao'], t: ['pol[íi]tico-administrativ|Distrito Federal|Territ[óo]rio|Munic[íi]pio|autonomia|capital federal'] },
-  'DC 4.2': { n: ['cf88:1', 'cf88:34..36'], s: ['const-organizacao', 'const-principios'], t: ['federa|federativ|interven[çc][ãa]o|pacto federativo|indissol'] },
+  'DC 4.2': { n: ['cf88:1', 'cf88:34..36'], s: ['const-organizacao'], t: ['federa|federativ|interven[çc][ãa]o|pacto federativo|indissol'] },
   'DC 4.3': { n: ['cf88:20..24'], s: ['const-organizacao'], t: ['Uni[ãa]o|compet[êe]ncia (?:privativa|comum|concorrente|exclusiva)'] },
   'DC 5': { s: ['const-adm-publica'] },
   'DC 5.1': { n: ['cf88:37..38'], s: ['const-adm-publica'] },
