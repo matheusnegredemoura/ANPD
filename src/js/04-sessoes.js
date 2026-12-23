@@ -608,11 +608,13 @@ function barra(f, cls, estilo) { return '<div class="barra' + (cls ? ' ' + cls :
 function voltarMais() { return '<button class="btn pequeno voltar" data-acao="mais" data-sub="menu">← Mais</button>'; }
 
 /* ================= Cabeçalho ================= */
+// Símbolo do painel (o mesmo de docs/marca/icone.svg, sem a máscara e com o traço mais grosso, para ler em 34 px)
+const LOGO = '<svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11807a"/><stop offset="1" stop-color="#083d3a"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#logo-f)"/><path d="M256 62 L416 119 V240 C416 343 350 416 256 453 C162 416 96 343 96 240 V119 Z" fill="#eaf4f0"/><g fill="none" stroke="#0d625d" stroke-width="17" stroke-linecap="round"><path d="M207.1 258.5 A50 60 0 1 1 304.9 258.5 M191.5 297.7 A76 90 0 0 1 245.4 160.9 M270.5 161.7 A76 90 0 0 1 320.5 297.7 M154.2 262.4 A102 120 0 0 1 310.1 152.2 M331.8 173.7 A102 120 0 0 1 357.4 266.5 M180.2 334.3 A102 120 0 0 1 160.2 295"/></g><g fill="#0d625d"><circle cx="256" cy="236" r="26"/><path d="M246 250 236 308h40l-10-58z"/></g></svg>';
 function renderTopo() {
   const nv = nivelDe(S.perfil.xp);
   const seq = sequencia();
   document.getElementById('topo').innerHTML =
-    '<div class="marca"><b>Painel ANPD</b><span title="Especialista em Regulação de Proteção de Dados, cargo 3 · nível ' + nv.n + '">Especialista · Cargo 3</span></div>' +
+    LOGO + '<div class="marca"><b>Painel ANPD</b><span title="Especialista em Regulação de Proteção de Dados, cargo 3 · nível ' + nv.n + '"><i class="so-largo">Especialista · </i>Cargo 3</span></div>' +
     '<div class="status"><span class="pilula fogo' + (seq ? '' : ' apagado') + '" title="Dias seguidos de estudo (domingo, uma folga por semana e dia do plano recuperado não quebram)">' + iconeFogo() + seq + '</span>' +
     '<span class="pilula xp" title="Pontos de experiência">' + fmtNum(S.perfil.xp) + ' XP</span>' +
     '<button class="icone-btn" data-acao="tema-alternar" aria-label="' + (temaEscuroAtivo() ? 'Usar tema claro' : 'Usar modo noturno') + '" title="' + (temaEscuroAtivo() ? 'Tema claro' : 'Modo noturno') + '">' + (temaEscuroAtivo() ? iconeSol() : iconeLua()) + '</button>' +
