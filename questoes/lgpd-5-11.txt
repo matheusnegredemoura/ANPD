@@ -50,10 +50,10 @@ comentario: O art. 5º, VI, admite pessoa natural ou jurídica como controlador.
 gab: C
 ref: lgpd 5, VIII
 trecho: encarregado: pessoa indicada pelo controlador e operador para atuar como canal de comunicação
-armadilha: conceito
-dif: 2
-enunciado: Segundo a definição legal, o encarregado é pessoa indicada pelo controlador e operador para atuar como canal de comunicação entre o controlador, os titulares dos dados e a ANPD.
-comentario: Art. 5º, VIII, com a redação da Lei nº 15.352/2026. Atenção: o art. 41 fala só em dever do controlador de indicar encarregado. A definição do art. 5º menciona controlador e operador.
+armadilha: comparacao
+dif: 3
+enunciado: Na redação vigente do conceito legal de encarregado, a indicação aparece associada tanto ao controlador quanto ao operador; já entre os polos da comunicação que ele intermedeia, a LGPD menciona o controlador, os titulares e a ANPD, sem incluir o operador.
+comentario: Certo. O art. 5º, VIII, com a redação da Lei nº 15.352/2026, fala em pessoa indicada pelo controlador e operador, mas o canal de comunicação liga o controlador, os titulares e a ANPD. Atenção ao art. 41: ali, o dever de indicar encarregado é dirigido ao controlador.
 
 === lgpd-5-08
 gab: E
@@ -105,10 +105,10 @@ comentario: O art. 8º admite consentimento por escrito “ou por outro meio que
 gab: C
 ref: lgpd 5, XVIII
 trecho: pessoa jurídica de direito privado sem fins lucrativos legalmente constituída sob as leis brasileiras, com sede e foro no País
-armadilha: conceito
-dif: 2
-enunciado: Pessoa jurídica de direito privado sem fins lucrativos, constituída sob as leis brasileiras e com sede e foro no País, pode ser considerada órgão de pesquisa, desde que inclua a pesquisa em sua missão institucional ou objetivo social.
-comentario: Certo. Art. 5º, XVIII, da LGPD (redação da Lei 13.853/2019): órgão de pesquisa pode ser órgão ou entidade da administração pública ou pessoa jurídica de direito privado sem fins lucrativos constituída sob as leis brasileiras, com sede e foro no País, que inclua a pesquisa básica ou aplicada em sua missão ou objetivo social. Empresa com fins lucrativos fica fora.
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma associação sem fins lucrativos, constituída sob as leis brasileiras e com sede e foro em Recife, presta assistência social e inclui em seu objetivo estatutário a pesquisa aplicada de caráter estatístico. Assertiva: a natureza privada e o fato de a pesquisa não ser sua única finalidade não impedem que ela seja considerada órgão de pesquisa pela LGPD.
+comentario: Certo. O art. 5º, XVIII, admite pessoa jurídica de direito privado sem fins lucrativos, constituída sob as leis brasileiras, com sede e foro no País, que inclua em sua missão ou objetivo a pesquisa básica ou aplicada de caráter histórico, científico, tecnológico ou estatístico. A lei pede que a pesquisa esteja incluída, e não que seja a única finalidade.
 
 === lgpd-5-14
 gab: E
@@ -469,5 +469,5 @@ ref: lgpd 11, § 1º
 trecho: Aplica-se o disposto neste artigo a qualquer tratamento de dados pessoais que revele dados pessoais sensíveis e que possa causar dano ao titular
 armadilha: conceito
 dif: 3
-enunciado: Dados comuns, como o histórico de compras em farmácia, atraem o regime dos dados sensíveis sempre que o tratamento os revelar, ainda que esse tratamento não possa causar dano ao titular.
-comentario: Errado. O art. 11, § 1º, aplica o regime dos dados sensíveis ao tratamento que revele dados sensíveis e que possa causar dano ao titular, ressalvada a legislação específica. As duas condições são cumulativas.
+enunciado: Situação hipotética: a partir do histórico de compras em farmácia, uma rede deduz quais clientes têm doença crônica e usa a informação para lhes negar crédito. Assertiva: como o histórico de compras é dado pessoal comum, o tratamento fica fora do regime dos dados sensíveis, que alcança os dados colhidos como tais, e não os revelados por dedução.
+comentario: Errado. O art. 11, § 1º, da LGPD aplica o regime dos dados sensíveis ao tratamento que revele dado sensível e que possa causar dano ao titular, ressalvada legislação específica. O caso reúne as duas condições: a dedução revela dado de saúde, e a negativa de crédito prejudica o titular.

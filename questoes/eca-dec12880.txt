@@ -29,11 +29,11 @@ gab: E
 ref: dec12880 2
 trecho: sinal de idade - informação ou credencial indicativa que atesta a idade ou a faixa etária de um usuário aos fornecedores
 trecho: sem revelar dados pessoais adicionais
-armadilha: conceito
-dif: 2
+armadilha: excecao
+dif: 3
 tema: ed-idade
-enunciado: Situação hipotética: o sistema operacional informa ao aplicativo apenas a faixa etária do usuário, sem transmitir nome, data de nascimento ou documento. Assertiva: essa informação não corresponde ao sinal de idade do Decreto n.º 12.880/2026, que exige a transmissão da data de nascimento exata do usuário.
-comentario: Errado. O sinal de idade (art. 2º, VI) se limita ao estritamente necessário para confirmar a idade mínima, e o art. 25, § 1º, veda enviar data de nascimento exata, identidade civil ou dados de perfilamento. Informar a faixa etária é exatamente o que o decreto prevê.
+enunciado: Situação hipotética: para que um aplicativo confirme a idade mínima exigida, a loja de aplicações lhe envia a faixa etária e a data de nascimento exata do usuário, sem nome nem documento. Assertiva: o envio é compatível com o conceito de sinal de idade do Decreto nº 12.880/2026, já que a data de nascimento serve à aferição da idade e não revela a identidade civil.
+comentario: Errado. O sinal de idade atesta a idade ou a faixa etária sem revelar dados pessoais adicionais (art. 2º, VI). O art. 25, § 1º, veda o envio de data de nascimento exata, ao lado da identidade civil e dos dados de perfilamento. A faixa etária bastava.
 
 === d12880-04
 gab: E
@@ -90,12 +90,11 @@ comentario: Errado no sujeito. A política de classificação indicativa é de c
 === d12880-09
 gab: E
 ref: dec12880 15
-trecho: serviços ou aplicações com finalidade precípua de marcar encontros ou iniciar relacionamentos de cunho sexual
-trecho: vedar a criação de contas e perfis por crianças e adolescentes
-armadilha: rol
+trecho: identificar e remover contas operadas por crianças e adolescentes
+armadilha: extrapolacao
 dif: 3
-enunciado: O Decreto nº 12.880/2026 lista como proibidos para crianças e adolescentes armas, bebidas alcoólicas e apostas, mas não alcança aplicativos de encontros, que dependem apenas de classificação indicativa.
-comentario: Art. 15, § 1º, X: são proibidos serviços ou aplicações com finalidade precípua de marcar encontros ou relacionamentos de cunho sexual. Para os incisos VI a X (apostas, loot boxes, pornografia, acompanhantes e encontros), o fornecedor deve vedar contas de crianças e adolescentes e remover as existentes (§ 2º).
+enunciado: Situação hipotética: um aplicativo cuja finalidade precípua é marcar encontros de cunho sexual adotou verificação eficaz de idade e passou a barrar novas contas de adolescentes. Assertiva: com essas medidas, o fornecedor cumpre o Decreto nº 12.880/2026, que não lhe impõe identificar e remover contas de adolescentes criadas antes.
+comentario: Errado. O serviço está entre os proibidos para crianças e adolescentes (art. 15, § 1º, X). Para os incisos VI a X, o § 2º exige duas condutas: vedar a criação de contas e identificar e remover as que sejam operadas por eles. Barrar as novas não resolve as antigas.
 
 === d12880-10
 gab: C
