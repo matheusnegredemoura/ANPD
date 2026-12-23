@@ -21,9 +21,9 @@ trecho: dado genético ou biométrico, quando vinculado a uma pessoa natural
 apoio: @CONDO
 comando: Com base nessa situação hipotética e na Lei n.º 13.709/2018, julgue os itens que se seguem.
 armadilha: caso
-dif: 1
-enunciado: A imagem facial usada para identificar os moradores é dado pessoal sensível, por se tratar de dado biométrico vinculado a pessoa natural.
-comentario: Art. 5º, II: o dado biométrico entra no rol dos sensíveis “quando vinculado a uma pessoa natural”. O sistema existe justamente para vincular rosto e morador, e por isso se aplica o regime do art. 11.
+dif: 3
+enunciado: A imagem facial cadastrada para identificar os moradores é dado pessoal sensível, de modo que seu tratamento se submete às hipóteses do art. 11 da LGPD, entre as quais não figura o legítimo interesse do controlador.
+comentario: Certo. Art. 5º, II: o dado biométrico entra no rol dos sensíveis “quando vinculado a uma pessoa natural”. O sistema existe justamente para vincular rosto e morador, e por isso se aplica o regime do art. 11, cujo rol não inclui o legítimo interesse (previsto no art. 7º, IX, para dados não sensíveis).
 
 === kc-02
 gab: C
@@ -33,9 +33,9 @@ trecho: que realiza o tratamento de dados pessoais em nome do controlador
 apoio: @CONDO
 comando: Com base nessa situação hipotética e na Lei n.º 13.709/2018, julgue os itens que se seguem.
 armadilha: caso
-dif: 1
-enunciado: Na operação regular do sistema da portaria, o condomínio é o controlador, e a administradora, o operador.
-comentario: Art. 5º, VI e VII: o condomínio decide para que e como o sistema funciona; a administradora trata os dados em nome dele, seguindo as instruções do síndico. Quando passa a usar as fotos para fim próprio, o quadro muda (veja o art. 42, § 1º, I).
+dif: 3
+enunciado: Enquanto operava o sistema da portaria segundo as instruções do síndico, a administradora atuava como operadora, e o condomínio, como controlador; ao usar as imagens para treinar produto próprio, sem consultar o condomínio, a administradora passou a equiparar-se a controlador quanto a esse uso.
+comentario: Certo. Art. 5º, VI e VII: o condomínio decide para que e como o sistema funciona, e a administradora trata os dados em nome dele, seguindo as instruções do síndico. Quando o operador deixa de seguir as instruções lícitas do controlador, equipara-se ao controlador (art. 42, § 1º, I).
 
 === kc-03
 gab: C
@@ -105,9 +105,9 @@ trecho: O titular dos dados pessoais tem direito a obter do controlador
 apoio: @CONDO
 comando: Com base nessa situação hipotética e na Lei n.º 13.709/2018, julgue os itens que se seguem.
 armadilha: sujeito
-dif: 2
-enunciado: O pedido de eliminação da biometria deve ser dirigido exclusivamente à administradora, por ser ela quem guarda fisicamente as imagens.
-comentario: Errado. Os direitos do art. 18 são exercidos perante o controlador, o condomínio, que deve providenciar a eliminação com a administradora. Se o pedido chegar a quem não é controlador, aplica-se o art. 18, § 4º, I.
+dif: 3
+enunciado: Como a administradora passou a decidir, por conta própria, sobre o uso das imagens, o morador deve dirigir o pedido de eliminação de sua biometria à administradora, e não ao condomínio, que deixou de ser controlador desses dados desde o desvio de finalidade.
+comentario: Errado. Os direitos do art. 18 são exercidos perante o controlador, e o condomínio continua a ser o controlador da biometria usada na portaria: o desvio praticado pela administradora a equipara a controlador quanto ao uso indevido (art. 42, § 1º, I), mas não retira essa posição do condomínio, que deve providenciar a eliminação com a administradora. Se o pedido chegar a quem não é agente de tratamento dos dados, aplica-se o art. 18, § 4º, I.
 
 === kc-09
 gab: E
@@ -140,10 +140,10 @@ ref: lgpd 5
 trecho: que inclua em sua missão institucional ou em seu objetivo social ou estatutário a pesquisa básica ou aplicada de caráter histórico, científico, tecnológico ou estatístico
 apoio: @PESQ
 comando: Com base nessa situação hipotética e na Lei n.º 13.709/2018, julgue os itens que se seguem.
-armadilha: caso
-dif: 1
-enunciado: A fundação enquadra-se no conceito de órgão de pesquisa da LGPD.
-comentario: Art. 5º, XVIII: órgão de pesquisa inclui entidade da administração direta ou indireta cuja missão institucional abranja a pesquisa básica ou aplicada de caráter científico. Fundação estadual integra a administração indireta, e o enunciado diz que sua missão inclui pesquisa aplicada.
+armadilha: conceito
+dif: 3
+enunciado: A fundação enquadra-se no conceito legal de órgão de pesquisa, o qual abrange órgão ou entidade da administração pública direta ou indireta e, quanto às pessoas jurídicas de direito privado, exige que não tenham fins lucrativos, além de a pesquisa básica ou aplicada constar da missão institucional ou do objetivo social ou estatutário.
+comentario: Certo. Art. 5º, XVIII: órgão de pesquisa é o órgão ou entidade da administração direta ou indireta, ou a pessoa jurídica de direito privado sem fins lucrativos, legalmente constituída sob as leis brasileiras e com sede e foro no país, cuja missão institucional ou objetivo social ou estatutário inclua a pesquisa básica ou aplicada de caráter histórico, científico, tecnológico ou estatístico. A fundação estadual integra a administração indireta e tem a pesquisa aplicada em sua missão.
 
 === kc-12
 gab: C
@@ -201,9 +201,9 @@ trecho: estudo por órgão de pesquisa, garantida, sempre que possível, a anoni
 apoio: @PESQ
 comando: Com base nessa situação hipotética e na Lei n.º 13.709/2018, julgue os itens que se seguem.
 armadilha: caso
-dif: 1
-enunciado: Concluída a pesquisa, a LGPD autoriza a fundação a conservar a base para estudos futuros, garantida, sempre que possível, a anonimização dos dados.
-comentario: Art. 16, II: a conservação após o término do tratamento é autorizada para estudo por órgão de pesquisa, com anonimização sempre que possível.
+dif: 3
+enunciado: Concluída a pesquisa, a fundação pode conservar a base para estudos futuros, garantida, sempre que possível, a anonimização dos dados, mas essa autorização não lhe permite entregar cópia da base codificada à empresa farmacêutica.
+comentario: Certo. Art. 16, II: a conservação após o término do tratamento é autorizada para estudo por órgão de pesquisa, com anonimização sempre que possível. A entrega à farmacêutica esbarra no art. 13, § 2º, que não permite, em circunstância alguma, a transferência dos dados a terceiro.
 
 === kc-17
 gab: E
@@ -237,9 +237,9 @@ trecho: O órgão de pesquisa será o responsável pela segurança da informaç�
 apoio: @PESQ
 comando: Com base nessa situação hipotética e na Lei n.º 13.709/2018, julgue os itens que se seguem.
 armadilha: sujeito
-dif: 1
-enunciado: A fundação é a responsável pela segurança da informação dos dados a que teve acesso para o estudo.
-comentario: Art. 13, § 2º. A responsabilidade é do órgão de pesquisa, e não da secretaria que forneceu os dados.
+dif: 3
+enunciado: A responsabilidade pela segurança da informação dos prontuários acessados para o estudo recai sobre a fundação, e não sobre a secretaria de saúde que franqueou o acesso, sendo vedado à fundação, em qualquer circunstância, transferir esses dados a terceiro.
+comentario: Certo. Art. 13, § 2º: o órgão de pesquisa é o responsável pela segurança da informação, e a transferência dos dados a terceiro não é permitida em circunstância alguma. Aqui a palavra absoluta é da própria lei, o que afasta, por exemplo, a entrega da base à empresa farmacêutica.
 
 === kc-20
 gab: C
@@ -261,9 +261,9 @@ trecho: Os contratos e convênios de que trata o § 1º deste artigo deverão se
 apoio: @CONVENIO
 comando: Com base nessa situação hipotética e na Lei n.º 13.709/2018, julgue os itens que se seguem.
 armadilha: caso
-dif: 1
-enunciado: O convênio firmado com o banco deve ser comunicado à autoridade nacional.
-comentario: Art. 26, § 2º. No art. 27, a comunicação ou o uso compartilhado de dados do Poder Público com pessoa de direito privado também é informado à autoridade nacional.
+dif: 3
+enunciado: O convênio que respalda a transferência dos dados dos beneficiários ao banco deve ser comunicado à autoridade nacional, e essa comunicação não afasta a exigência de que o uso compartilhado atenda a finalidades específicas de execução de políticas públicas.
+comentario: Certo. O art. 26, § 2º, manda comunicar à autoridade nacional os contratos e convênios do § 1º. A comunicação é dever adicional: o caput continua a exigir que o uso compartilhado de dados pelo Poder Público atenda a finalidades específicas de execução de políticas públicas e atribuição legal, respeitados os princípios do art. 6º.
 
 === kc-22
 gab: E
@@ -296,10 +296,10 @@ ref: lgpd 27
 trecho: dependerá de consentimento do titular, exceto
 apoio: @CONVENIO
 comando: Com base nessa situação hipotética e na Lei n.º 13.709/2018, julgue os itens que se seguem.
-armadilha: absoluto
-dif: 2
-enunciado: Toda comunicação de dados pessoais da autarquia ao banco depende do consentimento dos beneficiários, sem exceção.
-comentario: Errado. O art. 27 exige consentimento, mas o excepciona nas hipóteses de dispensa da LGPD, no uso compartilhado com a publicidade do art. 23, I, e nas exceções do art. 26, § 1º, como o convênio.
+armadilha: excecao
+dif: 3
+enunciado: A transferência de nome, CPF e dados bancários ao banco, para o pagamento dos benefícios, dependia do consentimento dos beneficiários, porque a exceção legal ao consentimento na comunicação de dados de pessoa jurídica de direito público a pessoa de direito privado se limita aos dados acessíveis publicamente.
+comentario: Errado. O art. 27 exige consentimento do titular, mas o excepciona nas hipóteses de dispensa de consentimento da LGPD (I), no uso compartilhado com a publicidade do art. 23, I (II), e em todas as exceções do art. 26, § 1º (III), entre as quais está a transferência respaldada em convênio (art. 26, § 1º, IV). Os dados acessíveis publicamente são só uma dessas exceções (art. 26, § 1º, III).
 
 === kc-25
 gab: C
@@ -332,10 +332,10 @@ ref: lgpd 7
 trecho: pela administração pública, para o tratamento e uso compartilhado de dados necessários à execução de políticas públicas previstas em leis e regulamentos ou respaldadas em contratos, convênios ou instrumentos congêneres
 apoio: @CONVENIO
 comando: Com base nessa situação hipotética e na Lei n.º 13.709/2018, julgue os itens que se seguem.
-armadilha: absoluto
-dif: 1
-enunciado: Por ser pessoa jurídica de direito público, a autarquia só pode tratar os dados dos beneficiários com base no consentimento deles.
-comentario: Errado. Art. 7º, III: a administração pública trata e compartilha dados necessários à execução de políticas públicas sem depender de consentimento, observado o Capítulo IV.
+armadilha: extrapolacao
+dif: 3
+enunciado: Para tratar os dados dos beneficiários na execução do programa social, a autarquia pode valer-se da base legal da execução de políticas públicas, desde que estas estejam previstas em lei em sentido estrito, não bastando a previsão em regulamento nem o respaldo em convênio.
+comentario: Errado. Art. 7º, III: a administração pública trata e compartilha dados necessários à execução de políticas públicas previstas em leis e regulamentos ou respaldadas em contratos, convênios ou instrumentos congêneres, sem depender de consentimento, observado o Capítulo IV.
 
 === kc-28
 gab: C
@@ -345,9 +345,9 @@ trecho: seja indicado um encarregado quando realizarem operações de tratamento
 apoio: @CONVENIO
 comando: Com base nessa situação hipotética e na Lei n.º 13.709/2018, julgue os itens que se seguem.
 armadilha: caso
-dif: 1
-enunciado: A autarquia deve indicar encarregado, por realizar operações de tratamento de dados pessoais.
-comentario: Art. 23, III. O regulamento do encarregado (Res. 18/2024, art. 5º) acrescenta que a indicação recai, preferencialmente, sobre servidor ou empregado público de reputação ilibada e é publicada no diário oficial.
+dif: 3
+enunciado: Por ser pessoa jurídica de direito público que realiza operações de tratamento de dados pessoais, a autarquia está obrigada a indicar encarregado, obrigação que subsiste ainda que o pagamento dos benefícios e o contato cotidiano com os beneficiários tenham sido confiados ao banco conveniado.
+comentario: Certo. O art. 23, III, condiciona o tratamento pelo Poder Público à indicação de encarregado quando houver operações de tratamento de dados pessoais. O dever é da própria autarquia, que continua a tratar o cadastro, e o convênio com o banco não o transfere. A Res. 18/2024 (art. 5º) acrescenta que a indicação recai, preferencialmente, sobre servidor ou empregado público de reputação ilibada e é publicada no diário oficial.
 
 === kc-29
 gab: C
@@ -404,10 +404,10 @@ ref: lgpd 10
 trecho: O controlador deverá adotar medidas para garantir a transparência do tratamento de dados baseado em seu legítimo interesse
 apoio: @FIDELIDADE
 comando: Com base nessa situação hipotética e na Lei n.º 13.709/2018, julgue os itens que se seguem.
-armadilha: conceito
-dif: 1
-enunciado: Fundado o tratamento no legítimo interesse, a rede fica dispensada de informar os clientes, já que não depende do consentimento deles.
-comentario: Errado. Art. 10, § 2º: o controlador deve garantir a transparência do tratamento baseado em legítimo interesse. A dispensa de consentimento não dispensa as demais obrigações (art. 7º, § 6º); a política de privacidade omissa é um problema.
+armadilha: extrapolacao
+dif: 3
+enunciado: Fundado o envio de ofertas no legítimo interesse, a rede pode tratar todos os dados do cadastro e do histórico de compras que considere úteis à personalização, desde que adote medidas para garantir a transparência do tratamento.
+comentario: Errado. A transparência é mesmo exigida (art. 10, § 2º), mas não basta: no tratamento baseado em legítimo interesse, só podem ser tratados os dados pessoais estritamente necessários para a finalidade pretendida (§ 1º). Utilidade para a personalização não é o critério da lei. A dispensa de consentimento também não afasta as demais obrigações (art. 7º, § 6º).
 
 === kc-34
 gab: C
@@ -452,10 +452,10 @@ ref: lgpd 7
 trecho: exceto no caso de prevalecerem direitos e liberdades fundamentais do titular que exijam a proteção dos dados pessoais
 apoio: @FIDELIDADE
 comando: Com base nessa situação hipotética e na Lei n.º 13.709/2018, julgue os itens que se seguem.
-armadilha: conceito
-dif: 2
-enunciado: O legítimo interesse do controlador prevalece sobre os direitos e liberdades fundamentais do titular sempre que o controlador demonstrar benefício econômico relevante.
-comentario: Errado. Art. 7º, IX: o legítimo interesse não serve de base quando prevalecem direitos e liberdades fundamentais do titular que exijam a proteção dos dados. O benefício econômico não inverte essa ponderação.
+armadilha: causalidade
+dif: 3
+enunciado: O envio de ofertas com base no histórico de compras pode, em tese, apoiar-se no legítimo interesse da rede, base legal que a LGPD afasta quando prevalecerem direitos e liberdades fundamentais do titular; por se tratar de base que dispensa o consentimento, a rede fica desobrigada de dar transparência a esse uso na política de privacidade.
+comentario: Errado. A primeira parte está de acordo com o art. 7º, IX. A conclusão não: o controlador deve adotar medidas para garantir a transparência do tratamento baseado em legítimo interesse (art. 10, § 2º), e a dispensa do consentimento não desobriga o agente das demais obrigações da lei (art. 7º, § 6º).
 
 === kc-38
 gab: E
@@ -707,9 +707,9 @@ trecho: cumprimento de obrigação legal ou regulatória pelo controlador
 apoio: @ENCERRA
 comando: Com base nessa situação hipotética e na Lei n.º 13.709/2018, julgue os itens que se seguem.
 armadilha: caso
-dif: 1
-enunciado: A guarda dos documentos fiscais que a legislação tributária obriga a conservar é autorizada mesmo após o término do tratamento.
-comentario: Art. 16, I. A eliminação é a regra após o término, mas a lei autoriza a conservação para cumprir obrigação legal ou regulatória, pelo prazo que essa obrigação fixar.
+dif: 3
+enunciado: Mesmo encerradas as atividades e terminado o tratamento, a empresa pode conservar os documentos fiscais pelo prazo exigido pela legislação tributária, sem que esse fundamento a autorize a conservar, na forma identificada, o histórico de pedidos destinado a estudos internos de mercado.
+comentario: Certo. Art. 16, I: a eliminação é a regra após o término, mas a lei autoriza a conservação para cumprir obrigação legal ou regulatória, pelo prazo que essa obrigação fixar. O histórico para estudos internos não se apoia nessa hipótese; para uso exclusivo do controlador, a lei exige dados anonimizados e veda o acesso por terceiro (inciso IV).
 
 === kc-59
 gab: E
@@ -743,9 +743,9 @@ trecho: comunicação do titular, inclusive no exercício de seu direito de revo
 apoio: @ENCERRA
 comando: Com base nessa situação hipotética e na Lei n.º 13.709/2018, julgue os itens que se seguem.
 armadilha: caso
-dif: 1
-enunciado: O término do tratamento também ocorre por comunicação do titular, inclusive quando revoga o consentimento, resguardado o interesse público.
-comentario: Art. 15, III. É uma das quatro hipóteses de término, ao lado da finalidade alcançada, do fim do período e da determinação da autoridade nacional.
+dif: 3
+enunciado: Antes mesmo do encerramento das atividades, o tratamento dos dados de um cliente poderia terminar por comunicação dele, inclusive pela revogação do consentimento, resguardado o interesse público, e, terminado o tratamento, a regra é a eliminação dos dados.
+comentario: Certo. Art. 15, III: a comunicação do titular é uma das quatro hipóteses de término, ao lado da finalidade alcançada, do fim do período e da determinação da autoridade nacional. Terminado o tratamento, os dados são eliminados, ressalvadas as hipóteses de conservação do art. 16.
 
 === kc-62
 gab: E
@@ -754,10 +754,10 @@ ref: lgpd 15
 trecho: determinação da autoridade nacional, quando houver violação ao disposto nesta Lei
 apoio: @ENCERRA
 comando: Com base nessa situação hipotética e na Lei n.º 13.709/2018, julgue os itens que se seguem.
-armadilha: rol
-dif: 2
-enunciado: Somente o controlador ou o titular podem dar causa ao término do tratamento, não havendo previsão de término por determinação da autoridade nacional.
-comentario: Errado. Art. 15, IV: o tratamento também termina por determinação da autoridade nacional, quando houver violação à LGPD.
+armadilha: extrapolacao
+dif: 3
+enunciado: Segundo a LGPD, o término do tratamento de dados pessoais ocorre quando a finalidade é alcançada, ao fim do período de tratamento, por comunicação do titular, resguardado o interesse público, ou por determinação da autoridade nacional, a qual pressupõe decisão judicial que reconheça a violação à lei.
+comentario: Errado. O art. 15, IV, prevê o término por determinação da autoridade nacional, quando houver violação ao disposto na LGPD, sem exigir decisão judicial prévia: a própria autoridade verifica a violação. As demais hipóteses citadas correspondem aos incisos I, II e III.
 
 === kc-63
 gab: C
@@ -790,10 +790,10 @@ ref: lgpd 18
 trecho: O responsável deverá informar, de maneira imediata, aos agentes de tratamento com os quais tenha realizado uso compartilhado de dados a correção, a eliminação, a anonimização ou o bloqueio dos dados
 apoio: @ENCERRA
 comando: Com base nessa situação hipotética e na Lei n.º 13.709/2018, julgue os itens que se seguem.
-armadilha: conceito
-dif: 2
-enunciado: Se a empresa tiver compartilhado dados com parceiros, a eliminação feita por ela não precisa ser comunicada a eles, pois cada agente responde apenas pelos próprios atos.
-comentario: Errado. Art. 18, § 6º: o responsável deve informar imediatamente os agentes com quem compartilhou os dados, para que repitam o procedimento, salvo impossibilidade comprovada ou esforço desproporcional.
+armadilha: excecao
+dif: 3
+enunciado: Se a empresa tiver compartilhado dados com parceiros, deverá informá-los, de maneira imediata, da eliminação que realizar, para que repitam o procedimento, dever que subsiste mesmo quando a comunicação for comprovadamente impossível ou implicar esforço desproporcional.
+comentario: Errado. Art. 18, § 6º: o responsável deve informar imediatamente os agentes com quem compartilhou os dados, para que repitam idêntico procedimento, exceto nos casos em que a comunicação seja comprovadamente impossível ou implique esforço desproporcional.
 
 === kc-66
 gab: E

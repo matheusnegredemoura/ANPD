@@ -5,9 +5,9 @@ bloco: lgpd-5-11
 gab: E
 ref: lgpd 5, I
 trecho: dado pessoal: informação relacionada a pessoa natural identificada ou identificável
-armadilha: conceito
-dif: 2
-enunciado: Situação hipotética: uma loja guarda registros de compra associados apenas ao número do celular dos clientes, sem o nome deles. Assertiva: esses registros não são dados pessoais, porque a LGPD protege a informação relacionada a pessoa natural identificada pelo nome.
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma loja guarda registros de compra associados ao número do celular dos clientes, sem o nome deles. Assertiva: enquanto a loja não associar cada número a um nome, os registros não constituem dado pessoal, porque a LGPD protege a informação relacionada a pessoa natural já identificada.
 comentario: Errado. Dado pessoal é a informação relacionada a pessoa natural identificada ou identificável (art. 5º, I). O número do celular permite identificar o cliente com meios razoáveis, mesmo sem nome no registro.
 
 === lgpd-5-02
@@ -169,9 +169,9 @@ gab: E
 ref: lgpd 6, V
 trecho: qualidade dos dados: garantia, aos titulares, de exatidão, clareza, relevância e atualização dos dados
 armadilha: conceito
-dif: 1
-enunciado: O princípio da transparência garante aos titulares a exatidão, a clareza, a relevância e a atualização dos dados, de acordo com a necessidade.
-comentario: Exatidão, clareza, relevância e atualização são da qualidade dos dados (inciso V). Transparência (inciso VI) trata de informações claras, precisas e acessíveis sobre o tratamento e os agentes.
+dif: 3
+enunciado: Pelo princípio da qualidade dos dados, a LGPD garante aos titulares exatidão, clareza, relevância e atualização dos dados, de acordo com a necessidade e para o cumprimento da finalidade de seu tratamento, e, pelo princípio da adequação, a limitação do tratamento ao mínimo necessário para a realização de suas finalidades.
+comentario: Errado. A descrição da qualidade dos dados está correta (inciso V). A limitação do tratamento ao mínimo necessário, porém, é o princípio da necessidade (inciso III); a adequação (inciso II) é a compatibilidade do tratamento com as finalidades informadas ao titular.
 
 === lgpd-6-05
 gab: C
@@ -449,10 +449,10 @@ comentario: Errado. O art. 11, § 5º, veda a seleção de riscos na contrataç�
 gab: E
 ref: lgpd 11, § 4º
 trecho: exceto nas hipóteses relativas a prestação de serviços de saúde, de assistência farmacêutica e de assistência à saúde
-armadilha: absoluto
+armadilha: sujeito
 dif: 3
-enunciado: A LGPD veda, sem exceção, a comunicação ou o uso compartilhado entre controladores de dados de saúde com o objetivo de obter vantagem econômica.
-comentario: O § 4º do art. 11 traz exceções: prestação de serviços de saúde, assistência farmacêutica e assistência à saúde, em benefício dos titulares, para permitir a portabilidade solicitada pelo titular ou as transações financeiras e administrativas decorrentes.
+enunciado: A LGPD veda a comunicação ou o uso compartilhado entre controladores de dados pessoais sensíveis referentes à saúde com objetivo de obter vantagem econômica, exceto nas hipóteses relativas a prestação de serviços de saúde, de assistência farmacêutica e de assistência à saúde, quando realizados em benefício dos interesses dos controladores, para permitir a portabilidade solicitada pelo titular.
+comentario: Errado. As exceções do art. 11, § 4º, valem em benefício dos interesses dos titulares de dados, e não dos controladores, e servem para permitir a portabilidade solicitada pelo titular ou as transações financeiras e administrativas resultantes do uso e da prestação dos serviços, observado o § 5º.
 
 === lgpd-11-07
 gab: C

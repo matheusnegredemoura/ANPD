@@ -5,10 +5,10 @@ bloco: lgpd-12-16
 gab: E
 ref: lgpd 12
 trecho: Os dados anonimizados não serão considerados dados pessoais para os fins desta Lei, salvo quando o processo de anonimização ao qual foram submetidos for revertido, utilizando exclusivamente meios próprios, ou quando, com esforços razoáveis, puder ser revertido
-armadilha: fecho
-dif: 2
-enunciado: Dados anonimizados não são considerados dados pessoais para os fins da LGPD, salvo quando o processo de anonimização for revertido com meios próprios, hipótese que não alcança a reversão possível com esforços razoáveis.
-comentario: Errado no fecho. Também deixa de valer a exclusão quando, com esforços razoáveis, a anonimização puder ser revertida (art. 12 da LGPD).
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma empresa anonimizou sua base de clientes, e auditoria constatou que, cruzando-a com outra base mantida pela própria empresa, é possível reidentificar os titulares sem dificuldade. Assertiva: como a reversão dependeria de novo tratamento, ainda não realizado, os dados permanecem fora do conceito de dado pessoal para os fins da LGPD.
+comentario: Errado. Pelo art. 12, o dado anonimizado deixa de ficar fora da lei não só quando a anonimização for efetivamente revertida com meios próprios, mas também quando, com esforços razoáveis, puder ser revertida. No caso, a reversão é possível com base que a própria empresa mantém.
 
 === lgpd-12-02
 gab: E
@@ -144,7 +144,7 @@ comentario: O inciso IV do art. 16 exige uso exclusivo do controlador, veda o ac
 gab: E
 ref: lgpd 16
 trecho: Os dados pessoais serão eliminados após o término de seu tratamento, no âmbito e nos limites técnicos das atividades, autorizada a conservação
-armadilha: absoluto
-dif: 2
-enunciado: Situação hipotética: encerrado o tratamento, uma empresa conservou dados de clientes para cumprir obrigação legal de guarda fiscal. Assertiva: a conservação é ilícita, pois a LGPD exige a eliminação imediata dos dados ao término do tratamento, sem exceção.
-comentario: O art. 16 manda eliminar, mas autoriza a conservação em quatro finalidades. O artigo também fala em “no âmbito e nos limites técnicos das atividades”.
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: encerrado o tratamento, uma empresa pretende conservar os dados de ex-clientes, sem anonimizá-los, para uso exclusivo próprio, vedado o acesso por terceiro. Assertiva: a conservação é autorizada pela LGPD, que a admite para uso exclusivo do controlador.
+comentario: Errado. O art. 16 manda eliminar os dados após o término do tratamento e autoriza a conservação em quatro finalidades. A do inciso IV (uso exclusivo do controlador, vedado o acesso por terceiro) exige que os dados estejam anonimizados, o que não ocorre no caso.
