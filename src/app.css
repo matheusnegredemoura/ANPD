@@ -1821,3 +1821,22 @@ body:has(#folha:not([hidden])) #conteudo{display:none}
 #folha{position:static;background:none}.folha-painel{max-height:none;overflow:visible;max-width:none;box-shadow:none;border-radius:0}
 .cartao,table,figure{break-inside:avoid}
 }
+
+/* Abertura: o escudo entra, a digital se desenha e a tela some sozinha em pouco mais de 1 s (o painel já carrega por baixo) */
+.abertura{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;padding:24px;text-align:center;color:#fff;background:radial-gradient(75% 45% at 50% 42%,#12706c,transparent),radial-gradient(80% 50% at 8% 110%,rgba(39,71,168,.6),transparent),linear-gradient(170deg,#0a3a44,#041318);animation:ab-sai .35s ease-in .95s both}
+.abertura.vai{animation:ab-vai .2s ease-in both}
+.abertura svg{width:min(200px,48vw,34vh);height:auto;animation:ab-entra .7s cubic-bezier(.2,.8,.2,1) both}
+.ab-escudo{fill:#8CE3DD}
+.ab-linha{fill:none;stroke:#073f42;stroke-width:15;stroke-linecap:round;stroke-dasharray:1 1.2;animation:ab-traco .55s ease-out calc(.12s + var(--i)*.05s) both}
+.ab-chave{fill:#073f42}
+.abertura b{margin-top:22px;font-size:clamp(2rem,10vw,2.9rem);font-weight:700;line-height:1.1;letter-spacing:-.035em}
+.abertura span{margin-top:6px;font-size:1rem;color:#C5E6E4}
+@keyframes ab-sai{to{opacity:0;visibility:hidden}}
+@keyframes ab-vai{to{opacity:0;visibility:hidden}}
+@keyframes ab-entra{from{transform:scale(.82);opacity:0}}
+@keyframes ab-traco{from{stroke-dashoffset:1.1}}
+@media (prefers-reduced-motion:reduce){
+.abertura svg,.ab-linha{animation:none!important}
+.abertura{animation:ab-sai .01s linear .7s both!important}
+}
+@media print{.abertura{display:none!important}}
