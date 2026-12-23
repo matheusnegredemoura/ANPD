@@ -150,7 +150,7 @@ export const LEIS = {
     arquivo: 'mrpr.txt',
     nome: 'Manual de Redação da Presidência da República, 3ª edição (2018) — Parte I, itens 1 a 6 (redação oficial)',
     curto: 'Manual de Redação',
-    url: 'https://www4.planalto.gov.br/centrodeestudos/assuntos/manual-de-redacao-da-presidencia-da-republica/manual-de-redacao.pdf',
+    url: 'https://portaldalegislacao.presidencia.gov.br/assets/docs/manual-de-redacao.pdf',
     marcadores: true,
     aviso: 'Texto dos itens 1 a 6 do Manual (aspectos gerais, pronomes de tratamento, padrão ofício, exposição de motivos, mensagem e e-mail). O quadro de pronomes de tratamento foi transcrito linha a linha, e os exemplos diagramados não foram transcritos. O Capítulo III (gramática) e a Parte II (atos normativos) não estão aqui.',
   },
@@ -507,6 +507,11 @@ export function carregarLei(raiz, id) {
     if (grp) { pos.capitulo = grp[1]; pos.secao = ''; atual = null; ultimo = null; continue; }
     const uni = meta.marcadores && linha.match(/^@unidade (\S+) (.+)$/);
     if (uni) { atual = { id: uni[1], rotulo: uni[2], estrutura: [pos.capitulo].filter(Boolean), linhas: [] }; artigos.push(atual); continue; }
+    // "@exemplo N": as N linhas seguintes são exemplo (modelo de vocativo, de fecho, de endereçamento). A marcação não entra
+    // no texto; os números das linhas vão em `ex`, e a Lei seca mostra o exemplo em bloco próprio.
+    const exm = meta.marcadores && atual && linha.match(/^@exemplo (\d+)$/);
+    if (exm) { atual.exFalta = +exm[1]; continue; }
+    if (atual && atual.exFalta > 0) { (atual.ex ||= []).push(atual.linhas.length); atual.exFalta--; }
     const ing = linha.match(RE_ARTICLE);
     const m = ing ? [linha, 'Art.', ing[1] || ing[2]] : linha.match(RE_ARTIGO);
     const num = m && (m[2] ? m[2] + (m[3] || '') : m[4]);
@@ -531,7 +536,7 @@ export function carregarLei(raiz, id) {
   return {
     id,
     ...meta,
-    artigos: artigos.map((a) => ({ id: a.id, rotulo: a.rotulo, estrutura: a.estrutura, texto: a.linhas.join('\n') })),
+    artigos: artigos.map((a) => ({ id: a.id, rotulo: a.rotulo, estrutura: a.estrutura, texto: a.linhas.join('\n'), ...(a.ex ? { ex: a.ex } : {}) })),
   };
 }
 

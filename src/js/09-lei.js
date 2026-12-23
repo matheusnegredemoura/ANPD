@@ -175,6 +175,17 @@ function posicoesLacunas(t) {
   for (const m of t.matchAll(RE_LACUNA)) { plena += t.slice(ult, m.index); partes.push([plena.length, m[2].length]); plena += m[2]; ult = m.index + m[0].length; }
   return { plena: plena + t.slice(ult), partes };
 }
+// Linhas de um manual (norma sem artigos): que papel a linha tem na página. `ehExemplo` vem da marcação "@exemplo" da fonte.
+const RE_CAMPO_QUADRO = /(Autoridade|Endereçamento|Vocativo|Tratamento no corpo do texto|Abreviatura):/g;
+function classeDeManual(linha, ehExemplo) {
+  if (ehExemplo) return 'exemplo';
+  if (/^Exemplos?:/.test(linha)) return 'ex-rot';
+  if (/^Autoridade: .+Endereçamento: /.test(linha)) return 'quadro';
+  if (/^\[.{30,}\]$/.test(linha) || /^\[Nota de rodapé/.test(linha)) return 'nota-ed';
+  if (/^• /.test(linha)) return 'bola';
+  if (/^[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-ZÁÉÍÓÚÂÊÔÃÕÇ ]{3,40}$/.test(linha)) return 'subtit';
+  return null;
+}
 function textoLei(a, qExtras) {
   const cam = UI.camadas;
   const erros = [], cai = [], extras = [];
@@ -184,6 +195,7 @@ function textoLei(a, qExtras) {
   const lacs = [];
   for (const c of CARDS_POR_ART.get(a.k) || []) { const x = posicoesLacunas(c.nota.t); cai.push(x.plena); if (cam.teste) lacs.push(x); }
   for (const id of qExtras || []) { const q = QI.get(id); if (q) extras.push(...q.t); }
+  const manual = !!(LEIS[a.lei] && LEIS[a.lei].marcadores), exs = new Set(a.ex || []);
   return a.texto.split('\n').map((linha, k) => {
     // Vetos e revogações não têm valor de estudo: a linha aparece apagada e sem grifo, e a revogada sem o texto antigo
     const rev = linhaRevogada(linha);
@@ -215,6 +227,14 @@ function textoLei(a, qExtras) {
       } else html += classes.size ? '<span class="' + [...classes].join(' ') + '">' + seg + '</span>' : seg;
     }
     let cls = 'par';
+    // Manual e guias sem artigos (marcadores): exemplo em bloco próprio, linha do quadro com um campo por linha, subtítulo
+    // em caixa alta, nota de quem transcreveu e item de lista com bolinha
+    const m = manual && classeDeManual(linha, exs.has(k));
+    if (m) {
+      if (m === 'quadro') html = html.replace(RE_CAMPO_QUADRO, (x, c, i) => (i ? '<br>' : '') + '<b class="q-campo">' + c + ':</b>');
+      else if (m === 'ex-rot') html = html.replace(/^(Exemplos?:)/, '<b class="rot-ex">$1</b>');
+      return '<p class="' + m + '">' + html + '</p>' + (caixa ? '<div class="art-inline remissao" id="' + caixa + '" hidden></div>' : '');
+    }
     if (k === 0) cls = 'caput';
     else if (/^[IVXL]+(-[A-Z])?\s-/.test(linha)) cls = 'inc';
     else if (/^[a-z]\)/.test(linha) || /^\((?:[a-z]{1,2}|[ivx]+)\) /.test(linha)) cls = 'ali';
@@ -536,6 +556,14 @@ function ouvirArtigo(k) {
 // achar sozinha prazos, verbos e exceções, como vai ler na prova; um toque traz tudo de volta para conferir.
 const FRIA_VISTA = new Set();
 function leituraFria(k) { const d = (S.perfil.lidos || {})[k]; return !!d && d < hojeISO() && !FRIA_VISTA.has(k); }
+// Título da unidade: no manual, o número do item vem numa etiqueta, o item-pai numa linha menor e o nome do subitem
+// como título ("5.1.7" · "Partes do documento no padrão ofício" · "Fechos para comunicações")
+function tituloDaUnidade(a, k) {
+  const m = LEIS[a.lei] && LEIS[a.lei].marcadores && /^(\d+(?:\.\d+)*) (.+)$/.exec(a.rotulo || '');
+  if (!m) return esc(rotuloArt(k));
+  const partes = m[2].split(' · '), nome = partes.pop();
+  return '<span class="item-num">' + esc(m[1]) + '</span> ' + (partes.length ? '<span class="item-pai">' + esc(partes.join(' · ')) + '</span> ' : '') + '<span class="item-nome">' + esc(nome) + '</span>';
+}
 function renderArtigo(k) {
   if (falando && falando !== k) pararFala();
   const a = ARTI.get(k);
@@ -570,10 +598,10 @@ function renderArtigo(k) {
   }
   const fria = leituraFria(k);
   // Em tela larga, o texto da lei fica à esquerda e o português claro, os avisos e os erros, ao lado (art-lado)
-  html += '<div class="cartao art-cartao' + (fria ? ' fria' : '') + '"><span class="rotulo">' + esc([L.curto].concat(a.estrutura).join(' · ')) + '</span><h2>' + esc(rotuloArt(k)) + (est ? ' <span class="estrelas" title="Importância no banco">' + '★'.repeat(est) + '</span>' : '') + '</h2><div class="art-lado">' +
+  html += '<div class="cartao art-cartao' + (fria ? ' fria' : '') + '"><span class="rotulo">' + esc([L.curto].concat(a.estrutura).join(' · ')) + '</span><h2>' + tituloDaUnidade(a, k) + (est ? ' <span class="estrelas" title="Importância no banco">' + '★'.repeat(est) + '</span>' : '') + '</h2><div class="art-lado">' +
     avisoVuln + gavetaErrosArt(qs) +
     (fria ? '<div class="fria-aviso"><span>Leitura fria: você já leu este artigo. Leia sem grifos e ache sozinho prazos, verbos e exceções.</span><button class="btn pequeno" data-acao="conferir-fria" data-art="' + esc(k) + '">Conferir com grifos</button></div>' : '') +
-    htmlClaro(a) + '</div><div class="art-texto">' + legendaCamadas() + '<div class="texto-lei">' + textoLei(a) + '</div>' + caixaJuridiques(a) + '<div class="linha-btns">';
+    htmlClaro(a) + '</div><div class="art-texto">' + legendaCamadas() + '<div class="texto-lei' + (L.marcadores ? ' manual' : '') + '">' + textoLei(a) + '</div>' + caixaJuridiques(a) + '<div class="linha-btns">';
   if (qs.length) html += '<button class="btn primario" data-acao="treinar-art" data-art="' + esc(k) + '">Questões deste artigo (' + qs.length + ')</button>';
   if (cs.length) html += '<button class="btn" data-acao="cards-art" data-art="' + esc(k) + '">Cards deste artigo (' + cs.length + ')</button>';
   if (PODE_FALAR) html += '<button class="btn" data-acao="ouvir-art" data-art="' + esc(k) + '">' + rotuloFala(k) + '</button>';

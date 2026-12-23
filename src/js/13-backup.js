@@ -167,11 +167,7 @@ function abrirSubtemaEm(id, parte) {
   const el = document.getElementById(parte + '-' + id);
   if (el) el.scrollIntoView({ block: 'start' });
   if (parte === 'aula') {
-    notarLeitura('tm:' + id);
-    Store.salvar('perfil');
-    marcarEstudado(id);
-    const dia = DIAS.find((d) => d.data === hojeISO());
-    if (dia && dia.st === id && !S.perfil.feitos['aula:' + dia.data]) { S.perfil.feitos['aula:' + dia.data] = 1; Store.salvar('perfil'); }
+    aoAbrirAula(id, { estudado: true, dia: true }, document.getElementById('aula-' + id));
     return;
   }
   const lidos = S.perfil.lidos || {}, chips = [...document.querySelectorAll('#lei-' + id + ' .chip[data-acao="art-inline"]')];

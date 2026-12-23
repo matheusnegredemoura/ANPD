@@ -40,6 +40,14 @@ test('dados do build cobrem blocos, lei e cronograma', () => {
   const temas = new Set(d.discursivas.temas.map((t) => t.id));
   const discs = d.cronograma.fases.flatMap((f) => f.semanas.flatMap((s) => s.dias)).filter((x) => x.disc);
   for (const x of discs) assert.ok(temas.has(x.disc), x.data + ' ' + x.disc);
+  // Do plano refeito pelo edital em diante, a discursiva do dia segue o formato da prova (edital, item 9.1): redação
+  // (conhecimentos básicos) ou questão com situação-problema (específicos), até 20 linhas e 20 pontos, desconto 4 × NE ÷ TL
+  const tema = new Map(d.discursivas.temas.map((t) => [t.id, t]));
+  for (const x of discs.filter((y) => y.data >= d.cronograma.atrasoDesde)) {
+    const t = tema.get(x.disc);
+    assert.ok(['redacao', 'situacao'].includes(t.parte) && t.linhas === 20 && t.pontos === 20 && t.fatorErro === 4 && !t.fora, x.data + ' ' + x.disc + ' fora do formato do edital');
+  }
+  assert.ok(d.discursivas.temas.filter((t) => t.parte === 'redacao').length >= 2 && d.discursivas.temas.filter((t) => t.parte === 'situacao').length >= 2);
   const semana = (iso) => { const t = Date.parse(iso + 'T12:00:00Z') / 86400000; return Math.floor((t - 4) / 7); };
   const porSemana = new Map();
   for (const x of discs) porSemana.set(semana(x.data), (porSemana.get(semana(x.data)) || 0) + 1);
@@ -306,4 +314,19 @@ test('nenhum nome declarado duas vezes no escopo único do app', () => {
     }
   }
   assert.deepEqual(repetidos, []);
+});
+
+// As três aulas de redação oficial (item 7 de Língua Portuguesa no edital) têm dia no plano: o dia aponta a aula no campo
+// st, num bloco longo de português, e o subtema existe na trilha.
+test('redação oficial: cada aula da trilha tem um dia de português no plano', () => {
+  const d = montarDados();
+  const ids = [];
+  (function varrer(o) { if (Array.isArray(o)) o.forEach(varrer); else if (o && typeof o === 'object') { if (typeof o.id === 'string' && /^ro-/.test(o.id)) ids.push(o.id); Object.values(o).forEach(varrer); } })(JSON.parse(readFileSync(new URL('../dados/trilhas.json', import.meta.url), 'utf8')));
+  assert.deepEqual([...new Set(ids)].sort(), ['ro-atributos', 'ro-oficio', 'ro-tratamento']);
+  const dias = d.cronograma.fases.flatMap((f) => f.semanas.flatMap((s) => s.dias));
+  for (const id of new Set(ids)) {
+    const doPlano = dias.filter((x) => x.st === id);
+    assert.equal(doPlano.length, 1, id + ': ' + doPlano.length + ' dias no plano');
+    assert.ok(doPlano[0].blocos.includes('portugues') && doPlano[0].data >= d.cronograma.atrasoDesde, id + ' fora de um dia de português do plano refeito');
+  }
 });

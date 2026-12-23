@@ -1,7 +1,7 @@
 // Formatação do comentário do item na hora de desenhar: os comentários do banco são texto corrido de uma linha só e
 // continuam assim; aqui o texto ganha respiro sem ser reescrito. Função pura (sem DOM nem estado), testada em
 // scripts/formato.test.mjs:
-//   - comentário curto (até FMT_CURTO caracteres) sai como está, num parágrafo;
+//   - comentário curto (até FMT_CURTO caracteres) sai num parágrafo só, apenas com o veredito inicial em negrito;
 //   - veredito inicial ("Errado.", "Certo:", "Letra B."), referências normativas (art., §, inciso, Lei nº) e o termo
 //     certo de "não X, e sim Y" vão em negrito, no máximo FMT_MAX_REFS referências por comentário;
 //   - citação literal longa entre aspas vira bloco de citação quando fecha a frase, ou itálico no meio dela;
@@ -84,7 +84,12 @@ function formatarComentario(texto, marcas) {
     return (html + fmtEsc(t.slice(pos, b))).trim();
   };
   const marcado = /\n|\*[^\s*]/.test(t);
-  if (t.length <= FMT_CURTO && !marcado) return '<div class="coment"><p>' + desenhar(0, t.length) + '</p></div>';
+  // Comentário curto: um parágrafo, só com o veredito inicial em negrito (como nos longos; antes, saía sem nada)
+  if (t.length <= FMT_CURTO && !marcado) {
+    const vc = FMT_RE_VEREDITO.exec(t);
+    if (vc) por(0, vc[0].length, '<strong class="ver">', '</strong>');
+    return '<div class="coment"><p>' + desenhar(0, t.length) + '</p></div>';
+  }
 
   // 1. Marcação que o comentário já traz: **negrito** e *itálico* (os asteriscos somem)
   for (const [re, n, abre, fecha] of [[/\*\*([^*\n]+?)\*\*/g, 2, '<strong>', '</strong>'], [/(^|[^*\w])\*([^*\s][^*\n]*?)\*(?![*\w])/g, 1, '<em>', '</em>']]) {

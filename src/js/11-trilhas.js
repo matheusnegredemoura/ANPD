@@ -121,8 +121,9 @@ function htmlAula(st) {
   const li = st.licao, base = refsDaAula(st);
   if (!li) return '';
   const [refs, caixa] = caixaRefs(base);
-  return '<div class="texto-aula licao"><div class="ideia"><span class="rotulo">Ideia central</span><p>' + grifarProsa(li.ideia, refs) + '</p>' + caixa + '</div>' +
-    htmlMapa(li.mapa) + li.partes.map((p, i) => htmlParteAula(p, i, base)).join('') + '</div>';
+  // Aula longa sai em etapas, uma parte por vez (11c-etapas-aula.js)
+  return htmlAulaEmEtapas(st.id, '<div class="ideia"><span class="rotulo">Ideia central</span><p>' + grifarProsa(li.ideia, refs) + '</p>' + caixa + '</div>' + htmlMapa(li.mapa),
+    li.partes.map((p, i) => htmlParteAula(p, i, base)).filter(Boolean));
 }
 // Palavras desta aula: os termos do glossário que aparecem nos artigos e na aula do subtema, na ordem em que surgem.
 // Vêm primeiro as que os subtemas anteriores da mesma trilha ainda não mostraram (no máximo seis), para a caixa não
@@ -152,7 +153,8 @@ function htmlPalavras(st) {
 function htmlSimples(st) {
   return st.simples ? '<div class="simples"><span class="rotulo">Em palavras simples</span>' + respiro(st.simples, grifarProsa) + '</div>' : '';
 }
-function folhaAula(id) {
+// marcas: o que a leitura desta aula marca além do ponto lido ({ estudado, hoje }); na aula em etapas, só no fim dela
+function folhaAula(id, marcas) {
   const st = SUBTEMAS.get(id);
   if (!st) return;
   const html = cabFolha('Aula', st.nome) + htmlSimples(st) + legendaCamadas(true) + htmlAula(st) +
@@ -162,8 +164,7 @@ function folhaAula(id) {
     (sessao ? '' : fimDeEtapa({ lido: true, pular: AULA_ACOES }, '<button class="btn" data-acao="fechar-folha">Parar por hoje</button>'));
   abrirFolha(html, 'Aula: ' + st.nome);
   UI.folhaAula = id;
-  notarLeitura('tm:' + id);
-  Store.salvar('perfil');
+  aoAbrirAula(id, marcas || {}, document.getElementById('folha'));
 }
 function renderTrilhas() {
   if (UI.subtema && SUBTEMAS.get(UI.subtema)) return renderSubtema(UI.subtema);

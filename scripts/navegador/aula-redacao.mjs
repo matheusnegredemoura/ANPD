@@ -27,6 +27,9 @@ async function abrirSubtema(tema, id) {
   await p.click('.menu-mais [data-sub="trilha"]');
   await p.locator('[data-acao="subtema"][data-st="' + id + '"]').click();
   await p.waitForSelector('#aula-' + id + ' .licao');
+  // Aula longa abre em etapas (aula-etapas.mjs confere o passo a passo); aqui as partes são conferidas com a aula inteira
+  const inteira = p.locator('#aula-' + id + ' [data-acao="aula-inteira"]');
+  if (await inteira.count()) await inteira.click();
   return { ctx, p };
 }
 const semEstouro = (p) => p.evaluate(() => {

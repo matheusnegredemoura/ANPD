@@ -1,5 +1,5 @@
 {
- "nota": "Método do mentor e raio-x do concurso. Vieram da versão 4.6 enviada pelo usuário e foram atualizados pelo Edital nº 1 – ANPD, de 18/12/2026 (DOU de 21/12/2026, cargo 3, qualquer formação; trechos em fontes/edital-anpd-2026.txt). Os itens por disciplina são estimativa (dados/estimativa-itens.md).",
+ "nota": "Método do mentor e raio-x do concurso. Vieram da versão 4.6 enviada pelo usuário e foram atualizados pelo Edital nº 1 – ANPD, de 18/12/2026 (DOU de 21/12/2026, cargo 3, qualquer formação; trechos em fontes/edital-anpd-2026.txt). Os itens por disciplina são estimativa (dados/estimativa-itens.md). O ciclo semanal (ciclo25h) foi refeito em 23/12/2026 pelos pesos do cargo 3: 3 h de discursiva (redação e questão, que valem 3 vezes na nota final, item 13.1) e 22 h repartidas pelos itens estimados de cada disciplina (campo discs; conferido em scripts/edital.test.mjs).",
  "raiox": {
   "atualizadoEm": "21 de dezembro de 2026",
   "veredito": [
@@ -225,53 +225,68 @@
   ],
   "ciclo25h": [
    {
-    "id": "c-lgpd",
-    "materia": "LGPD (Arts. 1º a 65) + Guias Orientativos da ANPD",
-    "horas": 6.5,
-    "disc": "lgpd",
-    "bloco": "lgpd-5-11"
+    "id": "c-ges",
+    "materia": "Gestão pública, políticas públicas digitais, dados e gestão de riscos",
+    "horas": 7,
+    "disc": "gestao",
+    "bloco": "gestao-publica",
+    "discs": ["gestao"]
    },
    {
-    "id": "c-res",
-    "materia": "Resoluções da ANPD (Res. 1, 2, 4, 15, 18, 19 e 32) + Lei 15.352/2026",
-    "horas": 4.5,
-    "disc": "lgpd",
-    "bloco": "res-1-2021"
-   },
-   {
-    "id": "c-reg",
-    "materia": "Regulação (Lei 13.848, Dec. 10.411 AIR, Teoria) e Processo (Lei 9.784)",
+    "id": "c-met",
+    "materia": "Metodologia de pesquisa, estatística e avaliação de políticas",
     "horas": 3.5,
-    "disc": "regulacao",
-    "bloco": "lei-13848"
-   },
-   {
-    "id": "c-eca-si",
-    "materia": "ECA Digital (Lei 15.211 e Dec. 12.880), Marco Civil e IA",
-    "horas": 4,
-    "disc": "eca",
-    "bloco": "eca-digital"
+    "disc": "economia",
+    "bloco": "economia",
+    "discs": ["economia"]
    },
    {
     "id": "c-dir-comp",
-    "materia": "Direito Administrativo, Constitucional, LAI e Comparado (GDPR)",
-    "horas": 3,
+    "materia": "Direito administrativo, constitucional, ética pública, LAI e direito comparado (GDPR)",
+    "horas": 4.5,
     "disc": "direito",
-    "bloco": "administrativo"
+    "bloco": "administrativo",
+    "discs": ["direito", "comparado"]
    },
    {
-    "id": "c-ges-eco",
-    "materia": "Gestão Pública, Riscos, Metodologia e Português (Intercaladas)",
+    "id": "c-reg",
+    "materia": "Regulação e agências (Lei 13.848, AIR, teoria) e processo administrativo (Lei 9.784)",
     "horas": 2,
-    "disc": "gestao",
-    "bloco": "gestao-publica"
+    "disc": "regulacao",
+    "bloco": "lei-13848",
+    "discs": ["regulacao"]
+   },
+   {
+    "id": "c-port",
+    "materia": "Língua Portuguesa e redação oficial",
+    "horas": 2,
+    "disc": "linguas",
+    "bloco": "portugues",
+    "discs": ["linguas"]
+   },
+   {
+    "id": "c-lgpd",
+    "materia": "LGPD e resoluções da ANPD",
+    "horas": 1.5,
+    "disc": "lgpd",
+    "bloco": "lgpd-5-11",
+    "discs": ["lgpd"]
+   },
+   {
+    "id": "c-eca",
+    "materia": "ECA Digital (Lei 15.211 e Dec. 12.880), Marco Civil e IA",
+    "horas": 1.5,
+    "disc": "eca",
+    "bloco": "eca-digital",
+    "discs": ["eca"]
    },
    {
     "id": "c-disc",
-    "materia": "Discursiva / Parecer Técnico ANPD + releitura dos erros",
-    "horas": 1.5,
-    "disc": "lgpd",
-    "bloco": "lgpd-52-54"
+    "materia": "Discursiva: redação e questão com situação-problema (20 linhas cada), corrigidas pelos quesitos + releitura dos erros",
+    "horas": 3,
+    "disc": "linguas",
+    "bloco": "portugues",
+    "discs": []
    }
   ],
   "tecnicaPorTipo": [

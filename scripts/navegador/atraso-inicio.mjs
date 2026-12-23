@@ -38,5 +38,22 @@ await p.reload();
 await p.waitForTimeout(600);
 conferir('a escolha fica gravada', /Ver os \d+ dias/.test(await cartao()));
 
+// Um dia só de fora: o texto concorda no singular (era "Os 1 dia do plano ... ficaram")
+{
+  const k = dias.findIndex((d, j) => j >= i0 && (d.modo !== 'revisao' || d.disc)), criado1 = dias[k + 1].data;
+  const ctx1 = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await ctx1.clock.install({ time: new Date(criado1 + 'T10:00:00') });
+  const p1 = await ctx1.newPage();
+  vigiarErros(p1, erros);
+  await p1.goto(APP);
+  await p1.waitForTimeout(500);
+  await ctx1.clock.setSystemTime(new Date(Date.parse(criado1 + 'T10:00:00') + 864e5));
+  await p1.reload();
+  await p1.waitForTimeout(600);
+  const t1 = ((await p1.locator('.cartao.pendencias').textContent().catch(() => '')) || '').replace(/\s+/g, ' ');
+  const [, mm, dd] = dias[k].data.split('-');
+  conferir('um dia de fora: singular', t1.includes('O dia ' + dd + '/' + mm + ' do plano ficou fora do atraso') && /Incluir esse dia no atraso/.test(t1) && !/Os 1 dia/.test(t1), t1.slice(0, 260));
+}
+
 await browser.close();
 fim(erros);

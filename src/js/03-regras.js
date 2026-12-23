@@ -830,12 +830,12 @@ function ordemDesafio(lista) {
 // primeira, 166 já tinham dois acertos depois, com volta no mesmo dia ou no seguinte. O resultado no gêmeo move a
 // agenda do item original (acertou a regra numa questão nova: ele sobe; errou: volta ao começo), sem somar acerto ou
 // erro nele. Sem gêmeo inédito, volta o próprio item. Fora: itens presos a texto e os da reserva de medida.
-const POR_REF = new Map();
-for (const q of Q) if (q.l && q.r && !q.al && q.ap == null && !SEM_REPETICAO.has(q.id)) { const k = q.l + '|' + q.r; (POR_REF.get(k) || POR_REF.set(k, []).get(k)).push(q); }
+// O critério de quem pode ser gêmeo de quem fica em 03c-gemeo.js (gruposGemeo), testado em scripts/gemeo.test.mjs.
+const POR_REF = gruposGemeo(Q, BLOCOS.map((b) => b.nome));
 function gemeoDe(q, usados) {
-  const r = rec(q.id);
-  if (!r || !(r[3] > 0) || !q.l || !q.r) return null;
-  const c = (POR_REF.get(q.l + '|' + q.r) || []).filter((x) => x.id !== q.id && !usados.has(x.id) && !naReserva(x.id) && !(rec(x.id) && rec(x.id)[0] >= 0));
+  const r = rec(q.id), k = chaveGemeo(q, POR_REF.nomes);
+  if (!r || !(r[3] > 0) || !k) return null;
+  const c = (POR_REF.get(k) || []).filter((x) => x.id !== q.id && !SEM_REPETICAO.has(x.id) && !usados.has(x.id) && !naReserva(x.id) && !(rec(x.id) && rec(x.id)[0] >= 0));
   return c.find((x) => x.g !== q.g) || c[0] || null;
 }
 function trocarPorGemeos(itens) {

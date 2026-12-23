@@ -1762,3 +1762,35 @@ button.mod-linha:focus-visible{outline:2px solid var(--accent);outline-offset:1p
 /* Tempo de leitura na linha do "voltar" (aula da trilha, glossário, Cebraspe, pesquisa, discursiva) */
 #vista-mais{position:relative}
 .crono-topo{position:absolute;top:5px;right:0}
+
+/* Aula longa em etapas (11c-etapas-aula.js): só a parte atual; a ideia central e o mapa abrem a primeira; o que vem
+   depois da aula (pontos-chave, Seguir) espera a última */
+.etapas-topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px;scroll-margin-top:76px}
+.etapas-topo .linkish{min-height:44px;padding:0 2px}
+.licao.etapas>section.parte:not(.atual){display:none}
+.licao.etapas:not([data-parte="0"])>:is(.ideia,.mapa){display:none}
+.licao.etapas:not([data-parte="0"])>section.parte.atual{margin-top:0;padding-top:0;border-top:0}
+.licao.etapas>section.parte h3:focus{outline:none}
+.etapas-nav{margin-top:20px}
+.etapas-nav:empty,.licao:not(.etapas)>.etapas-nav{display:none}
+.etapas-nav .btn.primario{flex:1 1 auto}
+.licao.etapas[data-parte]:not(.no-fim)~*{display:none}
+
+/* Manual de Redação e outros textos sem artigos na Lei seca: número do item em etiqueta, exemplo em bloco, quadro com um
+   campo por linha. No celular, texto à esquerda: linha curta justificada abre buraco entre as palavras. */
+.art-cartao h2 .item-num{display:inline-block;font-family:var(--f-mono,ui-monospace,monospace);font-size:.8rem;font-weight:700;letter-spacing:.02em;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:.25em}
+.art-cartao h2 .item-pai{display:block;font-size:.82rem;font-weight:500;color:var(--ink-2);line-height:1.35;margin:6px 0 2px}
+.art-cartao h2 .item-nome{display:inline}
+.art-cartao h2 .item-num + .item-nome{vertical-align:baseline}
+.texto-lei p:is(.exemplo,.ex-rot,.quadro,.nota-ed,.bola,.subtit){text-align:left;hyphens:manual;-webkit-hyphens:manual}
+.texto-lei p.ex-rot{margin-top:6px;font-size:.92em;color:var(--ink-2)}
+.texto-lei p.ex-rot .rot-ex{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-right:4px}
+.texto-lei p.exemplo{background:var(--surface-2);border-left:3px solid var(--accent);padding:6px 12px;font-size:.96em;color:var(--ink)}
+.texto-lei p.exemplo + p.exemplo{margin-top:-6px;padding-top:2px}
+.texto-lei p.exemplo:has(+ p.exemplo){padding-bottom:2px}
+.texto-lei p.quadro{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95em;line-height:1.5;background:var(--surface)}
+.texto-lei p.quadro .q-campo{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);margin-right:5px}
+.texto-lei p.nota-ed{font-size:.86em;font-style:italic;color:var(--ink-2)}
+.texto-lei p.bola{padding-left:20px;text-indent:-14px}
+.texto-lei p.subtit{font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--ink-2);margin-top:12px}
+@media (max-width:560px){.texto-lei.manual p{text-align:left;hyphens:manual;-webkit-hyphens:manual}}

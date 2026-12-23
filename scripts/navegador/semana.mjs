@@ -4,7 +4,9 @@
 import { APP, abrirNavegador, diaDeEstudo, placar, vigiarErros } from './comum.mjs';
 import { montarDados } from '../build.mjs';
 
-const oficiais = montarDados().discursivas.temas.filter((t) => /^oficial-/.test(t.id)).map((t) => t.titulo);
+// Temas no formato da prova (edital, item 9.1): redação ou situação-problema, até 20 linhas e 20 pontos
+const temasDisc = montarDados().discursivas.temas, noFormato = (t) => (t.parte === 'redacao' || t.parte === 'situacao') && t.linhas === 20 && t.pontos === 20;
+const doEdital = temasDisc.filter(noFormato).map((t) => t.titulo), outros = temasDisc.filter((t) => !noFormato(t)).map((t) => t.titulo);
 
 const browser = await abrirNavegador();
 const { conferir, passo, fim } = placar();
@@ -31,7 +33,7 @@ await passo('Hoje: prontidão no topo, Jornada recolhida e cartão da semana', a
   conferir('Jornada recolhida', (await p.locator('details[data-det="jornada"][open]').count()) === 0);
   conferir('resumo da Jornada com nível e missões', /nível \d+ · missões \d+ de \d+/.test(await p.textContent('.jornada-resumo')));
   const sem = (await p.textContent('.cartao.semana')).replace(/\s+/g, ' ');
-  conferir('a discursiva sugerida é de tema com espelho oficial', oficiais.some((t) => sem.includes(t)), sem.slice(0, 200));
+  conferir('a discursiva sugerida é de tema no formato do edital (20 linhas, 20 pontos)', doEdital.length >= 2 && doEdital.some((t) => sem.includes(t)) && !outros.some((t) => sem.includes(t)), sem.slice(0, 200));
   conferir('discursiva e simulado da semana pendentes', /0 de 2/.test(sem) && /Discursiva da semana/.test(sem) && /Simulado da semana \(30 itens\)/.test(sem), sem.slice(0, 120));
   const ordem = await p.evaluate(() => [...document.querySelectorAll('#vista-hoje .cartao')].map((c) => c.className));
   const iR = ordem.findIndex((c) => /semana/.test(c)), iJ = ordem.findIndex((c) => /jornada/.test(c));
