@@ -90,7 +90,7 @@ export const MAPA = {
   'DA 6.3': { s: ['adm-organizacao'], n: ['dl200:5'], t: ['autarquia|funda[çc]|empresa p[úu]blica|economia mista|estata'] },
   'DA 7': { s: ['adm-controle'] },
   'DA 7.1': { s: ['adm-controle'], n: ['stfsum:S473'], t: ['autotutela|controle interno|controle administrativo|recurso hier[áa]rquico|S[úu]mula 473|S[úu]mula 346|supervis[ãa]o ministerial|tutela'] },
-  'DA 7.2': { s: ['adm-controle', 'const-remedios'], n: ['lei9507'], t: ['judicial|Judici[áa]rio|mandado de seguran[çc]a|a[çc][ãa]o popular|a[çc][ãa]o civil p[úu]blica|m[ée]rito administrativo|habeas data|habeas corpus|mandado de injun[çc][ãa]o|rem[ée]dios? constituciona'] },
+  'DA 7.2': { s: ['adm-controle', 'const-remedios'], n: ['lei9507', 'stfsum:S512'], t: ['judicial|Judici[áa]rio|mandado de seguran[çc]a|a[çc][ãa]o popular|a[çc][ãa]o civil p[úu]blica|m[ée]rito administrativo|habeas data|habeas corpus|mandado de injun[çc][ãa]o|rem[ée]dios? constituciona'] },
   'DA 7.3': { s: ['adm-controle'], n: ['cf88:70..75'], t: ['legislativ|Congresso|Tribunal de Contas|\\bTCU\\b|\\bCPI\\b|sustar|parlamentar'] },
   'DA 7.4': { n: ['lei8429'], s: ['adm-improbidade'], t: ['improbidade|8\\.429'] },
   'DA 8': { s: ['adm-processo'] },
