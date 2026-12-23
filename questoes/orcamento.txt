@@ -2,10 +2,15 @@
 // fontes/cf88.txt), estágios da receita e da despesa e exercício financeiro (Lei 4.320/1964, conferidos em
 // fontes/lei4320.txt). A LRF está em financas-publicas.txt. O processo seletivo da ANPD cobrou a LDO no cargo
 // gerencial. Itens escritos para o banco.
+// Os itens or-01 a or-08 e or-12 tratam só do PPA, da LDO e da LOA (CF, art. 165: o que é cada lei e como se
+// encadeiam), que o edital do cargo 3 pede em Gestão pública, item 1.2: levam bloco e tema próprios e ficam no painel.
+// Os demais (relatório da execução, vedações do art. 167, créditos adicionais, Lei 4.320) seguem no bloco orcamento.
 
 bloco: orcamento
 
 === or-01
+bloco: gestao-publica
+tema: gp-orcamento
 gab: C
 ref: cf88 165
 trecho: Leis de iniciativa do Poder Executivo estabelecerão
@@ -15,6 +20,8 @@ enunciado: Situação hipotética: deputado apresentou projeto de lei do plano p
 comentario: Certo: art. 165, I a III. A iniciativa é privativa do Executivo; o Legislativo aprecia e pode emendar, nos limites do art. 166.
 
 === or-02
+bloco: gestao-publica
+tema: gp-orcamento
 gab: E
 ref: cf88 165
 trecho: Leis de iniciativa do Poder Executivo estabelecerão
@@ -24,6 +31,8 @@ enunciado: As leis do plano plurianual, de diretrizes orçamentárias e do orça
 comentario: Errado. O art. 165, caput, reserva ao Poder Executivo a iniciativa das três leis, sem exceção para a LDO. O Congresso atua por emendas, que na LDO não podem ser aprovadas se incompatíveis com o plano plurianual (art. 166, § 4º).
 
 === or-03
+bloco: gestao-publica
+tema: gp-orcamento
 gab: C
 ref: cf88 165
 trecho: estabelecerá, de forma regionalizada, as diretrizes, objetivos e metas da administração pública federal para as despesas de capital e outras delas decorrentes e para as relativas aos programas de duração continuada
@@ -33,6 +42,8 @@ enunciado: O PPA, regionalizado, define diretrizes, objetivos e metas para as de
 comentario: Certo. CF, art. 165, §§ 1º e 2º.
 
 === or-04
+bloco: gestao-publica
+tema: gp-orcamento
 gab: E
 ref: cf88 165
 trecho: orientará a elaboração da lei orçamentária anual
@@ -42,6 +53,8 @@ enunciado: O plano plurianual estabelece, de forma regionalizada, as diretrizes,
 comentario: Errado. Metas e prioridades do exercício e orientação da LOA são papel da LDO (art. 165, § 2º), que faz a ponte entre o PPA e a LOA.
 
 === or-05
+bloco: gestao-publica
+tema: gp-orcamento
 gab: C
 ref: cf88 165
 trecho: o orçamento de investimento das empresas em que a União, direta ou indiretamente, detenha a maioria do capital social com direito a voto
@@ -51,6 +64,8 @@ enunciado: O orçamento fiscal abrange os fundos e as entidades da administraç�
 comentario: Certo. Art. 165, § 5º, I e II. O terceiro orçamento da LOA é o da seguridade social (III). Uma autarquia como a ANPD entra no orçamento fiscal.
 
 === or-06
+bloco: gestao-publica
+tema: gp-orcamento
 gab: E
 ref: cf88 165
 trecho: abrangendo todas as entidades e órgãos a ela vinculados, da administração direta ou indireta
@@ -60,6 +75,8 @@ enunciado: A lei orçamentária anual compreende o orçamento de investimento da
 comentario: Errado. A primeira parte reproduz o inciso II do § 5º do art. 165. O erro está no inciso III: o orçamento da seguridade social abrange todas as entidades e órgãos a ela vinculados, da administração direta ou indireta, além dos fundos e fundações instituídos e mantidos pelo Poder Público.
 
 === or-07
+bloco: gestao-publica
+tema: gp-orcamento
 gab: C
 ref: cf88 165
 trecho: A lei orçamentária anual não conterá dispositivo estranho à previsão da receita e à fixação da despesa, não se incluindo na proibição a autorização para abertura de créditos suplementares e contratação de operações de crédito
@@ -69,6 +86,8 @@ enunciado: Situação hipotética: a lei orçamentária anual autorizou a abertu
 comentario: Certo: art. 165, § 8º, que consagra o princípio da exclusividade e suas duas exceções, evitando as antigas caudas orçamentárias.
 
 === or-08
+bloco: gestao-publica
+tema: gp-orcamento
 gab: E
 ref: cf88 165
 trecho: não se incluindo na proibição a autorização para abertura de créditos suplementares
@@ -105,13 +124,15 @@ enunciado: Situação hipotética: secretaria iniciou projeto não incluído na 
 comentario: Certo: art. 167, I. Pelo inciso II, também é vedado realizar despesas ou assumir obrigações que excedam os créditos orçamentários ou adicionais.
 
 === or-12
+bloco: gestao-publica
+tema: gp-orcamento
 gab: E
 ref: cf88 165, § 8º
 trecho: não se incluindo na proibição a autorização para abertura de créditos suplementares e contratação de operações de crédito
 armadilha: excecao
 dif: 3
 enunciado: Por exceção ao princípio da exclusividade, a lei orçamentária anual pode autorizar a abertura de créditos suplementares e especiais, bem como a contratação de operações de crédito, inclusive por antecipação de receita.
-comentario: Errado. O § 8º do art. 165 admite na LOA autorização para abrir créditos suplementares e contratar operações de crédito, ainda que por antecipação de receita. Créditos especiais, destinados a despesas sem dotação específica, dependem de autorização em lei própria.
+comentario: Errado. O § 8º do art. 165 admite na LOA autorização para abrir créditos suplementares e contratar operações de crédito, ainda que por antecipação de receita. Os créditos especiais não figuram entre as exceções do dispositivo: é o acréscimo deles que torna o item errado.
 
 === or-13
 gab: C
