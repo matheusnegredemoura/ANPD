@@ -57,9 +57,9 @@ gab: E
 ref: res19 5
 trecho: A transferência internacional de dados será caracterizada quando o exportador transferir dados pessoais para o importador
 armadilha: conceito
-dif: 2
-enunciado: A transferência internacional de dados se caracteriza sempre que dados pessoais de brasileiros estiverem armazenados fora do país, ainda que coletados diretamente pelo agente estrangeiro.
-comentario: Errado. A transferência se caracteriza quando o exportador transfere dados ao importador (art. 5º). Coleta feita diretamente pelo agente no exterior é coleta internacional e não caracteriza transferência (art. 6º), embora possa atrair a LGPD pelo art. 3º.
+dif: 3
+enunciado: Situação hipotética: loja virtual sediada no exterior coleta em seu sítio, sem intermediário no Brasil, dados de clientes localizados em território brasileiro, a quem oferece produtos, e os armazena em seu país. Assertiva: a operação sujeita-se à LGPD e caracteriza transferência internacional de dados.
+comentario: Errado. A LGPD se aplica, pela oferta de bens a pessoas no Brasil (art. 3º, II), mas a coleta feita diretamente do titular pelo agente no exterior é coleta internacional, que não caracteriza transferência (Resolução 19/2024, art. 6º). Transferência pressupõe exportador que envia dados a importador (art. 5º).
 
 === ti-07
 gab: C
@@ -220,8 +220,8 @@ ref: res19 33
 trecho: As alterações nas cláusulas contratuais específicas e nas normas corporativas globais dependem de prévia aprovação da ANPD
 armadilha: excecao
 dif: 3
-enunciado: Situação hipotética: grupo empresarial alterou suas normas corporativas globais já aprovadas pela ANPD, sem afetar as garantias oferecidas aos titulares. Assertiva: por não afetar as garantias, a alteração dispensa a apreciação da ANPD e pode ser registrada apenas internamente.
-comentario: Errado. As alterações dependem de prévia aprovação da ANPD (Resolução CD/ANPD 19/2024, art. 33). Para alterações que não afetem as garantias, o Conselho Diretor pode prever procedimento simplificado de aprovação (parágrafo único), mas não a dispensa.
+enunciado: Situação hipotética: um grupo empresarial pretende alterar ponto de suas normas corporativas globais, já aprovadas pela ANPD, sem afetar as garantias oferecidas aos titulares. Assertiva: a mudança pode ser aplicada de imediato e comunicada depois à ANPD, pois a aprovação prévia é exigida para alterações que afetem essas garantias.
+comentario: Errado. Toda alteração das normas corporativas globais depende de prévia aprovação da ANPD (Resolução 19/2024, art. 33). Para as que não afetam as garantias, o Conselho Diretor pode prever procedimento simplificado de aprovação (parágrafo único), o que não é dispensa de aprovação.
 
 === ti-25
 gab: C
@@ -251,8 +251,8 @@ apoio: @NUVEM2
 comando: Considerando essa situação hipotética e a regulamentação da ANPD sobre transferência internacional de dados, julgue os itens a seguir.
 armadilha: conceito
 dif: 3
-enunciado: Como a LGPD regula apenas a transferência feita a partir do Brasil, o repasse dos dados pela empresa canadense à subcontratada nos Estados Unidos da América fica fora do alcance da legislação brasileira.
-comentario: Errado. As garantias acompanham os dados nas transferências posteriores (art. 2º, I), e as cláusulas-padrão disciplinam esse repasse. A empresa canadense só pode transferir adiante nas condições pactuadas, mantendo o nível de proteção.
+enunciado: Por ocorrer entre dois países estrangeiros, o repasse de dados da empresa canadense à subcontratada nos Estados Unidos da América será regido pela legislação canadense, cabendo à rede de clínicas assegurar o nível de proteção exigido no Brasil até a chegada dos dados ao Canadá.
+comentario: Errado. O cumprimento dos princípios, dos direitos do titular e do nível de proteção equivalente ao brasileiro deve ser garantido em qualquer país onde estejam os dados, inclusive nas transferências posteriores (art. 2º, I). A proteção acompanha o dado, e a empresa canadense só pode repassá-lo nas condições pactuadas nas cláusulas.
 
 === ti-28
 gab: C

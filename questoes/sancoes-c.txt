@@ -95,8 +95,8 @@ ref: res4 8
 trecho: verificada a hipótese estabelecida no § 2º deste artigo e cumulativamente, pelo menos, uma das seguintes
 armadilha: conceito
 dif: 3
-enunciado: A infração que envolva tratamento de dados de idosos é classificada como grave independentemente de poder afetar significativamente interesses e direitos fundamentais dos titulares.
-comentario: Errado. Pela Resolução CD/ANPD 4/2023, a infração é grave quando, verificada a hipótese de infração média (afetar significativamente interesses e direitos fundamentais), ocorrer cumulativamente ao menos uma das circunstâncias do art. 8º, § 3º, I, entre elas o tratamento de dados de idosos (alínea d), ou quando houver obstrução à fiscalização (II).
+enunciado: Situação hipotética: infração em cadastro com dados de idosos não tinha potencial de afetar significativamente interesses e direitos fundamentais dos titulares, nem houve obstrução à fiscalização. Assertiva: pelo regulamento de dosimetria da ANPD, a infração é grave, porque o tratamento de dados de idosos está entre as circunstâncias que qualificam a infração como tal.
+comentario: Errado. O tratamento de dados de idosos qualifica a infração como grave (art. 8º, § 3º, I, d) desde que cumulado com a hipótese da infração média, que é poder afetar significativamente interesses e direitos fundamentais. Sem ela e sem obstrução (II), a infração é leve (§ 1º).
 
 === sc-11
 gab: C
@@ -203,8 +203,8 @@ ref: res4 17
 trecho: multa moratória de 0,33% (trinta e três centésimos por cento) por dia de atraso, até o limite de 20% (vinte por cento)
 armadilha: numero
 dif: 3
-enunciado: Não paga a multa no prazo, incidem juros de mora pela taxa Selic e multa moratória de 0,33% por dia de atraso, até o limite de 20%.
-comentario: Certo: art. 17, § 3º. O prazo de pagamento é de 20 dias úteis da ciência oficial da decisão (caput), em dobro para agentes de pequeno porte (§ 2º).
+enunciado: Situação hipotética: uma empresa de grande porte deixou transcorrer, sem pagar a multa aplicada pela ANPD, os vinte dias úteis contados da ciência oficial da decisão. Assertiva: a dívida será acrescida de juros de mora baseados na taxa Selic e de multa moratória por dia de atraso, esta limitada a vinte por cento, por mais que a mora se prolongue.
+comentario: Certo. O art. 17, § 3º, soma juros de mora pela Selic (com 1% no mês do pagamento) e multa moratória de 0,33% por dia, com teto de 20%. O teto é da multa moratória, e não dos juros. O prazo de 20 dias úteis (caput) é em dobro para agentes de pequeno porte (§ 2º).
 
 === sc-23
 gab: E
@@ -267,9 +267,9 @@ trecho: Abase = (A2 – A1) / 3 × GD + A1
 apoio: @DOSE
 comando: Considerando essa situação hipotética e a metodologia de dosimetria da ANPD, julgue os itens a seguir.
 armadilha: numero
-dif: 2
-enunciado: Como o grau do dano é 3, a alíquota-base aplicável é de 1,5%, a máxima prevista para infrações graves.
-comentario: Certo. Para infração grave, A1 = 0,45% e A2 = 1,50%. Abase = (1,50 − 0,45) ÷ 3 × 3 + 0,45 = 1,50%. Com grau 0, seria a mínima (0,45%).
+dif: 3
+enunciado: Como o grau do dano atingiu o topo da escala, a alíquota-base coincide com a alíquota máxima prevista para infrações graves, de 1,5%, e as agravantes comprovadas não a elevam, pois incidem em etapa posterior, sobre o valor-base.
+comentario: Certo. Para infração grave, A1 = 0,45% e A2 = 1,50%. Abase = (1,50 − 0,45) ÷ 3 × 3 + 0,45 = 1,50%. As agravantes entram na etapa 3, em que se multiplica o valor-base por 1 mais agravantes menos atenuantes.
 
 === sc-32
 gab: C
@@ -278,9 +278,9 @@ trecho: Vbase = Abase × (Faturamento – Tributos)
 apoio: @DOSE
 comando: Considerando essa situação hipotética e a metodologia de dosimetria da ANPD, julgue os itens a seguir.
 armadilha: numero
-dif: 2
-enunciado: O valor-base da multa é de R$ 3 milhões.
-comentario: Certo. Vbase = 1,5% × (230 − 30) milhões = 1,5% × 200 milhões = R$ 3 milhões. Os tributos são excluídos do faturamento.
+dif: 3
+enunciado: O valor-base da multa é de R$ 3 milhões, resultado da aplicação da alíquota-base sobre o faturamento do ramo de atividade depois de subtraídos os R$ 30 milhões de tributos, e não muda em razão da reincidência genérica nem da cooperação da empresa.
+comentario: Certo. Vbase = 1,5% × (230 − 30) milhões = R$ 3 milhões. Agravantes e atenuantes ajustam o valor da multa na etapa seguinte, e não o valor-base. Quem aplica a alíquota sobre os R$ 230 milhões esquece a exclusão dos tributos.
 
 === sc-33
 gab: E
