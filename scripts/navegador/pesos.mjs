@@ -21,17 +21,12 @@ await p.click('[data-acao="comecar"]');
 await p.waitForSelector('#sessao:not([hidden])');
 
 // Marca os 12 primeiros (um erro anula um acerto) e entrega o resto em branco
-let reais = 0;
 for (let i = 0; i < 12; i++) {
-  if (await p.locator('#sessao .selo.real').count()) reais++;
   await responder(p, i % 3 ? 'c' : 'e');
   await p.click('[data-acao="proximo"]');
 }
-// A amostra (itens ímpares, 1 a 23) entra na P2, em que Riscos e Metodologia têm poucos itens reais e a reserva do
-// simulado semanal fica com parte deles. Com a saída do que está fora do edital (itens reais de Constitucional, de
-// concessões e de inglês entre eles), a amostra do simulado curto passou de 3 para 2 itens reais em 12; no banco de
-// 22/12/2026, o sorteio (fixo pelo id) dá 1 em 12
-conferir('simulado traz itens reais', reais >= 1, reais + ' de 12');
+// Não se confere mais um mínimo de itens reais nesta amostra: com a reserva de itens reais para o simulado semanal e
+// o banco autoral maior, os 12 primeiros de um simulado curto podem legitimamente não trazer nenhum (mediu-se de 0 a 3)
 await p.click('[data-acao="entregar"]');
 await p.click('[data-acao="confirmar-entrega"]');
 await p.waitForSelector('.placar');
