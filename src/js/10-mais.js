@@ -51,7 +51,7 @@ function menuMais() {
     pesquisar: ['pesquisar', 'tint-gold', 'Para pesquisar', pend ? pl(pend, 'tema pendente', 'temas pendentes') + ' na sua lista' : 'Temas e termos para entender melhor'],
     glossario: ['glossario', 'tint-indigo', 'Glossário', GLOSS.length + ' termos com definição e busca sugerida'],
     contestacoes: ['contestacoes', 'tint-red', 'Minhas contestações', CONTEST.length ? pl(CONTEST.length, 'contestação', 'contestações') + ', ' + CONTEST.filter((c) => c.status === 'aberta' || c.status === 'pendente').length + ' em aberto' : 'Itens que você apontou como errados e a resposta'],
-    ajustes: ['ajustes', 'tint-green', 'Ajustes, backup e diagnóstico', 'Metas, matérias que você já domina, salvar progresso em arquivo, conferir a gravação']
+    ajustes: ['ajustes', 'tint-green', 'Ajustes, backup e diagnóstico', 'Metas, salvar progresso em arquivo, conferir a gravação']
   };
   const ferrBtn = ([sub, tint, tt, d]) => '<button ' + (sub[0] === '!' ? 'data-acao="imprimir-folha-vespera"' : 'data-acao="mais" data-sub="' + sub + '"') + '><span class="ic ' + tint + '" aria-hidden="true">' + ICONES_MAIS[sub.replace('!', '')] + '</span><span class="tx"><b>' + tt + '</b><span class="s">' + d + '</span></span><span class="mudo" aria-hidden="true">›</span></button>';
   const [pProg, pPlano, pRaio, pPers] = paineis;

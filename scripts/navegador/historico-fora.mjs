@@ -90,7 +90,7 @@ await passo('as telas de Mais abrem com o histórico de matéria retirada', asyn
 
 await passo('Ajustes não oferece inglês, e Questões só lista blocos do pacote', async () => {
   const chips = await p.evaluate(() => [...document.querySelectorAll('[data-acao="dominado"]')].map((x) => x.dataset.bloco));
-  conferir('"Matérias que você já domina" sem inglês', !chips.includes('ingles'), chips.join(','));
+  conferir('"Matérias que você já domina" não existe mais', chips.length === 0, chips.join(','));
   await p.click('.aba[data-vista="questoes"]');
   await p.waitForTimeout(250);
   const blocos = await p.evaluate(() => [...document.querySelectorAll('#vista-questoes [data-bloco]')].map((x) => x.dataset.bloco));

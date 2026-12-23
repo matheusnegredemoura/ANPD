@@ -3,11 +3,11 @@
 // não a leitura. No lugar deles, as sessões trazem textos inéditos. O erro continua contando nas estatísticas.
 const SEM_REPETICAO = new Set(Q.filter((q) => q.ap != null && (BI.get(q.b) || {}).disciplina === 'linguas').map((q) => q.id));
 function rec(id) { return S.itens[id]; }
-// Blocos que a pessoa já domina (12/2026: inglês). Continuam no banco, no simulado e no treino escolhido à mão, mas o
-// painel não os empurra: saem da dose, das intercaladas, do "maior retorno" e dos alertas de perda. A escolha fica no
-// perfil (Ajustes → Matérias que você já domina); sem escolha, vale inglês
-const DOMINADOS_PADRAO = ['ingles'];
-function blocosDominados() { const l = S.perfil.dominados; return Array.isArray(l) ? l : DOMINADOS_PADRAO; }
+// Blocos que a pessoa já domina: o painel não os empurra (dose, intercaladas, "maior retorno", alertas de perda).
+// 12/2026: recurso aposentado. Existia para tirar inglês da dose; inglês saiu do painel (não está no edital) e sobrava
+// só Português como opção, que é matéria de prova e não deve sair da dose. A escolha antiga fica guardada no perfil
+// (S.perfil.dominados), sem efeito.
+function blocosDominados() { return []; }
 function blocoDominado(b) { return blocosDominados().includes(b); }
 // Fora do foco: dominado ou fora do conteúdo do edital do cargo 3 (BLOCOS_FORA_EDITAL). O painel não empurra esses
 // blocos (dose, intercaladas, simulado, revisão, cards, "maior retorno"), mas eles seguem no banco e no treino à mão

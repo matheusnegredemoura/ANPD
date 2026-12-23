@@ -251,14 +251,8 @@ function renderAjustes() {
     '<div class="cartao"><h2>Recomeçar do zero</h2><p class="pequeno mudo">Apaga XP, respostas, cards, sequência, simulados, discursivas e lista de pesquisa.</p><div id="zona-zerar"><button class="btn" data-acao="zerar">Zerar progresso</button></div></div>';
 }
 
-// Matérias que a pessoa já domina: continuam no simulado e no treino escolhido, mas o painel não as empurra
-function cartaoDominados() {
-  const bs = ['ingles', 'portugues'].filter((b) => !foraDoEdital(b) && BI.get(b) && (POR_BLOCO.get(b) || []).length);
-  if (!bs.length) return '';
-  return '<div class="cartao"><div class="campo"><span class="rot">Matérias que você já domina</span><div class="chips">' +
-    bs.map((b) => '<button class="chip" data-acao="dominado" data-bloco="' + b + '" aria-pressed="' + blocoDominado(b) + '">' + esc(nomeBloco(b)) + '</button>').join('') + '</div>' +
-    '<p class="pequeno mudo">Marcada, a matéria sai da dose, do treino intercalado, do “maior retorno” e dos alertas de perda. Continua no banco, no simulado e no treino que você escolher.</p></div></div>';
-}
+// "Matérias que você já domina": aposentado em 12/2026 (ver blocosDominados, 03-regras.js)
+function cartaoDominados() { return ''; }
 
 /* ================= Fase, degrau e checklist do mentor ================= */
 // Metas marcadas na semana: só as chaves numéricas (a do bônus fica de fora)

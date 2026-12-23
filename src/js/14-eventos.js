@@ -134,11 +134,6 @@ async function executar(a, alvo) {
     case 'limpar-busca-q': UI.buscaQ = ''; renderQuestoes(); break;
     case 'limpar-busca-mais': UI.maisFiltro = ''; renderMais(); break;
     case 'abrir-roteiro-hoje': abrirRoteiroHoje(); break;
-    case 'dominado': {
-      const b = alvo.dataset.bloco, l = blocosDominados().slice(), i = l.indexOf(b);
-      if (i >= 0) l.splice(i, 1); else l.push(b);
-      S.perfil.dominados = l; Store.salvar('perfil'); renderMais(); break;
-    }
     // Lei seca: todos os capítulos abertos (escolha deste aparelho, para todas as normas) ou de volta ao padrão
     case 'capitulos-todos': UI.lCaps = UI.lCaps && UI.lCaps.todas ? {} : { todas: true }; gravarLocais(); renderLei(); break;
     case 'treinar-disciplina': {
