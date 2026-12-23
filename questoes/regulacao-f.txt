@@ -45,8 +45,8 @@ ref: lei13848 2
 trecho: Ressalvado o que dispuser a legislação específica
 armadilha: excecao
 dif: 3
-enunciado: As agências reguladoras criadas após a vigência da Lei nº 13.848/2019 somente se submetem a essa lei se a respectiva lei de criação o determinar expressamente.
-comentario: Errado. É o contrário: a lei se aplica a elas por padrão, “ressalvado o que dispuser a legislação específica” (art. 2º, parágrafo único). A lei de criação pode afastar a regra, não precisa invocá-la.
+enunciado: A Lei nº 13.848/2019 aplica-se às autarquias especiais nela caracterizadas como agências reguladoras e criadas depois de sua vigência, ressalvada a legislação específica; assim, se a lei de criação da nova agência nada disser sobre consulta pública, o prazo mínimo da lei geral não a vincula, e a duração será a fixada em seu regimento interno.
+comentario: Errado. O silêncio da lei de criação leva à aplicação da lei geral, que incide por padrão; só disposição específica em contrário a afasta (art. 2º, parágrafo único). A nova agência observaria, portanto, a duração mínima de 45 dias do art. 9º, § 2º.
 
 === rf-05
 gab: C
@@ -98,10 +98,10 @@ bloco: lei-13848
 tema: reg-agencias
 ref: lei13848 30
 trecho: a permitir a consulta recíproca quando da edição de normas que impliquem mudanças nas condições dos setores regulados
-armadilha: rol
-dif: 2
-enunciado: Os comitês que as agências reguladoras podem constituir com órgãos do Sistema Brasileiro de Defesa da Concorrência destinam-se exclusivamente ao intercâmbio de informações, vedada a consulta recíproca na edição de normas.
-comentario: Errado. Os comitês servem ao intercâmbio de experiências e informações, a orientações e procedimentos comuns e a permitir a consulta recíproca na edição de normas que mudem as condições dos setores regulados (art. 30).
+armadilha: sujeito
+dif: 3
+enunciado: As agências reguladoras podem constituir comitês entre si ou com os órgãos do Sistema Brasileiro de Defesa da Concorrência; nos comitês com esses órgãos, o objeto é o intercâmbio de experiências e informações e a fixação de orientações comuns, ficando a consulta recíproca na edição de normas reservada aos comitês formados entre agências.
+comentario: Errado. O art. 30 da Lei 13.848/2019 dá aos dois tipos de comitê as mesmas finalidades, entre elas a consulta recíproca quando da edição de normas que mudem as condições dos setores regulados. A lei não separa os objetos conforme os participantes.
 
 === rf-10
 gab: E
@@ -141,11 +141,11 @@ gab: E
 bloco: lei-13848
 tema: reg-agencias
 ref: lei13848 11
-trecho: diretamente ou por meio de organizações e associações legalmente reconhecidas
-armadilha: rol
-dif: 2
-enunciado: Os outros meios de participação que a agência reguladora pode prever em regimento interno admitem a manifestação de interessados apenas por meio de organizações e associações legalmente reconhecidas, vedada a participação direta.
-comentario: Errado. A participação pode ser direta ou por meio de organizações e associações legalmente reconhecidas (art. 11). Às contribuições aplica-se o § 5º do art. 9º.
+trecho: aplicando-se o § 5º do art. 9º às contribuições recebidas
+armadilha: excecao
+dif: 3
+enunciado: Além da consulta e da audiência públicas, a agência reguladora pode prever em regimento interno outros meios de participação de interessados, diretamente ou por organizações e associações legalmente reconhecidas; às contribuições assim recebidas, porém, não se estende o dever de divulgar o posicionamento da agência, próprio da consulta pública.
+comentario: Errado. O art. 11 da Lei 13.848/2019 manda aplicar a essas contribuições o § 5º do art. 9º, que obriga a disponibilizar o posicionamento da agência em até 30 dias úteis após a reunião de deliberação final. A primeira parte reproduz a regra corretamente.
 
 === rf-14
 gab: C
@@ -205,10 +205,10 @@ comentario: Errado. O prazo é de quatro anos, e o Executivo pode estabelecer pr
 gab: E
 ref: lei13874 4
 trecho: criar demanda artificial ou compulsória de produto, serviço ou atividade profissional, inclusive de uso de cartórios, registros ou cadastros
-armadilha: conceito
-dif: 2
-enunciado: Pela Lei de Liberdade Econômica, criar por norma infralegal demanda compulsória de serviço, como o uso de cartórios ou cadastros, ou aumentar custos de transação sem demonstrar benefícios está na margem ordinária de discricionariedade técnica do regulador, independentemente de previsão em lei.
-comentario: Errado. Fora do estrito cumprimento de previsão explícita em lei, essas condutas configuram abuso do poder regulatório (art. 4º, V e VI, da Lei 13.874/2019).
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: sem previsão em lei, uma agência passou a exigir o registro em cartório de contratos do setor e demonstrou, em análise de impacto, os benefícios da medida. Assertiva: a exigência ajusta-se à Lei de Liberdade Econômica, que ressalva, no dever de não criar demanda compulsória de registros, os casos em que haja demonstração de benefícios.
+comentario: Errado. A demonstração de benefícios aparece na hipótese de aumento dos custos de transação (art. 4º, V, da Lei 13.874/2019). Para a criação de demanda artificial ou compulsória, inclusive de cartórios e registros (VI), a lei não traz essa ressalva. A exceção geral do caput é outra: o estrito cumprimento de previsão explícita em lei.
 
 === rf-21
 gab: E
@@ -232,10 +232,10 @@ comentario: Certo: caput do art. 4º. Se a própria lei impõe a restrição, o 
 gab: C
 ref: dec10411 12
 trecho: serão objeto de ARR no prazo de três anos, contado da data de sua entrada em vigor
-armadilha: numero
-dif: 2
-enunciado: Os atos normativos cuja AIR tenha sido dispensada em razão de urgência serão objeto de avaliação de resultado regulatório no prazo de três anos, contado da data de sua entrada em vigor.
-comentario: Certo: art. 12 do Decreto nº 10.411/2020. A ARR verifica depois o que a AIR não pôde verificar antes.
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: por urgência, um órgão federal dispensou a AIR e editou ato normativo que entrou em vigor meses depois de publicado. Assertiva: o ato deverá passar por avaliação de resultado regulatório no prazo de três anos, contado do início da vigência, e não da publicação, e a nota técnica que fundamentou a proposta deve identificar o problema regulatório e os objetivos pretendidos.
+comentario: Certo. O prazo de três anos corre da entrada em vigor (art. 12 do Decreto 10.411/2020). Na dispensa por urgência, a nota técnica ou documento equivalente deve identificar o problema e os objetivos, justamente para subsidiar a avaliação posterior (art. 4º, § 2º).
 
 === rf-24
 gab: E

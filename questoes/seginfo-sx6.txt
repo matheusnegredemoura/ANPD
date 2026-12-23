@@ -137,8 +137,8 @@ tema: sg-privacidade
 ref: doutrina mascaramento
 armadilha: conceito
 dif: 3
-enunciado: O mascaramento que exibe apenas parte dos dígitos do CPF na tela de atendimento transforma o dado em anonimizado para fins da LGPD, já que o atendente não vê o número completo.
-comentario: Errado. O controlador continua guardando o dado completo e associado ao titular. O mascaramento reduz a exposição e é medida de segurança, mas não torna o dado anônimo (art. 5º, III, e art. 12 da LGPD).
+enunciado: Situação hipotética: um hospital mascarou os nomes e parte dos dígitos do CPF em uma base usada por sua equipe de estatística e guardou em separado a tabela que permite recompor os registros. Assertiva: para o hospital, os dados dessa base são anonimizados, pois quem a consulta não consegue identificar os pacientes.
+comentario: Errado. O hospital mantém a tabela e pode reverter o processo com meios próprios, de modo que, para ele, os dados continuam pessoais (LGPD, arts. 5º, III, e 12). O mascaramento com guarda separada da correspondência é medida de segurança próxima da pseudonimização.
 
 === sx6-16
 gab: C
