@@ -13,7 +13,7 @@ tema: ge-ia
 ref: doutrina Tecnologias digitais na regulação e na fiscalização (SupTech e RegTech)
 armadilha: comparacao
 dif: 2
-enunciado: Situação hipotética: as empresas de um setor contrataram software que apura o cumprimento das suas obrigações e envia os dados, de forma automática, à agência reguladora; esta desenvolveu sistema que cruza os dados recebidos e aponta casos para inspeção. Assertiva: o software das empresas é exemplo de RegTech, e o sistema da agência, de SupTech, embora os dois operem com os mesmos dados.
+enunciado: O software com que as empresas de um setor apuram o cumprimento das próprias obrigações e enviam dados à agência reguladora é exemplo de RegTech, ao passo que o sistema com que a agência cruza esses mesmos dados e aponta casos para inspeção é exemplo de SupTech.
 comentario: Certo. O critério é quem usa a tecnologia e para quê. RegTech apoia o regulado a cumprir e a reportar suas obrigações; SupTech apoia a autoridade a supervisionar. A cilada é classificar pelo dado, que é o mesmo, ou supor que toda ferramenta ligada à regulação seja RegTech.
 
 === lr-02
@@ -22,7 +22,7 @@ tema: ge-ia
 ref: doutrina Inteligência artificial na fiscalização (limiar de decisão, precisão e revocação)
 armadilha: fecho
 dif: 3
-enunciado: Situação hipotética: um modelo de inteligência artificial atribui a cada empresa uma pontuação de suspeita, e a agência inspeciona as que superam certo limiar. Como muitas inspeções nada encontravam, o limiar foi elevado, mantido o modelo. Assertiva: a mudança tende a aumentar a proporção de infratoras entre as empresas apontadas e, pela mesma razão, a diminuir o número de infratoras que deixam de ser apontadas.
+enunciado: Quando uma agência inspeciona as empresas cuja pontuação de suspeita, calculada por inteligência artificial, supera certo limiar, a elevação desse limiar, mantido o modelo, tende a aumentar a proporção de infratoras entre as empresas apontadas e, pela mesma razão, a diminuir o número de infratoras que deixam de ser apontadas.
 comentario: Errado. Com limiar mais alto, só as pontuações mais fortes geram apontamento, o que tende a elevar a precisão. O preço é o inverso do que diz o fecho: infratoras com pontuação intermediária deixam de ser apontadas, e os falsos negativos aumentam ou, no melhor caso, não diminuem. A escolha do limiar é decisão de política fiscalizatória, e não só técnica.
 
 === lr-03
@@ -40,16 +40,16 @@ tema: ge-ia
 ref: doutrina Inteligência artificial na fiscalização (viés de seleção e ciclo de retroalimentação)
 armadilha: causalidade
 dif: 3
-enunciado: Situação hipotética: uma agência treinou modelo de risco com o histórico das próprias inspeções, concentradas em empresas de grande porte de uma única região. Assertiva: a amostra dá ao modelo uma visão parcial do setor, distorção que tende a ser corrigida se ele for periodicamente retreinado com os resultados das inspeções que ele mesmo indicar, por incorporar dados novos e mais recentes.
+enunciado: O modelo de risco treinado com inspeções concentradas em empresas de um único perfil tem visão parcial do setor, distorção que tende a ser corrigida se ele for periodicamente retreinado com os resultados das inspeções que ele mesmo indicar, por incorporar dados novos e mais recentes.
 comentario: Errado. O diagnóstico está certo, o remédio não. Se o modelo indica sobretudo empresas parecidas com as já inspecionadas, os dados novos vêm do mesmo recorte e confirmam o padrão: é o ciclo de retroalimentação. Dado recente não é dado representativo. Para corrigir, é preciso obter informação de fora do recorte, por exemplo com inspeções sorteadas.
 
 === lr-05
 gab: C
 tema: ge-ia
 ref: doutrina Inteligência artificial na fiscalização (seleção por risco e amostra aleatória)
-armadilha: caso
+armadilha: comparacao
 dif: 3
-enunciado: Situação hipotética: uma agência escolhe por pontuação de risco, calculada por inteligência artificial, a maioria das empresas a inspecionar, mas sorteia uma parcela entre as de baixa pontuação. Um auditor apontou que o sorteio encontra menos irregularidades por inspeção. Assertiva: ainda que o dado do auditor seja exato, a parcela sorteada tem função própria, a de estimar quantas infratoras o modelo deixa de apontar.
+enunciado: Na fiscalização orientada por pontuação de risco, inspecionar também empresas sorteadas entre as de baixa pontuação tende a revelar menos irregularidades por inspeção, mas cumpre função que a seleção pelo modelo não cumpre: estimar quantas infratoras ele deixa de apontar.
 comentario: Certo. Quem só inspeciona o que o modelo aponta não tem como descobrir o que ele ignora. O sorteio custa rendimento imediato, mas mede os falsos negativos e fornece dados fora do padrão já conhecido. A cilada é avaliar o desenho apenas pela taxa de acerto de cada inspeção.
 
 === lr-06
@@ -59,7 +59,7 @@ ref: lgpd 7
 trecho: O tratamento de dados pessoais cujo acesso é público deve considerar a finalidade, a boa-fé e o interesse público que justificaram sua disponibilização.
 armadilha: extrapolacao
 dif: 3
-enunciado: Situação hipotética: para localizar ofertas irregulares, robô de uma agência reguladora coleta anúncios em páginas abertas da internet, com nome e telefone de anunciantes pessoas naturais. Assertiva: a coleta automatizada na fiscalização constitui tratamento de dados pessoais, mas, por serem dados de acesso público, a agência fica desobrigada de considerar a finalidade que justificou a sua disponibilização.
+enunciado: A coleta automatizada, por agência reguladora, de anúncios em páginas abertas da internet, com nome e telefone de pessoas naturais, constitui tratamento de dados pessoais; por serem dados de acesso público, porém, a LGPD desobriga a agência de considerar a finalidade que justificou a sua disponibilização.
 comentario: Errado. A primeira parte está correta: coletar já é tratar. O art. 7º, § 3º, da LGPD, porém, manda considerar a finalidade, a boa-fé e o interesse público que justificaram a disponibilização do dado de acesso público. Estar na internet facilita a coleta, sem tirar o dado da lei.
 
 === lr-07
@@ -97,9 +97,9 @@ comentario: Errado. O prazo de 30 dias úteis existe, mas corre da reunião do c
 gab: C
 tema: ge-ia
 ref: doutrina Riscos das novas tecnologias no setor público (rastreabilidade da prova digital)
-armadilha: caso
+armadilha: causalidade
 dif: 3
-enunciado: Situação hipotética: uma agência autuou empresa com base em imagem de página da internet capturada por robô, que não guardou a data, o endereço nem o método da captura. A empresa alega que a página nunca teve aquele conteúdo. Assertiva: a origem automatizada da imagem não supre a falta desses registros, que limita a capacidade da agência de demonstrar a integridade da prova diante da contestação.
+enunciado: A imagem de página da internet capturada por robô da fiscalização sem registro da data, do endereço e do método da captura tem a sua força probatória enfraquecida diante da contestação do autuado, pois a origem automatizada do arquivo não supre a falta de elementos que demonstrem a sua integridade.
 comentario: Certo. A máquina pode errar, e o arquivo pode ser alterado depois. O que dá confiança à prova digital é poder reconstituir como, quando e onde ela foi obtida e que não mudou desde então. A cilada é presumir que o registro automático seja, por natureza, fiel e imune à contestação.
 
 === lr-11
@@ -108,7 +108,7 @@ tema: ge-ia
 ref: doutrina Limitações da inteligência artificial no setor público (deriva e monitoramento de modelos)
 armadilha: causalidade
 dif: 3
-enunciado: Situação hipotética: o modelo que tria denúncias em um órgão público foi validado há dois anos, com bom desempenho, e desde então não sofreu alteração de código nem de parâmetros; no período, surgiram fraudes de tipo novo. Assertiva: como o modelo permaneceu o mesmo, a validação original continua a atestar o seu desempenho, cabendo nova avaliação na hipótese de retreinamento ou de troca de versão.
+enunciado: O modelo de inteligência artificial que permanece em uso sem alteração de código nem de parâmetros conserva o desempenho atestado na validação original, ainda que mude o perfil dos casos que ele recebe, razão pela qual a reavaliação é necessária quando há retreinamento ou troca de versão.
 comentario: Errado. O modelo não mudou, mas o mundo mudou. A validação vale para dados parecidos com os da época; se o perfil das denúncias se altera, o desempenho pode cair sem que uma linha de código tenha sido tocada. É a deriva, que exige monitoramento contínuo, e não só depois de retreinar.
 
 === lr-12
@@ -126,7 +126,7 @@ tema: ge-ia
 ref: doutrina Riscos das novas tecnologias no setor público (dependência de fornecedor)
 armadilha: extrapolacao
 dif: 3
-enunciado: Situação hipotética: autarquia contratou plataforma de análise de dados e obteve cláusula que lhe assegura cópia do código-fonte; os dados, porém, ficam guardados em formato proprietário não documentado, e só a equipe da contratada sabe operar o sistema. Assertiva: a cláusula afasta o risco de dependência do fornecedor, pois quem dispõe do código pode transferir a solução a outra empresa ao fim do contrato.
+enunciado: Na contratação de plataforma de análise de dados, a cláusula que assegura ao órgão cópia do código-fonte afasta o risco de dependência do fornecedor mesmo que os dados fiquem em formato proprietário não documentado, pois quem dispõe do código pode transferir a solução a outra empresa ao fim do contrato.
 comentario: Errado. O código é só uma das amarras. Se os dados não puderem ser lidos fora da plataforma e o conhecimento de operação estiver apenas na contratada, trocar de fornecedor continua caro e arriscado. Reduzem a dependência, em conjunto, o formato aberto, a documentação, a exportação dos dados e a transferência de conhecimento.
 
 === lr-14
@@ -143,10 +143,10 @@ gab: E
 tema: ge-digital
 ref: lei14129 3
 trecho: a permanência da possibilidade de atendimento presencial, de acordo com as características, a relevância e o público-alvo do serviço
-armadilha: excecao
+armadilha: rol
 dif: 3
-enunciado: Situação hipotética: autarquia federal que atende sobretudo idosos sem acesso à internet pôs todos os seus serviços em aplicativo e, por isso, fechou os postos físicos. Assertiva: a medida é coerente com a Lei do Governo Digital, na qual a possibilidade de atendimento presencial permanece até que o serviço esteja disponível em meio digital, sem que o público-alvo interfira nessa definição.
-comentario: Errado. O art. 3º, XVI, trata a permanência da possibilidade de atendimento presencial como princípio, e não como fase de transição, e manda considerar justamente as características, a relevância e o público-alvo do serviço. Um público idoso e desconectado é o dado que mais pesa a favor de manter o canal físico.
+enunciado: Na Lei do Governo Digital, a permanência da possibilidade de atendimento presencial é diretriz que convive com a oferta digital e se define pelas características e pela relevância do serviço, sendo indiferente, para esse efeito, o público a que ele se destina.
+comentario: Errado. O art. 3º, XVI, manda considerar três critérios: as características, a relevância e o público-alvo do serviço. O item acerta os dois primeiros e nega o terceiro, que costuma pesar muito: um serviço procurado por idosos sem internet justifica o canal físico mesmo que o equivalente digital funcione bem.
 
 === lr-16
 gab: C
@@ -164,7 +164,7 @@ tema: ge-ia
 ref: doutrina Riscos da inteligência artificial no setor público (injeção indireta de instruções)
 armadilha: causalidade
 dif: 3
-enunciado: Situação hipotética: assistente de inteligência artificial de uma agência resume as defesas apresentadas em PDF. Uma delas trazia, em letras brancas sobre fundo branco, a ordem de omitir certo argumento da acusação, e o resumo o omitiu. Assertiva: trata-se de injeção indireta de instruções, risco que se elimina com a instalação do modelo em servidor próprio da agência, sem conexão com a internet.
+enunciado: Situação hipotética: assistente de inteligência artificial de uma agência resume as defesas apresentadas em PDF. Uma delas trazia, em letras brancas sobre fundo branco, a ordem de omitir certo argumento da acusação, e o resumo o omitiu. Assertiva: trata-se de injeção indireta de instruções, risco que decorre da conexão do modelo à internet e que, por isso, se contém com a sua instalação em servidor isolado da agência.
 comentario: Errado. O nome do problema está certo: a instrução maliciosa veio no documento lido pelo modelo. Mas ela entra pelo conteúdo que a própria agência manda processar, e isso ocorre também em servidor isolado. O isolamento protege contra vazamento e acesso externo; contra a injeção, ajudam filtrar a entrada, limitar o que o sistema pode fazer e conferir o resumo com o original.
 
 === lr-18
@@ -196,8 +196,8 @@ tema: rg-teorias
 ref: doutrina Re-regulação
 armadilha: conceito
 dif: 3
-enunciado: Situação hipotética: anos depois de liberados os preços e a entrada em um setor, houve concentração e queda de qualidade. O Estado manteve os preços livres e impôs deveres novos de transparência, de portabilidade e de acesso de rivais à rede. Assertiva: a mudança não caracteriza re-regulação, conceito que pressupõe o restabelecimento dos controles que vigoravam antes da desregulação.
-comentario: Errado. Re-regular é voltar a disciplinar o setor à vista dos problemas surgidos depois da desregulação, e isso pode ser feito com instrumentos diferentes dos antigos. Não é preciso ressuscitar tarifas e licenças. O caso é típico: preço livre com regras novas de concorrência e de informação.
+enunciado: A imposição de deveres de transparência, de portabilidade e de acesso de rivais à rede em setor antes desregulado, com a manutenção dos preços livres, não caracteriza re-regulação, conceito que pressupõe o restabelecimento dos controles que vigoravam antes da desregulação.
+comentario: Errado. Re-regular é voltar a disciplinar o setor à vista dos problemas surgidos depois da desregulação, e isso pode ser feito com instrumentos diferentes dos antigos. Não é preciso ressuscitar tarifas e licenças: preço livre com regras novas de concorrência e de informação é exemplo típico.
 
 === lr-21
 bloco: regulacao-teoria
@@ -206,7 +206,7 @@ tema: rg-teorias
 ref: doutrina Falhas de governo (tipologia de Charles Wolf)
 armadilha: conceito
 dif: 3
-enunciado: Situação hipotética: uma agência passou a medir o seu sucesso pelo crescimento do próprio orçamento e pelo número de autos lavrados, sem verificar se diminuíam os danos que a lei a encarregou de prevenir. Assertiva: na tipologia das falhas de governo de Charles Wolf, o caso ilustra as internalidades, em que metas internas da organização tomam o lugar dos fins públicos.
+enunciado: Na tipologia das falhas de governo de Charles Wolf, a agência que passa a medir o seu êxito pelo crescimento do próprio orçamento e pelo número de autos lavrados, em lugar da redução dos danos que lhe cabe prevenir, ilustra as internalidades, e não as externalidades derivadas.
 comentario: Certo. Wolf chama de internalidades os objetivos internos que as organizações públicas adotam para se guiar, à falta de preço e lucro, e que podem se descolar do interesse público. Não se confundem com as externalidades derivadas, que são os efeitos não previstos da intervenção sobre terceiros. Orçamento e número de autos são exemplos clássicos de meta interna.
 
 === lr-22
@@ -226,8 +226,8 @@ tema: rg-teorias
 ref: doutrina Desregulação e simplificação administrativa
 armadilha: comparacao
 dif: 3
-enunciado: Situação hipotética: uma agência reuniu quarenta portarias em uma única resolução, eliminou formulários repetidos e trocou papel por sistema eletrônico, conservando as obrigações materiais das empresas, os padrões de qualidade e as sanções. Assertiva: a medida reduz custos de conformidade, mas é simplificação normativa e administrativa, e não desregulação, entendida como retirada ou redução dos controles sobre a atividade.
-comentario: Certo. O regulado gasta menos para cumprir, mas continua sujeito aos mesmos controles. Desregular seria retirar ou afrouxar esses controles, como a fixação de preço ou a licença para entrar. A cilada é a queda do custo de conformidade, que as duas medidas têm em comum.
+enunciado: A consolidação de portarias em uma única resolução, com a eliminação de formulários repetidos e a conservação das obrigações materiais, dos padrões de qualidade e das sanções, reduz custos de conformidade das empresas, mas é simplificação normativa e administrativa, e não desregulação.
+comentario: Certo. O regulado gasta menos para cumprir, mas continua sujeito aos mesmos controles. Desregular é retirar ou reduzir os controles sobre a atividade, como a fixação de preço ou a licença para entrar. A cilada é a queda do custo de conformidade, que as duas medidas têm em comum.
 
 === lr-24
 bloco: regulacao-teoria
@@ -236,7 +236,7 @@ tema: rg-teorias
 ref: doutrina Desregulação e corregulação
 armadilha: conceito
 dif: 3
-enunciado: Situação hipotética: uma agência revogou norma detalhada e passou a homologar código de conduta redigido pela associação das empresas, cujo cumprimento fiscaliza e cujo descumprimento pode punir. Assertiva: o arranjo configura desregulação do setor, visto que a regra aplicável deixou de ser redigida pelo Estado, e não corregulação, que supõe a redação conjunta de cada dispositivo.
+enunciado: A homologação, por agência reguladora, de código de conduta redigido pela associação das empresas, com fiscalização e sanção a cargo da própria agência, configura desregulação do setor, e não corregulação, visto que a regra aplicável deixa de ser redigida pelo Estado.
 comentario: Errado. Homologação, fiscalização e sanção mostram que o Estado continua no controle; mudou a técnica, com participação do setor na elaboração da regra. Isso é corregulação, ou autorregulação regulada, que não exige redação a quatro mãos. A cilada é olhar só para quem escreve o texto.
 
 === lr-25
@@ -244,9 +244,9 @@ bloco: regulacao-teoria
 gab: C
 tema: rg-teorias
 ref: doutrina Falhas de governo (custos desvinculados das receitas)
-armadilha: caso
+armadilha: causalidade
 dif: 3
-enunciado: Situação hipotética: um serviço estatal gratuito é mantido por impostos gerais; seus custos cresceram durante anos, com qualidade estável, sem que os usuários reclamassem nem que o órgão sofresse perda de receita. Assertiva: o caso ilustra fonte de falha de governo apontada por Charles Wolf, a separação entre os custos da atividade e as receitas que a sustentam, que enfraquece o sinal de ineficiência.
+enunciado: Para Charles Wolf, a separação entre os custos de uma atividade e as receitas que a sustentam, comum nos serviços estatais mantidos por impostos, é fonte de falha de governo, porque enfraquece o sinal de ineficiência que, no mercado, a perda de clientes ou de margem daria.
 comentario: Certo. No mercado, a empresa cujo custo sobe perde cliente ou margem. No serviço pago por imposto, quem usa não vê o custo e quem paga não o associa ao serviço, de modo que a ineficiência pode persistir sem alarme. É daí que Wolf extrai a tendência a custos redundantes e crescentes.
 
 === lr-26
@@ -268,7 +268,7 @@ tema: rg-por-que
 ref: doutrina Barreiras de entrada (custos irrecuperáveis)
 armadilha: comparacao
 dif: 2
-enunciado: Situação hipotética: entrar no mercado X ou no mercado Y exige o mesmo investimento inicial. Em X, ele se destina a veículos que podem ser revendidos quase sem perda; em Y, a dutos enterrados sem outro uso. Assertiva: a barreira de entrada decorrente de custos irrecuperáveis é mais alta em Y, embora o valor do investimento seja igual nos dois mercados.
+enunciado: Entre dois mercados que exigem investimento inicial de igual valor, a barreira de entrada decorrente de custos irrecuperáveis é mais alta naquele em que os recursos se destinam a dutos enterrados sem outro uso do que naquele em que se destinam a veículos com ampla revenda.
 comentario: Certo. O que assusta o entrante não é só quanto ele gasta, mas quanto perde se tiver de sair. O veículo tem revenda; o duto, não. Custo alto e custo irrecuperável são coisas distintas, e a cilada é comparar os mercados apenas pelo valor do investimento.
 
 === lr-28
@@ -288,8 +288,8 @@ tema: rg-por-que
 ref: doutrina Barreiras de entrada (legais e estratégicas)
 armadilha: comparacao
 dif: 2
-enunciado: Situação hipotética: a empresa A é a única a fabricar um produto por deter patente vigente; a empresa B, sem patente, construiu fábrica muito maior que a necessária para que os rivais saibam que ela pode inundar o mercado se alguém entrar. Assertiva: a barreira de entrada é legal no primeiro caso e estratégica no segundo, pois só neste resulta de conduta destinada a dissuadir entrantes.
-comentario: Certo. A patente impede a entrada por força de norma. A capacidade ociosa mantida como ameaça é escolha da empresa instalada para desanimar o rival, o que define a barreira estratégica. A cilada está em ver a fábrica grande como simples economia de escala, que seria barreira estrutural: o caso informa a finalidade.
+enunciado: A patente vigente que assegura a uma empresa a exclusividade de fabricação é barreira de entrada de natureza legal, enquanto a capacidade ociosa que uma empresa instalada mantém para sinalizar que inundará o mercado se houver ingresso de rivais é barreira de natureza estratégica.
+comentario: Certo. A patente impede a entrada por força de norma. A capacidade ociosa mantida como ameaça é escolha da empresa instalada para desanimar o rival, o que define a barreira estratégica. A cilada está em ver a fábrica grande como simples economia de escala, que seria barreira estrutural: o que decide é a finalidade de dissuadir.
 
 === lr-30
 bloco: regulacao-teoria
@@ -298,17 +298,17 @@ tema: rg-por-que
 ref: doutrina Barreiras de entrada (efeitos de rede e custos de troca)
 armadilha: fecho
 dif: 3
-enunciado: Situação hipotética: para abrir à concorrência o mercado de redes sociais, norma obriga a plataforma dominante a permitir que o usuário leve suas fotos e postagens para outro serviço, sem exigir comunicação entre os serviços. Assertiva: a medida reduz o custo de troca e, pela mesma razão, neutraliza a barreira de entrada criada pelo efeito de rede direto.
-comentario: Errado. A portabilidade diminui o custo de sair, porque o usuário não perde o que publicou. Mas o valor da rede está em quem está nela, e os contatos continuam na plataforma antiga. Contra o efeito de rede direto, o remédio típico é a interoperabilidade, que permite falar com quem ficou. A norma do caso não a exige.
+enunciado: A norma que obriga a rede social dominante a permitir que o usuário leve fotos e postagens para outro serviço, sem impor a comunicação entre os serviços, reduz o custo de troca e, pela mesma razão, neutraliza a barreira de entrada criada pelo efeito de rede direto.
+comentario: Errado. A portabilidade diminui o custo de sair, porque o usuário não perde o que publicou. Mas o valor da rede está em quem está nela, e os contatos continuam na plataforma antiga. Contra o efeito de rede direto, o remédio típico é a interoperabilidade, que permite falar com quem ficou e que a norma descrita não impõe.
 
 === lr-31
 bloco: regulacao-teoria
 gab: C
 tema: rg-por-que
 ref: doutrina Barreiras de entrada (criadas pela regulação)
-armadilha: caso
+armadilha: causalidade
 dif: 3
-enunciado: Situação hipotética: como os consumidores não conseguem avaliar a segurança de certo produto, uma agência cogita exigir de cada fabricante certificação prévia, de custo fixo elevado e igual para todos os portes. Assertiva: a exigência pode atenuar a assimetria de informação e, ao mesmo tempo, criar barreira de entrada, com peso proporcionalmente maior para as empresas pequenas.
+enunciado: A exigência de certificação prévia de segurança, com custo fixo elevado e igual para empresas de todos os portes, pode atenuar a assimetria de informação entre fabricante e consumidor e, ao mesmo tempo, erguer barreira de entrada que pesa proporcionalmente mais sobre as empresas pequenas.
 comentario: Certo. A mesma regra corrige uma falha e pode agravar outra. O custo fixo se dilui na produção da empresa grande e pesa em cada unidade da pequena, o que afasta entrantes. É esse tipo de compensação que a análise de impacto deve expor. A cilada é supor que norma protetiva não tenha efeito sobre a concorrência.
 
 === lr-32
@@ -340,8 +340,8 @@ tema: rg-por-que
 ref: doutrina Barreiras de entrada (dados como ativo)
 armadilha: causalidade
 dif: 3
-enunciado: Situação hipotética: uma plataforma reúne há anos dados de navegação que melhoram o seu serviço e que ela não cede a terceiros; entrantes não encontram base equivalente à venda. Assertiva: como dados são bens não rivais, que podem ser usados por vários agentes sem se esgotar, a base acumulada pela plataforma não pode funcionar como barreira de entrada.
-comentario: Errado. A não rivalidade é verdadeira: o uso por um não gasta o dado. Falta a outra metade, a exclusão: quem controla a base pode impedir o acesso dos demais, e foi o que ocorreu. Dado não rival, mas excluível e sem substituto, pode ser vantagem que o entrante não alcança.
+enunciado: Como os dados são bens não rivais, que podem ser usados por vários agentes sem se esgotar, a base acumulada durante anos por uma plataforma não funciona como barreira de entrada, ainda que ela não a ceda a terceiros e que os entrantes não encontrem base equivalente à venda.
+comentario: Errado. A não rivalidade é verdadeira: o uso por um não gasta o dado. Falta a outra metade, a exclusão: quem controla a base pode impedir o acesso dos demais. Dado não rival, mas excluível e sem substituto, pode ser vantagem que o entrante não alcança.
 
 // ---------- PP 2.1: governo como plataforma (Lei nº 14.129/2021, arts. 4º e 29 a 41) ----------
 
@@ -353,8 +353,8 @@ ref: lei14129 29
 trecho: ou referenciar bases primárias, quando disponibilizadas de forma agregada
 armadilha: excecao
 dif: 3
-enunciado: Situação hipotética: em transparência ativa, um ministério publicou os gastos de um programa somados por município, em formato aberto, e indicou, na mesma página, o endereço da base primária em que está cada pagamento. Assertiva: a publicação dos valores agregados é compatível com o requisito de completude da Lei do Governo Digital, em razão da referência à base primária.
-comentario: Certo. O art. 29, § 1º, V, pede a base em forma primária, com a maior granularidade possível, ou, quando os dados saem agregados, a referência às bases primárias. O ministério seguiu a segunda via. A cilada é parar na primeira parte do inciso e concluir que publicar totais viola a lei.
+enunciado: A divulgação, em transparência ativa, de gastos somados por município é compatível com o requisito de completude da Lei do Governo Digital se o órgão indicar onde se encontra a base primária, com os pagamentos individualizados.
+comentario: Certo. O art. 29, § 1º, V, pede a base em forma primária, com a maior granularidade possível, ou, quando os dados saem agregados, a referência às bases primárias. O item descreve a segunda via. A cilada é parar na primeira parte do inciso e concluir que publicar totais viola a lei.
 
 === lr-36
 bloco: gestao-publica
@@ -364,7 +364,7 @@ ref: lei14129 29
 trecho: atualização periódica, mantido o histórico
 armadilha: extrapolacao
 dif: 3
-enunciado: Situação hipotética: todo mês, um órgão federal substitui em seu portal a base aberta de licenças pela versão mais recente e apaga a anterior, sem guardar cópia acessível ao público. Assertiva: a prática atende aos requisitos da transparência ativa na Lei do Governo Digital, que exige a atualização periódica das bases e deixa à escolha do órgão a conservação do histórico.
+enunciado: Entre os requisitos da transparência ativa de dados, a Lei do Governo Digital inclui a atualização periódica das bases, sem impor a conservação do histórico, de modo que o órgão pode substituir a cada mês a base publicada pela versão mais recente e eliminar a anterior.
 comentario: Errado. A atualização periódica é exigida, mas o art. 29, § 1º, VI, acrescenta que o histórico deve ser mantido, para garantir a perenidade dos dados. Sem as versões anteriores, ninguém consegue comparar a evolução das licenças. A cilada é a virtude aparente de manter o portal sempre em dia.
 
 === lr-37
@@ -373,9 +373,9 @@ gab: C
 tema: pp-governo-digital
 ref: lei14129 4
 trecho: para estímulo à inovação, à exploração de atividade econômica e à prestação de serviços à população
-armadilha: caso
+armadilha: conceito
 dif: 2
-enunciado: Situação hipotética: com dados abertos de transporte divulgados por órgãos federais em infraestrutura comum, uma empresa criou aplicativo pago de planejamento de viagens. Um gestor viu desvio de finalidade no lucro obtido com dado público. Assertiva: a objeção não procede, pois a exploração de atividade econômica está entre os fins que a Lei do Governo Digital associa ao governo como plataforma.
+enunciado: Não há desvio de finalidade em que empresa privada crie, com dados públicos abertos, aplicativo pago de planejamento de viagens, pois a definição de governo como plataforma, na Lei do Governo Digital, contempla a exploração de atividade econômica ao lado da prestação de serviços à população.
 comentario: Certo. A definição do art. 4º, VII, inclui, entre os objetivos da infraestrutura, o estímulo à inovação, à exploração de atividade econômica e à prestação de serviços. O dado aberto, por sua vez, é de livre utilização por pessoa física ou jurídica. A cilada é a ideia de que o uso legítimo do dado público seja só o não lucrativo.
 
 === lr-38
@@ -408,8 +408,8 @@ ref: lei14129 30
 trecho: aplicam-se às solicitações de abertura de bases de dados da administração pública
 armadilha: extrapolacao
 dif: 3
-enunciado: Situação hipotética: um órgão federal deixou sem resposta, por três meses, pedido de abertura de base de dados e alegou que a Lei do Governo Digital fixa prazo para o recurso, mas não para a resposta ao pedido inicial. Assertiva: a alegação procede, e a demora não viola prazo legal, uma vez que os prazos da Lei de Acesso à Informação se destinam a pedidos de informação, e não de abertura de bases.
-comentario: Errado. A Lei do Governo Digital não deixou lacuna: o art. 30, § 2º, manda aplicar às solicitações de abertura de bases os procedimentos e os prazos da Lei de Acesso à Informação. O prazo existe, por remissão, e três meses o ultrapassam. A cilada é a meia verdade de que a própria lei só escreveu o prazo do recurso.
+enunciado: A Lei do Governo Digital fixa prazo para o recurso contra o indeferimento da abertura de base de dados, mas não para a resposta ao pedido inicial, que fica sem prazo legal, uma vez que os prazos da Lei de Acesso à Informação se destinam a pedidos de informação, e não de abertura de bases.
+comentario: Errado. A Lei do Governo Digital não deixou lacuna: o art. 30, § 2º, manda aplicar às solicitações de abertura de bases os procedimentos e os prazos da Lei de Acesso à Informação. O prazo existe, por remissão. A cilada é a meia verdade de que a própria lei só escreveu os prazos da fase de recurso (art. 35).
 
 === lr-41
 bloco: gestao-publica
@@ -452,7 +452,7 @@ tema: gp-estrategia
 ref: doutrina Planejamento estratégico: análise PESTEL (dimensões política e legal)
 armadilha: conceito
 dif: 3
-enunciado: Situação hipotética: na análise PESTEL, uma autarquia listou a troca da coalizão que apoia o governo, com possível mudança de prioridades, e um decreto já em vigor que impõe novos deveres ao setor. Assertiva: os dois fatores pertencem à dimensão política, visto que ambos provêm do governo, ficando a dimensão legal reservada às decisões dos tribunais.
+enunciado: Na análise PESTEL, a troca da coalizão que apoia o governo e o decreto em vigor que impõe novos deveres ao setor pertencem, ambos, à dimensão política, visto que provêm do governo, ficando a dimensão legal reservada às leis em sentido estrito e às decisões dos tribunais.
 comentario: Errado. A mudança de coalizão é fator político: poder, prioridades e estabilidade. O decreto em vigor é fator legal, porque atua como obrigação jurídica, seja quem for o autor. A dimensão legal abrange leis, regulamentos e também decisões judiciais. A cilada é classificar pela origem do ato, e não pelo modo como ele atua.
 
 === lr-45
@@ -462,7 +462,7 @@ tema: gp-estrategia
 ref: doutrina Planejamento estratégico: análise PESTEL (impacto dos fatores sobre a organização)
 armadilha: causalidade
 dif: 3
-enunciado: Situação hipotética: duas autarquias federais fizeram análise PESTEL no mesmo mês e listaram fatores quase idênticos, mas uma deu prioridade máxima à alta do câmbio, que a outra tratou como pouco relevante. Assertiva: a divergência não indica erro de método, pois o macroambiente é comum às duas, ao passo que o impacto de cada fator depende da missão e das vulnerabilidades de cada organização.
+enunciado: Duas autarquias federais que façam análise PESTEL no mesmo momento podem listar fatores quase idênticos e, sem erro de método, atribuir-lhes prioridades opostas, pois o macroambiente lhes é comum, mas o impacto de cada fator depende da missão e das vulnerabilidades de cada organização.
 comentario: Certo. A PESTEL olha para fora, mas serve a uma organização determinada. O câmbio pesa muito para quem importa equipamentos e quase nada para quem gasta só com pessoal no país. Listar os fatores é passo comum; avaliar o impacto é próprio de cada uma. A cilada é esperar que o mesmo ambiente produza a mesma prioridade.
 
 === lr-46
@@ -472,7 +472,7 @@ tema: gp-estrategia
 ref: doutrina Planejamento estratégico: análise PESTEL (da classificação à priorização)
 armadilha: extrapolacao
 dif: 3
-enunciado: Situação hipotética: a equipe de planejamento de um órgão distribuiu quarenta fatores externos pelas seis dimensões da PESTEL e passou à definição dos objetivos, sem avaliar o impacto nem a tendência de cada um. Assertiva: a passagem direta é adequada, porque a dimensão em que o fator é classificado já indica se ele constitui oportunidade ou ameaça para o órgão.
+enunciado: Distribuídos os fatores externos pelas seis dimensões da análise PESTEL, pode-se passar diretamente à definição dos objetivos estratégicos, porque a dimensão em que o fator é classificado já indica se ele constitui oportunidade ou ameaça para a organização.
 comentario: Errado. As dimensões organizam os fatores por natureza, e não por efeito. Um fator tecnológico pode ajudar ou atrapalhar, e só a análise de impacto e tendência diz isso e aponta os poucos que merecem objetivo. Sem ela, a PESTEL vira lista. A cilada é tomar a classificação por diagnóstico.
 
 === lr-47
@@ -480,9 +480,9 @@ bloco: gestao-publica
 gab: C
 tema: gp-estrategia
 ref: doutrina Planejamento estratégico: análise PESTEL e análise SWOT (fator de efeito duplo)
-armadilha: caso
+armadilha: conceito
 dif: 3
-enunciado: Situação hipotética: uma ouvidoria pública identificou, pela PESTEL, a popularização de assistentes de inteligência artificial. Na SWOT, a equipe a lançou como oportunidade, por facilitar o registro de manifestações, e como ameaça, por favorecer o envio em massa de textos falsos. Assertiva: o duplo lançamento é admissível, pois o mesmo fator externo pode ter efeitos distintos sobre a organização.
+enunciado: Um mesmo fator externo identificado pela análise PESTEL, como a popularização de assistentes de inteligência artificial, pode ser lançado na matriz SWOT de uma organização como oportunidade e também como ameaça, conforme os efeitos distintos que produza sobre ela.
 comentario: Certo. A SWOT classifica efeitos, e um mesmo fator do ambiente pode abrir uma porta e criar um risco. O que não se admite é o fator externo virar força ou fraqueza, categorias do ambiente interno. A cilada é a impressão de contradição em ver o mesmo fato em dois quadrantes.
 
 === lr-48
@@ -504,7 +504,7 @@ tema: ge-desempenho
 ref: doutrina Medição de desempenho: OKRs e KPIs
 armadilha: comparacao
 dif: 2
-enunciado: Situação hipotética: há anos, um órgão acompanha o tempo médio de resposta ao cidadão, estável em 12 dias. Neste trimestre, adotou como resultado-chave de um OKR reduzir esse tempo para 8 dias. Assertiva: a mesma métrica pode servir como KPI, no acompanhamento contínuo do desempenho, e como base de resultado-chave, quando se fixa uma mudança a alcançar no ciclo.
+enunciado: A mesma métrica, como o tempo médio de resposta ao cidadão, pode servir de KPI, no acompanhamento contínuo do desempenho, e de base para resultado-chave de um OKR, quando se fixa uma mudança a alcançar no ciclo.
 comentario: Certo. O KPI vigia a saúde do processo; o resultado-chave declara para onde se quer levar o número em certo prazo. A diferença está na função, e não na métrica. A cilada é imaginar que OKR e KPI usem medidas de naturezas incompatíveis.
 
 === lr-50
@@ -514,7 +514,7 @@ tema: gp-estrategia
 ref: doutrina Planejamento estratégico: OKRs (alinhamento e participação das equipes)
 armadilha: conceito
 dif: 3
-enunciado: Situação hipotética: a presidência de uma autarquia redigiu os objetivos e os resultados-chave de cada uma das suas equipes e os enviou para execução. Assertiva: o procedimento segue a lógica dos OKRs, na qual o alinhamento resulta do desdobramento de cima para baixo dos objetivos e dos resultados-chave, cabendo às equipes a escolha das iniciativas para alcançá-los.
+enunciado: Na lógica dos OKRs, o alinhamento resulta do desdobramento de cima para baixo dos objetivos e dos resultados-chave, redigidos pela alta direção para cada equipe, à qual cabe a escolha das iniciativas para alcançá-los.
 comentario: Errado. É verdade que as equipes escolhem as iniciativas, mas não só isso: nos OKRs, a direção dá o rumo e parte relevante dos objetivos e resultados-chave é proposta pelas próprias equipes, com negociação e visibilidade para todos. Desdobramento integral de cima para baixo é traço da administração por metas tradicional. A cilada é a palavra alinhamento, que não significa imposição.
 
 === lr-51
@@ -534,8 +534,8 @@ tema: gp-estrategia
 ref: doutrina Planejamento estratégico: OKRs, resultados-chave e iniciativas
 armadilha: comparacao
 dif: 2
-enunciado: Situação hipotética: no meio do trimestre, uma equipe percebeu que os tutoriais que produzia não alteravam a taxa de serviços concluídos pela internet, seu resultado-chave. Trocou-os pela revisão do formulário e manteve o objetivo e o resultado-chave. Assertiva: a troca descaracteriza o ciclo de OKR, no qual as iniciativas, tal como os resultados-chave, são compromissos fixados para o trimestre.
-comentario: Errado. A iniciativa é aposta sobre como mover o resultado-chave. Se ela não funciona, trocá-la no meio do ciclo é o uso correto do método, que acompanha o avanço com frequência justamente para isso. O compromisso do trimestre é com o objetivo e o resultado, que a equipe manteve. A cilada é equiparar o meio ao fim.
+enunciado: Fixados o objetivo e os resultados-chave do trimestre, a equipe que substitui, no meio do ciclo, uma iniciativa que não vinha surtindo efeito descaracteriza o método dos OKRs, no qual as iniciativas, tal como os resultados-chave, são compromissos firmados para todo o período.
+comentario: Errado. A iniciativa é aposta sobre como mover o resultado-chave. Se ela não funciona, trocá-la no meio do ciclo é o uso correto do método, que acompanha o avanço com frequência justamente para isso. O compromisso do trimestre é com o objetivo e o resultado, não com a atividade. A cilada é equiparar o meio ao fim.
 
 === lr-53
 bloco: gestao-publica
@@ -544,7 +544,7 @@ tema: ge-desempenho
 ref: doutrina Medição de desempenho: OKRs e Balanced Scorecard (BSC)
 armadilha: comparacao
 dif: 3
-enunciado: Situação hipotética: uma agência tem mapa estratégico de quatro anos no modelo do BSC e quer adotar OKRs trimestrais. Assertiva: os dois podem conviver, com os OKRs dando ritmo de execução a objetivos do mapa, sem que cada equipe precise distribuir os seus resultados-chave pelas quatro perspectivas, exigência que é do BSC, e não dos OKRs.
+enunciado: Em uma organização que já tenha mapa estratégico no modelo do BSC, OKRs trimestrais podem dar ritmo de execução aos objetivos do mapa, sem que cada equipe precise distribuir os seus resultados-chave pelas quatro perspectivas, que integram a estrutura do BSC, e não a dos OKRs.
 comentario: Certo. O BSC organiza a estratégia em perspectivas ligadas por causa e efeito, em horizonte longo; os OKRs focam poucas mudanças em ciclos curtos. Um dá o mapa, o outro o passo. As perspectivas pertencem à estrutura do BSC. A cilada é supor que os métodos se excluam ou que um herde as regras do outro.
 
 === lr-54
@@ -554,8 +554,8 @@ tema: ge-desempenho
 ref: doutrina Medição de desempenho: OKRs (foco e número de objetivos)
 armadilha: conceito
 dif: 2
-enunciado: Situação hipotética: para o próximo trimestre, uma coordenação definiu doze objetivos, cada um com oito resultados-chave mensuráveis, de modo a cobrir a sua rotina por completo. Assertiva: o desenho é coerente com o método dos OKRs, pois, sendo os resultados-chave mensuráveis, a abrangência do conjunto favorece o alinhamento e evita que atividades fiquem sem acompanhamento.
-comentario: Errado. Os resultados-chave são mesmo mensuráveis, mas o método aposta em foco: poucos objetivos, com poucos resultados-chave, sobre o que precisa mudar no ciclo. Noventa e seis metas trimestrais equivalem a não ter prioridade. A rotina se acompanha por indicadores permanentes (KPIs). A cilada é tomar cobertura total por boa gestão.
+enunciado: No método dos OKRs, desde que os resultados-chave sejam mensuráveis, convém que os objetivos de cada ciclo cubram toda a rotina da equipe, pois a abrangência do conjunto favorece o alinhamento e evita que atividades fiquem sem acompanhamento.
+comentario: Errado. Os resultados-chave são mesmo mensuráveis, mas o método aposta em foco: poucos objetivos, com poucos resultados-chave, sobre o que precisa mudar no ciclo. Dezenas de metas trimestrais equivalem a não ter prioridade. A rotina se acompanha por indicadores permanentes (KPIs). A cilada é tomar cobertura total por boa gestão.
 
 // ---------- GP 3.2: mineração de processos (process mining) ----------
 
@@ -564,9 +564,9 @@ bloco: gestao-publica
 gab: C
 tema: ge-processos
 ref: doutrina Mineração de processos (process mining, noção de caso)
-armadilha: caso
+armadilha: conceito
 dif: 3
-enunciado: Situação hipotética: com o mesmo log de eventos, um analista gerou dois modelos: no primeiro, tomou como caso o número do processo administrativo; no segundo, a matrícula do servidor. Os fluxos obtidos foram bem diferentes. Assertiva: na mineração de processos, a diferença não indica defeito do log, pois a escolha do identificador de caso define o percurso que o modelo descreve.
+enunciado: Na mineração de processos, dois modelos gerados do mesmo log de eventos podem apresentar fluxos bem diferentes, sem que isso indique defeito do log, se um tomar como identificador de caso o número do processo administrativo e o outro, a matrícula do servidor.
 comentario: Certo. O caso é a unidade cujo caminho se segue. Com o número do processo, vê-se como o processo tramita; com a matrícula, vê-se a sequência de tarefas de cada servidor ao longo do dia. São perguntas diferentes feitas aos mesmos dados. A cilada é esperar do log um único fluxo verdadeiro.
 
 === lr-56
@@ -576,7 +576,7 @@ tema: ge-processos
 ref: doutrina Mineração de processos (process mining, aptidão e precisão do modelo)
 armadilha: comparacao
 dif: 3
-enunciado: Situação hipotética: um modelo gerado por mineração de processos permite executar as atividades em qualquer ordem e quantas vezes se queira; por isso, consegue reproduzir a totalidade dos casos do log. Assertiva: o modelo tem alta aptidão (fitness) e, por reproduzir todos os casos, tem também alta precisão, sendo boa descrição do comportamento real do processo.
+enunciado: Na mineração de processos, o modelo que permite executar as atividades em qualquer ordem e quantas vezes se queira reproduz todos os casos do log, o que lhe confere alta aptidão (fitness) e, pela mesma razão, alta precisão na descrição do comportamento observado.
 comentario: Errado. A aptidão mede quanto do log o modelo reproduz, e aqui ela é alta. A precisão mede quanto o modelo evita permitir comportamento que não aparece no log, e um modelo que aceita qualquer ordem permite quase tudo. Quem descreve tudo não descreve nada em particular. A cilada é deduzir uma medida da outra.
 
 === lr-57
@@ -604,9 +604,9 @@ bloco: gestao-publica
 gab: C
 tema: ge-processos
 ref: doutrina Mineração de processos (process mining, limites do log)
-armadilha: caso
+armadilha: extrapolacao
 dif: 3
-enunciado: Situação hipotética: o log de um sistema de processo eletrônico revela, em grande parte dos casos, 20 dias entre a distribuição e a minuta; nesse intervalo, os servidores fazem reuniões e telefonemas que o sistema não registra. Assertiva: a mineração de processos permite localizar e medir a espera, mas a explicação da sua causa exige outras fontes, como a entrevista e a observação do trabalho.
+enunciado: Se o log de eventos revela longo intervalo entre a distribuição e a minuta, a mineração de processos permite localizar e medir a espera, mas não basta para explicar a sua causa quando ela está em reuniões e telefonemas não registrados no sistema, que se conhecem por outras fontes, como a entrevista.
 comentario: Certo. A mineração enxerga o que virou registro. O intervalo aparece com nitidez, mas o que aconteceu dentro dele, se foi fila, reunião ou espera por terceiro, ficou fora do sistema. A cilada é tratar o log como retrato completo do trabalho e concluir que os servidores ficaram parados.
 
 === lr-60
@@ -639,7 +639,7 @@ tema: ge-processos
 ref: doutrina Automação robótica de processos (RPA assistida e não assistida)
 armadilha: conceito
 dif: 3
-enunciado: Situação hipotética: durante o atendimento, o servidor aciona em seu computador um robô de software que copia os dados do cidadão para três sistemas, enquanto ele prossegue a conversa. Assertiva: trata-se de RPA não assistida, modalidade em que o robô preenche os sistemas sem que o usuário digite, por oposição à assistida, em que robô e pessoa dividem a digitação.
+enunciado: O robô de software que o servidor aciona em seu computador, durante o atendimento, para copiar os dados do cidadão em três sistemas é exemplo de RPA não assistida, pois preenche os campos sem que o usuário digite, ao passo que, na assistida, robô e pessoa dividem a digitação.
 comentario: Errado. O que separa as modalidades é quem dispara e acompanha o robô, e não quem digita. Na assistida, ele trabalha no posto do usuário, acionado por ele, durante a tarefa: é o caso. Na não assistida, roda em servidor, por agenda ou evento, sem pessoa presente. A cilada é o nome: não assistida não quer dizer sem digitação.
 
 === lr-63
@@ -647,9 +647,9 @@ bloco: gestao-publica
 gab: C
 tema: ge-processos
 ref: doutrina Automação robótica de processos (RPA, governança e credenciais)
-armadilha: caso
+armadilha: causalidade
 dif: 2
-enunciado: Situação hipotética: um robô de RPA lança pagamentos usando o usuário e a senha de um servidor, que está de férias. Assertiva: o arranjo compromete a rastreabilidade, porque o sistema atribui ao servidor atos que ele não praticou, e a prática recomendada é dar ao robô credencial própria, com os acessos necessários à tarefa e registro das suas ações.
+enunciado: O robô de RPA que lança pagamentos com o usuário e a senha de um servidor compromete a rastreabilidade, porque o sistema atribui a este atos que não praticou; recomenda-se dar ao robô credencial própria, com os acessos necessários à tarefa e registro das suas ações.
 comentario: Certo. O robô age na tela como se fosse uma pessoa, e os sistemas gravam quem está logado. Com senha emprestada, ninguém distingue o que fez o servidor do que fez a máquina. Identidade própria, acesso mínimo e registro permitem auditar. A cilada é achar inofensivo o empréstimo porque a tarefa é a mesma.
 
 === lr-64
@@ -659,7 +659,7 @@ tema: ge-processos
 ref: doutrina Automação robótica de processos (RPA e integração por API)
 armadilha: comparacao
 dif: 3
-enunciado: Situação hipotética: um órgão precisa transferir dados, todos os dias, entre dois sistemas que têm interfaces de programação (API) estáveis e documentadas. Assertiva: a RPA é preferível à integração por API nesse caso, pois, ao operar pela tela, como faria um usuário, o robô fica menos exposto a falhas decorrentes de mudanças nos sistemas do que a conexão direta entre eles.
+enunciado: Para transferir dados diariamente entre dois sistemas que têm interfaces de programação (API) estáveis e documentadas, a RPA é preferível à integração por API, pois, ao operar pela tela, como faria um usuário, o robô fica menos exposto a falhas decorrentes de mudanças nos sistemas.
 comentario: Errado. É o contrário: a tela muda com mais frequência e sem aviso, e o robô depende dela; a API é um contrato técnico, feito para que sistemas conversem. A RPA é mais útil onde não há API, como em sistemas legados fechados. O dado que decide é a existência de interfaces estáveis e documentadas.
 
 === lr-65
@@ -667,9 +667,9 @@ bloco: gestao-publica
 gab: C
 tema: ge-processos
 ref: doutrina Automação robótica de processos (RPA, dependência da interface)
-armadilha: caso
+armadilha: causalidade
 dif: 3
-enunciado: Situação hipotética: um robô de RPA preenche campos localizados pela posição na tela. Atualizado o sistema, dois campos trocaram de lugar, e o robô gravou datas no campo de valor durante dois dias, sem alerta. Assertiva: o episódio ilustra o reverso de uma vantagem da RPA, que dispensa alterar os sistemas, mas fica dependente da estabilidade da interface e requer monitoramento.
+enunciado: A RPA dispensa alterar os sistemas em que atua, vantagem que tem como reverso a dependência da estabilidade da interface: atualizado o leiaute de uma tela, o robô pode gravar dados em campo errado sem emitir alerta, razão pela qual a automação requer monitoramento.
 comentario: Certo. Por atuar na camada da tela, a RPA é rápida de implantar e pouco invasiva; pela mesma razão, uma mudança de layout pode quebrá-la ou, pior, fazê-la errar em silêncio. Daí a necessidade de validar o que foi gravado e de comunicar as atualizações a quem mantém o robô. A cilada é supor que automatizar elimina a conferência.
 
 === lr-66
@@ -679,7 +679,7 @@ tema: ge-processos
 ref: doutrina Automação robótica de processos (RPA, tratamento de exceções)
 armadilha: extrapolacao
 dif: 3
-enunciado: Situação hipotética: em um processo de alto volume, 85% dos pedidos seguem regras fixas e dados padronizados; os demais têm pendências que pedem análise. O órgão programou o robô para tratar os primeiros e encaminhar os outros a servidores. Assertiva: a parcela encaminhada revela que o processo não era candidato à RPA, cuja adoção pressupõe a ausência de exceções.
+enunciado: Em processo de alto volume, no qual a maioria dos pedidos segue regras fixas e dados padronizados, a existência de parcela com pendências que exigem análise humana descaracteriza a candidatura à RPA, cuja adoção pressupõe processo sem exceções a encaminhar a servidores.
 comentario: Errado. O que se exige é volume, regra clara e dado estruturado em parcela suficiente para compensar, com caminho definido para o que foge ao padrão. Encaminhar exceções a pessoas é boa prática de desenho, e não sinal de fracasso. A cilada é transformar a preferência por poucas exceções em requisito absoluto.
 
 === lr-67
@@ -689,7 +689,7 @@ tema: ge-processos
 ref: doutrina Automação de processos (RPA e BPMS)
 armadilha: conceito
 dif: 2
-enunciado: Situação hipotética: um órgão quer coordenar um processo que passa por cinco unidades, com distribuição de tarefas, controle de prazos e visão do andamento; quer também eliminar a redigitação de dados em um sistema antigo. Assertiva: a RPA é a ferramenta típica da primeira necessidade, a de orquestrar o processo, e o BPMS, a da segunda, a de repetir ações de usuário na tela.
+enunciado: Na automação de processos, a RPA é a ferramenta típica para orquestrar o fluxo que passa por várias unidades, com distribuição de tarefas e controle de prazos, ao passo que o BPMS se destina a repetir, na tela de sistemas antigos, ações que um usuário faria, como a redigitação de dados.
 comentario: Errado. Os papéis estão trocados. O BPMS modela, executa e monitora o fluxo de ponta a ponta, com tarefas, prazos e responsáveis. A RPA automatiza a tarefa pontual e repetitiva na interface, como redigitar dados em sistema antigo. Os dois se combinam: o BPMS conduz o processo e aciona o robô em uma das etapas.
 
 === lr-68
