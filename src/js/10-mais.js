@@ -109,6 +109,10 @@ function renderMais() {
   else if (sub === 'personagem') html = voltarMais() + titulo('Personagem') + renderPersonagem();
   else html = menuMais();
   el.innerHTML = comNumeros(html);
+  // Tempo de leitura (ou de discursiva) do dia: na linha do "voltar", no canto, em vez do selo flutuante que cobria o
+  // texto da aula. atualizarCronometro esconde o flutuante quando há um lugar na página (.crono-slot)
+  const volta = el.querySelector(':scope > .voltar:first-child');
+  if (volta && (sub === 'discursiva' || LEITURA_MAIS.has(sub))) { volta.insertAdjacentHTML('beforebegin', '<span class="crono-slot cronometro-inline crono-topo"></span>'); atualizarCronometro(); }
   // A folha da discursiva cresce com o texto também ao corrigir, editar e reabrir o tema (não só ao digitar)
   const dTxt = document.getElementById('disc-texto');
   if (dTxt && dTxt.offsetParent) crescerDisc(dTxt);

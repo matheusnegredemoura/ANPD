@@ -1719,3 +1719,46 @@ button.mod-linha:focus-visible{outline:2px solid var(--accent);outline-offset:1p
 .item-aula .veredito{padding:10px 12px}
 .texto-aula .item-aula .coment p{margin:0}
 .item-aula .ia-fonte{text-align:left}
+
+/* ===== Depois da resposta (12/2026) =====
+   Avançar preso ao rodapé da sessão, o secundário da explicação atrás de um toque, as causas do erro numa faixa
+   compacta e alvos de toque de 44 px. O conteúdo ganha folga embaixo para o botão não cobrir a última linha. */
+.avancar-fixo{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.06)}
+.avancar-dentro{max-width:728px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.avancar-dentro .btn{min-height:50px;flex:1}
+.avancar-dentro .atalhos{flex:none}
+.sessao.com-avancar .sessao-corpo{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}
+/* Avisos (conquista, missão) enquanto a explicação está na tela: compactos e opacos, colados acima do botão, em vez do
+   cartão sobre o cabeçalho e a barra de progresso */
+.sessao.com-avancar:not([hidden]) ~ .avisos{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 77px);gap:4px}
+.sessao.com-avancar:not([hidden]) ~ .avisos .aviso{padding:7px 12px;gap:10px;border-radius:var(--r-md,12px);background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}
+.sessao.com-avancar:not([hidden]) ~ .avisos .aviso .ic{width:24px;height:24px;font-size:.8rem}
+.sessao.com-avancar:not([hidden]) ~ .avisos .aviso>div:last-child{min-width:0;line-height:1.3}
+.sessao.com-avancar:not([hidden]) ~ .avisos .aviso b{display:inline;font-size:.86rem;margin-right:6px}
+/* O que fica atrás de um toque: linhas da mesma altura, separadas por um fio */
+.explica .extras{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:2px}
+.det-extra{border-bottom:1px solid var(--line)}
+.det-extra>summary,.det-extra-linha{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 2px;font-size:.9rem;font-weight:600;color:var(--ink-2);cursor:pointer;text-align:left;hyphens:manual;-webkit-hyphens:manual;list-style:none}
+.det-extra>summary::-webkit-details-marker{display:none}
+.det-extra>summary::after,.det-extra-linha::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:rotate(45deg) translateY(-2px);transition:transform .16s ease}
+.det-extra[open]>summary::after{transform:rotate(225deg) translateY(-2px)}
+.det-extra-linha::after{transform:rotate(-45deg)}
+.det-extra-linha{appearance:none;border:0;border-bottom:1px solid var(--line);background:none;width:100%;font-family:inherit}
+.det-extra .det-n{margin-left:8px;margin-right:auto;font-family:var(--f-mono);font-size:.78rem;font-weight:500;color:var(--ink-3)}
+.det-extra-corpo{padding:4px 0 12px}
+.det-extra>summary:focus-visible,.det-extra-linha:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.explica>.det-extra{border-top:1px solid var(--line)}
+/* Causas do erro: faixa compacta (rótulo e duas linhas de chips no celular) */
+.explica .autopsia-bar{padding:10px 0 0;gap:8px}
+.explica .autopsia-lbl{margin:0 0 -2px}
+.det-extra .autopsia-bar{border-top:0;padding:0}
+.autopsia-pill{min-height:44px;padding:6px 14px}
+/* Alvos de toque desta tela */
+.explica .linkish{min-height:44px;display:inline-flex;align-items:center;text-align:left}
+.explica p:has(>.linkish:only-child){margin:-6px 0}
+.sessao-topo .icone-btn{width:44px;height:44px}
+.sessao .gemeo .btn.pequeno,.explica .btn.pequeno,.explica .chip{min-height:44px}
+.sessao .duvida{min-height:44px}
+/* Tempo de leitura na linha do "voltar" (aula da trilha, glossário, Cebraspe, pesquisa, discursiva) */
+#vista-mais{position:relative}
+.crono-topo{position:absolute;top:5px;right:0}
