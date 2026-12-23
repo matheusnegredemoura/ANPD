@@ -42,8 +42,9 @@ await passo('a sessão traz só itens de erro no fim do período', async () => {
   for (let i = 0; i < 3; i++) {
     if (await p.locator('button.alt').count()) await p.locator('button.alt').first().click(); else await p.click('.bolha.c');
     await p.waitForSelector('.explica');
+    // O rótulo da explicação traz só a armadilha (o gabarito fica no veredito)
     const ex = await p.textContent('.explica .gab');
-    if (!/armadilha: Erro no fim do período/.test(ex)) throw new Error('item de outra armadilha: ' + ex);
+    if (!/Armadilha: Erro no fim do período/.test(ex)) throw new Error('item de outra armadilha: ' + ex);
     await p.click('[data-acao="proximo"]');
   }
 });

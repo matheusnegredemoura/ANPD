@@ -225,6 +225,9 @@ function renderSessao() {
   const el = document.getElementById('sessao');
   UI.artInline = null;
   if (!sessao) return;
+  // Depois da resposta, o botão de avançar fica preso ao rodapé (barraAvancar): a classe dá a folga ao conteúdo e põe os avisos acima dele
+  const avancar = !sessao.fim && sessao.modo !== 'cards' && !!sessao.revelado && !sessao.flash;
+  el.classList.toggle('com-avancar', avancar);
   if (sessao.fim) { vistaSessao(el).innerHTML = '<div class="sessao-corpo">' + (sessao.modo === 'cards' ? renderResultadoCards() : renderResultado()) + '</div>'; anunciar(''); return; }
   const total = sessao.modo === 'relampago' ? null : sessao.ids.length;
   if (comTempoItem() && sessao.itemDe !== sessao.ids[sessao.i]) { sessao.itemDe = sessao.ids[sessao.i]; sessao.itemIni = Date.now(); }
@@ -240,13 +243,18 @@ function renderSessao() {
   if (sessao.modo === 'cards') html += barra(sessao.i / sessao.ids.length) + renderCardSessao(CI.get(sessao.ids[sessao.i]));
   else { html += renderArena(QI.get(sessao.ids[sessao.i])); if (total) html += renderTira() + resumoSimulado(); html += renderItem(QI.get(sessao.ids[sessao.i])); }
   const v = vistaSessao(el);
-  v.innerHTML = html + '</div>';
+  v.innerHTML = html + '</div>' + (avancar ? barraAvancar() : '');
   anunciarVeredito(v);
   centrarTira();
 }
 // A sessão é redesenhada inteira a cada resposta, e uma região viva criada junto com o conteúdo nem sempre é lida.
 // Por isso o diálogo tem duas partes: a vista, trocada a cada desenho, e um anúncio fixo (#anuncio-sessao), que o leitor
 // de tela lê quando o texto muda. Fica dentro do diálogo: fora dele, o aria-modal esconde a região do leitor.
+// Avançar sempre ao alcance do polegar (12/2026): num item errado, com comentário, trecho e causas, o botão ficava uma
+// tela abaixo e era preciso rolar em todo item. Fica fora de .sessao-corpo, preso ao rodapé da sessão
+function barraAvancar() {
+  return '<div class="avancar-fixo"><div class="avancar-dentro"><button class="btn primario largo" data-acao="proximo">' + (sessao.i < sessao.ids.length - 1 ? 'Próximo item' : 'Ver resultado') + '</button><p class="atalhos">Enter = próximo</p></div></div>';
+}
 function vistaSessao(el) {
   let v = el.querySelector(':scope > .sessao-vista');
   if (!v) {
@@ -387,10 +395,9 @@ function renderItem(q) {
     html += cansouAqui || (sessao.cansaco ? avisoCansaco(sessao.cansaco) : '');
     if (!ok && !br) html += notaPadrao(q);
     html += extrasResposta(q);
-    html += renderExplicacao(q);
-    // A causa vem depois da explicação: lido o comentário, dá para saber se faltou a regra ou se foi a leitura
-    if (!ok) html += barraCausa(q, r);
-    html += '<button class="btn primario largo" data-acao="proximo">' + (sessao.i < sessao.ids.length - 1 ? 'Próximo item' : 'Ver resultado') + '</button><p class="atalhos">Enter = próximo</p>';
+    // O veredito acima já diz o gabarito: o rótulo da explicação fica só com a armadilha. A causa do erro entra logo
+    // depois do comentário e antes do que fica recolhido: lido o comentário, dá para saber se faltou a regra ou a leitura
+    html += renderExplicacao(q, { semGab: true, causa: ok ? '' : barraCausa(q, r) });
   }
   return dupla ? '<article class="item dupla"><div class="item-esq">' + esq + '</div><div class="item-dir">' + html + '</div></article>' : '<article class="item">' + esq + html + '</article>';
 }
@@ -419,10 +426,20 @@ const CAUSAS_ERRO = [
   { id: 'leitura', rot: 'Li rápido', remedio: 'você sabia a regra: leia o item até o fim e grife a palavra que decide (sempre, apenas, exceto, pode × deve, prazo, sujeito).' },
   { id: 'chute', rot: 'Chutei', remedio: 'no Cebraspe uma errada anula uma certa: sem base para decidir, deixe em branco. Veja em Mais → Progresso se o seu chute compensa.' }
 ];
+// A marca alimenta o diagnóstico (Mais → Progresso, "Causas dos seus erros", e o cartão de estratégia de prova): por
+// isso, depois de um erro, as causas ficam à vista, numa faixa compacta; escondidas atrás de um toque, quase ninguém
+// marcaria e o diagnóstico ficaria sem dado. Item deixado em branco: recolhido, abre ao toque (ou já aberto, se marcado)
 function barraCausa(q, resp) {
-  const sel = (S.perfil.causaErro || {})[q.id] || '';
-  return '<div class="autopsia-bar" role="group" aria-label="Causa do erro (opcional)"><span class="autopsia-lbl">' + (resp === BRANCO ? 'Por que ficou em branco?' : 'Por que errei?') + '</span>' +
-    CAUSAS_ERRO.map((c) => '<button class="autopsia-pill" data-acao="causa-erro" data-q="' + esc(q.id) + '" data-c="' + c.id + '" aria-pressed="' + (sel === c.id) + '">' + esc(c.rot) + '</button>').join('') + '</div>';
+  const sel = (S.perfil.causaErro || {})[q.id] || '', br = resp === BRANCO;
+  const pills = CAUSAS_ERRO.map((c) => '<button class="autopsia-pill" data-acao="causa-erro" data-q="' + esc(q.id) + '" data-c="' + c.id + '" aria-pressed="' + (sel === c.id) + '">' + esc(c.rot) + '</button>').join('');
+  if (br) return detExtra('causa-' + q.id, 'Por que ficou em branco?', '<div class="autopsia-bar" role="group" aria-label="Causa do branco (opcional)">' + pills + '</div>', !!sel);
+  return '<div class="autopsia-bar" role="group" aria-label="Causa do erro (opcional)"><span class="autopsia-lbl">Por que errei?</span>' + pills + '</div>';
+}
+// O secundário da explicação fica atrás de um toque (12/2026): fechado a cada item; o que a pessoa abriu continua aberto
+// enquanto o mesmo item é redesenhado (UI.det guarda pela chave, que leva o id do item)
+function detExtra(chave, titulo, corpo, aberto) {
+  const k = 'x-' + chave;
+  return '<details class="det-extra" data-det="' + esc(k) + '"' + (UI.det[k] || aberto ? ' open' : '') + '><summary>' + titulo + '</summary><div class="det-extra-corpo">' + corpo + '</div></details>';
 }
 // Tocar de novo na causa marcada desmarca. Atualiza só os botões, sem redesenhar a tela (a rolagem fica onde estava)
 function marcarCausa(qid, c) {
@@ -437,8 +454,16 @@ function contagemCausas() {
   for (const c of Object.values(S.perfil.causaErro || {})) if (c) n[c] = (n[c] || 0) + 1;
   return n;
 }
-function renderExplicacao(q) {
-  let html = '<div class="explica"><span class="gab">Gabarito' + (q.o ? (/preliminar/.test(q.pv) ? ' preliminar da banca' : gabConferido(q) ? (/na lei/.test(q.pv) ? ' conferido na lei' : ' conferido no texto') : ' oficial') : '') + ': ' + nomeGab(q) + ' · armadilha: ' + esc(D.armadilhas[q.a] || q.a) + '</span>';
+// op.semGab: na sessão, o veredito logo acima já diz o gabarito, e o rótulo fica com a armadilha (e, em item real, com a
+// origem do gabarito, sem repetir o valor); na folha de um item sem resposta não há veredito, e o rótulo diz tudo.
+// op.causa: a faixa "Por que errei?", que entra depois do comentário e antes do que fica recolhido
+function renderExplicacao(q, op) {
+  op = op || {};
+  const origemGab = q.o ? (/preliminar/.test(q.pv) ? ' preliminar da banca' : gabConferido(q) ? (/na lei/.test(q.pv) ? ' conferido na lei' : ' conferido no texto') : ' oficial') : '';
+  const arm = D.armadilhas[q.a] || q.a || '';
+  let html = '<div class="explica">';
+  if (op.semGab) { if (arm || origemGab) html += '<span class="gab">' + [arm ? 'Armadilha: ' + esc(arm) : '', origemGab ? 'gabarito' + origemGab : ''].filter(Boolean).join(' · ') + '</span>'; }
+  else html += '<span class="gab">Gabarito' + origemGab + ': ' + nomeGab(q) + (arm ? ' · armadilha: ' + esc(arm) : '') + '</span>';
   if (q.o || (q.ad && q.pv)) html += '<p class="pequeno mudo">' + esc(q.pv) + '</p>';
   html += comentarioHtml(q.c);
   if (q.t && q.t.length) {
@@ -447,19 +472,24 @@ function renderExplicacao(q) {
   } else html += '<div class="citacao"><span class="fonte">Fonte: ' + esc(q.r) + '</span></div>';
   if (q.v === 0) html += '<p class="aviso-conferir">Texto oficial ainda não anexado ao app: confira esta referência na fonte antes de confiar nela.</p>';
   if (q.tm && SUBTEMAS.get(q.tm)) html += '<p class="pequeno"><button class="linkish" data-acao="aula-folha" data-st="' + esc(q.tm) + '">Rever a aula: ' + esc(SUBTEMAS.get(q.tm).nome) + '</button></p>';
-  html += blocoPesquisar(q.e + ' ' + q.c, q.p, 'questão ' + q.id);
+  html += op.causa || '';
+  html += '<div class="extras">' + blocoPesquisar(q.e + ' ' + q.c, q.p, 'questão ' + q.id, 'pesq-' + q.id);
   const ct = CONTEST.find((x) => x.q === q.id);
-  html += '<div class="contestar"><button class="linkish pequeno" data-acao="contestar" data-q="' + esc(q.id) + '">' + (ct ? 'Contestação enviada (' + esc(STATUS_CONTEST[ct.status] || ct.status) + ') · ver' : 'Contestar este item') + '</button></div>';
+  // Contestar já abria uma folha com o formulário: continua a um toque, agora numa linha da altura das outras
+  html += '<button class="det-extra-linha" data-acao="contestar" data-q="' + esc(q.id) + '">' + (ct ? 'Contestação enviada (' + esc(STATUS_CONTEST[ct.status] || ct.status) + ') · ver' : 'Contestar este item') + '</button></div>';
   return html + '</div>';
 }
-function blocoPesquisar(texto, extras, origem) {
+// det: chave do recolhimento (explicação de um item); sem ela, a caixa aberta de sempre (cards)
+function blocoPesquisar(texto, extras, origem, det) {
   const termos = termosDe(texto, 4, 0.35);
   const itens = (extras || []).slice(0, 3);
   if (!termos.length && !itens.length) return '';
-  let html = '<div class="pesquisar-box"><span class="rotulo">Para pesquisar e entender melhor</span><div class="chips">';
-  termos.forEach((a) => { html += '<button class="chip termo-chip" data-acao="termo" data-t="' + a.g.i + '">' + esc(a.g.t) + '</button>'; });
-  itens.forEach((t) => { html += '<button class="chip termo-chip" data-acao="investigar" data-t="' + esc(t) + '" data-o="' + esc(origem) + '">' + esc(t) + '</button>'; });
-  return html + '</div></div>';
+  let chips = '<div class="chips">';
+  termos.forEach((a) => { chips += '<button class="chip termo-chip" data-acao="termo" data-t="' + a.g.i + '">' + esc(a.g.t) + '</button>'; });
+  itens.forEach((t) => { chips += '<button class="chip termo-chip" data-acao="investigar" data-t="' + esc(t) + '" data-o="' + esc(origem) + '">' + esc(t) + '</button>'; });
+  chips += '</div>';
+  if (det) return detExtra(det, 'Para pesquisar e entender melhor <span class="det-n">' + (termos.length + itens.length) + '</span>', chips);
+  return '<div class="pesquisar-box"><span class="rotulo">Para pesquisar e entender melhor</span>' + chips + '</div>';
 }
 function textoCard(nota, n, revelado) {
   let auto = 0, html = '', pos = 0;
@@ -707,7 +737,7 @@ function folhaItem(id, resp) {
   const q = QI.get(id);
   let html = cabFolha(nomeBloco(q.b), q.id) + renderApoio(q, false) + renderComando(q) + '<p class="enunciado">' + marcarTermos(q.e, 3) + '</p>' + renderAlternativas(q, resp, true);
   if (resp) html += '<div class="veredito ' + (resp === BRANCO ? 'defesa' : resp === q.g ? 'ok' : 'no') + '"><span>' + (resp === BRANCO ? (sessao.modo === 'simulado' ? 'Em branco.' : 'Em branco: defesa, sem perder coração.') : 'Você marcou ' + nomeResp(q, resp) + '.') + ' Gabarito: ' + nomeGab(q).toUpperCase() + '.</span></div>';
-  abrirFolha(html + renderExplicacao(q) + (resp && resp !== q.g ? barraCausa(q, resp) : ''), 'Item ' + q.id);
+  abrirFolha(html + renderExplicacao(q, { semGab: !!resp, causa: resp && resp !== q.g ? barraCausa(q, resp) : '' }), 'Item ' + q.id);
 }
 // Artigo aberto na própria tela, logo abaixo do botão: sem folha por cima e sem trocar de aba, para funcionar igual em
 // qualquer aparelho. O mesmo botão fecha. Com "lista" (os artigos de um subtema), a caixa ganha anterior e próximo.
