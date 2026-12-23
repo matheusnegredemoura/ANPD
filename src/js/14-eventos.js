@@ -428,22 +428,25 @@ async function executarAcao(a, alvo) {
       else if (r === null) mostrarTexto(document.getElementById('zona-backup') ? 'zona-backup' : null, backupTexto(), 'O download não está disponível aqui. Copie o texto e guarde num arquivo .json.');
       break;
     }
+    case 'danificado-baixar': { const t = copiaDanificada(); if (t && (await salvarArquivo('painel-anpd-copia-danificada.txt', t)) === null) mostrarTexto('zona-backup', t, 'Copie e guarde este texto: é a cópia que o painel não conseguiu ler.'); break; }
     case 'backup-copiar-hoje': mostrarTexto(null, backupTexto(), 'Copie e guarde este texto (num e-mail para você mesmo, por exemplo). Para restaurar, cole-o em Mais → Ajustes e escolha Juntar.'); break;
     case 'backup-mostrar': mostrarTexto('zona-backup', backupTexto(), 'Copie e guarde este texto. Para restaurar, cole-o em “Ou restaurar colando o texto do backup”, aqui mesmo.'); break;
     case 'backup-colado': { const t = document.getElementById('texto-backup'); if (!t || !t.value.trim()) avisar('!', 'Nada colado', 'Cole o texto do backup no campo acima.'); else restaurar(t.value); break; }
     case 'backup-juntar': {
       const d = backupPendente;
       if (!d) break;
-      // No que liga e desliga (metas, status, preferências), vale a cópia com mais histórico; a época deste aparelho fica
-      const localNovo = Object.keys(S.itens).length >= Object.keys(d.itens || {}).length, ep = S.perfil.ep;
-      S.perfil = Object.assign(perfilPadrao(), mesclarDoc('perfil', d.perfil, S.perfil, localNovo));
-      if (ep) S.perfil.ep = ep; else delete S.perfil.ep;
-      podarPerfil(); aplicarPrefs();
-      S.itens = mesclarDoc('itens', { q: d.itens || {} }, { q: S.itens }).q;
-      S.cards = mesclarDoc('cards', { c: d.cards || {} }, { c: S.cards }).c;
-      S.simulados = mesclarDoc('simulados', { lista: d.simulados || [] }, { lista: S.simulados }, localNovo).lista;
-      S.pesquisa = mesclarDoc('pesquisa', { p: d.pesquisa || {} }, { p: S.pesquisa }, localNovo).p;
-      S.disc = mesclarDoc('discursivas', { d: d.disc || {} }, { d: S.disc }, localNovo).d;
+      if (!aplicarBackup(() => {
+        // No que liga e desliga (metas, status, preferências), vale a cópia com mais histórico; a época deste aparelho fica
+        const localNovo = Object.keys(S.itens).length >= Object.keys(d.itens || {}).length, ep = S.perfil.ep;
+        S.perfil = Object.assign(perfilPadrao(), mesclarDoc('perfil', d.perfil, S.perfil, localNovo));
+        if (ep) S.perfil.ep = ep; else delete S.perfil.ep;
+        podarPerfil(); aplicarPrefs();
+        S.itens = mesclarDoc('itens', { q: d.itens || {} }, { q: S.itens }).q;
+        S.cards = mesclarDoc('cards', { c: d.cards || {} }, { c: S.cards }).c;
+        S.simulados = mesclarDoc('simulados', { lista: d.simulados || [] }, { lista: S.simulados }, localNovo).lista;
+        S.pesquisa = mesclarDoc('pesquisa', { p: d.pesquisa || {} }, { p: S.pesquisa }, localNovo).p;
+        S.disc = mesclarDoc('discursivas', { d: d.disc || {} }, { d: S.disc }, localNovo).d;
+      })) break;
       juntarContestacoes(d.contestacoes);
       backupPendente = null;
       Store.salvarTudo(); renderTudo(); avisar('↺', 'Backup somado a este aparelho', fmtNum(S.perfil.xp) + ' XP · ' + pl(Object.keys(S.itens).length, 'questão', 'questões') + ' com histórico');
@@ -459,7 +462,7 @@ async function executarAcao(a, alvo) {
     case 'backup-confirmar': {
       const d = backupPendente;
       if (!d) break;
-      S.perfil = Object.assign(perfilPadrao(), d.perfil, { ep: Date.now() }); podarPerfil(); aplicarPrefs(); S.itens = d.itens || {}; S.cards = d.cards || {}; S.simulados = d.simulados || []; S.pesquisa = d.pesquisa || {}; S.disc = d.disc || {};
+      if (!aplicarBackup(() => { S.perfil = Object.assign(perfilPadrao(), d.perfil, { ep: Date.now() }); podarPerfil(); aplicarPrefs(); S.itens = d.itens || {}; S.cards = d.cards || {}; S.simulados = d.simulados || []; S.pesquisa = d.pesquisa || {}; S.disc = d.disc || {}; })) break;
       juntarContestacoes(d.contestacoes);
       backupPendente = null;
       Store.salvarTudo(); renderTudo(); avisar('↺', 'Progresso restaurado', fmtNum(S.perfil.xp) + ' XP');
@@ -739,4 +742,12 @@ else iniciar(hot && hot.data ? hot.data : {});
   console.error('Falha ao abrir o painel', e);
   const v = document.getElementById('vista-hoje');
   if (v) v.innerHTML = '<div class="abrindo"><b>O painel não abriu.</b><span>Feche e abra de novo. Seu progresso está guardado e não foi alterado.</span></div>';
+  // Sem o painel no ar, a cópia deste navegador ainda pode ser salva
+  let cru = null;
+  try { cru = localStorage.getItem('painel-anpd-v3'); } catch (x) { /* navegador bloqueado */ }
+  if (!v || !cru) return;
+  const b = document.createElement('button');
+  b.className = 'btn'; b.type = 'button'; b.textContent = 'Copiar o progresso guardado';
+  b.onclick = () => navigator.clipboard.writeText(cru).then(() => { b.textContent = 'Copiado: guarde num e-mail para você'; }, () => { b.textContent = 'O navegador não deixou copiar'; });
+  v.firstElementChild.appendChild(b);
 });

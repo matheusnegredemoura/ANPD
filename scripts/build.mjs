@@ -424,6 +424,8 @@ function build() {
   const completo =
     '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
+    // Na versão aberta fora do claude.ai (iPhone, arquivo), nada sai para a rede: tudo está dentro do próprio arquivo
+    '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src \'self\' data: blob:; font-src data:; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">' +
     '<meta name="theme-color" content="#0c6b66"><meta name="apple-mobile-web-app-title" content="Painel ANPD">' +
     // Ícone da tela inicial do iPhone e da aba; caminhos relativos ao index.html da raiz do repositório (GitHub Pages)
     '<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="docs/marca/icone.svg">' +

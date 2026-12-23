@@ -358,6 +358,7 @@ function parteItem(id) {
 }
 // Acima disto o documento não é enviado: a conta recusaria (limite de 256 KiB) e o erro apareceria no diagnóstico
 const LIMITE_DOC = 240000;
+const CHAVE_DANIFICADA = 'painel-anpd-danificado';
 const CHAVE_LOCAL = 'painel-anpd-v3';
 const CHAVE_UI = 'painel-anpd-ui';
 const P1 = ['lgpd-17-22', 'lgpd-52-54', 'lgpd-55', 'lgpd-33-36', 'lgpd-5-11'];

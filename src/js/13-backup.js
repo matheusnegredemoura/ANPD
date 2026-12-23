@@ -32,6 +32,7 @@ function restaurar(texto) {
   try { d = JSON.parse(String(texto).trim()); } catch (e) { avisar('!', 'Backup inválido', 'Não é um backup do Painel ANPD (confira se o texto foi copiado inteiro).'); return; }
   if (!d || d.app !== 'painel-anpd' || !d.perfil) { avisar('!', 'Backup inválido', 'Não é um backup do Painel ANPD.'); return; }
   if (Number(d.versao) > 3) { avisar('!', 'Backup de versão mais nova', 'Este backup veio de uma versão mais nova do painel. Abra a versão atual do painel para restaurá-lo.'); return; }
+  d = limparEstado(d);
   backupPendente = d;
   const z = document.getElementById('zona-backup');
   // Backup colado à mão ou editado pode vir sem a data; sem ela, fmtData escreveria "Invalid Date"

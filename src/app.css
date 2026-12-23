@@ -1798,3 +1798,26 @@ button.mod-linha:focus-visible{outline:2px solid var(--accent);outline-offset:1p
 .texto-lei p.bola{padding-left:20px;text-indent:-14px}
 .texto-lei p.subtit{font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--ink-2);margin-top:12px}
 @media (max-width:560px){.texto-lei.manual p{text-align:left;hyphens:manual;-webkit-hyphens:manual}}
+
+/* Auditoria (12/2026): alvo de toque de 44 px sem mudar o desenho, alto contraste, zoom de 200% no celular e impressão */
+@media (pointer:coarse){
+.btn.pequeno,.topo .icone-btn{position:relative}
+.btn.pequeno::before{content:"";position:absolute;inset:-5px 0}
+.topo .icone-btn::before{content:"";position:absolute;inset:-4px}
+}
+@media (prefers-contrast:more){
+:root:root:root:root{--ink-2:var(--ink);--ink-3:var(--ink);--line:color-mix(in srgb,var(--ink) 50%,transparent);--line-strong:color-mix(in srgb,var(--ink) 75%,transparent)}
+.topo,.abas{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (max-width:240px){
+.topo{flex-wrap:wrap}.marca{flex:1 1 100px}.marca b{white-space:normal}
+.dose,.escolhas,.painel-cab{min-width:0;flex-wrap:wrap}.btn{white-space:normal;min-width:0;max-width:100%}
+}
+@media print{
+.topo,.abas,.btn,.fechar,.linkish,.crono,#cronometro,#avisos,.sync{display:none!important}
+:root:root:root:root{--ink:#000;--ink-2:#222;--ink-3:#333;--bg:#fff;--surface:#fff;--surface-2:#fff;--surface-glass:#fff;--surface-glass-strong:#fff;--line:#999;--line-strong:#666;--accent:#00504e;color-scheme:light}
+body{background:#fff}
+body:has(#folha:not([hidden])) #conteudo{display:none}
+#folha{position:static;background:none}.folha-painel{max-height:none;overflow:visible;max-width:none;box-shadow:none;border-radius:0}
+.cartao,table,figure{break-inside:avoid}
+}

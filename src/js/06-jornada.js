@@ -712,6 +712,7 @@ function atualizarRodapeSync() {
   const nav = Store.diag.navegador !== 'bloqueado', diag = ' <button class="linkish" data-acao="mais" data-sub="ajustes">Diagnóstico e backup</button>';
   if (Store.modo === 'nuvem') el.innerHTML = Store.erro ? 'Falha ao salvar na sua conta (' + esc(Store.erro) + '). ' + (nav ? 'O progresso continua guardado neste navegador.' : 'Este navegador também bloqueou a gravação: baixe um backup antes de fechar.') + diag : 'Progresso salvo na sua conta' + (nav ? ' e neste navegador.' : '; este navegador bloqueou a cópia local.');
   else el.innerHTML = nav ? 'Progresso salvo só neste navegador.' + diag : 'O navegador bloqueou a gravação: o progresso desta aba se perde ao fechar. Baixe um backup.' + diag;
+  if (copiaDanificada()) el.innerHTML += ' <b>A cópia deste navegador estava danificada e foi separada</b>; se faltar algo no seu progresso, <button class="linkish" data-acao="danificado-baixar">baixe essa cópia</button> ou restaure um backup.';
 }
 function iniciarDia(data) {
   const dia = DIAS.find((d) => d.data === data);

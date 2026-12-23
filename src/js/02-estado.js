@@ -205,6 +205,12 @@ function lerDoc(s) {
   const d = s && s.exists ? s.data() : null;
   return d ? JSON.parse(JSON.stringify(d)) : null;
 }
+// Cópia do navegador que existe mas não se lê (gravação cortada, disco com defeito): vai inteira para outra chave antes de
+// a próxima gravação passar por cima, e o rodapé e os Ajustes oferecem o arquivo
+function guardarDanificada() {
+  try { const cru = localStorage.getItem(CHAVE_LOCAL); if (cru && cru !== 'null') localStorage.setItem(CHAVE_DANIFICADA, cru); } catch (e) { /* bloqueado ou cheio */ }
+}
+function copiaDanificada() { try { return localStorage.getItem(CHAVE_DANIFICADA); } catch (e) { return null; } }
 // O progresso fica no banco do Artifact (por usuário) e, sempre, também neste navegador.
 // Na abertura, a cópia da conta e a deste navegador são mescladas (mesclarDoc): nenhuma apaga a outra.
 // Erros da conta que não se resolvem tentando de novo sozinho
@@ -230,7 +236,7 @@ const Store = {
   carregarLocal() {
     this.localLido = true;
     const l = lerLS(CHAVE_LOCAL);
-    if (!l) return false;
+    if (!l) { guardarDanificada(); return false; }
     this.localReal = true;
     if (l.perfil) { S.perfil = Object.assign(perfilPadrao(), l.perfil); podarPerfil(); }
     if (l.itens) S.itens = l.itens;
