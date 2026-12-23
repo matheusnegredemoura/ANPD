@@ -1,0 +1,103 @@
+// Ciclo noturno de 23/12/2026: gêmeos de itens errados na véspera e minicasos dos dispositivos que mais voltam
+// errados. Trechos conferidos em fontes/.
+bloco: gestao-publica
+
+=== trf6-82-g
+gab: E
+tema: gestao-decisao
+ref: doutrina processo decisório
+armadilha: conceito
+dif: 3
+enunciado: Pelo modelo da racionalidade limitada, o gestor que reconhece não dispor de todas as informações relevantes prolonga a busca de alternativas até identificar a que maximize os resultados.
+comentario: Errado. No modelo de Herbert Simon, o decisor não persegue a alternativa ótima: com informação incompleta, tempo curto e capacidade cognitiva finita, ele encerra a busca ao encontrar uma alternativa satisfatória. Maximizar resultados é a marca do modelo racional clássico.
+
+=== tce-rn-2026-052-g
+bloco: dados-bi
+gab: E
+tema: gp-dados
+ref: doutrina Dados, qualidade de dados, BI e governança de dados
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: a ouvidoria de uma agência registra, em sistema próprio, o número do protocolo, a data e o relato escrito livremente pelo cidadão. Assertiva: por estar armazenado em campo de um sistema, ao lado de protocolo e data, o conteúdo desses relatos classifica-se como dado estruturado.
+comentario: Errado. O que define o dado estruturado é o conteúdo obedecer a um modelo previamente definido, como o protocolo e a data. O texto livre não segue esse modelo e continua não estruturado, ainda que guardado em um campo de sistema.
+
+=== rv-w34-g
+bloco: regulacao-teoria
+gab: C
+ref: doutrina externalidades
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: uma plataforma digital coleta dados em excesso, e um vazamento prejudica pessoas que nem sequer são suas clientes, sem que esse custo apareça no preço do serviço. Assertiva: há externalidade negativa, e a tendência do mercado, sem intervenção, é a de ofertar a atividade em nível superior ao socialmente desejável.
+comentario: Certo. O custo recai sobre terceiros e fica fora do preço. Como quem decide não arca com o custo social inteiro, a atividade tende a ser exercida além do ponto socialmente ótimo, e isso justifica a intervenção regulatória.
+
+=== dl-04-g
+bloco: administrativo
+gab: E
+tema: adm-organizacao
+ref: dl200 5
+trecho: podendo revestir-se de qualquer das formas admitidas em direito
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: a União pretende criar empresa pública para explorar atividade econômica e estuda constituí-la como sociedade limitada. Assertiva: nos termos do Decreto-Lei n.º 200/1967, a forma cogitada é inadmissível, pois a empresa pública deve organizar-se como sociedade anônima.
+comentario: Errado. A empresa pública pode revestir-se de qualquer das formas admitidas em direito (art. 5º, II). A forma obrigatória de sociedade anônima é da sociedade de economia mista (art. 5º, III).
+
+=== rv-l52-g
+bloco: lgpd-5-11
+gab: C
+ref: lgpd 11, II
+trecho: proteção da vida ou da incolumidade física do titular ou de terceiro
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: paciente inconsciente deu entrada em hospital particular, que consultou seu histórico de alergias, indispensável para evitar reação fatal ao medicamento. Assertiva: o tratamento desse dado sensível é lícito, embora não tenha havido consentimento nem se destine à execução de política pública.
+comentario: Certo. O consentimento é uma das hipóteses do art. 11, e não a única. O inciso II traz sete alíneas que o dispensam quando o tratamento for indispensável; aqui cabe a proteção da vida do titular (alínea “e”). A execução de políticas públicas (alínea “b”) é apenas outra delas.
+
+=== c23-01
+bloco: lgpd-1-4-14
+gab: C
+ref: lgpd 2
+trecho: o desenvolvimento econômico e tecnológico e a inovação
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: em parecer, um servidor afirmou que a inovação é princípio que rege as atividades de tratamento, na mesma lista em que figuram a necessidade e a prevenção. Assertiva: o parecer confunde categorias da LGPD, que inclui a inovação entre os fundamentos da disciplina da proteção de dados.
+comentario: Certo. O desenvolvimento econômico e tecnológico e a inovação são fundamento (art. 2º, V). Necessidade e prevenção são princípios das atividades de tratamento (art. 6º). O fundamento explica por que a disciplina existe; o princípio diz como tratar o dado.
+
+=== c23-02
+bloco: res-4-2023
+gab: E
+ref: res4 3, § 1º
+trecho: somente serão aplicadas após já ter sido imposta ao menos uma das sanções de que tratam os incisos II, III, IV, V e VI do caput deste artigo para o mesmo caso concreto
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: um controlador, multado no ano anterior por infração diversa, recebeu apenas advertência no caso agora em exame. Assertiva: somadas a multa anterior e a advertência atual, está atendida a condição para que a ANPD suspenda, no caso em exame, o exercício da atividade de tratamento.
+comentario: Errado. A sanção prévia tem de ser uma das previstas nos incisos II a VI (multa simples, multa diária, publicização, bloqueio ou eliminação) e ter sido imposta no mesmo caso concreto. A multa é de outro caso, e a advertência (inciso I) não está na lista: nenhuma das duas serve.
+
+=== c23-03
+bloco: res-4-2023
+gab: C
+ref: res4 12
+trecho: 30% (trinta por cento) para cada medida corretiva descumprida, até o limite de 90% (noventa por cento)
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: ao fixar multa simples, a ANPD apurou dois casos de reincidência específica e uma medida corretiva descumprida, sem outros agravantes. Assertiva: o valor da multa deve ser acrescido de 50% em razão dessas circunstâncias.
+comentario: Certo. Reincidência específica: 10% por caso, logo 20% (art. 12, I). Medida corretiva descumprida: 30% (inciso IV). Os percentuais de fatores distintos se somam (§ 1º): 50%. Para fixar: reincidência específica 10%, genérica 5%, medida de orientação ou preventiva 20%, corretiva 30%.
+
+=== c23-04
+bloco: lei-13848
+gab: E
+tema: rg-participacao
+ref: lei13848 10
+trecho: a nota técnica ou o documento equivalente que as tenha fundamentado
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: o colegiado de uma agência convocou audiência pública sobre proposta que não é de ato normativo e publicou o aviso com seis dias úteis de antecedência. Assertiva: por não haver relatório de AIR a divulgar, a nota técnica que fundamentou a proposta pode ser disponibilizada no dia de abertura da audiência.
+comentario: Errado. Para propostas que não são de ato normativo, divulga-se a nota técnica ou documento equivalente (art. 10, § 3º, II), mas o prazo é o mesmo das demais: no mínimo cinco dias úteis antes do início do período de audiência pública.
+
+=== c23-05
+bloco: lei-9784
+gab: C
+ref: lei9784 27
+trecho: O desatendimento da intimação não importa o reconhecimento da verdade dos fatos, nem a renúncia a direito pelo administrado
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: intimado em processo administrativo federal, um administrado silenciou; semanas depois, com o processo ainda em curso, pediu para se manifestar. Assertiva: o silêncio não fez presumir verdadeiros os fatos nem o privou da ampla defesa no prosseguimento do processo.
+comentario: Certo. No processo administrativo federal, desatender à intimação não gera confissão nem renúncia a direito (art. 27, caput), e no prosseguimento do processo será garantido o direito de ampla defesa ao interessado (parágrafo único).

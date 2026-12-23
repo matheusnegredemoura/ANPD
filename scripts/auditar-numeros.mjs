@@ -7,6 +7,7 @@ import { EXTENSO, numerosDe } from './lib/numeros.mjs';
 
 // Itens certos já conferidos à mão na norma (conta da dosimetria, número do caso hipotético, texto em inglês etc.)
 const CONFERIDOS = {
+  'c23-03': 'conta conferida: 2 × 10% (art. 12, I) + 30% (IV) = 50%; soma do § 1º',
   'd12880-15': 'idades do caso; art. 25, § 4º manda a alternativa mais protetiva',
   'pa3-36': 'datas do exemplo; art. 66, § 3º, prazo em meses de data a data',
   'icd-19': 'número de clientes do caso; art. 5º não exige larga escala',

@@ -126,3 +126,12 @@ test('ciclo semanal do mentor: soma 25 h, sem bloco órfão, na proporção dos 
     assert.ok(Math.abs(c.horas - devido) <= 0.5, c.id + ': ' + c.horas + ' h para ' + n + ' itens (proporcional: ' + devido.toFixed(2) + ' h)');
   }
 });
+
+// 23/12/2026: 'abstract factory', SQL e treino de modelos passavam pela régua, porque estavam em blocos do edital
+// (dados e IA) sem tema. O cargo 3 cobra dados e IA como instrumentos de gestão, não a construção de sistemas.
+test('nada de programação, banco de dados, mineração ou algoritmo de aprendizado de máquina no painel', () => {
+  const TI = /abstract factory|singleton|padr(?:ão|ões) de projeto|microsserviço|docker|kubernetes|\bSQL\b|NoSQL|\bSGBD\b|chave (?:primária|estrangeira)|pandas|scikit|\bPython\b|k-means|DBSCAN|overfitting|sobreajuste|hiperparâmetro|validação cruzada|MLOps|\bCOBIT\b|\bITIL\b|tabela-verdade|minera[çc][ãa]o de dados/i;
+  const vazou = [...d.questoes.map((q) => [q.id, q.e]), ...d.cloze.map((n) => [n.id, n.t]), ...d.glossario.map((g) => [g.t, g.d])]
+    .filter(([id, t]) => id !== 'pf25-71' && TI.test(t || '')).map(([id]) => id); // pf25-71: conceito de dado estruturado
+  assert.deepEqual(vazou, []);
+});
