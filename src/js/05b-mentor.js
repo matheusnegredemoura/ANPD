@@ -113,12 +113,13 @@ function notarPonto(q, ok) {
   if (!k || ok == null) return;
   const m = S.perfil.pontoMarcas || {}, x = m[k] ? m[k].slice() : [0, 0];
   // Acerto só importa em ponto com erro (marcado aqui ou nos registros dos itens): o mapa não cresce com todo artigo
-  if (ok) { if (!x[0] && !pontos().has(k)) return; x[1] = agoraT(); } else x[0] = agoraT();
+  if (ok) { if (!x[0] && !pontoExiste(k)) return; x[1] = agoraT(); } else x[0] = agoraT();
   const lt = momentoLeitura(k);
   if (!(x[4] >= lt)) { x[2] = 0; x[3] = 0; x[4] = lt; }
   x[2] = (x[2] || 0) + 1;
   x[3] = (x[3] || 0) + (ok ? 0 : 1);
-  S.perfil.pontoMarcas = Object.assign({}, m, { [k]: x });
+  // No próprio mapa (o registro do ponto, x, já é cópia): refazer o mapa a cada resposta pesava na entrega do simulado
+  if (S.perfil.pontoMarcas && Object.isExtensible(S.perfil.pontoMarcas)) S.perfil.pontoMarcas[k] = x; else S.perfil.pontoMarcas = Object.assign({}, m, { [k]: x });
   pontosCache = null;
 }
 function notarLeitura(k) {
@@ -135,6 +136,23 @@ function podarMarcas() {
     const vivo = Object.entries(m).filter(([, v]) => Math.max(...[].concat(v).slice(0, 2)) >= limite);
     if (vivo.length < Object.keys(m).length) S.perfil[campo] = Object.fromEntries(vivo);
   }
+}
+// O ponto k existe (mesma regra de pontos(): algum item crônico, ou dois ou mais itens com erro)? Olha só os itens do
+// ponto, por um índice montado no primeiro uso. notarPonto perguntava a pontos(), que varre o histórico inteiro e era
+// refeito a cada acerto: na entrega de um simulado, o custo crescia com itens da prova x itens do histórico.
+let itensDoPonto = null;
+function pontoExiste(k) {
+  if (!itensDoPonto) {
+    itensDoPonto = new Map();
+    for (const q of Q) { const p = pontoDe(q); if (p) (itensDoPonto.get(p) || itensDoPonto.set(p, []).get(p)).push(q.id); }
+  }
+  let n = 0;
+  for (const id of itensDoPonto.get(k) || []) {
+    const r = S.itens[id];
+    if (!r || !(r[3] > 0)) continue;
+    if (r[3] >= CRONICO || ++n >= 2) return true;
+  }
+  return false;
 }
 let pontosCache = null;
 function pontos() {

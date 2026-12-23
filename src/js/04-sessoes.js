@@ -422,7 +422,10 @@ function proximo() {
   if (sessao.i >= sessao.ids.length) finalizar();
   else { renderSessao(); document.getElementById('sessao').scrollTop = 0; }
 }
-function finalizar() {
+// A entrega corrige e registra a sessão inteira: a cópia do navegador é gravada uma vez, no fim (o relógio do simulado
+// também entrega, fora de qualquer ação)
+function finalizar() { return Store.lote(finalizarSessao); }
+function finalizarSessao() {
   if (!sessao || sessao.fim) return;
   sessao.fim = true;
   sessao.dur = decorrido();
