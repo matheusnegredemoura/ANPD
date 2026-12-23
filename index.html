@@ -1871,6 +1871,7 @@ if (typeof DecompressionStream !== 'function') {
 }
 // Abertura rápida: o pacote vem em dois blocos (scripts/build.mjs, dividir). Este, o núcleo, é o que a primeira tela usa;
 // os textos longos vêm depois do código no arquivo e são lidos com a tela já desenhada (carregarTextos, abaixo)
+performance.mark('painel:codigo');
 const D = JSON.parse(await lerDados('dados'));
 performance.mark('painel:nucleo');
 // O pacote chega enxuto (scripts/build.mjs, empacotar); aqui volta à forma completa antes de qualquer uso
@@ -2462,7 +2463,14 @@ let hojeT = 0, hojeN = 0;
 const HOJE = () => { const t = Date.now(); if (t - hojeT > 1000 || t < hojeT) { hojeT = t; hojeN = diaNum(hojeISO()); } return hojeN; };
 function diaSemana(iso) { return new Date(iso + 'T12:00:00').getDay(); }
 function inicial(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-function fmtData(iso, op) { return inicial(new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', op)); }
+// Criar o formatador de data é o que custa: um por formato, reaproveitado
+const FMT_DATA = new Map();
+function fmtData(iso, op) {
+  const k = JSON.stringify(op || null);
+  let f = FMT_DATA.get(k);
+  if (!f) FMT_DATA.set(k, f = new Intl.DateTimeFormat('pt-BR', op));
+  return inicial(f.format(new Date(iso + 'T12:00:00')));
+}
 function embaralhar(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function semAcento(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
 function pl(n, s, p) { return (typeof n === 'number' && Math.abs(n) >= 1000 ? fmtNum(n) : n) + ' ' + (n === 1 ? s : p); }
@@ -2904,6 +2912,7 @@ const Store = {
       DOCS.forEach((n) => { this.refs[n] = col.doc(n); });
       const snaps = await Promise.all(DOCS.map((n) => this.refs[n].get()));
       this.diag.leitura = 'ok';
+      performance.mark('painel:conta');
       this.modo = 'nuvem';
       if (!snaps.some((s) => s.exists)) DOCS.forEach((n) => this.gravar(n));
       else {
@@ -3020,7 +3029,15 @@ function metodologiaEco(q) { return CRIT().metodologiaEco(q); }
 // Antes de os textos longos chegarem (abertura rápida, 01-dados.js), o enunciado não pode ser lido: a régua recebe o
 // item sem ele e não aplica os termos. No painel gerado dá no mesmo, porque todo item embutido já passou pela régua
 // com o enunciado, no build
-function itemNoEdital(q) { return CRIT().item(TEXTOS_OK ? q : { id: q.id, b: q.b, l: q.l, art: q.art, r: q.r, tm: q.tm }); }
+// A resposta de um item não muda na mesma fase (sem e com os textos): fica guardada, porque a primeira tela pergunta pelo
+// banco inteiro várias vezes
+const NO_EDITAL = [new WeakMap(), new WeakMap()];
+function itemNoEdital(q) {
+  const m = NO_EDITAL[TEXTOS_OK ? 1 : 0];
+  let v = m.get(q);
+  if (v === undefined) m.set(q, v = CRIT().item(TEXTOS_OK ? q : { id: q.id, b: q.b, l: q.l, art: q.art, r: q.r, tm: q.tm }));
+  return v;
+}
 // No simulado, o bloco economia preenche a cota da Metodologia (P2): as falhas de mercado, que são da P1, ficam de fora
 function itemNoSimulado(q) { return itemNoEdital(q) && (q.b !== 'economia' || metodologiaEco(q)); }
 
@@ -3830,11 +3847,13 @@ function ordemDesafio(lista) {
 // agenda do item original (acertou a regra numa questão nova: ele sobe; errou: volta ao começo), sem somar acerto ou
 // erro nele. Sem gêmeo inédito, volta o próprio item. Fora: itens presos a texto e os da reserva de medida.
 // O critério de quem pode ser gêmeo de quem fica em 03c-gemeo.js (gruposGemeo), testado em scripts/gemeo.test.mjs.
-const POR_REF = gruposGemeo(Q, BLOCOS.map((b) => b.nome));
+// Montado no primeiro uso: a abertura não precisa dele
+let POR_REF = null;
+function porRef() { return POR_REF || (POR_REF = gruposGemeo(Q, BLOCOS.map((b) => b.nome))); }
 function gemeoDe(q, usados) {
-  const r = rec(q.id), k = chaveGemeo(q, POR_REF.nomes);
+  const r = rec(q.id), k = chaveGemeo(q, porRef().nomes);
   if (!r || !(r[3] > 0) || !k) return null;
-  const c = (POR_REF.get(k) || []).filter((x) => x.id !== q.id && !SEM_REPETICAO.has(x.id) && !usados.has(x.id) && !naReserva(x.id) && !(rec(x.id) && rec(x.id)[0] >= 0));
+  const c = (porRef().get(k) || []).filter((x) => x.id !== q.id && !SEM_REPETICAO.has(x.id) && !usados.has(x.id) && !naReserva(x.id) && !(rec(x.id) && rec(x.id)[0] >= 0));
   return c.find((x) => x.g !== q.g) || c[0] || null;
 }
 function trocarPorGemeos(itens) {
@@ -9840,6 +9859,12 @@ function lerEdital() {
   if (prova) ed.prova = prova;
   return { ed };
 }
+// Tempos da abertura, contados de quando a página começou a carregar. O que o app do Claude gasta antes disso não entra:
+// é a diferença entre o tempo que a pessoa sente e o da tela Hoje
+function temposDaAbertura() {
+  const t = (n) => { const m = performance.getEntriesByName('painel:' + n)[0]; return m ? (m.startTime / 1000).toFixed(1).replace('.', ',') + ' s' : null; };
+  return [['código chegou', 'codigo'], ['Hoje', 'primeira-tela'], ['textos', 'textos'], ['conta', 'conta']].map(([r, n]) => t(n) && r + ' ' + t(n)).filter(Boolean).join(' · ');
+}
 function renderAjustes() {
   const metas = [30, 60, 90, 120, 150], novos = [5, 10, 15, 20, 30], auto = metaAuto();
   const dg = Store.diag;
@@ -9867,6 +9892,7 @@ function renderAjustes() {
     linha('Leitura do progresso salvo', dg.leitura, st(dg.leitura)) +
     linha('Última gravação', dg.gravacao, st(dg.gravacao)) +
     linha('Cópia neste navegador', dg.navegador, st(dg.navegador)) +
+    linha('Tempo de abertura', temposDaAbertura(), null) +
     linha('Erros nesta abertura', ERROS.length ? ERROS.length + ' · o último: ' + ERROS[0].m : 'nenhum', !ERROS.length) +
     (Object.keys(Store.tamanhos).length ? (() => { const [n, t] = Object.entries(Store.tamanhos).sort((a, b) => b[1] - a[1])[0]; return linha('Maior documento enviado', n + ' · ' + Math.round(t / 1024) + ' KB de 256', t <= LIMITE_DOC); })() : '') +
     '</tbody></table></div><p class="pequeno">Se o banco aparecer como indisponível: abra o app pelo link do claude.ai com a sua conta conectada (não por arquivo baixado), no navegador ou no app do Claude, e confira as permissões do artifact. Enquanto isso, o progresso fica neste navegador e o backup em arquivo garante que nada se perca.</p>' +
