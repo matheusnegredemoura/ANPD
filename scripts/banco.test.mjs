@@ -315,3 +315,18 @@ test('nenhum nome declarado duas vezes no escopo único do app', () => {
   }
   assert.deepEqual(repetidos, []);
 });
+
+// As três aulas de redação oficial (item 7 de Língua Portuguesa no edital) têm dia no plano: o dia aponta a aula no campo
+// st, num bloco longo de português, e o subtema existe na trilha.
+test('redação oficial: cada aula da trilha tem um dia de português no plano', () => {
+  const d = montarDados();
+  const ids = [];
+  (function varrer(o) { if (Array.isArray(o)) o.forEach(varrer); else if (o && typeof o === 'object') { if (typeof o.id === 'string' && /^ro-/.test(o.id)) ids.push(o.id); Object.values(o).forEach(varrer); } })(JSON.parse(readFileSync(new URL('../dados/trilhas.json', import.meta.url), 'utf8')));
+  assert.deepEqual([...new Set(ids)].sort(), ['ro-atributos', 'ro-oficio', 'ro-tratamento']);
+  const dias = d.cronograma.fases.flatMap((f) => f.semanas.flatMap((s) => s.dias));
+  for (const id of new Set(ids)) {
+    const doPlano = dias.filter((x) => x.st === id);
+    assert.equal(doPlano.length, 1, id + ': ' + doPlano.length + ' dias no plano');
+    assert.ok(doPlano[0].blocos.includes('portugues') && doPlano[0].data >= d.cronograma.atrasoDesde, id + ' fora de um dia de português do plano refeito');
+  }
+});
