@@ -73,10 +73,10 @@ gab: E
 ref: lgpd 38
 bloco: lgpd-37-45
 trecho: A autoridade nacional poderá determinar ao controlador que elabore relatório de impacto à proteção de dados pessoais
-armadilha: extrapolacao
-dif: 2
-enunciado: Segundo o art. 38 da LGPD, todo controlador deve elaborar e publicar anualmente relatório de impacto à proteção de dados pessoais, independentemente de determinação da autoridade nacional.
-comentario: O art. 38 diz que a autoridade nacional “poderá determinar” a elaboração, nos termos de regulamento. A lei não fixa periodicidade anual nem dever geral de publicação.
+armadilha: excecao
+dif: 3
+enunciado: A autoridade nacional pode determinar ao controlador que elabore relatório de impacto à proteção de dados pessoais referente a suas operações de tratamento, nos termos de regulamento, exceto quanto a dados sensíveis, para os quais a elaboração do relatório decorre diretamente da lei.
+comentario: Errado. O art. 38 diz que a autoridade nacional poderá determinar a elaboração do relatório, inclusive de dados sensíveis, nos termos de regulamento, observados os segredos comercial e industrial. Os dados sensíveis estão dentro da mesma regra, e a lei não impõe relatório automático para eles.
 
 === lgpd2-39-01
 gab: E
@@ -125,10 +125,10 @@ gab: E
 ref: lgpd 42
 bloco: lgpd-37-45
 trecho: causar a outrem dano patrimonial, moral, individual ou coletivo
-armadilha: extrapolacao
-dif: 2
-enunciado: A obrigação de reparar prevista no art. 42 da LGPD restringe-se aos danos individuais, cabendo a reparação de danos coletivos exclusivamente às sanções administrativas da ANPD.
-comentario: O caput do art. 42 abrange dano patrimonial, moral, individual ou coletivo. O § 3º prevê ações coletivas de reparação em juízo.
+armadilha: excecao
+dif: 3
+enunciado: O controlador ou o operador que, em razão do exercício de atividade de tratamento de dados pessoais, causar a outrem dano patrimonial ou moral, individual ou coletivo, é obrigado a repará-lo, ainda que o tratamento não tenha violado a legislação de proteção de dados pessoais.
+comentario: Errado. O caput do art. 42 abrange dano patrimonial, moral, individual ou coletivo, mas exige que ele tenha sido causado em violação à legislação de proteção de dados pessoais. Tanto que o agente não responde se provar que não houve violação à legislação (art. 43, II).
 
 === lgpd2-42-02
 gab: E

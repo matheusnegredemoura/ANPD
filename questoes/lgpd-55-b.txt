@@ -7,10 +7,10 @@ ref: lgpd 55-C
 trecho: A ANPD é composta de:
 trecho: III - Corregedoria;
 trecho: IV - Ouvidoria;
-armadilha: rol
-dif: 2
-enunciado: Situação hipotética: em resumo para estudo, um candidato listou como órgãos da ANPD apenas o Conselho Diretor e o Conselho Nacional de Proteção de Dados Pessoais e da Privacidade. Assertiva: a lista está completa, pois as demais unidades, como a Corregedoria e a Ouvidoria, pertencem ao ministério supervisor.
-comentario: Errado. A ANPD é composta por Conselho Diretor, CNPD, Corregedoria, Ouvidoria, Procuradoria, Auditoria e unidades administrativas e especializadas (art. 55-C). Corregedoria e Ouvidoria são órgãos da própria ANPD (incisos III e IV).
+armadilha: conceito
+dif: 3
+enunciado: A Corregedoria e a Ouvidoria integram a composição da ANPD definida na LGPD, ao lado do Conselho Diretor, órgão máximo de direção, e do Conselho Nacional de Proteção de Dados Pessoais e da Privacidade, ao qual a lei atribui a condição de instância recursal das decisões do Conselho Diretor.
+comentario: Errado. A ANPD é composta por Conselho Diretor, CNPD, Corregedoria, Ouvidoria, Procuradoria, Auditoria e unidades administrativas e especializadas (art. 55-C), e Corregedoria e Ouvidoria são órgãos da própria ANPD (incisos III e IV). O CNPD, porém, não revê decisões do Conselho Diretor, que é o órgão máximo de direção (inciso I): suas competências são de proposição, sugestão e estudo (art. 58-B).
 
 === lgpd2-55c-02
 gab: C
@@ -131,10 +131,10 @@ pesquisar: Acordos de cooperação técnica da ANPD com reguladores (Senacon, Ca
 gab: E
 ref: lgpd 55-J, II
 trecho: zelar pela observância dos segredos comercial e industrial, observada a proteção de dados pessoais e do sigilo das informações quando protegido por lei
-armadilha: sujeito
-dif: 2
-enunciado: Entre as competências da ANPD estão zelar pela proteção dos dados pessoais e elaborar diretrizes para a política nacional, e a proteção dos segredos comercial e industrial é matéria estranha a ela, cabendo exclusivamente ao INPI.
-comentario: Zelar pela observância dos segredos comercial e industrial é competência expressa da ANPD (art. 55-J, II), observada a proteção de dados e o sigilo legal.
+armadilha: fecho
+dif: 3
+enunciado: Compete à ANPD zelar pela observância dos segredos comercial e industrial, competência que, segundo a LGPD, prevalece sobre a proteção de dados pessoais e sobre o sigilo das informações protegido por lei.
+comentario: Errado. Zelar pela observância dos segredos comercial e industrial é competência expressa da ANPD (art. 55-J, II), mas a lei a condiciona: deve ser observada a proteção de dados pessoais e do sigilo das informações quando protegido por lei. Não há prevalência do segredo de negócio.
 
 === lgpd2-55k-01
 gab: E

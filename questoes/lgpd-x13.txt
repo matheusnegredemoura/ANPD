@@ -52,9 +52,9 @@ gab: E
 tema: pd-bases
 ref: lgpd 8, § 2º
 trecho: Cabe ao controlador o ônus da prova de que o consentimento foi obtido em conformidade com o disposto nesta Lei
-armadilha: sujeito
-dif: 2
-enunciado: Situação hipotética: titular afirmou à ANPD nunca ter consentido com o tratamento, e a empresa respondeu que caberia a ele provar a falta de consentimento. Assertiva: a empresa tem razão, porque o ônus da prova é de quem alega.
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: em processo na ANPD, o titular afirmou não ter consentido com o tratamento de seus dados, e a empresa não apresentou registro do consentimento. Assertiva: nessa situação, o tratamento presume-se regular, cabendo ao titular demonstrar que o consentimento não foi obtido em conformidade com a lei.
 comentario: Errado. O art. 8º, § 2º, põe no controlador o ônus de provar que o consentimento foi obtido conforme a lei. Por isso registros de consentimento (data, canal, texto aceito) são parte da conformidade.
 
 === lx13-08
@@ -119,9 +119,9 @@ tema: pd-sensiveis
 ref: lgpd 14, § 3º
 trecho: em nenhum caso poderão ser repassados a terceiro sem o consentimento de que trata o § 1º deste artigo
 armadilha: excecao
-dif: 2
-enunciado: Os dados de criança coletados sem consentimento para sua proteção podem ser repassados a terceiros sempre que isso atender ao melhor interesse da criança.
-comentario: Errado. O art. 14, § 3º, é taxativo: esses dados em nenhum caso podem ser repassados a terceiro sem o consentimento específico de um dos pais ou do responsável legal.
+dif: 3
+enunciado: Dados pessoais de crianças podem ser coletados sem o consentimento de um dos pais ou do responsável legal quando a coleta for necessária para contatá-los, utilizados uma única vez e sem armazenamento, ou para a proteção da criança, e, nesses casos, o repasse a terceiro é admitido se o controlador demonstrar que atende ao melhor interesse da criança.
+comentario: Errado. A primeira parte reproduz o art. 14, § 3º. O mesmo parágrafo, porém, fecha a porta ao repasse: esses dados em nenhum caso podem ser repassados a terceiro sem o consentimento específico de um dos pais ou do responsável legal. O melhor interesse não substitui esse consentimento.
 
 === lx13-17
 bloco: lgpd-1-4-14
@@ -228,10 +228,10 @@ gab: E
 tema: pd-agentes
 ref: lgpd 38
 trecho: a análise do controlador com relação a medidas, salvaguardas e mecanismos de mitigação de risco adotados
-armadilha: rol
-dif: 2
-enunciado: O relatório de impacto determinado pela ANPD precisa conter apenas a descrição dos tipos de dados coletados, ficando a análise das medidas de mitigação a critério do controlador.
-comentario: Errado. O parágrafo único do art. 38 fixa o conteúdo mínimo: tipos de dados, metodologia de coleta e de garantia da segurança e a análise do controlador sobre medidas, salvaguardas e mecanismos de mitigação de risco.
+armadilha: sujeito
+dif: 3
+enunciado: O relatório de impacto à proteção de dados pessoais deve conter, no mínimo, a descrição dos tipos de dados coletados, a metodologia utilizada para a coleta e para a garantia da segurança das informações e a análise da autoridade nacional com relação a medidas, salvaguardas e mecanismos de mitigação de risco adotados.
+comentario: Errado. O parágrafo único do art. 38 fixa o conteúdo mínimo: tipos de dados, metodologia de coleta e de garantia da segurança e a análise do controlador, e não da autoridade nacional, sobre medidas, salvaguardas e mecanismos de mitigação de risco.
 
 === lx13-32
 bloco: lgpd-37-45
