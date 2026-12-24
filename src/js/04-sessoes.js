@@ -471,7 +471,7 @@ function finalizarSessao() {
   if (sessao.dia) {
     // Sessão de um dia anterior do plano: conta para a missão de encaixar pendências
     if ((/^\d{4}-\d{2}-\d{2}$/.test(sessao.dia) && sessao.dia < hojeISO() || /^rec:/.test(sessao.dia)) && !S.perfil.feitos[sessao.dia]) { const d = diaLog(); d.pd = (d.pd || 0) + 1; }
-    S.perfil.feitos[sessao.dia] = 1;
+    if (sessao.dia === 'base-pd') fecharTesteBase(); else S.perfil.feitos[sessao.dia] = 1;
     pendCache = null;
     verificarRPG();
   }

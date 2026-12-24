@@ -1,6 +1,7 @@
-// Dose da manhã: Hoje enxuto (destaque com a dose, "Mais do dia" recolhido), um toque abre 15 questões, das novas
-// para as que voltam (4 de português, 2 ou 3 dominados vencidos, até 3 erradas ou com dúvida, e o resto pelo peso do edital corrigido pela prática dos últimos 14 dias). Feita e depois das 17h, "Hoje já valeu" com
-// 5 minutos de cards; à noite sem ela, a dose mínima, de 3 novas e 2 erradas. No dia da prova, nada de dose.
+// Dose por tema (24/12/2026): três questões do tema do dia, a aula, e mais 12 (cinco do tema, três de português e quatro
+// que voltam, com até dois erros). Perto da prova (menos de 35 dias), uma sessão só, com mais revisão que novidade.
+// Feita e depois das 17h, "Hoje já valeu" com 5 minutos de cards; à noite sem ela, a dose mínima, de 3 novas e 2 erradas.
+// No dia da prova, nada de dose. A data é fixa (04/01/2027, dia de aula no plano), porque a mistura muda com a fase.
 import { abrirNavegador, placar } from './comum.mjs';
 import { abrirSemeado, banco, itensDistintos, responderItem } from './semente.mjs';
 
@@ -8,6 +9,8 @@ const browser = await abrirNavegador();
 const { conferir, passo, fim } = placar();
 const todosErros = [];
 const { disc } = banco();
+const ate = (iso) => Math.round((Date.parse(iso + 'T12:00:00Z') - Date.parse(new Date().toLocaleDateString('sv') + 'T12:00:00Z')) / 864e5);
+const DIA = ate('2027-01-04'), MARCO = ate('2027-03-29'), ST = 'gp-politicas';
 
 // 4 erros de LGPD, 4 de outras disciplinas (fora línguas) e 1 acerto com dúvida, todos vencidos hoje e em pontos
 // diferentes (nenhum padrão detectado)
@@ -22,7 +25,7 @@ const semeados = new Set(Object.keys(itens));
 const errados = new Set(lgpd.concat(outros).map((q) => q.id));
 
 await passo('de manhã, Hoje mostra a dose e recolhe o resto', async () => {
-  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, itens });
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, itens, diasAFrente: DIA });
   // Fluxo guiado: um botão só, "Estudar agora", que inicia a dose; o quê e o tempo vêm embaixo
   const btn = (await p.textContent('#vista-hoje .cartao.hero .estudar[data-acao="dose"]')).trim(), sub = (await p.textContent('#vista-hoje .cartao.hero .agora-o-que')).trim();
   conferir('botão da dose da manhã no destaque', btn === 'Estudar agora' && /^Dose da manhã · 20 min$/.test(sub), btn + ' / ' + sub);
@@ -32,31 +35,34 @@ await passo('de manhã, Hoje mostra a dose e recolhe o resto', async () => {
   conferir('Ver roteiro abre o roteiro na folha', (await p.locator('#folha:not([hidden]) [data-roteiro] .passo').count()) >= 1);
   await p.click('#folha [data-acao="fechar-folha"]');
 
+  conferir('o tema do dia à vista', /3 questões, a aula e mais 12/.test(await p.textContent('#vista-hoje .cartao.hero .dose')));
   await p.click('[data-acao="dose"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
-  // O app roda numa função fechada: a sessão se lê pela tela (cabeçalho e item) e o efeito, pelo armazenamento. O item
-  // errado pode voltar trocado por um gêmeo inédito; o original então ganha a data de hoje
-  const cab = (await p.textContent('#sessao .sessao-topo .tit span')).trim();
-  conferir('15 questões', /de 15\b/.test(cab), cab);
+  const cab = async () => (await p.textContent('#sessao .sessao-topo .tit span')).trim();
+  conferir('primeira etapa: 3 questões', /de 3\b/.test(await cab()), await cab());
   const { QI } = banco(), ids = [];
-  for (let i = 0; i < 15; i++) {
-    ids.push(await responderItem(p, true));
-    await p.click('#sessao [data-acao="proximo"]');
-  }
-  const ds = ids.map((id) => disc(QI.get(id)));
-  // Sem prática recente que conte (menos de 20 itens), vale o peso do edital: gestão pública, riscos e políticas
-  // digitais tem uns 36% da prova fora português (39 de 109 itens, estimativa do cargo 3)
-  const nL = ds.filter((d) => d === 'gestao').length;
-  conferir('gestão no peso do edital (3 a 5 das 11 fora português)', nL >= 3 && nL <= 5, ds.join(','));
+  const resolver = async (n) => { for (let i = 0; i < n; i++) { ids.push(await responderItem(p, true)); await p.click('#sessao [data-acao="proximo"]'); } };
+  await resolver(3);
+  conferir('as três são do tema do dia e novas', ids.every((id) => QI.get(id).tm === ST && !semeados.has(id)), ids.join(','));
+  const seg = (await p.textContent('#sessao .fim-etapa .seguir')).trim();
+  conferir('depois das três, a aula do tema', /^Seguir: Aula da dose · ~6 min$/.test(seg), seg);
+  await p.click('#sessao .fim-etapa .seguir');
+  await p.waitForSelector('#folha:not([hidden]) .licao');
+  for (let i = 0; i < 30 && (await p.locator('#folha [data-acao="aula-parte"][data-d="1"]:visible').count()); i++) await p.locator('#folha [data-acao="aula-parte"][data-d="1"]:visible').last().click();
+  await p.locator('#folha .fim-etapa .seguir').click();
+  await p.waitForSelector('#sessao:not([hidden]) .item-num');
+  conferir('segunda sessão: 12 questões', /de 12\b/.test(await cab()), await cab());
+  await resolver(12);
+  const fixa = ids.slice(3, 8);
+  conferir('cinco do mesmo tema depois da aula', fixa.every((id) => QI.get(id).tm === ST), fixa.map((id) => QI.get(id).tm).join(','));
+  conferir('sem repetir questão', new Set(ids).size === 15, ids.join(','));
   conferir('nada fora do edital do cargo 3', ids.every((id) => !['ingles', 'seginfo', 'contabilidade', 'orcamento', 'lei-13460'].includes(QI.get(id).b)), ids.join(','));
-  const blocos = ids.map((id) => QI.get(id).b);
-  // Inglês vem marcado como dominado (Ajustes): as quatro de línguas são de português
-  conferir('4 de português e nenhuma de inglês', blocos.filter((b) => b === 'portugues').length >= 4 && !blocos.includes('ingles'), blocos.join(','));
+  conferir('3 de português', ids.slice(3).filter((id) => QI.get(id).b === 'portugues').length === 3, ids.map((id) => QI.get(id).b).join(','));
   const its = await p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).itens);
   const hoje = Math.max(...Object.values(its).map((r) => r[4]));
   const vistos = [...semeados].filter((id) => its[id][4] === hoje);
-  conferir('de 2 a 3 erradas ou com dúvida', vistos.length >= 2 && vistos.length <= 3, vistos.length + ': ' + vistos.join(','));
-  conferir('matéria nova primeiro: nenhuma repetida nas 6 primeiras', !ids.slice(0, 6).some((id) => semeados.has(id)), ids.join(','));
+  conferir('quatro que voltam, no fim', vistos.length === 4, vistos.length + ': ' + vistos.join(','));
+  conferir('matéria nova primeiro: nenhuma repetida nas 11 primeiras', !ids.slice(0, 11).some((id) => semeados.has(id)), ids.join(','));
   await p.waitForSelector('#sessao [data-acao="fechar-sessao"]');
   await p.click('#sessao [data-acao="fechar-sessao"]');
   await p.waitForTimeout(200);
@@ -107,25 +113,21 @@ await passo('à noite, sem a dose mas depois do simulado: o dia já rendeu e o a
   await ctx.close();
 });
 
-await passo('com LGPD praticada demais e a fila de dominados cheia: a dose corrige a mistura e traz 3 dominados', async () => {
+await passo('reta final: sessão única, com mais revisão que novidade, e sem LGPD quando ela já passou do peso', async () => {
   const u = new Set(semeados);
-  // 40 de LGPD respondidos nos últimos dias (nível 3, sem vencer) e 15 dominados vencidos de outras disciplinas
   const muitos = itensDistintos((q) => disc(q) === 'lgpd', 40, u), dom = itensDistintos((q) => disc(q) && !['lgpd', 'linguas'].includes(disc(q)), 15, u);
   const its0 = {};
   muitos.forEach((q, i) => { its0[q.id] = [3, 5, 1, 0, -1 - (i % 5), 0, 0, 1]; });
   for (const q of dom) its0[q.id] = [4, -3, 3, 0, -25, 0, 0, 1];
-  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, itens: its0 });
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, itens: its0, diasAFrente: MARCO });
   await p.click('[data-acao="dose"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   const { QI } = banco(), ids = [];
   for (let i = 0; i < 15; i++) { ids.push(await responderItem(p, true)); await p.click('#sessao [data-acao="proximo"]'); }
-  const ds = ids.map((id) => disc(QI.get(id)));
-  conferir('15 questões', ids.length === 15);
-  conferir('nenhuma de LGPD (passou do dobro do peso)', !ds.includes('lgpd'), ds.join(','));
-  const its = await p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).itens);
-  const hoje = Math.max(...Object.values(its).map((r) => r[4]));
-  const feitos = dom.filter((q) => its[q.id][4] === hoje);
-  conferir('3 dominados vencidos dentro da dose', feitos.length === 3, String(feitos.length));
+  conferir('nenhuma de LGPD (passou do dobro do peso)', !ids.some((id) => disc(QI.get(id)) === 'lgpd'), ids.join(','));
+  const its = await p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).itens), hoje = Math.max(...Object.values(its).map((r) => r[4]));
+  const n = dom.filter((q) => its[q.id][4] === hoje).length;
+  conferir('a revisão é a maior parte (8 ou mais de 15)', n >= 8, String(n));
   todosErros.push(...erros);
   await ctx.close();
 });

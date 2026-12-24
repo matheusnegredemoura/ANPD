@@ -93,11 +93,9 @@ async function idsDaSessao(pg, modo) {
 await passo('a dose da manhã só traz conteúdo do cargo 3', async () => {
   await p.click('.aba[data-vista="hoje"]');
   await p.click('#vista-hoje [data-acao="dose"]');
-  // Com erro a reler, a dose começa pelo artigo; sem, vai direto às questões
-  await p.waitForSelector('#sessao:not([hidden]) .item-num');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   const ids = await idsDaSessao(p, 'treino');
-  conferir('a dose tem itens', ids.length >= 9, String(ids.length));
+  conferir('a dose tem itens', ids.length >= 2, String(ids.length));
   conferirItens('dose', ids);
 });
 

@@ -1,7 +1,7 @@
 // Reserva de simulado (dados/calibragem-simulados.md): a prova inteira de 120 itens sai com exatamente as cotas da
 // estimativa por disciplina do edital (LP 11, EP 6, RA 9, DA 10, PD 14; GR 13, MP 18, PP 11, GP 20, DC 8), na ordem do
 // caderno (P1 com Português primeiro, depois a P2) e só com itens da reserva, que a dose do dia não usa. O Raio-X
-// mostra quantas semanas a reserva garante. A reserva é recalculada aqui pela mesma regra do app (perfil zerado).
+// mostra quantas provas a reserva garante. A reserva é recalculada aqui pela mesma regra do app (perfil zerado).
 import { APP, abrirNavegador, placar, vigiarErros, sairDaSessao } from './comum.mjs';
 import { montarDados } from '../build.mjs';
 import { itemNoEdital, RE_METODOLOGIA } from '../lib/edital.mjs';
@@ -11,7 +11,7 @@ const SIGLAS = Object.keys(COTAS);
 const d = montarDados(), QI = new Map(d.questoes.map((q) => [q.id, q]));
 const hashTxt = (t) => { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const metEco = (q) => q.tm === 'ec-estatistica' || q.tm === 'ec-avaliacao' || /^mp-/.test(q.tm || '') || RE_METODOLOGIA.test(q.r || '');
-// Reserva com o perfil zerado: tudo inédito, 16 domingos de 21/12/2026 à véspera da prova (18/04/2027)
+// Reserva com o perfil zerado: tudo inédito, as 7 provas inteiras do plano até a prova (18/04/2027)
 const grupos = new Map();
 for (const q of d.questoes) {
   if (!q.ed || q.al || !itemNoEdital(q) || (q.b === 'economia' && !metEco(q))) continue;
@@ -24,7 +24,7 @@ for (const s of SIGLAS) {
   const gs = [...grupos.values()].filter((g) => g.ed === s).sort((a, b) => a.h - b.h);
   const reais = gs.filter((g) => g.real), aut = gs.filter((g) => !g.real), lista = [];
   while (reais.length || aut.length) { if (reais.length) lista.push(...reais.shift().qs); if (aut.length) lista.push(...aut.shift().qs); }
-  lista.slice(0, Math.min(COTAS[s] * 16, Math.floor(lista.length / 2))).forEach((id) => RESERVA.add(id));
+  lista.slice(0, Math.min(COTAS[s] * 7, Math.floor(lista.length / 2))).forEach((id) => RESERVA.add(id));
 }
 
 const b = await abrirNavegador();
@@ -71,19 +71,18 @@ await passo('a dose do dia não usa a reserva', async () => {
   await p.click('.aba[data-vista="hoje"]');
   await p.click('#vista-hoje [data-acao="dose"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
-  await p.waitForSelector('#sessao:not([hidden]) .item-num');
   const ids = await idsDaSessao('treino');
-  conferir('a dose tem itens', ids.length >= 5, String(ids.length));
+  conferir('a dose tem itens', ids.length >= 2, String(ids.length));
   const na = ids.filter((id) => RESERVA.has(id));
   conferir('nenhum item da reserva', !na.length, na.join(','));
 });
 
-await passo('o Raio-X mostra as semanas garantidas', async () => {
+await passo('o Raio-X mostra as provas garantidas', async () => {
   await p.click('.aba[data-vista="mais"]');
   await p.click('[data-acao="mais"][data-sub="menu"]').catch(() => {});
   await p.click('#vista-mais .menu-mais [data-acao="mais"][data-sub="raiox"]');
   const t = await p.locator('#vista-mais .reserva-sim').first().textContent();
-  conferir('linha da reserva', /Reserva de simulado: 16 semanas garantidas por disciplina/.test(t), t);
+  conferir('linha da reserva', /Reserva de simulado: 7 provas inteiras garantidas por disciplina/.test(t), t);
 });
 
 conferir('sem erros de página', !erros.length, erros.join(' | '));

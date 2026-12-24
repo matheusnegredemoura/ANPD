@@ -33,9 +33,9 @@ function itemNoEdital(q) {
 // No simulado, o bloco economia preenche a cota da Metodologia (P2): as falhas de mercado, que são da P1, ficam de fora
 function itemNoSimulado(q) { return itemNoEdital(q) && (q.b !== 'economia' || metodologiaEco(q)); }
 
-// Reserva de simulado (dados/calibragem-simulados.md): o simulado da prova inteira de cada domingo até a prova tira
+// Reserva de simulado (dados/calibragem-simulados.md): cada prova inteira que o plano marca até a prova tira
 // as cotas da estimativa (ESTIMATIVA_ITENS) por disciplina do edital (q.ed, gravada no build), sempre de itens
-// inéditos. Para isso, cada disciplina guarda inéditos para "cota × domingos que faltam", numa ordem fixa (sorteio pelo
+// inéditos. Para isso, cada disciplina guarda inéditos para "cota × provas inteiras que faltam", numa ordem fixa (sorteio pelo
 // id; os itens do mesmo texto juntos; itens reais e autorais alternados, o que dá cerca de metade de reais). Os itens
 // da reserva ficam fora do estudo diário, como a reserva de medida. Enquanto o banco não tem itens para tudo, a reserva
 // fica com no máximo metade dos inéditos da disciplina, para o estudo diário não ficar sem item novo; o que falta está
@@ -60,17 +60,15 @@ function ordemReserva() {
   }
   return ORDEM_RESERVA;
 }
-// Domingos de hoje até a véspera da prova; o de hoje sai da conta se a prova inteira de hoje já foi feita
-function domingosAteProva() {
-  const h = HOJE(), fim = diaNum(dataProva());
-  let n = 0;
-  for (let d = h; d < fim; d++) if (diaSemana(isoDeNum(d)) === 0) n++;
-  if (diaSemana(hojeISO()) === 0 && n && (S.simulados || []).some((s) => s.data === hojeISO() && s.n >= TOTAL_PROVA)) n--;
-  return n;
+// Provas inteiras que o plano ainda marca até a véspera da prova (24/12/2026: 50 itens por domingo no começo, a prova
+// inteira a cada 15 dias em fevereiro e toda semana a partir de 15/03); a de hoje sai da conta se já foi feita
+function provasInteirasNoPlano() {
+  const h = hojeISO(), fim = dataProva(), feita = (S.simulados || []).some((s) => s.data === h && s.n >= TOTAL_PROVA);
+  return DIAS.filter((d) => d.modo === 'simulado' && !(d.blocos || []).length && d.n >= TOTAL_PROVA && d.data >= h && d.data < fim && !(feita && d.data === h)).length;
 }
 function reservaSimulado() {
   if (RESERVA_SIM) return RESERVA_SIM;
-  const sem = domingosAteProva(), ordem = ordemReserva(), ids = new Set(), por = {};
+  const sem = provasInteirasNoPlano(), ordem = ordemReserva(), ids = new Set(), por = {};
   for (const { sigla, n } of ESTIMATIVA_ITENS) {
     const ined = ordem[sigla].filter(inedito), alvo = n * sem, k = Math.min(alvo, Math.floor(ined.length / 2));
     const lista = ined.slice(0, k);
@@ -137,7 +135,7 @@ function tetoManutencao() {
 function manutencaoHoje() {
   const resta = Math.max(0, tetoManutencao() - manutencaoFeitaHoje());
   // Os que já foram errados ou respondidos com dúvida vêm antes dos sempre certos (12/2026)
-  return resta ? porPeso(Q.filter((q) => itemNoEdital(q) && dominadoVencido(q.id)).sort((a, b) => prioritario(b) - prioritario(a) || rec(a.id)[1] - rec(b.id)[1])).slice(0, resta) : [];
+  return resta ? porPeso(segurarBase(Q.filter((q) => itemNoEdital(q) && dominadoVencido(q.id)).sort((a, b) => prioritario(b) - prioritario(a) || rec(a.id)[1] - rec(b.id)[1]))).slice(0, resta) : [];
 }
 // Ordem da fila (11/2026): primeiro o que está mais fresco em relação ao intervalo do nível (dias desde a última
 // resposta ÷ 1, 2 ou 4 nos níveis 0, 1 e 2), e não o vencido há mais tempo. Com fila maior que a sessão, o mais antigo
@@ -165,7 +163,54 @@ function praticaPorEdital() {
   for (const [id, r] of Object.entries(S.itens)) { const q = QI.get(id); if (q && q.ed && r[0] >= 0 && r[4] >= desde) out[q.ed] = (out[q.ed] || 0) + 1; }
   return out;
 }
-function listaVencida() { return porPeso(Q.filter((q) => itemNoEdital(q) && vencida(q.id)).sort(porFrescor)); }
+function listaVencida() { return porPeso(segurarBase(Q.filter((q) => itemNoEdital(q) && vencida(q.id)).sort(porFrescor))); }
+// Base de Proteção de Dados (24/12/2026): centenas de itens vistos antes do edital venceram de uma vez. Em vez de rever
+// um a um, um teste de 30, espalhado pelos blocos, diz o que ainda está firme: com 85% ou mais, tudo o que foi visto
+// antes do teste passa a no máximo 2 por dia; abaixo disso, só os blocos sem erro no teste. O que for errado depois do
+// teste volta normalmente. Resultado em S.perfil.feitos: 'base-pd:<dia>:ok' ou 'base-pd:<dia>:<blocos a rever>'
+const BASE_N = 30, BASE_OK = 0.85, BASE_DIA = 2, BASE_MIN = 100;
+function testeBase() {
+  const k = Object.keys(S.perfil.feitos || {}).filter((x) => /^base-pd:\d{4}-\d{2}-\d{2}:/.test(x)).sort().pop();
+  if (!k) return null;
+  const [, d, r] = k.split(':');
+  return { d, dia: diaNum(d), rever: new Set(r === 'ok' ? [] : r.split(',')) };
+}
+function basePendente() {
+  const t = testeBase();
+  if (t && (!t.rever.size || HOJE() - t.dia < 14)) return false;
+  return Object.entries(S.itens).filter(([id, r]) => r[0] >= 0 && r[1] <= HOJE() && (QI.get(id) || {}).ed === 'PD').length >= BASE_MIN;
+}
+function segurarBase(lista) {
+  const t = testeBase();
+  if (!t) return lista;
+  const h = HOJE();
+  let vagas = BASE_DIA;
+  for (const [id, r] of Object.entries(S.itens)) if (r[4] === h && r[2] + r[3] > 1 && (QI.get(id) || {}).ed === 'PD') vagas--;
+  return lista.filter((q) => q.ed !== 'PD' || rec(q.id)[4] >= t.dia || t.rever.has(q.b) || vagas-- > 0);
+}
+function itensTesteBase() {
+  const h = HOJE(), por = new Map();
+  for (const q of embaralhar(Q.filter((q) => { const r = rec(q.id); return q.ed === 'PD' && r && r[0] >= 0 && r[1] <= h && !q.al && itemNoEdital(q); }))) (por.get(q.b) || por.set(q.b, []).get(q.b)).push(q);
+  const filas = [...por.values()], out = [];
+  while (out.length < BASE_N && filas.some((f) => f.length)) for (const f of filas) if (f.length && out.length < BASE_N) out.push(f.shift());
+  return out;
+}
+// Fim do teste: conta os itens de PD respondidos hoje (o teste retomado depois de uma pausa chega em partes)
+function fecharTesteBase() {
+  const h = HOJE(), ac = {}, blocos = new Set();
+  let n = 0, c = 0;
+  for (const [id, r] of Object.entries(S.itens)) {
+    const q = QI.get(id);
+    if (!q || q.ed !== 'PD' || r[0] < 0) continue;
+    blocos.add(q.b);
+    if (r[4] !== h) continue;
+    const a = ac[q.b] ||= [0, 0];
+    n++; a[0]++; if (r[0] > 0) { c++; a[1]++; }
+  }
+  if (!n) return;
+  const rever = c / n >= BASE_OK ? [] : [...blocos].filter((b) => !ac[b] || ac[b][1] < ac[b][0]);
+  S.perfil.feitos['base-pd:' + hojeISO() + ':' + (rever.length ? rever.join(',') : 'ok')] = 1;
+}
 function nivelDe(xp) {
   let i = 0;
   while (i + 1 < NIVEIS.length && xp >= NIVEIS[i + 1][0]) i++;
@@ -747,7 +792,18 @@ function cardsNovos(blocos, guiado) {
 }
 const REV_MAX = 60;
 // Itens por sessão de revisão de questões (cerca de 10 minutos no ritmo de prova)
-const REV_SESSAO = 15;
+// Mistura por fase (24/12/2026): perto da prova a revisão cresce e a matéria nova encolhe. De quantos dias antes da
+// prova vale (31/01, 14/03 e 11/04 no plano do edital); na dose de 15: pre e fixa (questões novas do tema, antes e
+// depois da aula), soltas (novas de várias matérias, quando não há tema), lp (português) e rev (revisão, com até err
+// erros); sessao: tamanho da revisão do roteiro
+const MISTURA = [
+  { faltam: 77, pre: 3, fixa: 5, soltas: 8, lp: 3, rev: 4, err: 2, sessao: 15 },
+  { faltam: 35, pre: 2, fixa: 3, soltas: 5, lp: 3, rev: 7, err: 3, sessao: 20 },
+  { faltam: 7, pre: 0, fixa: 0, soltas: 2, lp: 2, rev: 11, err: 4, sessao: 25 },
+  { faltam: -Infinity, pre: 0, fixa: 0, soltas: 0, lp: 1, rev: 14, err: 3, sessao: 30 },
+];
+function mistura() { const f = diaNum(dataProva()) - HOJE(); return MISTURA.find((m) => f >= m.faltam); }
+function revSessao() { return mistura().sessao; }
 
 /* ================= Pesquisa e glossário ================= */
 function termosDe(texto, limite, maxFreq) {

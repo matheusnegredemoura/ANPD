@@ -286,15 +286,11 @@ function notaPadrao(q) {
 }
 
 /* ---------- Dose da manhã ---------- */
-// Um toque e 15 questões, das novas para as que voltam. Quatro de línguas (dois itens de um
-// texto de português e dois de um de inglês), DOSE_MANUT dominados vencidos (um a mais com a fila acima do teto do
-// dia) e o resto repartido entre as outras disciplinas pelo peso delas no edital, corrigido pelo desvio da prática dos
-// últimos 14 dias: a que está abaixo do peso ganha mais, a que passou do dobro não ganha nada. Em cada disciplina, até
-// DOSE_ERROS erradas ou com dúvida já vencidas no total da dose e, no resto, inéditas, com itens reais primeiro. À
-// noite, sem a dose feita, a versão mínima: 3 novas e 2 erradas.
-// Antes (até 12/2026) a dose tinha um teto fixo de 2 de LGPD e nenhum dominado: na simulação de 4 meses, LGPD ficou
-// com 20% das respostas para 32% da prova, e línguas e direito com 21% e 23% para 11% cada.
-const DOSE_N = 15, DOSE_ERROS = 3, DOSE_MANUT = 2, DOSE_LINGUAS = 4, DOSE_MIN = 5, DOSE_MIN_ERROS = 2, HORA_NOITE = 17;
+// Um tema por dia (24/12/2026): três questões antes da aula, a aula, mais cinco do mesmo tema, português e, no fim, o que
+// volta (erros e revisão, de todas as matérias pelo peso da prova). As quantidades mudam com a fase (MISTURA, em
+// 03-regras.js). Perto da prova, ou quando nenhum tema tem inéditas bastantes, a dose vira uma sessão só, com as novas
+// repartidas pelas matérias menos praticadas. À noite, sem a dose feita, a versão mínima: 3 novas e 2 erradas.
+const DOSE_N = 15, DOSE_MIN = 5, DOSE_MIN_ERROS = 2, HORA_NOITE = 17;
 function chaveDose(h) { return 'dose:' + (h || hojeISO()); }
 function chaveDoseMin(h) { return 'dose-min:' + (h || hojeISO()); }
 function doseFeita() { return !!(S.perfil.feitos[chaveDose()] || S.perfil.feitos[chaveDoseMin()]); }
@@ -308,7 +304,7 @@ function errosParaDose(n, usados, soVencidos, d) {
     return (!d || discDe(q) === d) && (!soVencidos || r[1] <= hoje);
   }).sort(porFrescor).slice(0, n);
 }
-// Dois itens de um mesmo texto do bloco (preferindo texto de prova real e ainda não lido)
+// k itens de um mesmo texto do bloco (preferindo texto de prova real e ainda não lido)
 function textoDaDose(bloco, k, usados) {
   const livres = (POR_BLOCO.get(bloco) || []).filter((q) => livreParaDose(q) && !usados.has(q.id));
   const grupos = new Map();
@@ -326,57 +322,87 @@ function pesosDose() {
   const somaP = ls.reduce((a, l) => a + l.peso, 0), tot = ls.reduce((a, l) => a + ((est[l.d] || {}).rec || 0), 0);
   return ls.map((l) => { const p = l.peso / somaP, x = tot >= 20 ? ((est[l.d] || {}).rec || 0) / tot : p; return [l.d, Math.max(0, 2 * p - x)]; }).filter(([, w]) => w > 0);
 }
+// O que volta: até err erros vencidos e o resto da lista vencida e dos dominados, pelo peso de cada matéria
+function voltaDaDose(n, err, usados) {
+  const out = [], pega = (qs, k) => { for (const q of qs) if (k > 0 && out.length < n && !usados.has(q.id)) { usados.add(q.id); out.push(q); k--; } };
+  pega(porPeso(segurarBase(errosParaDose(Q.length, usados, true))), err);
+  const errado = (q) => rec(q.id)[0] === 0;
+  pega(porPeso(listaVencida().filter((q) => !errado(q)).concat(manutencaoHoje())), n);
+  pega(listaVencida(), n);
+  return embaralhar(out);
+}
+function linguasDaDose(n, usados) { const bs = ['portugues', 'ingles'].filter((b) => !blocoForaDoFoco(b)); return bs.flatMap((b) => textoDaDose(b, Math.ceil(n / bs.length), usados)); }
+// Novas soltas: repartidas pelo peso das disciplinas e, dentro delas, pela matéria do edital menos praticada
+function novasSoltas(n, usados) {
+  const out = [], pratica = praticaPorEdital(), pesos = pesosDose().sort((a, b) => b[1] - a[1]);
+  const pega = (d, k) => porPeso(embaralhar(Q.filter((q) => discDe(q) === d && livreParaDose(q) && !usados.has(q.id))).sort((a, b) => !!b.o - !!a.o), pratica).slice(0, k)
+    .forEach((q) => { usados.add(q.id); out.push(q); pratica[q.ed] = (pratica[q.ed] || 0) + 1; });
+  for (const [d, k] of Object.entries(repartir(n, pesos))) pega(d, k);
+  for (const [d] of pesos) if (out.length < n) pega(d, n - out.length);
+  return embaralhar(out);
+}
 function selecionarDose() {
-  const usados = new Set(), erros = [], ineditos = [];
-  const bsL = ['portugues', 'ingles'].filter((b) => !blocoForaDoFoco(b));
-  const linguas = bsL.flatMap((b) => textoDaDose(b, DOSE_LINGUAS / bsL.length, usados));
-  const fila = manutencaoHoje(), nManut = fila.length >= tetoManutencao() ? DOSE_MANUT + 1 : DOSE_MANUT;
-  const manut = fila.filter((q) => !usados.has(q.id)).slice(0, nManut);
-  manut.forEach((q) => usados.add(q.id));
-  const pesos = pesosDose(), cotas = repartir(DOSE_N - linguas.length - manut.length, pesos);
-  // Inéditas de qualquer bloco do edital na disciplina, começando pela matéria do edital menos praticada nos últimos 14
-  // dias. Até 24/12/2026 vinham só dos blocos por onde o plano já tinha passado: ética e gestão pública não apareciam
-  const pratica = praticaPorEdital();
-  const ineditosDe = (d, k) => {
-    const pool = embaralhar(Q.filter((q) => discDe(q) === d && livreParaDose(q) && !usados.has(q.id))).sort((a, b) => !!b.o - !!a.o);
-    const out = porPeso(pool, pratica).slice(0, k);
-    out.forEach((q) => { usados.add(q.id); ineditos.push(q); pratica[q.ed] = (pratica[q.ed] || 0) + 1; });
-    return out.length;
-  };
-  // Cada disciplina enche a cota com as erradas vencidas dela (até DOSE_ERROS na dose toda) e depois com inéditas
-  for (const [d, k] of Object.entries(cotas).sort((a, b) => b[1] - a[1])) {
-    if (k <= 0) continue;
-    const e = errosParaDose(Math.min(k, DOSE_ERROS - erros.length), usados, true, d);
-    e.forEach((q) => { usados.add(q.id); erros.push(q); });
-    ineditosDe(d, k - e.length);
-  }
-  // Faltou (banco visto numa disciplina): completa pela ordem dos pesos, com erradas e depois inéditas de outra
-  let falta = DOSE_N - linguas.length - manut.length - erros.length - ineditos.length;
-  const ordem = pesos.slice().sort((a, b) => b[1] - a[1]).map(([d]) => d);
-  for (const q of errosParaDose(Math.max(0, Math.min(falta, DOSE_ERROS - erros.length)), usados, true)) { usados.add(q.id); erros.push(q); falta--; }
-  for (const d of ordem) if (falta > 0) falta -= ineditosDe(d, falta);
-  if (falta > 0) for (const q of errosParaDose(falta, usados, false)) { usados.add(q.id); erros.push(q); }
-  // Matéria nova primeiro, com a cabeça fresca; o que volta (erros e dominados) fecha a dose
-  return embaralhar(ineditos).concat(linguas, embaralhar(erros.concat(manut)));
+  const m = mistura(), usados = new Set(), linguas = linguasDaDose(m.lp, usados), volta = voltaDaDose(m.rev, m.err, usados);
+  return novasSoltas(DOSE_N - linguas.length - volta.length, usados).concat(linguas, volta);
 }
-// Um toque: a dose começa direto pelas questões. O artigo do erro mais recente, que vinha antes, saiu da frente em
-// 24/12/2026: toda sessão começava pelo que já tinha sido estudado, e a matéria nova ficava para o fim
+// Tema da dose: o subtema do dia no plano; sem ele, a próxima aula da matéria do edital mais atrasada em relação ao peso.
+// Escolhido quando a dose começa, fica gravado (feitos['dose-st:<dia>:<subtema>']) para as três etapas serem do mesmo
+function novasDoTema(id) { return embaralhar((POR_TEMA.get(id) || []).filter(livreParaDose)); }
+function temaDaDose() {
+  const m = mistura(), h = hojeISO(), pre = 'dose-st:' + h + ':', k = Object.keys(S.perfil.feitos).find((x) => x.startsWith(pre));
+  if (k) return SUBTEMAS.get(k.slice(pre.length)) || null;
+  if (!m.pre) return null;
+  const serve = (st) => !!st && !st.fora && novasDoTema(st.id).length >= m.pre + m.fixa, dia = DIAS.find((d) => d.data === h);
+  const doPlano = dia && (stDoDia(dia) || (dia.trilha && proximoSubtema(dia.trilha)));
+  if (serve(doPlano)) return SUBTEMAS.get(doPlano.id);
+  const cands = TRILHAS_VIS.map((t) => proximoSubtema(t.id)).filter(serve), blocos = (dia && dia.blocos) || [];
+  const doBloco = cands.filter((st) => blocos.some((b) => BLOCOS_ST.get(st.id).has(b)));
+  const quais = (doBloco.length ? doBloco : cands).map((st) => { const q = (POR_TEMA.get(st.id) || []).find((x) => x.ed); return q ? { ed: q.ed, st } : null; }).filter(Boolean);
+  const p = porPeso(quais, praticaPorEdital())[0];
+  return p ? SUBTEMAS.get(p.st.id) : null;
+}
+// Etapa da dose por tema: '1' (questões antes da aula), 'aula' ou '2' (fixação, português e revisão); null: dose sem tema
+function etapaDose(st) {
+  if (!st) return null;
+  const h = hojeISO(), f = S.perfil.feitos;
+  return !f['dose1:' + h] ? '1' : !f['aula:' + h] && !pausaDe(chaveDose()) ? 'aula' : '2';
+}
 function abrirDose() {
-  const k = chaveDose();
+  const k = chaveDose(), h = hojeISO();
   if (pausaDe(k) && retomarPausa(k)) return;
-  comecarDose();
+  if (pausaDe('dose1:' + h) && retomarPausa('dose1:' + h)) return;
+  const st = temaDaDose(), et = etapaDose(st);
+  if (et === 'aula') { folhaAula(st.id, { estudado: true, hoje: true }); return; }
+  if (et === '2') { fixarDose(); return; }
+  if (et === '1') {
+    const ids = novasDoTema(st.id).sort((a, b) => a.d - b.d).slice(0, mistura().pre).map((q) => q.id);
+    S.perfil.feitos['dose-st:' + h + ':' + st.id] = 1;
+    iniciarSessao({ modo: 'treino', ids, titulo: 'Dose · 1 de 3 · ' + st.nome, dia: 'dose1:' + h, novo: true });
+    return;
+  }
+  sessaoDose(selecionarDose(), 'Dose de hoje');
 }
-function comecarDose() {
-  const itens = selecionarDose();
+function sessaoDose(itens, titulo) {
   if (!itens.length) { avisar('!', 'Sem itens', 'Não há questões para a dose agora.'); return; }
-  iniciarSessao({ modo: 'treino', ids: itens.map((q) => q.id), gemeos: true, titulo: 'Dose da manhã', dia: chaveDose(), novo: true });
+  iniciarSessao({ modo: 'treino', ids: itens.map((q) => q.id), gemeos: true, titulo, dia: chaveDose(), novo: true });
+}
+// Terceira etapa: o mesmo tema outra vez, agora com a aula lida, português e a revisão. O que faltar vira nova solta
+function fixarDose() {
+  const k = chaveDose(), st = temaDaDose(), m = mistura();
+  if (pausaDe(k) && retomarPausa(k)) return;
+  if (!st) { sessaoDose(selecionarDose(), 'Dose de hoje'); return; }
+  const usados = new Set(), tema = novasDoTema(st.id).slice(0, m.fixa);
+  tema.forEach((q) => usados.add(q.id));
+  const linguas = linguasDaDose(m.lp, usados), volta = voltaDaDose(m.rev, m.err, usados);
+  const soltas = novasSoltas(DOSE_N - m.pre - tema.length - linguas.length - volta.length, usados);
+  sessaoDose(tema.concat(soltas, linguas, volta), 'Dose · 3 de 3 · ' + st.nome);
 }
 function comecarDoseMinima() {
   const k = chaveDoseMin();
   if (pausaDe(k) && retomarPausa(k)) return;
   // Três novas, no peso da prova, e duas das que venceram com erro: antes eram cinco erros, e quem só estuda à noite
   // nunca via matéria nova
-  const usados = new Set(), erros = porPeso(errosParaDose(Q.length, usados, true)).slice(0, DOSE_MIN_ERROS), novas = [];
+  const usados = new Set(), erros = porPeso(segurarBase(errosParaDose(Q.length, usados, true))).slice(0, DOSE_MIN_ERROS), novas = [];
   erros.forEach((q) => usados.add(q.id));
   for (const [d] of pesosDose().sort((a, b) => b[1] - a[1])) {
     if (novas.length >= DOSE_MIN - erros.length) break;
@@ -384,7 +410,7 @@ function comecarDoseMinima() {
     if (q) { usados.add(q.id); novas.push(q); }
   }
   const itens = novas.concat(erros);
-  if (!itens.length) { comecarDose(); return; }
+  if (!itens.length) { sessaoDose(selecionarDose(), 'Dose de hoje'); return; }
   iniciarSessao({ modo: 'treino', ids: itens.map((q) => q.id), gemeos: true, titulo: 'Dose mínima', dia: k, novo: true });
 }
 // Passo de cards do roteiro: os vencidos, até CARDS_DIA por vez
@@ -474,4 +500,12 @@ function encerrarPorCansaco() {
   if (!sessao) return;
   sessao.ids = sessao.ids.slice(0, sessao.i + 1);
   finalizar();
+}
+
+/* ---------- Teste da base de Proteção de Dados ---------- */
+function comecarTesteBase() {
+  if (pausaDe('base-pd') && retomarPausa('base-pd')) return;
+  const itens = itensTesteBase();
+  if (!itens.length) { avisar('!', 'Sem itens', 'Não há questões vencidas de Proteção de Dados.'); return; }
+  iniciarSessao({ modo: 'treino', ids: embaralhar(itens).map((q) => q.id), gemeos: true, titulo: 'Teste da base · Proteção de Dados', dia: 'base-pd', novo: true });
 }

@@ -40,7 +40,7 @@ function escolhasProntas() {
   // tira pontos e o tema do dia; depois o acervo (erradas, inéditos) e o simulado, de 30 itens por padrão: com pouco
   // tempo de estudo na semana, a prova inteira de 3h30 vira adiamento. A prova inteira fica a um toque, logo abaixo
   const venc = listaVencida().length + manutencaoHoje().length;
-  if (venc) { const pv = pausaDe('rev'); html += escolha('data-acao="iniciar-revisao"', pv ? 'Continuar · lista curta' : 'Lista curta vencida', pv ? resumoPausa(pv) : 'Os erros que voltam hoje, ' + Math.min(venc, REV_SESSAO) + ' por vez', venc, 'principal'); }
+  if (venc) { const pv = pausaDe('rev'); html += escolha('data-acao="iniciar-revisao"', pv ? 'Continuar · lista curta' : 'Lista curta vencida', pv ? resumoPausa(pv) : 'Os erros que voltam hoje, ' + Math.min(venc, revSessao()) + ' por vez', venc, 'principal'); }
   if (mr) { const pd = pausaDe('disc:' + mr.d); html += escolha('data-acao="treinar-disciplina" data-d="' + esc(mr.d) + '"', pd ? 'Continuar · ' + mr.nome : 'A matéria que mais tira pontos', pd ? resumoPausa(pd) : mr.nome + ', ' + mr.motivo, 20); }
   if (bsTema.length) { const pt = pausaDe('tema:' + h), nome = doDia ? 'Tema de hoje' : 'Temas da semana'; html += escolha('data-acao="treinar-tema"', pt ? 'Continuar · ' + nome.toLowerCase() : nome, pt ? resumoPausa(pt) : bsTema.slice(0, 3).map(nomeBloco).join(', ') + (bsTema.length > 3 ? ' e mais ' + (bsTema.length - 3) : ''), 20); }
   if (nErr) { const pe = pausaDe('erradas'); html += escolha('data-acao="treinar-erradas"', pe ? 'Continuar · minhas erradas' : 'Minhas erradas', pe ? resumoPausa(pe) : 'Todas as que você já errou, inclusive as que já saíram da lista curta, 20 por vez', nErr); }
@@ -51,12 +51,12 @@ function escolhasProntas() {
     '<button class="linkish pequeno escolha-descartar" data-acao="simulado-oficial-120">Ou a prova inteira: ' + TOTAL_PROVA + ' itens · ' + esc(duracaoProva()) + '</button></div>';
   return '<div class="escolhas" role="group" aria-label="Escolhas prontas">' + html + '</div>';
 }
-// Quantas provas inteiras inéditas a reserva garante em cada disciplina do edital, contra os domingos que faltam
+// Quantas provas inteiras inéditas a reserva garante em cada disciplina do edital, contra as que o plano ainda marca
 function linhaReservaSimulado() {
   if (editalProprio()) return '';
   const r = reservaSimulado(), curtas = ESTIMATIVA_ITENS.filter((e) => r.por[e.sigla].semanas < r.sem);
-  return '<p class="pequeno reserva-sim"><b>Reserva de simulado: ' + pl(r.sem, 'semana garantida', 'semanas garantidas') + ' por disciplina</b>' + (curtas.length ? ', exceto ' + curtas.map((e) => e.sigla + ' (' + r.por[e.sigla].semanas + ')').join(', ') : '') +
-    '. Cada domingo até a prova, a prova inteira sai com itens inéditos guardados só para ela, nas cotas da estimativa e na ordem do caderno.</p>';
+  return '<p class="pequeno reserva-sim"><b>Reserva de simulado: ' + pl(r.sem, 'prova inteira garantida', 'provas inteiras garantidas') + ' por disciplina</b>' + (curtas.length ? ', exceto ' + curtas.map((e) => e.sigla + ' (' + r.por[e.sigla].semanas + ')').join(', ') : '') +
+    '. Cada prova inteira do plano sai com itens inéditos guardados só para ela, nas cotas da estimativa e na ordem do caderno.</p>';
 }
 function renderQuestoes() {
   const modo = UI.modo;

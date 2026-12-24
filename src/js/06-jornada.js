@@ -490,7 +490,15 @@ function proximaAtividade(opts) {
   const hora = new Date().getHours(), d = S.perfil.dias[hojeISO()] || {};
   if (!doseFeita()) {
     const pDose = pausaDe(chaveDose()), pMin = pausaDe(chaveDoseMin());
-    if (hora < HORA_NOITE || pDose) return { id: 'dose', titulo: hora < 12 ? 'Dose da manhã' : 'Dose de hoje', sub: pDose ? 'Continuar · ' + resumoPausa(pDose) : DOSE_N + ' questões: matéria nova primeiro, mais ' + (blocoForaDoFoco('ingles') ? 'português' : 'línguas'), min: 20, acao: 'dose', kicker: 'O essencial de hoje' };
+    const p1 = pausaDe('dose1:' + hojeISO()), st = temaDaDose(), et = etapaDose(st), m = mistura(), tit = hora < 12 ? 'Dose da manhã' : 'Dose de hoje';
+    const come = et === 'aula' || et === '2', base = { id: 'dose', acao: 'dose', kicker: 'O essencial de hoje' };
+    if (hora < HORA_NOITE || pDose || p1 || come) {
+      if (pDose || p1) return Object.assign(base, { titulo: tit, min: 20, sub: 'Continuar · ' + resumoPausa(pDose || p1) });
+      if (et === '1') return Object.assign(base, { titulo: tit, min: 20, sub: st.nome + ': ' + m.pre + ' questões, a aula e mais ' + (DOSE_N - m.pre) });
+      if (et === 'aula' && !pular.includes('aula-folha')) return Object.assign(base, { titulo: 'Aula da dose', min: 6, sub: st.nome, acao: 'aula-folha', dados: { st: st.id, marca: '1' } });
+      if (come) return Object.assign(base, { titulo: 'Fechar a dose', min: minItens(DOSE_N - m.pre), sub: 'O mesmo tema, português e revisão: ' + (DOSE_N - m.pre) + ' questões', acao: 'dose-fixar' });
+      return Object.assign(base, { titulo: tit, min: 20, sub: DOSE_N + ' questões de várias matérias, com português e revisão' });
+    }
     // À noite, cinco itens bastam; num dia que já rendeu (o simulado do sábado), nem isso: a dose fica como opção
     if (pMin || (d.r || 0) < DOSE_N) return { id: 'dose-min', titulo: 'Dose mínima', sub: pMin ? 'Continuar · ' + resumoPausa(pMin) : 'Três novas e duas que você errou', min: 5, acao: 'dose-minima', kicker: 'Noite · cinco itens bastam' };
   }
@@ -508,7 +516,7 @@ function proximaAtividade(opts) {
   }
   // Roteiro feito e ainda há vencidas: uma sessão extra de revisão, uma vez (depois, o resto volta amanhã)
   const venc = listaVencida().length;
-  if (venc && (d.rv || 0) + (d.m || 0) < 2 * REV_SESSAO) return { id: 'revisao', titulo: 'Revisão extra', sub: pl(venc, 'questão vencida', 'questões vencidas') + ' na lista curta', min: minItens(Math.min(venc, REV_SESSAO)), acao: 'iniciar-revisao', kicker: 'Se sobrar energia' };
+  if (venc && (d.rv || 0) + (d.m || 0) < 2 * revSessao()) return { id: 'revisao', titulo: 'Revisão extra', sub: pl(venc, 'questão vencida', 'questões vencidas') + ' na lista curta', min: minItens(Math.min(venc, revSessao())), acao: 'iniciar-revisao', kicker: 'Se sobrar energia' };
   return null;
 }
 function dadosAttr(dados) { return Object.entries(dados || {}).map(([k, v]) => ' data-' + k + '="' + esc(String(v)) + '"').join(''); }
@@ -587,7 +595,7 @@ function maiorRetorno() {
 function blocoMais15(at) {
   const opc = [], mr = maiorRetorno(), venc = listaVencida().length;
   if (mr && at.acao !== 'treinar-disciplina') opc.push('<button class="opcao15" data-acao="treinar-disciplina" data-d="' + esc(mr.d) + '"><b>' + esc(mr.nome) + '</b><span>' + esc(mr.motivo) + ' · 20 itens</span></button>');
-  if (venc && at.acao !== 'iniciar-revisao') opc.push('<button class="opcao15" data-acao="iniciar-revisao"><b>Lista curta</b><span>' + pl(venc, 'questão vencida', 'questões vencidas') + ' · ' + Math.min(venc, REV_SESSAO) + ' por vez</span></button>');
+  if (venc && at.acao !== 'iniciar-revisao') opc.push('<button class="opcao15" data-acao="iniciar-revisao"><b>Lista curta</b><span>' + pl(venc, 'questão vencida', 'questões vencidas') + ' · ' + Math.min(venc, revSessao()) + ' por vez</span></button>');
   if (!opc.length) return '';
   return '<div class="mais15"><span class="rotulo">Se tiver mais 15 min</span>' + opc.join('') + '</div>';
 }
@@ -672,7 +680,7 @@ function renderHoje() {
     contagemInscricao(contagem, dataCurta) +
     contagem(faltaPr, faltaPr > 0 ? (oficial ? 'dias até a prova, ' + dataCurta(dProva) + '.' : encaixeValido(S.perfil.encaixe) ? 'dias até a prova do plano encaixado, ' + dataCurta(dProva) + ' (a do edital é ' + dataCurta(cr.prova) + '; volte ao plano original em Mais → Plano).' : 'dias até a prova provável, domingo ' + dataCurta(dProva) + ' (três meses depois do edital; troque pela data oficial em Ajustes → Edital e prova).') : faltaPr === 0 ? 'Hoje é o dia da prova. Boa prova!' : 'A data ' + (oficial ? '' : 'estimada ') + 'da prova (' + dataCurta(dProva) + ') passou.') + previa + '</div>';
   // Sessões guardadas que não têm botão próprio no roteiro (o dia, as intercaladas e a trilha de hoje já mostram Continuar)
-  const fora = new Set(['i:' + h, chaveDose(h), chaveDoseMin(h)]);
+  const fora = new Set(['i:' + h, chaveDose(h), chaveDoseMin(h), 'dose1:' + h]);
   if (ctx.tipo === 'dia') fora.add(ctx.dia.data);
   // num dia de subtema, o roteiro tem botão só para o pré-teste; a prática guardada continua na lista
   const stH = subtemaDoDia(), diaSt = ctx.tipo === 'dia' && ctx.dia.modo === 'treino' && stDoDia(ctx.dia);
@@ -724,7 +732,7 @@ function iniciarDia(data) {
   if (dia.modo === 'revisao') {
     if (!listaVencida().length && !manutencaoHoje().length) { iniciarSessao({ modo: 'treino', n: Math.min(dia.n, 20), blocos: blocosDaSemana(dia), filtro: 'mistas', titulo, dia: dia.data, guiado: true }); return; }
     // Dia de revisão do plano (24/12/2026): dez novas da semana e só então a revisão, numa sessão curta
-    const rev = embaralhar(listaVencida().concat(manutencaoHoje()).slice(0, REV_SESSAO)), usados = new Set(rev.map((q) => q.id));
+    const rev = embaralhar(listaVencida().concat(manutencaoHoje()).slice(0, revSessao())), usados = new Set(rev.map((q) => q.id));
     const pool = blocosDaSemana(dia).flatMap((b) => POR_BLOCO.get(b) || []).filter((q) => !usados.has(q.id) && !q.al && itemNoEdital(q));
     iniciarSessao({ modo: 'treino', ids: selecionar(pool, 10, 'novas').concat(rev).map((q) => q.id), titulo, dia: dia.data });
     return;
@@ -753,7 +761,7 @@ function nItensDoDia(dia) {
   // cronograma (de 50 a 120 itens) para 30 e dava o dia por feito: a pessoa chegaria à prova sem
   // ter feito uma única prova inteira cronometrada, com o painel marcando o plano como cumprido.
   if (dia.modo === 'simulado') return dia.n;
-  if (dia.modo !== 'treino') return 10 + REV_SESSAO;
+  if (dia.modo !== 'treino') return 10 + revSessao();
   return nPreTeste();
 }
 

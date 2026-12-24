@@ -86,7 +86,7 @@ async function executarAcao(a, alvo) {
       break;
     }
     case 'equipar': { const it = IR.get(alvo.dataset.item); if (it && rpg().inv[it.id]) { rpg().eq[it.slot] = it.id; Store.salvar('perfil'); renderMais(); } break; }
-    case 'iniciar-revisao': iniciarSessao({ modo: 'revisao', n: REV_SESSAO, chave: 'rev' }); break;
+    case 'iniciar-revisao': iniciarSessao({ modo: 'revisao', n: revSessao(), chave: 'rev' }); break;
     case 'intercaladas': if (retomarPausa('i:' + hojeISO())) break; iniciarSessao({ modo: 'treino', intercalado: true, n: nIntercaladas(), titulo: 'Questões intercaladas', dia: 'i:' + hojeISO() }); break;
     case 'treino-rapido': {
       // Com data-d (o dia sem plano de quem já tem histórico), só os blocos da disciplina, sem os dominados
@@ -189,6 +189,8 @@ async function executarAcao(a, alvo) {
       break;
     }
     case 'dose': abrirDose(); break;
+    case 'dose-fixar': fixarDose(); break;
+    case 'teste-base': comecarTesteBase(); break;
     case 'dose-minima': comecarDoseMinima(); break;
     case 'cards-5min': cards5min(); break;
     case 'cards-dia': cardsDoDia(); break;

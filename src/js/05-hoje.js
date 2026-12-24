@@ -101,7 +101,7 @@ function roteiroHoje() {
   // Revisão espaçada (~10 min): questões vencidas e manutenção
   // Feita quando a fila zera ou quando já se revisou uma sessão inteira hoje: com fila longa, o passo de ~10 min não
   // pode exigir várias sessões no mesmo dia, senão o roteiro fica parado nele
-  const revistos = (d.rv || 0) + (d.m || 0), revFeita = (venc === 0 && manut === 0) || revistos >= REV_SESSAO;
+  const revistos = (d.rv || 0) + (d.m || 0), revFeita = (venc === 0 && manut === 0) || revistos >= revSessao();
   // Questões do tema / pré-teste (~15 min)
   let qTemaFeita = false;
   let qTemaBtns = '';
@@ -198,17 +198,25 @@ function roteiroHoje() {
   });
 
   // A revisão vem depois da matéria nova (24/12/2026): na frente, ela tomava o tempo de quem estuda pouco por dia
-  passos.push({
-    titulo: 'Revisão espaçada (~10 min)',
+  // Centenas de vencidas da base antiga: uma vez, o teste de 30 no lugar da revisão
+  if (basePendente()) passos.push({
+    titulo: 'Teste da base (~' + minItens(BASE_N) + ' min)', feito: false, rev: true,
+    sub: BASE_N + ' questões de Proteção de Dados',
+    go: { acao: 'teste-base' }, min: minItens(BASE_N),
+    texto: 'Você tem muitas revisões vencidas de Proteção de Dados. Em vez de rever todas, responda ' + BASE_N + ', espalhadas pela matéria: com ' + Math.round(BASE_OK * 100) + '% de acerto, as antigas passam a no máximo ' + BASE_DIA + ' por dia. Abaixo disso, voltam só os pontos em que você errou ou que o teste não alcançou.',
+    botoes: '<button class="btn pequeno primario" data-acao="teste-base">' + esc(rotuloPausa('base-pd', 'Fazer o teste · ' + BASE_N + ' questões')) + '</button>'
+  });
+  else passos.push({
+    titulo: 'Revisão espaçada (~10 min)', rev: true,
     feito: revFeita,
-    go: { acao: 'iniciar-revisao' }, min: minItens(Math.min(venc + manut, REV_SESSAO) || 5),
+    go: { acao: 'iniciar-revisao' }, min: minItens(Math.min(venc + manut, revSessao()) || 5),
     texto: (venc || manut)
-      ? [venc ? pl(venc, 'questão da lista curta', 'questões da lista curta') : '', manut ? pl(manut, 'item de manutenção', 'itens de manutenção') : ''].filter(Boolean).join(', ') + '.' + (venc + manut > REV_SESSAO ? ' Cada sessão traz ' + REV_SESSAO + ', primeiro os erros mais recentes e os que estão perto de sair da lista; o resto vem na próxima.' : '')
+      ? [venc ? pl(venc, 'questão da lista curta', 'questões da lista curta') : '', manut ? pl(manut, 'item de manutenção', 'itens de manutenção') : ''].filter(Boolean).join(', ') + '.' + (venc + manut > revSessao() ? ' Cada sessão traz ' + revSessao() + ', primeiro os erros mais recentes e os que estão perto de sair da lista; o resto vem na próxima.' : '')
       : 'Memória em dia! Nenhum item pendente de revisão para agora.',
     // A sessão traz até REV_SESSAO itens: com fila maior, o botão diz isso, para a revisão não parecer um bloco só
     // Sessão do dia feita com fila sobrando: o resto fica para amanhã, e o roteiro manda seguir (o uso mostrou dias
     // inteiros só revisando, sem chegar ao tema); revisar mais continua possível, sem destaque
-    botoes: venc + manut ? (revFeita ? '<p class="pequeno mudo">Revisão de hoje feita. As ' + (venc + manut) + ' restantes voltam nos próximos dias.</p><button class="btn pequeno" data-acao="iniciar-revisao">Revisar mais (opcional)</button>' : '<button class="btn pequeno primario" data-acao="iniciar-revisao">' + (venc + manut > REV_SESSAO ? 'Revisar ' + REV_SESSAO + ' de ' + (venc + manut) : 'Revisar questões (' + (venc + manut) + ')') + '</button>') : ''
+    botoes: venc + manut ? (revFeita ? '<p class="pequeno mudo">Revisão de hoje feita. As ' + (venc + manut) + ' restantes voltam nos próximos dias.</p><button class="btn pequeno" data-acao="iniciar-revisao">Revisar mais (opcional)</button>' : '<button class="btn pequeno primario" data-acao="iniciar-revisao">' + (venc + manut > revSessao() ? 'Revisar ' + revSessao() + ' de ' + (venc + manut) : 'Revisar questões (' + (venc + manut) + ')') + '</button>') : ''
   });
 
   // Treino intercalado: todo dia, com o que falta para a prática chegar ao peso de cada matéria na prova
@@ -237,23 +245,26 @@ function roteiroHoje() {
   });
 
   // Discursiva: no dia que o plano marca (e nos dias longos, um esboço ou o espelho)
+  // Dia de esqueleto (campo esq do plano): só a estrutura, em 10 minutos; o texto inteiro da semana é o do domingo
+  const esq = !dd && dia && dia.esq ? TEMAS_DISC.find((t) => t.id === dia.esq) : null;
   const discOk = (dd ? discFeita(dd) : false) || (d.t && (d.t.d || 0) >= 300) || discSalvaHoje();
-  const tDisc = dd ? temaDisc(dd) : TEMAS_DISC[0], atrDisc = dd ? pendencias().filter((x) => x.disc).length : 0;
+  const tDisc = dd ? temaDisc(dd) : esq || TEMAS_DISC[0], atrDisc = dd ? pendencias().filter((x) => x.disc).length : 0;
   // No dia do plano, o texto inteiro no tempo sugerido do tema (redação e situação-problema do edital: 40 a 45 min)
   const minDisc = (tDisc && Number(tDisc.minutos)) || 40;
-  if (dd || longo) passos.push({
-    titulo: dd ? 'Discursiva do dia (~' + minDisc + ' min)' : 'Discursiva ou espelho (~10 min)',
+  if (dd || esq || longo) passos.push({
+    titulo: dd ? 'Discursiva do dia (~' + minDisc + ' min)' : esq ? 'Discursiva: só o esqueleto (~10 min)' : 'Discursiva ou espelho (~10 min)',
     feito: discOk,
     go: { acao: 'disc-dia', dados: { t: (tDisc && tDisc.id) || 'sancoes' } }, min: dd ? minDisc : 10,
     texto: dd
       ? 'Tema do dia: ' + (tDisc ? tDisc.titulo : 'Tema do edital') + '. Escreva o texto inteiro, como na prova' + (tDisc && tDisc.linhas ? ' (até ' + tDisc.linhas + ' linhas)' : '') + ', e corrija pelos quesitos: a discursiva vale 3 vezes na nota final.' + (atrDisc ? ' Há ' + pl(atrDisc, 'discursiva atrasada', 'discursivas atrasadas') + ': cada uma salva dá baixa primeiro na de hoje e depois na mais antiga.' : '')
+      : esq ? 'Tema: ' + esq.titulo + '. Escreva só a tese, os tópicos na ordem dos quesitos e a norma de cada um, sem redigir. Depois compare com o espelho.'
       : 'Pratique a estruturação de tópicos e o padrão de resposta Cebraspe de um tema da ANPD.',
     botoes: '<button class="btn pequeno' + (intFeita && !discOk ? ' primario' : '') + '" data-acao="disc-dia" data-t="' + esc((tDisc && tDisc.id) || 'sancoes') + '">Escrever / Ver espelho</button>'
   });
 
   // No dia que o plano marca, a discursiva sobe para antes da revisão: no fim da fila, ela nunca chegava a ser escrita
-  if (dd) {
-    const iD = passos.findIndex((p) => p.titulo.startsWith('Discursiva')), iR = passos.findIndex((p) => p.titulo.startsWith('Revisão'));
+  if (dd || esq) {
+    const iD = passos.findIndex((p) => p.titulo.startsWith('Discursiva')), iR = passos.findIndex((p) => p.rev);
     if (iD > iR && iR >= 0) passos.splice(iR, 0, passos.splice(iD, 1)[0]);
   }
   let n = 0;

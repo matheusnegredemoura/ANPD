@@ -24,6 +24,16 @@ async function responderTudo(p) {
   }
 }
 
+// Da primeira sessão da dose até o fim da terceira etapa: segue para a aula, lê até o fim e segue para a fixação
+async function restoDaDose(p, seguir) {
+  await responderTudo(p);
+  await seguir('#sessao .fim-etapa .seguir');
+  await p.waitForSelector('#folha:not([hidden]) .licao');
+  for (let i = 0; i < 30 && (await p.locator('#folha [data-acao="aula-parte"][data-d="1"]:visible').count()); i++) await p.locator('#folha [data-acao="aula-parte"][data-d="1"]:visible').last().click();
+  await seguir('#folha .fim-etapa .seguir');
+  await responderTudo(p);
+}
+
 await passo('a fila do dia: dose primeiro, depois as questões do tema, depois um artigo crônico; 1 toque para começar e 1 por transição', async () => {
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 8, itens, perfilExtra: base });
   let toques = 0;
@@ -34,7 +44,7 @@ await passo('a fila do dia: dose primeiro, depois as questões do tema, depois u
   conferir('o roteiro fica como link', (await p.locator('#vista-hoje .cartao.hero .linkish[data-acao="abrir-roteiro-hoje"]').count()) === 1);
 
   await tocar('#vista-hoje .cartao.hero .estudar');
-  await responderTudo(p);
+  await restoDaDose(p, tocar);
   const seg0 = (await p.textContent('#sessao .fim-etapa .seguir')).trim();
   conferir('fim da dose: Seguir para a matéria do dia, e não para o erro antigo', /^Seguir: .+ · ~\d+ min$/.test(seg0) && !/Ler o art|Revisão/.test(seg0), seg0);
   await tocar('#sessao .fim-etapa .seguir');
@@ -54,7 +64,7 @@ await passo('a fila do dia: dose primeiro, depois as questões do tema, depois u
   await p.waitForTimeout(300);
   const abriu = (await p.locator('#sessao:not([hidden])').count()) + (await p.locator('#folha:not([hidden])').count()) + (await p.evaluate(() => document.querySelector('.aba.ativa, .aba[aria-current]')?.dataset.vista !== 'hoje' ? 1 : 0));
   conferir('o passo do roteiro abriu direto', abriu >= 1);
-  conferir('4 toques: 1 para começar e 1 por transição (dose → tema → artigo → roteiro)', toques === 4, String(toques));
+  conferir('6 toques: 1 para começar e 1 por transição (questões → aula → fixação → tema → artigo → roteiro)', toques === 6, String(toques));
   const feitos = await p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).perfil.feitos);
   conferir('a dose ficou marcada', Object.keys(feitos).some((k) => k.startsWith('dose:')));
   conferir('sem erros na página', !erros.length, erros.join(' | '));
@@ -64,7 +74,7 @@ await passo('a fila do dia: dose primeiro, depois as questões do tema, depois u
 await passo('Parar por hoje: volta a Hoje sem perder nada, e o botão aponta a próxima', async () => {
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 8, itens, perfilExtra: base });
   await p.click('#vista-hoje .cartao.hero .estudar');
-  await responderTudo(p);
+  await restoDaDose(p, (sel) => p.click(sel));
   await p.click('#sessao .fim-etapa [data-acao="fechar-sessao"]');
   await p.waitForTimeout(300);
   conferir('a sessão fechou', await p.locator('#sessao').isHidden());
