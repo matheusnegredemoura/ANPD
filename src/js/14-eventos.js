@@ -424,14 +424,15 @@ async function executarAcao(a, alvo) {
     case 'recomeco-desfazer': (S.perfil.recomecos || []).pop(); Store.salvar('perfil'); aplicarPlano(); pendCache = null; renderTudo(); avisar('✓', 'Recomeço desfeito', 'O plano voltou às datas anteriores.'); break;
     case 'plano-original': S.perfil.encaixe = null; Store.salvar('perfil'); renderTudo(); avisar('✓', 'Plano original', 'O cronograma voltou a ser o do edital, com a prova em 18/04/2027.'); break;
     case 'backup-baixar': {
-      const r = await salvarArquivo('painel-anpd-backup-' + hojeISO() + '.json', backupTexto());
+      const nota = origemBackup(await Store.atualizar());
+      const r = await salvarArquivo(nomeBackup(), backupTexto(), resumoBackup(S.perfil, S.itens) + '.' + nota);
       if (r === true) marcarBackup();
       else if (r === null) mostrarTexto(document.getElementById('zona-backup') ? 'zona-backup' : null, backupTexto(), 'O download não está disponível aqui. Copie o texto e guarde num arquivo .json.');
       break;
     }
     case 'danificado-baixar': { const t = copiaDanificada(); if (t && (await salvarArquivo('painel-anpd-copia-danificada.txt', t)) === null) mostrarTexto('zona-backup', t, 'Copie e guarde este texto: é a cópia que o painel não conseguiu ler.'); break; }
-    case 'backup-copiar-hoje': mostrarTexto(null, backupTexto(), 'Copie e guarde este texto (num e-mail para você mesmo, por exemplo). Para restaurar, cole-o em Mais → Ajustes e escolha Juntar.'); break;
-    case 'backup-mostrar': mostrarTexto('zona-backup', backupTexto(), 'Copie e guarde este texto. Para restaurar, cole-o em “Ou restaurar colando o texto do backup”, aqui mesmo.'); break;
+    case 'backup-copiar-hoje': await Store.atualizar(); mostrarTexto(null, backupTexto(), 'Copie e guarde este texto (num e-mail para você mesmo, por exemplo). Para restaurar, cole-o em Mais → Ajustes e escolha Juntar.'); break;
+    case 'backup-mostrar': await Store.atualizar(); mostrarTexto('zona-backup', backupTexto(), 'Copie e guarde este texto. Para restaurar, cole-o em “Ou restaurar colando o texto do backup”, aqui mesmo.'); break;
     case 'backup-colado': { const t = document.getElementById('texto-backup'); if (!t || !t.value.trim()) avisar('!', 'Nada colado', 'Cole o texto do backup no campo acima.'); else restaurar(t.value); break; }
     case 'backup-juntar': {
       const d = backupPendente;

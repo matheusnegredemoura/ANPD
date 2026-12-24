@@ -36,7 +36,7 @@ async function cenario(nome, { nuvem, tNuvem, local, ui, atrasoMs = 0, acao, epN
     // Como no claude.ai: o documento lido do banco vem congelado, inclusive por dentro
     const congelar = (o) => { if (o && typeof o === 'object') { Object.values(o).forEach(congelar); Object.freeze(o); } return o; };
     const doc = (n) => ({
-      get: async () => { await espera(atrasoMs); const d = window.__nuvem[n]; return { exists: !!d, data: () => (d ? congelar({ dev: 'outro', t: tNuvem, v: 3, ep: epNuvem || 0, dados: JSON.parse(JSON.stringify(d)) }) : null) }; },
+      get: async () => { await espera(atrasoMs); const d = window.__nuvem[n]; return { exists: !!d, data: () => (d ? congelar({ dev: 'outro', t: window.__tNuvem || tNuvem, v: 3, ep: epNuvem || 0, dados: JSON.parse(JSON.stringify(d)) }) : null) }; },
       set: async (v) => { if (window.__falhaSet) throw Object.assign(new Error('falha'), { code: window.__falhaSet }); window.__sets.push(n); window.__nuvem[n] = JSON.parse(JSON.stringify(v.dados)); },
       onSnapshot: (ok, err) => { const a = { n, ok, err, viva: true }; window.__ass.push(a); return () => { a.viva = false; }; },
     });
@@ -273,6 +273,29 @@ await cenario('Conta mais nova com o dia de hoje: leitura e baixa de dia ficam g
     conferir('a escuta refeita traz o que o outro aparelho gravou', (await xpLocal(p)) === 4321, String(await xpLocal(p)));
   });
 }
+
+// 24/12/2026: o backup saía do que estava aberto na tela, sem reler a conta. Aqui a escuta não avisou do que o outro
+// aparelho gravou, e o arquivo tem de trazê-lo mesmo assim, com um nome que não se repete no dia
+await cenario('Baixar backup relê a conta antes de montar o arquivo', {
+  nuvem: nuvemBase, tNuvem: agora - 3600e3, local: null, ui: null,
+}, async (r, p) => {
+  await p.evaluate(() => {
+    const use = window.claude.use;
+    window.claude.use = async (n) => (n === 'downloads' ? { save: async (x) => { window.__arq = x; return { status: 'saved' }; } } : use(n));
+    window.__nuvem.perfil.xp = 9876;
+    window.__nuvem.perfil.dias['2026-10-05'] = { r: 44, c: 30, e: 14, b: 0, xp: 0, k: 0, nc: 0 };
+    window.__tNuvem = Date.now() + 1000;
+  });
+  await p.click('.aba[data-vista="mais"]');
+  await p.click('#vista-mais [data-acao="mais"][data-sub="ajustes"]');
+  await p.click('#vista-mais [data-acao="backup-baixar"]');
+  await p.waitForFunction(() => window.__arq, null, { timeout: 8000 });
+  const a = await p.evaluate(() => ({ nome: window.__arq.filename, d: JSON.parse(window.__arq.data) }));
+  conferir('o arquivo traz o que o outro aparelho gravou', a.d.perfil.xp === 9876 && !!a.d.perfil.dias['2026-10-05'], String(a.d.perfil.xp));
+  conferir('o nome leva a hora', /^painel-anpd-backup-\d{4}-\d{2}-\d{2}-\d{2}h\d{2}\.json$/.test(a.nome), a.nome);
+  const aviso = await p.evaluate(() => document.body.innerText);
+  conferir('o aviso diz o último estudo do arquivo', /Último estudo: 05\/10 \(44 itens\)/.test(aviso));
+});
 
 await browser.close();
 console.log('');

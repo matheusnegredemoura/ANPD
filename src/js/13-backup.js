@@ -3,11 +3,22 @@ let backupPendente = null;
 function backupTexto() {
   return JSON.stringify({ app: 'painel-anpd', versao: 3, exportado: new Date().toISOString(), perfil: S.perfil, itens: S.itens, cards: S.cards, simulados: S.simulados, pesquisa: S.pesquisa, disc: S.disc, contestacoes: CONTEST });
 }
-async function salvarArquivo(nome, conteudo) {
+// O que o arquivo traz, em uma linha: o último dia de estudo e o tamanho do histórico, para conferir sem abrir
+function resumoBackup(perfil, itens) {
+  const u = Object.entries(perfil.dias || {}).filter(([, d]) => d && d.r).map(([k]) => k).sort().pop(), n = Object.keys(itens || {}).length;
+  return (u ? 'Último estudo: ' + fmtData(u, { day: '2-digit', month: '2-digit' }) + ' (' + pl(perfil.dias[u].r, 'item', 'itens') + ') · ' : '') + pl(n, 'questão', 'questões') + ' com histórico';
+}
+// Um nome por arquivo: com só a data, o segundo do dia ganhava "(1)" no aparelho e o mais antigo é que era aberto
+function nomeBackup() { return 'painel-anpd-backup-' + hojeISO() + '-' + new Date().toTimeString().slice(0, 5).replace(':', 'h') + '.json'; }
+// Fora do claude.ai (página do iPhone), o progresso é só o deste aparelho: o que foi estudado no Claude não está aqui
+function origemBackup(emDia) {
+  return emDia ? '' : Store.diag.claude ? ' A conta não respondeu: o arquivo tem só o que está neste aparelho.' : ' Só o que foi estudado neste endereço: o que está na sua conta do Claude se baixa pelo painel de lá.';
+}
+async function salvarArquivo(nome, conteudo, nota) {
   let dl = null;
   try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { dl = null; }
   if (dl) {
-    try { await dl.save({ filename: nome, data: conteudo }); avisar('↓', 'Arquivo pronto', nome); return true; }
+    try { await dl.save({ filename: nome, data: conteudo }); avisar('↓', 'Arquivo pronto', nota || nome); return true; }
     catch (e) { if (e && e.code === 'declined') return false; }
   }
   if (window.claude) return null;
@@ -18,7 +29,7 @@ async function salvarArquivo(nome, conteudo) {
     a.download = nome;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000); // o Safari do iPhone só lê o arquivo depois que a pessoa confirma
-    avisar('↓', 'Arquivo pronto', nome);
+    avisar('↓', 'Arquivo pronto', nota || nome);
     return true;
   } catch (e) { return null; }
 }
@@ -36,8 +47,10 @@ function restaurar(texto) {
   backupPendente = d;
   const z = document.getElementById('zona-backup');
   // Backup colado à mão ou editado pode vir sem a data; sem ela, fmtData escreveria "Invalid Date"
-  const quando = /^\d{4}-\d{2}-\d{2}/.test(String(d.exportado)) ? 'Backup de ' + esc(fmtData(String(d.exportado).slice(0, 10), { day: '2-digit', month: '2-digit', year: 'numeric' })) : 'Backup sem data';
-  const resumo = quando + ': ' + fmtNum(d.perfil.xp || 0) + ' XP, ' + pl(Object.keys(d.itens || {}).length, 'questão', 'questões') + ' e ' + pl(Object.keys(d.cards || {}).length, 'card', 'cards') + ' com histórico.';
+  // A hora gravada é a de Greenwich: depois das 21h, a data crua seria a do dia seguinte
+  const feito = new Date(d.exportado || NaN);
+  const quando = !isNaN(feito) ? 'Backup de ' + esc(fmtData(feito.toLocaleDateString('sv'), { day: '2-digit', month: '2-digit', year: 'numeric' })) : 'Backup sem data';
+  const resumo = quando + ': ' + fmtNum(d.perfil.xp || 0) + ' XP, ' + pl(Object.keys(d.itens || {}).length, 'questão', 'questões') + ' e ' + pl(Object.keys(d.cards || {}).length, 'card', 'cards') + ' com histórico. ' + esc(resumoBackup(d.perfil, d.itens).split(' · ').slice(0, -1).join('')) + '.';
   if (z) z.innerHTML = '<div class="cartao destaque"><p>' + resumo + '</p><p class="pequeno mudo">Juntar soma o backup ao que já está neste aparelho: nenhuma resposta, card ou dia de estudo se perde, e em cada item fica o registro mais recente. Substituir apaga o progresso deste aparelho e o da sua conta (vale para todos os aparelhos) e põe o do backup no lugar.</p><div class="linha-btns"><button class="btn primario" data-acao="backup-juntar">Juntar com este aparelho</button><button class="btn" data-acao="backup-substituir">Substituir tudo</button><button class="btn" data-acao="mais" data-sub="ajustes">Cancelar</button></div></div>';
 }
 

@@ -302,6 +302,34 @@ const Store = {
     this.cancelar[n] = null; this.escuta[n] = null;
     if (typeof off === 'function') { try { off(); } catch (e) { /* a escuta já tinha acabado */ } }
   },
+  // Cópia de um documento gravada por outro aparelho, vinda da escuta ou da releitura da conta
+  receber(n, d) {
+    if (!d || d.dev === this.dev) return;
+    // Com gravação pendente aqui, ou recém-feita (a do outro aparelho pode ter saído antes de ver a daqui), junta as
+    // duas; sem nada recente, adota a do outro aparelho
+    const recente = Date.now() - (this.tGravou[n] || 0) < 15000;
+    // Mudança daqui que não chegou à conta (a gravação falhou): junta, para a cópia do outro aparelho não apagá-la
+    const falta = (this.tLocal[n] || 0) > (this.ultimoT[n] || 0);
+    // Cópia de antes de zerar ou restaurar (época mais velha que a daqui) chegando atrasada: fica de fora
+    if ((d.ep || 0) < (S.perfil.ep || 0)) return;
+    const antes = JSON.stringify(this.dados(n));
+    if ((this.timer[n] || this.gravando[n] || recente || falta) && (d.ep || 0) === (S.perfil.ep || 0)) this.mesclar(n, d, true); else this.aplicar(n, d);
+    // A primeira notificação repete o que a leitura inicial já trouxe: sem mudança aqui, nada a redesenhar
+    if (JSON.stringify(this.dados(n)) !== antes) renderTudo();
+  },
+  // Relê a conta antes de exportar: a escuta pode ter caído com o painel em segundo plano, e o que foi estudado em outro
+  // aparelho ficaria fora do arquivo. Espera no máximo 4 s; devolve false se a conta não respondeu
+  async atualizar() {
+    const prazo = new Promise((ok) => setTimeout(() => ok(false), 4000));
+    const ler = async () => {
+      while (this.carregando) await new Promise((ok) => setTimeout(ok, 100));
+      if (this.modo !== 'nuvem') return false;
+      const snaps = await Promise.all(DOCS.map((n) => this.refs[n].get()));
+      this.lote(() => snaps.forEach((s, i) => this.receber(DOCS[i], lerDoc(s))));
+      return true;
+    };
+    try { return await Promise.race([ler(), prazo]); } catch (e) { return false; }
+  },
   assinar(n) {
     this.desassinar(n);
     const marca = {};
@@ -310,16 +338,7 @@ const Store = {
       if (this.escuta[n] !== marca) return;
       this.quedas[n] = 0;
       const d = lerDoc(s);
-      if (!d || d.dev === this.dev) return;
-      // Com gravação pendente aqui, ou recém-feita (a do outro aparelho pode ter saído antes de ver a daqui), junta as
-      // duas; sem nada recente, adota a do outro aparelho
-      const recente = Date.now() - (this.tGravou[n] || 0) < 15000;
-      // Cópia de antes de zerar ou restaurar (época mais velha que a daqui) chegando atrasada: fica de fora
-      if ((d.ep || 0) < (S.perfil.ep || 0)) return;
-      const antes = JSON.stringify(this.dados(n));
-      if ((this.timer[n] || this.gravando[n] || recente) && (d.ep || 0) === (S.perfil.ep || 0)) this.mesclar(n, d, true); else this.aplicar(n, d);
-      // A primeira notificação repete o que a leitura inicial já trouxe: sem mudança aqui, nada a redesenhar
-      if (JSON.stringify(this.dados(n)) !== antes) renderTudo();
+      this.receber(n, d);
     }, (e) => {
       console.warn('assinatura encerrada', n, e && e.code);
       if (this.escuta[n] !== marca) return;
