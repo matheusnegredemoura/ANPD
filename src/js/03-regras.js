@@ -262,10 +262,23 @@ function itensPlanoSemana() {
   const ini = diaNum(semanaAtual()), n = DIAS.filter((d) => diaNum(d.data) >= ini && diaNum(d.data) < ini + 7).reduce((a, d) => a + (d.n || 0), 0);
   return n || Math.round(planoPorSemana(null, null).n);
 }
-function marcarUso() { ultimoUso = Date.now(); }
+function marcarUso() { ultimoUso = Date.now(); acordarCronometro(); }
 function ocioso(k, agora) { return agora - ultimoUso > (k === 'l' ? OCIOSO_LER_S : OCIOSO_S) * 1000; }
 function fmtRelogio(seg) { const s = Math.floor(seg), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0'); }
 // Cronômetro da leitura e da discursiva: o tempo do dia nessa atividade, correndo enquanto conta, ou pausado
+// O relógio de 1 s só anda na leitura e na discursiva, com a tela à vista. Fora disso fica parado, e o próximo uso (toque,
+// tecla, rolagem) confere se já é hora de ligá-lo
+let cronoTimer = null, cronoEspera = null;
+function cronoAnda() { const k = atividadeAtual(); return !document.hidden && (k === 'l' || k === 'd') && !ocioso(k, Date.now()); }
+function acordarCronometro() {
+  if (cronoTimer || cronoEspera) return;
+  cronoEspera = setTimeout(() => {
+    cronoEspera = null;
+    atualizarCronometro();
+    if (cronoAnda()) cronoTimer = setInterval(() => { atualizarCronometro(); if (!cronoAnda()) pararCronometro(); }, 1000);
+  }, 250);
+}
+function pararCronometro() { clearInterval(cronoTimer); clearTimeout(cronoEspera); cronoTimer = cronoEspera = null; }
 function atualizarCronometro() {
   const el = document.getElementById('cronometro');
   if (!el) return;

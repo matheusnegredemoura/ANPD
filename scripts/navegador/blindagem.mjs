@@ -66,6 +66,16 @@ await Promise.all([
     conferir('texto livre com < e aspas intacto', g.disc['red-etica'].rascunho === bom.disc['red-etica'].rascunho && !!g.pesquisa['a < b']);
     await ctx.close();
   }),
+  passo('limpar este aparelho tira tudo do navegador', async () => {
+    const { ctx, p } = await abrir('');
+    await restaurar(p, 'x', []);
+    await p.locator('[data-acao="limpar-aparelho"]').evaluate((b) => b.click());
+    await p.locator('[data-acao="confirmar-limpar"]').evaluate((b) => b.click());
+    await p.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+    await p.waitForTimeout(400);
+    conferir('nenhuma chave do painel sobra', (await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('painel-anpd')))).length === 0);
+    await ctx.close();
+  }),
   passo('nada sai para a rede', async () => {
     const { ctx, p, rede } = await abrir('');
     for (const v of ['questoes', 'cards', 'lei', 'mais', 'hoje']) await p.click('.aba[data-vista="' + v + '"]');

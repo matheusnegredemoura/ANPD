@@ -341,3 +341,13 @@ test('português do zero: as 13 aulas têm questões e cabem nos dias que o plan
   assert.ok(dias.every((x) => d.trilhas.some((y) => y.id === x.trilha) && !x.st && x.modo !== 'simulado'), 'dia com trilha inexistente, com subtema fixo ou de simulado');
   assert.ok(dias.filter((x) => x.trilha === 'portugues').length >= t.subtemas.length);
 });
+
+const TETO_HTML = 49;
+// Catraca: cada escrita de HTML montado em texto é um lugar em que faltar esc() vira brecha. O número só pode cair; para
+// subir, confira que todo dado que entra passa por esc() e mude o teto aqui, de propósito
+test('pontos de escrita de HTML não aumentam sem revisão', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const pasta = new URL('../src/js/', import.meta.url);
+  const n = readdirSync(pasta).reduce((s, f) => s + (readFileSync(new URL(f, pasta), 'utf8').match(/\.(inner|outer)HTML\s*\+?=(?!=)|insertAdjacentHTML\(/g) || []).length, 0);
+  assert.ok(n <= TETO_HTML, n + ' pontos (teto ' + TETO_HTML + ')');
+});

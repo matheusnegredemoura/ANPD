@@ -1,16 +1,10 @@
 // Investigar, correção da discursiva e artigo em português claro com o Claude, usando um Claude simulado (nada é
 // enviado de verdade), e o caminho manual quando a página não tem o Claude.
-import { readFileSync } from 'node:fs';
 import { APP, abrirNavegador, foto, placar, vigiarErros } from './comum.mjs';
 
-// Um artigo ainda sem tradução escrita, na primeira destas normas que tiver algum: as traduções crescem, então a
-// escolha não fica fixa no teste
-const CLARO = JSON.parse(readFileSync(new URL('../../dados/claro.json', import.meta.url), 'utf8')).artigos;
-const ARQUIVO = { lei8112: 'lei8112', lei4320: 'lei4320', dl200: 'dl200', regimento: 'regimento-anpd' };
-const semTraducao = (lei) => [...readFileSync(new URL('../../fontes/' + ARQUIVO[lei] + '.txt', import.meta.url), 'utf8').matchAll(/^Art\. (\d+)º?\.? (.*)$/gm)]
-  .filter((m) => !/Revogad|VETADO/i.test(m[2])).map((m) => m[1]).find((n) => +n > 20 && !CLARO[lei + ':' + n]);
-const LEI_SEM = Object.keys(ARQUIVO).find((l) => semTraducao(l));
-const NUM_SEM = semTraducao(LEI_SEM);
+// Todo artigo do painel já tem tradução escrita; o teste tira a de um deles ao abrir os dados, como aconteceria com uma
+// lei nova que entrasse sem ela
+const LEI_SEM = 'lei8112', NUM_SEM = '117';
 const SEM = LEI_SEM + ':' + NUM_SEM;
 
 const browser = await abrirNavegador();
@@ -19,7 +13,9 @@ const erros = [];
 
 async function pagina(comClaude) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  await ctx.addInitScript((comClaude) => {
+  await ctx.addInitScript(([comClaude, sem]) => {
+    const ler = JSON.parse;
+    JSON.parse = (...a) => { const o = ler(...a); if (o && o.claro && o.claro[sem]) delete o.claro[sem]; return o; };
     window.__pedidos = [];
     const sample = async (input, opts = {}) => {
       window.__pedidos.push(input);
@@ -33,7 +29,7 @@ async function pagina(comClaude) {
       return { quesitos: Array.from({ length: n }, (_, i) => ({ conceito: i === 0 ? 2 : 1, porque: 'Citou a regra sem explicar o critério.' })), erros: 2, exemplos: ['a nível de → em nível de'], geral: 'Explique os critérios, não só os cite.' };
     };
     window.claude = { use: async (x) => (x === 'sample' && comClaude ? sample : null) };
-  }, comClaude);
+  }, [comClaude, SEM]);
   const p = await ctx.newPage();
   p.setDefaultTimeout(5000);
   vigiarErros(p, erros);

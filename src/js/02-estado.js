@@ -70,7 +70,7 @@ aplicarAtmosfera();
 // Em Automático, o ícone do topo acompanha a troca de tema do aparelho
 try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => renderTopo()); } catch (e) { /* navegador antigo */ }
 // A cada minuto, confere a hora: tonalidade do fundo e, no modo pelo horário, o tema
-setInterval(() => { aplicarAtmosfera(); if (UI.tema === 'horario') { const antes = document.documentElement.dataset.tema; aplicarTema(); if (antes !== document.documentElement.dataset.tema) renderTopo(); } }, 60000);
+function conferirHora() { aplicarAtmosfera(); if (UI.tema === 'horario') { const antes = document.documentElement.dataset.tema; aplicarTema(); if (antes !== document.documentElement.dataset.tema) renderTopo(); } }
 
 /* ================= Persistência ================= */
 // Junção de duas cópias do mesmo documento (a da conta e a deste navegador).

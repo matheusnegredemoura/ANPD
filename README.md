@@ -55,7 +55,7 @@ dados/carta.json        carta do mentor no topo de Hoje (aparece no dia da data 
 dados/ciclo-noturno.json chave da tarefa noturna: ela só age com "ativo": true, ligado quando sair a versão com o edital
 src/                    app.html, app.css e js/ (o código do app, um arquivo por parte; o build junta na ordem do nome)
 scripts/                validador, build e testes
-dist/                   app gerado pelo build, fora do git (index.html completo; artifact.html para publicar)
+dist/                   app gerado pelo build, fora do git (index.html para o iPhone e o navegador; artifact.html para o claude.ai)
 ```
 
 ## Formato de uma questão

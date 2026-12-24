@@ -1,5 +1,5 @@
 // Gera o aplicativo em arquivo único.
-//   dist/artifact.html  conteúdo da página para publicar como Artifact (sem <html>/<head>/<body>)
+//   dist/artifact.html  documento completo para publicar como Artifact (sem política própria: a do claude.ai vale)
 //   dist/index.html     documento completo, para abrir no navegador ou hospedar em qualquer lugar
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -420,16 +420,17 @@ function build() {
     .replace('/*__TEXTOS__*/', () => gz(textos))
     .replace('/*__JS__*/', () => js);
   mkdirSync(join(RAIZ, 'dist'), { recursive: true });
-  writeFileSync(join(RAIZ, 'dist', 'artifact.html'), pagina);
-  const completo =
-    '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">' +
-    '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
+  // Título, descrição e estilo ficam no <head>; o resto, no <body>
+  const corte = pagina.indexOf('</style>') + 8, cabeca = pagina.slice(0, corte), miolo = pagina.slice(corte);
+  const inicio = '<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n';
+  writeFileSync(join(RAIZ, 'dist', 'artifact.html'), inicio + cabeca + '\n</head>\n<body>' + miolo + '\n</body>\n</html>');
+  const completo = inicio +
     // Na versão aberta fora do claude.ai (iPhone, arquivo), nada sai para a rede: tudo está dentro do próprio arquivo
     '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src \'self\' data: blob:; font-src data:; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">' +
     '<meta name="theme-color" content="#0c6b66"><meta name="apple-mobile-web-app-title" content="Painel ANPD">' +
     // Ícone da tela inicial do iPhone e da aba; caminhos relativos ao index.html da raiz do repositório (GitHub Pages)
     '<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="docs/marca/icone.svg">' +
-    '</head><body>' + pagina + '</body></html>';
+    cabeca + '</head><body>' + miolo + '</body></html>';
   writeFileSync(join(RAIZ, 'dist', 'index.html'), completo);
   const kb = (Buffer.byteLength(pagina) / 1024).toFixed(0);
   const cards = dados.cloze.reduce((s, n) => s + new Set(lacunas(n.t).map((l) => l.n)).size, 0);

@@ -17,7 +17,7 @@ async function salvarArquivo(nome, conteudo) {
     a.href = URL.createObjectURL(new Blob([conteudo], { type: 'application/json;charset=utf-8' }));
     a.download = nome;
     document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000); // o Safari do iPhone só lê o arquivo depois que a pessoa confirma
     avisar('↓', 'Arquivo pronto', nome);
     return true;
   } catch (e) { return null; }
@@ -73,12 +73,15 @@ function renderTudo() {
 // que a grade fazia, porque a linha da grade tem a altura do bloco mais alto). Cabeçalho, voltar, menu e a linha de
 // sincronização ocupam a largura toda. Toda tela é redesenhada por inteiro (innerHTML), e o observador remonta.
 const TELA_LARGA = window.matchMedia('(min-width:1200px)');
+// Tablet e celular dobrável aberto: duas colunas iguais, com a calha no meio da tela, onde fica a dobra
+const TELA_MEDIA = window.matchMedia('(min-width:744px) and (max-width:1199px) and (min-height:480px)');
+const COLUNA_MEDIA = 330;
 const COLUNA_MIN = { hoje: 460, questoes: 460, cards: 460, mais: 540, lei: 540 };
 const largaToda = (c) => c.matches('.secao-cab,.voltar,.menu-mais,.sync,.cab-grande,.busca-q,.busca-mais,.escolhas,.grupo-tit,.ed-disc,.ed-fonte');
 function alvenaria(v) {
   const el = document.getElementById('vista-' + v);
   if (!el || el.hidden) return;
-  const n = TELA_LARGA.matches && !el.matches('.com-folha,.com-artigo') ? Math.max(1, Math.floor((el.clientWidth + 24) / (COLUNA_MIN[v] + 24))) : 1;
+  const n = el.matches('.com-folha,.com-artigo') ? 1 : TELA_LARGA.matches ? Math.max(1, Math.floor((el.clientWidth + 24) / (COLUNA_MIN[v] + 24))) : TELA_MEDIA.matches && el.clientWidth >= 2 * COLUNA_MEDIA + 24 ? 2 : 1;
   const montada = el.querySelector(':scope > .colunas'), soltos = [...el.children].some((c) => !c.matches('.colunas') && !largaToda(c));
   // Nada a refazer (cada troca de filhos chama o observador de novo; sem esta saída, ele não pararia)
   if (montada ? !soltos && Number(montada.dataset.n) === n : !soltos || n === 1) return;

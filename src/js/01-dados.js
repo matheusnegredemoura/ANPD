@@ -24,7 +24,8 @@ async function lerDados(id) {
   return partes.join('');
 }
 if (typeof DecompressionStream !== 'function') {
-  document.body.insertAdjacentHTML('afterbegin', '<p style="padding:16px">Este navegador é antigo demais para abrir o painel. Atualize o Chrome, o Safari (16.4 ou mais novo) ou o Firefox.</p>');
+  const v = document.getElementById('vista-hoje');
+  if (v) v.innerHTML = '<div class="abrindo"><b>Este navegador é antigo demais para abrir o painel.</b><span>Atualize o Chrome, o Safari (16.4 ou mais novo) ou o Firefox. Seu progresso não foi alterado.</span></div>';
   return;
 }
 // Abertura rápida: o pacote vem em dois blocos (scripts/build.mjs, dividir). Este, o núcleo, é o que a primeira tela usa;
@@ -642,7 +643,8 @@ function fmtNum(n) {
 }
 function fmtTempo(seg) { seg = Math.max(0, Math.round(seg)); return String(Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0'); }
 function lerLS(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
-function gravarLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+let APARELHO_LIMPO = false;
+function gravarLS(k, v) { if (APARELHO_LIMPO) return false; try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 function rotuloArt(k) {
   const a = ARTI.get(k);
   const r = a ? a.rotulo : 'Art. ' + k;

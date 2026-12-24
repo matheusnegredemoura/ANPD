@@ -485,6 +485,13 @@ async function executarAcao(a, alvo) {
       setTimeout(() => { if (!sessao) renderTudo(); }, 2500);
       break;
     case 'zerar': document.getElementById('zona-zerar').innerHTML = '<p><b>Tem certeza?</b> Não dá para desfazer. Baixe um backup antes.</p><div class="linha-btns"><button class="btn primario" data-acao="confirmar-zerar">Apagar tudo</button><button class="btn" data-acao="mais" data-sub="ajustes">Cancelar</button></div>'; break;
+    case 'limpar-aparelho': document.getElementById('zona-limpar').innerHTML = '<p><b>Limpar este aparelho?</b> ' + (Store.modo === 'nuvem' ? 'O progresso continua na sua conta.' : 'O progresso está só aqui e será perdido. Baixe um backup antes.') + '</p><div class="linha-btns"><button class="btn primario" data-acao="confirmar-limpar">Limpar</button><button class="btn" data-acao="mais" data-sub="ajustes">Cancelar</button></div>'; break;
+    case 'confirmar-limpar':
+      // Nada mais é gravado depois daqui: a página fecha sem devolver os dados ao navegador
+      APARELHO_LIMPO = true;
+      try { for (const k of Object.keys(localStorage)) if (k.startsWith('painel-anpd')) localStorage.removeItem(k); } catch (e) { /* bloqueado */ }
+      document.getElementById('app').innerHTML = '<div class="abrindo"><b>Este aparelho foi limpo.</b><span>Pode fechar a página.</span></div>';
+      break;
     case 'confirmar-zerar':
       S.perfil = Object.assign(perfilPadrao(), { status: S.perfil.status, meta: S.perfil.meta, metaFixa: S.perfil.metaFixa, novosCards: S.perfil.novosCards, intercaladas: S.perfil.intercaladas, ui: S.perfil.ui, edital: S.perfil.edital, ep: Date.now() });
       S.itens = {}; S.cards = {}; S.simulados = []; S.pesquisa = {}; S.disc = {};
@@ -540,7 +547,9 @@ document.addEventListener('change', (ev) => {
   } else if (a === 'backup-arquivo') {
     const f = alvo.files && alvo.files[0];
     if (!f) return;
+    if (f.size > 20 * 1024 * 1024) { avisar('!', 'Arquivo grande demais', 'Um backup do painel tem menos de 20 MB. Confira se escolheu o arquivo certo.'); alvo.value = ''; return; }
     const leitor = new FileReader();
+    leitor.onerror = () => avisar('!', 'Não deu para ler o arquivo', 'Tente escolher o arquivo de novo ou cole o texto do backup.');
     leitor.onload = () => restaurar(String(leitor.result));
     leitor.readAsText(f);
   }
@@ -690,8 +699,16 @@ window.addEventListener('pageshow', (e) => { if (e.persisted) ultimoTique = Date
 ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((ev) => document.addEventListener(ev, marcarUso, { passive: true, capture: true }));
 // Rolar dentro da folha ou da sessão também é uso: o evento de rolagem não sobe, mas passa pela captura no documento
 document.addEventListener('scroll', marcarUso, { passive: true, capture: true });
-setInterval(() => contarTempo(false), TIQUE_S * 1000);
-setInterval(atualizarCronometro, 1000);
+// Os relógios da página param com ela escondida (outra aba, tela apagada, celular fechado) e voltam com ela
+let relogiosDaPagina = [];
+function ligarRelogios() {
+  relogiosDaPagina.forEach(clearInterval);
+  relogiosDaPagina = [setInterval(() => contarTempo(false), TIQUE_S * 1000), setInterval(conferirHora, 60000)];
+  conferirHora();
+  acordarCronometro();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) { relogiosDaPagina.forEach(clearInterval); pararCronometro(); } else ligarRelogios(); });
+ligarRelogios();
 
 // Folha de véspera: os itens errados que ainda não foram acertados depois, por disciplina, com gabarito e comentário,
 // para reler antes da prova. Interpretação de texto fica de fora: o texto não volta na prova.
