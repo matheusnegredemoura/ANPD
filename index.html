@@ -477,6 +477,7 @@ details.capitulo[open]>.artigos{padding-bottom:14px}
 .fase-cab[aria-expanded="true"] .seta{transform:rotate(90deg)}
 .fase-corpo{border-top:1px solid var(--line);padding:6px 16px 14px;display:flex;flex-direction:column;gap:6px}
 .semana-tit{font-weight:700;font-size:.84rem;color:var(--ink-2);margin-top:10px}
+details.semana-det>summary{min-height:44px;padding:12px 0;margin:0;color:var(--ink-2)}
 .dia-linha{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
 .dia-linha:last-child{border-bottom:0}
 .dia-linha.hoje{background:var(--gold-bg);margin-inline:-10px;padding-inline:10px;border-radius:10px;border-bottom:0}
@@ -3481,6 +3482,8 @@ function contarTempo(final) {
   if (!S.perfil.tempoDesde) S.perfil.tempoDesde = hojeISO();
   const t = (diaLog().t ||= {});
   t[k] = Math.round((t[k] || 0) + dt);
+  // O tempo fora do estudo também por tela (o:hoje, o:questoes, o:mais-plano…): só para saber onde ele fica; não entra em soma
+  if (k === 'o') { const v = 'o:' + UI.vista + (UI.vista === 'mais' && UI.mais ? '-' + UI.mais : ''); t[v] = Math.round((t[v] || 0) + dt); }
   tempoNaoSalvo += dt;
   if (final || tempoNaoSalvo >= 60) { tempoNaoSalvo = 0; Store.salvar('perfil'); }
   atualizarRelogioDia();
@@ -5953,9 +5956,9 @@ function comecarDoseMinima() {
   iniciarSessao({ modo: 'treino', ids: itens.map((q) => q.id), gemeos: true, titulo: 'Dose mínima', dia: k, novo: true });
 }
 // Passo de cards do roteiro: os vencidos, até CARDS_DIA por vez
-const CARDS_DIA = 20;
-function cardsDoDia() {
-  const ids = cardsVencidos(null, true).slice(0, CARDS_DIA).map((c) => c.id);
+const CARDS_DIA = 20, CARDS_RAPIDOS = 5;
+function cardsDoDia(n) {
+  const ids = cardsVencidos(null, true).slice(0, n || CARDS_DIA).map((c) => c.id);
   if (!ids.length) { avisar('C', 'Nenhum card vencido', 'Os cards de hoje já estão em dia.'); return; }
   iniciarCards(ids, 'Cards vencidos');
 }
@@ -6485,7 +6488,8 @@ function renderPersonagem() {
   return h + cartaoTrofeus();
 }
 function cartaoTrofeus() {
-  const t = (S.perfil.rpg && S.perfil.rpg.trofeus) || [];
+  // Bloco que saiu do edital some da lista (o registro continua no perfil)
+  const t = ((S.perfil.rpg && S.perfil.rpg.trofeus) || []).filter((x) => BI.get(x.bloco));
   return '<div class="cartao"><div class="secao-cab"><h2>Chefões derrotados</h2><span class="mono pequeno mudo">' + t.length + '</span></div>' +
     (t.length ? '<div class="trofeus">' + t.slice(0, 30).map((x) => '<div class="trofeu"><span aria-hidden="true">♛</span><div><b>' + esc(nomeChefe(x.bloco)) + '</b><span class="pequeno">' + esc(nomeBloco(x.bloco)) + '</span><span class="pequeno mudo">semana de ' + esc(fmtData(x.sem, { day: '2-digit', month: '2-digit' })) + ' · derrotado em ' + esc(fmtData(x.data, { day: '2-digit', month: '2-digit' })) + '</span></div></div>').join('') + '</div>'
       : '<p class="pequeno mudo">Nenhum ainda. O chefão da semana está no painel, no card Jornada.</p>') + '</div>';
@@ -6552,6 +6556,10 @@ function proximaAtividade(opts) {
     // À noite, cinco itens bastam; num dia que já rendeu (o simulado do sábado), nem isso: a dose fica como opção
     if (pMin || (d.r || 0) < DOSE_N) return { id: 'dose-min', titulo: 'Dose mínima', sub: pMin ? 'Continuar · ' + resumoPausa(pMin) : 'Três novas e duas que você errou', min: 5, acao: 'dose-minima', kicker: 'Noite · cinco itens bastam' };
   }
+  // Cinco cards logo depois da dose (24/12/2026): o passo de 20, no fim do roteiro, ficou três dias sem um card sequer,
+  // com 95 vencidos. Um card visto hoje já libera a fila; os outros seguem no passo do roteiro
+  const nCards = doseFeita() && !d.k && !pular.includes('cards-rapidos') ? Math.min(CARDS_RAPIDOS, cardsVencidos(null, true).length) : 0;
+  if (nCards) return { id: 'cards', titulo: pl(nCards, 'card vencido', 'cards vencidos'), sub: 'Prazos, números e texto literal, dos mais atrasados', min: 1, acao: 'cards-rapidos', kicker: 'Um minuto de memória' };
   const rt = roteiroHoje(), i = rt.passos.findIndex((x) => !x.feito && x.go && !pular.includes(x.go.acao));
   // O artigo crônico (item errado 3 vezes ou mais) que espera leitura: dois minutos, um por dia e só depois das
   // questões do tema. Antes vinham todos em fila, antes da matéria nova
@@ -8813,13 +8821,17 @@ function renderPlano() {
     if (aberto) {
       html += '<div class="fase-corpo">';
       for (const s of f.semanas) {
-        html += '<div class="semana-tit">' + esc(s.titulo) + ' · ' + esc(s.periodo) + '</div>';
+        // Só a semana de hoje e a seguinte abertas (ou a primeira da fase): a fase inteira passava de 13.000 px no celular
+        const ds = s.dias, i = f.semanas.indexOf(s), at = f.semanas.findIndex((x) => x.dias.length && x.dias[x.dias.length - 1].data >= h && x.dias[0].data <= h);
+        const ch = 'semana-' + (ds[0] ? ds[0].data : f.id + i), ab = UI.det[ch] == null ? (at < 0 ? i === 0 : i === at || i === at + 1) : UI.det[ch];
+        html += '<details class="det-lista semana-det" data-det="' + ch + '"' + (ab ? ' open' : '') + '><summary class="semana-tit">' + esc(s.titulo) + ' · ' + esc(s.periodo) + ' <span class="mudo">' + ds.filter((d) => S.perfil.feitos[d.data]).length + '/' + ds.length + '</span></summary>';
         for (const d of s.dias) {
           html += '<div class="dia-linha' + (d.data === h ? ' hoje' : d.data < h ? ' passado' : '') + '"><div class="data-sel"><b>' + d.data.slice(8) + '</b><span>' + esc(fmtData(d.data, { weekday: 'short' }).replace('.', '')) + '</span></div>' +
             '<div class="dia-txt"><span>' + esc(d.atividade) + '</span><div class="dia-meta"><span class="selo mono">' + esc(d.duracao) + '</span><button class="btn pequeno" data-acao="iniciar-dia" data-dia="' + d.data + '">' + esc(d.modo === 'revisao' ? 'Revisar' : d.modo === 'simulado' ? 'Simulado' : 'Treinar') + '</button></div></div>' +
             '<div class="dia-check"><input type="checkbox" data-acao="dia-feito" data-dia="' + d.data + '"' + (S.perfil.feitos[d.data] ? ' checked' : '') + ' aria-label="Marcar ' + esc(d.data) + ' como feito"></div></div>';
         }
         if (s.nota) html += '<p class="pequeno mudo">' + esc(s.nota) + '</p>';
+        html += '</details>';
       }
       html += '</div>';
     }
@@ -10661,6 +10673,7 @@ async function executarAcao(a, alvo) {
     case 'dose-minima': comecarDoseMinima(); break;
     case 'cards-5min': cards5min(); break;
     case 'cards-dia': cardsDoDia(); break;
+    case 'cards-rapidos': cardsDoDia(CARDS_RAPIDOS); break;
     case 'ponto-ler': lerPonto(alvo.dataset.k); break;
     case 'ponto-refazer': refazerPonto(alvo.dataset.k); break;
     case 'pontos-folha': folhaPontos(); break;
