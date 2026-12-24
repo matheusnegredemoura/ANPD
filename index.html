@@ -1313,8 +1313,9 @@ h1,h2,h3{letter-spacing:-.015em}
 .menu-mais .ic.tint-indigo{background:var(--indigo-bg);color:var(--indigo)}
 .menu-mais .ic.tint-red{background:var(--errado-bg);color:var(--errado)}
 .menu-mais .ic.tint-green{background:var(--certo-bg);color:var(--certo)}
-.menu-mais.paineis{display:grid;grid-template-columns:1fr;gap:10px}
-@media (min-width:620px){.menu-mais.paineis{grid-template-columns:1fr 1fr}}
+/* Colunas pela largura do grupo, e não da tela: com a página em duas colunas, dois painéis lado a lado não cabem */
+.menu-mais.paineis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.menu-mais.paineis button{min-width:0}
 .menu-mais.paineis button{flex-direction:column;align-items:stretch;gap:8px;padding:16px 18px}
 .painel-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .painel-olho{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
@@ -2944,6 +2945,34 @@ const Store = {
     this.cancelar[n] = null; this.escuta[n] = null;
     if (typeof off === 'function') { try { off(); } catch (e) { /* a escuta já tinha acabado */ } }
   },
+  // Cópia de um documento gravada por outro aparelho, vinda da escuta ou da releitura da conta
+  receber(n, d) {
+    if (!d || d.dev === this.dev) return;
+    // Com gravação pendente aqui, ou recém-feita (a do outro aparelho pode ter saído antes de ver a daqui), junta as
+    // duas; sem nada recente, adota a do outro aparelho
+    const recente = Date.now() - (this.tGravou[n] || 0) < 15000;
+    // Mudança daqui que não chegou à conta (a gravação falhou): junta, para a cópia do outro aparelho não apagá-la
+    const falta = (this.tLocal[n] || 0) > (this.ultimoT[n] || 0);
+    // Cópia de antes de zerar ou restaurar (época mais velha que a daqui) chegando atrasada: fica de fora
+    if ((d.ep || 0) < (S.perfil.ep || 0)) return;
+    const antes = JSON.stringify(this.dados(n));
+    if ((this.timer[n] || this.gravando[n] || recente || falta) && (d.ep || 0) === (S.perfil.ep || 0)) this.mesclar(n, d, true); else this.aplicar(n, d);
+    // A primeira notificação repete o que a leitura inicial já trouxe: sem mudança aqui, nada a redesenhar
+    if (JSON.stringify(this.dados(n)) !== antes) renderTudo();
+  },
+  // Relê a conta antes de exportar: a escuta pode ter caído com o painel em segundo plano, e o que foi estudado em outro
+  // aparelho ficaria fora do arquivo. Espera no máximo 4 s; devolve false se a conta não respondeu
+  async atualizar() {
+    const prazo = new Promise((ok) => setTimeout(() => ok(false), 4000));
+    const ler = async () => {
+      while (this.carregando) await new Promise((ok) => setTimeout(ok, 100));
+      if (this.modo !== 'nuvem') return false;
+      const snaps = await Promise.all(DOCS.map((n) => this.refs[n].get()));
+      this.lote(() => snaps.forEach((s, i) => this.receber(DOCS[i], lerDoc(s))));
+      return true;
+    };
+    try { return await Promise.race([ler(), prazo]); } catch (e) { return false; }
+  },
   assinar(n) {
     this.desassinar(n);
     const marca = {};
@@ -2952,16 +2981,7 @@ const Store = {
       if (this.escuta[n] !== marca) return;
       this.quedas[n] = 0;
       const d = lerDoc(s);
-      if (!d || d.dev === this.dev) return;
-      // Com gravação pendente aqui, ou recém-feita (a do outro aparelho pode ter saído antes de ver a daqui), junta as
-      // duas; sem nada recente, adota a do outro aparelho
-      const recente = Date.now() - (this.tGravou[n] || 0) < 15000;
-      // Cópia de antes de zerar ou restaurar (época mais velha que a daqui) chegando atrasada: fica de fora
-      if ((d.ep || 0) < (S.perfil.ep || 0)) return;
-      const antes = JSON.stringify(this.dados(n));
-      if ((this.timer[n] || this.gravando[n] || recente) && (d.ep || 0) === (S.perfil.ep || 0)) this.mesclar(n, d, true); else this.aplicar(n, d);
-      // A primeira notificação repete o que a leitura inicial já trouxe: sem mudança aqui, nada a redesenhar
-      if (JSON.stringify(this.dados(n)) !== antes) renderTudo();
+      this.receber(n, d);
     }, (e) => {
       console.warn('assinatura encerrada', n, e && e.code);
       if (this.escuta[n] !== marca) return;
@@ -10175,11 +10195,22 @@ let backupPendente = null;
 function backupTexto() {
   return JSON.stringify({ app: 'painel-anpd', versao: 3, exportado: new Date().toISOString(), perfil: S.perfil, itens: S.itens, cards: S.cards, simulados: S.simulados, pesquisa: S.pesquisa, disc: S.disc, contestacoes: CONTEST });
 }
-async function salvarArquivo(nome, conteudo) {
+// O que o arquivo traz, em uma linha: o último dia de estudo e o tamanho do histórico, para conferir sem abrir
+function resumoBackup(perfil, itens) {
+  const u = Object.entries(perfil.dias || {}).filter(([, d]) => d && d.r).map(([k]) => k).sort().pop(), n = Object.keys(itens || {}).length;
+  return (u ? 'Último estudo: ' + fmtData(u, { day: '2-digit', month: '2-digit' }) + ' (' + pl(perfil.dias[u].r, 'item', 'itens') + ') · ' : '') + pl(n, 'questão', 'questões') + ' com histórico';
+}
+// Um nome por arquivo: com só a data, o segundo do dia ganhava "(1)" no aparelho e o mais antigo é que era aberto
+function nomeBackup() { return 'painel-anpd-backup-' + hojeISO() + '-' + new Date().toTimeString().slice(0, 5).replace(':', 'h') + '.json'; }
+// Fora do claude.ai (página do iPhone), o progresso é só o deste aparelho: o que foi estudado no Claude não está aqui
+function origemBackup(emDia) {
+  return emDia ? '' : Store.diag.claude ? ' A conta não respondeu: o arquivo tem só o que está neste aparelho.' : ' Só o que foi estudado neste endereço: o que está na sua conta do Claude se baixa pelo painel de lá.';
+}
+async function salvarArquivo(nome, conteudo, nota) {
   let dl = null;
   try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { dl = null; }
   if (dl) {
-    try { await dl.save({ filename: nome, data: conteudo }); avisar('↓', 'Arquivo pronto', nome); return true; }
+    try { await dl.save({ filename: nome, data: conteudo }); avisar('↓', 'Arquivo pronto', nota || nome); return true; }
     catch (e) { if (e && e.code === 'declined') return false; }
   }
   if (window.claude) return null;
@@ -10190,7 +10221,7 @@ async function salvarArquivo(nome, conteudo) {
     a.download = nome;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000); // o Safari do iPhone só lê o arquivo depois que a pessoa confirma
-    avisar('↓', 'Arquivo pronto', nome);
+    avisar('↓', 'Arquivo pronto', nota || nome);
     return true;
   } catch (e) { return null; }
 }
@@ -10208,8 +10239,10 @@ function restaurar(texto) {
   backupPendente = d;
   const z = document.getElementById('zona-backup');
   // Backup colado à mão ou editado pode vir sem a data; sem ela, fmtData escreveria "Invalid Date"
-  const quando = /^\d{4}-\d{2}-\d{2}/.test(String(d.exportado)) ? 'Backup de ' + esc(fmtData(String(d.exportado).slice(0, 10), { day: '2-digit', month: '2-digit', year: 'numeric' })) : 'Backup sem data';
-  const resumo = quando + ': ' + fmtNum(d.perfil.xp || 0) + ' XP, ' + pl(Object.keys(d.itens || {}).length, 'questão', 'questões') + ' e ' + pl(Object.keys(d.cards || {}).length, 'card', 'cards') + ' com histórico.';
+  // A hora gravada é a de Greenwich: depois das 21h, a data crua seria a do dia seguinte
+  const feito = new Date(d.exportado || NaN);
+  const quando = !isNaN(feito) ? 'Backup de ' + esc(fmtData(feito.toLocaleDateString('sv'), { day: '2-digit', month: '2-digit', year: 'numeric' })) : 'Backup sem data';
+  const resumo = quando + ': ' + fmtNum(d.perfil.xp || 0) + ' XP, ' + pl(Object.keys(d.itens || {}).length, 'questão', 'questões') + ' e ' + pl(Object.keys(d.cards || {}).length, 'card', 'cards') + ' com histórico. ' + esc(resumoBackup(d.perfil, d.itens).split(' · ').slice(0, -1).join('')) + '.';
   if (z) z.innerHTML = '<div class="cartao destaque"><p>' + resumo + '</p><p class="pequeno mudo">Juntar soma o backup ao que já está neste aparelho: nenhuma resposta, card ou dia de estudo se perde, e em cada item fica o registro mais recente. Substituir apaga o progresso deste aparelho e o da sua conta (vale para todos os aparelhos) e põe o do backup no lugar.</p><div class="linha-btns"><button class="btn primario" data-acao="backup-juntar">Juntar com este aparelho</button><button class="btn" data-acao="backup-substituir">Substituir tudo</button><button class="btn" data-acao="mais" data-sub="ajustes">Cancelar</button></div></div>';
 }
 
@@ -10858,14 +10891,15 @@ async function executarAcao(a, alvo) {
     case 'recomeco-desfazer': (S.perfil.recomecos || []).pop(); Store.salvar('perfil'); aplicarPlano(); pendCache = null; renderTudo(); avisar('✓', 'Recomeço desfeito', 'O plano voltou às datas anteriores.'); break;
     case 'plano-original': S.perfil.encaixe = null; Store.salvar('perfil'); renderTudo(); avisar('✓', 'Plano original', 'O cronograma voltou a ser o do edital, com a prova em 18/04/2027.'); break;
     case 'backup-baixar': {
-      const r = await salvarArquivo('painel-anpd-backup-' + hojeISO() + '.json', backupTexto());
+      const nota = origemBackup(await Store.atualizar());
+      const r = await salvarArquivo(nomeBackup(), backupTexto(), resumoBackup(S.perfil, S.itens) + '.' + nota);
       if (r === true) marcarBackup();
       else if (r === null) mostrarTexto(document.getElementById('zona-backup') ? 'zona-backup' : null, backupTexto(), 'O download não está disponível aqui. Copie o texto e guarde num arquivo .json.');
       break;
     }
     case 'danificado-baixar': { const t = copiaDanificada(); if (t && (await salvarArquivo('painel-anpd-copia-danificada.txt', t)) === null) mostrarTexto('zona-backup', t, 'Copie e guarde este texto: é a cópia que o painel não conseguiu ler.'); break; }
-    case 'backup-copiar-hoje': mostrarTexto(null, backupTexto(), 'Copie e guarde este texto (num e-mail para você mesmo, por exemplo). Para restaurar, cole-o em Mais → Ajustes e escolha Juntar.'); break;
-    case 'backup-mostrar': mostrarTexto('zona-backup', backupTexto(), 'Copie e guarde este texto. Para restaurar, cole-o em “Ou restaurar colando o texto do backup”, aqui mesmo.'); break;
+    case 'backup-copiar-hoje': await Store.atualizar(); mostrarTexto(null, backupTexto(), 'Copie e guarde este texto (num e-mail para você mesmo, por exemplo). Para restaurar, cole-o em Mais → Ajustes e escolha Juntar.'); break;
+    case 'backup-mostrar': await Store.atualizar(); mostrarTexto('zona-backup', backupTexto(), 'Copie e guarde este texto. Para restaurar, cole-o em “Ou restaurar colando o texto do backup”, aqui mesmo.'); break;
     case 'backup-colado': { const t = document.getElementById('texto-backup'); if (!t || !t.value.trim()) avisar('!', 'Nada colado', 'Cole o texto do backup no campo acima.'); else restaurar(t.value); break; }
     case 'backup-juntar': {
       const d = backupPendente;
