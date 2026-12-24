@@ -1305,8 +1305,9 @@ h1,h2,h3{letter-spacing:-.015em}
 .menu-mais .ic.tint-indigo{background:var(--indigo-bg);color:var(--indigo)}
 .menu-mais .ic.tint-red{background:var(--errado-bg);color:var(--errado)}
 .menu-mais .ic.tint-green{background:var(--certo-bg);color:var(--certo)}
-.menu-mais.paineis{display:grid;grid-template-columns:1fr;gap:10px}
-@media (min-width:620px){.menu-mais.paineis{grid-template-columns:1fr 1fr}}
+/* Colunas pela largura do grupo, e não da tela: com a página em duas colunas, dois painéis lado a lado não cabem */
+.menu-mais.paineis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.menu-mais.paineis button{min-width:0}
 .menu-mais.paineis button{flex-direction:column;align-items:stretch;gap:8px;padding:16px 18px}
 .painel-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .painel-olho{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
