@@ -94,10 +94,10 @@ await passo('discursiva no formato do edital: redação e situação-problema de
   await p.locator('#vista-mais .grupo-disc').nth(1).locator('[data-acao="disc-abrir"]').first().click();
   const tema = await texto(p, '#vista-mais .cartao:has(.rotulo)');
   conferir('o tema abre com o limite e a nota do edital', /até 20 linhas · 20 pontos/.test(tema) && /Situação hipotética|situação hipotética/.test(tema), tema.slice(0, 200));
-  // As discursivas do plano refeito são todas desses temas
+  // As discursivas do plano refeito (texto inteiro em disc, só o esqueleto em esq) são todas desses temas
   const temasEdital = new Set(JSON.parse(readFileSync(new URL('../../dados/discursivas.json', import.meta.url), 'utf8')).temas.filter((t) => t.parte).map((t) => t.id));
-  const dias = plano.fases.flatMap((f) => f.semanas.flatMap((s) => s.dias)).filter((d) => d.disc && d.data >= plano.replanejado);
-  conferir('as discursivas do plano refeito são da redação ou da situação-problema', dias.length > 40 && dias.every((d) => temasEdital.has(d.disc)), String(dias.length));
+  const dias = plano.fases.flatMap((f) => f.semanas.flatMap((s) => s.dias)).filter((d) => (d.disc || d.esq) && d.data >= plano.replanejado);
+  conferir('as discursivas do plano refeito são da redação ou da situação-problema', dias.length > 40 && dias.every((d) => temasEdital.has(d.disc || d.esq)) && dias.filter((d) => d.disc).length >= 30, String(dias.length));
   todos.push(...erros);
   await ctx.close();
 });
