@@ -435,7 +435,8 @@ function renderPersonagem() {
   return h + cartaoTrofeus();
 }
 function cartaoTrofeus() {
-  const t = (S.perfil.rpg && S.perfil.rpg.trofeus) || [];
+  // Bloco que saiu do edital some da lista (o registro continua no perfil)
+  const t = ((S.perfil.rpg && S.perfil.rpg.trofeus) || []).filter((x) => BI.get(x.bloco));
   return '<div class="cartao"><div class="secao-cab"><h2>Chefões derrotados</h2><span class="mono pequeno mudo">' + t.length + '</span></div>' +
     (t.length ? '<div class="trofeus">' + t.slice(0, 30).map((x) => '<div class="trofeu"><span aria-hidden="true">♛</span><div><b>' + esc(nomeChefe(x.bloco)) + '</b><span class="pequeno">' + esc(nomeBloco(x.bloco)) + '</span><span class="pequeno mudo">semana de ' + esc(fmtData(x.sem, { day: '2-digit', month: '2-digit' })) + ' · derrotado em ' + esc(fmtData(x.data, { day: '2-digit', month: '2-digit' })) + '</span></div></div>').join('') + '</div>'
       : '<p class="pequeno mudo">Nenhum ainda. O chefão da semana está no painel, no card Jornada.</p>') + '</div>';
@@ -502,6 +503,10 @@ function proximaAtividade(opts) {
     // À noite, cinco itens bastam; num dia que já rendeu (o simulado do sábado), nem isso: a dose fica como opção
     if (pMin || (d.r || 0) < DOSE_N) return { id: 'dose-min', titulo: 'Dose mínima', sub: pMin ? 'Continuar · ' + resumoPausa(pMin) : 'Três novas e duas que você errou', min: 5, acao: 'dose-minima', kicker: 'Noite · cinco itens bastam' };
   }
+  // Cinco cards logo depois da dose (24/12/2026): o passo de 20, no fim do roteiro, ficou três dias sem um card sequer,
+  // com 95 vencidos. Um card visto hoje já libera a fila; os outros seguem no passo do roteiro
+  const nCards = doseFeita() && !d.k && !pular.includes('cards-rapidos') ? Math.min(CARDS_RAPIDOS, cardsVencidos(null, true).length) : 0;
+  if (nCards) return { id: 'cards', titulo: pl(nCards, 'card vencido', 'cards vencidos'), sub: 'Prazos, números e texto literal, dos mais atrasados', min: 1, acao: 'cards-rapidos', kicker: 'Um minuto de memória' };
   const rt = roteiroHoje(), i = rt.passos.findIndex((x) => !x.feito && x.go && !pular.includes(x.go.acao));
   // O artigo crônico (item errado 3 vezes ou mais) que espera leitura: dois minutos, um por dia e só depois das
   // questões do tema. Antes vinham todos em fila, antes da matéria nova

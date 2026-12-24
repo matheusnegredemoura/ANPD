@@ -120,6 +120,39 @@ await passo('cards vencidos viram um passo do roteiro', async () => {
   await ctx.close();
 });
 
+// 24/12/2026: o passo de 20 cards ficou três dias sem uso; depois da dose, a fila oferece cinco, uma vez por dia
+await passo('depois da dose, cinco cards vencidos entram na fila; com um card visto hoje, saem', async () => {
+  const ids = montarDados().cloze.filter((n) => n.b === 'lgpd-17-22').slice(0, 9).map((n) => n.id + '.1');
+  const cards = Object.fromEntries(ids.map((id) => [id, [-1, 3, 250, 2, 0, -4]]));
+  for (const k of [0, 1]) {
+    const dias = { hoje: { r: 15, c: 12, e: 3, b: 0, xp: 0, k, nc: 0, a: [], t: {} } };
+    const { ctx, p, erros } = await abrirSemeado(browser, { hora: 9, cards, perfilExtra: { criado: iso(-1), feitos: { 'dose:{hoje}': 1 }, dias } });
+    const b = p.locator('.cartao.hero .estudar[data-acao="cards-rapidos"]');
+    conferir(k ? 'com um card visto, o destaque segue adiante' : 'o destaque oferece os cards', (await b.count()) === (k ? 0 : 1));
+    if (!k) {
+      await b.click();
+      const t = await p.textContent('#sessao:not([hidden]) .sessao-topo .tit');
+      conferir('a sessão traz 5 cards', /de 5\b/.test(t), t);
+    }
+    todos.push(...erros);
+    await ctx.close();
+  }
+});
+await passo('plano: só a semana de hoje e a seguinte abertas, e o chefão de bloco fora do edital some', async () => {
+  const trof = [{ bloco: 'ingles', sem: iso(-70), data: iso(-66) }, { bloco: 'lgpd-17-22', sem: iso(-77), data: iso(-73) }];
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 9, perfilExtra: { criado: iso(-1), rpg: { trofeus: trof } } });
+  await p.click('.aba[data-vista="mais"]');
+  await p.click('.menu-mais [data-sub="plano"]');
+  const n = await p.locator('details.semana-det').count(), ab = await p.locator('details.semana-det[open]').count();
+  conferir('semanas recolhidas', n >= 1 && ab >= 1 && ab <= 2, ab + ' de ' + n);
+  await p.locator('#vista-mais .voltar').first().click();
+  await p.click('.menu-mais [data-sub="progresso"]');
+  const t = await p.locator('.trofeus').textContent();
+  conferir('só o chefão do edital aparece', !/ingles/.test(t) && (await p.locator('.trofeu').count()) === 1, t);
+  todos.push(...erros);
+  await ctx.close();
+});
+
 // Ciclo 8: no dia sem sessão do plano, quem já tem medida treina a disciplina que mais tira pontos, não o pré-teste
 // geral. Desde o replanejamento pelo edital (21/12/2026), todo dia até a prova tem sessão; o primeiro dia sem plano é o
 // primeiro depois do fim do cronograma (ou uma folga, se o plano tiver)

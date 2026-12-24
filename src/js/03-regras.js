@@ -364,6 +364,8 @@ function contarTempo(final) {
   if (!S.perfil.tempoDesde) S.perfil.tempoDesde = hojeISO();
   const t = (diaLog().t ||= {});
   t[k] = Math.round((t[k] || 0) + dt);
+  // O tempo fora do estudo também por tela (o:hoje, o:questoes, o:mais-plano…): só para saber onde ele fica; não entra em soma
+  if (k === 'o') { const v = 'o:' + UI.vista + (UI.vista === 'mais' && UI.mais ? '-' + UI.mais : ''); t[v] = Math.round((t[v] || 0) + dt); }
   tempoNaoSalvo += dt;
   if (final || tempoNaoSalvo >= 60) { tempoNaoSalvo = 0; Store.salvar('perfil'); }
   atualizarRelogioDia();

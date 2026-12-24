@@ -414,9 +414,9 @@ function comecarDoseMinima() {
   iniciarSessao({ modo: 'treino', ids: itens.map((q) => q.id), gemeos: true, titulo: 'Dose mínima', dia: k, novo: true });
 }
 // Passo de cards do roteiro: os vencidos, até CARDS_DIA por vez
-const CARDS_DIA = 20;
-function cardsDoDia() {
-  const ids = cardsVencidos(null, true).slice(0, CARDS_DIA).map((c) => c.id);
+const CARDS_DIA = 20, CARDS_RAPIDOS = 5;
+function cardsDoDia(n) {
+  const ids = cardsVencidos(null, true).slice(0, n || CARDS_DIA).map((c) => c.id);
   if (!ids.length) { avisar('C', 'Nenhum card vencido', 'Os cards de hoje já estão em dia.'); return; }
   iniciarCards(ids, 'Cards vencidos');
 }

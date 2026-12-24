@@ -423,13 +423,17 @@ function renderPlano() {
     if (aberto) {
       html += '<div class="fase-corpo">';
       for (const s of f.semanas) {
-        html += '<div class="semana-tit">' + esc(s.titulo) + ' · ' + esc(s.periodo) + '</div>';
+        // Só a semana de hoje e a seguinte abertas (ou a primeira da fase): a fase inteira passava de 13.000 px no celular
+        const ds = s.dias, i = f.semanas.indexOf(s), at = f.semanas.findIndex((x) => x.dias.length && x.dias[x.dias.length - 1].data >= h && x.dias[0].data <= h);
+        const ch = 'semana-' + (ds[0] ? ds[0].data : f.id + i), ab = UI.det[ch] == null ? (at < 0 ? i === 0 : i === at || i === at + 1) : UI.det[ch];
+        html += '<details class="det-lista semana-det" data-det="' + ch + '"' + (ab ? ' open' : '') + '><summary class="semana-tit">' + esc(s.titulo) + ' · ' + esc(s.periodo) + ' <span class="mudo">' + ds.filter((d) => S.perfil.feitos[d.data]).length + '/' + ds.length + '</span></summary>';
         for (const d of s.dias) {
           html += '<div class="dia-linha' + (d.data === h ? ' hoje' : d.data < h ? ' passado' : '') + '"><div class="data-sel"><b>' + d.data.slice(8) + '</b><span>' + esc(fmtData(d.data, { weekday: 'short' }).replace('.', '')) + '</span></div>' +
             '<div class="dia-txt"><span>' + esc(d.atividade) + '</span><div class="dia-meta"><span class="selo mono">' + esc(d.duracao) + '</span><button class="btn pequeno" data-acao="iniciar-dia" data-dia="' + d.data + '">' + esc(d.modo === 'revisao' ? 'Revisar' : d.modo === 'simulado' ? 'Simulado' : 'Treinar') + '</button></div></div>' +
             '<div class="dia-check"><input type="checkbox" data-acao="dia-feito" data-dia="' + d.data + '"' + (S.perfil.feitos[d.data] ? ' checked' : '') + ' aria-label="Marcar ' + esc(d.data) + ' como feito"></div></div>';
         }
         if (s.nota) html += '<p class="pequeno mudo">' + esc(s.nota) + '</p>';
+        html += '</details>';
       }
       html += '</div>';
     }

@@ -194,6 +194,7 @@ async function executarAcao(a, alvo) {
     case 'dose-minima': comecarDoseMinima(); break;
     case 'cards-5min': cards5min(); break;
     case 'cards-dia': cardsDoDia(); break;
+    case 'cards-rapidos': cardsDoDia(CARDS_RAPIDOS); break;
     case 'ponto-ler': lerPonto(alvo.dataset.k); break;
     case 'ponto-refazer': refazerPonto(alvo.dataset.k); break;
     case 'pontos-folha': folhaPontos(); break;
