@@ -1812,6 +1812,15 @@ button.mod-linha:focus-visible{outline:2px solid var(--accent);outline-offset:1p
 @media (max-width:240px){
 .topo{flex-wrap:wrap}.marca{flex:1 1 100px}.marca b{white-space:normal}
 .dose,.escolhas,.painel-cab{min-width:0;flex-wrap:wrap}.btn{white-space:normal;min-width:0;max-width:100%}
+.app{padding-inline:12px}.topo{margin-inline:-12px;padding-inline:12px}
+.heroi,.escolhas,.escolha-par{grid-template-columns:minmax(0,1fr)!important}.heroi>*,.escolha{min-width:0;max-width:100%}.semana-pontos{flex-wrap:wrap}
+.abas{left:6px;right:6px;width:auto;max-width:none;transform:none}.aba{justify-content:center;flex:1 1 0;min-width:0;padding-inline:0}
+.aba span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+/* Celular deitado: nada fica sob a câmera nem sob os cantos arredondados */
+@media (orientation:landscape){
+.app{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sessao,.folha{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 }
 @media print{
 .topo,.abas,.btn,.fechar,.linkish,.crono,#cronometro,#avisos,.sync{display:none!important}
