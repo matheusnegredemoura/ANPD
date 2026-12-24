@@ -97,7 +97,7 @@ await passo('relógio do dia conta o tempo de questões e pausa quando o app fic
 });
 
 await passo('fila maior que uma sessão: o botão diz quantos vêm agora e quantos estão na fila', async () => {
-  // 35 itens de LGPD vencidos (de ontem para trás); a sessão traz 30, primeiro os vencidos há mais tempo
+  // 35 itens de LGPD vencidos (de ontem para trás); a sessão traz 15, primeiro os vencidos há mais tempo
   const fs = await import('node:fs'), dir = new URL('../../questoes/', import.meta.url);
   const ids = fs.readdirSync(dir).filter((f) => /^lgpd-\d/.test(f)).sort().flatMap((f) => fs.readFileSync(new URL(f, dir), 'utf8').match(/^=== (\S+)$/gm) || []).map((l) => l.slice(4)).slice(0, 35);
   const itens = Object.fromEntries(ids.map((id, i) => [id, [0, -1 - i, 0, 1, -2 - i]]));
@@ -105,11 +105,11 @@ await passo('fila maior que uma sessão: o botão diz quantos vêm agora e quant
   await abrirRoteiro(p);
   const botao = p.locator('.roteiro [data-acao="iniciar-revisao"]');
   const t = (await botao.textContent()).trim();
-  conferir('botão com o tamanho da sessão e da fila', t === 'Revisar 30 de 35', t);
+  conferir('botão com o tamanho da sessão e da fila', t === 'Revisar 15 de 35', t);
   await botao.click();
   await p.waitForSelector('#sessao:not([hidden])');
   const tit = await p.locator('#sessao .sessao-topo .tit span').innerText();
-  conferir('a sessão traz 30', /de 30\b/.test(tit), tit);
+  conferir('a sessão traz 15', /de 15\b/.test(tit), tit);
   await ctx.close();
 });
 
@@ -124,7 +124,7 @@ await passo('fila maior que a sessão: entram primeiro os mais frescos em relaç
   await p.locator('.roteiro [data-acao="iniciar-revisao"]').click();
   await p.waitForSelector('#sessao:not([hidden])');
   const vistos = [];
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 15; i++) {
     await p.waitForSelector('#sessao .item-num');
     await p.click('.bolha.c');
     await p.waitForSelector('.veredito');
@@ -132,7 +132,7 @@ await passo('fila maior que a sessão: entram primeiro os mais frescos em relaç
     if (!(await p.locator('[data-acao="proximo"]').count())) break;
     await p.click('[data-acao="proximo"]');
   }
-  conferir('os 5 itens de nível 2 recentes vieram na sessão de 30', frescos.every((id) => vistos.includes(id)), frescos.filter((id) => !vistos.includes(id)).join(' ') + ' fora; vistos ' + vistos.length);
+  conferir('os 5 itens de nível 2 recentes vieram na sessão de 15', frescos.every((id) => vistos.includes(id)), frescos.filter((id) => !vistos.includes(id)).join(' ') + ' fora; vistos ' + vistos.length);
   await ctx.close();
 });
 
@@ -140,7 +140,7 @@ await passo('com uma sessão de revisão feita hoje, o passo conta como feito me
   const fs = await import('node:fs'), dir = new URL('../../questoes/', import.meta.url);
   const ids = fs.readdirSync(dir).filter((f) => /^lgpd-\d/.test(f)).sort().flatMap((f) => fs.readFileSync(new URL(f, dir), 'utf8').match(/^=== (\S+)$/gm) || []).map((l) => l.slice(4)).slice(0, 35);
   const itens = Object.fromEntries(ids.map((id, i) => [id, [0, -1 - i, 0, 1, -2 - i]]));
-  const { ctx, p } = await abrir(itens, false, { r: 30, c: 20, e: 10, rv: 30, ni: 0 });
+  const { ctx, p } = await abrir(itens, false, { r: 15, c: 10, e: 5, rv: 15, ni: 0 });
   await abrirRoteiro(p);
   const passo1 = p.locator('.roteiro .passo').filter({ hasText: 'Revisão espaçada' }).first();
   const cls = await passo1.getAttribute('class'), txt = (await passo1.textContent()).replace(/\s+/g, ' ');

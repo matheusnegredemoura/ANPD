@@ -57,7 +57,7 @@ await passo('recarregar não espalha de novo', async () => {
   conferir('a marca continua', s.perfil.anistia === hojeIso);
 });
 
-await passo('na revisão, os errados e os com dúvida vêm primeiro', async () => {
+await passo('na revisão, os errados e os com dúvida entram, misturados aos outros', async () => {
   await abrirRoteiro(p);
   await p.click('#folha [data-acao="iniciar-revisao"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
@@ -68,7 +68,7 @@ await passo('na revisão, os errados e os com dúvida vêm primeiro', async () =
     vistos.push(await responderItem(p, true));
     await p.click('#sessao [data-acao="proximo"]');
   }
-  conferir('os 8 primeiros são os prioritários', vistos.slice(0, 8).every((id) => prioritarios.has(id)), vistos.join(','));
+  conferir('os 8 prioritários entraram', [...prioritarios].every((id) => vistos.includes(id)), vistos.join(','));
   conferir('nenhum dominado espalhado entrou', !vistos.some((id) => dominados.includes(id)));
   await p.click('#sessao [data-acao="fechar-sessao"]');
 });

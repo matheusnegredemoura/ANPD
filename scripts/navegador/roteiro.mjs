@@ -41,7 +41,9 @@ await passo('roteiro do dia útil: núcleo de 1 h, sem caderno de erros', async 
   const min = t.reduce((a, x) => a + Number((/~(\d+) min/.exec(x) || [0, 0])[1]), 0);
   conferir('o núcleo cabe em 1 h', min <= 60, min + ' min: ' + t.join(' | '));
   conferir('intercaladas também no dia de matéria nova', t.some((x) => /Treino intercalado/.test(x)));
-  conferir('sem fixação no dia útil (as questões do tema já fixam)', !t.some((x) => /Fixação/.test(x)));
+  const pos = (re) => t.findIndex((x) => re.test(x));
+  conferir('matéria nova antes da revisão', pos(/Questões do tema/) >= 0 && pos(/Questões do tema/) < pos(/Revisão espaçada/), t.join(' | '));
+  conferir('dia de matéria nova: fixação logo depois da aula', pos(/Fixação/) === pos(/Aula da trilha/) + 1, t.join(' | '));
   conferir('passos numerados em sequência', t.filter((x) => /^\d+\./.test(x)).every((x, i) => x.startsWith(i + 1 + '.')), t.join(' | '));
 });
 
