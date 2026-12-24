@@ -146,6 +146,8 @@
 [hidden]{display:none!important}
 html,body{background:var(--bg)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* O claude.ai embrulha a página com um estilo que afasta o topo e a base da área segura; aqui .app, .topo e .abas já fazem isso */
+:root{padding-top:0;padding-bottom:0}
 body{margin:0;color:var(--ink);font-family:var(--f-corpo);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
 h1,h2,h3{font-family:var(--f-titulo);font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
