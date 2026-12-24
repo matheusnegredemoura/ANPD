@@ -70,8 +70,7 @@ await passo('a prova inteira: cotas da estimativa, ordem do caderno e itens da r
 await passo('a dose do dia não usa a reserva', async () => {
   await p.click('.aba[data-vista="hoje"]');
   await p.click('#vista-hoje [data-acao="dose"]');
-  await p.waitForSelector('#folha:not([hidden]) [data-acao="dose-comecar"], #sessao:not([hidden]) .item-num');
-  if (await p.locator('#folha:not([hidden]) [data-acao="dose-comecar"]').count()) await p.click('[data-acao="dose-comecar"]');
+  await p.waitForSelector('#sessao:not([hidden]) .item-num');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   const ids = await idsDaSessao('treino');
   conferir('a dose tem itens', ids.length >= 5, String(ids.length));

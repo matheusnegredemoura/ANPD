@@ -1,5 +1,5 @@
 // Fluxo guiado do dia (12/2026): um botão em Hoje ("Estudar agora") e, no fim de cada etapa, "Seguir" para a próxima da
-// fila, direto. Confere a ordem da fila (dose → artigo crônico → roteiro → dia completo; à noite, a dose mínima), conta os
+// fila, direto. Confere a ordem da fila (dose → questões do tema → um artigo crônico → resto do roteiro → dia completo; à noite, a dose mínima), conta os
 // toques fora das respostas (1 para começar e 1 por transição) e que "Parar por hoje" e a saída no meio não perdem nada.
 import { abrirNavegador, placar } from './comum.mjs';
 import { abrirSemeado, responderItem } from './semente.mjs';
@@ -8,7 +8,7 @@ const browser = await abrirNavegador();
 const { conferir, passo, fim } = placar();
 const iso = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 
-// Dois artigos crônicos (3 erros cada): a dose lê o mais urgente; o outro entra na fila logo depois dela
+// Dois artigos crônicos (3 erros cada): um por dia entra na fila, depois das questões do tema
 const A = 'rv-o16'; // LGPD, art. 2º
 const F = 'lgpd2-3-02'; // LGPD, art. 3º
 const itens = { [A]: [0, 0, 0, 4, -1, 0, 0, 0], [F]: [0, 0, 0, 3, -1, 0, 0, 0] };
@@ -24,7 +24,7 @@ async function responderTudo(p) {
   }
 }
 
-await passo('a fila do dia: dose primeiro, depois o artigo crônico, depois o roteiro; 1 toque para começar e 1 por transição', async () => {
+await passo('a fila do dia: dose primeiro, depois as questões do tema, depois um artigo crônico; 1 toque para começar e 1 por transição', async () => {
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 8, itens, perfilExtra: base });
   let toques = 0;
   const tocar = async (sel) => { toques++; await p.click(sel); };
@@ -34,24 +34,27 @@ await passo('a fila do dia: dose primeiro, depois o artigo crônico, depois o ro
   conferir('o roteiro fica como link', (await p.locator('#vista-hoje .cartao.hero .linkish[data-acao="abrir-roteiro-hoje"]').count()) === 1);
 
   await tocar('#vista-hoje .cartao.hero .estudar');
-  await p.waitForSelector('#folha:not([hidden]) [data-acao="dose-comecar"]');
-  await tocar('#folha [data-acao="dose-comecar"]');
+  await responderTudo(p);
+  const seg0 = (await p.textContent('#sessao .fim-etapa .seguir')).trim();
+  conferir('fim da dose: Seguir para a matéria do dia, e não para o erro antigo', /^Seguir: .+ · ~\d+ min$/.test(seg0) && !/Ler o art|Revisão/.test(seg0), seg0);
+  await tocar('#sessao .fim-etapa .seguir');
+  await p.waitForTimeout(300);
   await responderTudo(p);
   const seg1 = (await p.textContent('#sessao .fim-etapa .seguir')).trim();
-  conferir('fim da dose: Seguir para o outro artigo crônico, 2 min', /^Seguir: Ler o art\. \dº da LGPD · ~2 min$/.test(seg1), seg1);
+  conferir('fim do tema: Seguir para um artigo crônico, 2 min', /^Seguir: Ler o art\. \dº da LGPD · ~2 min$/.test(seg1), seg1);
   conferir('Parar por hoje ao lado', (await p.locator('#sessao .fim-etapa [data-acao="fechar-sessao"]').textContent()).trim() === 'Parar por hoje');
 
   await tocar('#sessao .fim-etapa .seguir');
   await p.waitForSelector('#folha:not([hidden]) .fim-etapa .seguir');
   conferir('a sessão fechou e a leitura abriu direto', await p.locator('#sessao').isHidden() && (await p.locator('#folha .texto-lei').count()) === 1);
   const seg2 = (await p.textContent('#folha .fim-etapa .seguir')).trim();
-  conferir('na leitura: Li, seguir para o passo do roteiro', /^Li, seguir: .+ · ~\d+ min$/.test(seg2) && !/Ler o art/.test(seg2), seg2);
+  conferir('na leitura: Li, seguir para o roteiro, sem o segundo crônico', /^Li, seguir: .+ · ~\d+ min$/.test(seg2) && !/Ler o art/.test(seg2), seg2);
 
   await tocar('#folha .fim-etapa .seguir');
   await p.waitForTimeout(300);
   const abriu = (await p.locator('#sessao:not([hidden])').count()) + (await p.locator('#folha:not([hidden])').count()) + (await p.evaluate(() => document.querySelector('.aba.ativa, .aba[aria-current]')?.dataset.vista !== 'hoje' ? 1 : 0));
   conferir('o passo do roteiro abriu direto', abriu >= 1);
-  conferir('4 toques: 1 para começar e 1 por transição (leitura → questões → artigo → roteiro)', toques === 4, String(toques));
+  conferir('4 toques: 1 para começar e 1 por transição (dose → tema → artigo → roteiro)', toques === 4, String(toques));
   const feitos = await p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).perfil.feitos);
   conferir('a dose ficou marcada', Object.keys(feitos).some((k) => k.startsWith('dose:')));
   conferir('sem erros na página', !erros.length, erros.join(' | '));
@@ -61,22 +64,13 @@ await passo('a fila do dia: dose primeiro, depois o artigo crônico, depois o ro
 await passo('Parar por hoje: volta a Hoje sem perder nada, e o botão aponta a próxima', async () => {
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 8, itens, perfilExtra: base });
   await p.click('#vista-hoje .cartao.hero .estudar');
-  await p.click('#folha [data-acao="dose-comecar"]');
   await responderTudo(p);
   await p.click('#sessao .fim-etapa [data-acao="fechar-sessao"]');
   await p.waitForTimeout(300);
   conferir('a sessão fechou', await p.locator('#sessao').isHidden());
   const d = await destaque(p);
-  conferir('Hoje: Estudar agora aponta o artigo crônico, com a dose feita', /Ler o art\. \dº da LGPD · 2 min/.test(d) && /Dose feita/.test(d), d);
+  conferir('Hoje: Estudar agora aponta a matéria do dia, com a dose feita', !/Ler o art|Revisão/.test(d) && /Dose feita/.test(d), d);
   // Sai no meio de um passo: sem confirmação, a sessão fica guardada e o destaque diz Continuar
-  await p.click('#vista-hoje .cartao.hero .estudar');
-  await p.click('#folha [data-acao="fechar-folha"]');
-  await p.waitForTimeout(200);
-  // a revisão (curta) até o fim, parando por hoje; depois as questões do tema, saindo no meio
-  await p.click('#vista-hoje .cartao.hero .estudar');
-  await responderTudo(p);
-  await p.click('#sessao .fim-etapa [data-acao="fechar-sessao"]');
-  await p.waitForTimeout(200);
   await p.click('#vista-hoje .cartao.hero .estudar');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   await responderItem(p, true);

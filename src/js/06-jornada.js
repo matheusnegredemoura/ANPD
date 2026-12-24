@@ -478,8 +478,8 @@ function cartaoEstrategiaProva(faltaPr) {
 }
 /* ---------- Fila do dia: o que vem agora ---------- */
 // Uma decisão só para o botão "Estudar agora" de Hoje e para o "Seguir" do fim de cada etapa (sessão, cards, leitura),
-// para o estudo andar sem a pessoa conferir o que falta: a dose (à noite, a mínima); a leitura do artigo crônico que
-// espera leitura; o próximo passo do roteiro; uma revisão extra se ainda houver vencidas; e nada (dia completo). É o
+// para o estudo andar sem a pessoa conferir o que falta: a dose (à noite, a mínima); as questões do tema do dia; a
+// leitura de um artigo crônico; os outros passos do roteiro; uma revisão extra se ainda houver vencidas; e nada (dia completo). É o
 // destaque do painel irmão ("Agora no seu roteiro": o passo atual com o botão dele, PASSO n DE m), com a dose e o ponto
 // na frente. opts.pular: ações de passos a dar por feitos (a leitura que acabou de terminar, antes de ser contada)
 const LEITURA_ACOES = ['st-lei', 'ler-dia', 'ir'], AULA_ACOES = ['st-aula', 'aula-folha'];
@@ -490,14 +490,16 @@ function proximaAtividade(opts) {
   const hora = new Date().getHours(), d = S.perfil.dias[hojeISO()] || {};
   if (!doseFeita()) {
     const pDose = pausaDe(chaveDose()), pMin = pausaDe(chaveDoseMin());
-    if (hora < HORA_NOITE || pDose) return { id: 'dose', titulo: hora < 12 ? 'Dose da manhã' : 'Dose de hoje', sub: pDose ? 'Continuar · ' + resumoPausa(pDose) : '1 artigo, ' + DOSE_N + ' questões e ' + (blocoForaDoFoco('ingles') ? 'português' : 'línguas'), min: 20, acao: 'dose', kicker: 'O essencial de hoje' };
-    // À noite, cinco dos erros bastam; num dia que já rendeu (o simulado do sábado), nem isso: a dose fica como opção
-    if (pMin || (d.r || 0) < DOSE_N) return { id: 'dose-min', titulo: 'Dose mínima', sub: pMin ? 'Continuar · ' + resumoPausa(pMin) : 'Só ' + DOSE_MIN + ' dos que você errou', min: 5, acao: 'dose-minima', kicker: 'Noite · cinco itens bastam' };
+    if (hora < HORA_NOITE || pDose) return { id: 'dose', titulo: hora < 12 ? 'Dose da manhã' : 'Dose de hoje', sub: pDose ? 'Continuar · ' + resumoPausa(pDose) : DOSE_N + ' questões: matéria nova primeiro, mais ' + (blocoForaDoFoco('ingles') ? 'português' : 'línguas'), min: 20, acao: 'dose', kicker: 'O essencial de hoje' };
+    // À noite, cinco itens bastam; num dia que já rendeu (o simulado do sábado), nem isso: a dose fica como opção
+    if (pMin || (d.r || 0) < DOSE_N) return { id: 'dose-min', titulo: 'Dose mínima', sub: pMin ? 'Continuar · ' + resumoPausa(pMin) : 'Três novas e duas que você errou', min: 5, acao: 'dose-minima', kicker: 'Noite · cinco itens bastam' };
   }
-  // O artigo crônico (item errado 3 vezes ou mais) que espera leitura: dois minutos antes de seguir
-  const p = [...pontos().values()].filter((x) => x.estado === 'ler' && x.cron > 0 && !x.k.startsWith('tm:') && ARTI.get(x.k)).sort((a, b) => b.cron - a.cron || errosRecentes(b) - errosRecentes(a) || b.erroT - a.erroT)[0];
-  if (p) return { id: 'ponto', titulo: 'Ler o ' + p.titulo.charAt(0).toLowerCase() + p.titulo.slice(1), sub: 'Padrão detectado: ' + resumoPonto(p), min: 2, acao: 'ponto-ler', dados: { k: p.k }, kicker: 'Erro que se repete' };
   const rt = roteiroHoje(), i = rt.passos.findIndex((x) => !x.feito && x.go && !pular.includes(x.go.acao));
+  // O artigo crônico (item errado 3 vezes ou mais) que espera leitura: dois minutos, um por dia e só depois das
+  // questões do tema. Antes vinham todos em fila, antes da matéria nova
+  const temaFeito = !rt.passos.length || rt.passos[0].feito, lidoHoje = !!S.perfil.feitos['cronico:' + hojeISO()];
+  const p = !temaFeito || lidoHoje ? null : [...pontos().values()].filter((x) => x.estado === 'ler' && x.cron > 0 && !x.k.startsWith('tm:') && ARTI.get(x.k)).sort((a, b) => b.cron - a.cron || errosRecentes(b) - errosRecentes(a) || b.erroT - a.erroT)[0];
+  if (p) return { id: 'ponto', titulo: 'Ler o ' + p.titulo.charAt(0).toLowerCase() + p.titulo.slice(1), sub: 'Padrão detectado: ' + resumoPonto(p), min: 2, acao: 'ponto-ler', dados: { k: p.k }, kicker: 'Erro que se repete' };
   if (i >= 0) {
     const x = rt.passos[i], g = x.go, h = hojeISO();
     // Sessão do passo guardada no meio: o botão continua de onde parou, e o destaque diz quanto falta
@@ -557,7 +559,7 @@ function htmlRoteiroHoje() {
   rt.passos.forEach((p) => {
     html += '<div class="passo' + (p.feito ? ' feito' : '') + (p === atual ? ' atual' : '') + '"><div class="marca-passo">' + (p.feito ? '✓' : (/^(\d+)\./.exec(p.titulo) || [, '•'])[1]) + '</div><div class="corpo-passo"><b>' + esc(tituloPasso(p.titulo)) + '</b>' + (p.sub && !p.feito && p !== atual ? '<span class="passo-sub">' + esc(p.sub) + '</span>' : '') + (p.min && !p.feito ? '<span class="passo-min">~' + p.min + ' min</span>' : '') + (p.feito || !p.texto ? '' : p === atual ? '<p>' + esc(p.texto) + '</p>' : '<details class="passo-mais"><summary>O que é</summary><p>' + esc(p.texto) + '</p></details>') + '<div class="linha-btns">' + sóAtual(p) + (p.extra || '') + '</div></div></div>';
   });
-  html += '</div><p class="pequeno mudo">' + (stDoDia(rt.dia) ? 'Matéria nova: revisão do que venceu, pré-teste, lei, aula e questões do mesmo tema, nessa ordem; depois as intercaladas e as lacunas.' : 'A ordem é o método: revisão primeiro, depois questão, depois a lei onde você errou, depois a memorização com lacunas.') + ' <button class="linkish" data-acao="mais" data-sub="metodo">Entenda o método</button></p>';
+  html += '</div><p class="pequeno mudo">' + (stDoDia(rt.dia) ? 'Matéria nova primeiro: questões, lei e aula do mesmo tema; depois a revisão do que venceu, repartida pelo peso da prova, e as intercaladas.' : 'A ordem é o método: primeiro as questões do dia, depois a lei, e então a revisão do que venceu, repartida pelo peso da prova.') + ' <button class="linkish" data-acao="mais" data-sub="metodo">Entenda o método</button></p>';
   return '<div class="folha-cab"><div><span class="rotulo">Hoje · ' + feitos + ' de ' + rt.passos.length + '</span><h2>Roteiro de hoje</h2></div><button class="btn pequeno" data-acao="fechar-folha">Fechar</button></div>' +
     '<div class="roteiro-folha" data-roteiro="1">' + (doseFeita() ? '<p class="pequeno mudo nota-dose">A dose já feita não entra nesta conta: os passos são do plano do dia, à parte da dose.</p>' : '') + curto + html + '</div>';
 }
@@ -721,7 +723,10 @@ function iniciarDia(data) {
   const titulo = fmtData(dia.data, { weekday: 'short', day: '2-digit', month: '2-digit' }) + ' · ' + (dia.modo === 'revisao' ? 'Revisão' : dia.modo === 'simulado' ? 'Simulado' : 'Treino do dia');
   if (dia.modo === 'revisao') {
     if (!listaVencida().length && !manutencaoHoje().length) { iniciarSessao({ modo: 'treino', n: Math.min(dia.n, 20), blocos: blocosDaSemana(dia), filtro: 'mistas', titulo, dia: dia.data, guiado: true }); return; }
-    iniciarSessao({ modo: 'revisao', n: dia.n, titulo, dia: dia.data });
+    // Dia de revisão do plano (24/12/2026): dez novas da semana e só então a revisão, numa sessão curta
+    const rev = embaralhar(listaVencida().concat(manutencaoHoje()).slice(0, REV_SESSAO)), usados = new Set(rev.map((q) => q.id));
+    const pool = blocosDaSemana(dia).flatMap((b) => POR_BLOCO.get(b) || []).filter((q) => !usados.has(q.id) && !q.al && itemNoEdital(q));
+    iniciarSessao({ modo: 'treino', ids: selecionar(pool, 10, 'novas').concat(rev).map((q) => q.id), titulo, dia: dia.data });
     return;
   }
   if (dia.modo === 'simulado') {
@@ -748,7 +753,7 @@ function nItensDoDia(dia) {
   // cronograma (de 50 a 120 itens) para 30 e dava o dia por feito: a pessoa chegaria à prova sem
   // ter feito uma única prova inteira cronometrada, com o painel marcando o plano como cumprido.
   if (dia.modo === 'simulado') return dia.n;
-  if (dia.modo !== 'treino') return Math.min(dia.n, 30);
+  if (dia.modo !== 'treino') return 10 + REV_SESSAO;
   return nPreTeste();
 }
 

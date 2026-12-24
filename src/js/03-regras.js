@@ -137,7 +137,7 @@ function tetoManutencao() {
 function manutencaoHoje() {
   const resta = Math.max(0, tetoManutencao() - manutencaoFeitaHoje());
   // Os que já foram errados ou respondidos com dúvida vêm antes dos sempre certos (12/2026)
-  return resta ? Q.filter((q) => itemNoEdital(q) && dominadoVencido(q.id)).sort((a, b) => prioritario(b) - prioritario(a) || rec(a.id)[1] - rec(b.id)[1]).slice(0, resta) : [];
+  return resta ? porPeso(Q.filter((q) => itemNoEdital(q) && dominadoVencido(q.id)).sort((a, b) => prioritario(b) - prioritario(a) || rec(a.id)[1] - rec(b.id)[1])).slice(0, resta) : [];
 }
 // Ordem da fila (11/2026): primeiro o que está mais fresco em relação ao intervalo do nível (dias desde a última
 // resposta ÷ 1, 2 ou 4 nos níveis 0, 1 e 2), e não o vencido há mais tempo. Com fila maior que a sessão, o mais antigo
@@ -152,7 +152,20 @@ function porFrescor(a, b) {
   return f(x) - f(y) || x[1] - y[1];
 }
 // Itens de blocos fora do edital não voltam na revisão: não caem na prova do cargo 3
-function listaVencida() { return Q.filter((q) => itemNoEdital(q) && vencida(q.id)).sort(porFrescor); }
+// Vez de cada disciplina na revisão (24/12/2026): a fila guarda a ordem de dentro da disciplina, mas as disciplinas se
+// alternam pelo peso delas na prova. Antes, quem começou pela LGPD tinha centenas de vencidas dela na frente, e a
+// revisão prendia a pessoa à matéria que ela já dominava
+// jaFeitas: quantas de cada disciplina contam como já servidas (a prática recente), para a que está para trás sair antes
+function porPeso(lista, jaFeitas) {
+  const peso = new Map(ESTIMATIVA_ITENS.map((e) => [e.sigla, e.n])), vez = Object.assign({}, jaFeitas);
+  return lista.map((q, i) => { const n = vez[q.ed] = (vez[q.ed] || 0) + 1; return [(n - 0.5) / (peso.get(q.ed) || 1), i, q]; }).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
+}
+function praticaPorEdital() {
+  const desde = HOJE() - 14, out = {};
+  for (const [id, r] of Object.entries(S.itens)) { const q = QI.get(id); if (q && q.ed && r[0] >= 0 && r[4] >= desde) out[q.ed] = (out[q.ed] || 0) + 1; }
+  return out;
+}
+function listaVencida() { return porPeso(Q.filter((q) => itemNoEdital(q) && vencida(q.id)).sort(porFrescor)); }
 function nivelDe(xp) {
   let i = 0;
   while (i + 1 < NIVEIS.length && xp >= NIVEIS[i + 1][0]) i++;
@@ -734,7 +747,7 @@ function cardsNovos(blocos, guiado) {
 }
 const REV_MAX = 60;
 // Itens por sessão de revisão de questões (cerca de 10 minutos no ritmo de prova)
-const REV_SESSAO = 30;
+const REV_SESSAO = 15;
 
 /* ================= Pesquisa e glossário ================= */
 function termosDe(texto, limite, maxFreq) {

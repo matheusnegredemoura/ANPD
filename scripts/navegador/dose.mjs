@@ -1,7 +1,6 @@
-// Dose da manhã: Hoje enxuto (destaque com a dose, "Mais do dia" recolhido), um toque abre o artigo do erro mais
-// recente e depois 15 questões (4 de português, já que inglês vem marcado como dominado, 2 ou 3 dominados vencidos, até 5 erradas ou com dúvida, e
-// o resto pelo peso do edital corrigido pela prática dos últimos 14 dias). Feita e depois das 17h, "Hoje já valeu" com
-// 5 minutos de cards; à noite sem ela, a dose mínima de 5 erradas. No dia da prova, nada de dose.
+// Dose da manhã: Hoje enxuto (destaque com a dose, "Mais do dia" recolhido), um toque abre 15 questões, das novas
+// para as que voltam (4 de português, 2 ou 3 dominados vencidos, até 3 erradas ou com dúvida, e o resto pelo peso do edital corrigido pela prática dos últimos 14 dias). Feita e depois das 17h, "Hoje já valeu" com
+// 5 minutos de cards; à noite sem ela, a dose mínima, de 3 novas e 2 erradas. No dia da prova, nada de dose.
 import { abrirNavegador, placar } from './comum.mjs';
 import { abrirSemeado, banco, itensDistintos, responderItem } from './semente.mjs';
 
@@ -34,10 +33,6 @@ await passo('de manhã, Hoje mostra a dose e recolhe o resto', async () => {
   await p.click('#folha [data-acao="fechar-folha"]');
 
   await p.click('[data-acao="dose"]');
-  await p.waitForSelector('#folha:not([hidden]) [data-acao="dose-comecar"]');
-  const folha = (await p.textContent('#folha')).replace(/\s+/g, ' ');
-  conferir('a dose começa pelo artigo', /Dose da manhã · 1 de 2/.test(folha) && (await p.locator('#folha .texto-lei').count()) === 1, folha.slice(0, 120));
-  await p.click('[data-acao="dose-comecar"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   // O app roda numa função fechada: a sessão se lê pela tela (cabeçalho e item) e o efeito, pelo armazenamento. O item
   // errado pode voltar trocado por um gêmeo inédito; o original então ganha a data de hoje
@@ -60,7 +55,8 @@ await passo('de manhã, Hoje mostra a dose e recolhe o resto', async () => {
   const its = await p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).itens);
   const hoje = Math.max(...Object.values(its).map((r) => r[4]));
   const vistos = [...semeados].filter((id) => its[id][4] === hoje);
-  conferir('de 3 a 5 erradas ou com dúvida', vistos.length >= 3 && vistos.length <= 5, vistos.length + ': ' + vistos.join(','));
+  conferir('de 2 a 3 erradas ou com dúvida', vistos.length >= 2 && vistos.length <= 3, vistos.length + ': ' + vistos.join(','));
+  conferir('matéria nova primeiro: nenhuma repetida nas 6 primeiras', !ids.slice(0, 6).some((id) => semeados.has(id)), ids.join(','));
   await p.waitForSelector('#sessao [data-acao="fechar-sessao"]');
   await p.click('#sessao [data-acao="fechar-sessao"]');
   await p.waitForTimeout(200);
@@ -82,7 +78,7 @@ await passo('à noite, com a dose feita: "Hoje já valeu" e 5 minutos de cards',
   await ctx.close();
 });
 
-await passo('à noite, sem a dose: a dose mínima traz 5 erradas', async () => {
+await passo('à noite, sem a dose: a dose mínima traz 3 novas e 2 erradas', async () => {
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 20, itens });
   const btn = (await p.textContent('.cartao.hero .estudar[data-acao="dose-minima"]')).trim(), sub = (await p.textContent('.cartao.hero .agora-o-que')).trim();
   conferir('botão da dose mínima', btn === 'Estudar agora' && /Dose mínima · 5 min/.test(sub), btn + ' / ' + sub);
@@ -93,7 +89,7 @@ await passo('à noite, sem a dose: a dose mínima traz 5 erradas', async () => {
   for (let i = 0; i < 5; i++) { await responderItem(p, true); await p.click('#sessao [data-acao="proximo"]'); }
   const its = await p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).itens);
   const hoje = Math.max(...Object.values(its).map((r) => r[4]));
-  conferir('todos já errados ou com dúvida', [...semeados].filter((id) => its[id][4] === hoje).length === 5);
+  conferir('duas já erradas ou com dúvida e três novas', [...semeados].filter((id) => its[id][4] === hoje).length === 2);
   todosErros.push(...erros);
   await ctx.close();
 });
@@ -120,7 +116,6 @@ await passo('com LGPD praticada demais e a fila de dominados cheia: a dose corri
   for (const q of dom) its0[q.id] = [4, -3, 3, 0, -25, 0, 0, 1];
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, itens: its0 });
   await p.click('[data-acao="dose"]');
-  if (await p.locator('#folha:not([hidden]) [data-acao="dose-comecar"]').count()) await p.click('[data-acao="dose-comecar"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   const { QI } = banco(), ids = [];
   for (let i = 0; i < 15; i++) { ids.push(await responderItem(p, true)); await p.click('#sessao [data-acao="proximo"]'); }
@@ -131,6 +126,24 @@ await passo('com LGPD praticada demais e a fila de dominados cheia: a dose corri
   const hoje = Math.max(...Object.values(its).map((r) => r[4]));
   const feitos = dom.filter((q) => its[q.id][4] === hoje);
   conferir('3 dominados vencidos dentro da dose', feitos.length === 3, String(feitos.length));
+  todosErros.push(...erros);
+  await ctx.close();
+});
+
+await passo('revisão presa a uma matéria: com 60 de LGPD vencidas e 12 de outras, a sessão alterna pelo peso', async () => {
+  const u = new Set(semeados), its0 = {};
+  const pd = itensDistintos((q) => q.ed === 'PD', 60, u), mp = itensDistintos((q) => q.ed === 'MP', 6, u), da = itensDistintos((q) => q.ed === 'DA', 6, u);
+  for (const q of pd.concat(mp, da)) its0[q.id] = [0, -1, 0, 1, pd.includes(q) ? -1 : -9, 0, 0, 0];
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 10, itens: its0, perfilExtra: { feitos: { 'dose:{hoje}': 1 } } });
+  await p.click('.aba[data-vista="questoes"]');
+  await p.locator('#vista-questoes [data-acao="iniciar-revisao"]').first().click();
+  await p.waitForSelector('#sessao:not([hidden]) .item-num');
+  const cab = (await p.textContent('#sessao .sessao-topo .tit span')).trim();
+  conferir('sessão curta, de 15', /de 15\b/.test(cab), cab);
+  const { QI } = banco(), eds = [];
+  for (let i = 0; i < 15; i++) { eds.push(QI.get(await responderItem(p, true)).ed); await p.click('#sessao [data-acao="proximo"]'); }
+  const nPD = eds.filter((e) => e === 'PD').length;
+  conferir('LGPD não passa da metade', nPD <= 7 && eds.includes('MP') && eds.includes('DA'), eds.join(','));
   todosErros.push(...erros);
   await ctx.close();
 });

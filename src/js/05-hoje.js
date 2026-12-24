@@ -102,19 +102,6 @@ function roteiroHoje() {
   // Feita quando a fila zera ou quando já se revisou uma sessão inteira hoje: com fila longa, o passo de ~10 min não
   // pode exigir várias sessões no mesmo dia, senão o roteiro fica parado nele
   const revistos = (d.rv || 0) + (d.m || 0), revFeita = (venc === 0 && manut === 0) || revistos >= REV_SESSAO;
-  passos.push({
-    titulo: 'Revisão espaçada (~10 min)',
-    feito: revFeita,
-    go: { acao: 'iniciar-revisao' }, min: minItens(Math.min(venc + manut, REV_SESSAO) || 5),
-    texto: (venc || manut)
-      ? [venc ? pl(venc, 'questão da lista curta', 'questões da lista curta') : '', manut ? pl(manut, 'item de manutenção', 'itens de manutenção') : ''].filter(Boolean).join(', ') + '.' + (venc + manut > REV_SESSAO ? ' Cada sessão traz ' + REV_SESSAO + ', primeiro os erros mais recentes e os que estão perto de sair da lista; o resto vem na próxima.' : '')
-      : 'Memória em dia! Nenhum item pendente de revisão para agora.',
-    // A sessão traz até REV_SESSAO itens: com fila maior, o botão diz isso, para a revisão não parecer um bloco só
-    // Sessão do dia feita com fila sobrando: o resto fica para amanhã, e o roteiro manda seguir (o uso mostrou dias
-    // inteiros só revisando, sem chegar ao tema); revisar mais continua possível, sem destaque
-    botoes: venc + manut ? (revFeita ? '<p class="pequeno mudo">Revisão de hoje feita. As ' + (venc + manut) + ' restantes voltam nos próximos dias: siga para as questões do tema.</p><button class="btn pequeno" data-acao="iniciar-revisao">Revisar mais (opcional)</button>' : '<button class="btn pequeno primario" data-acao="iniciar-revisao">' + (venc + manut > REV_SESSAO ? 'Revisar ' + REV_SESSAO + ' de ' + (venc + manut) : 'Revisar questões (' + (venc + manut) + ')') + '</button>') : ''
-  });
-
   // Questões do tema / pré-teste (~15 min)
   let qTemaFeita = false;
   let qTemaBtns = '';
@@ -197,10 +184,10 @@ function roteiroHoje() {
       : '<button class="btn pequeno' + (leiFeita && !aulaFeita ? ' primario' : '') + '" data-acao="aula-folha" data-st="' + esc(stH.id) + '" data-marca="1">Abrir aula da trilha</button>'
   });
 
-  // Fixação prática (~5 min): nos dias longos (no dia útil, as questões do tema já fixam a matéria)
+  // Fixação prática (~5 min): nos dias longos e nos de matéria nova, logo depois da aula
   const chT = 't:' + hojeISO();
   const fixFeita = !!S.perfil.feitos[chT];
-  if (longo) passos.push({
+  if (longo || stPlano) passos.push({
     titulo: 'Fixação prática (~5 min)',
     feito: fixFeita,
     go: stH ? { acao: 'trilha-sessao', dados: { st: stH.id, tipo: 'pratica', n: '5' } } : { acao: 'treino-rapido', dados: { n: '5' } }, min: minItens(5),
@@ -208,6 +195,20 @@ function roteiroHoje() {
     botoes: stH
       ? '<button class="btn pequeno' + (aulaFeita && !fixFeita ? ' primario' : '') + '" data-acao="trilha-sessao" data-st="' + esc(stH.id) + '" data-tipo="pratica" data-n="5">' + esc(rotuloPausa('t:' + stH.id + ':pratica:5', 'Fixar na prática (5 itens)')) + '</button>'
       : '<button class="btn pequeno" data-acao="treino-rapido" data-n="5">Treino curto (5 itens)</button>'
+  });
+
+  // A revisão vem depois da matéria nova (24/12/2026): na frente, ela tomava o tempo de quem estuda pouco por dia
+  passos.push({
+    titulo: 'Revisão espaçada (~10 min)',
+    feito: revFeita,
+    go: { acao: 'iniciar-revisao' }, min: minItens(Math.min(venc + manut, REV_SESSAO) || 5),
+    texto: (venc || manut)
+      ? [venc ? pl(venc, 'questão da lista curta', 'questões da lista curta') : '', manut ? pl(manut, 'item de manutenção', 'itens de manutenção') : ''].filter(Boolean).join(', ') + '.' + (venc + manut > REV_SESSAO ? ' Cada sessão traz ' + REV_SESSAO + ', primeiro os erros mais recentes e os que estão perto de sair da lista; o resto vem na próxima.' : '')
+      : 'Memória em dia! Nenhum item pendente de revisão para agora.',
+    // A sessão traz até REV_SESSAO itens: com fila maior, o botão diz isso, para a revisão não parecer um bloco só
+    // Sessão do dia feita com fila sobrando: o resto fica para amanhã, e o roteiro manda seguir (o uso mostrou dias
+    // inteiros só revisando, sem chegar ao tema); revisar mais continua possível, sem destaque
+    botoes: venc + manut ? (revFeita ? '<p class="pequeno mudo">Revisão de hoje feita. As ' + (venc + manut) + ' restantes voltam nos próximos dias.</p><button class="btn pequeno" data-acao="iniciar-revisao">Revisar mais (opcional)</button>' : '<button class="btn pequeno primario" data-acao="iniciar-revisao">' + (venc + manut > REV_SESSAO ? 'Revisar ' + REV_SESSAO + ' de ' + (venc + manut) : 'Revisar questões (' + (venc + manut) + ')') + '</button>') : ''
   });
 
   // Treino intercalado: todo dia, com o que falta para a prática chegar ao peso de cada matéria na prova
@@ -250,6 +251,11 @@ function roteiroHoje() {
     botoes: '<button class="btn pequeno' + (intFeita && !discOk ? ' primario' : '') + '" data-acao="disc-dia" data-t="' + esc((tDisc && tDisc.id) || 'sancoes') + '">Escrever / Ver espelho</button>'
   });
 
+  // No dia que o plano marca, a discursiva sobe para antes da revisão: no fim da fila, ela nunca chegava a ser escrita
+  if (dd) {
+    const iD = passos.findIndex((p) => p.titulo.startsWith('Discursiva')), iR = passos.findIndex((p) => p.titulo.startsWith('Revisão'));
+    if (iD > iR && iR >= 0) passos.splice(iR, 0, passos.splice(iD, 1)[0]);
+  }
   let n = 0;
   for (const p of passos) if (!p.semNumero) p.titulo = ++n + '. ' + p.titulo;
   return { dia, passos };

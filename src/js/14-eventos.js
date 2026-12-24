@@ -189,7 +189,6 @@ async function executarAcao(a, alvo) {
       break;
     }
     case 'dose': abrirDose(); break;
-    case 'dose-comecar': comecarDose(); break;
     case 'dose-minima': comecarDoseMinima(); break;
     case 'cards-5min': cards5min(); break;
     case 'cards-dia': cardsDoDia(); break;
@@ -368,7 +367,7 @@ async function executarAcao(a, alvo) {
       const ctx = contextoHoje(), bs = blocosDoDia(ctx.tipo === 'dia' ? ctx.dia : null);
       const rev = listaVencida().concat(manutencaoHoje()).slice(0, 10), usados = new Set(rev.map((q) => q.id));
       const pool = (bs.length ? bs : P1).flatMap((b) => POR_BLOCO.get(b) || []).filter((q) => !usados.has(q.id) && !q.al && itemNoEdital(q));
-      const ids = rev.concat(selecionar(pool, 10, 'novas')).map((q) => q.id);
+      const ids = selecionar(pool, 10, 'novas').concat(rev).map((q) => q.id);
       iniciarSessao({ modo: 'treino', ids, dia: 'curto:' + hojeISO(), titulo: 'Dia curto' });
       break;
     }

@@ -159,9 +159,9 @@ function iniciarSessao(cfg) {
   }
   if (cfg.modo === 'revisao') {
     // Só o que venceu hoje: quem já foi revisto volta no intervalo programado, e não na próxima revisão do mesmo dia
-    // Errados e respondidos com dúvida primeiro (12/2026): com a fila maior que a sessão, são eles que mais rendem
+    // Misturados (24/12/2026): os errados na frente abriam toda revisão com as mesmas matérias
     const todos = listaVencida().concat(manutencaoHoje()).slice(0, cfg.n || 30);
-    itens = embaralhar(todos.filter(prioritario)).concat(embaralhar(todos.filter((q) => !prioritario(q))));
+    itens = embaralhar(todos);
     if (!itens.length) { avisar('LC', 'Nada vencido para revisar', 'O que você já revisou volta no intervalo programado. Siga com questões novas.'); return; }
   } else if (cfg.ids) itens = cfg.ids.map((id) => QI.get(id)).filter(Boolean);
   else if (cfg.intercalado) itens = selecionarIntercaladas(cfg.n || 30);

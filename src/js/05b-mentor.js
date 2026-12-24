@@ -220,14 +220,12 @@ function cartaoPadrao(at) {
   if (!p) return '';
   // A leitura que já é o "Estudar agora" do destaque não ganha um segundo botão aqui
   const naFila = !!at && at.id === 'ponto' && at.dados && at.dados.k === p.k;
-  // A dose abre com a leitura deste mesmo artigo: o cartão não oferece a leitura de novo
-  const naDose = !naFila && !!at && at.id === 'dose' && !pausaDe(chaveDose()) && (artigoDaDose() || {}).k === p.k;
   const abertos = [...pontos().values()].filter((x) => x.estado !== 'resolvido').length, total = pontos().size;
   const ler = p.estado === 'ler';
   return '<div class="cartao padrao compacto" data-ponto="' + esc(p.k) + '"><div class="padrao-linha"><span class="rotulo">Padrão detectado</span>' +
     '<p><b>' + esc(p.titulo) + '</b>: ' + esc(resumoPonto(p)) + '. ' + (ler ? (p.desde ? 'Os erros voltaram depois da leitura.' : 'Repetir não está resolvendo: leia antes de refazer.')
       : 'Já lido: refaça; ' + Math.round(PONTO_ACERTO * 100) + '% em ' + PONTO_MIN + ' respostas ou mais resolve.') + (abertos > 1 ? ' <span class="mudo">' + pl(abertos - 1, 'outro ponto espera', 'outros pontos esperam') + '.</span>' : '') + '</p></div>' +
-    '<div class="linha-btns">' + (naFila ? '<span class="pequeno mudo">A leitura é o próximo passo do Estudar agora.</span>' : naDose ? '<span class="pequeno mudo">A ' + esc(at.titulo.charAt(0).toLowerCase() + at.titulo.slice(1)) + ' começa por este artigo.</span>' : ler
+    '<div class="linha-btns">' + (naFila ? '<span class="pequeno mudo">A leitura é o próximo passo do Estudar agora.</span>' : ler
       ? '<button class="btn pequeno" data-acao="ponto-ler" data-k="' + esc(p.k) + '">' + (p.k.startsWith('tm:') ? 'Ler a aula' : 'Ler o artigo') + ' · 2 min</button>'
       : '<button class="btn pequeno" data-acao="ponto-refazer" data-k="' + esc(p.k) + '">' + esc(rotuloPausa('ponto:' + p.k, 'Refazer · ' + pl(p.n, 'item', 'itens'))) + '</button>') +
     (total > 1 ? '<button class="linkish pequeno" data-acao="pontos-folha">Ver os ' + total + ' pontos</button>' : '') + '</div></div>';
@@ -253,6 +251,8 @@ function lerPonto(k) {
   if (k.startsWith('tm:')) { folhaAula(k.slice(3)); if (UI.vista === 'hoje') renderHoje(); return; }
   if (!ARTI.get(k)) return;
   marcarLido(k);
+  S.perfil.feitos['cronico:' + hojeISO()] = 1;
+  Store.salvar('perfil');
   const n = p ? p.n : 0;
   abrirFolha(cabFolha('Padrão detectado', p ? frasePonto(p) : tituloPonto(k)) + '<div class="folha-ponto">' + htmlArtInline(k, p ? p.itens[0] : null, null, 'folha-ponto') + '</div>' +
     // Fluxo guiado: "Li, seguir" abre a próxima da fila; refazer agora e parar ficam ao lado
@@ -286,15 +286,15 @@ function notaPadrao(q) {
 }
 
 /* ---------- Dose da manhã ---------- */
-// Um toque: o artigo do ponto mais urgente (ou do erro mais recente) e 15 questões. Quatro de línguas (dois itens de um
+// Um toque e 15 questões, das novas para as que voltam. Quatro de línguas (dois itens de um
 // texto de português e dois de um de inglês), DOSE_MANUT dominados vencidos (um a mais com a fila acima do teto do
 // dia) e o resto repartido entre as outras disciplinas pelo peso delas no edital, corrigido pelo desvio da prática dos
 // últimos 14 dias: a que está abaixo do peso ganha mais, a que passou do dobro não ganha nada. Em cada disciplina, até
 // DOSE_ERROS erradas ou com dúvida já vencidas no total da dose e, no resto, inéditas, com itens reais primeiro. À
-// noite, sem a dose feita, a versão mínima: 5 erradas.
+// noite, sem a dose feita, a versão mínima: 3 novas e 2 erradas.
 // Antes (até 12/2026) a dose tinha um teto fixo de 2 de LGPD e nenhum dominado: na simulação de 4 meses, LGPD ficou
 // com 20% das respostas para 32% da prova, e línguas e direito com 21% e 23% para 11% cada.
-const DOSE_N = 15, DOSE_ERROS = 5, DOSE_MANUT = 2, DOSE_LINGUAS = 4, DOSE_MIN = 5, HORA_NOITE = 17;
+const DOSE_N = 15, DOSE_ERROS = 3, DOSE_MANUT = 2, DOSE_LINGUAS = 4, DOSE_MIN = 5, DOSE_MIN_ERROS = 2, HORA_NOITE = 17;
 function chaveDose(h) { return 'dose:' + (h || hojeISO()); }
 function chaveDoseMin(h) { return 'dose-min:' + (h || hojeISO()); }
 function doseFeita() { return !!(S.perfil.feitos[chaveDose()] || S.perfil.feitos[chaveDoseMin()]); }
@@ -306,7 +306,7 @@ function errosParaDose(n, usados, soVencidos, d) {
     const r = rec(q.id);
     if (!r || usados.has(q.id) || SEM_REPETICAO.has(q.id) || !itemNoEdital(q) || !(r[3] > 0 || r[5] > 0 || r[6] > 0) || foraAteLer(q.id)) return false;
     return (!d || discDe(q) === d) && (!soVencidos || r[1] <= hoje);
-  }).sort((a, b) => rec(b.id)[3] - rec(a.id)[3] || rec(b.id)[4] - rec(a.id)[4]).slice(0, n);
+  }).sort(porFrescor).slice(0, n);
 }
 // Dois itens de um mesmo texto do bloco (preferindo texto de prova real e ainda não lido)
 function textoDaDose(bloco, k, usados) {
@@ -334,13 +334,13 @@ function selecionarDose() {
   const manut = fila.filter((q) => !usados.has(q.id)).slice(0, nManut);
   manut.forEach((q) => usados.add(q.id));
   const pesos = pesosDose(), cotas = repartir(DOSE_N - linguas.length - manut.length, pesos);
-  const estudados = blocosEstudados();
-  const daDisc = (d) => { const de = (b) => (BI.get(b) || {}).disciplina === d, bs = estudados.concat(BLOCOS_BASICOS).filter(de); return [...new Set(bs.length ? bs : BLOCOS.map((b) => b.id).filter((b) => de(b) && !foraDoEdital(b)))].flatMap((b) => POR_BLOCO.get(b) || []); };
+  // Inéditas de qualquer bloco do edital na disciplina, começando pela matéria do edital menos praticada nos últimos 14
+  // dias. Até 24/12/2026 vinham só dos blocos por onde o plano já tinha passado: ética e gestão pública não apareciam
+  const pratica = praticaPorEdital();
   const ineditosDe = (d, k) => {
-    let pool = daDisc(d).filter((q) => livreParaDose(q) && !usados.has(q.id));
-    if (pool.length < k) pool = pool.concat(Q.filter((q) => discDe(q) === d && livreParaDose(q) && !usados.has(q.id) && !pool.includes(q)));
-    const out = embaralhar(pool).sort((a, b) => !!b.o - !!a.o).slice(0, k);
-    out.forEach((q) => { usados.add(q.id); ineditos.push(q); });
+    const pool = embaralhar(Q.filter((q) => discDe(q) === d && livreParaDose(q) && !usados.has(q.id))).sort((a, b) => !!b.o - !!a.o);
+    const out = porPeso(pool, pratica).slice(0, k);
+    out.forEach((q) => { usados.add(q.id); ineditos.push(q); pratica[q.ed] = (pratica[q.ed] || 0) + 1; });
     return out.length;
   };
   // Cada disciplina enche a cota com as erradas vencidas dela (até DOSE_ERROS na dose toda) e depois com inéditas
@@ -356,42 +356,36 @@ function selecionarDose() {
   for (const q of errosParaDose(Math.max(0, Math.min(falta, DOSE_ERROS - erros.length)), usados, true)) { usados.add(q.id); erros.push(q); falta--; }
   for (const d of ordem) if (falta > 0) falta -= ineditosDe(d, falta);
   if (falta > 0) for (const q of errosParaDose(falta, usados, false)) { usados.add(q.id); erros.push(q); }
-  return embaralhar(erros.concat(manut)).concat(embaralhar(ineditos), linguas);
+  // Matéria nova primeiro, com a cabeça fresca; o que volta (erros e dominados) fecha a dose
+  return embaralhar(ineditos).concat(linguas, embaralhar(erros.concat(manut)));
 }
-// Artigo da dose: o do ponto mais urgente com artigo; senão, o do erro mais recente
-function artigoDaDose() {
-  const p = [...pontos().values()].filter((x) => x.estado === 'ler' && !x.k.startsWith('tm:') && x.itens.some((id) => { const q = QI.get(id); return q && itemNoEdital(q); })).sort((a, b) => b.cron - a.cron || b.erros - a.erros || b.erroT - a.erroT)[0];
-  if (p) return { k: p.k, q: p.itens[0], motivo: frasePonto(p) };
-  let melhor = null;
-  for (const [id, r] of Object.entries(S.itens)) {
-    if (!r || !(r[3] > 0) || r[0] !== 0) continue;
-    const q = QI.get(id), k = q && itemNoEdital(q) && pontoDe(q);
-    if (k && !k.startsWith('tm:') && (!melhor || r[4] > melhor.d)) melhor = { k, q: id, d: r[4] };
-  }
-  return melhor ? { k: melhor.k, q: melhor.q, motivo: 'Seu erro mais recente' } : null;
-}
+// Um toque: a dose começa direto pelas questões. O artigo do erro mais recente, que vinha antes, saiu da frente em
+// 24/12/2026: toda sessão começava pelo que já tinha sido estudado, e a matéria nova ficava para o fim
 function abrirDose() {
   const k = chaveDose();
   if (pausaDe(k) && retomarPausa(k)) return;
-  const a = artigoDaDose();
-  if (!a) { comecarDose(); return; }
-  marcarLido(a.k);
-  abrirFolha(cabFolha('Dose da manhã · 1 de 2', 'Antes das questões: ' + nomeArt(a.k)) + '<p class="pequeno mudo">' + esc(a.motivo) + '. Dois minutos de leitura; as questões vêm em seguida.</p>' +
-    htmlArtInline(a.k, a.q, null, 'folha-dose') +
-    '<div class="linha-btns fim-folha"><button class="btn primario" data-acao="dose-comecar">Começar as ' + DOSE_N + ' questões</button></div>', 'Dose da manhã: leitura');
+  comecarDose();
 }
 function comecarDose() {
   const itens = selecionarDose();
-  if (!itens.length) { fecharFolha(); avisar('!', 'Sem itens', 'Não há questões para a dose agora.'); return; }
-  daFolhaParaSessao(() => iniciarSessao({ modo: 'treino', ids: itens.map((q) => q.id), gemeos: true, titulo: 'Dose da manhã', dia: chaveDose(), novo: true }));
+  if (!itens.length) { avisar('!', 'Sem itens', 'Não há questões para a dose agora.'); return; }
+  iniciarSessao({ modo: 'treino', ids: itens.map((q) => q.id), gemeos: true, titulo: 'Dose da manhã', dia: chaveDose(), novo: true });
 }
 function comecarDoseMinima() {
   const k = chaveDoseMin();
   if (pausaDe(k) && retomarPausa(k)) return;
-  const itens = errosParaDose(DOSE_MIN, new Set(), true);
-  if (itens.length < DOSE_MIN) errosParaDose(DOSE_MIN - itens.length, new Set(itens.map((q) => q.id)), false).forEach((q) => itens.push(q));
+  // Três novas, no peso da prova, e duas das que venceram com erro: antes eram cinco erros, e quem só estuda à noite
+  // nunca via matéria nova
+  const usados = new Set(), erros = porPeso(errosParaDose(Q.length, usados, true)).slice(0, DOSE_MIN_ERROS), novas = [];
+  erros.forEach((q) => usados.add(q.id));
+  for (const [d] of pesosDose().sort((a, b) => b[1] - a[1])) {
+    if (novas.length >= DOSE_MIN - erros.length) break;
+    const q = porPeso(embaralhar(Q.filter((x) => discDe(x) === d && livreParaDose(x) && x.ap == null && !usados.has(x.id))), praticaPorEdital())[0];
+    if (q) { usados.add(q.id); novas.push(q); }
+  }
+  const itens = novas.concat(erros);
   if (!itens.length) { comecarDose(); return; }
-  iniciarSessao({ modo: 'treino', ids: embaralhar(itens).map((q) => q.id), gemeos: true, titulo: 'Dose mínima', dia: k, novo: true });
+  iniciarSessao({ modo: 'treino', ids: itens.map((q) => q.id), gemeos: true, titulo: 'Dose mínima', dia: k, novo: true });
 }
 // Passo de cards do roteiro: os vencidos, até CARDS_DIA por vez
 const CARDS_DIA = 20;
@@ -424,7 +418,7 @@ function areaDose(at) {
   // Saídas leves, como links: a dose inteira em vez da mínima; à noite de um dia que já rendeu, cinco erros; com a dose
   // feita à noite, cinco minutos de cards
   const alt = !feita && noite && at && at.id === 'dose-min' ? '<button class="linkish dose-alt" data-acao="dose">Prefiro a dose inteira (20 min)</button>'
-    : !feita && noite && (!at || at.id !== 'dose') ? '<button class="linkish dose-alt" data-acao="dose-minima">Ainda assim, 5 dos que você errou</button>' : '';
+    : !feita && noite && (!at || at.id !== 'dose') ? '<button class="linkish dose-alt" data-acao="dose-minima">Ainda assim, 5 questões</button>' : '';
   const cards = feita && noite ? '<button class="linkish dose-alt" data-acao="cards-5min">5 minutos de cards</button>' : '';
   if (!at) {
     // Noite de um dia que já rendeu sem a dose (o simulado do sábado): nada de "cinco itens bastam" depois de 120 itens
