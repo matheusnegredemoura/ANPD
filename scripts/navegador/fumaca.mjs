@@ -190,7 +190,8 @@ await passo('leitura do dia até o fim da fila', async () => {
   else if (!(await p.locator('[data-acao="st-lei"]').count())) {
     // Matéria sem lei seca (segurança da informação, inglês): o passo de leitura sai e a aula fica à mão
     await abrirRoteiro(p);
-    if (!(await p.locator('[data-acao="st-aula"]').count())) throw new Error('dia sem lei seca e sem botão de aula');
+    // No bloco longo sem subtema marcado (sábado), a aula é a da trilha do dia, que abre em folha
+    if (!(await p.locator('#folha [data-acao="st-aula"], #folha .passo [data-acao="aula-folha"]').count())) throw new Error('dia sem lei seca e sem botão de aula');
     return;
   } else {
     // "Ler os artigos" já abre o primeiro artigo do subtema
