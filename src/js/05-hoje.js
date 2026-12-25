@@ -155,7 +155,9 @@ function roteiroHoje() {
   // Matéria nova sem lei seca (segurança da informação, inglês, contabilidade): o passo de leitura sai do roteiro, e a
   // aula vem logo depois das questões. Antes aparecia "Ler os artigos", que abria o subtema sem nenhum artigo, e o
   // passo só se cumpria lendo 3 artigos quaisquer
-  const semLei = !!stPlano && !arts.length;
+  // Desde 25/12/2026 vale para todo dia do plano, e não só para o de subtema marcado: gestão, riscos, revisão e simulado
+  // traziam um passo de lei sem artigo nenhum, que só abria a aba
+  const semLei = !!dia && !arts.length;
   const leiFeita = semLei || (arts.length ? lidosHoje >= metaLeitura : (d.a || []).length >= 3);
   if (!semLei) passos.push({
     titulo: 'Lei seca com grifos (~' + (longo ? 15 : 10) + ' min)',
@@ -174,14 +176,14 @@ function roteiroHoje() {
 
   // Aula da trilha (~10 min): no dia de matéria nova do plano, nos dias longos e nos que reservam uma trilha
   const aulaFeita = !!S.perfil.feitos['aula:' + hojeISO()] || (dia && !!S.perfil.feitos['aula:' + dia.data]);
-  if (stPlano || (stH && (longo || (dia && dia.trilha === stH.trilha)))) passos.push({
+  if (stPlano || (stH && (longo || (dia && dia.trilha === stH.trilha) || (semLei && dia.modo === 'treino')))) passos.push({
     titulo: 'Aula da trilha & jurisprudência (~10 min)',
     feito: aulaFeita,
     sub: stH.nome,
     go: stPlano ? { acao: 'st-aula', dados: { st: stPlano.id } } : { acao: 'aula-folha', dados: { st: stH.id, marca: '1' } }, min: 10,
     texto: (nomeTrilha(stH.trilha) || 'Trilha do zero') + ': ' + stH.nome + '. Mapa mental, exemplos e as armadilhas da banca.',
     botoes: stPlano ? '<button class="btn pequeno' + ((semLei ? qTemaFeita : leiFeita) && !aulaFeita ? ' primario' : '') + '" data-acao="st-aula" data-st="' + esc(stPlano.id) + '">Abrir a aula</button>'
-      : '<button class="btn pequeno' + (leiFeita && !aulaFeita ? ' primario' : '') + '" data-acao="aula-folha" data-st="' + esc(stH.id) + '" data-marca="1">Abrir aula da trilha</button>'
+      : '<button class="btn pequeno' + ((semLei ? qTemaFeita : leiFeita) && !aulaFeita ? ' primario' : '') + '" data-acao="aula-folha" data-st="' + esc(stH.id) + '" data-marca="1">Abrir aula da trilha</button>'
   });
 
   // Fixação prática (~5 min): nos dias longos e nos de matéria nova, logo depois da aula

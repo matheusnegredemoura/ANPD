@@ -153,6 +153,23 @@ await passo('plano: só a semana de hoje e a seguinte abertas, e o chefão de bl
   await ctx.close();
 });
 
+// 25/12/2026: matéria sem lei seca (riscos, gestão), fora do dia de subtema marcado: sem passo de leitura vazio, e com a
+// aula da matéria do dia
+await passo('dia de matéria sem lei seca: nada de leitura vazia, e a aula é da matéria do dia', async () => {
+  const hj = iso(0), dia = montarDados().cronograma.fases.flatMap((f) => f.semanas.flatMap((x) => x.dias)).find((x) => x.data >= hj && x.modo === 'treino' && !x.st && !x.trilha && x.blocos.length === 1 && x.blocos[0] === 'riscos');
+  if (!dia) return;
+  const n = Math.round((Date.parse(dia.data) - Date.parse(hj)) / 864e5);
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 9, diasAFrente: n, perfilExtra: { criado: iso(n - 1) } });
+  await p.click('.cartao.hero [data-acao="abrir-roteiro-hoje"]');
+  await p.waitForSelector('#folha:not([hidden]) [data-roteiro]');
+  conferir('sem o passo de lei vazio', (await p.locator('#folha .passo', { hasText: 'Lei seca com grifos' }).count()) === 0);
+  const st = await p.locator('#folha .passo [data-acao="aula-folha"]').first().getAttribute('data-st');
+  const riscos = montarDados().trilhas.find((t) => t.subtemas.some((x) => x.id === st));
+  conferir('a aula é da matéria do dia', /risco/i.test(riscos ? riscos.nome : ''), st + ' · ' + (riscos && riscos.nome));
+  todos.push(...erros);
+  await ctx.close();
+});
+
 // Ciclo 8: no dia sem sessão do plano, quem já tem medida treina a disciplina que mais tira pontos, não o pré-teste
 // geral. Desde o replanejamento pelo edital (21/12/2026), todo dia até a prova tem sessão; o primeiro dia sem plano é o
 // primeiro depois do fim do cronograma (ou uma folga, se o plano tiver)
