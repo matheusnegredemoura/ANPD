@@ -138,6 +138,19 @@ await passo('depois da dose, cinco cards vencidos entram na fila; com um card vi
     await ctx.close();
   }
 });
+// 26/12/2026: 20 questões do tema feitas pelo roteiro não contavam como dose, e a fila não chegava aos cards
+await passo('questões do tema do plano valem pela dose, salvo com a dose já começada', async () => {
+  const ids = montarDados().cloze.filter((n) => n.b === 'lgpd-17-22').slice(0, 6).map((n) => n.id + '.1');
+  const cards = Object.fromEntries(ids.map((id) => [id, [-1, 3, 250, 2, 0, -4]]));
+  for (const [r, extra, vale] of [[20, {}, true], [10, {}, false], [20, { 'dose1:{hoje}': 1 }, false]]) {
+    const dias = { hoje: { r, c: r, e: 0, b: 0, xp: 0, k: 0, nc: 0, a: [], t: {} } };
+    const { ctx, p, erros } = await abrirSemeado(browser, { hora: 9, cards, perfilExtra: { criado: iso(-1), feitos: { '{hoje}': 1, ...extra }, dias } });
+    const t = (await hero(p)).replace(/\s+/g, ' ');
+    conferir(vale ? 'vale: cards no destaque e "Essencial feito"' : 'não vale: a dose continua', vale === ((await p.locator('.cartao.hero .estudar[data-acao="cards-rapidos"]').count()) === 1) && vale === /Essencial feito/.test(t), t.slice(0, 200));
+    todos.push(...erros);
+    await ctx.close();
+  }
+});
 await passo('plano: só a semana de hoje e a seguinte abertas, e o chefão de bloco fora do edital some', async () => {
   const trof = [{ bloco: 'ingles', sem: iso(-70), data: iso(-66) }, { bloco: 'lgpd-17-22', sem: iso(-77), data: iso(-73) }];
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 9, perfilExtra: { criado: iso(-1), rpg: { trofeus: trof } } });

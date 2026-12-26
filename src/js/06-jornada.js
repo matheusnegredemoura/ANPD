@@ -574,7 +574,7 @@ function htmlRoteiroHoje() {
   });
   html += '</div><p class="pequeno mudo">' + (stDoDia(rt.dia) ? 'Matéria nova primeiro: questões, lei e aula do mesmo tema; depois a revisão do que venceu, repartida pelo peso da prova, e as intercaladas.' : 'A ordem é o método: primeiro as questões do dia, depois a lei, e então a revisão do que venceu, repartida pelo peso da prova.') + ' <button class="linkish" data-acao="mais" data-sub="metodo">Entenda o método</button></p>';
   return '<div class="folha-cab"><div><span class="rotulo">Hoje · ' + feitos + ' de ' + rt.passos.length + '</span><h2>Roteiro de hoje</h2></div><button class="btn pequeno" data-acao="fechar-folha">Fechar</button></div>' +
-    '<div class="roteiro-folha" data-roteiro="1">' + (doseFeita() ? '<p class="pequeno mudo nota-dose">A dose já feita não entra nesta conta: os passos são do plano do dia, à parte da dose.</p>' : '') + curto + html + '</div>';
+    '<div class="roteiro-folha" data-roteiro="1">' + (doseFeita() && !dosePeloPlano() ? '<p class="pequeno mudo nota-dose">A dose já feita não entra nesta conta: os passos são do plano do dia, à parte da dose.</p>' : '') + curto + html + '</div>';
 }
 function abrirRoteiroHoje() { abrirFolha(htmlRoteiroHoje(), 'Roteiro de hoje'); }
 // A folha do roteiro acompanha o estado: se algo muda com ela aberta, ela é redesenhada no lugar

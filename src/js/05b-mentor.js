@@ -293,7 +293,14 @@ function notaPadrao(q) {
 const DOSE_N = 15, DOSE_MIN = 5, DOSE_MIN_ERROS = 2, HORA_NOITE = 17;
 function chaveDose(h) { return 'dose:' + (h || hojeISO()); }
 function chaveDoseMin(h) { return 'dose-min:' + (h || hojeISO()); }
-function doseFeita() { return !!(S.perfil.feitos[chaveDose()] || S.perfil.feitos[chaveDoseMin()]); }
+// As questões do tema do plano, feitas até o fim e com o tamanho da dose, valem por ela (26/12/2026): quem fez as 20 pelo
+// roteiro continuava vendo "Dose de hoje · 20 min", e a fila nunca chegava aos cards. Com a dose já começada, ela segue
+function dosePeloPlano() {
+  const h = hojeISO(), f = S.perfil.feitos;
+  if (f[chaveDose()] || f[chaveDoseMin()]) return false;
+  return !!f[h] && ((S.perfil.dias[h] || {}).r || 0) >= DOSE_N && !f['dose1:' + h] && ![chaveDose(), chaveDoseMin(), 'dose1:' + h].some(pausaDe);
+}
+function doseFeita() { return !!(S.perfil.feitos[chaveDose()] || S.perfil.feitos[chaveDoseMin()]) || dosePeloPlano(); }
 function discDe(q) { return (BI.get(q.b) || {}).disciplina; }
 function livreParaDose(q) { const r = rec(q.id); return (!r || r[0] < 0) && !naReserva(q.id) && !q.al && itemNoEdital(q); }
 function errosParaDose(n, usados, soVencidos, d) {
@@ -451,11 +458,11 @@ function areaDose(at) {
     if (!feita) return '<div class="dose rendeu"><span class="rotulo">Noite</span><b class="dose-tit">O dia já rendeu.</b>' + (resumo ? '<span class="dose-sub">' + resumo + '</span>' : '') +
       '<span class="dose-sub">Descanse: amanhã cedo, a dose inteira.</span>' + alt + '</div>';
     return '<div class="dose feita completo"><span class="rotulo">Dia completo</span><b class="dose-tit">Dia completo. Descanse.</b>' + (resumo ? '<span class="dose-sub">' + resumo + '</span>' : '') +
-      '<span class="dose-sub">A dose e o roteiro de hoje estão feitos. Amanhã o plano continua daqui.</span>' + cards + '</div>';
+      '<span class="dose-sub">' + (dosePeloPlano() ? 'O roteiro de hoje está feito.' : 'A dose e o roteiro de hoje estão feitos.') + ' Amanhã o plano continua daqui.</span>' + cards + '</div>';
   }
   // Feita a dose (ou rendido o dia, à noite), o destaque diz isso junto do botão: seguir é escolha, parar também vale
   const nota = feita && noite ? '<span class="dose-sub"><b>Hoje já valeu</b>' + (resumo ? ' · ' + resumo : '') + '. Parar aqui também está ótimo.</span>'
-    : feita ? '<span class="dose-sub">Dose feita' + (resumo ? ' · ' + resumo : '') + '.</span>'
+    : feita ? '<span class="dose-sub">' + (dosePeloPlano() ? 'Essencial feito' : 'Dose feita') + (resumo ? ' · ' + resumo : '') + '.</span>'
     : noite && at.id !== 'dose-min' && at.id !== 'dose' ? '<span class="dose-sub"><b>O dia já rendeu</b>' + (resumo ? ' · ' + resumo : '') + '. Parar aqui também está ótimo; amanhã cedo, a dose inteira.</span>' : '';
   // Ordem (12/2026, print do iPhone): o rótulo diz o que é; o título e o tempo vêm antes do botão, que só inicia
   return '<div class="dose agora' + (feita ? ' feita' : '') + '"><span class="rotulo">' + esc(at.kicker) + '</span>' +
