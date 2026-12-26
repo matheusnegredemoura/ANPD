@@ -93,7 +93,8 @@ async function responder(p, certo) {
 await passo('na batalha, acerto causa dano no chefão e erro custa um coração', async () => {
   const { ctx, p } = await abrir(() => ({}), () => ({}));
   // Chefão novo: 600 de vida até sexta; no sábado e no domingo, proporcional aos dias que restam
-  const restam = Math.min(3, 7 - ((new Date().getDay() + 6) % 7)), vidaIni = Math.round((600 * restam) / 3);
+  // O dia é o do relógio do app (data fixa em abrir), e não o da máquina
+  const restam = Math.min(3, 7 - (((await p.evaluate(() => new Date().getDay())) + 6) % 7)), vidaIni = Math.round((600 * restam) / 3);
   const vida0 = (await p.textContent('.chefe .chefe-cab .mono')).trim();
   if (vida0 !== 'HP ' + vidaIni + '/' + vidaIni) throw new Error('vida inicial: ' + vida0 + ' (esperado ' + vidaIni + ')');
   await abrirJornada(p);
