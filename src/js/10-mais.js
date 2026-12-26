@@ -796,7 +796,7 @@ function renderRaioXANPD() {
 // corrige o item na rodada seguinte e devolve status e resposta.
 const CHAVE_CONTEST = 'painel-anpd-contestacoes';
 const MOTIVOS_CONTEST = [['gabarito', 'O gabarito está errado'], ['comentario', 'O comentário ou o trecho está errado'], ['desatualizado', 'A norma mudou ou foi revogada'], ['ambiguo', 'O enunciado é ambíguo'], ['outro', 'Outro motivo']];
-const STATUS_CONTEST = { aberta: 'aberta', pendente: 'aguardando envio', procedente: 'procedente, item corrigido', improcedente: 'improcedente', anulado: 'item retirado do banco' };
+const STATUS_CONTEST = { aberta: 'aberta', pendente: 'aguardando envio', procedente: 'procedente, item corrigido', improcedente: 'improcedente', respondida: 'respondida', anulado: 'item retirado do banco' };
 const CONTEST = lerLS(CHAVE_CONTEST) || [];
 function gravarContest() { gravarLS(CHAVE_CONTEST, CONTEST); }
 // Respostas que vêm com o banco: valem para a contestação daquele item feita até a data da resposta, mesmo que ela

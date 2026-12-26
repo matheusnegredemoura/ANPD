@@ -12,7 +12,7 @@ function gemeoSemAcento(s) { return String(s).normalize('NFD').replace(/[\u0300-
 function chaveGemeo(q, nomes) {
   if (!q.l || !q.r || q.al || q.ap != null || q.l === 'texto') return null;
   if (q.l !== 'doutrina') return q.l + '|' + q.r;
-  const assunto = gemeoSemAcento(q.r.replace(/^Doutrina\s*·\s*/, ''));
+  const assunto = gemeoSemAcento(q.r.replace(/^Doutrina(\s*·)?\s*/, ''));
   if (!assunto || nomes.has(assunto)) return null;
   return q.l + '|' + q.r + '|' + q.b + '|' + (q.tm || '');
 }

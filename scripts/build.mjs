@@ -65,7 +65,7 @@ export function rotuloRef(ref) {
   const r = parseRef(ref);
   if (!r) return '';
   if (r.lei === 'texto') return 'Texto de apoio';
-  if (r.lei === 'doutrina') return 'Doutrina · ' + ref.slice('doutrina'.length).trim();
+  if (r.lei === 'doutrina') return ['Doutrina', ref.slice('doutrina'.length).trim()].filter(Boolean).join(' · ');
   if (r.lei === 'decreto') return 'Decreto nº ' + r.art.replace(/(\d+)(\d{3})$/, '$1.$2') + '/2020';
   if (r.lei === 'lc') return 'Lei Complementar nº ' + r.art + '/2021';
   if (r.lei === 'stf') return 'STF · ' + ref.slice(4).trim();
