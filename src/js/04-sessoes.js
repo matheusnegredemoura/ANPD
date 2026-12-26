@@ -142,6 +142,15 @@ function cartaoPausas(fora) {
       '<div class="linha-btns"><button class="btn pequeno primario" data-acao="retomar-pausa" data-k="' + esc(k) + '">Continuar</button><button class="btn pequeno" data-acao="descartar-pausa" data-k="' + esc(k) + '">Descartar</button></div></div>').join('') +
     '<p class="pequeno mudo">Ficam guardadas por ' + PAUSA_DIAS + ' dias, na sua conta: dá para continuar em outro aparelho.</p></div>';
 }
+// Dia do plano com mais de uma matéria: partes iguais (26/12/2026). Num sorteio só, a de banco maior tomava a sessão:
+// o dia de riscos e português saiu com 18 de português em 20. O que faltar numa matéria é completado pelas outras
+function itensPorBloco(blocos, n, filtro) {
+  const com = blocos.filter((b) => (POR_BLOCO.get(b) || []).some(itemNoEdital)), partes = repartir(n, embaralhar(com.slice()).map((b) => [b, 1]));
+  const itens = com.flatMap((b) => emBlocosDeTexto(selecionar(poolDe([b], null, true), partes[b], filtro), true, new Set([b])));
+  const usados = new Set(itens.map((q) => q.id));
+  if (itens.length < n) itens.push(...selecionar(poolDe(com, null, true).filter((q) => !usados.has(q.id)), n - itens.length, filtro));
+  return embaralhar(itens);
+}
 function iniciarSessao(cfg) {
   if (MODOS_PAUSA.has(cfg.modo) && !cfg.novo && (cfg.chave || cfg.dia) && retomarPausa(cfg.chave || cfg.dia)) return;
   let itens;
@@ -168,11 +177,12 @@ function iniciarSessao(cfg) {
   else if (cfg.prova) itens = selecionarProva(cfg.n || 60);
   else if (cfg.cotas) itens = selecionarProva(cfg.n || 60, cfg.blocos);
   else if (cfg.modo === 'relampago') itens = embaralhar(poolDe(cfg.blocos, null, cfg.guiado).filter((q) => !q.al));
+  else if (cfg.porBloco) itens = itensPorBloco(cfg.blocos, cfg.n || 20, cfg.filtro || 'mistas');
   else itens = selecionar(poolDe(cfg.blocos, cfg.banca, cfg.guiado), cfg.n || 20, cfg.filtro || 'mistas');
   if (!itens.length) { avisar('!', 'Sem itens', 'Nenhuma questão disponível com esse filtro.'); return; }
   let gemeos = null;
   if (cfg.modo === 'revisao' || (cfg.modo === 'treino' && (!cfg.ids || cfg.gemeos))) ({ itens, gemeos } = trocarPorGemeos(itens));
-  if (cfg.modo !== 'relampago') itens = emBlocosDeTexto(itens, !cfg.ids && !cfg.prova && !cfg.cotas && !cfg.intercalado && cfg.modo !== 'revisao', cfg.blocos && cfg.blocos.length && !cfg.prova && !cfg.cotas && !cfg.intercalado ? new Set(cfg.blocos) : null);
+  if (cfg.modo !== 'relampago') itens = emBlocosDeTexto(itens, !cfg.ids && !cfg.porBloco && !cfg.prova && !cfg.cotas && !cfg.intercalado && cfg.modo !== 'revisao', cfg.blocos && cfg.blocos.length && !cfg.prova && !cfg.cotas && !cfg.intercalado ? new Set(cfg.blocos) : null);
   // Simulado de prova na ordem do caderno (pedido de 01/12/2026): básicas primeiro, começando por português e inglês,
   // depois as outras básicas e por fim as específicas. A ordenação é estável: itens do mesmo texto continuam juntos.
   if (cfg.modo === 'simulado' && (cfg.prova || cfg.cotas)) itens = ordemCaderno(itens);

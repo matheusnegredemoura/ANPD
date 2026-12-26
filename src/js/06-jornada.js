@@ -753,7 +753,7 @@ function iniciarDia(data) {
   }
   const st = stDoDia(dia);
   if (st) { iniciarSessao({ modo: 'treino', ids: idsDoSubtemaNoDia(st, dia.blocos, nItensDoDia(dia)), titulo: titulo + ' · ' + st.nome, dia: dia.data }); return; }
-  iniciarSessao({ modo: 'treino', n: nItensDoDia(dia), blocos: dia.blocos, filtro: 'mistas', titulo, dia: dia.data, guiado: true });
+  iniciarSessao({ modo: 'treino', n: nItensDoDia(dia), blocos: dia.blocos, filtro: 'mistas', titulo, dia: dia.data, guiado: true, porBloco: dia.blocos.length > 1 });
 }
 function idsDoSubtemaNoDia(st, blocos, n) {
   const ids = idsSubtema(st.id, 'pratica', n).filter((id) => QI.get(id) && itemNoEdital(QI.get(id))), usados = new Set(ids);

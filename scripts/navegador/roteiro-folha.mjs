@@ -3,7 +3,7 @@
 // bloco "Se tiver mais 15 min" abre questões da disciplina que mais tira pontos (sem inglês, que a pessoa já domina); com a dose e o roteiro feitos, o destaque
 // diz "Dia completo. Descanse." sem oferecer outra tarefa. A saudação segue a hora.
 import { abrirNavegador, placar, sairDaSessao } from './comum.mjs';
-import { abrirSemeado, banco } from './semente.mjs';
+import { abrirSemeado, banco, responderItem } from './semente.mjs';
 import { montarDados } from '../build.mjs';
 
 const browser = await abrirNavegador();
@@ -150,6 +150,23 @@ await passo('questões do tema do plano valem pela dose, salvo com a dose já co
     todos.push(...erros);
     await ctx.close();
   }
+});
+// 26/12/2026: o dia de riscos e português saiu com 18 de português em 20
+await passo('dia do plano com duas matérias: metade de cada uma', async () => {
+  const hj = iso(0), dia = montarDados().cronograma.fases.flatMap((f) => f.semanas.flatMap((x) => x.dias)).find((x) => x.data >= hj && x.modo === 'treino' && !x.st && x.blocos.length === 2 && x.blocos.includes('portugues'));
+  if (!dia) return;
+  const n = Math.round((Date.parse(dia.data) - Date.parse(hj)) / 864e5), { QI } = banco();
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 9, diasAFrente: n, perfilExtra: { criado: iso(n - 1) } });
+  await p.click('.cartao.hero [data-acao="abrir-roteiro-hoje"]');
+  await p.click('#folha [data-acao="iniciar-dia"]');
+  await p.waitForSelector('#sessao:not([hidden]) .item-num');
+  await responderItem(p, true);
+  await sairDaSessao(p);
+  const ids = await p.evaluate((d) => (JSON.parse(localStorage.getItem('painel-anpd-v3')).perfil.pausas[d] || {}).ids || [], dia.data);
+  const pt = ids.filter((i) => QI.get(i).b === 'portugues').length;
+  conferir('as duas matérias dividem a sessão', ids.length >= 6 && Math.abs(2 * pt - ids.length) <= 2, pt + ' de português em ' + ids.length);
+  todos.push(...erros);
+  await ctx.close();
 });
 await passo('plano: só a semana de hoje e a seguinte abertas, e o chefão de bloco fora do edital some', async () => {
   const trof = [{ bloco: 'ingles', sem: iso(-70), data: iso(-66) }, { bloco: 'lgpd-17-22', sem: iso(-77), data: iso(-73) }];
