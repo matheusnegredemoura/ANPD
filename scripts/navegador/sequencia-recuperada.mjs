@@ -1,6 +1,9 @@
 // Sequência de volta quando o atraso zera: dois dias do plano perdidos na mesma semana quebram a sequência; recuperados
 // os dois (o atraso some), eles voltam a contar e a marca fica gravada; dispensados, o atraso some mas a sequência
 // continua quebrada.
+import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { APP, abrirNavegador, placar, vigiarErros, abrirRoteiro } from './comum.mjs';
 import { montarDados } from '../build.mjs';
 
@@ -34,6 +37,20 @@ function estado(extraFeitos, dispensados) {
 }
 const dentro = (num(hoje) - num(criado)) / 864e5;
 
+// Por http, como no uso real: aberto como arquivo local, o navegador às vezes entrega o localStorage vazio depois da
+// recarga (4 falhas em 120, com ou sem espera; por http, 0 em 120)
+let servidor, url = APP;
+if (APP.startsWith('file:')) {
+  const pagina = readFileSync(fileURLToPath(APP));
+  servidor = createServer((req, res) => {
+    if (req.url !== '/') { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    res.end(pagina);
+  });
+  await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok));
+  url = 'http://127.0.0.1:' + servidor.address().port + '/';
+}
+
 const browser = await abrirNavegador();
 const { conferir, fim } = placar();
 const erros = [];
@@ -45,7 +62,7 @@ async function abrir(est) {
   await ctx.addInitScript((e) => { if (location.protocol === 'about:' || window.name === 'semeado') return; window.name = 'semeado'; localStorage.setItem('painel-anpd-v3', JSON.stringify(e)); }, est);
   const p = await ctx.newPage();
   vigiarErros(p, erros);
-  await p.goto(APP);
+  await p.goto(url);
   await p.waitForSelector('#vista-hoje .cartao.hero');
   return p;
 }
@@ -78,4 +95,5 @@ conferir('dias dispensados não são recuperação: atraso zerado e a sequência
 await p.context().close();
 
 await browser.close();
+if (servidor) { servidor.closeAllConnections(); servidor.close(); }
 fim(erros);
