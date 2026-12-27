@@ -133,7 +133,7 @@ function roteiroHoje() {
     titulo: dia && dia.modo === 'simulado' ? 'Simulado do dia' : 'Questões do tema (~15 min)',
     feito: qTemaFeita,
     // O assunto concreto à vista nos passos fechados (antes, só o "O que é" recolhido dizia de que tema eram as questões)
-    sub: dia ? (dia.modo === 'simulado' ? nItensDoDia(dia) + ' itens' : (dia.blocos || []).map(nomeBloco).join(' · ')) : qTemaSub,
+    sub: dia ? (dia.modo === 'simulado' ? nItensDoDia(dia) + ' itens' + (simuladoValeDia(dia, SIM_SEMANA_N) ? ' · o de ' + SIM_SEMANA_N + ' também vale' : '') : (dia.blocos || []).map(nomeBloco).join(' · ')) : qTemaSub,
     go: qTemaGo, min: qTemaMin,
     texto: qTemaTxt,
     botoes: qTemaBtns,

@@ -435,6 +435,21 @@ function proximo() {
 // A entrega corrige e registra a sessão inteira: a cópia do navegador é gravada uma vez, no fim (o relógio do simulado
 // também entrega, fora de qualquer ação)
 function finalizar() { return Store.lote(finalizarSessao); }
+// Quantos itens cumprem o simulado completo do dia. No dia de 50, o da semana (30) também vale: em 27/12/2026 ele foi
+// feito pela aba Questões e o roteiro seguiu em zero, pedindo outro simulado e a dose. O de 120 só com a prova inteira
+function simuladoValeDia(dia, n) {
+  return !!dia && dia.modo === 'simulado' && !(dia.blocos || []).length && n >= (dia.n < TOTAL_PROVA ? Math.min(SIM_SEMANA_N, dia.n) : dia.n);
+}
+// Simulado já entregue antes dessa regra: dá a baixa na abertura (não vira pendência no dia seguinte)
+function creditarSimulados() {
+  const f = S.perfil.feitos;
+  let mudou = false;
+  for (const x of S.simulados) {
+    if (x.titulo !== 'Simulado da semana' || f[x.data] || !simuladoValeDia(DIAS.find((d) => d.data === x.data), x.n)) continue;
+    f[x.data] = 1; mudou = true;
+  }
+  if (mudou) { pendCache = null; Store.salvar('perfil'); }
+}
 function finalizarSessao() {
   if (!sessao || sessao.fim) return;
   sessao.fim = true;
@@ -443,11 +458,11 @@ function finalizarSessao() {
   // A prática do subtema conta como tema estudado (o pré-teste, feito antes da aula, não)
   if (sessao.st && sessao.tipoSubtema !== 'pre') marcarEstudado(sessao.st);
   if (sessao.modo === 'simulado') {
-    // A prova inteira aberta pela aba Questões em dia de simulado completo do plano (os domingos) é o simulado do dia:
-    // leva a mesma marca do caminho do roteiro (S.perfil.feitos[data], gravada mais abaixo por sessao.dia)
-    if (!sessao.dia && sessao.prova && sessao.ids.length >= TOTAL_PROVA) {
+    // Simulado aberto fora do roteiro (aba Questões, cartão da semana) em dia de simulado completo do plano (os
+    // domingos): leva a mesma marca do caminho do roteiro (S.perfil.feitos[data], gravada mais abaixo por sessao.dia)
+    if (!sessao.dia && sessao.prova) {
       const dh = DIAS.find((d) => d.data === hojeISO());
-      if (dh && dh.modo === 'simulado' && !(dh.blocos || []).length && sessao.ids.length >= dh.n) sessao.dia = dh.data;
+      if (simuladoValeDia(dh, sessao.ids.length)) sessao.dia = dh.data;
     }
     // pt: nota ponderada (cada item no seu peso); nr/cr: itens reais de prova respondidos e acertados
     let c = 0, e = 0, b = 0, xp = 0, eMc = 0, ni = 0, nc = 0, pt = 0, ptMax = 0, nr = 0, cr = 0;

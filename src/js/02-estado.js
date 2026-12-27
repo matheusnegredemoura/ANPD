@@ -422,7 +422,7 @@ const Store = {
     if (sujos.length) this.salvar(...sujos);
     // Primeira abertura com preferências na conta: leva as deste navegador
     if (!S.perfil.ui) salvarUI();
-    try { migrarAnistia(); aliviarFila(); } catch (e) { registrarErro('reagendar a revisão (anistia)', e); }
+    try { migrarAnistia(); aliviarFila(); creditarSimulados(); } catch (e) { registrarErro('reagendar a revisão (anistia)', e); }
     renderTudo();
   },
   salvar(...nomes) {
