@@ -145,7 +145,7 @@ async function executarAcao(a, alvo) {
       iniciarSessao({ modo: 'treino', n: 20, blocos: bs, filtro: 'mistas', titulo: 'Treino · ' + nomeFoco(dd), chave: 'disc:' + dd, guiado: true });
       break;
     }
-    case 'simulado-semana': iniciarSessao({ modo: 'simulado', n: SIM_SEMANA_N, prova: true, minutos: Math.round(SIM_SEMANA_N * RITMO_PROVA_S / 60), titulo: 'Simulado da semana', chave: 'sim:' + semanaAtual() }); break;
+    case 'simulado-semana': simuladoDaSemana(); break;
     case 'simulado-oficial-120': iniciarSessao({ modo: 'simulado', n: TOTAL_PROVA, prova: true, minutos: minutosProva(), titulo: 'Simulado · prova inteira (' + TOTAL_PROVA + ' itens)', chave: 'sim:prova' }); break;
     case 'simulado-prova': {
       const { pref, nome } = alvo.dataset, ids = Q.filter((q) => q.id.startsWith(pref)).map((q) => q.id);

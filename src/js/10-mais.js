@@ -365,7 +365,7 @@ function cartaoSimulados() {
     '<ul class="sim-lista">' + l.slice(0, 4).map(linha).join('') + '</ul>' +
     (l.length > 4 ? '<details class="det-lista" data-det="sims"' + (UI.det.sims ? ' open' : '') + '><summary>Os anteriores (' + (l.length - 4) + ')</summary><ul class="sim-lista">' + l.slice(4).map(linha).join('') + '</ul></details>' : '') +
     '<p class="pequeno mudo">Pontos: nota com os pesos da prova (cada item vale ' + valorDosItens() + '; errado desconta). Reais: acerto nos itens reais de prova do simulado.</p>' +
-    '<div class="linha-btns"><button class="btn pequeno" data-acao="simulado-semana">Fazer o simulado da semana (' + SIM_SEMANA_N + ' itens)</button></div></div>';
+    '<div class="linha-btns"><button class="btn pequeno" data-acao="simulado-semana">' + (simuladoDoPlanoHoje() ? 'Fazer o simulado do dia (' + simuladoDoPlanoHoje().n : 'Fazer o simulado da semana (' + SIM_SEMANA_N) + ' itens)</button></div></div>';
 }
 function mapaCalor() {
   const hoje = HOJE(), ini = hoje - diaSemana(isoDeNum(hoje)) - 15 * 7;

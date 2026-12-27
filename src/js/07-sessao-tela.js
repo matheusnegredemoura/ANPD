@@ -45,10 +45,12 @@ function escolhasProntas() {
   if (bsTema.length) { const pt = pausaDe('tema:' + h), nome = doDia ? 'Tema de hoje' : 'Temas da semana'; html += escolha('data-acao="treinar-tema"', pt ? 'Continuar · ' + nome.toLowerCase() : nome, pt ? resumoPausa(pt) : bsTema.slice(0, 3).map(nomeBloco).join(', ') + (bsTema.length > 3 ? ' e mais ' + (bsTema.length - 3) : ''), 20); }
   if (nErr) { const pe = pausaDe('erradas'); html += escolha('data-acao="treinar-erradas"', pe ? 'Continuar · minhas erradas' : 'Minhas erradas', pe ? resumoPausa(pe) : 'Todas as que você já errou, inclusive as que já saíram da lista curta, 20 por vez', nErr); }
   if (nReais) { const pr = pausaDe('reais:ineditos'); html += escolha('data-acao="treinar-reais"', pr ? 'Continuar · itens de prova' : 'Itens de prova inéditos', pr ? resumoPausa(pr) : 'Questões de provas reais que você ainda não viu', nReais); }
-  const pSim = pausaDe('sim:prova'), pSem = pausaDe('sim:' + semanaAtual());
+  const pSim = pausaDe('sim:prova'), pSem = pausaDe('sim:' + semanaAtual()), dSim = pSem ? null : simuladoDoPlanoHoje(), pDia = dSim && pausaDe(dSim.data);
+  const provaToda = '<button class="linkish pequeno escolha-descartar" data-acao="simulado-oficial-120">Ou a prova inteira: ' + TOTAL_PROVA + ' itens · ' + esc(duracaoProva()) + '</button>';
+  if (dSim) html += '<div class="escolha-par">' + escolha('data-acao="simulado-semana"', pDia ? 'Continuar o simulado do dia' : 'Simulado do dia', pDia ? resumoPausa(pDia) : 'O de hoje no plano: ' + nItensDoDia(dSim) + ' itens, com tempo e nota líquida', nItensDoDia(dSim), 'principal') + (pSim || dSim.n >= TOTAL_PROVA ? '' : provaToda) + '</div>';
   if (pSim) html += escolha('data-acao="simulado-oficial-120"', 'Continuar o simulado da prova', resumoPausa(pSim), TOTAL_PROVA);
-  else html += '<div class="escolha-par">' + escolha('data-acao="simulado-semana"', pSem ? 'Continuar o simulado' : 'Simulado', pSem ? resumoPausa(pSem) : SIM_SEMANA_N + ' itens no formato da prova, com tempo e régua de corte', SIM_SEMANA_N) +
-    '<button class="linkish pequeno escolha-descartar" data-acao="simulado-oficial-120">Ou a prova inteira: ' + TOTAL_PROVA + ' itens · ' + esc(duracaoProva()) + '</button></div>';
+  else if (!dSim) html += '<div class="escolha-par">' + escolha('data-acao="simulado-semana"', pSem ? 'Continuar o simulado' : 'Simulado', pSem ? resumoPausa(pSem) : SIM_SEMANA_N + ' itens no formato da prova, com tempo e régua de corte', SIM_SEMANA_N) +
+    provaToda + '</div>';
   return '<div class="escolhas" role="group" aria-label="Escolhas prontas">' + html + '</div>';
 }
 // Quantas provas inteiras inéditas a reserva garante em cada disciplina do edital, contra as que o plano ainda marca

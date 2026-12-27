@@ -133,7 +133,7 @@ function roteiroHoje() {
     titulo: dia && dia.modo === 'simulado' ? 'Simulado do dia' : 'Questões do tema (~15 min)',
     feito: qTemaFeita,
     // O assunto concreto à vista nos passos fechados (antes, só o "O que é" recolhido dizia de que tema eram as questões)
-    sub: dia ? (dia.modo === 'simulado' ? nItensDoDia(dia) + ' itens' + (simuladoValeDia(dia, SIM_SEMANA_N) ? ' · o de ' + SIM_SEMANA_N + ' também vale' : '') : (dia.blocos || []).map(nomeBloco).join(' · ')) : qTemaSub,
+    sub: dia ? (dia.modo === 'simulado' ? nItensDoDia(dia) + ' itens' : (dia.blocos || []).map(nomeBloco).join(' · ')) : qTemaSub,
     go: qTemaGo, min: qTemaMin,
     texto: qTemaTxt,
     botoes: qTemaBtns,
@@ -337,7 +337,7 @@ function cotaSemana() {
       botoes: discOk || !tema ? '' : '<button class="btn pequeno" data-acao="disc-dia" data-t="' + esc(tema.id) + '">Escrever</button>' },
     { titulo: 'Simulado da semana (' + SIM_SEMANA_N + ' itens)', feito: simOk,
       texto: simOk ? 'Feito nesta semana.' : 'Com tempo e sem gabarito até entregar: treina ritmo, resistência e a decisão de chutar.' + (simPlano ? ' O simulado do plano de ' + fmtData(simPlano.data, { weekday: 'long' }) + ' também cumpre a cota.' : ''),
-      botoes: simOk ? '' : '<button class="btn pequeno" data-acao="simulado-semana">' + esc(rotuloPausa(chaveSim, 'Fazer o simulado')) + '</button>' },
+      botoes: simOk ? '' : '<button class="btn pequeno" data-acao="simulado-semana">' + esc(rotuloPausa(chaveSim, simuladoDoPlanoHoje() ? 'Fazer o simulado do dia (' + simuladoDoPlanoHoje().n + ' itens)' : 'Fazer o simulado')) + '</button>' },
   ];
 }
 function cartaoSemana() {

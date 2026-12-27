@@ -435,20 +435,24 @@ function proximo() {
 // A entrega corrige e registra a sessão inteira: a cópia do navegador é gravada uma vez, no fim (o relógio do simulado
 // também entrega, fora de qualquer ação)
 function finalizar() { return Store.lote(finalizarSessao); }
-// Quantos itens cumprem o simulado completo do dia. No dia de 50, o da semana (30) também vale: em 27/12/2026 ele foi
-// feito pela aba Questões e o roteiro seguiu em zero, pedindo outro simulado e a dose. O de 120 só com a prova inteira
-function simuladoValeDia(dia, n) {
-  return !!dia && dia.modo === 'simulado' && !(dia.blocos || []).length && n >= (dia.n < TOTAL_PROVA ? Math.min(SIM_SEMANA_N, dia.n) : dia.n);
+// Simulado completo que o plano marca para hoje e ainda não foi feito
+function simuladoDoPlanoHoje() {
+  const d = DIAS.find((x) => x.data === hojeISO());
+  return d && d.modo === 'simulado' && !(d.blocos || []).length && !S.perfil.feitos[d.data] ? d : null;
 }
-// Simulado já entregue antes dessa regra: dá a baixa na abertura (não vira pendência no dia seguinte)
-function creditarSimulados() {
-  const f = S.perfil.feitos;
-  let mudou = false;
-  for (const x of S.simulados) {
-    if (x.titulo !== 'Simulado da semana' || f[x.data] || !simuladoValeDia(DIAS.find((d) => d.data === x.data), x.n)) continue;
-    f[x.data] = 1; mudou = true;
-  }
-  if (mudou) { pendCache = null; Store.salvar('perfil'); }
+// Botão "Simulado" (Questões, cartão da semana, Progresso): no dia de simulado do plano, abre o do plano. Em 27/12/2026 o
+// de 30 foi feito por engano no lugar do de 50, porque o botão mais à mão era o dele. Um de 30 já começado continua
+function simuladoDaSemana() {
+  const d = simuladoDoPlanoHoje(), chave = 'sim:' + semanaAtual();
+  if (d && !pausaDe(chave)) { iniciarDia(d.data); return; }
+  iniciarSessao({ modo: 'simulado', n: SIM_SEMANA_N, prova: true, minutos: Math.round(SIM_SEMANA_N * RITMO_PROVA_S / 60), titulo: 'Simulado da semana', chave });
+}
+// Por algumas horas de 27/12/2026 o painel deu baixa no simulado do domingo com o de 30: desfaz, se o de 50 não foi feito
+// (0, e não apagado, para a correção vencer a cópia antiga na mescla entre aparelhos)
+function desfazerBaixaDo30() {
+  const h = '2026-12-27', dia = DIAS.find((d) => d.data === h), doDia = S.simulados.filter((x) => x.data === h);
+  if (!dia || !S.perfil.feitos[h] || !doDia.some((x) => x.titulo === 'Simulado da semana') || S.simulados.some((x) => x.data >= h && x.titulo !== 'Simulado da semana' && x.n >= dia.n)) return;
+  S.perfil.feitos[h] = 0; pendCache = null; Store.salvar('perfil');
 }
 function finalizarSessao() {
   if (!sessao || sessao.fim) return;
@@ -458,11 +462,11 @@ function finalizarSessao() {
   // A prática do subtema conta como tema estudado (o pré-teste, feito antes da aula, não)
   if (sessao.st && sessao.tipoSubtema !== 'pre') marcarEstudado(sessao.st);
   if (sessao.modo === 'simulado') {
-    // Simulado aberto fora do roteiro (aba Questões, cartão da semana) em dia de simulado completo do plano (os
-    // domingos): leva a mesma marca do caminho do roteiro (S.perfil.feitos[data], gravada mais abaixo por sessao.dia)
+    // A prova inteira aberta pela aba Questões em dia de simulado completo do plano (os domingos) é o simulado do dia:
+    // leva a mesma marca do caminho do roteiro (S.perfil.feitos[data], gravada mais abaixo por sessao.dia)
     if (!sessao.dia && sessao.prova) {
-      const dh = DIAS.find((d) => d.data === hojeISO());
-      if (simuladoValeDia(dh, sessao.ids.length)) sessao.dia = dh.data;
+      const dh = simuladoDoPlanoHoje();
+      if (dh && sessao.ids.length >= dh.n) sessao.dia = dh.data;
     }
     // pt: nota ponderada (cada item no seu peso); nr/cr: itens reais de prova respondidos e acertados
     let c = 0, e = 0, b = 0, xp = 0, eMc = 0, ni = 0, nc = 0, pt = 0, ptMax = 0, nr = 0, cr = 0;

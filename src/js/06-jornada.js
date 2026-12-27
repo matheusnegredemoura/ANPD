@@ -517,7 +517,7 @@ function proximaAtividade(opts) {
     const x = rt.passos[i], g = x.go, h = hojeISO();
     // Sessão do passo guardada no meio: o botão continua de onde parou, e o destaque diz quanto falta
     const kp = g.acao === 'iniciar-dia' ? g.dados.dia : g.acao === 'intercaladas' ? 'i:' + h : g.acao === 'recuperar' ? 'rec:' + h : g.acao === 'iniciar-revisao' ? 'rev' : null, pp = kp && pausaDe(kp);
-    return { id: 'passo', titulo: tituloCurto(x.titulo), sub: pp ? 'Continuar · ' + resumoPausa(pp) : '', min: x.min, acao: g.acao, dados: g.dados, kicker: x.semNumero ? 'Do atraso do plano' : 'Passo ' + (i + 1) + ' de ' + rt.passos.length };
+    return { id: 'passo', titulo: tituloCurto(x.titulo), sub: pp ? 'Continuar · ' + resumoPausa(pp) : /Simulado do dia/.test(x.titulo) ? x.sub : '', min: x.min, acao: g.acao, dados: g.dados, kicker: x.semNumero ? 'Do atraso do plano' : 'Passo ' + (i + 1) + ' de ' + rt.passos.length };
   }
   // Roteiro feito e ainda há vencidas: uma sessão extra de revisão, uma vez (depois, o resto volta amanhã)
   const venc = listaVencida().length;
