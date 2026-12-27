@@ -165,7 +165,7 @@ await cenario('Conta mais nova com o dia de hoje: leitura e baixa de dia ficam g
     await p.locator('#vista-lei [data-acao="abrir-art"]').first().click();
     await p.click('.aba[data-vista="mais"]');
     await p.click('.menu-mais [data-sub="plano"]');
-    await p.locator('#vista-mais input[data-acao="dia-feito"]:not(:checked)').first().click();
+    await p.locator('#vista-mais input[data-acao="dia-feito"]:not(:checked):visible').first().click();
   },
 }, async (r, p) => {
   const novo = Object.keys(r.local.perfil.lidos || {}).find((k) => k !== 'lgpd:5');

@@ -3,6 +3,7 @@
 // toques fora das respostas (1 para começar e 1 por transição) e que "Parar por hoje" e a saída no meio não perdem nada.
 import { abrirNavegador, placar } from './comum.mjs';
 import { abrirSemeado, responderItem } from './semente.mjs';
+import { montarDados } from '../build.mjs';
 
 const browser = await abrirNavegador();
 const { conferir, passo, fim } = placar();
@@ -12,7 +13,12 @@ const iso = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.
 const A = 'rv-o16'; // LGPD, art. 2º
 const F = 'lgpd2-3-02'; // LGPD, art. 3º
 const itens = { [A]: [0, 0, 0, 4, -1, 0, 0, 0], [F]: [0, 0, 0, 3, -1, 0, 0, 0] };
-const base = { criado: iso(-1) };
+// A fila é a de um dia de questões: no simulado do domingo não há veredito a cada item. Vale o próximo dia assim do plano
+const DIAS = montarDados().cronograma.fases.flatMap((f) => f.semanas.flatMap((x) => x.dias));
+const treino = DIAS.find((d) => d.data >= iso(0) && d.modo === 'treino'), simulado = DIAS.find((d) => d.data >= iso(0) && d.modo === 'simulado');
+const ate = (d) => (d ? Math.round((Date.parse(d.data) - Date.parse(iso(0))) / 864e5) : 0);
+const N = ate(treino);
+const base = { criado: iso(N - 1) };
 const destaque = async (p) => (await p.textContent('#vista-hoje .cartao.hero .dose')).replace(/\s+/g, ' ').trim();
 // Responde a sessão aberta até o fim (as respostas e o "próximo" não contam como toque de navegação)
 async function responderTudo(p) {
@@ -35,7 +41,7 @@ async function restoDaDose(p, seguir) {
 }
 
 await passo('a fila do dia: dose primeiro, depois as questões do tema, depois um artigo crônico; 1 toque para começar e 1 por transição', async () => {
-  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 8, itens, perfilExtra: base });
+  const { ctx, p, erros } = await abrirSemeado(browser, { diasAFrente: N, hora: 8, itens, perfilExtra: base });
   let toques = 0;
   const tocar = async (sel) => { toques++; await p.click(sel); };
   const d1 = await destaque(p);
@@ -71,8 +77,17 @@ await passo('a fila do dia: dose primeiro, depois as questões do tema, depois u
   await ctx.close();
 });
 
+// 27/12/2026: no domingo o passo dizia "Questões do tema · ~88 min"
+if (simulado) await passo('no dia do simulado, o passo se chama simulado', async () => {
+  const n = ate(simulado);
+  const { ctx, p } = await abrirSemeado(browser, { diasAFrente: n, hora: 8, perfilExtra: { criado: iso(n - 1) } });
+  await p.click('.cartao.hero [data-acao="abrir-roteiro-hoje"]');
+  const t = (await p.textContent('#folha')).replace(/\s+/g, ' ');
+  conferir('Simulado do dia, com o total de itens', /Simulado do dia/.test(t) && t.includes(simulado.n + ' itens') && !/Questões do tema/.test(t), t.slice(0, 200));
+  await ctx.close();
+});
 await passo('Parar por hoje: volta a Hoje sem perder nada, e o botão aponta a próxima', async () => {
-  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 8, itens, perfilExtra: base });
+  const { ctx, p, erros } = await abrirSemeado(browser, { diasAFrente: N, hora: 8, itens, perfilExtra: base });
   await p.click('#vista-hoje .cartao.hero .estudar');
   await restoDaDose(p, (sel) => p.click(sel));
   await p.click('#sessao .fim-etapa [data-acao="fechar-sessao"]');
@@ -95,7 +110,7 @@ await passo('Parar por hoje: volta a Hoje sem perder nada, e o botão aponta a p
 });
 
 await passo('à noite, sem a dose: a fila começa pela dose mínima, e a dose inteira fica como link', async () => {
-  const { ctx, p } = await abrirSemeado(browser, { hora: 20, itens, perfilExtra: base });
+  const { ctx, p } = await abrirSemeado(browser, { diasAFrente: N, hora: 20, itens, perfilExtra: base });
   const d = await destaque(p);
   conferir('Estudar agora → dose mínima, 5 min', (await p.locator('#vista-hoje .cartao.hero .estudar[data-acao="dose-minima"]').count()) === 1 && /Dose mínima · 5 min/.test(d), d);
   conferir('link para a dose inteira', (await p.locator('#vista-hoje .cartao.hero .linkish[data-acao="dose"]').count()) === 1);
@@ -104,7 +119,7 @@ await passo('à noite, sem a dose: a fila começa pela dose mínima, e a dose in
 
 await passo('tudo feito: dia completo, sem botão de estudar', async () => {
   const hojeDia = { r: 15, c: 12, e: 3, b: 0, xp: 0, k: 0, nc: 0, a: ['x:1', 'x:2', 'x:3'], t: { d: 400 } };
-  const { ctx, p } = await abrirSemeado(browser, { hora: 10, perfilExtra: { criado: iso(-1), feitos: { 'dose:{hoje}': 1, '{hoje}': 1, 'r:{hoje}': 1, 'aula:{hoje}': 1, 't:{hoje}': 1, 'i:{hoje}': 1 }, dias: { hoje: hojeDia } } });
+  const { ctx, p } = await abrirSemeado(browser, { diasAFrente: N, hora: 10, perfilExtra: { criado: iso(N - 1), feitos: { 'dose:{hoje}': 1, '{hoje}': 1, 'r:{hoje}': 1, 'aula:{hoje}': 1, 't:{hoje}': 1, 'i:{hoje}': 1 }, dias: { hoje: hojeDia } } });
   const d = await destaque(p);
   const faltam = await p.evaluate(() => document.querySelector('.ver-roteiro')?.textContent || '');
   const m = /(\d+) de (\d+)/.exec(faltam);
@@ -117,7 +132,7 @@ await passo('tudo feito: dia completo, sem botão de estudar', async () => {
 });
 
 await passo('o simulado continua pedindo confirmação para sair (relógio de prova e opção de descartar)', async () => {
-  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 10, perfilExtra: base });
+  const { ctx, p, erros } = await abrirSemeado(browser, { diasAFrente: N, hora: 10, perfilExtra: base });
   await p.click('.aba[data-vista="questoes"]');
   await p.click('[data-acao="set-modo"][data-modo="simulado"]');
   await p.click('[data-acao="comecar"]');

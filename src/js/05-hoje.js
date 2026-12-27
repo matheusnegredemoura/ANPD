@@ -130,10 +130,10 @@ function roteiroHoje() {
     qTemaBtns = '<button class="btn pequeno primario" data-acao="treino-rapido" data-n="' + n + '" data-pre="1"' + (pd ? ' data-d="' + esc(pd) + '"' : '') + '>' + (pd ? esc(nomeFoco(pd)) + ' · ' + n + ' itens' : 'Treino rápido (' + n + ' itens)') + '</button>';
   }
   passos.push({
-    titulo: 'Questões do tema (~15 min)',
+    titulo: dia && dia.modo === 'simulado' ? 'Simulado do dia' : 'Questões do tema (~15 min)',
     feito: qTemaFeita,
     // O assunto concreto à vista nos passos fechados (antes, só o "O que é" recolhido dizia de que tema eram as questões)
-    sub: dia ? (dia.modo === 'simulado' ? 'Simulado do dia' : (dia.blocos || []).map(nomeBloco).join(' · ')) : qTemaSub,
+    sub: dia ? (dia.modo === 'simulado' ? nItensDoDia(dia) + ' itens' : (dia.blocos || []).map(nomeBloco).join(' · ')) : qTemaSub,
     go: qTemaGo, min: qTemaMin,
     texto: qTemaTxt,
     botoes: qTemaBtns,

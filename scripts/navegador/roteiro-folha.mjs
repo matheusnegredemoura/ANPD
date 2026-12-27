@@ -213,7 +213,7 @@ await passo('dia sem plano: questões da disciplina que mais tira pontos', async
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 9, itens: its, diasAFrente: ate, perfilExtra: { criado: iso(-1) } });
   await p.click('.cartao.hero [data-acao="abrir-roteiro-hoje"]');
   await p.waitForSelector('#folha:not([hidden]) [data-roteiro]');
-  const passoT = p.locator('#folha .roteiro .passo', { hasText: 'Questões do tema' });
+  const passoT = p.locator('#folha .roteiro .passo', { hasText: /Questões do tema|Simulado do dia/ });
   const t = (await passoT.textContent()).replace(/\s+/g, ' ');
   const btn = passoT.locator('[data-acao="treino-rapido"]');
   if (await btn.count()) {

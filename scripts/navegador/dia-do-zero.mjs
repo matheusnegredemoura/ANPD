@@ -26,7 +26,7 @@ const titulos = async () => { await abrirRoteiro(p); return (await p.locator('.r
 await passo('o roteiro de ' + dia.data + ' traz questões, lei e aula do mesmo subtema, nessa ordem', async () => {
   const t = await titulos();
   const i = (re) => t.findIndex((x) => re.test(x));
-  const ordem = [i(/^Questões do tema/), i(/^Lei seca/), i(/^Aula/)];
+  const ordem = [i(/^(Questões do tema|Simulado do dia)/), i(/^Lei seca/), i(/^Aula/)];
   if (ordem.some((x) => x < 0) || ordem.some((x, k) => k && x <= ordem[k - 1])) throw new Error(t.join(' | '));
   if (t.some((x) => /^Lei seca grifada$/.test(x))) throw new Error('lei seca repetida no roteiro');
 });
