@@ -2,7 +2,7 @@
 // estimativa por disciplina do edital (LP 11, EP 6, RA 9, DA 10, PD 14; GR 13, MP 18, PP 11, GP 20, DC 8), na ordem do
 // caderno (P1 com Português primeiro, depois a P2) e só com itens da reserva, que a dose do dia não usa. O Raio-X
 // mostra quantas provas a reserva garante. A reserva é recalculada aqui pela mesma regra do app (perfil zerado).
-import { APP, abrirNavegador, placar, vigiarErros, sairDaSessao } from './comum.mjs';
+import { APP, abrirNavegador, placar, vigiarErros, sairDaSessao, abrirDoseNasQuestoes } from './comum.mjs';
 import { montarDados } from '../build.mjs';
 import { itemNoEdital, RE_METODOLOGIA } from '../lib/edital.mjs';
 
@@ -69,8 +69,7 @@ await passo('a prova inteira: cotas da estimativa, ordem do caderno e itens da r
 
 await passo('a dose do dia não usa a reserva', async () => {
   await p.click('.aba[data-vista="hoje"]');
-  await p.click('#vista-hoje [data-acao="dose"]');
-  await p.waitForSelector('#sessao:not([hidden]) .item-num');
+  await abrirDoseNasQuestoes(p);
   const ids = await idsDaSessao('treino');
   conferir('a dose tem itens', ids.length >= 2, String(ids.length));
   const na = ids.filter((id) => RESERVA.has(id));

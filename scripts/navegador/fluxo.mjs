@@ -1,7 +1,7 @@
 // Fluxo guiado do dia (12/2026): um botão em Hoje ("Estudar agora") e, no fim de cada etapa, "Seguir" para a próxima da
 // fila, direto. Confere a ordem da fila (dose → questões do tema → um artigo crônico → resto do roteiro → dia completo; à noite, a dose mínima), conta os
 // toques fora das respostas (1 para começar e 1 por transição) e que "Parar por hoje" e a saída no meio não perdem nada.
-import { abrirNavegador, placar } from './comum.mjs';
+import { abrirNavegador, placar, lerAula } from './comum.mjs';
 import { abrirSemeado, responderItem } from './semente.mjs';
 import { montarDados } from '../build.mjs';
 
@@ -30,13 +30,9 @@ async function responderTudo(p) {
   }
 }
 
-// Da primeira sessão da dose até o fim da terceira etapa: segue para a aula, lê até o fim e segue para a fixação
+// A dose inteira de quem começa a matéria: a aula, lida até o fim, e a sessão de 15 questões
 async function restoDaDose(p, seguir) {
-  await responderTudo(p);
-  await seguir('#sessao .fim-etapa .seguir');
-  await p.waitForSelector('#folha:not([hidden]) .licao');
-  for (let i = 0; i < 30 && (await p.locator('#folha [data-acao="aula-parte"][data-d="1"]:visible').count()); i++) await p.locator('#folha [data-acao="aula-parte"][data-d="1"]:visible').last().click();
-  await seguir('#folha .fim-etapa .seguir');
+  await lerAula(p, seguir);
   await responderTudo(p);
 }
 
@@ -46,7 +42,7 @@ await passo('a fila do dia: dose primeiro, depois as questões do tema, depois u
   const tocar = async (sel) => { toques++; await p.click(sel); };
   const d1 = await destaque(p);
   conferir('um botão só no destaque: Estudar agora', (await p.locator('#vista-hoje .cartao.hero .btn.primario').count()) === 1 && (await p.textContent('#vista-hoje .cartao.hero .btn.primario')).trim() === 'Estudar agora', d1);
-  conferir('o quê e o tempo embaixo: a dose', /Dose da manhã · 20 min/.test(d1), d1);
+  conferir('o quê e o tempo embaixo: a dose', /Começar pela aula · 20 min/.test(d1), d1);
   conferir('o roteiro fica como link', (await p.locator('#vista-hoje .cartao.hero .linkish[data-acao="abrir-roteiro-hoje"]').count()) === 1);
 
   await tocar('#vista-hoje .cartao.hero .estudar');
@@ -70,7 +66,7 @@ await passo('a fila do dia: dose primeiro, depois as questões do tema, depois u
   await p.waitForTimeout(300);
   const abriu = (await p.locator('#sessao:not([hidden])').count()) + (await p.locator('#folha:not([hidden])').count()) + (await p.evaluate(() => document.querySelector('.aba.ativa, .aba[aria-current]')?.dataset.vista !== 'hoje' ? 1 : 0));
   conferir('o passo do roteiro abriu direto', abriu >= 1);
-  conferir('6 toques: 1 para começar e 1 por transição (questões → aula → fixação → tema → artigo → roteiro)', toques === 6, String(toques));
+  conferir('5 toques: 1 para começar e 1 por transição (aula → questões → tema → artigo → roteiro)', toques === 5, String(toques));
   const feitos = await p.evaluate(() => JSON.parse(localStorage.getItem('painel-anpd-v3')).perfil.feitos);
   conferir('a dose ficou marcada', Object.keys(feitos).some((k) => k.startsWith('dose:')));
   conferir('sem erros na página', !erros.length, erros.join(' | '));

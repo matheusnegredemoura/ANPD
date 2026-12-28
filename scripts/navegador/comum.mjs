@@ -144,6 +144,21 @@ export async function responder(p, bolha = 'c') {
   else await p.click('.bolha.' + bolha);
 }
 
+// Matéria nova: a dose abre pela aula. Lê até o fim e segue para as questões (seguir: como tocar no botão)
+export async function lerAula(p, seguir = (sel) => p.click(sel)) {
+  await p.waitForSelector('#folha:not([hidden]) .licao');
+  const avancar = p.locator('#folha [data-acao="aula-parte"][data-d="1"]:visible');
+  for (let i = 0; i < 30 && (await avancar.count()); i++) await avancar.last().click();
+  await seguir('#folha .fim-etapa .seguir');
+}
+// Começa a dose por Hoje e chega às questões, com ou sem aula antes
+export async function abrirDoseNasQuestoes(p) {
+  await p.click('#vista-hoje [data-acao="dose"]');
+  await p.waitForSelector('#folha:not([hidden]) .licao, #sessao:not([hidden]) .item-num');
+  if (await p.locator('#sessao').isHidden()) await lerAula(p);
+  await p.waitForSelector('#sessao:not([hidden]) .item-num');
+}
+
 export async function sairDaSessao(p) {
   // Sessão que já chegou ao resultado fecha pelo botão do resultado
   if (await p.locator('#sessao [data-acao="fechar-sessao"]').count()) return p.click('#sessao [data-acao="fechar-sessao"]');

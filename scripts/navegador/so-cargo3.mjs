@@ -4,7 +4,7 @@
 //    marca de que não cai.
 // 2) A dose, um dia do plano com o bloco economia sem subtema e o simulado da prova completa (120 itens) não trazem microeconomia do bloco de economia (é do cargo 1), nem a Convenção
 //    108+ (o edital pede só GDPR, DSA e AI Act), nem itens dos blocos fora do edital; e traz Metodologia de pesquisa.
-import { APP, abrirNavegador, diaDeEstudo, placar, vigiarErros, sairDaSessao, abrirRoteiro } from './comum.mjs';
+import { APP, abrirNavegador, diaDeEstudo, placar, vigiarErros, sairDaSessao, abrirRoteiro, abrirDoseNasQuestoes } from './comum.mjs';
 import { montarDados } from '../build.mjs';
 
 const b = await abrirNavegador();
@@ -92,8 +92,7 @@ async function idsDaSessao(pg, modo) {
 
 await passo('a dose da manhã só traz conteúdo do cargo 3', async () => {
   await p.click('.aba[data-vista="hoje"]');
-  await p.click('#vista-hoje [data-acao="dose"]');
-  await p.waitForSelector('#sessao:not([hidden]) .item-num');
+  await abrirDoseNasQuestoes(p);
   const ids = await idsDaSessao(p, 'treino');
   conferir('a dose tem itens', ids.length >= 2, String(ids.length));
   conferirItens('dose', ids);
