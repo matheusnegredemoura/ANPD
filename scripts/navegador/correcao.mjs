@@ -62,7 +62,7 @@ await passo('discursiva mostra a autoverificação antes de corrigir', async () 
   await p.click('#vista-mais [data-acao="mais"][data-sub="discursiva"]');
   await p.locator('[data-acao="disc-abrir"]').first().click();
   await p.waitForSelector('.check-disc');
-  conferir('seis pontos para conferir', (await p.locator('.check-disc li').count()) === 6);
+  conferir('sete pontos para conferir', (await p.locator('.check-disc:not(.linhas-peca) li').count()) === 7);
 });
 
 conferir('sem erro de página', !erros.length, erros.join(' | '));
