@@ -5,7 +5,8 @@ import { APP, abrirNavegador, foto, placar, vigiarErros } from './comum.mjs';
 const browser = await abrirNavegador();
 const { conferir, fim } = placar();
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-await ctx.clock.install({ time: new Date() });
+const inicio = new Date(); inicio.setHours(10, 0, 0, 0); // perto da meia-noite, os minutos adiantados virariam o dia
+await ctx.clock.install({ time: inicio });
 const p = await ctx.newPage();
 const erros = [];
 vigiarErros(p, erros);

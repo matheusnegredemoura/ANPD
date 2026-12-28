@@ -1,12 +1,13 @@
 // Aba Questões (12/2026): escolhas prontas em cartões (as vazias não aparecem), "Personalizar" recolhido por padrão com o
 // resumo do que está escolhido, blocos agrupados por disciplina (grupo recolhível, aberto/fechado lembrado neste
 // aparelho) e o botão Começar fixo acima das abas, que diz o que vai começar e não cobre nada no fim da página.
-import { APP, abrirNavegador, placar, vigiarErros } from './comum.mjs';
+import { APP, abrirNavegador, diaDeEstudo, placar, vigiarErros } from './comum.mjs';
 
 const browser = await abrirNavegador();
 const { conferir, passo, fim } = placar();
 const erros = [];
 const ctx = await browser.newContext({ viewport: { width: 400, height: 860 } });
+await diaDeEstudo(ctx); // no domingo, o cartão é o do simulado do plano (simulado-domingo.mjs)
 const p = await ctx.newPage();
 p.setDefaultTimeout(8000);
 vigiarErros(p, erros);
