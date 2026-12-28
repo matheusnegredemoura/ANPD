@@ -1,4 +1,4 @@
-// Dose por tema (24/12/2026): três questões do tema do dia, a aula, e mais 12 (cinco do tema, três de português e quatro
+// Dose por tema (24/12/2026): em matéria quase nova, a aula e 15 questões; com base, três questões do tema do dia, a aula, e mais 12 (cinco do tema, três de português e quatro
 // que voltam, com até dois erros). Perto da prova (menos de 35 dias), uma sessão só, com mais revisão que novidade.
 // Feita e depois das 17h, "Hoje já valeu" com 5 minutos de cards; à noite sem ela, a dose mínima, de 3 novas e 2 erradas.
 // No dia da prova, nada de dose. A data é fixa (04/01/2027, dia de aula no plano), porque a mistura muda com a fase.
@@ -8,7 +8,7 @@ import { abrirSemeado, banco, itensDistintos, responderItem } from './semente.mj
 const browser = await abrirNavegador();
 const { conferir, passo, fim } = placar();
 const todosErros = [];
-const { disc } = banco();
+const { disc, d, Q } = banco();
 const ate = (iso) => Math.round((Date.parse(iso + 'T12:00:00Z') - Date.parse(new Date().toLocaleDateString('sv') + 'T12:00:00Z')) / 864e5);
 const DIA = ate('2027-01-04'), MARCO = ate('2027-03-29'), ST = 'gp-politicas';
 
@@ -22,10 +22,13 @@ const itens = {};
 lgpd.concat(outros).forEach((q, i) => { itens[q.id] = [0, 0, 0, 1, -1 - (i % 3), 0, 0, 0]; });
 for (const q of duvida) itens[q.id] = [2, 0, 1, 0, -2, 1, 0, 1];
 const semeados = new Set(Object.keys(itens));
+// Base na trilha do tema: 12 itens de outros subtemas, certos e fora da revisão; sem ela, a dose começa pela aula
+const trilha = d.trilhas.find((t) => t.subtemas.some((x) => x.id === ST)), irmaos = new Set(trilha.subtemas.map((x) => x.id).filter((x) => x !== ST));
+const base = Object.fromEntries(Q.filter((q) => irmaos.has(q.tm) && !q.al && q.ap == null && !semeados.has(q.id)).slice(0, 12).map((q) => [q.id, [3, 9, 1, 0, -5, 0, 0, 1]]));
 const errados = new Set(lgpd.concat(outros).map((q) => q.id));
 
 await passo('de manhã, Hoje mostra a dose e recolhe o resto', async () => {
-  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, itens, diasAFrente: DIA });
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, itens: { ...itens, ...base }, diasAFrente: DIA });
   // Fluxo guiado: um botão só, "Estudar agora", que inicia a dose; o quê e o tempo vêm embaixo
   const btn = (await p.textContent('#vista-hoje .cartao.hero .estudar[data-acao="dose"]')).trim(), sub = (await p.textContent('#vista-hoje .cartao.hero .agora-o-que')).trim();
   conferir('botão da dose da manhã no destaque', btn === 'Estudar agora' && /^Dose da manhã · 20 min$/.test(sub), btn + ' / ' + sub);
@@ -35,7 +38,7 @@ await passo('de manhã, Hoje mostra a dose e recolhe o resto', async () => {
   conferir('Ver roteiro abre o roteiro na folha', (await p.locator('#folha:not([hidden]) [data-roteiro] .passo').count()) >= 1);
   await p.click('#folha [data-acao="fechar-folha"]');
 
-  conferir('o tema do dia à vista', /3 questões, a aula e mais 12/.test(await p.textContent('#vista-hoje .cartao.hero .dose')));
+  conferir('o tema do dia à vista', /3 questões de aquecimento, a aula e mais 12/.test(await p.textContent('#vista-hoje .cartao.hero .dose')));
   await p.click('[data-acao="dose"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   const cab = async () => (await p.textContent('#sessao .sessao-topo .tit span')).trim();
@@ -70,6 +73,29 @@ await passo('de manhã, Hoje mostra a dose e recolhe o resto', async () => {
   conferir('feita de manhã: o destaque diz que o essencial está feito', /Dose feita/.test(hero) && /15 itens hoje · 100% de acerto/.test(hero), hero.slice(0, 160));
   const feito = await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('painel-anpd-v3')).perfil.feitos).filter((k) => k.startsWith('dose:')));
   conferir('a dose fica marcada no dia', feito.length === 1, feito.join(','));
+  todosErros.push(...erros);
+  await ctx.close();
+});
+
+await passo('matéria quase nova: a aula vem primeiro e as 15 questões depois', async () => {
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, itens, diasAFrente: DIA });
+  const hero = (await p.textContent('#vista-hoje .cartao.hero .dose')).replace(/\s+/g, ' ');
+  conferir('o destaque diz que começa pela aula', /Começar pela aula/.test(hero) && /a aula e, depois, 15 questões/.test(hero), hero);
+  await p.click('.cartao.hero .estudar[data-acao="dose"]');
+  await p.waitForSelector('#folha:not([hidden]) .licao');
+  conferir('abre a aula, sem questão antes', await p.locator('#sessao').isHidden());
+  for (let i = 0; i < 30 && (await p.locator('#folha [data-acao="aula-parte"][data-d="1"]:visible').count()); i++) await p.locator('#folha [data-acao="aula-parte"][data-d="1"]:visible').last().click();
+  const seg = (await p.textContent('#folha .fim-etapa .seguir')).trim();
+  conferir('depois da aula, as questões', /seguir: Questões da dose/i.test(seg), seg);
+  await p.locator('#folha .fim-etapa .seguir').click();
+  await p.waitForSelector('#sessao:not([hidden]) .item-num');
+  const cab = (await p.textContent('#sessao .sessao-topo .tit span')).trim(), { QI } = banco(), ids = [];
+  conferir('uma sessão de 15', /de 15\b/.test(cab), cab);
+  for (let i = 0; i < 15; i++) { ids.push(await responderItem(p, true)); await p.click('#sessao [data-acao="proximo"]'); }
+  conferir('as oito primeiras são do tema da aula', ids.slice(0, 8).every((id) => QI.get(id).tm === ST), ids.map((id) => QI.get(id).tm).join(','));
+  await p.click('#sessao [data-acao="fechar-sessao"]');
+  await p.waitForTimeout(200);
+  conferir('a dose conta como feita', /Dose feita/.test(await p.textContent('#vista-hoje .cartao.hero')));
   todosErros.push(...erros);
   await ctx.close();
 });

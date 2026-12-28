@@ -492,12 +492,13 @@ function proximaAtividade(opts) {
   if (!doseFeita()) {
     const pDose = pausaDe(chaveDose()), pMin = pausaDe(chaveDoseMin());
     const p1 = pausaDe('dose1:' + hojeISO()), st = temaDaDose(), et = etapaDose(st), m = mistura(), tit = hora < 12 ? 'Dose da manhã' : 'Dose de hoje';
-    const come = et === 'aula' || et === '2', base = { id: 'dose', acao: 'dose', kicker: 'O essencial de hoje' };
+    const come = et === 'aula' || et === '2' || (et === 'aula1' && pular.includes('aula-folha')), resta = DOSE_N - (S.perfil.feitos['dose1:' + hojeISO()] ? m.pre : 0), base = { id: 'dose', acao: 'dose', kicker: 'O essencial de hoje' };
     if (hora < HORA_NOITE || pDose || p1 || come) {
       if (pDose || p1) return Object.assign(base, { titulo: tit, min: 20, sub: 'Continuar · ' + resumoPausa(pDose || p1) });
-      if (et === '1') return Object.assign(base, { titulo: tit, min: 20, sub: st.nome + ': ' + m.pre + ' questões, a aula e mais ' + (DOSE_N - m.pre) });
+      if (et === 'aula1' && !come) return Object.assign(base, { titulo: 'Começar pela aula', min: 20, sub: st.nome + ': a aula e, depois, ' + DOSE_N + ' questões' });
+      if (et === '1') return Object.assign(base, { titulo: tit, min: 20, sub: st.nome + ': ' + m.pre + ' questões de aquecimento, a aula e mais ' + (DOSE_N - m.pre) });
       if (et === 'aula' && !pular.includes('aula-folha')) return Object.assign(base, { titulo: 'Aula da dose', min: 6, sub: st.nome, acao: 'aula-folha', dados: { st: st.id, marca: '1' } });
-      if (come) return Object.assign(base, { titulo: 'Fechar a dose', min: minItens(DOSE_N - m.pre), sub: 'O mesmo tema, português e revisão: ' + (DOSE_N - m.pre) + ' questões', acao: 'dose-fixar' });
+      if (come) return Object.assign(base, { titulo: resta < DOSE_N ? 'Fechar a dose' : 'Questões da dose', min: minItens(resta), sub: 'O mesmo tema, português e revisão: ' + resta + ' questões', acao: 'dose-fixar' });
       return Object.assign(base, { titulo: tit, min: 20, sub: DOSE_N + ' questões de várias matérias, com português e revisão' });
     }
     // À noite, cinco itens bastam; num dia que já rendeu (o simulado do sábado), nem isso: a dose fica como opção

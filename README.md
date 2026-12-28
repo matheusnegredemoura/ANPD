@@ -9,7 +9,7 @@ O app publicado fica em <https://claude.ai/artifact/J5WjnHRjrWxyMfa9fL7xpw> e sa
 ## O que tem
 
 - **Banco certo/errado** com itens escritos no padrão do Cebraspe (`docs/padrao-cebraspe.md`) e itens reais de prova com gabarito definitivo. Item autoral cita a norma e um trecho literal, conferido no build; os números dos itens certos são auditados no `npm test`.
-- **Roteiro do dia** (aba Hoje): revisão vencida, pré-teste, lei seca do subtema com tradução em português claro, aula, questões do fácil ao difícil, intercaladas, cards e Investigar. Em dia de revisão ou simulado, questão primeiro e lei onde errou.
+- **Roteiro do dia** (aba Hoje): revisão vencida, pré-teste (em matéria nova ou fraca, a aula vem primeiro), lei seca do subtema com tradução em português claro, aula, questões do fácil ao difícil, intercaladas, cards e Investigar. Em dia de revisão ou simulado, questão primeiro e lei onde errou.
 - **Trilhas do zero** (LGPD, ECA Digital, regulação, economia e gestão, constitucional, administrativo), **lei seca grifada**, **cards cloze** com agendamento estilo Anki, **glossário** e lista **Para pesquisar**.
 - **Simulados** com a regra do Cebraspe (uma errada anula uma certa), prova completa ponderada, **discursivas** corrigidas por quesitos, **prontidão** medida com itens reais e **onde você cai** por tipo de armadilha.
 - **Revisão espaçada adaptativa**, atraso do plano recuperável, relógio de estudo, progresso salvo na conta com backup em arquivo.

@@ -286,7 +286,8 @@ function notaPadrao(q) {
 }
 
 /* ---------- Dose da manhã ---------- */
-// Um tema por dia (24/12/2026): três questões antes da aula, a aula, mais cinco do mesmo tema, português e, no fim, o que
+// Um tema por dia (24/12/2026): três questões antes da aula (em matéria nova ou fraca, a aula vem primeiro e as oito
+// do tema ficam juntas depois dela: comecaPelaAula), a aula, mais cinco do mesmo tema, português e, no fim, o que
 // volta (erros e revisão, de todas as matérias pelo peso da prova). As quantidades mudam com a fase (MISTURA, em
 // 03-regras.js). Perto da prova, ou quando nenhum tema tem inéditas bastantes, a dose vira uma sessão só, com as novas
 // repartidas pelas matérias menos praticadas. À noite, sem a dose feita, a versão mínima: 3 novas e 2 erradas.
@@ -368,18 +369,34 @@ function temaDaDose() {
   const p = porPeso(quais, praticaPorEdital())[0];
   return p ? SUBTEMAS.get(p.st.id) : null;
 }
-// Etapa da dose por tema: '1' (questões antes da aula), 'aula' ou '2' (fixação, português e revisão); null: dose sem tema
+// Aula antes das questões (28/12/2026): as três questões de aquecimento ajudam quem já tem noção do assunto; em matéria
+// quase nova, ou em que a pessoa vai mal, viram chute ou branco. Conta a última resposta de cada item: do subtema, se já
+// houver 5 vistos; senão, da trilha inteira. Com menos de 10 vistos ou menos de 60% certos, a aula vem primeiro
+const AULA_ANTES_PCT = 60;
+function comecaPelaAula(st) {
+  const conta = (ids) => ids.flatMap((id) => POR_TEMA.get(id) || []).map((q) => rec(q.id)).filter((r) => r && r[0] >= 0);
+  const doTema = conta([st.id]), t = TRILHAS.find((x) => x.id === st.trilha);
+  const v = doTema.length >= 5 ? doTema : conta(t ? t.subtemas.map((x) => x.id) : [st.id]);
+  return (v !== doTema && v.length < 10) || pct(v.filter((r) => r[0] > 0).length, v.length) < AULA_ANTES_PCT;
+}
+// Etapa da dose por tema: 'aula1' (aula primeiro) ou '1' (questões antes da aula), 'aula' ou '2' (fixação, português e
+// revisão); null: dose sem tema
 function etapaDose(st) {
   if (!st) return null;
   const h = hojeISO(), f = S.perfil.feitos;
-  return !f['dose1:' + h] ? '1' : !f['aula:' + h] && !pausaDe(chaveDose()) ? 'aula' : '2';
+  if (!f['dose1:' + h]) {
+    if (f['aula:' + h]) return f['dose-st:' + h + ':' + st.id] ? '2' : '1';
+    return comecaPelaAula(st) ? 'aula1' : '1';
+  }
+  return !f['aula:' + h] && !pausaDe(chaveDose()) ? 'aula' : '2';
 }
 function abrirDose() {
   const k = chaveDose(), h = hojeISO();
   if (pausaDe(k) && retomarPausa(k)) return;
   if (pausaDe('dose1:' + h) && retomarPausa('dose1:' + h)) return;
   const st = temaDaDose(), et = etapaDose(st);
-  if (et === 'aula') { folhaAula(st.id, { estudado: true, hoje: true }); return; }
+  if (et === 'aula1') { S.perfil.feitos['dose-st:' + h + ':' + st.id] = 1; Store.salvar('perfil'); }
+  if (et === 'aula' || et === 'aula1') { folhaAula(st.id, { estudado: true, hoje: true }); return; }
   if (et === '2') { fixarDose(); return; }
   if (et === '1') {
     const ids = novasDoTema(st.id).sort((a, b) => a.d - b.d).slice(0, mistura().pre).map((q) => q.id);
@@ -398,11 +415,11 @@ function fixarDose() {
   const k = chaveDose(), st = temaDaDose(), m = mistura();
   if (pausaDe(k) && retomarPausa(k)) return;
   if (!st) { sessaoDose(selecionarDose(), 'Dose de hoje'); return; }
-  const usados = new Set(), tema = novasDoTema(st.id).slice(0, m.fixa);
+  const usados = new Set(), pre = S.perfil.feitos['dose1:' + hojeISO()] ? m.pre : 0, tema = novasDoTema(st.id).slice(0, m.fixa + m.pre - pre);
   tema.forEach((q) => usados.add(q.id));
   const linguas = linguasDaDose(m.lp, usados), volta = voltaDaDose(m.rev, m.err, usados);
-  const soltas = novasSoltas(DOSE_N - m.pre - tema.length - linguas.length - volta.length, usados);
-  sessaoDose(tema.concat(soltas, linguas, volta), 'Dose · 3 de 3 · ' + st.nome);
+  const soltas = novasSoltas(DOSE_N - pre - tema.length - linguas.length - volta.length, usados);
+  sessaoDose(tema.concat(soltas, linguas, volta), 'Dose · ' + (pre ? '3 de 3' : '2 de 2') + ' · ' + st.nome);
 }
 function comecarDoseMinima() {
   const k = chaveDoseMin();
