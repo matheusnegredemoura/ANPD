@@ -77,6 +77,28 @@ await passo('de manhã, Hoje mostra a dose e recolhe o resto', async () => {
   await ctx.close();
 });
 
+await passo('aula refeita (31/12): volta no plano, vem antes das questões, e as erradas do tema entram na prática', async () => {
+  const doTema = Q.filter((q) => q.tm === 'ec-estatistica' && !q.al), ultimas = doTema.slice(0, -2);
+  const vistas = Object.fromEntries(ultimas.map((q, i) => [q.id, i % 4 ? [0, 0, 0, 1, -3, 0, 0, 0] : [1, 9, 1, 0, -3, 0, 0, 1]]));
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, itens: vistas, diasAFrente: ate('2026-12-31') });
+  await p.click('.cartao.hero .estudar[data-acao="dose"]');
+  await p.waitForSelector('#folha:not([hidden]) .licao');
+  conferir('é a aula de estatística', /Valor típico/.test(await p.textContent('#folha .licao')));
+  conferir('com questões dentro das partes', (await p.locator('#folha .item-aula').count()) >= 20, String(await p.locator('#folha .item-aula').count()));
+  for (let i = 0; i < 30 && (await p.locator('#folha [data-acao="aula-parte"][data-d="1"]:visible').count()); i++) {
+    if (process.env.FOTOS_AULA) await p.screenshot({ path: process.env.FOTOS_AULA + '/' + String(i + 1).padStart(2, '0') + '.png' });
+    await p.locator('#folha [data-acao="aula-parte"][data-d="1"]:visible').last().click();
+  }
+  await p.locator('#folha .fim-etapa .seguir').click();
+  await p.waitForSelector('#sessao:not([hidden]) .item-num');
+  const ids = [];
+  for (let i = 0; i < 8; i++) { ids.push(await responderItem(p, true)); await p.click('#sessao [data-acao="proximo"]'); }
+  const QM = new Map(Q.map((q) => [q.id, q]));
+  conferir('oito do tema, com as erradas de antes', ids.every((id) => QM.get(id).tm === 'ec-estatistica') && ids.filter((id) => vistas[id] && vistas[id][0] === 0).length >= 4, ids.join(','));
+  todosErros.push(...erros);
+  await ctx.close();
+});
+
 await passo('matéria quase nova: a aula vem primeiro e as 15 questões depois', async () => {
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 7, itens, diasAFrente: DIA });
   const hero = (await p.textContent('#vista-hoje .cartao.hero .dose')).replace(/\s+/g, ' ');

@@ -9094,144 +9094,373 @@
         {
           "id": "ec-estatistica",
           "nome": "Estatística para quem avalia políticas",
-          "resumo": "Média, mediana e dispersão, correlação, regressão linear, testes de hipótese e séries temporais.",
-          "simples": "Para avaliar uma política com dados, primeiro se resume: média, mediana (o valor do meio, que não se deixa levar por extremos) e desvio padrão (o quanto os dados se espalham). Depois se relacionam variáveis, com correlação e regressão. Por fim, o teste de hipótese diz se um efeito parece real ou pode ser só acaso. E a regra de ouro: correlação não prova que uma coisa causa a outra.",
+          "resumo": "Média e mediana, dispersão, quartis, amostragem, margem de erro e intervalo de confiança, teste de hipótese, correlação, regressão e a leitura de alarmes falsos.",
+          "simples": "Estatística, aqui, é a arte de não se enganar com números. Primeiro se resume um monte de dados: qual é o valor típico e o quanto eles se espalham. Depois se usa um pedaço da população, a amostra, para falar do todo, sempre com uma margem de erro. Em seguida se pergunta se uma diferença é real ou obra do acaso. Por fim, compara-se uma coisa com outra, sem esquecer a regra de ouro: andar junto não prova que uma causa a outra.",
           "artigos": [],
           "licao": {
-            "ideia": "Para avaliar uma política com dados, é preciso resumir (média, mediana, desvio padrão), relacionar variáveis (correlação e regressão) e testar se um efeito é real ou acaso (teste de hipótese). **Correlação não é causalidade.**",
+            "ideia": "A estatística responde a quatro perguntas, nesta ordem: **qual é o valor típico** (média, mediana), **quanto os dados variam** (desvio padrão), **o que a amostra diz do todo** (margem de erro, teste) e **o que anda junto com o quê** (correlação, regressão). Quase toda pegadinha da banca troca o sentido de uma medida, e não a conta.",
             "mapa": {
               "centro": "Estatística",
               "ramos": [
                 {
-                  "t": "Centro",
+                  "t": "Valor típico",
                   "f": [
-                    "média: sensível a extremos",
-                    "mediana: robusta",
-                    "moda"
+                    "média: puxada por extremos",
+                    "mediana: resiste"
                   ]
                 },
                 {
                   "t": "Dispersão",
                   "f": [
-                    "variância",
                     "desvio padrão",
-                    "coeficiente de variação"
+                    "coeficiente de variação",
+                    "quartis"
+                  ]
+                },
+                {
+                  "t": "Amostra",
+                  "f": [
+                    "estratificada × conglomerados",
+                    "viés de seleção"
+                  ]
+                },
+                {
+                  "t": "Do pedaço ao todo",
+                  "f": [
+                    "erro-padrão",
+                    "margem de erro",
+                    "intervalo de confiança"
+                  ]
+                },
+                {
+                  "t": "Teste",
+                  "f": [
+                    "valor-p × α",
+                    "erros tipo I e II",
+                    "poder"
                   ]
                 },
                 {
                   "t": "Relação",
                   "f": [
-                    "correlação: −1 a 1",
+                    "correlação",
+                    "regressão e R²",
                     "não prova causa"
-                  ]
-                },
-                {
-                  "t": "Regressão",
-                  "f": [
-                    "Y = β0 + β1X + erro",
-                    "mínimos quadrados",
-                    "R²"
-                  ]
-                },
-                {
-                  "t": "Inferência",
-                  "f": [
-                    "hipótese nula",
-                    "p-valor",
-                    "erros tipo I e II"
                   ]
                 }
               ]
             },
             "partes": [
               {
-                "t": "Resumir os dados",
-                "tabela": {
-                  "cab": [
-                    "Medida",
-                    "O que diz",
-                    "Cuidado"
-                  ],
-                  "linhas": [
-                    [
-                      "**média**",
-                      "centro aritmético",
-                      "puxada por valores extremos (renda, multas)"
-                    ],
-                    [
-                      "**mediana**",
-                      "valor do meio",
-                      "robusta a extremos"
-                    ],
-                    [
-                      "**desvio padrão**",
-                      "dispersão, na mesma unidade dos dados",
-                      "é a raiz da variância"
-                    ],
-                    [
-                      "**coeficiente de variação**",
-                      "desvio padrão ÷ média",
-                      "compara dispersões de grandezas diferentes"
-                    ]
-                  ]
-                }
-              },
-              {
-                "t": "Correlação e regressão",
+                "t": "Valor típico: média ou mediana?",
+                "texto": "A **média** soma tudo e divide pela quantidade. A **mediana** é o valor do meio, com os dados em ordem.",
+                "ex": "Cinco empresas demoraram 2, 3, 3, 4 e 38 dias para responder. Média: 50 ÷ 5 = **10 dias**. Mediana: **3 dias**. Quatro das cinco responderam em até 4 dias: a mediana descreve melhor o típico, porque a média foi puxada pelo 38.",
                 "lista": [
-                  "a **correlação** vai de −1 a 1 e mede a força da relação **linear**; zero não exclui relação não linear",
-                  "**regressão linear simples**: Y = β0 + β1X + ε; β1 é a variação esperada de Y quando X aumenta uma unidade",
-                  "os **mínimos quadrados ordinários** escolhem a reta que minimiza a soma dos quadrados dos resíduos",
-                  "o **R²** (de 0 a 1) é a fração da variação de Y explicada pelo modelo"
+                  "Dados com uma cauda longa de valores altos (renda, multas) têm **assimetria positiva**, ou à direita: a média fica **acima** da mediana.",
+                  "Com cauda longa de valores baixos, a **assimetria é negativa**: a média fica **abaixo** da mediana.",
+                  "A **moda** é o valor que mais se repete (no exemplo, 3)."
                 ],
-                "atencao": "Correlação alta não prova causa: pode haver variável omitida ou causalidade reversa. Por isso a avaliação de impacto precisa de um contrafactual (próxima aula)."
+                "mnemo": "A média corre atrás da cauda; a mediana fica no lugar.",
+                "itens": [
+                  "eco-06",
+                  "ec2-09"
+                ]
               },
               {
-                "t": "Teste de hipótese e séries",
+                "t": "Quanto os dados se espalham",
+                "texto": "Dois grupos podem ter a mesma média e ser muito diferentes. A dispersão mede a distância típica até a média.",
+                "passos": [
+                  "Dados: 2, 2, 6 e 6. A média é **4**.",
+                  "Distâncias até a média: −2, −2, 2 e 2. Ao quadrado: 4, 4, 4 e 4.",
+                  "**Variância**: a média desses quadrados = **4** (na unidade ao quadrado).",
+                  "**Desvio padrão**: a raiz da variância = **2** (na unidade dos dados).",
+                  "**Coeficiente de variação** (CV): desvio padrão ÷ média = 2 ÷ 4 = **0,5**."
+                ],
+                "depois": "O CV serve para comparar grupos de médias diferentes. Em renda, um **CV maior** quer dizer mais desigualdade relativa, mesmo que a média tenha subido. (Na amostra, a variância divide por n − 1, e não por n.)",
                 "tabela": {
                   "cab": [
-                    "Conceito",
-                    "Sentido"
+                    "Operação",
+                    "Média",
+                    "Desvio padrão",
+                    "Variância"
                   ],
                   "linhas": [
                     [
-                      "hipótese nula (H0)",
-                      "em geral, \"não há efeito\""
+                      "**somar 100** a todos os valores",
+                      "sobe 100",
+                      "não muda",
+                      "não muda"
                     ],
                     [
-                      "**p-valor**",
-                      "probabilidade de um resultado tão extremo se H0 fosse verdadeira; se menor que o nível de significância, rejeita-se H0"
-                    ],
-                    [
-                      "**erro tipo I**",
-                      "rejeitar H0 verdadeira (falso positivo)"
-                    ],
-                    [
-                      "**erro tipo II**",
-                      "não rejeitar H0 falsa (falso negativo)"
-                    ],
-                    [
-                      "série temporal",
-                      "tendência, sazonalidade, ciclo e componente aleatório"
+                      "**dobrar** todos os valores",
+                      "dobra",
+                      "dobra",
+                      "fica 4 vezes maior (2²)"
                     ]
                   ]
                 },
-                "mnemo": "Tipo **I**: acusar um **I**nocente (falso positivo). Tipo II: deixar o culpado escapar."
+                "atencao": "A banca troca os dois nomes: a **variância** é a média dos quadrados; o **desvio padrão** é a raiz dela.",
+                "itens": [
+                  "eco-10",
+                  "tcu-est-101"
+                ]
+              },
+              {
+                "t": "Quartis, valor atípico e curva normal",
+                "texto": "Os **quartis** cortam os dados em ordem em quatro partes iguais: Q1 deixa 25% abaixo, Q2 é a mediana e Q3 deixa 75% abaixo.",
+                "passos": [
+                  "Preços com Q1 = 20 e Q3 = 28.",
+                  "**Amplitude interquartílica** (AIQ) = Q3 − Q1 = 8. É a metade central dos dados.",
+                  "Limite de cima do **boxplot**: Q3 + 1,5 × AIQ = 28 + 12 = **40**.",
+                  "Limite de baixo: Q1 − 1,5 × AIQ = 20 − 12 = **8**.",
+                  "Fora dessa faixa, o valor é **atípico** (outlier): merece exame, não é erro por si só."
+                ],
+                "depois": "Na **distribuição normal**, a curva em forma de sino, média e mediana coincidem. Cerca de **68%** dos dados ficam a até 1 desvio padrão da média e cerca de **95%**, a até 2.",
+                "ex": "Notas com média 100 e desvio padrão 10, em curva normal: cerca de 68% entre 90 e 110; cerca de 95% entre 80 e 120.",
+                "itens": [
+                  "ec4-19"
+                ]
+              },
+              {
+                "t": "Como escolher a amostra",
+                "texto": "**População** é o todo; **amostra**, o pedaço estudado. Na amostra probabilística, há sorteio, e por isso dá para medir o erro.",
+                "tabela": {
+                  "cab": [
+                    "Tipo",
+                    "Como se faz",
+                    "Funciona melhor quando"
+                  ],
+                  "linhas": [
+                    [
+                      "**aleatória simples**",
+                      "sorteia pessoas direto da lista",
+                      "a lista completa existe"
+                    ],
+                    [
+                      "**estratificada**",
+                      "divide em grupos e sorteia pessoas em **todos** eles",
+                      "cada grupo é parecido **por dentro** e diferente dos outros"
+                    ],
+                    [
+                      "**por conglomerados**",
+                      "sorteia **grupos inteiros** (municípios, escolas)",
+                      "cada grupo é variado **por dentro**, um retrato pequeno do todo"
+                    ],
+                    [
+                      "**sistemática**",
+                      "sorteia o começo e pega 1 a cada k",
+                      "a lista não tem um ciclo escondido"
+                    ]
+                  ]
+                },
+                "atencao": "**Viés de seleção**: a forma de escolher deixa a amostra diferente da população, como numa pesquisa só pela internet sobre quem não tem internet. Aumentar a amostra **não** conserta o viés, só repete o erro com mais gente.",
+                "mnemo": "Estrato: um pouco de cada grupo. Conglomerado: alguns grupos por inteiro.",
+                "itens": [
+                  "ec2-08",
+                  "ec4-25",
+                  "tcu-est-004"
+                ]
+              },
+              {
+                "t": "Da amostra ao todo: a margem de erro",
+                "texto": "Outra amostra daria outra média. O **erro-padrão** mede o quanto a média varia de amostra para amostra; o desvio padrão mede o quanto as pessoas variam.",
+                "passos": [
+                  "Amostra de 100 empresas: média 50, desvio padrão 20.",
+                  "**Erro-padrão** = desvio padrão ÷ √n = 20 ÷ 10 = **2**.",
+                  "**Margem de erro** com 95% de confiança = 1,96 × erro-padrão = 1,96 × 2 = **3,92**.",
+                  "**Intervalo de confiança** = média ± margem = de **46,08 a 53,92**."
+                ],
+                "depois": "A questão também vem **de trás para a frente**: dado o intervalo, a margem é a metade da largura dele, e o erro-padrão é a margem ÷ 1,96. E a amostra entra pela raiz: para cortar a margem **pela metade**, é preciso **quadruplicar** a amostra.",
+                "ex": "Intervalo de 40 a 60: largura 20, margem **10**, erro-padrão 10 ÷ 1,96 = cerca de **5,1**.",
+                "itens": [
+                  "ec6-23",
+                  "pce-81"
+                ]
+              },
+              {
+                "t": "O que o intervalo de confiança diz (e o que não diz)",
+                "par": [
+                  {
+                    "nao": "Há 95% de chance de a média verdadeira estar entre 46,08 e 53,92.",
+                    "sim": "Se repetíssemos a amostragem muitas vezes, cerca de 95% dos intervalos assim construídos conteriam a média verdadeira.",
+                    "porque": "A média da população é um número fixo. O que varia é o intervalo: os 95% medem a confiança no **método**, e não a chance deste intervalo."
+                  }
+                ],
+                "texto": "A conta costuma ser fácil; a banca prefere errar a **leitura** do intervalo.",
+                "lista": [
+                  "Mais confiança (99% em vez de 95%) dá um intervalo **mais largo**; amostra maior, um intervalo **mais estreito**.",
+                  "**Teorema central do limite**: com amostra grande, a distribuição **das médias** se aproxima da normal. Os dados em si continuam como eram."
+                ],
+                "itens": [
+                  "ec2-07",
+                  "ec4-20"
+                ]
+              },
+              {
+                "t": "Teste de hipótese: efeito ou acaso?",
+                "texto": "O teste funciona como um julgamento. A **hipótese nula** (H0) é a inocência: \"o programa não teve efeito\". Só se rejeita H0 com prova forte.",
+                "passos": [
+                  "Antes de olhar os dados, fixa-se o **nível de significância** (α), em geral 5%.",
+                  "Calcula-se o **valor-p**: a chance de ver um resultado tão extremo quanto o observado, ou mais, **se H0 fosse verdadeira**.",
+                  "Valor-p **menor ou igual** a α: rejeita-se H0. O resultado é estatisticamente significativo.",
+                  "Valor-p **maior** que α: não se rejeita H0. Faltou prova; isso não demonstra que H0 é verdadeira."
+                ],
+                "ex": "Valor-p de 3%. Com α de 5%, rejeita-se H0. Com α de 1%, não se rejeita. O mesmo dado, com exigências diferentes.",
+                "par": [
+                  {
+                    "nao": "Valor-p de 3%: há 3% de chance de o programa não ter efeito.",
+                    "sim": "Valor-p de 3%: se o programa não tivesse efeito, um resultado assim apareceria em 3% das vezes.",
+                    "porque": "O valor-p já **supõe** H0 verdadeira. Por isso, não pode ser a probabilidade de H0."
+                  }
+                ],
+                "atencao": "Significativo **não** quer dizer grande nem importante. Com amostra enorme, até um efeito mínimo fica significativo.",
+                "itens": [
+                  "ec7-13",
+                  "tcu-est-104"
+                ]
+              },
+              {
+                "t": "Os dois jeitos de errar no teste",
+                "texto": "Todo teste pode errar para um lado ou para o outro, e cada erro tem nome.",
+                "tabela": {
+                  "cab": [
+                    "Decisão",
+                    "H0 é verdadeira (não há efeito)",
+                    "H0 é falsa (há efeito)"
+                  ],
+                  "linhas": [
+                    [
+                      "**rejeitar H0**",
+                      "**erro tipo I**: alarme falso (chance = α)",
+                      "acerto (chance = **poder** do teste)"
+                    ],
+                    [
+                      "**não rejeitar H0**",
+                      "acerto",
+                      "**erro tipo II**: efeito que passou despercebido (chance = β)"
+                    ]
+                  ]
+                },
+                "depois": "O **poder** é a chance de enxergar um efeito que existe: **1 − β**. Ele cresce com amostra maior e com efeito maior. Não se calcula a partir de α sozinho.",
+                "ex": "Teste com α de 5% e β de 30%: o poder é 1 − 0,30 = **70%**, e não 95%.",
+                "mnemo": "Tipo **I**: condenar um **I**nocente. Tipo II: absolver o culpado.",
+                "itens": [
+                  "ec2-10",
+                  "ec4-21-g"
+                ]
+              },
+              {
+                "t": "O que anda junto: correlação e regressão",
+                "texto": "A **correlação de Pearson** (r) vai de −1 a 1. O sinal dá a direção; a distância até zero, a força. Ela só enxerga relação em **linha reta**.",
+                "lista": [
+                  "**r perto de 1**: sobem juntas. **r perto de −1**: uma sobe, a outra desce. As duas são relações **fortes**.",
+                  "**r = 0** quer dizer \"sem relação linear\". Pode haver uma relação em curva; não prova independência.",
+                  "A **regressão** traça a reta Y = β0 + β1X + erro. O **β1** diz quanto Y muda, em média, quando X sobe uma unidade.",
+                  "Os **mínimos quadrados** escolhem a reta com a menor soma dos quadrados dos resíduos (a distância entre o previsto e o observado).",
+                  "O **R²**, de 0 a 1, é a parte da variação de Y que o modelo explica. Na regressão com um só X, R² = r².",
+                  "Em dados ao longo do tempo (**série temporal**), separam-se a **tendência** (direção de longo prazo), a **sazonalidade** (repetição em período fixo, como todo dezembro), o **ciclo** e o acaso."
+                ],
+                "ex": "Horas de treinamento (X) e incidentes por ano (Y): Y = 20 − 2X. Cada hora a mais vem acompanhada de 2 incidentes a menos, em média. Se r = −0,9, então R² = 0,81: o modelo explica 81% da variação dos incidentes.",
+                "atencao": "R² alto mostra bom **ajuste**, e não causa. Também não diz que 81% das previsões acertam.",
+                "itens": [
+                  "ec3-03-g",
+                  "ec4-22"
+                ]
+              },
+              {
+                "t": "Por que correlação não prova causa",
+                "texto": "Municípios com mais bombeiros têm mais incêndios. Os bombeiros não causam o fogo: a cidade grande explica os dois. Essa é a **variável omitida**.",
+                "tabela": {
+                  "cab": [
+                    "Problema",
+                    "O que acontece",
+                    "Consequência"
+                  ],
+                  "linhas": [
+                    [
+                      "**variável omitida**",
+                      "ficou de fora um fator ligado a X **e** a Y",
+                      "o coeficiente sai **viesado**"
+                    ],
+                    [
+                      "**causalidade reversa**",
+                      "é Y que provoca X",
+                      "a conclusão se inverte"
+                    ],
+                    [
+                      "**viés de seleção**",
+                      "quem entrou no programa já era diferente",
+                      "compara-se quem não é comparável"
+                    ],
+                    [
+                      "**heterocedasticidade**",
+                      "o erro varia mais em umas observações que em outras",
+                      "o coeficiente **não** fica viesado; o que falha são os erros-padrão usuais e, com eles, os testes"
+                    ]
+                  ]
+                },
+                "itens": [
+                  "ec6-19",
+                  "ec6-20"
+                ]
+              },
+              {
+                "t": "Como chegar perto da causa",
+                "texto": "O ideal é um experimento. Quando não dá, procura-se na realidade algo que **imite** um sorteio.",
+                "lista": [
+                  "**Sorteio** (experimento aleatorizado): torna os grupos comparáveis, em média.",
+                  "**Regressão descontínua**: compara quem ficou logo acima e logo abaixo de um corte, como um limite de renda. Vale para quem está **perto do corte**.",
+                  "**Variável instrumental**: usa algo que mexe em X e só afeta Y **por meio de X**."
+                ],
+                "itens": [
+                  "ec6-17",
+                  "ec6-21"
+                ]
+              },
+              {
+                "t": "Probabilidade: eventos independentes",
+                "texto": "Se dois eventos são **independentes**, a chance de os dois ocorrerem é o **produto** das chances, e não a soma nem a subtração.",
+                "ex": "Chance de falha no mês: 0,2. Chance de não falhar: 0,8. Dois meses sem falha: 0,8 × 0,8 = **0,64**.",
+                "atencao": "Somar as chances de falha (0,2 + 0,2) e subtrair de 1 daria 0,60: é o erro clássico, porque conta duas vezes o caso em que as duas falhas ocorrem.",
+                "itens": [
+                  "ec4-24"
+                ]
+              },
+              {
+                "t": "Por que tanto alarme é falso",
+                "texto": "Um sistema marca processos suspeitos. Quantos dos marcados são mesmo irregulares? Conte processos, em vez de usar fórmula.",
+                "passos": [
+                  "São 10.000 processos, dos quais 1% é irregular: **100** irregulares e 9.900 regulares.",
+                  "O sistema pega 90% dos irregulares: **90** alarmes certos.",
+                  "Mas também acusa 5% dos regulares: 5% de 9.900 = **495** alarmes falsos.",
+                  "Total de alarmes: 90 + 495 = 585. Irregulares de verdade: 90 ÷ 585 = cerca de **15%**."
+                ],
+                "depois": "Esse é o **teorema de Bayes**, feito com contagem em vez de fórmula. Quando o evento é **raro**, um sistema bom ainda gera mais alarme falso que verdadeiro.",
+                "atencao": "\"Detecta 90% dos irregulares\" **não** é o mesmo que \"90% dos acusados são irregulares\". A banca inverte as duas frases.",
+                "itens": [
+                  "ec6-15",
+                  "tcu-est-002"
+                ]
               }
             ]
           },
           "chave": [
-            "Mediana resiste a extremos; média, não.",
-            "Desvio padrão é a raiz da variância e tem a unidade dos dados.",
-            "Correlação vai de −1 a 1 e não prova causalidade.",
-            "MQO minimiza a soma dos quadrados dos resíduos; R² é a fração explicada.",
-            "Erro tipo I: rejeitar H0 verdadeira; tipo II: não rejeitar H0 falsa."
+            "A média é puxada por extremos; a mediana, não. Cauda à direita: média maior que mediana.",
+            "Variância é a média dos quadrados dos desvios; desvio padrão é a raiz dela, na unidade dos dados.",
+            "Estratificada sorteia em todos os grupos; por conglomerados, sorteia grupos inteiros.",
+            "Erro-padrão = desvio padrão ÷ √n; margem de 95% = 1,96 × erro-padrão. Metade da margem pede quatro vezes a amostra.",
+            "Valor-p ≤ α: rejeita-se H0. O valor-p não é a probabilidade de H0.",
+            "Tipo I: rejeitar H0 verdadeira. Tipo II: não rejeitar H0 falsa. Poder = 1 − β.",
+            "Correlação mede relação linear e não prova causa; R² é a parte explicada pelo modelo.",
+            "Variável omitida enviesa o coeficiente; heterocedasticidade, não."
           ],
           "armadilhas": [
-            "Dizer que correlação alta comprova causa.",
-            "Trocar erro tipo I por tipo II.",
-            "Dizer que o R² mede a inclinação da reta.",
-            "Dizer que a média é a medida mais robusta a valores extremos."
+            "Dizer que há 95% de probabilidade de o parâmetro estar no intervalo já calculado.",
+            "Dizer que o valor-p é a probabilidade de não haver efeito.",
+            "Trocar erro tipo I por tipo II, ou calcular o poder como 1 − α.",
+            "Dizer que o teorema central do limite torna normais os próprios dados.",
+            "Dizer que correlação zero prova independência, ou que correlação alta prova causa.",
+            "Trocar as definições de variância e desvio padrão."
           ],
           "blocos": [
             "economia"

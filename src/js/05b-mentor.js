@@ -355,12 +355,22 @@ function selecionarDose() {
 }
 // Tema da dose: o subtema do dia no plano; sem ele, a próxima aula da matéria do edital mais atrasada em relação ao peso.
 // Escolhido quando a dose começa, fica gravado (feitos['dose-st:<dia>:<subtema>']) para as três etapas serem do mesmo
+// Dia de refazer uma aula (campo refaz do plano: a aula foi reescrita): o tema entra mesmo com poucas inéditas, a aula
+// vem primeiro e as questões erradas antes dela completam a prática
+function refazHoje(id) { const d = DIAS.find((x) => x.data === hojeISO()); return !!(d && d.refaz && d.st === id); }
+// As inéditas do tema; na prática logo depois da aula, da mais fácil à mais difícil (28/12/2026: conta e pegadinha antes
+// do conceito desanimam sem ensinar)
+function praticaDoTema(id) {
+  const novas = novasDoTema(id).sort((a, b) => a.d - b.d);
+  return refazHoje(id) ? novas.concat(embaralhar((POR_TEMA.get(id) || []).filter((q) => { const r = rec(q.id); return r && r[0] === 0 && r[4] !== HOJE(); })).sort((a, b) => a.d - b.d)) : novas;
+}
 function novasDoTema(id) { return embaralhar((POR_TEMA.get(id) || []).filter(livreParaDose)); }
 function temaDaDose() {
   const m = mistura(), h = hojeISO(), pre = 'dose-st:' + h + ':', k = Object.keys(S.perfil.feitos).find((x) => x.startsWith(pre));
   if (k) return SUBTEMAS.get(k.slice(pre.length)) || null;
   if (!m.pre) return null;
   const serve = (st) => !!st && !st.fora && novasDoTema(st.id).length >= m.pre + m.fixa, dia = DIAS.find((d) => d.data === h);
+  if (dia && dia.refaz && SUBTEMAS.get(dia.st)) return SUBTEMAS.get(dia.st);
   const doPlano = dia && (stDoDia(dia) || (dia.trilha && proximoSubtema(dia.trilha)));
   if (serve(doPlano)) return SUBTEMAS.get(doPlano.id);
   const cands = TRILHAS_VIS.map((t) => proximoSubtema(t.id)).filter(serve), blocos = (dia && dia.blocos) || [];
@@ -374,6 +384,7 @@ function temaDaDose() {
 // houver 5 vistos; senão, da trilha inteira. Com menos de 10 vistos ou menos de 60% certos, a aula vem primeiro
 const AULA_ANTES_PCT = 60;
 function comecaPelaAula(st) {
+  if (refazHoje(st.id)) return true;
   const conta = (ids) => ids.flatMap((id) => POR_TEMA.get(id) || []).map((q) => rec(q.id)).filter((r) => r && r[0] >= 0);
   const doTema = conta([st.id]), t = TRILHAS.find((x) => x.id === st.trilha);
   const v = doTema.length >= 5 ? doTema : conta(t ? t.subtemas.map((x) => x.id) : [st.id]);
@@ -415,7 +426,7 @@ function fixarDose() {
   const k = chaveDose(), st = temaDaDose(), m = mistura();
   if (pausaDe(k) && retomarPausa(k)) return;
   if (!st) { sessaoDose(selecionarDose(), 'Dose de hoje'); return; }
-  const usados = new Set(), pre = S.perfil.feitos['dose1:' + hojeISO()] ? m.pre : 0, tema = novasDoTema(st.id).slice(0, m.fixa + m.pre - pre);
+  const usados = new Set(), pre = S.perfil.feitos['dose1:' + hojeISO()] ? m.pre : 0, tema = praticaDoTema(st.id).slice(0, m.fixa + m.pre - pre);
   tema.forEach((q) => usados.add(q.id));
   const linguas = linguasDaDose(m.lp, usados), volta = voltaDaDose(m.rev, m.err, usados);
   const soltas = novasSoltas(DOSE_N - pre - tema.length - linguas.length - volta.length, usados);
