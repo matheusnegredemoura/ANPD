@@ -72,7 +72,7 @@ function idsSubtema(id, tipo, n) {
   const qs = POR_TEMA.get(id) || [];
   if (tipo === 'erros') return embaralhar(qs.filter((q) => { const r = rec(q.id); return r && r[0] === 0; }).map((q) => q.id));
   // Os inéditos guardados para o simulado e para a medida de prontidão ficam para o fim: só entram se faltar item
-  const ined = embaralhar(qs.filter((q) => !rec(q.id))).sort((a, b) => a.d - b.d), guardados = ined.filter((q) => naReserva(q.id));
+  const ined = embaralhar(qs.filter((q) => !rec(q.id))).sort((a, b) => (a.na || 0) - (b.na || 0) || a.d - b.d), guardados = ined.filter((q) => naReserva(q.id));
   const novos = ined.filter((q) => !naReserva(q.id));
   const errados = embaralhar(qs.filter((q) => { const r = rec(q.id); return r && r[0] === 0; }));
   const resto = embaralhar(qs.filter((q) => { const r = rec(q.id); return r && r[0] > 0; })).sort((a, b) => rec(a.id)[1] - rec(b.id)[1]);

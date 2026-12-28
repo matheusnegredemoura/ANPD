@@ -343,10 +343,13 @@ function linguasDaDose(n, usados) { const bs = ['portugues', 'ingles'].filter((b
 // Novas soltas: repartidas pelo peso das disciplinas e, dentro delas, pela matéria do edital menos praticada
 function novasSoltas(n, usados) {
   const out = [], pratica = praticaPorEdital(), pesos = pesosDose().sort((a, b) => b[1] - a[1]);
-  const pega = (d, k) => porPeso(embaralhar(Q.filter((q) => discDe(q) === d && livreParaDose(q) && !usados.has(q.id))).sort((a, b) => !!b.o - !!a.o), pratica).slice(0, k)
+  // Só de tema já dado; se faltar em todas as disciplinas, completa com o resto (28/12/2026)
+  const dado = temaDado();
+  const pega = (d, k, todos) => porPeso(embaralhar(Q.filter((q) => discDe(q) === d && livreParaDose(q) && !usados.has(q.id) && (todos || dado(q)))).sort((a, b) => (a.na || 0) - (b.na || 0) || !!b.o - !!a.o), pratica).slice(0, k)
     .forEach((q) => { usados.add(q.id); out.push(q); pratica[q.ed] = (pratica[q.ed] || 0) + 1; });
   for (const [d, k] of Object.entries(repartir(n, pesos))) pega(d, k);
   for (const [d] of pesos) if (out.length < n) pega(d, n - out.length);
+  for (const [d] of pesos) if (out.length < n) pega(d, n - out.length, true);
   return embaralhar(out);
 }
 function selecionarDose() {
@@ -361,7 +364,7 @@ function refazHoje(id) { const d = DIAS.find((x) => x.data === hojeISO()); retur
 // As inéditas do tema; na prática logo depois da aula, da mais fácil à mais difícil (28/12/2026: conta e pegadinha antes
 // do conceito desanimam sem ensinar)
 function praticaDoTema(id) {
-  const novas = novasDoTema(id).sort((a, b) => a.d - b.d);
+  const novas = novasDoTema(id).sort((a, b) => (a.na || 0) - (b.na || 0) || a.d - b.d);
   return refazHoje(id) ? novas.concat(embaralhar((POR_TEMA.get(id) || []).filter((q) => { const r = rec(q.id); return r && r[0] === 0 && r[4] !== HOJE(); })).sort((a, b) => a.d - b.d)) : novas;
 }
 function novasDoTema(id) { return embaralhar((POR_TEMA.get(id) || []).filter(livreParaDose)); }
@@ -439,9 +442,10 @@ function comecarDoseMinima() {
   // nunca via matéria nova
   const usados = new Set(), erros = porPeso(segurarBase(errosParaDose(Q.length, usados, true))).slice(0, DOSE_MIN_ERROS), novas = [];
   erros.forEach((q) => usados.add(q.id));
-  for (const [d] of pesosDose().sort((a, b) => b[1] - a[1])) {
+  const dado = temaDado();
+  for (const todos of [false, true]) for (const [d] of pesosDose().sort((a, b) => b[1] - a[1])) {
     if (novas.length >= DOSE_MIN - erros.length) break;
-    const q = porPeso(embaralhar(Q.filter((x) => discDe(x) === d && livreParaDose(x) && x.ap == null && !usados.has(x.id))), praticaPorEdital())[0];
+    const q = porPeso(embaralhar(Q.filter((x) => discDe(x) === d && livreParaDose(x) && x.ap == null && !usados.has(x.id) && (todos || dado(x)))).sort((a, b) => (a.na || 0) - (b.na || 0)), praticaPorEdital())[0];
     if (q) { usados.add(q.id); novas.push(q); }
   }
   const itens = novas.concat(erros);

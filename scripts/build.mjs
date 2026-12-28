@@ -11,6 +11,7 @@ import { validar } from './validar.mjs';
 import { lacunas, refsResumo } from './lib/cloze.mjs';
 import { jsDoApp } from './lib/fonte.mjs';
 import { disciplinasEdital, edDoTema } from './lib/edital.mjs';
+import { foraDaAula } from './lib/cobertura.mjs';
 import { antesDasTrilhas, soEdital } from './lib/so-edital.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -304,6 +305,9 @@ export function montarDados() {
   const editalVertical = JSON.parse(ler('dados', 'edital-vertical.json'));
   const eds = disciplinasEdital(lista, editalVertical.itens);
   for (const q of lista) if (eds.has(q.id)) q.ed = eds.get(q.id);
+  // na: a aula do tema não ensina o que a questão cobra; o app deixa essas para o fim da fila
+  const naoDada = foraDaAula(lista, trilhas);
+  for (const q of lista) if (naoDada.has(q.id)) q.na = 1;
   const grupos = GRUPOS_LEIS.map(([nome, ids]) => ({ nome, ids: ids.filter((id) => lei[id]) })).filter((g) => g.ids.length);
   return soEdital({
     versao: 'ANPD 2026/2027 · ' + new Date().toISOString().slice(0, 10),

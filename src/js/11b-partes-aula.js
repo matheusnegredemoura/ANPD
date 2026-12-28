@@ -44,7 +44,7 @@ function htmlModeloAula(modelo, ache) {
 }
 function htmlItemAula(q, resp) {
   const cab = '<div class="ia-cab">' + seloReal(q) + (q.pv ? '<span class="pequeno mudo">' + esc(q.pv) + '</span>' : '') + '</div>' +
-    (q.cm ? '<p class="comando">' + esc(q.cm) + '</p>' : '') + '<p class="enunciado">' + esc(q.e) + '</p>';
+    (q.cm ? '<p class="comando">' + esc(q.cm) + '</p>' : '') + '<p class="enunciado">' + esc(q.e) + '</p>' + notaEstadosItem(q);
   if (!resp) {
     return '<div class="item-aula" data-q="' + esc(q.id) + '">' + cab + '<div class="ia-btns">' +
       '<button type="button" class="btn ia-c" data-acao="aula-item" data-q="' + esc(q.id) + '" data-r="C">Certo</button>' +

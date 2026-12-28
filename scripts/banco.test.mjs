@@ -364,3 +364,30 @@ test('card com contexto diz o que cada lacuna pede, sem entregar a resposta', ()
   }
   assert.deepEqual(ruins, []);
 });
+
+test('aviso de "Estados" (unidade da federação): sai nos itens de federação, e não nos de país ou poder público', () => {
+  const js = readFileSync(new URL('../src/js/07-sessao-tela.js', import.meta.url), 'utf8');
+  const nota = new Function(js.slice(js.indexOf('const RE_ESTADO_UF'), js.indexOf('function renderComando')) + '; return notaEstadosItem;')();
+  const QM = new Map(montarDados().questoes.map((q) => [q.id, q]));
+  for (const id of ['w7oe-30', 'w7oe-39', 'dc-org-04']) assert.match(nota(QM.get(id)), /unidade da federação/, id);
+  for (const id of ['r32d-08', 'ppa-12', 'cx2-11', 'dc-pri-16']) assert.equal(nota(QM.get(id)), '', id);
+});
+
+test('questão nova solta: tema já dado (aula aberta, ou 10 respostas com 60% certas) vem antes do que nunca foi visto', () => {
+  const js = readFileSync(new URL('../src/js/03-regras.js', import.meta.url), 'utf8');
+  const its = { a1: 'aberta', b1: 'nunca', c1: 'boa', d1: 'ruim' }, Q = Object.entries(its).map(([id, tm]) => ({ id, tm, b: 'x' })), S = {};
+  const POR_TEMA = new Map([['aberta', [Q[0]]], ['nunca', [Q[1]]], ['boa', [Q[2]]], ['ruim', [Q[3]]]]);
+  for (let i = 0; i < 10; i++) for (const [tm, certas] of [['boa', 6], ['ruim', 5]]) { const id = tm + i; POR_TEMA.get(tm).push({ id, tm, b: 'x' }); S[id] = [i < certas ? 1 : 0]; }
+  const f = new Function('POR_TEMA', 'POR_BLOCO', 'rec', 'vistoEm', js.slice(js.indexOf('function temaDado'), js.indexOf('// prova: simulado mede')) + '; return { temaDado, dadosPrimeiro };')(
+    POR_TEMA, new Map([['x', Q], ['y', [{ id: 'z', tm: 'nunca', b: 'y' }]], ['z', [{ id: 'w', b: 'z' }]]]), (id) => S[id], (tm) => (tm === 'aberta' ? '2026-12-20' : null));
+  assert.deepEqual(f.dadosPrimeiro([Q[1], Q[3], Q[0], Q[2]]).map((q) => q.id), ['a1', 'c1', 'b1', 'd1']);
+  const dado = f.temaDado();
+  assert.deepEqual([{ b: 'x' }, { b: 'y' }, { b: 'z' }].map(dado), [true, false, true], 'item sem tema segue o bloco');
+});
+
+test('questão que a aula não ensina (na): a embutida na aula e a do artigo citado não levam a marca', () => {
+  const QM = new Map(montarDados().questoes.map((q) => [q.id, q]));
+  for (const id of ['w7oe-35', 'w7oe-28']) assert.equal(QM.get(id).na, undefined, id);
+  const n = [...QM.values()].filter((q) => q.na).length;
+  assert.ok(n > 0 && n <= 1450, `${n} questões sem aula que as ensine: a conta só pode cair`);
+});

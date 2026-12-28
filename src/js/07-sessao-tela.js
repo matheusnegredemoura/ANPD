@@ -357,6 +357,15 @@ function bancaDe(q) { return ((q.pv || '').split(' · ')[0] || 'Cebraspe').trim(
 function seloReal(q) { return q.o ? '<span class="selo real" title="' + esc(q.pv || '') + '">Item real ' + esc(bancaDe(q)) + '</span>' : q.ad ? '<span class="selo" title="' + esc(q.pv || '') + '">Adaptado de prova</span>' : ''; }
 // Ordem do caderno: conhecimentos básicos antes dos específicos, depois pelo número do item
 function ordemProva(q) { const m = /(?:item|questão) (\d+)/.exec(q.pv || ''); return (/Básicos/.test(q.pv || '') ? 0 : 1000) + (m ? Number(m[1]) : 999); }
+// "Estados" com maiúscula (28/12/2026): a Constituição e as leis escrevem assim as unidades da federação, e quem aprendeu
+// "Estado = nação" lê o item errado. O aviso sai antes da resposta e não diz nada sobre o gabarito; fica de fora o item
+// em que a palavra é mesmo um país ou o poder público
+const RE_ESTADO_UF = /\b(?:[Cc]erto|[Uu]m|[Oo]utro|[Cc]ada|[Úú]nico|[Rr]espectivo|[Aa]lgum) Estado\b|\bEstado da Federação\b|\bEstados\b(?!\s+Unidos|-|\s+[Mm]embros|\s+[Pp]artes|\s+nacionais|\s+soberanos)/;
+function notaEstados(t, ref) {
+  if (!RE_ESTADO_UF.test(t) || /União Europeia|\bUE\b|estrangeir|internaciona|multilateral|intergovernamental/i.test(t + ' ' + ref)) return '';
+  return /^(?:CF|LGPD|LAI|Lei |LINDB|Doutrina|STF|ADI)/.test(ref || '') ? '<p class="nota-uf pequeno mudo">“Estado” com maiúscula, aqui, é a unidade da federação (como SP ou MG), e não o país: é assim que a Constituição e as leis escrevem.</p>' : '';
+}
+function notaEstadosItem(q) { return notaEstados([q.e].concat((q.al || []).map((a) => Array.isArray(a) ? a[1] : a)).join(' '), q.r); }
 function renderComando(q) { return q.cm ? '<p class="comando">' + esc(q.cm) + '</p>' : ''; }
 function renderItem(q) {
   const id = q.id, sim = sessao.modo === 'simulado', marcada = sessao.resp[id];
@@ -365,7 +374,7 @@ function renderItem(q) {
   let html = '<div class="item-cab"><span class="item-bloco">' + esc(nomeBloco(q.b)) + '</span><span class="item-meta-dir">' + seloReal(q) + '<span class="item-num">' + esc(q.id) + '</span></span></div>';
   html += renderApoio(q, sessao.i === 0 || sim || !sessao.ids.slice(0, sessao.i).some((x) => QI.get(x).ap === q.ap));
   html += renderComando(q);
-  html += '<p class="enunciado">' + (sessao.revelado ? marcarPolaridade(marcarTermos(q.e, 3)) : esc(q.e)) + '</p>';
+  html += '<p class="enunciado">' + (sessao.revelado ? marcarPolaridade(marcarTermos(q.e, 3)) : esc(q.e)) + '</p>' + notaEstadosItem(q);
   html += renderAlternativas(q, marcada, sessao.revelado || !!sessao.flash);
   // Gêmeo: só depois da resposta, para o aviso não virar pista
   if (sessao.revelado && sessao.gemeos && sessao.gemeos[id]) html += '<p class="gemeo pequeno mudo">Esta questão cobra a mesma regra de uma que você errou e veio no lugar dela. <button class="btn pequeno" data-acao="revisar-item" data-q="' + esc(sessao.gemeos[id]) + '">Ver a que você errou</button></p>';
@@ -580,7 +589,7 @@ function renderCardSessao(card) {
   const r = S.cards[card.id];
   let html = '<article class="item"><div class="item-cab"><span class="selo mono">' + esc(nomeBloco(nota.b)) + '</span><span class="item-num">' + (r ? (r[1] > 0 ? 'revisão · intervalo ' + fmtIntervalo(r[1]) : 'revisão · errado da última vez') : 'novo') + '</span></div>';
   const tema = temaDoCard(nota), volta = voltaDoRecorte(nota);
-  html += '<p class="mono pequeno mudo">' + esc(nota.r) + '</p>' + (tema ? '<p class="card-tema">' + esc(tema) + '</p>' : '');
+  html += '<p class="mono pequeno mudo">' + esc(nota.r) + '</p>' + (tema ? '<p class="card-tema">' + esc(tema) + '</p>' : '') + notaEstados(nota.t, nota.r);
   if (volta && volta.antes.length) html += '<div class="card-volta">' + volta.antes.map((x) => '<p>' + esc(x) + '</p>').join('') + '</div>';
   html += '<p class="card-cloze">' + (volta ? esc(volta.ini) : '') + textoCard(nota, card.n, sessao.revelado) + (volta ? esc(volta.fim) : '') + '</p>';
   const lac = lacunaDoCard(nota, card.n), dado = lac.length <= 60 && RE_DADO_CARD.test(lac);
@@ -776,7 +785,7 @@ function fecharFolha() {
 function cabFolha(rotulo, titulo) { return '<div class="folha-cab"><div><span class="rotulo">' + esc(rotulo) + '</span><h2>' + esc(titulo) + '</h2></div><button class="btn pequeno" data-acao="fechar-folha">Fechar</button></div>'; }
 function folhaItem(id, resp) {
   const q = QI.get(id);
-  let html = cabFolha(nomeBloco(q.b), q.id) + renderApoio(q, false) + renderComando(q) + '<p class="enunciado">' + marcarTermos(q.e, 3) + '</p>' + renderAlternativas(q, resp, true);
+  let html = cabFolha(nomeBloco(q.b), q.id) + renderApoio(q, false) + renderComando(q) + '<p class="enunciado">' + marcarTermos(q.e, 3) + '</p>' + notaEstadosItem(q) + renderAlternativas(q, resp, true);
   if (resp) html += '<div class="veredito ' + (resp === BRANCO ? 'defesa' : resp === q.g ? 'ok' : 'no') + '"><span>' + (resp === BRANCO ? (sessao.modo === 'simulado' ? 'Em branco.' : 'Em branco: defesa, sem perder coração.') : 'Você marcou ' + nomeResp(q, resp) + '.') + ' Gabarito: ' + nomeGab(q).toUpperCase() + '.</span></div>';
   abrirFolha(html + renderExplicacao(q, { semGab: !!resp, causa: resp && resp !== q.g ? barraCausa(q, resp) : '' }), 'Item ' + q.id);
 }

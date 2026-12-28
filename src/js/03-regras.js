@@ -92,7 +92,7 @@ function selecionarProvaEdital(n) {
     const pega = (qs) => { for (const q of qs) { if (fatia.length >= k) break; if (!ja.has(q.id)) { ja.add(q.id); fatia.push(q); } } };
     if (inteira) pega(res.por[sigla].lista);
     if (fatia.length < k) pega(ordem[sigla].filter((q) => inedito(q) && (inteira || !res.ids.has(q.id))));
-    if (fatia.length < k) pega(selecionar(ordem[sigla].filter((q) => !ja.has(q.id)), k - fatia.length));
+    if (fatia.length < k) pega(selecionar(ordem[sigla].filter((q) => !ja.has(q.id)), k - fatia.length, null, true));
     out.push(...fatia);
   }
   return out;
@@ -959,7 +959,32 @@ function creditarPorGemeo(id, ok, duvida) {
   if (antes < 3) d.rv = (d.rv || 0) + 1;
   else { d.m = (d.m || 0) + 1; if (ok && !duvida) d.mc = (d.mc || 0) + 1; }
 }
-function selecionar(pool, n, filtro) {
+// Tema já dado (28/12/2026): a aula foi aberta, ou há 10 respostas ou mais com 60% certas. Questão nova de tema que a
+// pessoa nunca viu vira chute; entre as inéditas soltas, as de tema dado vêm primeiro e as outras só completam a conta.
+// Item sem tema segue o bloco dele: vale como dado se algum tema do bloco já foi
+function temaDado() {
+  const memo = new Map();
+  const dado = (q) => {
+    if (!q.tm) {
+      if (!memo.has('b:' + q.b)) { const ts = [...new Set((POR_BLOCO.get(q.b) || []).map((x) => x.tm).filter(Boolean))]; memo.set('b:' + q.b, !ts.length || ts.some((t) => dado({ tm: t }))); }
+      return memo.get('b:' + q.b);
+    }
+    if (!memo.has(q.tm)) {
+      const rs = (POR_TEMA.get(q.tm) || []).map((x) => rec(x.id)).filter((r) => r && r[0] >= 0);
+      memo.set(q.tm, !!vistoEm(q.tm) || (rs.length >= 10 && rs.filter((r) => r[0] > 0).length >= rs.length * 0.6));
+    }
+    return memo.get(q.tm);
+  };
+  return dado;
+}
+// Ordenação estável: primeiro o que a aula já dada ensina; depois o que ela não ensina (q.na, medido no build); por fim o
+// tema nunca visto. Dentro de cada grupo, a ordem que veio
+function dadosPrimeiro(qs) {
+  const dado = temaDado(), grupo = new Map(qs.map((q) => [q.id, !dado(q) ? 2 : q.na ? 1 : 0]));
+  return [0, 1, 2].flatMap((g) => qs.filter((q) => grupo.get(q.id) === g));
+}
+// prova: simulado mede o edital inteiro, e nele o tema não dado entra como os outros
+function selecionar(pool, n, filtro, prova) {
   const hoje = HOJE();
   const venc = [], novas = [], lista = [], domV = [], resto = [];
   for (const q of pool) {
@@ -984,6 +1009,7 @@ function selecionar(pool, n, filtro) {
       novas.push((vezReal && reaisN.length) || !bancoN.length ? reaisN.shift() : bancoN.shift());
     }
   }
+  if (!prova) novas.splice(0, novas.length, ...dadosPrimeiro(novas));
   domV.sort((a, b) => rec(a.id)[1] - rec(b.id)[1]);
   resto.sort((a, b) => rec(a.id)[1] - rec(b.id)[1]);
   // Itens dominados que venceram: até um quarto da sessão, antes das inéditas (revisão espaçada intercalada)
@@ -1007,10 +1033,10 @@ function selecionarProva(n, blocos) {
     // Depois agrupa por texto dentro da fatia: os irmãos do mesmo texto são da mesma disciplina, e a cota não muda; como
     // os irmãos de um item real também são reais, a parte real pode passar da metade.
     const reais = embaralhar(pool.filter((q) => q.o && inedito(q))).slice(0, Math.ceil(k / 2));
-    const sorteio = reais.concat(selecionar(pool.filter((q) => !reais.includes(q)), Math.min(pool.length, k) - reais.length, 'novas'));
+    const sorteio = reais.concat(selecionar(pool.filter((q) => !reais.includes(q)), Math.min(pool.length, k) - reais.length, 'novas', true));
     emBlocosDeTexto(sorteio, true, so).forEach((q) => { if (!usados.has(q.id)) { escolhidos.push(q); usados.add(q.id); } });
   }
-  if (escolhidos.length < n) selecionar(Q.filter((q) => !usados.has(q.id) && !q.al && (so ? so.has(q.b) : true) && itemNoSimulado(q)), n - escolhidos.length, 'novas').forEach((q) => escolhidos.push(q));
+  if (escolhidos.length < n) selecionar(Q.filter((q) => !usados.has(q.id) && !q.al && (so ? so.has(q.b) : true) && itemNoSimulado(q)), n - escolhidos.length, 'novas', true).forEach((q) => escolhidos.push(q));
   return embaralhar(escolhidos.slice(0, n));
 }
 

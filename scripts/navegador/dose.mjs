@@ -148,6 +148,17 @@ await passo('à noite, sem a dose: a dose mínima traz 3 novas e 2 erradas', asy
   await ctx.close();
 });
 
+await passo('questão nova solta: só de tema com a aula já aberta', async () => {
+  const { ctx, p, erros } = await abrirSemeado(browser, { hora: 20, itens: {}, perfilExtra: { trilha: { 'const-organizacao': '2026-12-20', 'ec-estatistica': '2026-12-20' } } });
+  await p.click('[data-acao="dose-minima"]');
+  await p.waitForSelector('#sessao:not([hidden]) .item-num');
+  const { QI } = banco(), tms = [];
+  for (let i = 0; i < 5; i++) { const q = QI.get(await responderItem(p, true)); tms.push(q.tm); if (i < 4) await p.click('#sessao [data-acao="proximo"]'); }
+  conferir('as cinco são dos dois temas abertos', tms.every((t) => !t || t === 'const-organizacao' || t === 'ec-estatistica') && tms.some(Boolean), tms.join(','));
+  todosErros.push(...erros);
+  await ctx.close();
+});
+
 await passo('à noite, sem a dose mas depois do simulado: o dia já rendeu e o anel fecha com o total do dia', async () => {
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 20, itens, perfilExtra: { dias: { hoje: { r: 120, c: 90, e: 30, b: 0, xp: 0, k: 0, nc: 0, a: [], t: {} } } } });
   const hero = (await p.textContent('#vista-hoje .cartao.hero')).replace(/\s+/g, ' ');
