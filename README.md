@@ -81,7 +81,7 @@ bloco: lgpd-17-22
 lgpd 17 | Toda {{pessoa natural}} tem assegurada a titularidade de seus dados pessoais | quem é titular
 ```
 
-Referência, texto com lacunas e dica opcional (a dica aparece no lugar da lacuna). Lacunas sem número viram c1, c2... na ordem; `{{c1::...}}` agrupa lacunas no mesmo card. O texto sem as marcas precisa existir no artigo. A exceção são os cards de conceito, com referência `doutrina <tema>`: não há norma para conferir, e o tema é obrigatório.
+Referência, texto com lacunas e dica (aparece no lugar da lacuna e diz o que ela pede: "qual prazo?", "quem decide?"). A dica é obrigatória nos cards de resumo e de doutrina, uma por lacuna, separadas por ` // `, e não pode conter a resposta. Mudar só a dica não muda o id do card. Lacunas sem número viram c1, c2... na ordem; `{{c1::...}}` agrupa lacunas no mesmo card. O texto sem as marcas precisa existir no artigo. A exceção são os cards de conceito, com referência `doutrina <tema>`: não há norma para conferir, e o tema é obrigatório.
 
 ## Comandos
 

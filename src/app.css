@@ -510,7 +510,10 @@ details.semana-det>summary{min-height:44px;padding:12px 0;margin:0;color:var(--i
 
 /* Cards cloze */
 .card-cloze{font-family:var(--f-titulo);font-size:1.18rem;line-height:1.65}
-.lacuna{display:inline-block;min-width:4.5em;padding:0 8px;border-radius:6px;background:var(--accent-2);color:var(--accent);font-family:var(--f-mono);font-size:.9rem;font-weight:600;text-align:center}
+.lacuna{display:inline;padding:2px 8px;border-radius:6px;background:var(--accent-2);color:var(--accent);font-size:.95rem;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.card-tema{margin:-4px 0 10px;font-weight:600;font-size:.95rem}
+.card-volta{margin:0 0 8px;padding-left:12px;border-left:3px solid var(--line);color:var(--ink-2);font-size:.95rem;text-align:justify;hyphens:auto}
+.card-volta p{margin:0 0 6px}
 .lacuna-resp{background:var(--certo-bg);color:var(--certo);border-radius:4px;padding:0 3px;font-weight:600}
 .notas-card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .notas-card button{appearance:none;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;min-height:58px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;font-size:.9rem;color:var(--ink)}

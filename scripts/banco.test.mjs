@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { validar } from './validar.mjs';
 import { montarDados, rotuloRef, copiaDoTrecho } from './build.mjs';
 import { jsDoApp } from './lib/fonte.mjs';
+import { lacunas } from './lib/cloze.mjs';
 
 test('banco de questões sem erros e com trechos conferidos', () => {
   const { erros, questoes } = validar({ silencioso: true });
@@ -350,4 +351,16 @@ test('pontos de escrita de HTML não aumentam sem revisão', async () => {
   const pasta = new URL('../src/js/', import.meta.url);
   const n = readdirSync(pasta).reduce((s, f) => s + (readFileSync(new URL(f, pasta), 'utf8').match(/\.(inner|outer)HTML\s*\+?=(?!=)|insertAdjacentHTML\(/g) || []).length, 0);
   assert.ok(n <= TETO_HTML, n + ' pontos (teto ' + TETO_HTML + ')');
+});
+
+test('card com contexto diz o que cada lacuna pede, sem entregar a resposta', () => {
+  const ruins = [], min = (t) => t.toLowerCase();
+  for (const n of montarDados().cloze.filter((x) => !x.art)) {
+    const ls = lacunas(n.t), ds = (n.dc || '').split(' // ').filter(Boolean);
+    const nums = [...new Set(ls.map((l) => l.n))];
+    if (ds.length !== nums.length) ruins.push(`${n.id}: ${ds.length} dica(s) para ${nums.length} lacuna(s)`);
+    // Dica de escolha ("obrigatória ou facultativa?") mostra as duas opções; as outras não podem repetir a resposta
+    nums.forEach((k, i) => { const r = min(ls.find((l) => l.n === k).t), d = min(ds[i] || ''); if (r.length > 2 && d.includes(r) && !/ ou /.test(d)) ruins.push(`${n.id}: a dica contém "${r}"`); });
+  }
+  assert.deepEqual(ruins, []);
 });

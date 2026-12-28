@@ -25,6 +25,10 @@ for (const [bloco, rotulo, comLink] of [['riscos', /^Doutrina( · |$)/, false], 
     await p.waitForSelector('#sessao:not([hidden]) .card-cloze');
     const ref = (await p.textContent('#sessao p.mono.pequeno')).trim();
     if (!rotulo.test(ref)) throw new Error('referência inesperada: ' + ref);
+    const pede = (await p.textContent('#sessao .lacuna')).trim();
+    if (pede.length < 4 || pede === '…') throw new Error('a lacuna não diz o que pede: ' + pede);
+    if (comLink && !(await p.locator('#sessao .card-tema').count())) throw new Error('card de lei sem o assunto');
+    await p.locator('#sessao').screenshot({ path: foto('card-frente-' + bloco + '.png') });
     await p.click('[data-acao="revelar"]');
     const link = (await p.locator('#sessao [data-acao="art-inline"]').count()) > 0;
     if (link !== comLink) throw new Error(comLink ? 'card de lei sem link para o artigo' : 'card de doutrina com link para artigo');
@@ -55,7 +59,8 @@ await passo('lote de novos do dia já gasto não trava a aba', async () => {
 });
 
 await passo('card literal já começado continua na revisão da aba', async () => {
-  const lit = montarDados().cloze.find((n) => n.art);
+  // Recorte de inciso: o card precisa trazer o caput em volta
+  const lit = montarDados().cloze.find((n) => n.art && n.l === 'lgpd' && /, [IVX]+$/.test(n.r));
   const ctx3 = await browser.newContext({ viewport: { width: 390, height: 844 } });
   await ctx3.addInitScript((id) => {
     if (sessionStorage.getItem('semeado')) return;
@@ -74,6 +79,8 @@ await passo('card literal já começado continua na revisão da aba', async () =
   if (!/\(1\)|a revisão/.test(txt)) throw new Error('esperava 1 revisão: ' + txt);
   await p3.click('[data-acao="cards-so-revisao"]');
   await p3.waitForSelector('#sessao:not([hidden]) .card-cloze');
+  if (!(await p3.locator('#sessao .card-volta p').count())) throw new Error('recorte da lei sem o caput em volta');
+  await p3.locator('#sessao').screenshot({ path: foto('card-literal.png') });
   await ctx3.close();
 });
 

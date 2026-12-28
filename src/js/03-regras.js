@@ -779,10 +779,11 @@ function avaliarCard(id, nota) {
 // Card do conteúdo do cargo 3: a mesma régua de itemNoEdital (dados/fora-do-edital.json)
 function cardNoEdital(c) { return CRIT().card(c.nota); }
 // guiado: o passo de cards do roteiro, da dose e do "5 minutos de cards" só traz o que o edital cobra (cardNoEdital);
-// a aba Cards, escolhida à mão, segue livre
+// a aba Cards, escolhida à mão, segue livre. O recorte literal da lei também só volta na aba (12/2026): ali ele cobra
+// a palavra exata, e não o entendimento, e enchia o passo guiado
 function cardsVencidos(blocos, guiado) {
   const set = blocos && blocos.length ? new Set(blocos) : null;
-  const ok = (c) => (set ? set.has(c.nota.b) : !foraDoEdital(c.nota.b)) && (!guiado || cardNoEdital(c));
+  const ok = (c) => (set ? set.has(c.nota.b) : !foraDoEdital(c.nota.b)) && (!guiado || (!c.nota.art && cardNoEdital(c)));
   // Revisão percorre todos os cards: os literais que a pessoa já começou seguem vencendo na aba Cards; novos só vêm
   // do baralho com contexto (cardsNovos)
   return TODOS_CARDS.filter((c) => ok(c) && cardVencido(c.id)).sort((a, b) => S.cards[a.id][0] - S.cards[b.id][0]);

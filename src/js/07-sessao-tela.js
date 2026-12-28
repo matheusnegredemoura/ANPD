@@ -217,7 +217,7 @@ function renderCards() {
   html += '<div class="cards-acoes"><button class="btn primario" data-acao="cards-iniciar"' + (nSessao ? '' : ' disabled') + '>' + (nSessao ? (venc ? 'Revisar ' + venc + (lote ? ' + ' + lote + ' novos' : '') : 'Estudar ' + pl(lote, 'card novo', 'cards novos')) + ' · ~' + minSessao + ' min' : 'Nada para hoje') + '</button>' +
     (venc ? '<button class="linkish pequeno" data-acao="cards-so-revisao">' + (lote ? 'Só ' + (venc === 1 ? 'a revisão' : 'as ' + venc + ' revisões') + ', sem novos' : 'Só revisões (' + venc + ')') + '</button>' : '') + '</div>';
   html += '<p class="pequeno mudo">' + (nSessao ? (venc ? pl(venc, 'revisão vence', 'revisões vencem') + ' hoje' : 'Nada vence hoje') + (lote ? ' e entram até ' + pl(lote, 'card novo', 'cards novos') + ' por sessão' : '') + '.' : 'Nada para hoje: revisões em dia e nenhum card novo nos baralhos marcados.') + (hoje >= (S.perfil.novosCards || 20) ? ' Hoje você já começou ' + hoje + ' novos: cada um volta nos próximos dias, então a fila de revisão cresce junto.' : '') + '</p>' +
-    '<details class="como-funciona"><summary>Como funcionam os cards</summary><p class="mudo pequeno">Cada card esconde um dado-chave dentro de uma frase com contexto: a norma, o artigo e a regra em volta. Os marcados “Doutrina” cobrem conceitos de gestão, riscos, dados, IA e economia, que não têm lei de referência. O texto literal dos artigos fica na lei seca, no modo Testar. Responda de cabeça, revele e diga como foi: Errei, Difícil, Bom ou Fácil. O intervalo até a próxima revisão cresce a cada acerto, como no Anki. “Memorizado” é a parte dos cards do baralho que já está com intervalo longo (três semanas ou mais).</p></details></div>';
+    '<details class="como-funciona"><summary>Como funcionam os cards</summary><p class="mudo pequeno">Cada card esconde um dado-chave dentro de uma frase com contexto: a norma, o assunto e a regra em volta. A lacuna diz o que está sendo pedido (o prazo, quem decide, qual princípio). Os marcados “Doutrina” cobrem conceitos de gestão, riscos, dados, IA e economia, que não têm lei de referência. O texto literal dos artigos fica na lei seca, no modo Testar. Responda de cabeça, revele e diga como foi: Errei, Difícil, Bom ou Fácil. O intervalo até a próxima revisão cresce a cada acerto, como no Anki. “Memorizado” é a parte dos cards do baralho que já está com intervalo longo (três semanas ou mais).</p></details></div>';
   html += '<div class="secao baralhos"><div class="secao-cab"><h2>Baralhos</h2><span class="mudo pequeno">' + (sel.size ? pl(sel.size, 'marcado', 'marcados') : 'todos entram; marque para escolher') + '</span></div>' +
     listaBlocos(sel, 'toggle-bloco-card', (b) => CARDS_POR_BLOCO.get(b.id) || [], (b) => dominioCardsBloco(b.id), { recolher: true, chave: 'cGrupos' }) + '</div>';
   document.getElementById('vista-cards').innerHTML = html;
@@ -493,12 +493,44 @@ function blocoPesquisar(texto, extras, origem, det) {
   if (det) return detExtra(det, 'Para pesquisar e entender melhor <span class="det-n">' + (termos.length + itens.length) + '</span>', chips);
   return '<div class="pesquisar-box"><span class="rotulo">Para pesquisar e entender melhor</span>' + chips + '</div>';
 }
+// O que a lacuna pede (terceiro campo de cloze/*.txt): uma dica por lacuna, na ordem, separadas por " // "
+// No recorte literal, que não tem dica própria, diz se é número ou quantas palavras faltam
+function pedeLacuna(nota, n) {
+  const ds = (nota.dc || '').split(' // ');
+  if (!nota.art) return ds[n - 1] || ds[0];
+  const lac = lacunaDoCard(nota, n), w = lac.split(/\s+/).length;
+  return lac.length <= 60 && RE_DADO_CARD.test(lac) ? 'qual número ou prazo?' : w > 1 ? w + ' palavras da lei' : '1 palavra da lei';
+}
+const semNotaDeAlteracao = (x) => x.replace(/\s*\((?:Redação dada|Incluíd[oa]|Renumerad[oa]|Vide|Vigência|Produção de efeitos?|Regulamento)[^)]*\)/g, '');
+// Assunto do card: as duas divisões mais próximas da norma (título, capítulo, seção), sem número nem "Disposições gerais"
+function temaDoCard(nota) {
+  const [l, id] = (nota.ar && nota.ar[0]) || [nota.l || 'lgpd', nota.art], a = id && ARTI.get(chave(l, id));
+  if (!a) return '';
+  const nomes = (a.estrutura || []).flatMap((e) => semNotaDeAlteracao(e).split(' · ')).map((e) => (/ — (.+)$/.exec(e) || [])[1]).filter((e) => e && !/^(das? )?disposi[cç][oõ]es (gerais|finais|preliminares)/i.test(e));
+  return nomes.slice(-2).map((x) => {
+    const t = (x === x.toUpperCase() ? x.toLowerCase() : x).replace(/^d[oa]s? /i, '').replace(/ag[eê]ncia nacional de prote[cç][aã]o de dados/gi, 'ANPD').replace(/(do )?conselho nacional de prote[cç][aã]o de dados pessoais e da privacidade/gi, 'CNPD');
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }).join(' · ');
+}
+// Card literal (recorte da lei, que só segue em revisão): mostra o caput e a linha inteira em volta do recorte, para a
+// lacuna não ficar solta. Devolve { antes, ini, fim } ou null se o recorte cobre a linha ou não foi achado
+function voltaDoRecorte(nota) {
+  const a = nota.art && TEXTOS_OK && ARTI.get(chave(nota.l || 'lgpd', nota.art));
+  if (!a) return null;
+  const linhas = a.texto.split('\n'), plena = posicoesLacunas(nota.t).plena, k = linhas.findIndex((x) => x.includes(plena));
+  if (k < 0) return null;
+  const nivel = (x) => (/^[a-z]\) /.test(x) ? 3 : /^[IVXLCDM]+(-[A-Z])? *[-–—] /.test(x) ? 2 : /^(§|Parágrafo)/.test(x) ? 1 : 0);
+  const antes = [];
+  for (let j = k - 1, n = nivel(linhas[k]); j >= 0 && n > 0; j--) if (nivel(linhas[j]) < n) { n = nivel(linhas[j]); antes.unshift(linhas[j]); }
+  const i = linhas[k].indexOf(plena);
+  return { antes: antes.map(semNotaDeAlteracao), ini: linhas[k].slice(0, i), fim: semNotaDeAlteracao(linhas[k].slice(i + plena.length)) };
+}
 function textoCard(nota, n, revelado) {
   let auto = 0, html = '', pos = 0;
   nota.t.replace(RE_LACUNA, (m, num, t, idx) => {
     const k = num ? Number(num) : ++auto;
     html += esc(nota.t.slice(pos, idx));
-    if (k === n) html += revelado ? '<mark class="lacuna-resp">' + esc(t) + '</mark>' : '<span class="lacuna">' + esc(nota.dc ? '[' + nota.dc + ']' : '[ … ]') + '</span>';
+    if (k === n) html += revelado ? '<mark class="lacuna-resp">' + esc(t) + '</mark>' : '<span class="lacuna">' + esc(pedeLacuna(nota, n)) + '</span>';
     else html += esc(t);
     pos = idx + m.length;
     return m;
@@ -547,8 +579,10 @@ function renderCardSessao(card) {
   const nota = card.nota;
   const r = S.cards[card.id];
   let html = '<article class="item"><div class="item-cab"><span class="selo mono">' + esc(nomeBloco(nota.b)) + '</span><span class="item-num">' + (r ? (r[1] > 0 ? 'revisão · intervalo ' + fmtIntervalo(r[1]) : 'revisão · errado da última vez') : 'novo') + '</span></div>';
-  html += '<p class="mono pequeno mudo">' + esc(nota.r) + '</p>';
-  html += '<p class="card-cloze">' + textoCard(nota, card.n, sessao.revelado) + '</p>';
+  const tema = temaDoCard(nota), volta = voltaDoRecorte(nota);
+  html += '<p class="mono pequeno mudo">' + esc(nota.r) + '</p>' + (tema ? '<p class="card-tema">' + esc(tema) + '</p>' : '');
+  if (volta && volta.antes.length) html += '<div class="card-volta">' + volta.antes.map((x) => '<p>' + esc(x) + '</p>').join('') + '</div>';
+  html += '<p class="card-cloze">' + (volta ? esc(volta.ini) : '') + textoCard(nota, card.n, sessao.revelado) + (volta ? esc(volta.fim) : '') + '</p>';
   const lac = lacunaDoCard(nota, card.n), dado = lac.length <= 60 && RE_DADO_CARD.test(lac);
   if (!sessao.revelado) {
     if (dado) html += '<input id="card-digitar" class="card-digitar" type="text" autocomplete="off" enterkeyhint="done" aria-label="Sua resposta para a lacuna" placeholder="Digite o número ou prazo antes de ver">';
@@ -558,6 +592,11 @@ function renderCardSessao(card) {
     html += '<div class="notas-card">' + [[1, 'Errei'], [2, 'Difícil'], [3, 'Bom'], [4, 'Fácil']].map(([n, t]) => '<button class="n' + n + '" data-acao="avaliar" data-n="' + n + '"' + (sessao.digOk === false && n >= 3 ? ' disabled' : '') + '>' + t + '<small>' + (n === 1 ? 'agora' : fmtIntervalo(calcularCard(card.id, n)[0] - HOJE())) + '</small></button>').join('') + '</div>';
     html += '<p class="atalhos">Teclado: 1 Errei · 2 Difícil · 3 Bom · 4 Fácil</p>';
     const ks = (nota.ar || (nota.art ? [[nota.l || 'lgpd', nota.art]] : [])).map(([l, a]) => chave(l, a)).filter((k) => ARTI.get(k));
+    // Por que é assim: o artigo em português claro, logo depois da resposta; o longo vem recolhido
+    if (ks.length && TEXTOS_OK) {
+      const claro = htmlClaro(ARTI.get(ks[0]), true);
+      html += claro.length > 1100 ? detExtra('claro-card', 'Entender a regra: ' + esc(rotuloArt(ks[0])) + ' em português claro', claro) : claro;
+    }
     for (const k of ks) html += '<div>' + botaoArt(k) + '</div>';
     html += blocoPesquisar(nota.t.replace(RE_LACUNA, '$2'), null, 'card');
   }
