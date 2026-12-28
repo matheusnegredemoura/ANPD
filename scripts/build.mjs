@@ -172,7 +172,7 @@ export function montarDados() {
     if (!t.id || !t.comando || !t.aspectos.length || !(Number.isInteger(t.linhas) && t.linhas >= 10 && t.linhas <= 60) || !t.pontos || !t.fatorErro) errosCb.push(`discursivas.json (${t.id}): campos obrigatórios`);
     for (const q of t.quesitos) if (q.conceitos.length !== q.max + 1 || !q.esperado.length) errosCb.push(`discursivas.json (${t.id}, ${q.titulo}): ${q.conceitos.length} conceitos para nota máxima ${q.max}`);
   }
-  for (const e of discursivas.estruturas || []) if (!e.id || !e.nome || !e.uso || !e.modelo) errosCb.push(`discursivas.json (esqueleto ${e.id}): campos obrigatórios`);
+  for (const e of discursivas.estruturas || []) if (!e.id || !e.nome || !e.uso || !e.modelo || (e.parte && !(e.linhas || []).length)) errosCb.push(`discursivas.json (esqueleto ${e.id}): campos obrigatórios`);
   // Armadilhas que mais derrubam na ANPD (Como o Cebraspe cobra): o bloco abre o treino e o artigo precisa existir
   const { armadilhas: armadilhasANPD } = JSON.parse(ler('dados', 'armadilhas-anpd.json'));
   for (const a of armadilhasANPD) {

@@ -43,7 +43,7 @@ function cartaoDiscPlano() {
   // as adiantadas já têm baixa e não contam como próximas
   const restam = DIAS_DISC.filter((d) => d.data > h && !discFeita(d) && !disp[d.data]).length;
   return '<div class="cartao"><div class="secao-cab"><h2>Discursiva no plano</h2><span class="mono pequeno mudo">' + feitas + ' de ' + devidas.length + '</span></div>' +
-    '<p>A prova tem duas partes de 20 linhas, e o plano alterna as duas: a redação sobre os conhecimentos básicos e a situação-problema do cargo 3. Duas por semana na primeira volta; quatro por semana da segunda volta até a prova. ' + (devidas.length ? (feitas >= devidas.length ? 'Você está em dia.' : pl(devidas.length - feitas, 'discursiva atrasada', 'discursivas atrasadas') + ': cada correção salva dá baixa numa delas, da mais antiga para a mais nova.') : '') + '</p>' +
+    '<p>A prova tem duas partes de 20 linhas, e o plano alterna as duas: a redação sobre os conhecimentos básicos e a situação-problema do cargo 3. Na primeira volta, uma por semana inteira e outra só no esqueleto; de 10/03 até a prova, quatro inteiras por semana. ' + (devidas.length ? (feitas >= devidas.length ? 'Você está em dia.' : pl(devidas.length - feitas, 'discursiva atrasada', 'discursivas atrasadas') + ': cada correção salva dá baixa numa delas, da mais antiga para a mais nova.') : '') + '</p>' +
     (prox ? '<p class="pequeno">Próxima: <b>' + esc(fmtData(prox.data, { weekday: 'short', day: '2-digit', month: '2-digit' })) + '</b>, ' + esc((temaDisc(prox) || { titulo: prox.disc }).titulo) + '. Depois dela, mais ' + Math.max(0, restam - (prox.data > h ? 1 : 0)) + ' até a prova.</p><div class="linha-btns">' + botaoDiscDia(prox, true) + '</div>' : '') + '</div>';
 }
 function renderDiscursiva() {
@@ -76,12 +76,13 @@ function renderTemaDisc(t) {
     (t.fora ? '<p class="aviso-fora">' + esc(t.fora) + '</p>' : '') +
     '<div class="cartao"><span class="rotulo">Discursiva · até ' + t.linhas + ' linhas · ' + t.pontos + ' pontos · tempo sugerido ' + t.minutos + ' min</span><h2>' + esc(t.titulo) + '</h2>' +
     '<p>' + esc(t.comando) + '</p><ol class="lista-cb">' + t.aspectos.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ol></div>' +
+    linhasDaPeca(t) +
     '<div class="secao-cab" style="margin-top:10px"><label class="rotulo" for="disc-texto">Folha de resposta (' + t.linhas + ' linhas)</label><span class="mudo pequeno mono" id="disc-cont">' + contadorDisc(t) + '</span></div>' +
     '<div class="regua-discursiva">' +
       '<textarea id="disc-texto" data-tema="' + esc(t.id) + '" class="disc-area-30" rows="' + t.linhas + '" style="min-height:' + (t.linhas * 24 + 16) + 'px" spellcheck="false"' + (corrigindo ? ' readonly' : '') + ' placeholder="Escreva aqui o seu texto discursivo, parágrafo por parágrafo, contemplando todos os aspectos do comando...">' + esc(st.rascunho) + '</textarea>' +
     '</div>';
   if (!corrigindo) {
-    html += CHECK_DISC;
+    html += checkDisc(t);
     html += '<div class="linha-btns" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">' +
       '<button class="btn primario" data-acao="disc-corrigir">Terminei: corrigir pelos quesitos</button>' +
       '<button class="btn" data-acao="disc-salvar-rascunho" title="Salva imediatamente o rascunho no navegador">Salvar rascunho</button>' +
@@ -272,21 +273,26 @@ function cadState() {
   if (!c.fase) c.fase = 'f2';
   return c;
 }
-// Autoverificação antes de corrigir a discursiva: o que a banca cobra na forma de uma manifestação técnica (nota técnica
-// ou parecer). Só marca para a própria pessoa conferir; não entra na nota.
-const CHECK_DISC = '<details class="check-disc"><summary>Antes de corrigir: confira o texto</summary><ul>' + [
+// Autoverificação antes de corrigir a discursiva: o que a banca cobra em cada uma das duas partes da prova. Só marca para a própria pessoa conferir; não entra na nota.
+const checkDisc = (t) => '<details class="check-disc"><summary>Antes de corrigir: confira o texto</summary><ul>' + [
   'Respondi a todos os aspectos do comando, na ordem pedida.',
-  'Cada afirmação jurídica tem o dispositivo (artigo, inciso, resolução).',
-  'Enquadrei os agentes (controlador, operador, encarregado) e a hipótese legal (art. 7º ou, para dado sensível, art. 11).',
-  'Disse quem decide e com base em quê: ANPD, Conselho Diretor, Coordenação-Geral de Fiscalização, com a norma que dá a competência.',
+  'Expliquei cada conceito ou norma que citei: só mencionar fica no conceito mais baixo.',
+  t.parte === 'redacao' ? 'A tese aparece no primeiro parágrafo e todos os outros a sustentam.' : 'Cada parágrafo usa um fato do caso, sem copiar o enunciado.',
+  t.parte === 'redacao' ? 'Os parágrafos se ligam por conectivos com o sentido certo.' : 'A recomendação diz quem faz, o que faz e como se verifica o resultado.',
+  'Reli só o português: concordância, regência, crase, vírgula e acento.',
   'Fechei com uma conclusão que responde à pergunta do comando, sem tema novo.',
   'Fiquei dentro do limite de linhas e sem marcas de identificação.',
 ].map((x) => '<li><label><input type="checkbox"> ' + x + '</label></li>').join('') + '</ul></details>';
 
+// Divisão das linhas da peça do edital (redação ou situação-problema), recolhida acima da folha de resposta
+function linhasDaPeca(t) {
+  const e = formatoEditalDisc(t) && ((D.discursivas && D.discursivas.estruturas) || []).find((x) => x.parte === t.parte);
+  return e ? '<details class="check-disc linhas-peca"><summary>' + esc(e.nome) + '</summary><p class="pequeno mudo">' + esc(e.uso) + '</p><ol>' + e.linhas.map(([l, x]) => '<li><b>Linhas ' + esc(l) + '</b><span>' + esc(x) + '</span></li>').join('') + '</ol><details><summary>Frases de apoio</summary><pre>' + esc(e.modelo) + '</pre></details></details>' : '';
+}
 function htmlEsqueletos() {
-  const ests = (D.discursivas && D.discursivas.estruturas) || [];
+  const ests = ((D.discursivas && D.discursivas.estruturas) || []).filter((e) => !e.parte);
   if (!ests.length) return '';
-  return '<div class="cartao esq"><h2>Esqueletos de peça e parecer (ANPD)</h2><p class="pequeno mudo">Domine os três moldes antes de treinar velocidade. Copie e preencha os colchetes com os fatos do enunciado.</p>' +
+  return '<div class="cartao esq"><h2>Moldes de parecer · treino extra</h2><p class="pequeno mudo">Para os temas de 30 linhas. Na prova da ANPD são 20 linhas: use a divisão que aparece dentro de cada tema.</p>' +
     ests.map((e) => '<details><summary><b>' + esc(e.nome) + '</b></summary><p class="pequeno"><b>Quando usar:</b> ' + esc(e.uso) + '</p><pre>' + esc(e.modelo) + '</pre></details>').join('') + '</div>';
 }
 

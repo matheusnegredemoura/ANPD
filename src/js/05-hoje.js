@@ -258,7 +258,7 @@ function roteiroHoje() {
     feito: discOk,
     go: { acao: 'disc-dia', dados: { t: (tDisc && tDisc.id) || 'sancoes' } }, min: dd ? minDisc : 10,
     texto: dd
-      ? 'Tema do dia: ' + (tDisc ? tDisc.titulo : 'Tema do edital') + '. Escreva o texto inteiro, como na prova' + (tDisc && tDisc.linhas ? ' (até ' + tDisc.linhas + ' linhas)' : '') + ', e corrija pelos quesitos: a discursiva vale 3 vezes na nota final.' + (atrDisc ? ' Há ' + pl(atrDisc, 'discursiva atrasada', 'discursivas atrasadas') + ': cada uma salva dá baixa primeiro na de hoje e depois na mais antiga.' : '')
+      ? 'Tema do dia: ' + (tDisc ? tDisc.titulo : 'Tema do edital') + '. Escreva o texto inteiro, como na prova' + (tDisc && tDisc.linhas ? ' (até ' + tDisc.linhas + ' linhas)' : '') + ', e corrija pelos quesitos: a discursiva vale 3 vezes na nota final. Sem ' + minDisc + ' minutos hoje? Faça só o esqueleto, em 10, e deixe o texto inteiro para outro dia.' + (atrDisc ? ' Há ' + pl(atrDisc, 'discursiva atrasada', 'discursivas atrasadas') + ': cada uma salva dá baixa primeiro na de hoje e depois na mais antiga.' : '')
       : esq ? 'Tema: ' + esq.titulo + '. Escreva só a tese, os tópicos na ordem dos quesitos e a norma de cada um, sem redigir. Depois compare com o espelho.'
       : 'Pratique a estruturação de tópicos e o padrão de resposta Cebraspe de um tema da ANPD.',
     botoes: '<button class="btn pequeno' + (intFeita && !discOk ? ' primario' : '') + '" data-acao="disc-dia" data-t="' + esc((tDisc && tDisc.id) || 'sancoes') + '">Escrever / Ver espelho</button>'

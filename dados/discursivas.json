@@ -592,6 +592,183 @@
    ]
   },
   {
+   "id": "sp-ia-atendimento",
+   "parte": "situacao",
+   "titulo": "Situação-problema: assistente de IA no atendimento ao cidadão",
+   "linhas": 20,
+   "pontos": 20,
+   "fatorErro": 4,
+   "minutos": 45,
+   "comando": "Uma autarquia federal pretende trocar a central telefônica por um assistente de inteligência artificial generativa, contratado de empresa que processa os dados fora do país. Nos testes, o assistente informou prazos inexistentes e guardou documentos enviados pelos usuários. Considerando essa situação hipotética, redija um texto dissertativo, abordando os seguintes aspectos:",
+   "aspectos": [
+    "riscos do caso para os usuários e para a autarquia;",
+    "controles a adotar antes e depois do lançamento;",
+    "condições para que a troca do canal respeite as diretrizes do governo digital."
+   ],
+   "quesitos": [
+    {
+     "titulo": "Riscos",
+     "max": 3,
+     "esperado": [
+      "Resposta falsa com aparência de verdadeira (alucinação), que leva o usuário a perder prazo ou direito, e guarda de documentos além do necessário, contrária ao princípio da necessidade (LGPD, art. 6º, III).",
+      "Processamento no exterior: a transferência internacional só é permitida nas hipóteses do art. 33 da LGPD. Para a autarquia, há risco legal, operacional e de imagem."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou riscos da inteligência artificial em geral.",
+      "Ligou os riscos aos fatos do caso.",
+      "Ligou os riscos aos fatos do caso e explicou a consequência para os usuários e para a autarquia."
+     ]
+    },
+    {
+     "titulo": "Controles",
+     "max": 3,
+     "esperado": [
+      "Preventivos: base de respostas restrita às normas vigentes, testes com usuários (Lei 14.129/2021, art. 24, VIII), coleta mínima de dados e medidas de segurança desde a concepção (LGPD, art. 46, § 2º).",
+      "Detectivos e de resposta: revisão humana por amostragem, registro de erros, indicador de respostas corretas e plano de contingência para suspender o assistente. Os controles devem ser proporcionais aos riscos (Lei 14.129, art. 48, II)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou controle genérico.",
+      "Indicou controles adequados ao caso.",
+      "Indicou controles preventivos e detectivos adequados ao caso e justificou a proporcionalidade."
+     ]
+    },
+    {
+     "titulo": "Governo digital",
+     "max": 3,
+     "esperado": [
+      "A prestação digital não elimina a possibilidade de atendimento presencial, conforme as características, a relevância e o público do serviço (Lei 14.129, art. 3º, XVI); linguagem clara, acessibilidade e proteção de dados também são diretrizes (art. 3º, VII, XVII e XIX).",
+      "Lançamento gradual, com outro canal mantido para quem não consegue usar o digital. Se houver decisão tomada unicamente por tratamento automatizado que afete interesses do titular, ele pode pedir a revisão (LGPD, art. 20)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Defendeu a modernização de forma genérica.",
+      "Apontou diretrizes do governo digital aplicáveis.",
+      "Aplicou as diretrizes ao caso e propôs a manutenção de canal alternativo."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sp-biometria-escolas",
+   "parte": "situacao",
+   "titulo": "Situação-problema: reconhecimento facial em escolas",
+   "linhas": 20,
+   "pontos": 20,
+   "fatorErro": 4,
+   "minutos": 45,
+   "comando": "Uma rede pública de ensino pretende registrar a presença dos alunos por reconhecimento facial. O projeto cita ganho de eficiência, mas não compara alternativas, não informa por quanto tempo as imagens serão guardadas e não trata da taxa de erro, maior entre alunos negros nos testes do fornecedor. Considerando essa situação hipotética, redija um texto dissertativo, abordando os seguintes aspectos:",
+   "aspectos": [
+    "direitos fundamentais e grupos afetados pelo projeto;",
+    "avaliação dos riscos, com probabilidade, impacto e alternativas menos invasivas;",
+    "medidas e documentação exigíveis antes de decidir pela adoção."
+   ],
+   "quesitos": [
+    {
+     "titulo": "Direitos e grupos afetados",
+     "max": 3,
+     "esperado": [
+      "Privacidade, proteção de dados e igualdade. A biometria vinculada a pessoa natural é dado sensível (LGPD, art. 5º, II), e o tratamento de dados de crianças e adolescentes deve atender ao seu melhor interesse (art. 14).",
+      "A taxa de erro desigual pode discriminar alunos negros, contra o princípio da não discriminação (art. 6º, IX): o risco é individual e também coletivo."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou a privacidade sem ligá-la ao caso.",
+      "Identificou o dado sensível e o público vulnerável.",
+      "Identificou o dado sensível, o público vulnerável e o risco de discriminação."
+     ]
+    },
+    {
+     "titulo": "Avaliação dos riscos",
+     "max": 3,
+     "esperado": [
+      "Estimar probabilidade e impacto do ponto de vista do titular, e não só da rede de ensino: falta registrada por erro, vazamento de biometria, que não se troca como uma senha, e uso para outra finalidade.",
+      "Comparar com meios menos invasivos, como chamada eletrônica ou cartão: se eles atingem o mesmo fim, a biometria não passa pelo princípio da necessidade (LGPD, art. 6º, III)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Listou riscos sem avaliá-los.",
+      "Avaliou riscos por probabilidade e impacto.",
+      "Avaliou riscos por probabilidade e impacto e comparou alternativas menos invasivas."
+     ]
+    },
+    {
+     "titulo": "Medidas e documentação",
+     "max": 3,
+     "esperado": [
+      "Definir a hipótese legal do art. 11 da LGPD, a finalidade, o prazo de guarda e o descarte, e informar pais e alunos em linguagem simples (art. 14, § 6º).",
+      "Elaborar o relatório de impacto à proteção de dados pessoais, que descreve os tratamentos capazes de gerar riscos às liberdades civis e aos direitos fundamentais, com medidas e salvaguardas (art. 5º, XVII, e art. 38). Se o risco residual continuar alto, a resposta adequada é evitar: não adotar."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou uma medida isolada.",
+      "Indicou hipótese legal e relatório de impacto.",
+      "Indicou hipótese legal, relatório de impacto e o critério para desistir do projeto."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sp-indicadores-privacidade",
+   "parte": "situacao",
+   "titulo": "Situação-problema: programa de privacidade sem resultado",
+   "linhas": 20,
+   "pontos": 20,
+   "fatorErro": 4,
+   "minutos": 45,
+   "comando": "Um órgão federal informa que seu programa de governança em privacidade é um sucesso porque 95% dos servidores concluíram o curso oferecido. No mesmo período, dobraram as reclamações de titulares sem resposta, e dois sistemas ficaram fora do inventário de dados. Considerando essa situação hipotética, redija um texto dissertativo, abordando os seguintes aspectos:",
+   "aspectos": [
+    "análise do indicador usado pelo órgão;",
+    "indicadores adequados e forma de acompanhamento;",
+    "papel da liderança e do controle na correção do programa."
+   ],
+   "quesitos": [
+    {
+     "titulo": "Análise do indicador",
+     "max": 3,
+     "esperado": [
+      "O percentual de servidores que concluíram o curso mede produto (entrega), e não resultado: não diz se a prática mudou nem se o titular está mais protegido.",
+      "Os fatos do caso contradizem a conclusão do órgão. A lei fala em demonstrar a efetividade do programa (LGPD, art. 50, § 2º, II), e a prestação de contas inclui a eficácia das medidas (art. 6º, X)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Disse que o indicador é insuficiente, sem explicar.",
+      "Distinguiu indicador de produto de indicador de resultado.",
+      "Distinguiu os dois e usou os fatos do caso para mostrar a falta de efetividade."
+     ]
+    },
+    {
+     "titulo": "Indicadores e acompanhamento",
+     "max": 3,
+     "esperado": [
+      "Por exemplo: percentual de reclamações respondidas no prazo (resultado), percentual de sistemas inventariados (processo ou produto) e tempo de resposta a incidentes (resultado).",
+      "Cada indicador com fórmula, fonte, linha de base, meta, responsável e periodicidade; os desvios alimentam o ciclo de correção (PDCA)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Citou indicadores soltos.",
+      "Propôs indicadores ligados aos problemas do caso.",
+      "Propôs indicadores ligados ao caso, com linha de base, meta e responsável."
+     ]
+    },
+    {
+     "titulo": "Liderança e controle",
+     "max": 3,
+     "esperado": [
+      "Liderança, estratégia e controle são os mecanismos da governança pública (Decreto 9.203/2017, art. 5º). A alta direção define prioridades, recursos e responsáveis; o encarregado recebe as reclamações dos titulares e adota providências (LGPD, art. 41, § 2º, I).",
+      "O programa deve ter mecanismos de supervisão internos e externos e ser atualizado com base em monitoramento contínuo e avaliações periódicas (LGPD, art. 50, § 2º, I, f e h)."
+     ],
+     "conceitos": [
+      "Não abordou o aspecto ou o fez de forma totalmente equivocada.",
+      "Mencionou a liderança de forma genérica.",
+      "Distinguiu o papel da liderança e o do controle.",
+      "Distinguiu os papéis e propôs correções para os problemas do caso."
+     ]
+    }
+   ]
+  },
+  {
    "id": "sancoes",
    "titulo": "Sanções da LGPD e dosimetria",
    "linhas": 30,
@@ -1921,6 +2098,64 @@
   }
  ],
  "estruturas": [
+  {
+   "id": "est-situacao-20",
+   "parte": "situacao",
+   "nome": "Como dividir as 20 linhas da situação-problema",
+   "uso": "Na segunda parte da prova: o caso vem pronto e cada aspecto do comando vira um quesito.",
+   "linhas": [
+    [
+     "1 a 3",
+     "Diga qual é o problema do caso e qual é a sua resposta, em uma frase. Não copie o enunciado."
+    ],
+    [
+     "4 a 8",
+     "Primeiro aspecto: responda, dê o conceito ou a norma e ligue a um fato do caso."
+    ],
+    [
+     "9 a 13",
+     "Segundo aspecto, do mesmo jeito."
+    ],
+    [
+     "14 a 17",
+     "Terceiro aspecto, do mesmo jeito."
+    ],
+    [
+     "18 a 20",
+     "Recomendação: quem faz o quê e como se verifica se deu certo."
+    ]
+   ],
+   "modelo": "O caso revela [problema], que exige [resposta], porque [razão principal].\n\nQuanto a [aspecto 1], [resposta direta]. Isso decorre de [conceito ou norma] e aparece no caso em [fato].\n\nEm relação a [aspecto 2], [resposta direta], pois [conceito ou norma]; por isso, [aplicação ao caso].\n\nNo que se refere a [aspecto 3], [resposta direta], com base em [conceito ou norma], o que afasta [risco do caso].\n\nRecomenda-se, portanto, que [responsável] adote [medida] e a acompanhe por meio de [indicador ou controle]."
+  },
+  {
+   "id": "est-redacao-20",
+   "parte": "redacao",
+   "nome": "Como dividir as 20 linhas da redação",
+   "uso": "Na primeira parte da prova: um tema dos conhecimentos básicos, com aspectos a abordar.",
+   "linhas": [
+    [
+     "1 a 3",
+     "Apresente o tema e a tese: a posição que o texto vai sustentar."
+    ],
+    [
+     "4 a 8",
+     "Primeiro aspecto: afirme, fundamente e explique. Citar a norma sem explicar vale pouco."
+    ],
+    [
+     "9 a 13",
+     "Segundo aspecto, com um conectivo que o ligue ao anterior."
+    ],
+    [
+     "14 a 17",
+     "Terceiro aspecto, do mesmo jeito."
+    ],
+    [
+     "18 a 20",
+     "Retome a tese com a consequência do que foi exposto, sem assunto novo."
+    ]
+   ],
+   "modelo": "[Tema] é [definição ou importância], e [tese].\n\nEm primeiro lugar, [aspecto 1]: [afirmação], uma vez que [fundamento e explicação].\n\nAlém disso, [aspecto 2]: [afirmação], o que [efeito prático].\n\nPor sua vez, [aspecto 3] [afirmação], razão pela qual [consequência].\n\nDesse modo, [retomada da tese], de forma que [consequência final]."
+  },
   {
    "id": "est-parecer-anpd",
    "nome": "Esqueleto 1 · Parecer / Nota Técnica de Fiscalização e Sancionamento (LGPD + Res. 1 e 4)",

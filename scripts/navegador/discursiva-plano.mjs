@@ -120,5 +120,23 @@ conferir('o primeiro toque em apagar não apaga', (await p.inputValue('#disc-tex
 await p.click('[data-acao="disc-limpar-ok"]');
 conferir('o segundo toque apaga', (await p.inputValue('#disc-texto')) === '');
 
+// Dia de situação-problema no formato do edital
+const dSp = discs.find((d) => d.disc === 'sp-ia-atendimento');
+const ctxSp = await browser.newContext({ viewport: { width: 390, height: 844 } });
+await ctxSp.clock.install({ time: new Date(dSp.data + 'T10:00:00') });
+const q = await ctxSp.newPage();
+vigiarErros(q, erros);
+await q.goto(APP);
+await q.waitForTimeout(500);
+await abrirRoteiro(q);
+await q.locator('.roteiro .passo', { hasText: 'Discursiva do dia' }).locator('[data-acao="disc-dia"]').click();
+// A peça do edital traz a divisão das 20 linhas, recolhida, e a divisão cobre da linha 1 à 20
+const faixas = q.locator('.linhas-peca li b');
+conferir('a divisão das linhas vem recolhida', (await faixas.count()) === 5 && !(await faixas.first().isVisible()));
+await q.locator('.linhas-peca > summary').click();
+const fx = await faixas.allTextContents();
+conferir('a divisão vai da linha 1 à 20, sem buraco', fx.map((x) => x.match(/\d+/g).map(Number)).every(([a], i, l) => a === (i ? l[i - 1][1] + 1 : 1)) && /20$/.test(fx.at(-1)), fx.join(' | '));
+conferir('a divisão cabe no celular', await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+await q.screenshot({ path: foto('discursiva-linhas.png') });
 await browser.close();
 fim(erros);

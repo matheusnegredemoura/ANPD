@@ -620,7 +620,7 @@ function cartaoFaseANPD() {
   } else if (f === 'f2') {
     html += '<p class="pequeno mudo">Tração e fechamento de lacunas: as horas do seu plano (<b>{horasPre} por semana</b>) no ciclo rotativo, nas proporções do ciclo de 25 h do mentor, com foco na subida dos <b>6 Degraus de Prioridade</b>. Só avance para o próximo degrau quando atingir a nota líquida de saída (≥ +0,60).</p>';
   } else {
-    html += '<p class="pequeno mudo">Pós-edital: o seu plano tem <b>{horasPos} por semana</b> e cerca de {itensPos} itens; o mentor sugere 35 a 40 h e 450+ questões para quem puder ampliar. O foco é velocidade de resolução de itens Cebraspe, simulados de 120 itens todo sábado e baterias dos itens que você errou.</p>';
+    html += '<p class="pequeno mudo">Pós-edital: o seu plano tem <b>{horasPos} por semana</b> e cerca de {itensPos} itens; o mentor sugere 35 a 40 h e 450+ questões para quem puder ampliar. O foco é velocidade de resolução de itens Cebraspe, os simulados de domingo e baterias dos itens que você errou.</p>';
   }
   html += '</div>';
   return html;
@@ -709,7 +709,7 @@ function renderMetodo() {
       if (i === 0) dicaAuto = ms.revisaoTotal === 0 ? '<span class="selo ok pequeno" style="margin-left:6px">✓ Zerado hoje</span>' : '<span class="selo p2 pequeno" style="margin-left:6px">' + ms.revisaoTotal + ' pendentes</span>';
       else if (i === 1) dicaAuto = '<span class="selo mono pequeno" style="margin-left:6px">' + ms.r + '/' + itensPlanoSemana() + ' itens · ' + (ms.total > 0 ? (ms.liq >= 0 ? '+' : '') + Math.round(ms.liq * 100) + '% líq' : '0%') + '</span>';
       else if (i === 3) dicaAuto = ms.errosPendentes === 0 ? '<span class="selo ok pequeno" style="margin-left:6px">✓ Todos recuperados</span>' : '<span class="selo p2 pequeno" style="margin-left:6px">' + ms.errosPendentes + ' por recuperar</span>';
-      else if (i === 5) dicaAuto = ms.discSem ? '<span class="selo ok pequeno" style="margin-left:6px">✓ Feito na semana</span>' : '<span class="selo mono pequeno" style="margin-left:6px">Pendente para sábado</span>';
+      else if (i === 5) dicaAuto = ms.discSem ? '<span class="selo ok pequeno" style="margin-left:6px">✓ Feito na semana</span>' : '<span class="selo mono pequeno" style="margin-left:6px">Pendente nesta semana</span>';
       return '<label class="pesq-linha' + (chk[i] ? ' feito' : '') + '"><input type="checkbox" data-acao="anpd-check-sem" data-i="' + i + '"' + (chk[i] ? ' checked' : '') + '><div class="tx"><b>' + esc(item.texto) + '</b> ' + dicaAuto + '</div></label>';
     }).join('') +
     '</div></div>';
@@ -720,7 +720,7 @@ function renderMetodo() {
     '<li>Interpretação de texto não volta na revisão: reler o mesmo texto ensina o gabarito, não a leitura. No lugar, as sessões trazem textos inéditos.</li>' +
     '<li>Intercale. Todo dia faça uma sessão mista com blocos já estudados para fixação ativa.</li>' +
     '<li>Revisão vem antes de matéria nova: zere a lista curta e os cards cloze vencidos antes de abrir novo conteúdo.</li>' +
-    '<li>Discursiva todo sábado: escreva no limite de linhas (30–45) sem consulta, usando os esqueletos técnicos.</li>' +
+    '<li>Discursiva toda semana: escreva em até 20 linhas, como na prova, sem consulta e com a divisão de linhas da aba Discursiva.</li>' +
     '</ul></div></details></div>';
 
   return html;
