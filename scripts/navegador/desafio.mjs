@@ -13,7 +13,7 @@ const d = montarDados();
 const Q = new Map(d.questoes.map((q) => [q.id, q]));
 const autorais = d.questoes.filter((q) => !q.o && !q.al && (q.g === 'C' || q.g === 'E'));
 const sujeitoE = autorais.filter((q) => q.g === 'E' && q.a === 'sujeito');
-const semente = { errados: sujeitoE.slice(0, 20).map((q) => q.id), certos: autorais.filter((q) => q.a !== 'sujeito').slice(0, 100).map((q) => q.id) };
+const semente = { errados: sujeitoE.slice(0, 20).map((q) => q.id), certos: autorais.filter((q) => q.a !== 'sujeito').slice(0, 100).map((q) => q.id), aulas: Object.fromEntries([...new Set(d.questoes.map((q) => q.tm).filter(Boolean))].map((t) => [t, '2026-12-01'])) };
 
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
 await diaDeEstudo(ctx);
@@ -21,11 +21,12 @@ await ctx.addInitScript((semente) => {
   if (sessionStorage.getItem('semeado')) return;
   sessionStorage.setItem('semeado', '1');
   const agora = new Date(), hoje = Math.round(Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate()) / 86400000);
+  // Todas as aulas abertas: questão de tema sem aula vai para o fim da fila (28/12/2026), e aqui se mede só o desafio.
   // Nada vence hoje: os acertos dominados voltam daqui a 30 dias, e os erros, daqui a 10 (fora da frente da sessão)
   const itens = {};
   for (const id of semente.certos) itens[id] = [3, hoje + 30, 1, 0, hoje - 2, 0, 0, 1];
   for (const id of semente.errados) itens[id] = [1, hoje + 10, 0, 1, hoje - 2, 0, 0, 0];
-  const perfil = { xp: 0, meta: 30, novosCards: 20, intercaladas: 20, melhorSeq: 0, dias: {}, conq: {}, recordes: { combo: 0, relampago: 0 }, status: {}, feitos: {}, lidos: {}, saidos: 0, criado: '2026-08-01' };
+  const perfil = { xp: 0, meta: 30, novosCards: 20, intercaladas: 20, melhorSeq: 0, dias: {}, conq: {}, recordes: { combo: 0, relampago: 0 }, status: {}, feitos: {}, lidos: {}, saidos: 0, criado: '2026-08-01', trilha: semente.aulas };
   localStorage.setItem('painel-anpd-v3', JSON.stringify({ perfil, itens, cards: {}, simulados: [], pesquisa: {}, disc: {}, t: {} }));
 }, semente);
 const p = await ctx.newPage();

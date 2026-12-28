@@ -11440,9 +11440,17 @@
                 {
                   "t": "BI",
                   "f": [
-                    "data warehouse",
-                    "ETL",
-                    "OLAP"
+                    "fato e dimensão",
+                    "OLTP e OLAP",
+                    "warehouse e lake"
+                  ]
+                },
+                {
+                  "t": "Decreto 13.201/2026",
+                  "f": [
+                    "Comitê Central edita",
+                    "cedente decide",
+                    "executivo fora da TI"
                   ]
                 }
               ]
@@ -11451,7 +11459,59 @@
               {
                 "t": "A roda DAMA-DMBOK v2",
                 "texto": "São **11 áreas** de conhecimento: a **governança de dados** no centro e, ao redor, arquitetura de dados; modelagem e design; armazenamento e operações; **segurança de dados**; integração e interoperabilidade; gestão de documentos e conteúdo; dados mestres e de referência; data warehousing e BI; **metadados**; e **qualidade de dados** (prof. Patrícia Quintão).",
-                "atencao": "Governança não é uma área entre iguais: ela dá as políticas, papéis e métricas que guiam as outras dez."
+                "atencao": "Governança não é uma área entre iguais: ela dá as políticas, papéis e métricas que guiam as outras dez.",
+                "depois": "O **data owner** (dono) responde pelo dado. O **data steward** (curador) cuida dele no dia a dia. Definir esses papéis é tarefa da própria governança de dados, junto com as políticas e os padrões.",
+                "itens": [
+                  "tcu26-123",
+                  "an24-109"
+                ]
+              },
+              {
+                "t": "Tipos de dados",
+                "tabela": {
+                  "cab": [
+                    "Tipo",
+                    "O que é",
+                    "Exemplo"
+                  ],
+                  "linhas": [
+                    [
+                      "**Estruturado**",
+                      "segue um modelo definido antes: colunas e tipos",
+                      "tabela com CNPJ e data"
+                    ],
+                    [
+                      "**Semiestruturado**",
+                      "tem marcações, sem tabela rígida",
+                      "JSON, XML"
+                    ],
+                    [
+                      "**Não estruturado**",
+                      "sem modelo predefinido",
+                      "texto livre, imagem, áudio, vídeo"
+                    ],
+                    [
+                      "**Mestre**",
+                      "descreve as entidades centrais, usadas por vários sistemas",
+                      "cadastro das empresas reguladas"
+                    ],
+                    [
+                      "**Transacional**",
+                      "registra cada evento",
+                      "cada multa aplicada"
+                    ],
+                    [
+                      "**De referência**",
+                      "lista de valores permitidos, que classifica outros dados",
+                      "lista de UFs"
+                    ]
+                  ]
+                },
+                "atencao": "Guardar um relato livre **num campo de sistema** não o torna estruturado. E dado não estruturado **pode** ser analisado por máquina, com processamento de linguagem natural, por exemplo.",
+                "itens": [
+                  "tce-rn-2026-052-g",
+                  "dd-05"
+                ]
               },
               {
                 "t": "Qualidade de dados",
@@ -11487,14 +11547,225 @@
                     ]
                   ]
                 },
-                "ex": "Na LGPD, o princípio da **qualidade dos dados** (art. 6º, V) pede exatidão, clareza, relevância e atualização: a mesma ideia, do ponto de vista do titular."
+                "ex": "Data de nascimento **1908** para quem nasceu em 1980: o formato está certo, então o dado é **válido**, mas não é **preciso**. Já **31/02/2020** nem é válido.",
+                "depois": "Na LGPD, o princípio da qualidade dos dados (art. 6º, V) pede exatidão, clareza, relevância e atualização. É a mesma ideia, vista pelo titular.",
+                "atencao": "A mesma pessoa em dois registros fere a **unicidade**. O nome dela escrito de dois jeitos fere a **consistência**.",
+                "itens": [
+                  "dd-08",
+                  "dd-07"
+                ]
               },
               {
-                "t": "Metadados e BI",
+                "t": "Metadados e linhagem",
+                "texto": "**Metadados** são dados sobre dados.",
                 "lista": [
-                  "**metadados** são dados sobre dados: o metadado técnico diz que o campo CPF tem 11 caracteres; o de negócio diz o que o CPF significa; o de **linhagem** diz de onde o dado veio e por onde passou",
-                  "**data warehouse**: repositório integrado, orientado a assunto, não volátil e variável no tempo, alimentado por **ETL** (extrair, transformar, carregar)",
-                  "**OLAP**: análise multidimensional (por tempo, região, produto); **data lake** guarda dados brutos, inclusive não estruturados"
+                  "**técnico**: o campo CPF tem 11 caracteres",
+                  "**de negócio**: o que o CPF significa para a organização",
+                  "**linhagem** (data lineage): de onde o dado veio, que transformações sofreu e por onde passou"
+                ],
+                "porque": "A linhagem dá confiança ao número do relatório: numa auditoria, dá para refazer o caminho até a origem.",
+                "itens": [
+                  "ag26-cg-09"
+                ]
+              },
+              {
+                "t": "Onde os dados ficam",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Data warehouse",
+                    "Data lake"
+                  ],
+                  "linhas": [
+                    [
+                      "O que guarda",
+                      "dados tratados e integrados",
+                      "dados **brutos**, de qualquer tipo"
+                    ],
+                    [
+                      "Esquema",
+                      "na **escrita** (antes de entrar)",
+                      "na **leitura** (só ao analisar)"
+                    ],
+                    [
+                      "Entrada",
+                      "ETL: extrair, transformar, carregar",
+                      "carga no formato original"
+                    ]
+                  ]
+                },
+                "depois": "O data warehouse é orientado a assunto, integrado, **não volátil** e variável no tempo: guarda o histórico, e não só o dado atual.\n\nNo **data mesh**, cada área de negócio responde pelos próprios dados e os trata como produto, com governança federada.",
+                "itens": [
+                  "dd-27"
+                ]
+              },
+              {
+                "t": "BI: analisar os dados",
+                "tabela": {
+                  "cab": [
+                    "Par que a banca troca",
+                    "Um",
+                    "Outro"
+                  ],
+                  "linhas": [
+                    [
+                      "Sistemas",
+                      "**OLTP**: muitas transações curtas (registrar protocolo)",
+                      "**OLAP**: consultas pesadas sobre o histórico (painel)"
+                    ],
+                    [
+                      "Modelo estrela",
+                      "**tabela fato**: as medidas e as chaves (valor da multa)",
+                      "**tabela dimensão**: a descrição (empresa, data, setor)"
+                    ],
+                    [
+                      "Navegar no cubo",
+                      "**drill down**: detalha (do ano para o mês)",
+                      "**roll up**: resume (do mês para o ano)"
+                    ]
+                  ]
+                },
+                "depois": "**Slice** e **dice** recortam o cubo. O **dashboard** é o painel visual de indicadores; quem tem as quatro perspectivas (financeira, clientes, processos, aprendizado) é o **balanced scorecard**.\n\n**Big data**: volume, velocidade e variedade, a que se somam veracidade e valor.",
+                "mnemo": "Fato tem número; dimensão tem nome.",
+                "itens": [
+                  "dd-11",
+                  "gp-26"
+                ]
+              },
+              {
+                "t": "Dados abertos e a Lei do Governo Digital",
+                "texto": "Dado aberto está em formato aberto, é **legível por máquina**, está na internet e tem licença livre. Planilha digitalizada como imagem não serve.",
+                "lista": [
+                  "**Transparência ativa**: publicar sem ninguém pedir (Lei 14.129/2021, art. 4º, XI).",
+                  "O pedido de abertura **não precisa de motivo** (art. 30, § 4º), e a identidade do requerente pode ser preservada.",
+                  "Inconsistência na base **não justifica** negar a abertura (art. 32).",
+                  "Negar por custo exige **análise técnica** que mostre a inviabilidade orçamentária (art. 34).",
+                  "Recurso: **10 dias** para recorrer, **5 dias** para a autoridade superior se manifestar (art. 35).",
+                  "Base com campo restrito pode ser aberta para pesquisa ou avaliação de políticas com **anonimização** prévia (art. 36).",
+                  "Base nova só depois de esgotar os **registros de referência** que já existem (art. 40, § 2º)."
+                ],
+                "itens": [
+                  "dd-17",
+                  "gv-10",
+                  "gv-36"
+                ]
+              },
+              {
+                "t": "Decreto 13.201/2026: a quem se aplica e quem decide",
+                "texto": "É a norma atual da governança de dados no Executivo federal. Ele **revogou** o Decreto 10.046/2019.",
+                "tabela": {
+                  "cab": [
+                    "Quem",
+                    "O que faz"
+                  ],
+                  "linhas": [
+                    [
+                      "Administração direta, autarquias e fundações",
+                      "seguem o decreto inteiro (art. 1º)"
+                    ],
+                    [
+                      "Estatais que prestam serviço público ou operam políticas públicas",
+                      "seguem só o **Capítulo IV**: interoperabilidade e compartilhamento"
+                    ],
+                    [
+                      "**Comitê Central** de Governança de Dados",
+                      "**edita** normas e padrões e institui os registros de referência (arts. 8º e 29)"
+                    ],
+                    [
+                      "**Secretaria de Governo Digital**",
+                      "recebe e **analisa** propostas e as leva ao Comitê"
+                    ],
+                    [
+                      "**Cedente**",
+                      "decide o pedido de compartilhamento dos dados que gere"
+                    ]
+                  ]
+                },
+                "depois": "O Comitê tem **12** representantes da administração federal e **3** da sociedade civil, escolhidos em seleção pública.",
+                "atencao": "**Só existiam no decreto revogado**: custodiante e gestor de dados, os níveis amplo, restrito e específico, o Cadastro Base do Cidadão e a sociedade civil com 2 vagas. Apareceu como regra atual, o item está errado.",
+                "itens": [
+                  "d132-05",
+                  "d132-07",
+                  "d132-20"
+                ]
+              },
+              {
+                "t": "Decreto 13.201/2026: dentro de cada órgão",
+                "texto": "O modelo interno tem no mínimo **quatro componentes** (art. 10).",
+                "lista": [
+                  "**Instância estratégica**: aprova a Estratégia de Dados e o Plano de Implementação. De preferência, é o Comitê de Governança Digital.",
+                  "**Executivo de dados**: coordena a elaboração e submete à instância. É de carreira, com nível **13** ou mais nos órgãos e **10** ou mais nas entidades, e fica **fora da área de TI**.",
+                  "**Curadores corporativos**.",
+                  "**Curadores de dados**."
+                ],
+                "depois": "A **Estratégia de Dados** diz aonde chegar. O **Plano de Implementação** diz ações, cronograma e responsáveis.",
+                "atencao": "O **encarregado** da LGPD não é um dos quatro. Ele compõe a instância estratégica e orienta, mas **não vota**, e não pode acumular a função de executivo nem de curador (art. 20, sem exceção).",
+                "itens": [
+                  "d132-11",
+                  "d132-15",
+                  "d132-19"
+                ]
+              },
+              {
+                "t": "Decreto 13.201/2026: compartilhar dados",
+                "lista": [
+                  "Compartilha-se da forma **mais ampla possível**, mas dado pessoal só no **mínimo necessário** (art. 27, § 1º).",
+                  "Anonimizar ou pseudonimizar antes: **sempre que possível**, e não em qualquer caso (art. 27, § 3º).",
+                  "**Dispensa** convênio ou acordo de cooperação (art. 30).",
+                  "Dado sob **sigilo** também entra, respeitada a lei de cada sigilo (art. 1º, § 3º).",
+                  "Quem recebeu dado **não público** só o repassa com autorização **prévia e expressa** do cedente (art. 32).",
+                  "Incidente com dado recebido: o recebedor avisa o **cedente**, além da ANPD (art. 32, III).",
+                  "O cedente publica os pedidos e as decisões, **também os indeferimentos** (art. 33).",
+                  "Não pode dar lucro: só se cobre o **custo** de manter o serviço (art. 35).",
+                  "Prazo só para os compartilhamentos **estratégicos**: **60 dias**, prorrogáveis por mais 60 (art. 36, § 5º)."
+                ],
+                "itens": [
+                  "d132-22",
+                  "d132-25",
+                  "d132-29"
+                ]
+              },
+              {
+                "t": "Decreto 13.201/2026: nuvem e prazos",
+                "texto": "A regra é **não** hospedar dado governamental em ambiente externo (art. 44). A exceção exige as **três condições juntas**.",
+                "passos": [
+                  "Os dados não têm restrição de acesso.",
+                  "O Comitê de Governança Digital decide, com fundamento e **análise de riscos**.",
+                  "Há **cópia de segurança no Brasil**."
+                ],
+                "depois": "**Ambiente internacional** é o que está fora do país **ou** sob jurisdição estrangeira, mesmo com o servidor em Brasília. Centro de dados de estatal 100% federal **não** é ambiente externo.",
+                "tabela": {
+                  "cab": [
+                    "Prazo",
+                    "Para quê"
+                  ],
+                  "linhas": [
+                    [
+                      "30 dias",
+                      "designar o executivo de dados"
+                    ],
+                    [
+                      "60 dias",
+                      "instituir o novo Comitê Central"
+                    ],
+                    [
+                      "90 dias",
+                      "criar o grupo de trabalho técnico"
+                    ],
+                    [
+                      "120 dias",
+                      "publicar a Política Interna (autoridade máxima)"
+                    ],
+                    [
+                      "180 dias",
+                      "a restrição da nuvem passa a valer para contratos novos"
+                    ]
+                  ]
+                },
+                "itens": [
+                  "d132-34",
+                  "d132-04",
+                  "d132-38"
                 ]
               }
             ]
@@ -11504,13 +11775,18 @@
             "DAMA-DMBOK v2: 11 áreas, governança no centro.",
             "Data owner responde pelo dado; data steward cuida dele no dia a dia.",
             "Qualidade: precisão, completude, consistência, oportunidade, validade e unicidade.",
-            "Metadados são dados sobre dados; linhagem mostra origem e caminho."
+            "Metadados são dados sobre dados; linhagem mostra origem e caminho.",
+            "Data warehouse: esquema na escrita. Data lake: esquema na leitura.",
+            "Tabela fato guarda as medidas; dimensão, as descrições. Drill down detalha; roll up resume.",
+            "Decreto 13.201/2026: o Comitê Central edita as normas; o cedente decide o pedido; o encarregado orienta e não vota."
           ],
           "armadilhas": [
             "Colocar a segurança de dados no centro da roda DAMA.",
             "Dizer que metadados são os próprios dados do negócio.",
             "Trocar completude por consistência.",
-            "Dizer que data warehouse é volátil e só guarda o dado atual."
+            "Dizer que data warehouse é volátil e só guarda o dado atual.",
+            "Citar como atuais os níveis amplo, restrito e específico ou o custodiante de dados, do Decreto 10.046/2019, revogado.",
+            "Exigir anonimização em todo compartilhamento: é sempre que possível."
           ],
           "blocos": [
             "dados-bi"

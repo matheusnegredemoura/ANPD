@@ -979,9 +979,10 @@ function temaDado() {
 }
 // Ordenação estável: primeiro o que a aula já dada ensina; depois o que ela não ensina (q.na, medido no build); por fim o
 // tema nunca visto. Dentro de cada grupo, a ordem que veio
-function dadosPrimeiro(qs) {
+// ordem: aplicada dentro de cada grupo (a do desafio intercala certos e errados, e repartir depois a desfaria)
+function dadosPrimeiro(qs, ordem) {
   const dado = temaDado(), grupo = new Map(qs.map((q) => [q.id, !dado(q) ? 2 : q.na ? 1 : 0]));
-  return [0, 1, 2].flatMap((g) => qs.filter((q) => grupo.get(q.id) === g));
+  return [0, 1, 2].flatMap((g) => { const doGrupo = qs.filter((q) => grupo.get(q.id) === g); return ordem ? ordem(doGrupo) : doGrupo; });
 }
 // prova: simulado mede o edital inteiro, e nele o tema não dado entra como os outros
 function selecionar(pool, n, filtro, prova) {
@@ -1001,7 +1002,7 @@ function selecionar(pool, n, filtro, prova) {
   {
     const reaisN = embaralhar(novas.filter((q) => q.o)), bancoN = embaralhar(novas.filter((q) => !q.o));
     // Desafio: com 80% ou mais de acerto na primeira resposta dos autorais, os mais difíceis para a pessoa vêm primeiro
-    if (desafioAutoral()) bancoN.splice(0, bancoN.length, ...ordemDesafio(bancoN));
+    if (desafioAutoral()) bancoN.splice(0, bancoN.length, ...(prova ? ordemDesafio(bancoN) : dadosPrimeiro(bancoN, ordemDesafio)));
     const alvo = Math.max(REAIS_TREINO, reaisN.length / (novas.length || 1));
     novas.length = 0;
     for (let i = 0; reaisN.length || bancoN.length; i++) {

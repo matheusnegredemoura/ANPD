@@ -443,10 +443,15 @@ function comecarDoseMinima() {
   const usados = new Set(), erros = porPeso(segurarBase(errosParaDose(Q.length, usados, true))).slice(0, DOSE_MIN_ERROS), novas = [];
   erros.forEach((q) => usados.add(q.id));
   const dado = temaDado();
-  for (const todos of [false, true]) for (const [d] of pesosDose().sort((a, b) => b[1] - a[1])) {
-    if (novas.length >= DOSE_MIN - erros.length) break;
-    const q = porPeso(embaralhar(Q.filter((x) => discDe(x) === d && livreParaDose(x) && x.ap == null && !usados.has(x.id) && (todos || dado(x)))).sort((a, b) => (a.na || 0) - (b.na || 0)), praticaPorEdital())[0];
-    if (q) { usados.add(q.id); novas.push(q); }
+  // Uma por disciplina, em voltas: com poucos temas já dados, a volta se repete antes de recorrer a tema sem aula
+  const ordem = pesosDose().sort((a, b) => b[1] - a[1]);
+  for (const todos of [false, true]) for (let antes = -1; antes < novas.length && novas.length < DOSE_MIN - erros.length;) {
+    antes = novas.length;
+    for (const [d] of ordem) {
+      if (novas.length >= DOSE_MIN - erros.length) break;
+      const q = porPeso(embaralhar(Q.filter((x) => discDe(x) === d && livreParaDose(x) && x.ap == null && !usados.has(x.id) && (todos || dado(x)))).sort((a, b) => (a.na || 0) - (b.na || 0)), praticaPorEdital())[0];
+      if (q) { usados.add(q.id); novas.push(q); }
+    }
   }
   const itens = novas.concat(erros);
   if (!itens.length) { sessaoDose(selecionarDose(), 'Dose de hoje'); return; }

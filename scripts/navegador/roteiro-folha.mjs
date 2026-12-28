@@ -104,8 +104,8 @@ await passo('à tarde, a saudação muda', async () => {
 
 // Ciclo 8: cards vencidos entram no roteiro como um passo, com até 20 por sessão
 await passo('cards vencidos viram um passo do roteiro', async () => {
-  // Só cards do conteúdo do cargo 3: o passo guiado deixa de fora Convenção 108+, microeconomia e blocos fora do edital
-  const ids = montarDados().cloze.filter((n) => n.l !== 'conv108' && !['economia', 'ingles', 'seginfo', 'contabilidade', 'orcamento', 'lei-13460'].includes(n.b)).slice(0, 25).map((n) => n.id + '.1');
+  // Só cards com contexto (os literais, com n.art, só voltam na aba Cards) e do conteúdo do cargo 3: o passo guiado deixa de fora Convenção 108+, microeconomia e blocos fora do edital
+  const ids = montarDados().cloze.filter((n) => !n.art && n.l !== 'conv108' && !['economia', 'ingles', 'seginfo', 'contabilidade', 'orcamento', 'lei-13460'].includes(n.b)).slice(0, 25).map((n) => n.id + '.1');
   const cards = Object.fromEntries(ids.map((id) => [id, [-1, 3, 250, 2, 0, -4]]));
   const { ctx, p, erros } = await abrirSemeado(browser, { hora: 9, cards, perfilExtra: { criado: iso(-1) } });
   await p.click('.cartao.hero [data-acao="abrir-roteiro-hoje"]');
@@ -122,7 +122,7 @@ await passo('cards vencidos viram um passo do roteiro', async () => {
 
 // 24/12/2026: o passo de 20 cards ficou três dias sem uso; depois da dose, a fila oferece cinco, uma vez por dia
 await passo('depois da dose, cinco cards vencidos entram na fila; com um card visto hoje, saem', async () => {
-  const ids = montarDados().cloze.filter((n) => n.b === 'lgpd-17-22').slice(0, 9).map((n) => n.id + '.1');
+  const ids = montarDados().cloze.filter((n) => !n.art && n.b === 'lgpd-17-22').slice(0, 9).map((n) => n.id + '.1');
   const cards = Object.fromEntries(ids.map((id) => [id, [-1, 3, 250, 2, 0, -4]]));
   for (const k of [0, 1]) {
     const dias = { hoje: { r: 15, c: 12, e: 3, b: 0, xp: 0, k, nc: 0, a: [], t: {} } };
@@ -140,7 +140,7 @@ await passo('depois da dose, cinco cards vencidos entram na fila; com um card vi
 });
 // 26/12/2026: 20 questões do tema feitas pelo roteiro não contavam como dose, e a fila não chegava aos cards
 await passo('questões do tema do plano valem pela dose, salvo com a dose já começada', async () => {
-  const ids = montarDados().cloze.filter((n) => n.b === 'lgpd-17-22').slice(0, 6).map((n) => n.id + '.1');
+  const ids = montarDados().cloze.filter((n) => !n.art && n.b === 'lgpd-17-22').slice(0, 6).map((n) => n.id + '.1');
   const cards = Object.fromEntries(ids.map((id) => [id, [-1, 3, 250, 2, 0, -4]]));
   for (const [r, extra, vale] of [[20, {}, true], [10, {}, false], [20, { 'dose1:{hoje}': 1 }, false]]) {
     const dias = { hoje: { r, c: r, e: 0, b: 0, xp: 0, k: 0, nc: 0, a: [], t: {} } };
