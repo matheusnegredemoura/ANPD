@@ -265,17 +265,21 @@ function normasCitadas(s) {
   const sigla = SIGLAS_NORMA.find(([re]) => re.test(s));
   if (sigla) return [sigla[1]];
   const n = /\d{1,3}\.\d{3}|\d+/.exec(s);
-  return n ? Object.keys(LEIS).filter((id) => !/— Anexo/.test(LEIS[id].nome) && new RegExp('nº ' + n[0].replace('.', '\\.') + '(?![\\d.])').test(LEIS[id].nome)) : [];
+  const ids = n ? Object.keys(LEIS).filter((id) => !/— Anexo/.test(LEIS[id].nome) && new RegExp('nº ' + n[0].replace('.', '\\.') + '(?![\\d.])').test(LEIS[id].nome)) : [];
+  // Há mais de uma norma nº 1: o ano citado desempata ("Res. 1/2021")
+  const ano = ids.length > 1 && /\d\/(\d{4})/.exec(s);
+  return ano ? ids.filter((id) => LEIS[id].nome.includes(ano[1])) : ids;
 }
 function refDeArtigo(refs, txt, antes, depois) {
-  const m = /arts?\.\s(\d+(?:-[A-Z])?)/.exec(txt);
+  const m = /arts?\.\s(\d+)[º°]?(-[A-Z])?/.exec(txt);
   if (!refs || !m) return null;
+  const num = m[1] + (m[2] || '');
   const pos = NORMA_DEPOIS.exec(depois || ''), pre = NORMA_ANTES.exec(antes), cita = pos ? pos[1] : pre ? pre[1] : '';
-  const leis = cita ? normasCitadas(cita) : [], vivo = (k) => (ARTI.has(k) && artigoVivo(k) ? k : null), daAula = refs.mapa.get(m[1]);
-  if (leis.length) return daAula && leis.includes(ARTI.get(daAula).lei) ? daAula : refs.lei && leis.includes(refs.lei) ? vivo(chave(refs.lei, m[1])) : leis.length === 1 ? vivo(chave(leis[0], m[1])) : null;
+  const leis = cita ? normasCitadas(cita) : [], vivo = (k) => (ARTI.has(k) && artigoVivo(k) ? k : null), daAula = refs.mapa.get(num);
+  if (leis.length) return daAula && leis.includes(ARTI.get(daAula).lei) ? daAula : refs.lei && leis.includes(refs.lei) ? vivo(chave(refs.lei, num)) : leis.length === 1 ? vivo(chave(leis[0], num)) : null;
   // Norma citada que o painel não tem (Lei 1.234) não vira botão; o nome sem número ("a Lei…") vale pela norma da aula
   if (/\d/.test(cita)) return null;
-  return daAula || (refs.lei && !cita ? vivo(chave(refs.lei, m[1])) : null);
+  return daAula || (refs.lei && !cita ? vivo(chave(refs.lei, num)) : null);
 }
 function grifarProsa(texto, refs) {
   const cam = UI.camadas;

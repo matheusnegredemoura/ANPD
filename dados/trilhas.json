@@ -1670,7 +1670,11 @@
           "simples": "Privacidade desde a concepção (privacy by design) é pensar na proteção dos dados antes de o sistema existir, e não remendar depois. Privacidade por padrão (privacy by default) é o produto já vir com a configuração mais protetiva ligada, sem o usuário precisar fazer nada. A LGPD traz essa ideia no art. 46, § 2º: as medidas de segurança valem desde a concepção do produto até a sua execução.",
           "artigos": [
             "lgpd:46",
-            "lgpd:49"
+            "lgpd:49",
+            "gdpr:25",
+            "lgpd:6",
+            "lgpd:13",
+            "lgpd:18"
           ],
           "licao": {
             "ideia": "Privacidade desde a concepção (**privacy by design**) é pensar a proteção dos dados **antes** de o sistema existir, e não remendar depois. Privacidade **por padrão** é a configuração mais protetiva já vir ligada, sem o usuário precisar agir.",
@@ -1776,6 +1780,127 @@
                   ]
                 },
                 "atencao": "Pseudonimizar não anonimiza: com a informação adicional guardada à parte, o dado volta a identificar."
+              },
+              {
+                "t": "Por padrão, para valer: o teste da tela inicial",
+                "par": [
+                  {
+                    "nao": "Conta pública e localização ligadas, com um botão fácil para desligar, atendem à privacidade por padrão.",
+                    "sim": "**Por padrão** é a conta já nascer **restrita**, com a coleta opcional **desligada**.",
+                    "porque": "O que conta é a situação de quem **não mexe em nada**. Opção fácil de desligar ainda exige ação do usuário."
+                  }
+                ],
+                "texto": "No regulamento europeu, as duas ideias são **dever legal** (GDPR, art. 25).",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Desde a concepção",
+                    "Por defeito (padrão)"
+                  ],
+                  "linhas": [
+                    [
+                      "Quando",
+                      "ao **definir os meios** do tratamento **e** durante o próprio tratamento",
+                      "na configuração inicial"
+                    ],
+                    [
+                      "O que alcança",
+                      "medidas técnicas e organizativas",
+                      "**quantidade** de dados, **extensão** do tratamento, **prazo** de conservação e **acessibilidade**"
+                    ]
+                  ]
+                },
+                "itens": [
+                  "sx2-11",
+                  "pv-06",
+                  "pv-05"
+                ]
+              },
+              {
+                "t": "Pseudônimo ou anônimo: quem guarda a chave?",
+                "texto": "A pergunta que resolve o item: **alguém com meios próprios consegue voltar à pessoa?** Se o hospital troca nomes por códigos e **guarda a tabela**, para ele o dado é **pseudonimizado**, e continua pessoal (art. 13, § 4º).",
+                "depois": "**Mascarar** é esconder parte do dado de quem não precisa ver: só os três últimos dígitos do CPF, por exemplo. Aplica a **necessidade** (art. 6º, III), mas **não** anonimiza se a tabela existe.",
+                "itens": [
+                  "pv-03",
+                  "sx6-15"
+                ]
+              },
+              {
+                "t": "k-anonimato: esconder-se no grupo",
+                "texto": "**Quase-identificador** é o atributo que sozinho não identifica, mas combinado, sim: CEP, data de nascimento, sexo. A base atende ao **k-anonimato** quando cada combinação aparece em pelo menos **k registros**. Cada pessoa se confunde com outras **k − 1**.",
+                "ex": "Com k = 5, há sempre 5 pessoas com a mesma idade, CEP e sexo. Mas, se as cinco têm **o mesmo diagnóstico**, saber que alguém está no grupo já revela a doença.",
+                "depois": "**Ataque de homogeneidade**: todos do grupo têm o mesmo dado sensível, como no exemplo abaixo. O k-anonimato **não** protege contra ele; para isso existem a **l-diversidade** e a **t-proximidade**.\n\n**Ataque de ligação**: cruzar a base \"anônima\" com **outra base**, pelos quase-identificadores. É uma das principais vias de reidentificação.",
+                "itens": [
+                  "si8-02",
+                  "si8-21",
+                  "si-13"
+                ]
+              },
+              {
+                "t": "Privacidade diferencial: ruído na medida",
+                "texto": "Acrescenta-se **ruído calibrado** ao resultado das consultas. A resposta muda **pouco**, esteja ou não uma pessoa na base, e por isso ninguém descobre se ela está.",
+                "tabela": {
+                  "cab": [
+                    "Parâmetro",
+                    "Ruído",
+                    "Proteção",
+                    "Utilidade"
+                  ],
+                  "linhas": [
+                    [
+                      "Épsilon **menor**",
+                      "mais",
+                      "**maior**",
+                      "menor"
+                    ],
+                    [
+                      "Épsilon **maior**",
+                      "menos",
+                      "**menor**",
+                      "maior"
+                    ]
+                  ]
+                },
+                "mnemo": "Épsilon é o **orçamento** de privacidade: quanto mais se gasta, menos sobra.",
+                "atencao": "A proteção **não é absoluta**. Cada consulta gasta parte do orçamento, e muitas consultas na mesma base podem esgotá-lo.",
+                "itens": [
+                  "si8-04",
+                  "si8-05",
+                  "si2-04"
+                ]
+              },
+              {
+                "t": "Outras quatro técnicas, e um problema",
+                "tabela": {
+                  "cab": [
+                    "Técnica",
+                    "Como funciona"
+                  ],
+                  "linhas": [
+                    [
+                      "**Aprendizado federado**",
+                      "o **modelo vai até os dados**; voltam só as atualizações, e o dado bruto não sai da origem"
+                    ],
+                    [
+                      "**Tokenização**",
+                      "troca o dado por um **token** sem relação matemática com ele; a ligação fica em **cofre** separado"
+                    ],
+                    [
+                      "**Criptografia**",
+                      "transforma o dado com algoritmo; quem tem a **chave** desfaz"
+                    ],
+                    [
+                      "**Dados sintéticos**",
+                      "dados **artificiais** com a estatística da base real; se o gerador **memorizar** registros, pode vazar dado pessoal"
+                    ]
+                  ]
+                },
+                "depois": "**Blockchain** é o problema: o registro é **imutável** e distribuído, o que **dificulta** atender aos pedidos de correção e de eliminação (art. 18). A saída comum é não gravar o dado pessoal na cadeia.",
+                "itens": [
+                  "si4-18",
+                  "si8-09",
+                  "sx5-16"
+                ]
               }
             ]
           },
@@ -1784,13 +1909,18 @@
             "Privacy by default: a configuração mais protetiva vem ligada.",
             "Sete princípios de Ann Cavoukian, incluindo soma positiva e segurança de ponta a ponta.",
             "LGPD, art. 46, § 2º: segurança desde a concepção até a execução.",
-            "Pseudonimização reduz risco, mas o dado continua pessoal."
+            "Pseudonimização reduz risco, mas o dado continua pessoal.",
+            "k-anonimato não resolve o ataque de homogeneidade.",
+            "Épsilon menor: mais ruído e mais proteção.",
+            "Aprendizado federado: o modelo vai aos dados."
           ],
           "armadilhas": [
             "Dizer que privacy by design é ajustar o sistema depois do incidente.",
             "Tratar privacidade e funcionalidade como soma zero.",
             "Dizer que dado pseudonimizado deixa de ser pessoal.",
-            "Dizer que a LGPD só exige segurança depois que o produto está em operação."
+            "Dizer que a LGPD só exige segurança depois que o produto está em operação.",
+            "Inverter o épsilon: maior épsilon é menor proteção.",
+            "Dizer que o aprendizado federado reúne os dados brutos no servidor central."
           ]
         },
         {
@@ -1801,7 +1931,8 @@
           "artigos": [
             "lgpd:52",
             "lgpd:53",
-            "lgpd:54"
+            "lgpd:54",
+            "lgpd:55-K"
           ],
           "licao": {
             "ideia": "A ANPD aplica sanções **depois de processo** com ampla defesa, de forma **gradativa, isolada ou cumulativa**, pesando critérios como gravidade, boa-fé e cooperação. A multa simples vai até **2% do faturamento** no Brasil, limitada a **R$ 50 milhões por infração**.",
@@ -1927,6 +2058,35 @@
                 "t": "Órgãos públicos e conciliação",
                 "texto": "Órgãos e entidades públicos podem receber advertência, publicização, bloqueio, eliminação, suspensões e proibição (incisos I, IV, V, VI, X, XI e XII), **sem multa**, e sem prejuízo da Lei 8.112, da Lei de Improbidade e da LAI (§ 3º). Vazamentos individuais ou acessos não autorizados podem ser objeto de **conciliação direta** entre controlador e titular; sem acordo, o controlador fica sujeito às sanções (§ 7º).",
                 "porque": "A lógica é a da regulação responsiva: começar pelo mais leve e subir conforme a resistência do regulado. Por isso as sanções mais duras exigem que outra já tenha sido aplicada, e cooperação e boas práticas reduzem a pena."
+              },
+              {
+                "t": "Multa diária: o que a intimação tem de dizer",
+                "texto": "O valor observa a **gravidade da falta** e a **extensão do dano** ou prejuízo, e a ANPD precisa **fundamentá-lo** (art. 54).",
+                "lista": [
+                  "a **descrição da obrigação** imposta;",
+                  "o **prazo razoável**, estipulado **pela ANPD**, e não pela lei;",
+                  "o **valor** da multa diária."
+                ],
+                "depois": "São os três itens mínimos da intimação (art. 54, parágrafo único).",
+                "atencao": "Deixar o prazo para outro ato não pode: ele vem **na própria intimação**.",
+                "itens": [
+                  "lx17-18",
+                  "lx4-13"
+                ]
+              },
+              {
+                "t": "Quem aplica: só a ANPD",
+                "texto": "As sanções da LGPD competem **exclusivamente** à ANPD. Em proteção de dados, as competências dela **prevalecem** sobre as correlatas de outros órgãos (art. 55-K).",
+                "par": [
+                  {
+                    "nao": "O Procon pode aplicar a multa da LGPD.",
+                    "sim": "O Procon aplica as sanções do **Código de Defesa do Consumidor**.",
+                    "porque": "A LGPD não afasta as sanções de outras leis (art. 52, § 2º); só reserva à ANPD as que ela mesma criou."
+                  }
+                ],
+                "itens": [
+                  "lx14-11"
+                ]
               }
             ]
           },
@@ -1935,13 +2095,16 @@
             "Multa simples: até 2% do faturamento no Brasil, sem tributos, limitada a R$ 50 milhões por infração.",
             "Suspensões e proibição só depois de outra sanção (II a VI) no mesmo caso.",
             "Multas vão para o Fundo de Defesa de Direitos Difusos.",
-            "Órgãos públicos não recebem multa."
+            "Órgãos públicos não recebem multa.",
+            "Intimação da multa diária: obrigação, prazo razoável e valor.",
+            "As sanções da LGPD são exclusivas da ANPD."
           ],
           "armadilhas": [
             "Dizer que o teto de R$ 50 milhões vale por ano ou por empresa, e não por infração.",
             "Dizer que a multa incide sobre o faturamento mundial.",
             "Aplicar suspensão ou proibição como primeira sanção.",
-            "Dizer que o valor das multas é receita da ANPD."
+            "Dizer que o valor das multas é receita da ANPD.",
+            "Dizer que a LGPD fixa o prazo de cumprimento na multa diária."
           ],
           "blocos": [
             "lgpd-52-54",
@@ -4644,7 +4807,9 @@
           "nome": "Teorias da regulação: interesse público, captura e escolha pública",
           "resumo": "Por que o regulador às vezes protege o regulado, e o que as regras de transparência fazem contra isso.",
           "simples": "Por que o Estado regula? A teoria do interesse público responde: para corrigir as falhas de mercado e proteger a sociedade. As teorias econômicas desconfiam: reguladores e políticos também agem por interesse próprio, e grupos organizados pedem regulação que os beneficie. O risco maior é a captura, quando a agência passa a servir ao setor que deveria regular; mandatos fixos, decisão colegiada, quarentena, transparência e participação social existem para dificultar isso.",
-          "artigos": [],
+          "artigos": [
+            "lgpd:50"
+          ],
           "licao": {
             "ideia": "A teoria do **interesse público** diz que se regula para corrigir falhas de mercado. As teorias **econômicas** (Stigler, Peltzman, escolha pública) mostram que regulador e políticos também agem por interesse próprio, e que o regulado pode **capturar** a agência.",
             "mapa": {
@@ -4755,6 +4920,224 @@
                 },
                 "mnemo": "O prof. Manuel Piñon resume: processos abertos de participação e AIR **reduzem o risco de captura**, porque tornam as discussões transparentes e documentadas.",
                 "atencao": "Autonomia protege contra o governo do momento; transparência e participação protegem contra o regulado. A banca costuma perguntar qual instrumento serve a qual risco."
+              },
+              {
+                "t": "Afinal, o que é regulação?",
+                "tabela": {
+                  "cab": [
+                    "Autor",
+                    "Ideia"
+                  ],
+                  "linhas": [
+                    [
+                      "**Selznick**",
+                      "controle **contínuo e focado**, exercido por **agência pública**, sobre atividades **valorizadas** pela comunidade"
+                    ],
+                    [
+                      "**Baldwin, Cave e Lodge**",
+                      "três sentidos: **conjunto de comandos**; influência **deliberada do Estado**; **toda** forma de influência social ou econômica"
+                    ],
+                    [
+                      "**Julia Black**",
+                      "tentativa contínua e focada de **alterar o comportamento** de outros segundo padrões, com intenção de produzir resultados"
+                    ]
+                  ]
+                },
+                "depois": "**Regulação descentrada** (Black). O Estado **não** tem o monopólio: conhecimento e poder estão espalhados entre atores públicos e privados, que dependem uns dos outros.",
+                "atencao": "Note a diferença: Selznick fala em **agência pública**; Black **não** limita a regulação ao Estado.",
+                "itens": [
+                  "rdx3-04",
+                  "rdx3-02"
+                ]
+              },
+              {
+                "t": "Do Estado que faz ao Estado que regula",
+                "texto": "**Majone** descreve a passagem do Estado **positivo**, que tem empresas e presta serviços, para o Estado **regulador**, que faz regras e supervisiona, em boa parte por **agências independentes**.",
+                "depois": "**Por que entregar a decisão a uma agência?** Por causa da **inconsistência temporal**: a política ótima quando foi anunciada deixa de ser a melhor na hora de cumprir, e o governante volta atrás. O investidor sabe disso e não investe.\n\n**A saída é o compromisso crível**: regra estável, contrato e regulador independente. Afastar a decisão do ciclo eleitoral **aumenta** a credibilidade.",
+                "atencao": "Mais **discricionariedade** para rever regras a cada eleição não resolve: é a própria origem do problema.",
+                "itens": [
+                  "rdx3-07",
+                  "rdx3-09"
+                ]
+              },
+              {
+                "t": "Stigler, Peltzman e a força dos pequenos grupos",
+                "texto": "**Por que poucos vencem muitos?** É a lógica da **ação coletiva** (Olson): grupo **pequeno**, com ganho **concentrado**, gasta menos para se organizar e ganha mais por membro. O consumidor perde pouco, e fica em casa.",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Stigler",
+                    "Peltzman"
+                  ],
+                  "linhas": [
+                    [
+                      "Quem ganha",
+                      "a **indústria** obtém a regulação e a usa a seu favor",
+                      "o regulador **reparte** ganhos entre produtores e consumidores"
+                    ],
+                    [
+                      "Preço resultante",
+                      "próximo do que a indústria quer",
+                      "**entre** o de monopólio e o de concorrência"
+                    ],
+                    [
+                      "Ciclo econômico",
+                      "—",
+                      "pesa a favor do **produtor** na depressão e do **consumidor** na expansão"
+                    ]
+                  ]
+                },
+                "depois": "**Escolha pública.** Ninguém vira altruísta ao entrar no Estado: o político busca **votos**; o burocrata, **orçamento e poder**.",
+                "itens": [
+                  "rdx5-09",
+                  "rt9-06",
+                  "rx5-24"
+                ]
+              },
+              {
+                "t": "Captura: a direção da seta, e sem propina",
+                "par": [
+                  {
+                    "nao": "Na captura, o Estado pressiona demais as empresas.",
+                    "sim": "Na captura, as **empresas** influenciam o **regulador**.",
+                    "porque": "A seta vai do regulado para o regulador. O item que inverte essa direção está errado."
+                  },
+                  {
+                    "nao": "Sem vantagem indevida, não há captura.",
+                    "sim": "Há captura **lícita**: o regulador passa a ver o mundo como o setor vê.",
+                    "porque": "Basta depender da informação do setor, ter a mesma visão ou pensar no emprego seguinte."
+                  }
+                ],
+                "lista": [
+                  "**Informacional**: a agência só conhece os números que o setor entrega.",
+                  "**Cognitiva** ou cultural: a mesma formação, a mesma visão de mundo.",
+                  "**Porta giratória**: o dirigente vem do setor e volta para ele."
+                ],
+                "itens": [
+                  "rv-w24",
+                  "reg-02"
+                ]
+              },
+              {
+                "t": "Modos de regular: do comando ao incentivo",
+                "tabela": {
+                  "cab": [
+                    "Modo",
+                    "O que o Estado faz"
+                  ],
+                  "linhas": [
+                    [
+                      "**Comando e controle**",
+                      "impõe conduta, fiscaliza e **pune**"
+                    ],
+                    [
+                      "Regra **prescritiva**",
+                      "diz o **meio**: \"instale este equipamento\""
+                    ],
+                    [
+                      "Padrão de **desempenho**",
+                      "diz o **resultado**: \"emita até tanto\"; a empresa escolhe o meio"
+                    ],
+                    [
+                      "Por **princípios**",
+                      "fixa objetivos gerais e deixa **margem** ao regulado"
+                    ],
+                    [
+                      "**Incentivos**",
+                      "tributo, subsídio, licença negociável"
+                    ],
+                    [
+                      "**Nudge** (empurrãozinho)",
+                      "muda a apresentação da escolha, **sem** proibir"
+                    ],
+                    [
+                      "**Autorregulação regulada**",
+                      "o setor cria regras, e o Estado **fixa parâmetros e supervisiona**, como nas boas práticas da LGPD (art. 50)"
+                    ]
+                  ]
+                },
+                "depois": "**Ex ante ou ex post?** Antes do dano, com regras de conduta, preço e acesso; ou depois, reprimindo o abuso. Na defesa da concorrência, o controle de **estruturas** (fusões) é **prévio**; o de **condutas** é que vem depois.",
+                "itens": [
+                  "rx3-19",
+                  "rx3-11",
+                  "rdx2-14"
+                ]
+              },
+              {
+                "t": "Regular preço, e também qualidade",
+                "texto": "No **monopólio natural**, o custo médio cai conforme a produção cresce (**economia de escala**), e uma empresa só produz mais barato que várias. Regula-se o preço para evitar **lucro extraordinário**. E também a **qualidade**: com preço travado, a empresa pode economizar piorando o serviço.",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Taxa de retorno",
+                    "Preço-teto (price cap)"
+                  ],
+                  "linhas": [
+                    [
+                      "A tarifa",
+                      "cobre os **custos** e remunera o capital",
+                      "tem um **limite**, reajustado com desconto de produtividade"
+                    ],
+                    [
+                      "Incentivo a cortar custo",
+                      "**fraco**",
+                      "**forte**: o que economizar fica com a empresa"
+                    ],
+                    [
+                      "Risco",
+                      "investir **demais**",
+                      "cortar a **qualidade**"
+                    ]
+                  ]
+                },
+                "depois": "**Principal e agente.** O regulador (principal) sabe **menos** que a empresa (agente) sobre custo e esforço. Daí os incentivos e o monitoramento.\n\n**Assimetria regulatória** é outra coisa: **concorrentes** do mesmo mercado sujeitos a **regras diferentes**. Pode ser de propósito, para ajudar quem está entrando, ou distorcer a competição.\n\n**Escala × escopo.** Escala é produzir **mais do mesmo**; escopo é produzir **bens diferentes juntos**.",
+                "itens": [
+                  "rv-g16",
+                  "rdx5-12",
+                  "rdx6-07"
+                ]
+              },
+              {
+                "t": "Falha de mercado não basta, falha de governo também não",
+                "texto": "Falha de mercado **não obriga** a regular, porque o governo também falha. Falha de governo **não obriga** a desregular. A lição é comparar alternativas **imperfeitas**, e é para isso que existe a análise de impacto.",
+                "tabela": {
+                  "cab": [
+                    "Ferramenta",
+                    "O que fixa ou calcula"
+                  ],
+                  "linhas": [
+                    [
+                      "**Tributo** pigouviano",
+                      "fixa o **preço**; a quantidade varia"
+                    ],
+                    [
+                      "**Licenças negociáveis** (cap and trade)",
+                      "fixa a **quantidade**; o preço varia"
+                    ],
+                    [
+                      "**Teorema de Coase**",
+                      "as partes negociam a solução, **se** os direitos forem bem definidos **e** os custos de transação, baixos"
+                    ],
+                    [
+                      "**Modelo de custo padrão**",
+                      "tempo e custo de cada obrigação de informar × **quantidade** de vezes"
+                    ],
+                    [
+                      "**One-in, one-out**",
+                      "norma nova que custa compensa com corte de custo **equivalente**, e não com a revogação de tudo"
+                    ],
+                    [
+                      "**Dissuasão** (Becker)",
+                      "depende da **probabilidade** de ser pego **e** do valor da sanção"
+                    ]
+                  ]
+                },
+                "atencao": "Vazamento com milhões de titulares é o caso típico em que Coase **não funciona**: reunir todo mundo custa mais que o dano.",
+                "itens": [
+                  "rdx4-14",
+                  "rdx2-06",
+                  "rd-31"
+                ]
               }
             ]
           },
@@ -4763,13 +5146,18 @@
             "Captura: a agência passa a servir ao setor regulado.",
             "Stigler: regulação é demandada por grupos organizados.",
             "Escolha pública: agentes públicos também maximizam interesse próprio (busca de renda).",
-            "Quarentena, mandatos, colegiado, transparência e participação reduzem a captura."
+            "Quarentena, mandatos, colegiado, transparência e participação reduzem a captura.",
+            "Peltzman: preço entre o de monopólio e o competitivo, porque o regulador equilibra os grupos.",
+            "Majone: agência independente aumenta a credibilidade dos compromissos.",
+            "Cap and trade fixa a quantidade; tributo pigouviano fixa o preço."
           ],
           "armadilhas": [
             "Dizer que captura exige corrupção.",
             "Atribuir à teoria do interesse público a ideia de que o regulador serve ao regulado.",
             "Confundir autonomia diante do governo com proteção contra o regulado.",
-            "Dizer que a quarentena dos dirigentes é de 1 ano: na Lei 9.986 é de 6 meses."
+            "Dizer que a quarentena dos dirigentes é de 1 ano: na Lei 9.986 é de 6 meses.",
+            "Inverter a captura: quem influencia é o regulado, não o regulador.",
+            "Dizer que padrão de desempenho impõe o equipamento a usar."
           ],
           "blocos": [
             "regulacao-teoria",
@@ -19925,7 +20313,22 @@
           "artigos": [
             "cf88:37",
             "lei13848:3",
-            "lgpd:55-A"
+            "lgpd:55-A",
+            "dl200:4",
+            "dl200:5",
+            "dl200:6",
+            "dl200:7",
+            "dl200:10",
+            "dl200:11",
+            "dl200:12",
+            "dl200:25",
+            "dl200:26",
+            "dl200:28",
+            "dl200:172",
+            "cf88:150",
+            "lei15352:9",
+            "lei13848:6",
+            "lei9784:13"
           ],
           "licao": {
             "ideia": "O Estado se organiza criando órgãos dentro de si (desconcentração) ou criando outras pessoas jurídicas (descentralização); dentro da mesma pessoa há hierarquia, entre pessoas diferentes só há vinculação.",
@@ -20051,6 +20454,192 @@
                 "t": "Agências reguladoras e a ANPD",
                 "texto": "Agência reguladora é autarquia de **regime especial**. A Lei 13.848/2019 (art. 3º) a caracteriza pela ausência de tutela ou de subordinação hierárquica, autonomia funcional, decisória, administrativa e financeira, e mandato fixo e estabilidade de seus dirigentes. A ANPD é autarquia de natureza especial, com autonomia técnica, decisória, administrativa e financeira (LGPD, art. 55-A, com a redação da Lei 15.352/2026).",
                 "porque": "O regime especial existe para proteger decisões técnicas de pressões políticas de curto prazo: dirigentes com mandato fixo não são demitidos por contrariar o governo, e a regulação ganha estabilidade para quem investe e para quem é regulado."
+              },
+              {
+                "t": "As definições do Decreto-Lei 200",
+                "lei": "dl200",
+                "texto": "A **administração direta** federal são os serviços integrados à **Presidência da República e aos ministérios** (art. 4º, I). A **indireta** são as entidades com personalidade própria: autarquias, empresas públicas, sociedades de economia mista e fundações públicas (art. 4º, II).",
+                "depois": "**A qual ministério a entidade se vincula?** Ao da área da sua **principal atividade** (art. 4º, parágrafo único). Atividade acessória não conta.\n\n**Quando nasce a fundação pública do decreto-lei?** Quando a **escritura pública** de constituição é inscrita no **Registro Civil de Pessoas Jurídicas** (art. 5º, § 3º). As **demais** regras do Código Civil sobre fundações **não** se aplicam a ela.",
+                "atencao": "O decreto-lei ainda diz que as estatais são \"criadas por lei\". Desde 1998, a Constituição reserva a **criação** por lei à **autarquia**; para empresa pública, sociedade de economia mista e fundação, a lei **autoriza** a instituição (CF, art. 37, XIX). Leia o enunciado: \"segundo o decreto-lei\" ou \"segundo a Constituição\"?",
+                "itens": [
+                  "dl-02",
+                  "dl-07-g",
+                  "w8oa-11"
+                ]
+              },
+              {
+                "t": "Cinco princípios e quatro instrumentos",
+                "lei": "dl200",
+                "tabela": {
+                  "cab": [
+                    "Princípios fundamentais (art. 6º)",
+                    "Instrumentos do planejamento (art. 7º)"
+                  ],
+                  "linhas": [
+                    [
+                      "**planejamento**",
+                      "plano geral de governo"
+                    ],
+                    [
+                      "**coordenação**",
+                      "programas gerais, setoriais e regionais **plurianuais**"
+                    ],
+                    [
+                      "**descentralização**",
+                      "orçamento-programa anual"
+                    ],
+                    [
+                      "**delegação de competência**",
+                      "programação financeira de desembolso"
+                    ],
+                    [
+                      "**controle**",
+                      ""
+                    ]
+                  ]
+                },
+                "mnemo": "Os princípios formam **PCDDC**: **P**lanejar, **C**oordenar, **D**escentralizar, **D**elegar, **C**ontrolar.",
+                "atencao": "A banca troca um deles por **hierarquia** ou por **centralização**. Nenhuma das duas está na lista.",
+                "itens": [
+                  "dl-10",
+                  "dl-25"
+                ]
+              },
+              {
+                "t": "Descentralizar, no Decreto-Lei 200: três planos",
+                "lei": "dl200",
+                "texto": "Aqui a palavra é mais **ampla** que na doutrina. O decreto-lei chama de descentralização até a divisão **dentro** da própria administração, que a doutrina chama de **desconcentração** (art. 10, § 1º).",
+                "tabela": {
+                  "cab": [
+                    "Para onde",
+                    "Como"
+                  ],
+                  "linhas": [
+                    [
+                      "**dentro** da Administração Federal",
+                      "separar o nível de **direção** do de **execução**"
+                    ],
+                    [
+                      "**unidades federadas**, se bem aparelhadas",
+                      "**convênio**"
+                    ],
+                    [
+                      "**órbita privada**",
+                      "**contratos ou concessões**"
+                    ]
+                  ]
+                },
+                "par": [
+                  {
+                    "nao": "A direção decide os casos individuais, e a execução fixa as normas.",
+                    "sim": "A **direção** fixa normas, critérios e programas; a **execução** decide os **casos individuais** (art. 10, §§ 3º e 4º).",
+                    "porque": "Quem está perto do fato e do público decide o caso; quem está no centro planeja e fica livre da rotina (art. 10, § 2º)."
+                  }
+                ],
+                "itens": [
+                  "w7oa-10",
+                  "w7oa-08",
+                  "w8oa-04"
+                ]
+              },
+              {
+                "t": "Programa local e execução indireta: as condições",
+                "lei": "dl200",
+                "lista": [
+                  "**Programa federal nitidamente local**: a execução deve ser delegada por **convênio** a órgãos estaduais ou municipais, **ressalvados** os casos de manifesta impraticabilidade ou inconveniência (art. 10, § 5º).",
+                  "**O órgão federal não sai de cena**: conserva a autoridade **normativa**, controla, fiscaliza e condiciona a liberação dos recursos (art. 10, § 6º).",
+                  "**Tarefas executivas**: para conter o crescimento da máquina, a Administração recorre à execução **indireta**, mediante contrato, sempre que possível (art. 10, § 7º)."
+                ],
+                "depois": "**Duas travas na execução indireta.** Tem de existir, na área, iniciativa privada **desenvolvida e capacitada**. E o critério cede ao **interesse público** e às conveniências da **segurança nacional** (art. 10, § 8º).",
+                "itens": [
+                  "w8oa-13",
+                  "w8oa-03",
+                  "w7oa-13"
+                ]
+              },
+              {
+                "t": "Delegação de competência: para aproximar, não para concentrar",
+                "lei": "dl200",
+                "texto": "A delegação é **instrumento de descentralização administrativa**: dá **rapidez e objetividade**, porque leva a decisão para perto dos fatos, das pessoas e dos problemas (art. 11).",
+                "depois": "**O ato tem de ser preciso** (art. 12, parágrafo único). Ele indica três coisas: quem **delega**, quem **recebe** e **quais atribuições**. \"As atribuições que julgar convenientes\" não serve.\n\n**E as proibições continuam.** Ato **normativo** não se delega, mesmo com publicação e prazo (Lei 9.784/1999, art. 13, I).",
+                "itens": [
+                  "dl-14",
+                  "dl-15",
+                  "bd-11"
+                ]
+              },
+              {
+                "t": "Supervisão ministerial: vigiar sem mandar",
+                "lei": "dl200",
+                "texto": "Entre ministério e entidade da indireta há **vinculação**. O controle é **finalístico**: o ministério acompanha os objetivos, mas não revê o ato por iniciativa própria nem dá ordem direta.",
+                "lista": [
+                  "**Objetivos gerais** (art. 25): observar a lei, executar os programas, avaliar dirigentes, fiscalizar o dinheiro público. E também **proteger** o supervisionado de **pressões ilegítimas** e fortalecer o **mérito**.",
+                  "**Na indireta** (art. 26): realização dos objetivos da entidade, harmonia com a política do governo, eficiência e **autonomia** da entidade.",
+                  "**Medidas** (art. 26, parágrafo único): indicar dirigentes, receber relatórios e balanços, aprovar contas, fazer auditoria e avaliação, e até **intervir**, por motivo de interesse público."
+                ],
+                "depois": "**Congresso pediu informação?** A entidade presta a qualquer momento, **por intermédio do ministro** (art. 28, II).\n\n**Órgão autônomo** é outra figura: serviço de pesquisa, ensino ou atividade industrial, comercial ou agrícola da administração **direta** que recebe autonomia administrativa e financeira no grau conveniente, **sem** virar pessoa jurídica (art. 172).",
+                "atencao": "A lista do art. 26 não é fechada: o regulamento pode prever **outras medidas** de supervisão.",
+                "itens": [
+                  "w8oa-14",
+                  "w8oa-10",
+                  "w8oa-05"
+                ]
+              },
+              {
+                "t": "Ser autarquia, na prática: o caso da ANPD",
+                "tabela": {
+                  "cab": [
+                    "Tema",
+                    "Regime"
+                  ],
+                  "linhas": [
+                    [
+                      "**Bens**",
+                      "públicos e **impenhoráveis**"
+                    ],
+                    [
+                      "**Dívida judicial**",
+                      "**precatório**, salvo pequeno valor"
+                    ],
+                    [
+                      "**Responsabilidade**",
+                      "objetiva, **com regresso** contra o agente que agiu com dolo ou culpa (CF, art. 37, § 6º)"
+                    ],
+                    [
+                      "**Impostos**",
+                      "imunidade recíproca sobre patrimônio, renda e serviços ligados às **finalidades essenciais** (CF, art. 150, § 2º)"
+                    ]
+                  ]
+                },
+                "depois": "**Cargos da ANPD.** Os **200** cargos de Especialista em Regulação de Proteção de Dados vieram da **transformação** de cargos vagos, sem aumento de despesa (Lei 15.352/2026, art. 9º).\n\n**Norma sem AIR não é norma sem explicação.** Se a agência dispensou a análise de impacto, precisa mostrar ao menos **nota técnica** ou documento equivalente que fundamente a proposta (Lei 13.848/2019, art. 6º, § 5º).",
+                "itens": [
+                  "da-org-08",
+                  "da-org-07",
+                  "da-org-09"
+                ]
+              },
+              {
+                "t": "Quem colabora, mas está fora: o terceiro setor",
+                "tabela": {
+                  "cab": [
+                    "Entidade",
+                    "Ajuste com o Estado"
+                  ],
+                  "linhas": [
+                    [
+                      "**Organização social** (OS)",
+                      "**contrato de gestão**"
+                    ],
+                    [
+                      "**OSCIP**",
+                      "**termo de parceria**"
+                    ]
+                  ]
+                },
+                "texto": "São entidades **privadas, sem fins lucrativos**, que atuam em atividades de interesse público. Recebem uma **qualificação** do poder público, mas **não integram** a administração indireta.",
+                "itens": [
+                  "ad3-16"
+                ]
               }
             ]
           },
@@ -20059,13 +20648,19 @@
             "Órgão não tem personalidade jurídica.",
             "Entre administração direta e indireta: vinculação, nunca hierarquia.",
             "Autarquia é criada por lei; estatais e fundações privadas têm criação autorizada por lei.",
-            "Agência reguladora: autarquia de regime especial, sem tutela nem subordinação, dirigentes com mandato."
+            "Agência reguladora: autarquia de regime especial, sem tutela nem subordinação, dirigentes com mandato.",
+            "Decreto-Lei 200, cinco princípios: planejamento, coordenação, descentralização, delegação de competência e controle.",
+            "Unidade federada, convênio; órbita privada, contrato ou concessão.",
+            "A direção fixa normas; a execução decide casos individuais."
           ],
           "armadilhas": [
             "Confundir descentralização com desconcentração.",
             "Afirmar hierarquia entre ministério e agência reguladora (ANAC 2024, item 14).",
             "Dizer que sociedade de economia mista pode ter qualquer forma societária.",
-            "Atribuir personalidade jurídica a ministérios e secretarias."
+            "Atribuir personalidade jurídica a ministérios e secretarias.",
+            "Trocar convênio (entes) por contrato ou concessão (particulares).",
+            "Incluir a hierarquia entre os princípios do Decreto-Lei 200.",
+            "Dizer que todo o Código Civil se aplica à fundação pública do Decreto-Lei 200."
           ]
         },
         {
@@ -20075,7 +20670,27 @@
           "simples": "Os poderes da Administração são ferramentas para cumprir deveres: por isso se fala em poder-dever. O hierárquico organiza e dá ordens dentro da estrutura; o disciplinar pune servidores e quem tem vínculo especial com a Administração; o regulamentar detalha a lei para que ela seja cumprida, sem criar obrigação nova; e o poder de polícia limita a liberdade e a propriedade em nome do interesse público, como ao fiscalizar e multar. Usar um poder fora da competência ou para outro fim é abuso de poder.",
           "artigos": [
             "cf88:84",
-            "lgpd:55-J"
+            "lgpd:55-J",
+            "lei9784:12",
+            "lei9784:13",
+            "lei9784:14",
+            "lei9784:15",
+            "lei9784:45",
+            "dl200:170",
+            "lei8112:129",
+            "lei8112:130",
+            "lei8112:141",
+            "lei8112:143",
+            "cf88:87",
+            "lei13848:5",
+            "lei13848:32",
+            "lgpd:52",
+            "res1:15",
+            "lei9873:1",
+            "lei9873:1-A",
+            "lei9873:2",
+            "lei9873:2-A",
+            "lei9873:5"
           ],
           "licao": {
             "ideia": "Poderes administrativos são ferramentas para cumprir deveres (poder-dever): cada um serve a uma finalidade, e usá-lo fora da competência ou para outro fim é abuso.",
@@ -20198,6 +20813,226 @@
                 },
                 "depois": "Os dois tornam o ato ilegal e controlável pelo Judiciário.",
                 "ex": "Remover um servidor para outra cidade como castigo. A remoção existe para atender à necessidade do serviço; a autoridade tem competência, mas usou o ato para punir. É desvio de finalidade."
+              },
+              {
+                "t": "Hierárquico por dentro: delegar e avocar",
+                "lei": "lei9784",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Delegar",
+                    "Avocar"
+                  ],
+                  "linhas": [
+                    [
+                      "O que é",
+                      "passar **parte** da competência a outro",
+                      "chamar para si competência de outro"
+                    ],
+                    [
+                      "Precisa de hierarquia?",
+                      "**não**: vale para órgão não subordinado (art. 12)",
+                      "**sim**: só de órgão **inferior** (art. 15)"
+                    ],
+                    [
+                      "Regime",
+                      "possível quando conveniente, sem impedimento legal; revogável a qualquer tempo (art. 14)",
+                      "**excepcional**, **temporária** e com motivos relevantes justificados"
+                    ]
+                  ]
+                },
+                "depois": "**O que nunca se delega** (art. 13): ato **normativo**, decisão de **recurso** administrativo e matéria de competência **exclusiva**.\n\n**Colegiado** pode delegar ao seu presidente (art. 12, parágrafo único), mas as três proibições continuam. Por isso, conselho diretor não delega ao presidente o julgamento de recursos.",
+                "atencao": "Há uma avocação mais larga no Decreto-Lei 200/1967: o **Presidente da República**, por motivo relevante de interesse público, pode avocar e decidir **qualquer assunto** da Administração Federal (Decreto-Lei 200/1967, art. 170).",
+                "itens": [
+                  "w7pp-02",
+                  "w7pp-11",
+                  "w8pp-15"
+                ]
+              },
+              {
+                "t": "Disciplinar por dentro: quem pune, e com quê",
+                "lei": "lei8112",
+                "texto": "Apurar não é escolha. A autoridade que tem **ciência** da irregularidade é **obrigada** a promover a apuração **imediata** (art. 143). A margem que existe está na pena, e mesmo ela é limitada pela lei.",
+                "tabela": {
+                  "cab": [
+                    "Penalidade",
+                    "Quem aplica (art. 141)"
+                  ],
+                  "linhas": [
+                    [
+                      "Advertência, ou suspensão de **até 30 dias**",
+                      "chefe da repartição e outras autoridades, conforme o regimento"
+                    ],
+                    [
+                      "Suspensão **acima de 30 dias**",
+                      "autoridade **imediatamente inferior** às do topo"
+                    ],
+                    [
+                      "**Demissão** e cassação de aposentadoria ou disponibilidade",
+                      "Presidente da República, presidentes das Casas do Legislativo e dos tribunais federais, procurador-geral da República"
+                    ],
+                    [
+                      "**Destituição** de cargo em comissão",
+                      "quem fez a **nomeação**"
+                    ]
+                  ]
+                },
+                "lista": [
+                  "**Advertência** (art. 129): por **escrito**; proibições mais leves e dever funcional descumprido, se não couber pena maior.",
+                  "**Suspensão** (art. 130): no máximo **90 dias**.",
+                  "**Multa** não é pena autônoma: é a suspensão **convertida**, por conveniência do serviço, em 50% por dia, e o servidor **continua trabalhando** (art. 130, § 2º)."
+                ],
+                "itens": [
+                  "w7pp-04",
+                  "w8pp-16",
+                  "w8pp-20"
+                ]
+              },
+              {
+                "t": "Regulamentar e normativo: quem edita o quê",
+                "tabela": {
+                  "cab": [
+                    "Quem",
+                    "Ato",
+                    "Limite"
+                  ],
+                  "linhas": [
+                    [
+                      "Presidente da República",
+                      "**decreto** e regulamento (CF, art. 84, IV)",
+                      "fiel execução da lei"
+                    ],
+                    [
+                      "Ministro de Estado",
+                      "**instruções** para executar leis, decretos e regulamentos (CF, art. 87, parágrafo único, II)",
+                      "competência **própria**: não precisa de delegação"
+                    ],
+                    [
+                      "Agência reguladora",
+                      "ato geral e abstrato, de caráter **técnico** (ADI 4.874)",
+                      "não inova de forma **primária** na ordem jurídica"
+                    ]
+                  ]
+                },
+                "texto": "Na agência, a pergunta certa é: a resolução **detalha** um dever que a lei já impôs ou **cria** um dever novo? Detalhar com parâmetro técnico, pode. Criar do nada, não.",
+                "depois": "**Motivar sempre.** A agência indica os pressupostos de fato e de direito das suas decisões, **inclusive quando decide não editar** a norma (Lei 13.848/2019, art. 5º).\n\n**Regulamento da ANPD** exige as duas coisas: **consulta e audiência públicas** e **análise de impacto regulatório** (LGPD, art. 55-J, § 2º). Uma não substitui a outra. E, ao impor condicionantes ao tratamento privado, a ANPD observa a **mínima intervenção** (LGPD, art. 55-J, § 1º).",
+                "itens": [
+                  "w8pp-10",
+                  "w8pp-19",
+                  "da-pod-17"
+                ]
+              },
+              {
+                "t": "Polícia administrativa × polícia judiciária",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Administrativa",
+                    "Judiciária"
+                  ],
+                  "linhas": [
+                    [
+                      "Incide sobre",
+                      "**bens, direitos e atividades**",
+                      "**pessoas**"
+                    ],
+                    [
+                      "Ilícito",
+                      "administrativo",
+                      "penal"
+                    ],
+                    [
+                      "Quem exerce",
+                      "vários órgãos e entidades, como a ANPD",
+                      "corporações especializadas, como a Polícia Civil"
+                    ]
+                  ]
+                },
+                "depois": "**Duas formas de agir.** O poder de polícia aparece em ato **normativo** (uma resolução) e em ato **concreto** (a fiscalização, a multa).\n\n**Licença × autorização.** A licença é **vinculada** e definitiva; a autorização, **discricionária** e precária. \"Definitiva\" só afasta a revogação por conveniência: licença **ilegal** pode ser anulada.\n\n**Exercício regular** pede três coisas juntas: órgão **competente**, limites da **lei** e **processo legal**.",
+                "atencao": "Autoexecutório não quer dizer \"sem processo\". Na LGPD, sanção só depois de procedimento com **ampla defesa** (LGPD, art. 52, § 1º). O que pode vir antes é a **medida cautelar**, com risco iminente e motivação (Lei 9.784/1999, art. 45): ela não pune, só contém o dano.",
+                "itens": [
+                  "da-pod-13",
+                  "pol-05",
+                  "pol-15"
+                ]
+              },
+              {
+                "t": "Fiscalizar não é só punir",
+                "lista": [
+                  "**Orientação**: economia, conscientização e educação (Res. 1/2021, art. 15, § 2º).",
+                  "**Prevenção**: solução construída em diálogo, para reconduzir à conformidade.",
+                  "**Repressão**: a atuação **coercitiva**, que interrompe o dano e pune."
+                ],
+                "depois": "**Termo de ajustamento de conduta.** As agências podem celebrá-lo com força de título executivo **extrajudicial**, e as sanções pelos mesmos fatos ficam suspensas enquanto ele vigora (Lei 13.848/2019, art. 32).\n\n**E se o Estado não fiscalizou?** No caso dos fogos de artifício, o STF só admite a responsabilidade do Estado se ele violou um **dever específico** de agir: deu licença sem as cautelas legais ou conhecia a irregularidade (Tema 366).",
+                "itens": [
+                  "da-pod-24",
+                  "da-pod-22"
+                ]
+              },
+              {
+                "t": "Prescrição da punição: Lei 9.873/1999",
+                "lei": "lei9873",
+                "tabela": {
+                  "cab": [
+                    "Situação",
+                    "Prazo"
+                  ],
+                  "linhas": [
+                    [
+                      "**Punir** (art. 1º)",
+                      "**5 anos** da prática do ato; na infração permanente ou continuada, do dia em que **cessou**"
+                    ],
+                    [
+                      "Processo **parado** à espera de julgamento ou despacho (art. 1º, § 1º)",
+                      "mais de **3 anos**: prescrição intercorrente"
+                    ],
+                    [
+                      "O fato também é **crime** (art. 1º, § 2º)",
+                      "o prazo da **lei penal**"
+                    ],
+                    [
+                      "**Cobrar** a multa (art. 1º-A)",
+                      "**5 anos** da constituição definitiva do crédito"
+                    ]
+                  ]
+                },
+                "itens": [
+                  "pol-18",
+                  "dx1-23"
+                ]
+              },
+              {
+                "t": "O que faz o prazo recomeçar",
+                "lei": "lei9873",
+                "lista": [
+                  "**Interrompe a punição** (art. 2º): notificação ou citação, inclusive por edital; **ato inequívoco de apuração**; decisão condenatória recorrível; tentativa expressa de conciliação.",
+                  "**Interrompe a cobrança** (art. 2º-A): despacho do juiz que ordena a citação; protesto judicial; ato judicial que constitua em mora; reconhecimento do débito; tentativa de conciliação."
+                ],
+                "atencao": "Os autos parados são arquivados **de ofício ou** a pedido, e quem deixou parar pode responder. A lei **não vale** para infração **funcional** nem para processo **tributário** (art. 5º).",
+                "itens": [
+                  "w8pp-13"
+                ]
+              },
+              {
+                "t": "Abuso de poder nos casos difíceis",
+                "par": [
+                  {
+                    "nao": "Se a infração existia mesmo, não há desvio de finalidade.",
+                    "sim": "O fiscal que interdita por **vingança** age com desvio, ainda que a infração exista.",
+                    "porque": "Motivo e finalidade são elementos diferentes: o motivo era verdadeiro, mas o fim foi outro."
+                  },
+                  {
+                    "nao": "Quem queria proteger o consumidor não abusou do poder.",
+                    "sim": "Fiscal que só podia advertir e **multou** cometeu **excesso**, mesmo com boa intenção.",
+                    "porque": "Excesso é problema de competência; a intenção não cria competência."
+                  }
+                ],
+                "depois": "**Omissão também é abuso.** A autoridade pode ter liberdade para deferir ou negar, mas não para **se calar** depois do prazo.\n\n**Excesso tem conserto?** Em regra, sim: a autoridade competente pode **convalidar**, se a competência não era **exclusiva** nem definida pela **matéria** e se não houve lesão ao interesse público nem a terceiros.",
+                "itens": [
+                  "v47-01",
+                  "v47-03",
+                  "eda-08"
+                ]
               }
             ]
           },
@@ -20206,13 +21041,19 @@
             "Regulamentar: fiel execução da lei, sem inovar; decreto autônomo só no art. 84, VI.",
             "Ciclo de polícia: ordem, consentimento, fiscalização, sanção; ordem indelegável.",
             "Excesso de poder: incompetência. Desvio de finalidade: fim diverso.",
-            "Recurso administrativo vem do direito de petição e da autotutela, não do poder de polícia."
+            "Recurso administrativo vem do direito de petição e da autotutela, não do poder de polícia.",
+            "Delegar dispensa hierarquia; avocar exige órgão inferior, e é excepcional e temporário.",
+            "Não se delega ato normativo, recurso nem competência exclusiva.",
+            "Prescrição: 5 anos para punir, 3 anos parado, 5 anos para executar a multa."
           ],
           "armadilhas": [
             "Dizer que todas as fases do poder de polícia são delegáveis (TRF6 2025, item 57).",
             "Dizer que o poder disciplinar alcança qualquer particular, sem vínculo especial.",
             "Confundir poder disciplinar com poder punitivo penal do Estado.",
-            "Dizer que regulamento pode criar obrigação não prevista em lei."
+            "Dizer que regulamento pode criar obrigação não prevista em lei.",
+            "Dizer que avocação pode alcançar órgão não subordinado, como a delegação.",
+            "Dizer que autos prescritos pela paralisação só são arquivados a pedido do interessado.",
+            "Dizer que o TAC das agências é título executivo judicial."
           ]
         },
         {
@@ -25064,6 +25905,124 @@
                 "t": "Termo de ajustamento de conduta (art. 43)",
                 "texto": "O interessado propõe o TAC à Coordenação-Geral de Fiscalização, e a proposta vai ao Conselho Diretor. O processo fica suspenso a partir da assinatura do termo e é arquivado quando ele é cumprido integralmente.",
                 "atencao": "Processo que resultou em sanção pode ser revisto a qualquer tempo, a pedido ou de ofício, quando surgirem fatos novos ou circunstâncias relevantes que mostrem a inadequação da sanção (art. 68)."
+              },
+              {
+                "t": "O degrau anterior: orientar e prevenir",
+                "texto": "Antes de punir, a ANPD tem três atividades que **não são sanção**: monitoramento, orientação e prevenção (art. 15).",
+                "tabela": {
+                  "cab": [
+                    "Atividade",
+                    "Medidas"
+                  ],
+                  "linhas": [
+                    [
+                      "**Orientação** (arts. 27 e 29)",
+                      "guias, modelos, autoavaliação, cursos, programa de governança. Alcança agentes, **titulares** e demais interessados"
+                    ],
+                    [
+                      "**Prevenção** (arts. 30 a 36)",
+                      "divulgação de informações, **aviso**, **solicitação de regularização** ou **informe**, **plano de conformidade**"
+                    ]
+                  ]
+                },
+                "atencao": "Aviso **não é** advertência. Medida preventiva não é sanção (art. 31). Mas ignorá-la permite a **progressão** para a repressão e vira **agravante** (art. 32, § 2º).",
+                "itens": [
+                  "r1x-13",
+                  "f1k-04"
+                ]
+              },
+              {
+                "t": "As medidas, uma a uma",
+                "lista": [
+                  "**Os regulados podem sugerir** medidas de orientação, e a ANPD avalia (art. 29, § 2º).",
+                  "**Divulgação** (art. 33): a ANPD publica dados de desempenho, como a taxa de pedidos atendidos, e pode **determinar** que o agente divulgue os seus.",
+                  "**Aviso** (art. 34): descreve a situação para o agente saber o que corrigir.",
+                  "**Informe** é a versão para **órgão público**; a solicitação de regularização tem prazo, prorrogável **uma vez** (art. 35)."
+                ],
+                "itens": [
+                  "r1x-12"
+                ]
+              },
+              {
+                "t": "Durante a fiscalização: deveres, pedidos e interessados",
+                "lista": [
+                  "**Deveres do regulado** (art. 5º): entregar documentos, abrir instalações e sistemas, submeter-se a auditoria. Descumprir pode ser **obstrução** e leva a medida repressiva (art. 6º).",
+                  "**Requerimentos de titulares** (art. 26): a regra é a análise **agregada**, com providências padronizadas. Análise individual é **exceção**, por decisão motivada.",
+                  "**Interessados** (art. 13): o rol segue a Lei 9.784, e inclui as **instituições acadêmicas** quanto a direitos difusos.",
+                  "**Prioridade** (art. 14): nas hipóteses legais, **a pedido** e com prova dos requisitos; os autos recebem identificação própria."
+                ],
+                "itens": [
+                  "r1x-09",
+                  "r1x-06"
+                ]
+              },
+              {
+                "t": "Intimação: quando o prazo começa",
+                "tabela": {
+                  "cab": [
+                    "Meio (art. 12)",
+                    "Ciência oficial"
+                  ],
+                  "linhas": [
+                    [
+                      "**Eletrônico**",
+                      "na **consulta**; sem consulta, **dez dias úteis** após o envio"
+                    ],
+                    [
+                      "**Postal**",
+                      "no recebimento do AR"
+                    ],
+                    [
+                      "**Pessoal**",
+                      "na ciência; se houver recusa, na data declarada pelo servidor"
+                    ],
+                    [
+                      "**Edital**",
+                      "na data da **publicação**"
+                    ]
+                  ]
+                },
+                "atencao": "Edital cabe se a via postal falhou ou o endereço é desconhecido ou incerto, com certidão nos autos. E ele sai no **Diário Oficial da União**, não no site da ANPD (art. 12, § 1º). O processo **não** fica suspenso à espera.",
+                "itens": [
+                  "r1cx-11",
+                  "r1cx-12"
+                ]
+              },
+              {
+                "t": "Provas: o que a ANPD pode fazer",
+                "lista": [
+                  "**Diligências e novas provas** a qualquer momento, **mesmo** correndo o prazo de defesa, com contraditório (art. 48).",
+                  "**Prova emprestada** de outro processo, administrativo ou judicial, **inclusive de autoridade estrangeira** (art. 48, § 4º).",
+                  "**Indeferir** pedido de prova do autuado (art. 51).",
+                  "**Terceiro interessado** com representatividade: recebe o processo **no estado em que está**, e a decisão que o admite ou não é **irrecorrível** (art. 49)."
+                ],
+                "depois": "**Surgiu prova nova entre a defesa e a instrução?** O autuado tem **dez dias úteis** para se manifestar, antes do relatório (art. 53).",
+                "itens": [
+                  "anx1-02",
+                  "r1cx-08",
+                  "anx1-01"
+                ]
+              },
+              {
+                "t": "Julgar junto, recorrer, cobrar",
+                "lista": [
+                  "**Julgamento conjunto** (art. 57): basta o **risco de decisões conflitantes**, mesmo **sem conexão**, na primeira instância ou no recurso.",
+                  "**Arquivou?** O **terceiro interessado** habilitado é informado e pode recorrer ao Conselho Diretor em **dez dias úteis** (art. 59).",
+                  "**O relator** pode ouvir a assessoria jurídica ou outros órgãos da ANPD (art. 64).",
+                  "**Multa não paga** depois do trânsito em julgado: **cobrança e execução** (art. 56, parágrafo único), com Cadin e Dívida Ativa (art. 67)."
+                ],
+                "par": [
+                  {
+                    "nao": "O recurso nunca pode piorar a situação de quem recorreu.",
+                    "sim": "No **Conselho Diretor**, pode: se houver risco de **gravame**, o recorrente é intimado e tem até **dez dias úteis** para alegar (art. 65, § 1º).",
+                    "porque": "A proibição de agravar é da **reconsideração** pela primeira instância (art. 62, § 2º)."
+                  }
+                ],
+                "itens": [
+                  "r1cx-06",
+                  "f1k-08",
+                  "f1k-12"
+                ]
               }
             ]
           },
@@ -25072,13 +26031,19 @@
             "Defesa e recurso: 10 dias úteis cada; o recurso vai ao Conselho Diretor.",
             "Primeira instância: Coordenação-Geral de Fiscalização.",
             "Reconsideração não pode agravar a sanção; se a afastar por inteiro, há reexame necessário.",
-            "TAC: suspende o processo a partir da assinatura e leva ao arquivamento quando cumprido."
+            "TAC: suspende o processo a partir da assinatura e leva ao arquivamento quando cumprido.",
+            "Aviso, solicitação de regularização e plano de conformidade são medidas preventivas, não sanções.",
+            "Edital sai no Diário Oficial da União.",
+            "Julgamento conjunto dispensa conexão."
           ],
           "armadilhas": [
             "Dizer que o recurso suspende a decisão inteira, e não só a matéria contestada.",
             "Atribuir a decisão de primeira instância ao Conselho Diretor.",
             "Afirmar que, sem defesa, o processo não segue para o relatório de instrução.",
-            "Tratar o procedimento preparatório como etapa obrigatória antes do processo."
+            "Tratar o procedimento preparatório como etapa obrigatória antes do processo.",
+            "Equiparar o aviso à advertência da LGPD.",
+            "Dizer que prova de autoridade estrangeira é inadmissível.",
+            "Dizer que terceiro interessado não recorre do arquivamento."
           ],
           "artigos": [
             "res1:37",
@@ -25095,7 +26060,33 @@
             "res1:60",
             "res1:61",
             "res1:62",
-            "res1:68"
+            "res1:68",
+            "res1:5",
+            "res1:6",
+            "res1:12",
+            "res1:13",
+            "res1:14",
+            "res1:15",
+            "res1:26",
+            "res1:27",
+            "res1:29",
+            "res1:30",
+            "res1:31",
+            "res1:32",
+            "res1:33",
+            "res1:34",
+            "res1:35",
+            "res1:36",
+            "res1:48",
+            "res1:49",
+            "res1:51",
+            "res1:53",
+            "res1:56",
+            "res1:57",
+            "res1:59",
+            "res1:64",
+            "res1:65",
+            "res1:67"
           ],
           "blocos": [
             "res-1-2021"
@@ -25191,6 +26182,141 @@
               {
                 "t": "Depois da decisão",
                 "texto": "A multa é paga em até **20 dias úteis** da ciência oficial da decisão, com prazo em dobro para agentes de pequeno porte (art. 17). Quem renuncia expressamente ao recurso e paga no prazo tem **redução de 25%** (art. 18). No atraso, incidem juros pela Selic e multa de mora de 0,33% ao dia, limitada a 20% (art. 17, § 3º)."
+              },
+              {
+                "t": "Antes de qualquer sanção",
+                "lista": [
+                  "**Processo e decisão fundamentada** (art. 4º): com ampla defesa, contraditório e devido processo. Confissão do infrator **não dispensa** o processo.",
+                  "**Vários infratores** (art. 4º, parágrafo único): sanção **individualizada** para cada um, e não uma multa única e solidária.",
+                  "**Gradação** (art. 5º): de forma gradativa, isolada ou cumulativa.",
+                  "**Descumpriu a sanção, ou não regularizou no prazo?** A ANPD **progride** para sanção mais grave (art. 5º, § 2º)."
+                ],
+                "depois": "**Prazos e intimações** (art. 6º) não são próprios deste regulamento: seguem o regulamento de fiscalização, a Resolução nº 1/2021.\n\n**Processos antigos.** As regras valeram também para os processos **em curso** quando o regulamento entrou em vigor, sem depender de concordância do autuado (art. 28).",
+                "itens": [
+                  "r4x-14",
+                  "lx9-02",
+                  "r4y-10"
+                ]
+              },
+              {
+                "t": "Publicização: o infrator conta, e paga",
+                "texto": "É a divulgação da infração **pelo próprio infrator**, depois de apurada e **confirmada** (art. 20, § 1º). A ANPD decide considerando a relevância e o **interesse público** da matéria.",
+                "lista": [
+                  "A decisão indica **teor, meio, duração e prazo** (art. 20, § 2º).",
+                  "O custo é **exclusivo** do infrator, mesmo que ele preferisse um veículo mais barato (art. 20, § 3º)."
+                ],
+                "atencao": "Não confunda com a publicação da decisão no **Diário Oficial**: aquilo é publicidade do ato administrativo, e não sanção (art. 21).",
+                "itens": [
+                  "r4-28",
+                  "lx9-09"
+                ]
+              },
+              {
+                "t": "Bloqueio × eliminação",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Bloqueio (art. 22)",
+                    "Eliminação (art. 23)"
+                  ],
+                  "linhas": [
+                    [
+                      "O que acontece",
+                      "o tratamento é **suspenso** e os dados ficam **guardados**",
+                      "os dados são **excluídos**, por qualquer procedimento"
+                    ],
+                    [
+                      "Duração",
+                      "**temporário**, até regularizar",
+                      "definitiva"
+                    ],
+                    [
+                      "Como termina",
+                      "o infrator **comprova** a regularização e a ANPD **autoriza** o desbloqueio",
+                      "—"
+                    ]
+                  ]
+                },
+                "depois": "**Nos dois casos**, o infrator avisa **imediatamente** os agentes com quem compartilhou os dados, para que façam o mesmo. A exceção é a comunicação comprovadamente **impossível** ou de **esforço desproporcional**, e quem avalia isso é a **ANPD**, não o infrator (arts. 22, § 2º, e 23, § 2º).",
+                "itens": [
+                  "r4-31",
+                  "r4z-10",
+                  "lx9-12"
+                ]
+              },
+              {
+                "t": "Suspensões e proibição: o topo da escala",
+                "tabela": {
+                  "cab": [
+                    "Sanção",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "**Suspensão parcial do banco de dados** (art. 24)",
+                      "até **6 meses, prorrogável por igual período**; quem prova a regularização é o **infrator**"
+                    ],
+                    [
+                      "**Suspensão da atividade de tratamento** (art. 25)",
+                      "o mesmo prazo: até **6 meses, prorrogável por igual período**"
+                    ],
+                    [
+                      "**Proibição** parcial ou total (art. 26)",
+                      "cabe em **três** hipóteses, e basta **uma**"
+                    ]
+                  ]
+                },
+                "depois": "**As três só vêm depois** de já imposta, no mesmo caso, ao menos uma destas: multa simples, multa diária, publicização, bloqueio ou eliminação. **Advertência não conta** (art. 3º, § 1º).\n\nHavendo regulador setorial com poder de sanção, a ANPD lhe dá ciência, e ele tem até **20 dias úteis**, prorrogáveis uma vez, para se manifestar. Passado o prazo, o processo **segue** (art. 3º, § 3º).",
+                "itens": [
+                  "lx9-14",
+                  "sx-21"
+                ]
+              },
+              {
+                "t": "Proibir de tratar dados: as três portas",
+                "texto": "A proibição parcial ou total (art. 26) cabe em **qualquer uma** destas hipóteses:",
+                "lista": [
+                  "**Reincidência** em infração punida com uma das suspensões.",
+                  "Tratamento com **fins ilícitos** ou **sem hipótese legal**.",
+                  "Infrator que **perdeu** ou não atende as **condições técnicas e operacionais**."
+                ],
+                "atencao": "Proibir **não exige** reincidência: essa é só a primeira das três hipóteses.",
+                "itens": [
+                  "r4y-08"
+                ]
+              },
+              {
+                "t": "Pagar não é desistir",
+                "texto": "Quem paga depois de intimado **continua podendo recorrer** (art. 19). Se o recurso for provido, a multa volta **corrigida pela Selic**.",
+                "par": [
+                  {
+                    "nao": "Pagou a multa, renunciou ao recurso.",
+                    "sim": "A renúncia que dá **25% de desconto** é **expressa** (art. 18).",
+                    "porque": "São duas escolhas separadas: pagar, e abrir mão do recurso. Só a segunda vale o desconto."
+                  }
+                ],
+                "itens": [
+                  "sc-23",
+                  "lx9-06"
+                ]
+              },
+              {
+                "t": "A válvula: quando o cálculo fica injusto",
+                "texto": "O resultado da conta pode ficar desproporcional à gravidade. Nesse caso, a ANPD pode **afastar a metodologia** da multa ou **trocar a sanção por outra** do regulamento (art. 27). Uma multa alta demais pode virar advertência.",
+                "lista": [
+                  "a **necessidade** e a **adequação** da medida",
+                  "a **desproporcionalidade** constatada",
+                  "o **interesse público** a proteger",
+                  "os **parâmetros** adotados",
+                  "as **consequências práticas** da decisão"
+                ],
+                "depois": "Essa é a lista do que a decisão tem de demonstrar. Faltou um elemento, a fundamentação está incompleta.",
+                "atencao": "Não vale decidir com base em **valores jurídicos abstratos** (art. 27, parágrafo único). É a mesma ideia da LINDB.",
+                "itens": [
+                  "lx9-16",
+                  "rsx-07",
+                  "rsx-08"
+                ]
               }
             ]
           },
@@ -25199,13 +26325,18 @@
             "Agravantes: 10% até 40%; 5% até 20%; 20% até 80%; 30% até 90%, somados entre si.",
             "Atenuante de cessação: 75%, 50% ou 30%, conforme o momento.",
             "Teto: 2% do faturamento no Brasil no último exercício, excluídos os tributos, ou R$ 50 milhões.",
-            "Renúncia ao recurso com pagamento no prazo: 25% de redução."
+            "Renúncia ao recurso com pagamento no prazo: 25% de redução.",
+            "Bloqueio guarda; eliminação apaga. Nos dois, o infrator avisa quem recebeu os dados.",
+            "As duas suspensões: até 6 meses, prorrogáveis por igual período.",
+            "Pagar a multa não impede o recurso; provido, a restituição vem com Selic."
           ],
           "armadilhas": [
             "Trocar os percentuais da reincidência específica (10% até 40%) e da genérica (5% até 20%).",
             "Dizer que toda infração com dado sensível é grave: é preciso também a hipótese da média, afetar significativamente direitos.",
             "Aceitar como atenuante a cessação feita só para cumprir ordem administrativa ou judicial.",
-            "Aplicar multa a órgão público: as multas não estão entre as sanções aplicáveis a ele (art. 52, § 3º, da LGPD)."
+            "Aplicar multa a órgão público: as multas não estão entre as sanções aplicáveis a ele (art. 52, § 3º, da LGPD).",
+            "Dizer que a proibição de tratar dados sempre exige reincidência.",
+            "Dizer que o próprio infrator decide se a comunicação aos parceiros é desproporcional."
           ],
           "artigos": [
             "res4:2",
@@ -25216,7 +26347,21 @@
             "res4:13",
             "res4:15",
             "res4:17",
-            "res4:18"
+            "res4:18",
+            "res4:3",
+            "res4:4",
+            "res4:5",
+            "res4:6",
+            "res4:19",
+            "res4:20",
+            "res4:21",
+            "res4:22",
+            "res4:23",
+            "res4:24",
+            "res4:25",
+            "res4:26",
+            "res4:27",
+            "res4:28"
           ],
           "blocos": [
             "res-4-2023"
@@ -26202,7 +27347,7 @@
           "resumo": "Teste de balanceamento em 3 fases (LIA), cookies necessários vs. publicitários, dark patterns e web scraping.",
           "simples": "Os Guias da ANPD mostram como a autoridade interpreta a LGPD na prática: o teste de 3 passos do legítimo interesse, a proibição de banners de cookies sem botão de rejeitar no primeiro nível e os limites para treinar IA com dados da internet.",
           "licao": {
-            "ideia": "Os **Guias Orientativos da ANPD** consolidam a interpretação oficial da autoridade: (1) **Legítimo Interesse** exige teste em 3 fases (Finalidade concreta, Necessidade/minimização e Balanceamento/expectativas legítimas + opt-out) e nunca cabe para dados sensíveis; (2) **Cookies** estritamente necessários dispensam consentimento, mas cookies analíticos não anonimizados e publicitários exigem consentimento granular com botão de **rejeitar no 1º nível**; (3) **Dados públicos e IA** (art. 7º, §§ 4º e 7º) exigem finalidade compatível, boa-fé e respeito aos direitos do titular.",
+            "ideia": "Os Guias mostram como a ANPD **lê a LGPD na prática**. Três respostas resolvem a maioria dos itens: legítimo interesse **nunca** vale para dado sensível; cookie que não é necessário pede **consentimento**; dado aberto na internet **continua** protegido.",
             "mapa": {
               "centro": "Guias Orientativos ANPD",
               "ramos": [
@@ -26233,8 +27378,240 @@
             },
             "partes": [
               {
-                "t": "Pontos mais cobrados dos Guias",
-                "texto": "Suboperador equipara-se ao operador; funcionários subordinados não são agentes autônomos; Poder Público não usa legítimo interesse em atos de império."
+                "t": "Quem é quem no tratamento",
+                "tabela": {
+                  "cab": [
+                    "Papel",
+                    "Como reconhecer"
+                  ],
+                  "linhas": [
+                    [
+                      "**Controlador**",
+                      "toma as decisões **principais**: finalidade, natureza dos dados, meios essenciais"
+                    ],
+                    [
+                      "**Controladoria conjunta**",
+                      "dois ou mais decidem juntos sobre a **mesma** operação; quem está diretamente envolvido responde de forma **solidária** (art. 42, § 1º, II)"
+                    ],
+                    [
+                      "**Operador**",
+                      "trata em nome do controlador, com instruções **lícitas**; pode escolher meios **não essenciais**, como a ferramenta"
+                    ],
+                    [
+                      "**Suboperador**",
+                      "contratado pelo operador; **equipara-se** a ele perante a ANPD e o titular"
+                    ]
+                  ]
+                },
+                "par": [
+                  {
+                    "nao": "O analista que decide a rotina do RH é o controlador.",
+                    "sim": "A controladora é a **empresa**; o empregado age sob o poder **diretivo** dela.",
+                    "porque": "Agente de tratamento é papel da organização, e não de quem trabalha nela."
+                  }
+                ],
+                "atencao": "Cláusula entre controladores dizendo que só um responde **não vale contra o titular**. Para contratar suboperador, a ANPD **recomenda** autorização do controlador, geral ou específica.",
+                "itens": [
+                  "ga2-01",
+                  "ga2-02",
+                  "ga2-04"
+                ],
+                "lei": "lgpd"
+              },
+              {
+                "t": "Encarregado: o que se exige dele",
+                "lei": "res18",
+                "lista": [
+                  "**Quem pode ser**: pessoa natural, do quadro ou de fora, ou **pessoa jurídica** (art. 12).",
+                  "**O que precisa**: comunicar-se com titulares e ANPD de forma clara e precisa, **em português** (art. 13). Certificação e inscrição em conselho **não** são exigidas.",
+                  "**O que não assume**: a responsabilidade pela conformidade continua com o **agente de tratamento** (art. 17)."
+                ],
+                "depois": "**Conflito de interesse** (art. 19). O encarregado pode acumular funções, mas não deveria **decidir estrategicamente** sobre o tratamento que vai fiscalizar. O diretor de marketing que define as campanhas é o exemplo clássico. A verificação é feita **no caso concreto**.",
+                "itens": [
+                  "ga3-02",
+                  "ga3-03",
+                  "ga3-04"
+                ]
+              },
+              {
+                "t": "Poder Público: o consentimento é a exceção",
+                "tabela": {
+                  "cab": [
+                    "Base legal",
+                    "No setor público"
+                  ],
+                  "linhas": [
+                    [
+                      "**Obrigação legal** ou regulatória (art. 7º, II)",
+                      "típica"
+                    ],
+                    [
+                      "**Execução de políticas públicas** (art. 7º, III)",
+                      "típica"
+                    ],
+                    [
+                      "**Consentimento** (art. 7º, I)",
+                      "**residual**: só quando o serviço é de fato facultativo"
+                    ],
+                    [
+                      "**Legítimo interesse** (art. 7º, IX)",
+                      "**não** serve para atribuição típica de Estado, como lançar tributo"
+                    ]
+                  ]
+                },
+                "depois": "**Por quê?** Entre o Estado e o cidadão há **assimetria** de poder. Quem não pode dizer não, não consente livremente.",
+                "atencao": "Dispensar o consentimento **não dispensa a transparência**: o órgão informa as hipóteses em que trata os dados (art. 23, I).",
+                "itens": [
+                  "ga2-05",
+                  "ga2-06"
+                ],
+                "lei": "lgpd"
+              },
+              {
+                "t": "Dado público entregue a empresa: a regra é não",
+                "texto": "É **vedado** ao Poder Público transferir a entidades privadas os dados das bases a que tem acesso (art. 26, § 1º). As exceções são estas:",
+                "lista": [
+                  "execução **descentralizada** de atividade pública que exija a transferência, só para esse fim;",
+                  "dados **acessíveis publicamente**;",
+                  "**previsão legal**, ou respaldo em **contrato, convênio** ou instrumento semelhante;",
+                  "**exclusivamente** para prevenir fraudes e irregularidades, ou proteger o titular, **vedada** outra finalidade."
+                ],
+                "depois": "Contratos e convênios desse tipo são **comunicados** à ANPD (art. 26, § 2º).",
+                "itens": [
+                  "ga2-07",
+                  "ga3-05"
+                ],
+                "lei": "lgpd"
+              },
+              {
+                "t": "Legítimo interesse: o teste em três fases",
+                "passos": [
+                  "**Finalidade**: o interesse é legítimo e **concreto**, ligado a uma situação real. \"Usos futuros ainda não definidos\" já reprova aqui.",
+                  "**Necessidade**: só os dados estritamente necessários, pelo meio **menos intrusivo**.",
+                  "**Balanceamento e salvaguardas**: impacto sobre direitos, **legítimas expectativas** do titular, transparência e oposição fácil."
+                ],
+                "par": [
+                  {
+                    "nao": "Com um bom teste, o legítimo interesse serve para dado sensível.",
+                    "sim": "Legítimo interesse **nunca** ampara dado **sensível**.",
+                    "porque": "Ele está no art. 7º, e não na lista do art. 11. Nenhum teste cria a base que a lei não deu."
+                  }
+                ],
+                "depois": "**E o relatório de impacto?** A lei não o exige sempre. A ANPD **poderá** solicitá-lo, respeitados os segredos comercial e industrial (art. 10, § 3º).",
+                "itens": [
+                  "ga2-08",
+                  "ga-08",
+                  "ga2-09"
+                ],
+                "lei": "lgpd"
+              },
+              {
+                "t": "Cookies: quando pedir, e como",
+                "texto": "Se o cookie **identifica** a pessoa, ainda que indiretamente, **singulariza** o aparelho ou forma **perfil**, há dado pessoal. Não precisa ter nome.",
+                "tabela": {
+                  "cab": [
+                    "Cookie",
+                    "Consentimento?"
+                  ],
+                  "linhas": [
+                    [
+                      "**Estritamente necessário** (sessão, carrinho)",
+                      "não, mas com **transparência**"
+                    ],
+                    [
+                      "Publicidade e rastreamento entre sites",
+                      "**sim**, por finalidade"
+                    ],
+                    [
+                      "Analítico **sem** anonimização imediata",
+                      "**sim**"
+                    ]
+                  ]
+                },
+                "itens": [
+                  "ga2-10"
+                ]
+              },
+              {
+                "t": "Cookies: o banner que a ANPD reprova",
+                "lista": [
+                  "**Errado**: \"aceitar tudo\" em destaque, sem \"rejeitar\" no **primeiro nível**.",
+                  "**Errado**: caixa **pré-marcada**, mesmo que dê para desmarcar depois.",
+                  "**Errado**: bloquear todo o serviço a quem recusa, sem alternativa razoável."
+                ],
+                "itens": [
+                  "ga3-13",
+                  "ga-10"
+                ]
+              },
+              {
+                "t": "Pequeno porte: menos burocracia, mesma proteção",
+                "lei": "res2",
+                "texto": "O agente de pequeno porte pode ter **política simplificada** de segurança, conforme custos, estrutura, escala e volume (art. 13). O **dever** de proteger continua inteiro.",
+                "atencao": "**Startup** não é passe livre. Quem realiza tratamento de **alto risco** fica, em regra, fora do regime diferenciado. Também sai quem passa do limite de receita ou pertence a grupo que passe (art. 3º).",
+                "itens": [
+                  "ga3-08",
+                  "ga3-09"
+                ]
+              },
+              {
+                "t": "Anonimizado × pseudonimizado",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Anonimizado (art. 12)",
+                    "Pseudonimizado (art. 13, § 4º)"
+                  ],
+                  "linhas": [
+                    [
+                      "Dá para voltar à pessoa?",
+                      "não, com meios **razoáveis**",
+                      "sim, com a informação guardada **em separado**"
+                    ],
+                    [
+                      "É dado pessoal?",
+                      "**não**, salvo se reversível com esforço razoável",
+                      "**sim**"
+                    ]
+                  ]
+                },
+                "depois": "**O que é \"esforço razoável\"?** Mede-se por fatores **objetivos**: custo, tempo e tecnologias disponíveis (art. 12, § 1º). Não conta a intenção de quem trata.",
+                "itens": [
+                  "ga2-12",
+                  "ga2-11"
+                ],
+                "lei": "lgpd"
+              },
+              {
+                "t": "Dado aberto na internet não é terra sem lei",
+                "texto": "Raspar perfis abertos para treinar inteligência artificial **continua** sujeito à LGPD. O dado que o titular tornou manifestamente público dispensa o **consentimento**, e só ele (art. 7º, § 4º).",
+                "lista": [
+                  "**base legal** válida;",
+                  "**boa-fé**, finalidade e interesse público que justificaram a disponibilização;",
+                  "**direitos** do titular e princípios da lei;",
+                  "com criança e adolescente, **melhor interesse** (art. 14)."
+                ],
+                "depois": "**Decisão automatizada.** O titular pode pedir **revisão** e receber informações claras sobre os critérios. Se o controlador se recusar por segredo comercial ou industrial, a ANPD **poderá** fazer **auditoria** para verificar discriminação (art. 20, § 2º).",
+                "itens": [
+                  "ga2-13",
+                  "ga2-14"
+                ],
+                "lei": "lgpd"
+              },
+              {
+                "t": "Regulação responsiva: a pirâmide da ANPD",
+                "lei": "res1",
+                "passos": [
+                  "**Monitoramento**: levantar informações.",
+                  "**Orientação**: guias, modelos, educação.",
+                  "**Prevenção**: aviso, solicitação de regularização, plano de conformidade.",
+                  "**Repressão**: processo sancionador."
+                ],
+                "depois": "As três primeiras atividades **convivem** com a quarta, que pode ser iniciada quando necessária (art. 15). O processo sancionador fica no **topo**: não é a primeira resposta a qualquer irregularidade.",
+                "itens": [
+                  "ga3-11",
+                  "ga3-10"
+                ]
               }
             ]
           },
@@ -26242,12 +27619,16 @@
             "Teste de Balanceamento (LIA): Finalidade -> Necessidade -> Balanceamento e Salvaguardas.",
             "Cookies estritamente necessários não pedem consentimento; os demais exigem opt-in real e botão de rejeitar no 1º nível.",
             "Dado pseudonimizado continua sendo dado pessoal (art. 13, § 4º).",
-            "Subordinados (gerente de TI/RH) não são operadores: o agente é a pessoa jurídica."
+            "Subordinados (gerente de TI/RH) não são operadores: o agente é a pessoa jurídica.",
+            "Suboperador equipara-se ao operador; empregado não é agente de tratamento.",
+            "Setor público: consentimento é residual."
           ],
           "armadilhas": [
             "Usar legítimo interesse para dados sensíveis ou para atos típicos de império do Poder Público.",
             "Exigir consentimento para cookies estritamente necessários.",
-            "Tratar pseudonimização como exclusão da incidência da LGPD."
+            "Tratar pseudonimização como exclusão da incidência da LGPD.",
+            "Dizer que o encarregado responde pela conformidade perante a ANPD.",
+            "Dizer que dado público na internet pode ser tratado livremente."
           ],
           "artigos": [
             "guias:1",
@@ -26256,7 +27637,24 @@
             "guias:5",
             "guias:6",
             "guias:8",
-            "guias:9"
+            "guias:9",
+            "res18:12",
+            "res18:13",
+            "res18:17",
+            "res18:19",
+            "res2:3",
+            "res2:13",
+            "res1:15",
+            "lgpd:7",
+            "lgpd:10",
+            "lgpd:11",
+            "lgpd:12",
+            "lgpd:13",
+            "lgpd:14",
+            "lgpd:20",
+            "lgpd:23",
+            "lgpd:26",
+            "lgpd:42"
           ]
         }
       ]

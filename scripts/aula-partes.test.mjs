@@ -116,10 +116,11 @@ test('"art. N" na aula abre o artigo da norma citada, e não o de mesmo número 
   const codigo = fonte.slice(fonte.indexOf('const NOMES_NORMA = '), fonte.indexOf('function grifarProsa('));
   const LEIS = {
     lgpd: { nome: 'LGPD — Lei nº 13.709/2018' }, lei9784: { nome: 'Lei nº 9.784/1999 — Processo Administrativo' }, cf88: { nome: 'Constituição Federal de 1988' },
+    res1: { nome: 'Resolução CD/ANPD nº 1/2021 — Fiscalização' }, inmpcgu1: { nome: 'IN Conjunta MP/CGU nº 1/2016' },
     res36: { nome: 'Resolução CD/ANPD nº 36/2026 — aprova o Regimento Interno' }, regimento: { nome: 'Regimento Interno da ANPD — Anexo da Resolução CD/ANPD nº 36/2026' },
   };
   const ch = (l, a) => (l === 'lgpd' ? a : l + ':' + a), ARTI = new Map();
-  for (const l of Object.keys(LEIS)) for (const a of ['2', '5', '52']) ARTI.set(ch(l, a), { lei: l, id: a });
+  for (const l of Object.keys(LEIS)) for (const a of ['2', '2-A', '5', '52']) ARTI.set(ch(l, a), { lei: l, id: a });
   const ref = new Function('LEIS', 'ARTI', 'chave', 'artigoVivo', codigo + ';return refDeArtigo;')(LEIS, ARTI, ch, () => true);
   const aula = { mapa: new Map([['52', 'lei9784:52']]), lei: 'lei9784' }, parte = { mapa: new Map(), lei: 'regimento' };
   const casos = [
@@ -130,6 +131,8 @@ test('"art. N" na aula abre o artigo da norma citada, e não o de mesmo número 
     [aula, 'segue a Lei 1.234 (', 'art. 52', ')', null],
     [parte, 'o que ele traz (', 'art. 5º', ')', 'regimento:5'],
     [parte, '(Resolução 36, ', 'art. 2º', ')', 'res36:2'],
+    [aula, 'interrompe (', 'art. 2º-A', ')', 'lei9784:2-A'],
+    [aula, '(Res. 1/2021, ', 'art. 5º', ')', 'res1:5'],
   ];
   for (const [refs, antes, txt, depois, quer] of casos) assert.equal(ref(refs, txt, antes, depois), quer, antes + txt + depois);
 });
