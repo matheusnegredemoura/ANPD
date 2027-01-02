@@ -2,7 +2,7 @@
 // negrito e a citação literal longa em bloco; o comentário curto fica num parágrafo só. O texto segue justificado,
 // não estoura a largura do celular e os termos do glossário continuam tocáveis, nos dois temas.
 import { abrirNavegador, placar, abrirRoteiro } from './comum.mjs';
-import { abrirSemeado, banco } from './semente.mjs';
+import { abrirSemeado, banco, responderItem } from './semente.mjs';
 
 const browser = await abrirNavegador();
 const { conferir, passo, fim } = placar();
@@ -60,8 +60,7 @@ for (const tema of ['claro', 'escuro']) {
     await p.click('#folha [data-acao="intercaladas"]');
     await p.waitForSelector('#sessao:not([hidden]) .item-num');
     for (let k = 0; k < 3; k++) {
-      await p.click('#sessao .bolha.c');
-      await p.waitForSelector('#sessao .veredito');
+      await responderItem(p, true); // o sorteio pode trazer múltipla escolha, que não tem o botão Certo
       conferir('item ' + (k + 1) + ': comentário no formato novo', (await p.locator('#sessao .explica .coment p').count()) >= 1);
       conferir('item ' + (k + 1) + ': sem estouro de largura', (await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0);
       await p.click('#sessao [data-acao="proximo"]');
