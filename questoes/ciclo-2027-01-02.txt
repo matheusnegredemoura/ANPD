@@ -1,0 +1,215 @@
+// Ciclo noturno de 02/01/2027: gêmeos dos erros de 28/12 a 01/01 (estatística, Constituição, ética e LGPD).
+// Outra redação, o mesmo ponto. Trechos conferidos em fontes/.
+
+=== d8771-08-g
+bloco: marco-civil
+gab: C
+tema: mc-responsabilidade
+ref: dec8771 16-G
+trecho: excetuados os crimes contra a honra
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: uma rede social recebeu notificação de usuário segundo a qual a publicação de terceiro o calunia, por lhe atribuir falsamente a prática de um furto, e decidiu manter a publicação no ar, à espera de eventual decisão judicial. Assertiva: a manutenção do conteúdo não viola o dever de indisponibilização, mediante notificação, de conteúdo criminoso previsto na regulamentação do Marco Civil da Internet.
+comentario: Certo. Calúnia é crime, mas crime contra a honra. O art. 16-G manda indisponibilizar, em resposta à notificação, o conteúdo que configure crime e exclui justamente os crimes contra a honra. Para eles, a responsabilização do provedor depende de ordem judicial específica (art. 16-J, I). Diante de “crime” e “notificação”, pergunte primeiro: é contra a honra?
+
+=== ec2-10-g
+bloco: economia
+gab: C
+tema: ec-estatistica
+ref: doutrina Estatística: testes de hipóteses
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: na avaliação de um programa de capacitação, a hipótese nula era a de ausência de efeito; o teste levou à conclusão de que o programa funcionava, mas estudos posteriores, mais amplos, mostraram que ele nunca produzira efeito algum. Assertiva: o engano cometido é o que o avaliador controla ao fixar o nível de significância do teste.
+comentario: Certo. A hipótese nula (sem efeito) era verdadeira e foi rejeitada: erro do tipo I, o falso positivo. O nível de significância é a probabilidade máxima que se aceita para esse erro. Para não trocar os tipos: no tipo I, vê-se um efeito que não existe; no tipo II, deixa-se de ver um efeito que existe.
+
+=== eco-07-g
+bloco: economia
+gab: E
+tema: ec-estatistica
+ref: doutrina Estatística: testes de hipóteses
+armadilha: fecho
+dif: 3
+enunciado: Situação hipotética: um programa que de fato reduzia reclamações foi avaliado com amostra pequena, e o teste não rejeitou a hipótese nula de ausência de efeito. Assertiva: o resultado configura erro do tipo II, que pode ser atenuado com o aumento do tamanho da amostra e cuja probabilidade de ocorrência recebe o nome de poder do teste.
+comentario: Errado. O começo procede: o efeito existia e não foi detectado, o que é erro do tipo II, e uma amostra maior ajuda a evitá-lo. O erro está no fim: a probabilidade do erro do tipo II é beta, e o poder do teste é o complemento dela (1 − beta), isto é, a probabilidade de detectar o efeito que existe.
+
+=== eco-10-g
+bloco: economia
+gab: C
+tema: ec-estatistica
+ref: doutrina Estatística descritiva
+armadilha: comparacao
+dif: 2
+enunciado: Se os prazos de resposta de uma ouvidoria são medidos em dias, a medida de dispersão obtida pela média dos quadrados dos desvios em relação à média não se expressa em dias, razão pela qual se costuma extrair dela a raiz quadrada para descrever a dispersão na unidade original dos dados.
+comentario: Certo. A média dos quadrados dos desvios é a variância, que sai em dias ao quadrado. A raiz quadrada dela é o desvio padrão, que volta a dias. A ordem ajuda a não trocar: primeiro eleva ao quadrado (variância), depois tira a raiz (desvio padrão).
+
+=== pss-200-48-g
+bloco: economia
+gab: E
+tema: ec-estatistica
+ref: doutrina Estatística descritiva
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: dois municípios apresentam o mesmo desvio padrão da renda domiciliar, mas a renda média do primeiro é o dobro da renda média do segundo. Assertiva: a dispersão absoluta é igual nos dois municípios, ao passo que a dispersão relativa, medida pelo coeficiente de variação, é maior no primeiro.
+comentario: Errado. O coeficiente de variação é o desvio padrão dividido pela média. Com o mesmo desvio padrão, quem tem a média maior tem o coeficiente menor: a dispersão relativa do primeiro município é a metade da do segundo. A parte da dispersão absoluta está certa.
+
+=== w7ap-14-g
+bloco: constitucional
+gab: C
+tema: const-adm-publica
+ref: cf88 37, XV
+trecho: ressalvado o disposto nos incisos XI e XIV deste artigo
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: verificado que a remuneração mensal de um servidor ultrapassava o limite constitucional, a administração passou a pagar-lhe apenas até esse limite; o servidor alegou ofensa à garantia da irredutibilidade de vencimentos. Assertiva: a alegação não procede, porque a própria norma que institui a garantia ressalva o limite remuneratório.
+comentario: Certo. O art. 37, XV, protege os vencimentos, mas ressalva, entre outros, o inciso XI, que é o teto. Quem recebe acima do teto não tem direito a manter o excesso. Regra para a prova: a irredutibilidade vale até o teto, e não contra ele.
+
+=== w7ap-23-g
+bloco: constitucional
+gab: E
+tema: const-adm-publica
+ref: cf88 41, § 4º
+trecho: é obrigatória a avaliação especial de desempenho por comissão instituída para essa finalidade
+armadilha: conceito
+dif: 3
+enunciado: Para adquirir a estabilidade, o servidor nomeado para cargo efetivo em virtude de concurso público deve, além de completar o tempo de efetivo exercício previsto na Constituição Federal, submeter-se a procedimento de avaliação periódica de desempenho, na forma de lei complementar.
+comentario: Errado. Para adquirir a estabilidade, a avaliação é a especial de desempenho, feita por comissão instituída para isso (art. 41, § 4º). A avaliação periódica, na forma de lei complementar, serve para outra coisa: pode levar à perda do cargo de quem já é estável (§ 1º, III). Especial, para entrar na estabilidade; periódica, para conferir quem já está nela.
+
+=== w7ap-29-g
+bloco: constitucional
+gab: C
+tema: const-adm-publica
+ref: cf88 37, § 11
+trecho: expressamente previstas em lei ordinária, aprovada pelo Congresso Nacional, de caráter nacional
+armadilha: sujeito
+dif: 3
+enunciado: Situação hipotética: com base unicamente em lei do próprio Estado, um tribunal de contas estadual paga a seus servidores auxílio de natureza indenizatória. Assertiva: ainda que a natureza indenizatória da parcela seja incontroversa, seu valor deve ser considerado na verificação do limite remuneratório constitucional.
+comentario: Certo. Para ficar fora do teto, não basta a parcela ser indenizatória: ela precisa estar prevista em lei ordinária aprovada pelo Congresso Nacional, de caráter nacional (art. 37, § 11). Lei do Estado não cumpre essa exigência. São dois testes: a natureza da verba e a lei que a prevê.
+
+=== w7ap-19-g
+bloco: constitucional
+gab: C
+tema: const-adm-publica
+ref: cf88 37, IX
+trecho: a lei estabelecerá os casos de contratação por tempo determinado
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: após uma enchente, uma prefeitura contratou, por tempo determinado, pessoal para a limpeza urbana, sem que houvesse no Município lei que definisse os casos de contratação temporária. Assertiva: a situação de emergência, mesmo que comprovada, não supre a falta da lei.
+comentario: Certo. O art. 37, IX, pede três coisas ao mesmo tempo: caso previsto em lei, necessidade temporária e excepcional interesse público. A enchente pode demonstrar as duas últimas, mas não substitui a primeira.
+
+=== w7ap-26-g
+bloco: constitucional
+gab: E
+tema: const-adm-publica
+ref: cf88 37, § 10
+trecho: ressalvados os cargos acumuláveis na forma desta Constituição, os cargos eletivos e os cargos em comissão declarados em lei de livre nomeação e exoneração
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: aposentado pelo regime próprio de previdência em cargo efetivo de analista administrativo, um ex-servidor foi aprovado em novo concurso e tomou posse em outro cargo efetivo de analista administrativo, não acumulável com o primeiro. Assertiva: por decorrer de nova aprovação em concurso público, a remuneração do segundo cargo pode ser recebida simultaneamente com os proventos da aposentadoria.
+comentario: Errado. O art. 37, § 10, veda receber proventos do regime próprio junto com remuneração de cargo público e só ressalva três casos: cargos acumuláveis na atividade, cargos eletivos e cargos em comissão. Novo concurso não está entre eles. Para receber a remuneração, a pessoa teria de abrir mão dos proventos.
+
+=== w7oe-27-g
+bloco: constitucional
+gab: C
+tema: const-organizacao
+ref: cf88 24, I
+trecho: direito tributário, financeiro, penitenciário, econômico e urbanístico
+armadilha: comparacao
+dif: 3
+enunciado: Os Estados podem suplementar as normas gerais editadas pela União sobre direito urbanístico sem necessidade de autorização em lei complementar, o que não se aplica ao direito agrário, matéria incluída na competência legislativa privativa da União.
+comentario: Certo. Direito urbanístico está na lista concorrente (art. 24, I), em que os Estados suplementam as normas gerais (§ 2º). Direito agrário está no art. 22, I, privativo da União: ali o Estado só legisla sobre questões específicas se lei complementar o autorizar (art. 22, parágrafo único). Na lista do art. 24, I, os ramos são tributário, financeiro, penitenciário, econômico e urbanístico. Aqui a grafia “Estados”, com maiúscula, segue a da Constituição.
+
+=== dc-org-08-g
+bloco: constitucional
+gab: E
+tema: const-organizacao
+ref: cf88 24, § 4º
+trecho: suspende a eficácia da lei estadual, no que lhe for contrário
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: na falta de norma geral da União sobre tema de competência concorrente, um Estado exerceu a competência legislativa plena; anos depois, lei federal fixou normas gerais contrárias à lei estadual e, mais tarde, foi ela própria revogada, sem que outra a substituísse. Assertiva: para voltar a ter regra estadual sobre o tema, o Estado precisa editar nova lei, pois a anterior foi revogada com a superveniência da lei federal.
+comentario: Errado. A lei federal posterior apenas suspende a eficácia da lei estadual, no que lhe for contrário (art. 24, § 4º). A lei estadual continua existindo e, se a federal deixar de vigorar, volta a produzir efeitos. Quando o item disser “revoga”, desconfie: lei de um ente não revoga a de outro.
+
+=== w7oe-43-g
+bloco: constitucional
+gab: C
+tema: const-organizacao
+ref: cf88 18, § 3º
+trecho: mediante aprovação da população diretamente interessada, através de plebiscito, e do Congresso Nacional, por lei complementar
+armadilha: caso
+dif: 2
+enunciado: Situação hipotética: em plebiscito, a população diretamente interessada aprovou a subdivisão de um Estado em dois, mas o projeto de lei complementar correspondente foi rejeitado no Congresso Nacional. Assertiva: a subdivisão não se concretiza, pois o resultado favorável da consulta popular não supre a falta da lei complementar.
+comentario: Certo. O art. 18, § 3º, exige as duas aprovações: a da população diretamente interessada, por plebiscito, e a do Congresso Nacional, por lei complementar. Uma não substitui a outra.
+
+=== rv-b12-g
+bloco: etica-improbidade
+gab: C
+tema: adm-improbidade
+ref: lei8429 9
+trecho: auferir, mediante a prática de ato doloso, qualquer tipo de vantagem patrimonial indevida
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: para apressar a análise de um pedido que seria deferido de qualquer modo, um servidor recebeu, de forma consciente e voluntária, dinheiro do interessado; não houve prejuízo aos cofres públicos. Assertiva: a conduta enquadra-se entre os atos de improbidade que importam enriquecimento ilícito, e a falta de prejuízo não impede a aplicação das sanções cabíveis, ressalvada a de ressarcimento.
+comentario: Certo. Receber vantagem indevida em razão do cargo, com dolo, é enriquecimento ilícito (art. 9º, I). O dano ao patrimônio público só é indispensável para o ressarcimento e para as condutas do art. 10 (art. 21, I). Para separar os artigos: no art. 9º o agente ganha; no art. 10 o erário perde.
+
+=== rv-t02-g
+bloco: etica-improbidade
+gab: C
+tema: ep-fundamentos
+ref: dec1171 XXII
+trecho: A pena aplicável ao servidor público pela Comissão de Ética é a de censura
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: comissão de ética apurou que um servidor do Poder Executivo federal tratava o público com grosseria reiterada e, pela gravidade do caso, um de seus membros propôs que o próprio colegiado aplicasse suspensão. Assertiva: a proposta é incabível, pois, mesmo em caso grave, a comissão de ética só pode aplicar ao servidor a pena de censura.
+comentario: Certo. A pena ao alcance da Comissão de Ética é a censura, com fundamentação em parecer assinado por todos os integrantes e ciência do faltoso (XXII). Suspensão é penalidade disciplinar da Lei 8.112/1990 e depende de sindicância ou processo disciplinar. A gravidade não amplia a competência da comissão.
+
+=== trf6-83-g
+bloco: gestao-publica
+gab: E
+tema: gestao-decisao
+ref: doutrina Processo decisório: racionalidade limitada
+armadilha: conceito
+dif: 3
+enunciado: Situação hipotética: com prazo curto e informação incompleta, uma gestora definiu os requisitos mínimos de um sistema, examinou as propostas na ordem em que chegaram e escolheu a primeira que atendia a todos eles. Assertiva: a decisão afasta-se do modelo da racionalidade limitada, que, embora reconheça restrições de tempo e de informação, pressupõe a comparação entre as alternativas para a escolha da melhor.
+comentario: Errado. A gestora fez o que o modelo de Herbert Simon descreve: com tempo, informação e capacidade de análise limitados, o decisor para na primeira alternativa satisfatória. Comparar todas para achar a melhor é o modelo racional puro. Racional puro busca o ótimo; racionalidade limitada aceita o satisfatório.
+
+=== lgpd-33-02-g
+bloco: lgpd-33-36
+gab: C
+ref: lgpd 33, I
+trecho: para países ou organismos internacionais que proporcionem grau de proteção de dados pessoais adequado ao previsto nesta Lei
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: para executar contrato firmado com seus clientes, uma empresa brasileira passou a enviar dados pessoais deles a uma prestadora de serviços sediada na França, sem colher consentimento específico para a transferência nem inserir no contrato as cláusulas-padrão aprovadas pela ANPD. Assertiva: nenhuma dessas omissões torna irregular a transferência.
+comentario: Certo. A ANPD reconheceu a adequação da União Europeia (Resolução CD/ANPD 32/2026), e a França é Estado membro. Com isso, a transferência se apoia no art. 33, I, da LGPD, que é hipótese autônoma: consentimento específico e cláusulas-padrão são outros caminhos, e não requisitos que se somam. A base legal do tratamento continua necessária e, no caso, é a execução do contrato.
+
+=== c24-02-g
+bloco: lei-13848
+gab: E
+tema: rg-participacao
+ref: lei13848 9
+trecho: Serão objeto de consulta pública, previamente à tomada de decisão pelo conselho diretor ou pela diretoria colegiada, as minutas e as propostas de alteração de atos normativos de interesse geral
+armadilha: comparacao
+dif: 3
+enunciado: Situação hipotética: uma agência reguladora pretende alterar resolução de interesse geral dos usuários e, para colher manifestações, convocou audiência pública, em que qualquer interessado poderá falar. Assertiva: realizada a audiência, a agência fica dispensada de submeter a minuta a consulta pública, pois os dois instrumentos têm a mesma finalidade e cabe ao colegiado escolher entre eles.
+comentario: Errado. A consulta pública da minuta de ato normativo de interesse geral é obrigatória (art. 9º). A audiência é que é facultativa (art. 10) e, quando ocorre, soma-se à consulta. O colegiado decide se haverá audiência, mas não troca uma pela outra.
+
+=== lgpd-4-05-g
+bloco: lgpd-1-4-14
+gab: C
+ref: lgpd 4, § 4º
+trecho: salvo por aquela que possua capital integralmente constituído pelo poder público
+armadilha: excecao
+dif: 3
+enunciado: Situação hipotética: para modernizar a gestão de sua base de dados de segurança pública, a União pretende confiar o tratamento da totalidade dos dados pessoais nela contidos a uma empresa pública cujo capital pertence integralmente ao poder público. Assertiva: a personalidade jurídica de direito privado da empresa não impede, nesse caso, o tratamento pretendido.
+comentario: Certo. A regra é a proibição: pessoa de direito privado não pode tratar a totalidade desses dados. A exceção única é a da entidade com capital integralmente constituído pelo poder público (art. 4º, § 4º), como a empresa pública do caso. O que decide é o capital, e não a supervisão nem o contrato.
+
+=== gpc-12-g
+bloco: gestao-publica
+gab: E
+tema: ge-compras
+ref: lei14133 83
+trecho: facultada a realização de licitação específica para a aquisição pretendida, desde que devidamente motivada
+armadilha: caso
+dif: 3
+enunciado: Situação hipotética: na vigência de ata de registro de preços, o órgão gerenciador abriu licitação específica para comprar o mesmo item registrado e não apresentou justificativa para isso. Assertiva: a conduta é regular, pois, como a existência de preços registrados não obriga a administração a contratar, a escolha por nova licitação dispensa motivação.
+comentario: Errado. A primeira ideia procede: preço registrado não obriga a administração a contratar. Mas a licitação específica para a mesma aquisição só é facultada se for devidamente motivada (art. 83). Ter liberdade para não contratar não autoriza licitar de novo sem explicar.
