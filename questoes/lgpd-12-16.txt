@@ -26,7 +26,7 @@ trecho: tais como custo e tempo necessários para reverter o processo de anonimi
 armadilha: conceito
 dif: 2
 enunciado: Saber se a reversão da anonimização exige esforço razoável depende de fatores objetivos, como o custo e o tempo necessários, aferidos conforme as tecnologias disponíveis, o que pode mudar com a evolução técnica.
-comentario: Art. 12, § 1º. Como a tecnologia muda, um dado anonimizado hoje pode deixar de sê-lo amanhã, o que exige reavaliação periódica.
+comentario: Certo. Art. 12, § 1º. Como a tecnologia muda, um dado anonimizado hoje pode deixar de sê-lo amanhã, o que exige reavaliação periódica.
 
 === lgpd-12-04
 gab: C
@@ -35,7 +35,7 @@ trecho: Poderão ser igualmente considerados como dados pessoais, para os fins d
 armadilha: caso
 dif: 2
 enunciado: Situação hipotética: uma plataforma usa dados de navegação, sem nome ou documento, para montar o perfil comportamental de um usuário identificado. Assertiva: esses dados podem ser considerados dados pessoais para os fins da LGPD.
-comentario: Art. 12, § 2º. Dialoga com o art. 20 (decisões automatizadas que definem perfil).
+comentario: Certo. Sem nome, mas apontando para alguém identificado: basta isso para o perfil ser tratado como dado pessoal (art. 12, § 2º). O verbo é poderão, e a condição, se identificada.
 
 === lgpd-12-05
 gab: E
@@ -53,7 +53,7 @@ trecho: que serão tratados exclusivamente dentro do órgão e estritamente para
 armadilha: caso
 dif: 3
 enunciado: Situação hipotética: instituto público de pesquisa acessou base de dados pessoais para estudo em saúde pública e passou a tratá-la apenas em suas instalações, para o estudo, em ambiente controlado e seguro. Assertiva: a conduta segue a LGPD, que ainda recomenda, sempre que possível, a anonimização ou a pseudonimização dos dados.
-comentario: Caput do art. 13. As práticas de segurança devem incluir, sempre que possível, anonimização ou pseudonimização, e respeitar padrões éticos de pesquisa.
+comentario: Certo. Caput do art. 13. As práticas de segurança devem incluir, sempre que possível, anonimização ou pseudonimização, e respeitar padrões éticos de pesquisa.
 
 === lgpd-13-02
 gab: E
@@ -62,7 +62,7 @@ trecho: não permitida, em circunstância alguma, a transferência dos dados a t
 armadilha: extrapolacao
 dif: 2
 enunciado: O órgão de pesquisa que acessa bases de dados para estudos em saúde pública pode transferir os dados a terceiro, desde que mediante convênio e para a mesma finalidade.
-comentario: O § 2º do art. 13 proíbe a transferência a terceiro “em circunstância alguma”. O órgão de pesquisa é o responsável pela segurança.
+comentario: Errado. O § 2º do art. 13 proíbe a transferência a terceiro “em circunstância alguma”. O órgão de pesquisa é o responsável pela segurança.
 
 === lgpd-13-03
 gab: C
@@ -71,7 +71,7 @@ trecho: a pseudonimização é o tratamento por meio do qual um dado perde a pos
 armadilha: comparacao
 dif: 3
 enunciado: Diferentemente da anonimização, a pseudonimização mantém a possibilidade de associar o dado a um indivíduo, desde que se use informação adicional que o controlador guarda separadamente, em ambiente controlado e seguro.
-comentario: Art. 13, § 4º. É a única definição de pseudonimização na lei e fica fora do art. 5º.
+comentario: Certo. A diferença é a chave: na pseudonimização ela existe, guardada à parte pelo controlador (art. 13, § 4º); na anonimização, não há como voltar por meios razoáveis. Por isso o dado pseudonimizado continua sendo pessoal.
 
 === lgpd-13-04
 gab: E
@@ -80,7 +80,7 @@ trecho: senão pelo uso de informação adicional mantida separadamente pelo con
 armadilha: conceito
 dif: 3
 enunciado: Conforme a definição do art. 13, § 4º, da LGPD, o dado pseudonimizado não pode ser associado a um indivíduo nem mesmo com o uso de informação adicional mantida pelo controlador, razão pela qual equivale ao dado anonimizado.
-comentario: O dado pseudonimizado pode ser reassociado com a informação adicional guardada à parte. Por isso continua sendo dado pessoal, ao contrário do anonimizado (art. 12).
+comentario: Errado. O dado pseudonimizado pode ser reassociado com a informação adicional guardada à parte. Por isso continua sendo dado pessoal, ao contrário do anonimizado (art. 12).
 
 === lgpd-13-05
 gab: E
@@ -89,7 +89,7 @@ trecho: em nenhuma hipótese poderá revelar dados pessoais
 armadilha: excecao
 dif: 2
 enunciado: A divulgação dos resultados de estudo em saúde pública pode revelar dados pessoais quando houver relevante interesse público e autorização do comitê de ética.
-comentario: O § 1º do art. 13 diz que a divulgação “em nenhuma hipótese poderá revelar dados pessoais”.
+comentario: Errado. A vedação é absoluta: a divulgação dos resultados “em nenhuma hipótese poderá revelar dados pessoais” (art. 13, § 1º). Nem interesse público nem comitê de ética abre exceção.
 
 === lgpd-15-01
 gab: C
@@ -100,7 +100,7 @@ trecho: determinação da autoridade nacional, quando houver violação ao dispo
 armadilha: rol
 dif: 2
 enunciado: O término do tratamento ocorre, entre outras hipóteses, quando a finalidade é alcançada, com o fim do período de tratamento e por determinação da autoridade nacional quando houver violação à LGPD.
-comentario: Incisos I, II e IV do art. 15. O inciso III trata da comunicação do titular, inclusive revogação do consentimento, resguardado o interesse público.
+comentario: Certo. Incisos I, II e IV do art. 15. O inciso III trata da comunicação do titular, inclusive revogação do consentimento, resguardado o interesse público.
 
 === lgpd-15-02
 gab: E
@@ -118,7 +118,7 @@ trecho: comunicação do titular, inclusive no exercício de seu direito de revo
 armadilha: excecao
 dif: 3
 enunciado: A comunicação do titular, inclusive para revogar o consentimento, leva ao término do tratamento, resguardado o interesse público.
-comentario: Art. 15, III. A ressalva do interesse público é o detalhe que costuma ser retirado.
+comentario: Certo. Revogar o consentimento encerra o tratamento, mas a lei ressalva o interesse público (art. 15, III). Essa ressalva é o pedaço que a banca costuma tirar ou transformar em regra.
 
 === lgpd-16-01
 gab: C
@@ -138,7 +138,7 @@ trecho: uso exclusivo do controlador, vedado seu acesso por terceiro, e desde qu
 armadilha: conceito
 dif: 3
 enunciado: Após o término do tratamento, o controlador pode conservar os dados para uso próprio, permitido o acesso por terceiros, desde que os dados estejam pseudonimizados.
-comentario: O inciso IV do art. 16 exige uso exclusivo do controlador, veda o acesso por terceiro e exige anonimização. Pseudonimização não basta.
+comentario: Errado. O inciso IV do art. 16 exige uso exclusivo do controlador, veda o acesso por terceiro e exige anonimização. Pseudonimização não basta.
 
 === lgpd-16-03
 gab: E

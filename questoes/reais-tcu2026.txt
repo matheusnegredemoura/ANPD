@@ -26,7 +26,7 @@ comando: Julgue os próximos itens, relativos a governança de dados e processam
 armadilha: conceito
 dif: 2
 enunciado: A governança de dados está relacionada à prevenção de eventos de risco, incluindo a mitigação da reincidência de incidentes já ocorridos.
-comentario: Governança de dados não é só catálogo e política: define responsabilidades, padrões e controles que reduzem riscos de qualidade, segurança e conformidade, e aprende com o que já deu errado para não repetir. A ligação com a LGPD é direta: a prevenção é princípio (art. 6º, VIII) e o programa de governança em privacidade do art. 50 inclui planos de resposta e remediação.
+comentario: Certo. Governança de dados não é só catálogo e política: define responsabilidades, padrões e controles que reduzem riscos de qualidade, segurança e conformidade, e aprende com o que já deu errado para não repetir. A ligação com a LGPD é direta: a prevenção é princípio (art. 6º, VIII) e o programa de governança em privacidade do art. 50 inclui planos de resposta e remediação.
 
 === tcu26-123
 gab: E
@@ -39,7 +39,7 @@ comando: Julgue os próximos itens, relativos a governança de dados e processam
 armadilha: sujeito
 dif: 2
 enunciado: A equipe da governança de dados de uma organização deve estabelecer políticas e diretrizes corporativas para governança dos dados, enquanto cabe à alta administração a atribuição de papéis e responsabilidades.
-comentario: A divisão não é essa. Definir papéis e responsabilidades sobre os dados (donos, curadores ou stewards, custodiantes) é tarefa central do próprio programa de governança de dados, ao lado das políticas e dos padrões, como descreve o DAMA-DMBOK. A alta administração patrocina, aprova e cobra resultados, mas a atribuição de papéis não é reservada a ela.
+comentario: Errado. A divisão não é essa. Definir papéis e responsabilidades sobre os dados (donos, curadores ou stewards, custodiantes) é tarefa central do próprio programa de governança de dados, ao lado das políticas e dos padrões, como descreve o DAMA-DMBOK. A alta administração patrocina, aprova e cobra resultados, mas a atribuição de papéis não é reservada a ela.
 
 === tcu26-124
 gab: E
@@ -315,7 +315,7 @@ comando: No que se refere a ética, transparência e responsabilidade no uso de 
 armadilha: conceito
 dif: 1
 enunciado: Explicabilidade e interpretabilidade tratam do desafio de entender como os modelos de aprendizado de máquina funcionam, devido especialmente à natureza de “caixa-preta” de muitos modelos, que pode tornar difícil ou impossível a capacidade de explicar uma previsão ou decisão.
-comentario: Redes neurais profundas e conjuntos de muitos modelos acertam bem, mas não mostram por que decidiram. Interpretabilidade e explicabilidade tentam abrir essa caixa, com modelos mais simples ou técnicas como LIME e SHAP. Na LGPD, isso dialoga com o direito a informações sobre critérios de decisões automatizadas (art. 20, § 1º).
+comentario: Certo. Redes neurais profundas e conjuntos de muitos modelos acertam bem, mas não mostram por que decidiram. Interpretabilidade e explicabilidade tentam abrir essa caixa, com modelos mais simples ou técnicas como LIME e SHAP. Na LGPD, isso dialoga com o direito a informações sobre critérios de decisões automatizadas (art. 20, § 1º).
 
 === tcu26-164
 gab: C
@@ -330,7 +330,7 @@ comando: No que se refere a ética, transparência e responsabilidade no uso de 
 armadilha: conceito
 dif: 2
 enunciado: Há discriminação algorítmica quando um sistema de IA usa, para uma tomada de decisão, sem justificativa válida, a informação de que alguém pertence a um grupo social ou características que funcionam como proxies, de modo a gerar desvantagens sistemáticas para esse grupo em contextos em que esse critério não deveria influenciar a decisão.
-comentario: O ponto fino são as proxies: tirar a variável “raça” do modelo não basta se o CEP ou o sobrenome carregam a mesma informação. A discriminação está no efeito sistemático sem justificativa, não na intenção. Na LGPD, é o princípio da não discriminação (art. 6º, IX), e a ANPD pode auditar aspectos discriminatórios de decisões automatizadas (art. 20, § 2º).
+comentario: Certo. O ponto fino são as proxies: tirar a variável “raça” do modelo não basta se o CEP ou o sobrenome carregam a mesma informação. A discriminação está no efeito sistemático sem justificativa, não na intenção. Na LGPD, é o princípio da não discriminação (art. 6º, IX), e a ANPD pode auditar aspectos discriminatórios de decisões automatizadas (art. 20, § 2º).
 
 === tcu26-166
 gab: E
@@ -489,4 +489,4 @@ comando: Julgue os itens subsequentes com base na Lei n.º 14.133/2021, na Lei G
 armadilha: literal
 dif: 1
 enunciado: No que tange ao tratamento de dados pessoais em contratos de TI, o controlador e o operador devem manter o registro das operações de tratamento de dados pessoais que realizarem, além de adotar medidas de segurança contra acessos não autorizados a tais dados.
-comentario: Junta dois artigos da LGPD: o registro das operações cabe ao controlador e ao operador (art. 37), e as medidas de segurança contra acessos não autorizados cabem aos agentes de tratamento (art. 46). Em contrato de TI, a empresa contratada que trata dados por conta do órgão costuma ser operadora, e as duas obrigações valem para ela.
+comentario: Certo. Junta dois artigos da LGPD: o registro das operações cabe ao controlador e ao operador (art. 37), e as medidas de segurança contra acessos não autorizados cabem aos agentes de tratamento (art. 46). Em contrato de TI, a empresa contratada que trata dados por conta do órgão costuma ser operadora, e as duas obrigações valem para ela.

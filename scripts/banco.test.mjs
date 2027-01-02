@@ -398,5 +398,5 @@ test('questão que a aula não ensina (na): a embutida na aula e a do artigo cit
   const QM = new Map(montarDados().questoes.map((q) => [q.id, q]));
   for (const id of ['w7oe-35', 'w7oe-28']) assert.equal(QM.get(id).na, undefined, id);
   const n = [...QM.values()].filter((q) => q.na).length;
-  assert.ok(n > 0 && n <= 76, `${n} questões sem aula que as ensine: a conta só pode cair`);
+  assert.ok(n <= 5, `${n} questões sem aula que as ensine: era zero em 02/01/2027`);
 });

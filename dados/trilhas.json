@@ -15,7 +15,10 @@
             "lgpd:1",
             "lgpd:2",
             "lgpd:3",
-            "lgpd:4"
+            "lgpd:4",
+            "lgpd:16",
+            "lgpd:60",
+            "lgpd:65"
           ],
           "licao": {
             "ideia": "A LGPD protege a **pessoa natural** sempre que alguém trata dados dela, no papel ou no digital, seja empresa, governo ou pessoa física com fim econômico. Ela vale para todo o país e alcança até quem está no exterior, se o tratamento tocar o Brasil.",
@@ -199,6 +202,49 @@
                 },
                 "atencao": "A exceção acadêmica é parcial: os arts. 7º e 11 continuam valendo. E nenhum banco de dados de segurança pública pode ser tratado por inteiro por pessoa de direito privado, salvo a de capital integralmente público (art. 4º, § 4º).",
                 "porque": "As exceções protegem outros valores constitucionais (liberdade de imprensa, de criação, de pesquisa e a segurança), que têm regras próprias. Por isso a exceção é para fins \"exclusivamente\" daquela natureza: se o jornal usa a mesma base para vender anúncios, a lei volta."
+              },
+              {
+                "t": "Três datas de vigência (art. 65)",
+                "tabela": {
+                  "cab": [
+                    "Começou a valer",
+                    "O quê"
+                  ],
+                  "linhas": [
+                    [
+                      "**28/12/2018**",
+                      "os artigos que criam a **ANPD** e o Conselho Nacional"
+                    ],
+                    [
+                      "**24 meses** após a publicação",
+                      "**os demais** artigos"
+                    ],
+                    [
+                      "**1º/8/2021**",
+                      "as **sanções** (arts. 52 a 54)"
+                    ]
+                  ]
+                },
+                "mnemo": "Primeiro a autoridade, depois as regras, por último a punição.",
+                "itens": [
+                  "lx21-01"
+                ]
+              },
+              {
+                "t": "Terminou o tratamento: apagar, salvo exceções",
+                "texto": "A regra é **eliminar**. O art. 16 deixa conservar em quatro casos:",
+                "lista": [
+                  "cumprir **obrigação legal ou regulatória**",
+                  "**estudo** por órgão de pesquisa, com anonimização sempre que possível",
+                  "**transferência a terceiro**, desde que **respeitados os requisitos** da LGPD",
+                  "uso **exclusivo** do controlador, com dados **anonimizados** e sem acesso de terceiro"
+                ],
+                "depois": "No Marco Civil a lógica é igual: encerrada a conta, o usuário pode pedir a exclusão, **salvo os registros que a lei manda guardar**.",
+                "atencao": "Avisar o titular não substitui a **base legal** da transferência.",
+                "itens": [
+                  "lx29-05",
+                  "lx21-03"
+                ]
               }
             ]
           },
@@ -207,7 +253,8 @@
             "Normas gerais de interesse nacional: obrigam União, Estados, DF e Municípios.",
             "Art. 3º: basta tratamento no Brasil, oferta a quem está no Brasil ou coleta no Brasil, qualquer que seja a sede.",
             "Art. 4º: uso particular não econômico, jornalístico, artístico, acadêmico (com arts. 7º e 11) e segurança pública ficam fora.",
-            "Dado de pessoa jurídica não é dado pessoal."
+            "Dado de pessoa jurídica não é dado pessoal.",
+            "Sanções da LGPD: só a partir de 1º/8/2021."
           ],
           "armadilhas": [
             "Dizer que a LGPD protege dados de pessoas jurídicas.",
@@ -1197,7 +1244,8 @@
             "lgpd:29",
             "lgpd:30",
             "lgpd:31",
-            "lgpd:32"
+            "lgpd:32",
+            "lgpd:62"
           ],
           "licao": {
             "ideia": "O Poder Público trata dados para cumprir sua **finalidade pública** e suas competências legais, informando com clareza o que faz e indicando um encarregado. Repassar dados a entes privados é, em regra, **vedado**, com exceções.",
@@ -1288,6 +1336,14 @@
                   "estabelecer normas complementares para comunicação e uso compartilhado (art. 30)",
                   "enviar **informe** com medidas para fazer cessar a violação (art. 31)",
                   "solicitar a publicação de relatórios de impacto e sugerir padrões e boas práticas (art. 32)"
+                ]
+              },
+              {
+                "t": "Dados da educação: quem regulamenta o acesso",
+                "texto": "Para o acesso aos dados da União sobre avaliação da educação, inclusive o **Sinaes**, quem edita regulamento são a **ANPD e o Inep** (LGPD, art. 62).",
+                "atencao": "O **Ministério da Educação não aparece** nesse artigo. É a troca que a banca faz.",
+                "itens": [
+                  "lx15-21"
                 ]
               }
             ]
@@ -1539,7 +1595,10 @@
             "lgpd:38",
             "lgpd:41",
             "lgpd:42",
-            "lgpd:43"
+            "lgpd:43",
+            "lgpd:40",
+            "res18:3",
+            "res18:5"
           ],
           "licao": {
             "ideia": "Controlador e operador registram o que fazem, o controlador indica o encarregado, e quem causa dano em violação à lei **repara**. O operador responde junto com o controlador quando descumpre a lei ou as instruções lícitas.",
@@ -1659,6 +1718,50 @@
                   "prova que o dano decorre de **culpa exclusiva do titular ou de terceiro**"
                 ],
                 "atencao": "Nas relações de consumo continuam valendo as regras de responsabilidade do CDC (art. 45)."
+              },
+              {
+                "t": "Indicar o encarregado: a forma conta",
+                "lei": "res18",
+                "tabela": {
+                  "cab": [
+                    "Ponto",
+                    "Regra da Resolução 18/2024"
+                  ],
+                  "linhas": [
+                    [
+                      "**forma**",
+                      "ato formal: **escrito, datado e assinado**, com as formas de atuação e as atividades (art. 3º)"
+                    ],
+                    [
+                      "**ANPD**",
+                      "recebe o documento **quando solicitar**"
+                    ],
+                    [
+                      "**Poder Público**",
+                      "preferência por **servidor ou empregado público** de reputação ilibada (art. 5º)"
+                    ],
+                    [
+                      "**publicação**",
+                      "no **Diário Oficial** da esfera do órgão: União, Estado, Distrito Federal ou Município"
+                    ]
+                  ]
+                },
+                "itens": [
+                  "r18-01",
+                  "r18-08"
+                ]
+              },
+              {
+                "t": "O que a ANPD pode padronizar (art. 40 da LGPD)",
+                "lista": [
+                  "**interoperabilidade**, para portabilidade, livre acesso e segurança",
+                  "**tempo de guarda dos registros** das operações"
+                ],
+                "texto": "A lei deixou dois assuntos para a autoridade definir, pensando na **necessidade** e na **transparência**:",
+                "atencao": "A LGPD **não fixa** o tempo de guarda dos registros.",
+                "itens": [
+                  "lx3-14"
+                ]
               }
             ]
           },
@@ -2277,6 +2380,30 @@
                 ],
                 "itens": [
                   "lx14-11"
+                ]
+              },
+              {
+                "t": "E o ouvidor da agência? Duas regras, dois motivos",
+                "lei": "lei13848",
+                "tabela": {
+                  "cab": [
+                    "Regra",
+                    "Motivo"
+                  ],
+                  "linhas": [
+                    [
+                      "não pode ter participação em **empresa regulada** (art. 23, § 2º)",
+                      "evitar **conflito de interesses**"
+                    ],
+                    [
+                      "atua **sem subordinação hierárquica** (art. 22)",
+                      "ter **independência** para criticar a agência"
+                    ]
+                  ]
+                },
+                "atencao": "A banca junta uma regra certa a um **motivo falso**. Confira as duas metades da frase.",
+                "itens": [
+                  "bm-25"
                 ]
               }
             ]
@@ -3068,7 +3195,8 @@
             "lei15211:39",
             "lei15211:40",
             "lei15211:41-A",
-            "dec12622:2"
+            "dec12622:2",
+            "dec12880:8"
           ],
           "licao": {
             "ideia": "O ECA Digital (Lei 15.211/2025, em vigor desde **17 de março de 2026**) vale para **todo produto ou serviço de tecnologia da informação direcionado a crianças e adolescentes no País ou de acesso provável por eles**, onde quer que a empresa esteja. Esses produtos devem garantir **proteção prioritária**, ter o **melhor interesse** como parâmetro e assegurar nível elevado de privacidade, proteção de dados e segurança. Quem fiscaliza é a **ANPD**.",
@@ -3205,6 +3333,29 @@
                   ]
                 },
                 "atencao": "Os deveres dos arts. 6º, 17 a 20, 27 a 29, 31, 32 e 40 são **modulados** pelo porte, pelo número de usuários e pelo grau de interferência do fornecedor sobre o conteúdo. Serviços com **controle editorial** e de conteúdo licenciado ficam dispensados deles se cumprirem as condições do art. 39, § 1º: classificação indicativa, transparência na classificação etária, mediação parental e canal de denúncias."
+              },
+              {
+                "t": "O comitê intersetorial e seus dois parceiros",
+                "lei": "dec12880",
+                "tabela": {
+                  "cab": [
+                    "Articulação (art. 8º)",
+                    "O comitê age com"
+                  ],
+                  "linhas": [
+                    [
+                      "**interna**: Ministério Público, Judiciário e sociedade civil",
+                      "a **ANPD**"
+                    ],
+                    [
+                      "**externa**: organismos internacionais e autoridades estrangeiras",
+                      "o **Ministério das Relações Exteriores**"
+                    ]
+                  ]
+                },
+                "itens": [
+                  "ecd3-08"
+                ]
               }
             ]
           },
@@ -3777,7 +3928,10 @@
             "lei15211:23",
             "lei15211:25",
             "lei15211:26",
-            "dec12880:23"
+            "dec12880:23",
+            "dec12880:31",
+            "dec12880:50",
+            "lei15211:38"
           ],
           "licao": {
             "ideia": "Os pais têm de ter ferramentas **fáceis** para supervisionar o uso, e elas já vêm no **mais alto nível de proteção disponível** (art. 17, § 4º). Nos jogos, as **caixas de recompensa (loot boxes)** são **vedadas** para crianças e adolescentes (art. 20). E é **vedado** usar perfilamento, análise emocional ou realidade aumentada, estendida e virtual para **direcionar publicidade** a eles (art. 22).",
@@ -3916,6 +4070,48 @@
                   "as redes sociais têm **regras específicas e documentadas** para os dados de crianças e adolescentes, com base no melhor interesse (art. 25)"
                 ],
                 "porque": "Publicidade dirigida por perfil explora justamente o que a criança ainda não domina: distinguir anúncio de conteúdo e resistir a estímulos. Por isso a lei não apenas limita, mas proíbe o direcionamento por perfilamento."
+              },
+              {
+                "t": "Publicidade que se aproveita da criança",
+                "lei": "dec12880",
+                "texto": "É **abusiva** toda publicidade que se aproveita da **deficiência de julgamento e de experiência** da criança (Decreto 12.880/2026, art. 31). A regra repete o Código de Defesa do Consumidor e a leva para produtos e serviços digitais.",
+                "ex": "Jogo infantil mostra anúncio que pressiona a criança a comprar dentro do aplicativo.",
+                "itens": [
+                  "ecd3-17"
+                ]
+              },
+              {
+                "t": "O alerta na embalagem dos aparelhos",
+                "lei": "lei15211",
+                "tabela": {
+                  "cab": [
+                    "Pergunta",
+                    "Resposta"
+                  ],
+                  "linhas": [
+                    [
+                      "Qual aparelho?",
+                      "eletrônico de **uso pessoal com acesso à internet**"
+                    ],
+                    [
+                      "Só os feitos no Brasil?",
+                      "**não**: fabricados no País **ou importados** (Lei 15.211/2025, art. 38)"
+                    ],
+                    [
+                      "Em que língua?",
+                      "adesivo em **português**, dirigido aos pais ou responsáveis"
+                    ],
+                    [
+                      "E os aparelhos antigos?",
+                      "a regra provisória **não alcança** os fabricados e importados **até a publicação** do regulamento (Decreto 12.880/2026, art. 50, § 2º)"
+                    ]
+                  ]
+                },
+                "itens": [
+                  "ecd-26",
+                  "edf-12",
+                  "ex4-23"
+                ]
               }
             ]
           },
@@ -3930,7 +4126,8 @@
             "Dizer que loot boxes são permitidas com autorização dos pais.",
             "Dizer que submeter as ferramentas de supervisão parental à ANPD é condição para lançar o produto.",
             "Dizer que a configuração padrão da supervisão parental é a menos restritiva, ajustável pelos pais.",
-            "Dizer que o produto de monitoramento infantil pode funcionar sem que a criança saiba."
+            "Dizer que o produto de monitoramento infantil pode funcionar sem que a criança saiba.",
+            "Excluir os importados da exigência do adesivo."
           ],
           "blocos": [
             "eca-digital"
@@ -4206,7 +4403,10 @@
             "dec8771:5",
             "dec8771:8",
             "dec8771:11",
-            "dec8771:15-A"
+            "dec8771:15-A",
+            "mci:6",
+            "mci:28",
+            "mci:32"
           ],
           "licao": {
             "ideia": "O Marco Civil se apoia em três eixos: **direitos do usuário**, **neutralidade de rede** e **guarda de registros**. Quase toda questão sai de dois pares: provedor de **conexão** × de **aplicações** e o que exige **ordem judicial** × o que não exige.",
@@ -4417,6 +4617,40 @@
                   "diretrizes (art. 24): **governança multiparticipativa**, com governo, setor empresarial, sociedade civil e comunidade acadêmica, e adoção **preferencial** de tecnologias, padrões e formatos **abertos e livres**",
                   "aplicações do poder público (art. 25): **acessibilidade** a todos; leitura humana **e** tratamento automatizado",
                   "educação (art. 26): capacitação para o uso **seguro, consciente e responsável** da internet"
+                ]
+              },
+              {
+                "t": "Como interpretar, quem planeja e desde quando vale",
+                "tabela": {
+                  "cab": [
+                    "Artigo",
+                    "Regra",
+                    "Troca comum"
+                  ],
+                  "linhas": [
+                    [
+                      "**art. 6º**",
+                      "na interpretação contam também os **usos e costumes** da internet e a importância dela para o desenvolvimento",
+                      "dizer que costume não conta"
+                    ],
+                    [
+                      "**art. 28**",
+                      "o **Estado** formula estudos e fixa metas, planos e cronogramas",
+                      "atribuir ao **CGI.br**"
+                    ],
+                    [
+                      "**art. 32**",
+                      "vigência **60 dias** após a publicação",
+                      "dizer que valeu na hora"
+                    ]
+                  ]
+                },
+                "depois": "O CGI.br aparece em outro lugar: participa da **racionalização da gestão** da internet.",
+                "itens": [
+                  "mc3-02",
+                  "mc3-07",
+                  "mc5-15",
+                  "mc3-09"
                 ]
               }
             ]
@@ -5876,6 +6110,15 @@
                   "rdx2-06",
                   "rd-31"
                 ]
+              },
+              {
+                "t": "Entra uma regra, sai outra",
+                "texto": "A **compensação regulatória** (one-in, one-out) segura o **estoque** de normas: quem cria norma com custo para o regulado elimina **custo equivalente**.",
+                "depois": "Há versões mais duras, que mandam cortar o **dobro** (one-in, two-out).",
+                "atencao": "Compara-se o **custo**, e não só a contagem de normas.",
+                "itens": [
+                  "rdx4-05"
+                ]
               }
             ]
           },
@@ -6834,6 +7077,32 @@
                 "itens": [
                   "air-15"
                 ]
+              },
+              {
+                "t": "Uma agência, dois tipos de regulação",
+                "tabela": {
+                  "cab": [
+                    "Tipo",
+                    "Alvo",
+                    "Na Anvisa"
+                  ],
+                  "linhas": [
+                    [
+                      "**econômica**",
+                      "preço, entrada, concorrência",
+                      "preço de **medicamentos**"
+                    ],
+                    [
+                      "**social** (sanitária)",
+                      "saúde, segurança, direitos",
+                      "**registro** de medicamentos, cosméticos e alimentos"
+                    ]
+                  ]
+                },
+                "atencao": "A mesma agência pode fazer as **duas**. Desconfie do item que a prende a uma só.",
+                "itens": [
+                  "anvisa-2024-cebraspe-047"
+                ]
               }
             ]
           },
@@ -7224,6 +7493,14 @@
                   "lr-07",
                   "lr-11",
                   "lr-16"
+                ]
+              },
+              {
+                "t": "Print de robô também precisa de prova de origem",
+                "texto": "A prova digital vale pelo que se consegue **reconstituir**: **quando**, **onde** e **como** foi obtida, e que **não mudou** desde então.",
+                "atencao": "Ter sido feita por máquina não torna a captura imune à contestação. Sem data, endereço e método, ela perde força.",
+                "itens": [
+                  "lr-10"
                 ]
               }
             ]
@@ -7658,6 +7935,20 @@
                     ]
                   ]
                 }
+              },
+              {
+                "t": "Nunca aconteceu aqui: isso não quer dizer risco baixo",
+                "par": [
+                  {
+                    "nao": "Não há registro no país; logo, a probabilidade é baixa.",
+                    "sim": "Não há registro; logo, a **incerteza** é alta e precisa ser declarada.",
+                    "porque": "Em risco novo, a falta de registro pode ser só falta de observação."
+                  }
+                ],
+                "depois": "O que fazer: ouvir **especialistas**, trabalhar com **cenários** e **reavaliar** com frequência.",
+                "itens": [
+                  "v47-23"
+                ]
               }
             ]
           },
@@ -8191,6 +8482,37 @@
                   "a gestão de riscos pública é **subordinada ao interesse público** (IN, art. 14, I)"
                 ],
                 "ex": "Um órgão acha caro proteger a base de dados de saúde e resolve aceitar o risco de vazamento, sem adotar medida alguma. A decisão não se sustenta: a LGPD impõe medidas de segurança aptas a proteger os dados (art. 46)."
+              },
+              {
+                "t": "Controle falhou: muda o residual, não o inerente",
+                "tabela": {
+                  "cab": [
+                    "Risco",
+                    "Como se mede"
+                  ],
+                  "linhas": [
+                    [
+                      "**inerente**",
+                      "**antes** dos controles; não muda se o controle falha"
+                    ],
+                    [
+                      "**residual**",
+                      "**depois** dos controles; sobe quando eles não funcionam"
+                    ]
+                  ]
+                },
+                "ex": "Revisores confirmam em segundos tudo o que a máquina sugere. O controle existe no papel, e o residual fica perto do inerente.",
+                "itens": [
+                  "gra-44"
+                ]
+              },
+              {
+                "t": "Acerto geral de 95% pode esconder um grupo",
+                "texto": "A acurácia global é uma **média ponderada**. Um grupo que é 4% dos casos pesa pouco: o sistema pode errar quase todos eles e ainda marcar 95%.",
+                "atencao": "Para achar viés, compare a **taxa de erro por grupo**.",
+                "itens": [
+                  "gra-47"
+                ]
               }
             ]
           },
@@ -8230,7 +8552,10 @@
             "dec9203:18",
             "res1:20",
             "res1:21",
-            "res1:22"
+            "res1:22",
+            "res1:25",
+            "res1:32",
+            "res1:33"
           ],
           "licao": {
             "ideia": "Controle interno dá **segurança razoável** de que os objetivos serão alcançados. Ele pode ser **preventivo, detectivo ou corretivo**, organiza-se em **cinco componentes** (COSO), é operado pela **primeira linha**, supervisionado pela **segunda** e avaliado pela **terceira**, e precisa ser **monitorado** com indicadores.",
@@ -8559,6 +8884,67 @@
                 },
                 "depois": "Na fiscalização da ANPD, o **Relatório de Ciclo de Monitoramento** avalia as atividades com indicadores e resultados (Resolução CD/ANPD 1/2021, art. 20). O **Mapa de Temas Prioritários**, bianual, traz os objetivos e, quando cabível, os indicadores que medem seu alcance (arts. 21 e 22).",
                 "atencao": "Conformidade não é efetividade: um controle pode ser cumprido à risca e não reduzir o risco. Na IN, a operação é **eficiente** quando consome o mínimo de recursos, **eficaz** quando cumpre os objetivos imediatos (metas) e **efetiva** quando alcança os resultados de médio e longo prazo (art. 10, §§ 3º a 5º)."
+              },
+              {
+                "t": "Passou do limite de alerta: agir antes do incidente",
+                "tabela": {
+                  "cab": [
+                    "Instrumento",
+                    "Quando entra"
+                  ],
+                  "linhas": [
+                    [
+                      "**limiar** do indicador de risco",
+                      "**antes** do evento: escalar o assunto e rever a resposta"
+                    ],
+                    [
+                      "**plano de contingência**",
+                      "**depois** que o risco se concretiza"
+                    ]
+                  ]
+                },
+                "atencao": "Sem incidente não quer dizer sem providência.",
+                "itens": [
+                  "grb-10"
+                ]
+              },
+              {
+                "t": "Integridade não é só punir",
+                "lei": "dec9203",
+                "texto": "O programa de integridade reúne medidas de **prevenção, detecção, punição e remediação** (Decreto 9.203/2017, art. 19).",
+                "mnemo": "Previne, acha, pune e conserta.",
+                "itens": [
+                  "rdr-26"
+                ]
+              },
+              {
+                "t": "Indicadores e divulgação na fiscalização da ANPD",
+                "lei": "res1",
+                "tabela": {
+                  "cab": [
+                    "Ponto",
+                    "Regra da Resolução 1/2021"
+                  ],
+                  "linhas": [
+                    [
+                      "denúncia ou petição entra em qual ciclo?",
+                      "no vigente na data do **registro**, e não da análise (art. 25, § 2º)"
+                    ],
+                    [
+                      "**divulgação de informações**",
+                      "é medida **preventiva**, e **não sanção** (arts. 31 a 33); a ANPD pode mandar a empresa divulgar os próprios dados"
+                    ],
+                    [
+                      "não cumpriu a medida preventiva?",
+                      "vira **agravante** no processo sancionador (art. 32, § 2º)"
+                    ]
+                  ]
+                },
+                "atencao": "Divulgação de informações não é **publicização da infração**, que é sanção da LGPD.",
+                "itens": [
+                  "grb-07",
+                  "grb-08"
+                ]
               }
             ]
           },
@@ -8905,6 +9291,51 @@
                 },
                 "depois": "O **gestor do risco** monitora o risco ao longo do tempo, para que as respostas o mantenham em níveis adequados (IN, art. 20, § 2º, II). Na ANPD, o **Relatório de Ciclo de Monitoramento** avalia a fiscalização com indicadores e resultados (Resolução 1, art. 20).",
                 "atencao": "**Implementado não é efetivo**: a medida pode ter sido executada como planejado e o risco continuar no mesmo nível."
+              },
+              {
+                "t": "O mesmo ato pode ser corretivo ou preventivo",
+                "texto": "Olhe para o problema, e não para a tarefa: ele **já aconteceu** naquele ponto?",
+                "tabela": {
+                  "cab": [
+                    "Ação",
+                    "Alvo",
+                    "Caso da lista de e-mails"
+                  ],
+                  "linhas": [
+                    [
+                      "**correção**",
+                      "o erro em si",
+                      "recolher as mensagens enviadas errado"
+                    ],
+                    [
+                      "**ação corretiva**",
+                      "a **causa** do que **aconteceu**",
+                      "rever a lista que falhou"
+                    ],
+                    [
+                      "**ação preventiva**",
+                      "a **causa** do que **pode** acontecer",
+                      "rever outra lista, que ainda não falhou"
+                    ]
+                  ]
+                },
+                "itens": [
+                  "grb-33"
+                ]
+              },
+              {
+                "t": "Mais denúncias: piorou ou detectou melhor?",
+                "par": [
+                  {
+                    "nao": "Caiu o número de denúncias; logo, a prevenção funcionou.",
+                    "sim": "A queda também pode ser **medo** ou **falta de confiança** no canal.",
+                    "porque": "O número de relatos, sozinho, não mede efetividade."
+                  }
+                ],
+                "depois": "Junte outros indicadores: **proporção de relatos procedentes** e **reincidência**.",
+                "itens": [
+                  "grb-60"
+                ]
               }
             ]
           },
@@ -10836,6 +11267,18 @@
                   ]
                 },
                 "atencao": "A tabela é só a etapa de descrição. Texto parecido não garante efeito igual: falta explicar por que as diferenças existem e como cada autoridade aplica a regra."
+              },
+              {
+                "t": "Escolher só os casos que deram certo",
+                "texto": "Para saber se a medida funciona, a comparação precisa incluir também os casos **contrários**:",
+                "lista": [
+                  "países que **adotaram** a medida e **não melhoraram**",
+                  "países que **melhoraram sem** a medida"
+                ],
+                "atencao": "Escolher pelo **resultado** já decide a conclusão. O critério de seleção vem **antes** e não depende do efeito.",
+                "itens": [
+                  "mp5-28"
+                ]
               }
             ]
           },
@@ -11675,6 +12118,17 @@
                   "ec6-15",
                   "tcu-est-002"
                 ]
+              },
+              {
+                "t": "A conta do valor atípico (boxplot de Tukey)",
+                "passos": [
+                  "AIQ (amplitude interquartílica) = **Q3 − Q1**",
+                  "limite superior = **Q3 + 1,5 × AIQ**",
+                  "limite inferior = **Q1 − 1,5 × AIQ**",
+                  "fora desses limites, o valor é **atípico** (outlier)"
+                ],
+                "ex": "Q1 = 40 e Q3 = 60. AIQ = 20. Limite superior: 60 + 30 = **90**. Preço acima de R$ 90 é outlier, possível sobrepreço.",
+                "atencao": "A **mediana** aparece no enunciado para confundir: ela não entra na conta."
               }
             ]
           },
@@ -12345,6 +12799,14 @@
                 "itens": [
                   "v47-17"
                 ]
+              },
+              {
+                "t": "Necessário não é suficiente",
+                "texto": "Definir bem o problema é **necessário** para a política funcionar. Mas não **basta**: faltam formular, decidir, **implementar** e avaliar.",
+                "atencao": "\"É suficiente para **garantir**\" promete demais. Procure o que ainda poderia dar errado.",
+                "itens": [
+                  "anvisa-2024-cebraspe-010"
+                ]
               }
             ]
           },
@@ -12719,6 +13181,22 @@
                   "Rever a avaliação à medida que a informação melhora."
                 ],
                 "porque": "No início de uma tecnologia é fácil mudar o rumo, mas falta informação sobre os efeitos; quando os efeitos ficam claros, a tecnologia já está difundida e mudar custa caro (dilema de Collingridge). Esperar a certeza é esperar o dano."
+              },
+              {
+                "t": "Resiliência: por que a folga não é desperdício",
+                "texto": "**Resiliência** é antecipar o choque, **absorver** e **adaptar-se**, mantendo as funções essenciais. Isso exige alguma **folga**: gente, orçamento e sistema de reserva.",
+                "depois": "Cortar toda capacidade ociosa aumenta a eficiência hoje e **reduz a resiliência** amanhã. O equilíbrio está em guardar margem nas **funções críticas**.",
+                "itens": [
+                  "gpa-30"
+                ]
+              },
+              {
+                "t": "Risco emergente pode morar em coisa velha",
+                "texto": "O risco é emergente quando é novo **ou** quando um risco conhecido aparece em **condição nova**.",
+                "ex": "O celular funcional é antigo; o vazamento por aplicativo de inteligência artificial instalado nele é novo.",
+                "itens": [
+                  "mp3-08"
+                ]
               }
             ]
           },
@@ -14112,6 +14590,41 @@
                 ]
               },
               {
+                "t": "Qual indicador escolher: comece pelo problema",
+                "texto": "A questão descreve um órgão com problemas e pede os **indicadores-chave de desempenho** (KPI). O bom indicador mede **o problema descrito**, e não algo parecido.",
+                "tabela": {
+                  "cab": [
+                    "Problema no caso",
+                    "Indicador que mede",
+                    "Indicador que engana"
+                  ],
+                  "linhas": [
+                    [
+                      "Retrabalho por erros de instrução processual",
+                      "Percentual de processos devolvidos para correção",
+                      "Total de processos recebidos"
+                    ],
+                    [
+                      "Atraso na tramitação interna",
+                      "Tempo médio de tramitação por etapa",
+                      "Número de servidores na unidade"
+                    ],
+                    [
+                      "Acúmulo de processos não finalizados",
+                      "Processos com etapas pendentes acima do prazo",
+                      "Volume de entrada e saída de documentos"
+                    ],
+                    [
+                      "Falta de padronização de rotinas",
+                      "Percentual de processos que seguem o fluxo padrão",
+                      "Número de manuais publicados"
+                    ]
+                  ]
+                },
+                "depois": "Satisfação do usuário é bom indicador para quem **atende o público**. Numa unidade interna, de gestão documental, ela não mostra onde o fluxo emperra.\n\nVolume também engana: entrar e sair muito processo não diz se o trabalho foi **rápido** nem se saiu **certo da primeira vez**.",
+                "atencao": "Ligue cada indicador a uma falha do enunciado. Se sobrar indicador sem falha, ou falha sem indicador, a alternativa não serve."
+              },
+              {
                 "t": "Governança × gestão",
                 "tabela": {
                   "cab": [
@@ -14265,6 +14778,31 @@
                 },
                 "depois": "Aos órgãos e entidades cabe **executar** a política de governança (art. 13-A, I). Os manuais e guias do CIG devem ser observados pelos comitês internos (art. 9º-A, § 1º, II).",
                 "atencao": "O CIG **assessora**; não executa a política nem fiscaliza os órgãos. A banca também troca a coordenação, atribuindo-a à CGU."
+              },
+              {
+                "t": "De onde vem a palavra governança",
+                "texto": "A ideia nasce nas **empresas**, por volta dos anos **1930**, quando o dono passa a **delegar** a gestão a outra pessoa. No setor público, **governança** é a **capacidade de formular e implementar políticas** de modo efetivo.",
+                "tabela": {
+                  "cab": [
+                    "Frase da alternativa",
+                    "É"
+                  ],
+                  "linhas": [
+                    [
+                      "condições de exercício do poder e **legitimidade**",
+                      "governabilidade"
+                    ],
+                    [
+                      "concertação com o sistema **político**",
+                      "governabilidade"
+                    ],
+                    [
+                      "**capacidade de ação** do Estado",
+                      "**governança**"
+                    ]
+                  ]
+                },
+                "depois": "E a governança serve à **sociedade**, não à burocracia."
               }
             ]
           },
@@ -15243,6 +15781,48 @@
                   ]
                 },
                 "porque": "O monitoramento acompanha os indicadores e acende o alerta; a avaliação investiga a causa e mede o efeito. Um alimenta a outra."
+              },
+              {
+                "t": "Sensível × específico, produto × resultado",
+                "tabela": {
+                  "cab": [
+                    "Conceito",
+                    "Pergunta"
+                  ],
+                  "linhas": [
+                    [
+                      "**sensibilidade**",
+                      "o indicador **reage** quando o fenômeno muda?"
+                    ],
+                    [
+                      "**especificidade**",
+                      "ele muda **só** por causa do fenômeno?"
+                    ],
+                    [
+                      "**produto**",
+                      "o que a agência **fez**? (autos lavrados, multas)"
+                    ],
+                    [
+                      "**resultado**",
+                      "o que **mudou** lá fora? (taxa de conformidade)"
+                    ]
+                  ]
+                },
+                "ex": "Um aplicativo facilita reclamar, e as reclamações dobram sem o serviço piorar. Faltou **especificidade**.",
+                "depois": "Para melhorar um **fluxo** com atraso e retrabalho, meça o fluxo: **tempo** de tramitação e **taxa de retrabalho**. Número de processos que entram não mostra a qualidade.",
+                "itens": [
+                  "gpa-36",
+                  "gpa-40"
+                ]
+              },
+              {
+                "t": "Contrato de desempenho: também para órgãos",
+                "lei": "cf88",
+                "texto": "A autonomia gerencial, orçamentária e financeira pode ser ampliada por **contrato com metas** (Constituição, art. 37, § 8º). Vale para **órgãos e entidades**, da administração **direta e indireta**.",
+                "atencao": "Órgão não tem personalidade jurídica, e mesmo assim a Constituição o inclui.",
+                "itens": [
+                  "gpb-37"
+                ]
               }
             ]
           },
@@ -16140,7 +16720,9 @@
             "lei14133:75",
             "lei14133:78",
             "lei14133:169",
-            "lei14133:174"
+            "lei14133:174",
+            "lei14133:41",
+            "lei14133:64"
           ],
           "licao": {
             "ideia": "A Lei 14.133/2021 trata a compra pública como um **processo que começa no planejamento**: define o problema, estuda a solução, estima o preço e só então disputa, de preferência em meio **eletrônico**, com tudo publicado no **PNCP**. A modalidade é escolhida pelo **objeto**, e a **alta administração** responde pela governança das contratações.",
@@ -16374,6 +16956,34 @@
                   "**Governança** (art. 11, parágrafo único): a **alta administração** implementa processos e estruturas, inclusive de gestão de riscos, para **avaliar, direcionar e monitorar** as contratações.",
                   "**Linhas de defesa** (art. 169): 1ª, servidores, agentes de licitação e autoridades; 2ª, assessoramento jurídico e controle interno **do próprio órgão**; 3ª, órgão central de controle interno e **tribunal de contas**."
                 ]
+              },
+              {
+                "t": "Duas exceções que decidem a licitação",
+                "lei": "lei14133",
+                "tabela": {
+                  "cab": [
+                    "Situação",
+                    "Regra",
+                    "Detalhe cobrado"
+                  ],
+                  "linhas": [
+                    [
+                      "**Amostra** na fase de julgamento (art. 41)",
+                      "precisa estar no edital e ser justificada",
+                      "só do licitante **provisoriamente vencedor**"
+                    ],
+                    [
+                      "Excluir por **habilitação** depois de julgar (art. 64, § 2º)",
+                      "em regra, não pode",
+                      "pode por fato **superveniente** ou **só conhecido depois** do julgamento"
+                    ]
+                  ]
+                },
+                "ex": "O atestado falso é antigo, mas só foi descoberto depois do julgamento: a empresa pode ser excluída.",
+                "itens": [
+                  "gpc-04",
+                  "gpc-10"
+                ]
               }
             ]
           },
@@ -16416,7 +17026,11 @@
             "lei14133:145",
             "lei14133:147",
             "lei14133:151",
-            "lei14133:156"
+            "lei14133:156",
+            "lei14133:90",
+            "lei14133:103",
+            "lei14133:123",
+            "lei14133:131"
           ],
           "licao": {
             "ideia": "Gerir um contrato é fazer o que foi contratado **acontecer**: formalizar, acompanhar com um **fiscal**, ajustar quando preciso sem quebrar o **equilíbrio econômico-financeiro**, receber, pagar e encerrar. A Administração tem **prerrogativas**, mas o preço combinado é protegido.",
@@ -16658,6 +17272,65 @@
                   ]
                 },
                 "depois": "Controvérsias sobre **direitos patrimoniais disponíveis**, como o reequilíbrio, podem ir à **conciliação, mediação, comitê de resolução de disputas ou arbitragem** (art. 151). A arbitragem é sempre **de direito** e **pública** (art. 152)."
+              },
+              {
+                "t": "O vencedor não assinou: quem é punido?",
+                "lei": "lei14133",
+                "tabela": {
+                  "cab": [
+                    "Quem recusou",
+                    "Consequência (art. 90)"
+                  ],
+                  "linhas": [
+                    [
+                      "**vencedor**, sem justificativa",
+                      "**descumprimento total**, penalidades e **perda imediata da garantia** de proposta"
+                    ],
+                    [
+                      "**remanescente**, chamado para negociar",
+                      "**nenhuma** dessas: ele não prometeu aquele preço"
+                    ]
+                  ]
+                },
+                "itens": [
+                  "gpc-16"
+                ]
+              },
+              {
+                "t": "Matriz de riscos: duas coisas ficam fora da renúncia",
+                "lei": "lei14133",
+                "texto": "Com a matriz, cada parte **renuncia** a pedir reequilíbrio pelos riscos que assumiu (art. 103, § 5º). Mesmo assim, o pedido cabe em dois casos:",
+                "lista": [
+                  "**alteração unilateral** feita pela Administração",
+                  "lei nova que **aumenta ou reduz tributo** pago diretamente pelo contratado por causa do contrato"
+                ],
+                "itens": [
+                  "gpc-20"
+                ]
+              },
+              {
+                "t": "Prazo para decidir e pedido depois do fim",
+                "lei": "lei14133",
+                "tabela": {
+                  "cab": [
+                    "Tema",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "Decidir pedido do contratado (art. 123)",
+                      "**um mês**, prorrogável com motivo, contado do **fim da instrução**, e não do protocolo"
+                    ],
+                    [
+                      "Reequilíbrio com contrato **extinto** (art. 131)",
+                      "ainda cabe, como **indenização**, se o pedido foi feito **durante a vigência** e **antes da prorrogação**"
+                    ]
+                  ]
+                },
+                "itens": [
+                  "gpc-23",
+                  "gpc-24"
+                ]
               }
             ]
           },
@@ -16673,7 +17346,8 @@
             "A banca diz que a repactuação aplica o índice previsto no contrato; o certo é que isso é o reajuste, e a repactuação demonstra a variação dos custos de mão de obra.",
             "A banca diz que a Administração responde sempre pelos encargos trabalhistas do contratado; o certo é só nos serviços com dedicação exclusiva de mão de obra e se comprovada falha na fiscalização.",
             "A banca diz que o impedimento de licitar vale em todos os entes; o certo é só no ente que aplicou a sanção, e a inidoneidade é que vale em todos.",
-            "A banca admite arbitragem por equidade; o certo é sempre de direito e com publicidade."
+            "A banca admite arbitragem por equidade; o certo é sempre de direito e com publicidade.",
+            "Contar do protocolo o prazo de um mês para decidir."
           ]
         },
         {
@@ -16922,6 +17596,32 @@
                   "**programa de integridade** para prevenir, detectar, punir e remediar fraudes e corrupção (art. 19)"
                 ],
                 "depois": "Os quatro eixos do programa de integridade: apoio da **alta administração**; **unidade responsável**; **gestão dos riscos** de integridade; **monitoramento contínuo**."
+              },
+              {
+                "t": "Accountability por dentro: explicar e responder",
+                "tabela": {
+                  "cab": [
+                    "Dimensão",
+                    "Conteúdo"
+                  ],
+                  "linhas": [
+                    [
+                      "**answerability**",
+                      "dever de **informar e justificar** as decisões"
+                    ],
+                    [
+                      "**enforcement**",
+                      "capacidade de **impor consequência**"
+                    ]
+                  ]
+                },
+                "ex": "Dirigente obrigado a se explicar ao Parlamento, sem nenhuma consequência prevista: há answerability e **falta enforcement**.",
+                "depois": "Nada disso funciona sem **papéis claros**: ninguém responde pelo que não sabe ser sua tarefa. Na governança, a accountability anda junto com **participação**, **empoderamento** e **responsabilidade partilhada**.",
+                "itens": [
+                  "gpb-54",
+                  "rdr-22",
+                  "rv-x07"
+                ]
               }
             ]
           },
@@ -17176,6 +17876,30 @@
                   ]
                 },
                 "depois": "A Lei 14.133/2021 também ajuda: **incentivar a inovação** é objetivo da licitação (art. 11, IV), e o **diálogo competitivo** serve a objetos com inovação tecnológica ou técnica (art. 32)."
+              },
+              {
+                "t": "Estimativa × valor máximo na compra de inovação",
+                "lei": "lc182",
+                "tabela": {
+                  "cab": [
+                    "Referência",
+                    "Dá para passar?"
+                  ],
+                  "linhas": [
+                    [
+                      "preço **estimado**",
+                      "**sim**, com justificativa de custo e benefício"
+                    ],
+                    [
+                      "**valor máximo** que a administração se propôs a pagar",
+                      "**nunca**: é teto (art. 13, § 10)"
+                    ]
+                  ]
+                },
+                "depois": "Inovar no governo também não é só comprar tecnologia. Com **gestão do conhecimento**, é um processo **contínuo de aprendizado**: testar, ouvir o retorno e rever a prática, para o órgão se **adaptar**.",
+                "itens": [
+                  "gpc-30"
+                ]
               }
             ]
           },
@@ -17909,6 +18633,22 @@
                 },
                 "depois": "Além da informação classificada, continuam protegidas as **demais hipóteses legais de sigilo**, o segredo de justiça e o segredo industrial (art. 22).",
                 "atencao": "**Divulgar ou permitir acesso indevido** a informação sigilosa ou pessoal é conduta ilícita do agente público (art. 32, IV), punida no mínimo com **suspensão** no regime da Lei 8.112/1990 (LAI, art. 32, § 1º, II). Colar esse conteúdo em ferramenta externa não autorizada é expô-lo a terceiro."
+              },
+              {
+                "t": "Por que o modelo inventa, e o que o RAG muda",
+                "texto": "O modelo de linguagem estima, a cada passo, o **próximo token mais provável**. Ele busca o que **soa** bem, não o que é verdade. Daí a **alucinação**: frase fluente e falsa.\n\nSobre pessoa identificada, a informação falsa fere o princípio da **qualidade dos dados** da LGPD.",
+                "par": [
+                  {
+                    "nao": "No RAG, o modelo é retreinado a cada consulta.",
+                    "sim": "No RAG, o sistema **busca** trechos em uma base e os põe no **contexto** da resposta.",
+                    "porque": "Treinar muda o modelo. Recuperar só muda o que ele lê naquela hora."
+                  }
+                ],
+                "depois": "Vantagem do RAG (geração aumentada por recuperação): para atualizar a informação, basta atualizar a **base de documentos**.",
+                "itens": [
+                  "ia-04",
+                  "ia3-08"
+                ]
               }
             ]
           },
@@ -18229,6 +18969,35 @@
                   "LXXVIII: razoável duração do processo"
                 ],
                 "porque": "A ANPD pode punir, mas só depois de ouvir: contraditório e ampla defesa valem no processo administrativo. E a decisão dela não é a última palavra, porque nenhuma lesão a direito escapa do Judiciário."
+              },
+              {
+                "t": "Dados pessoais no STF: três julgados",
+                "lei": "stfsum",
+                "tabela": {
+                  "cab": [
+                    "Julgado",
+                    "Caso",
+                    "O que ficou"
+                  ],
+                  "linhas": [
+                    [
+                      "**ADI 6.387** (2020)",
+                      "medida provisória mandava as telefônicas entregarem dados de usuários ao **IBGE**",
+                      "eficácia **suspensa**; proteção de dados é direito fundamental **autônomo**"
+                    ],
+                    [
+                      "**ADI 6.649** e **ADPF 695** (2022)",
+                      "decreto sobre compartilhamento de dados **entre órgãos públicos**",
+                      "**interpretação conforme**: finalidade legítima, específica e explícita, e respeito à LGPD"
+                    ]
+                  ]
+                },
+                "depois": "A Emenda Constitucional 115 só veio em **2022**. O STF reconheceu o direito **antes** de ele estar escrito no art. 5º, LXXIX, da Constituição.",
+                "atencao": "Em 2022 o decreto **não caiu por inteiro**: o STF disse como ele deve ser lido.",
+                "itens": [
+                  "cf-07",
+                  "cf2-07"
+                ]
               }
             ]
           },
@@ -18236,7 +19005,8 @@
             "Nenhum direito fundamental é absoluto (relatividade).",
             "Direito × garantia: o bem protegido × o instrumento.",
             "Art. 5º, XII: quebra judicial só das comunicações telefônicas e só para fins penais.",
-            "Art. 5º, LXXIX: proteção de dados pessoais é direito fundamental expresso (EC 115/2022); compete à União legislar sobre o tema (art. 22, XXX) e organizar e fiscalizar sua proteção (art. 21, XXVI)."
+            "Art. 5º, LXXIX: proteção de dados pessoais é direito fundamental expresso (EC 115/2022); compete à União legislar sobre o tema (art. 22, XXX) e organizar e fiscalizar sua proteção (art. 21, XXVI).",
+            "ADI 6.387: proteção de dados já era direito fundamental autônomo antes da EC 115."
           ],
           "armadilhas": [
             "Estender a quebra de sigilo a infrações administrativas ou à correspondência (PF 2025, item 17).",
@@ -18252,7 +19022,10 @@
           "artigos": [
             "cf88:5",
             "lei9507:7",
-            "lei9507:8"
+            "lei9507:8",
+            "lei9507:2",
+            "lei9507:3",
+            "lei9507:4"
           ],
           "licao": {
             "ideia": "Cada remédio constitucional protege um tipo de direito; a prova testa se você escolhe a ação certa para a situação.",
@@ -18365,6 +19138,29 @@
                   ]
                 },
                 "porque": "A ação popular é um instrumento de participação política: o eleitor fiscaliza o uso do que é de todos. Por isso exige a condição de cidadão, e pessoa jurídica ou estrangeiro não eleitor não a propõem."
+              },
+              {
+                "t": "Antes do habeas data: 48 horas e 24 horas",
+                "lei": "lei9507",
+                "passos": [
+                  "a pessoa **pede** ao órgão que guarda os dados",
+                  "o órgão defere ou indefere em **48 horas** (art. 2º)",
+                  "a decisão é **comunicada** em **24 horas**",
+                  "deferido o pedido, o órgão marca **dia e hora** para a pessoa conhecer os dados (art. 3º)"
+                ],
+                "atencao": "48 horas para **decidir**; 24 horas para **comunicar**. A banca troca um pelo outro.",
+                "itens": [
+                  "dc-rem-05",
+                  "hd2-03"
+                ],
+                "depois": "**E se o dado estiver certo, mas a história for outra?** Mesmo sem inexatidão, a pessoa pode apresentar **explicação ou contestação** sobre uma pendência, e ela é **anotada** no cadastro (art. 4º, § 2º)."
+              },
+              {
+                "t": "Por que empresa não propõe ação popular",
+                "texto": "A ação popular é do **cidadão**, isto é, de quem exerce **direitos políticos**. Pessoa jurídica não vota nem é votada, e por isso não tem legitimidade (Súmula 365 do STF).",
+                "itens": [
+                  "jur-10"
+                ]
               }
             ]
           },
@@ -21079,6 +21875,43 @@
                 ],
                 "depois": "O art. 28 completa: o Estado deve, **periodicamente**, formular e fomentar estudos e fixar metas, estratégias, planos e cronogramas sobre o uso e o desenvolvimento da internet no país.",
                 "atencao": "A adoção de padrões abertos e livres é **preferencial**, não obrigatória nem exclusiva. E a governança do inciso I tem **quatro** setores: a banca costuma tirar a comunidade acadêmica ou a sociedade civil."
+              },
+              {
+                "t": "Dois princípios do CGI.br que a banca inverte",
+                "tabela": {
+                  "cab": [
+                    "Princípio (2009)",
+                    "O que diz"
+                  ],
+                  "linhas": [
+                    [
+                      "**inimputabilidade da rede**",
+                      "o combate ao ilícito atinge os **responsáveis finais**, e não os **meios de acesso e transporte**"
+                    ],
+                    [
+                      "**neutralidade da rede**",
+                      "filtragem ou privilégio de tráfego só por critério **técnico e ético**; motivo comercial, político, religioso ou cultural não serve"
+                    ]
+                  ]
+                },
+                "itens": [
+                  "ppa-16",
+                  "ppa-17"
+                ]
+              },
+              {
+                "t": "Quem ficou com as funções IANA",
+                "texto": "Em **2016**, o governo dos **Estados Unidos** deixou de supervisionar a coordenação dos nomes e números da internet.",
+                "par": [
+                  {
+                    "nao": "A supervisão passou à UIT, agência da ONU.",
+                    "sim": "Passou à **comunidade multissetorial**, por meio da **ICANN**.",
+                    "porque": "Entregar a um organismo só de governos foi justamente a opção rejeitada."
+                  }
+                ],
+                "itens": [
+                  "ppa-18"
+                ]
               }
             ]
           },
@@ -21333,6 +22166,15 @@
                   "**Ações estruturantes**: criam capacidade a médio e longo prazo, nos cinco eixos. Levam cerca de **98%** dos recursos."
                 ],
                 "atencao": "O PBIA é coordenado pelo CITDigital. Na EBIA, a governança cabe ao **Ministério da Ciência, Tecnologia e Inovação**. Nenhum dos dois é gerido pela ANPD."
+              },
+              {
+                "t": "Tratar diferente quem é diferente (ECA Digital, art. 34)",
+                "lei": "lei15211",
+                "texto": "Ao regulamentar e fiscalizar, a autoridade deve observar as **assimetrias regulatórias** e agir de forma **responsiva**: exigência proporcional à **natureza**, ao **risco** e ao **modelo de negócio** (art. 34, § 2º).",
+                "ex": "Regra mais leve para aplicativo educacional pequeno do que para grande rede social: não fere a isonomia.",
+                "itens": [
+                  "pps-07"
+                ]
               }
             ]
           },
@@ -21909,6 +22751,33 @@
                   "**Proteção reforçada de crianças**: verificação de idade e limites ao perfilamento."
                 ],
                 "depois": "O Brasil segue caminho parecido: o ECA Digital modula as obrigações conforme o grau de interferência do fornecedor sobre os conteúdos, o **número de usuários** e o **porte** (Lei 15.211, art. 39), veda o perfilamento para publicidade a crianças e adolescentes e tem a ANPD como autoridade."
+              },
+              {
+                "t": "Teto da multa no Reino Unido: o maior dos dois",
+                "texto": "No Online Safety Act, a multa vai até **18 milhões de libras** ou **10% da receita mundial qualificada**, valendo o que for **maior**.",
+                "tabela": {
+                  "cab": [
+                    "Receita",
+                    "10%",
+                    "Teto"
+                  ],
+                  "linhas": [
+                    [
+                      "100 milhões",
+                      "10 milhões",
+                      "**18 milhões**"
+                    ],
+                    [
+                      "1 bilhão",
+                      "100 milhões",
+                      "**100 milhões**"
+                    ]
+                  ]
+                },
+                "atencao": "A conta dos 10% pode estar certa e o item, errado: falta **comparar** com o valor fixo.",
+                "itens": [
+                  "lp-04"
+                ]
               }
             ]
           },
@@ -22218,6 +23087,29 @@
                   ]
                 },
                 "atencao": "Evidência informa a decisão; não a substitui. A escolha entre alternativas continua envolvendo valores e prioridades políticas, e a banca erra ao dizer que política baseada em evidências é decisão puramente técnica e neutra."
+              },
+              {
+                "t": "Sem medição de antes, não dá para dizer que melhorou",
+                "tabela": {
+                  "cab": [
+                    "O que falta",
+                    "O que não se pode afirmar"
+                  ],
+                  "linhas": [
+                    [
+                      "**linha de base** (medida anterior)",
+                      "que o número **subiu ou caiu**"
+                    ],
+                    [
+                      "**grupo de comparação**",
+                      "que a política foi a **causa**"
+                    ]
+                  ]
+                },
+                "depois": "Medição única depois da política mostra só **como está agora**.\n\nE se a avaliação mostra que o **problema foi resolvido**? O fim natural do ciclo é a **extinção** da política. As outras causas de extinção são ela ser **ineficaz** e o problema **perder importância**.",
+                "itens": [
+                  "ppa-37"
+                ]
               }
             ]
           },
@@ -22854,6 +23746,14 @@
                 "itens": [
                   "ad3-16"
                 ]
+              },
+              {
+                "t": "Anvisa como exemplo de autarquia especial",
+                "texto": "A Anvisa é **autarquia sob regime especial**, vinculada ao Ministério da Saúde. Tem sede e foro no **Distrito Federal** e atua em **todo o território nacional**, inclusive em portos, aeroportos e fronteiras.",
+                "porque": "Serve de modelo para pensar a ANPD: ter sede em Brasília não limita a atuação.",
+                "itens": [
+                  "anvisa-2024-cebraspe-041"
+                ]
               }
             ]
           },
@@ -23247,6 +24147,15 @@
                   "v47-03",
                   "eda-08"
                 ]
+              },
+              {
+                "t": "Fogos de artifício: quando o Estado paga (Tema 366)",
+                "texto": "O Estado só responde pelo dano do comércio de fogos se **violar um dever específico de agir**. Isso ocorre em dois casos:",
+                "lista": [
+                  "deu **licença** sem as cautelas legais",
+                  "**sabia** das irregularidades do particular e nada fez"
+                ],
+                "depois": "Se a fábrica é **clandestina** e o Poder Público a **desconhece**, o Estado não responde, nem pela teoria **objetiva**."
               }
             ]
           },
@@ -23447,6 +24356,42 @@
                 "t": "Motivação (Lei 9.784, art. 50)",
                 "texto": "Devem ser motivados os atos que neguem, limitem ou afetem direitos, imponham deveres ou sanções, decidam processos seletivos, dispensem ou declarem inexigível licitação, decidam recursos e deixem de aplicar jurisprudência firmada, entre outros. A motivação deve ser explícita, clara e congruente, e pode consistir em concordância com pareceres anteriores (motivação aliunde).",
                 "porque": "Motivar é mostrar o caminho do fato até a decisão; sem isso, ninguém consegue contestar nem controlar. Por isso a lei exige motivação justamente nos atos que atingem alguém."
+              },
+              {
+                "t": "Cobrar multa × multar: até onde vai a autoexecutoriedade",
+                "tabela": {
+                  "cab": [
+                    "Ato",
+                    "A Administração faz sozinha?"
+                  ],
+                  "linhas": [
+                    [
+                      "**aplicar** a multa",
+                      "**sim**"
+                    ],
+                    [
+                      "**apreender** produto perigoso, **interditar** local",
+                      "**sim**, quando a lei prevê ou há urgência"
+                    ],
+                    [
+                      "**cobrar** a multa que não foi paga",
+                      "**não**: inscreve em dívida ativa e move **execução fiscal**"
+                    ]
+                  ]
+                },
+                "atencao": "A multa é **exigível**, mas não é **autoexecutória**. Tirar o dinheiro do patrimônio do infrator depende do Judiciário.",
+                "itens": [
+                  "adm-19"
+                ]
+              },
+              {
+                "t": "Autotutela com contraditório: Súmula 473 e Tema 138",
+                "texto": "A Súmula 473 é de **1969**, anterior à Constituição de 1988. Ela diz que a Administração **anula** os atos ilegais e **revoga** os inconvenientes.\n\nO STF a leu à luz da Constituição no **Tema 138**: se o ato ilegal **já produziu efeitos concretos** para alguém, desfazê-lo exige **processo administrativo** prévio, com contraditório e ampla defesa.",
+                "ex": "Gratificação ilegal paga há dois anos: antes de cortar, o órgão abre processo e ouve o servidor.",
+                "itens": [
+                  "stf473-06",
+                  "stf473-11"
+                ]
               }
             ]
           },
@@ -23455,7 +24400,8 @@
             "Mérito = motivo e objeto nos atos discricionários.",
             "Atributos: presunção de legitimidade e veracidade, autoexecutoriedade, tipicidade, imperatividade.",
             "Anulação: ilegalidade, ex tunc, Administração ou Judiciário. Revogação: conveniência, ex nunc, só a Administração.",
-            "Decadência para anular ato favorável: 5 anos, salvo má-fé (Lei 9.784, art. 54)."
+            "Decadência para anular ato favorável: 5 anos, salvo má-fé (Lei 9.784, art. 54).",
+            "Aplicar a multa é autoexecutório; cobrá-la, não."
           ],
           "armadilhas": [
             "Chamar de autoexecutoriedade o atributo de se impor sem concordância, que é a imperatividade (PF 2025, item 11).",
@@ -25029,6 +25975,31 @@
                   "rv-c41",
                   "rv-c42"
                 ]
+              },
+              {
+                "t": "De onde nasce um tema de repercussão geral",
+                "tabela": {
+                  "cab": [
+                    "Caminho",
+                    "Tipo de controle",
+                    "Exemplo"
+                  ],
+                  "linhas": [
+                    [
+                      "**recurso extraordinário**",
+                      "**difuso**: nasce de um caso concreto",
+                      "Tema 138, sobre desfazer ato que já produziu efeitos"
+                    ],
+                    [
+                      "**ADI, ADC, ADPF**",
+                      "**concentrado**: discute a norma em si",
+                      "ADI 6.387"
+                    ]
+                  ]
+                },
+                "itens": [
+                  "stf473-12"
+                ]
               }
             ]
           },
@@ -25086,7 +26057,8 @@
             "lai:35",
             "lai:37",
             "lai:40",
-            "lai:41"
+            "lai:41",
+            "dec7845:23"
           ],
           "licao": {
             "ideia": "A LAI faz da publicidade a regra: qualquer pessoa pede informação sem dizer por quê; o sigilo é exceção, com prazos, e a informação pessoal tem proteção própria.",
@@ -25488,6 +26460,29 @@
                 "t": "LAI e LGPD convivem",
                 "texto": "A primeira garante o acesso; a segunda protege os dados pessoais dentro desse acesso. Órgãos e entidades respondem diretamente pelos danos da divulgação não autorizada ou da utilização indevida de informações sigilosas ou pessoais, assegurado o regresso (art. 34). A Lei do Governo Digital (Lei 14.129/2021) reforça a prestação digital de serviços e o processo administrativo eletrônico, em que o ato se considera realizado no recebimento pelo sistema do órgão.",
                 "ex": "Um pedido de acesso a um contrato público é atendido: o documento é entregue, com os dados pessoais de terceiros (como CPF e endereço de empregados) protegidos."
+              },
+              {
+                "t": "Marcar × numerar o documento classificado",
+                "lei": "dec7845",
+                "tabela": {
+                  "cab": [
+                    "O que se faz",
+                    "Em quais páginas"
+                  ],
+                  "linhas": [
+                    [
+                      "**marcação do grau de sigilo**, em cabeçalhos e rodapés",
+                      "só nas que **contêm informação classificada**, e nas **capas**"
+                    ],
+                    [
+                      "**numeração** seguida, com o total de páginas",
+                      "em **todas**"
+                    ]
+                  ]
+                },
+                "itens": [
+                  "d78-28"
+                ]
               }
             ]
           },
@@ -25812,6 +26807,15 @@
                 "depois": "Se o mesmo ato também for infração da **Lei de Licitações**, tudo é apurado e julgado **em conjunto**, nos mesmos autos (Lei 14.133/2021, art. 159).",
                 "itens": [
                   "rv-u05"
+                ]
+              },
+              {
+                "t": "A empresa incorporada e o limite da conta",
+                "lei": "lei8429",
+                "texto": "Na **fusão** e na **incorporação**, a empresa sucessora responde só pela **reparação integral do dano**, até o limite do **patrimônio transferido** (art. 8º-A, parágrafo único).",
+                "atencao": "As demais sanções não passam para ela, **salvo simulação ou fraude** comprovada.",
+                "itens": [
+                  "rv-b01"
                 ]
               }
             ]
@@ -27340,6 +28344,15 @@
                   ]
                 },
                 "atencao": "O conceito amplo vale **para fins de apuração do comprometimento ético**: o estagiário não remunerado e o contratado temporário respondem perante a comissão, mas não viram servidores estatutários por isso."
+              },
+              {
+                "t": "Descuido com bem público também é falta ética",
+                "lei": "dec1171",
+                "texto": "Deteriorar bem público por **descuido ou má vontade** ofende o equipamento, o Estado e **todos os que se esforçaram para construí-lo** (Código de Ética, IX).",
+                "atencao": "Não é preciso **querer** estragar. E a falta ética pode **somar-se** à infração disciplinar.",
+                "itens": [
+                  "rde-41"
+                ]
               }
             ]
           },
@@ -36376,6 +37389,20 @@
                   "rdo-08",
                   "rdo-18",
                   "rdo-16"
+                ]
+              },
+              {
+                "t": "E-mail oficial: as mesmas exigências, sem exceção para a pressa",
+                "lei": "mrpr",
+                "texto": "Quando o e-mail vale como documento oficial, segue os **mesmos atributos** dos outros expedientes: linguagem adequada, clareza, concisão, formalidade e revisão.",
+                "lista": [
+                  "nada de ícones de emoção",
+                  "nada de **LETRAS MAIÚSCULAS** para destacar, **nem em caso de urgência**",
+                  "nada de abreviações de conversa"
+                ],
+                "itens": [
+                  "rdo-17",
+                  "rdo-14-h"
                 ]
               }
             ]

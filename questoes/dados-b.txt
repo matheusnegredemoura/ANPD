@@ -57,7 +57,7 @@ ref: doutrina
 armadilha: conceito
 dif: 2
 enunciado: Dados de referência são conjuntos de valores permitidos usados para classificar outros dados, como listas de países, de unidades da federação ou de códigos de atividade econômica.
-comentario: Certo. Mudam pouco e, quando padronizados, permitem integrar e comparar bases diferentes.
+comentario: Certo. São listas estáveis que várias áreas usam para classificar os próprios dados. Não confunda com dados mestres, que descrevem as entidades centrais do negócio, como cidadão e fornecedor.
 
 === dd-07
 gab: C
@@ -125,7 +125,7 @@ ref: doutrina
 armadilha: conceito
 dif: 2
 enunciado: Em business intelligence, o data mart é repositório analítico voltado a uma área ou tema específico e pode ser dependente, quando alimentado pelo data warehouse corporativo, ou independente, quando extraído direto das fontes transacionais.
-comentario: Certo. São as duas arquiteturas clássicas de data mart.
+comentario: Certo. Dependente é o data mart que bebe do data warehouse; independente, o que extrai direto das fontes. O risco do segundo é cada área ficar com números diferentes para a mesma pergunta.
 
 === dd-16
 gab: C
