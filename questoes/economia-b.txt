@@ -67,7 +67,7 @@ ref: doutrina estatística
 armadilha: caso
 dif: 2
 enunciado: Situação hipotética: para pesquisar os servidores de um órgão, analista dividiu a população por carreira, em grupos internamente semelhantes, e sorteou pessoas de cada um. Assertiva: trata-se de amostragem estratificada.
-comentario: Reduz a variância das estimativas quando os estratos são bem definidos. Não confunda com amostragem por conglomerados, em que se sorteiam grupos inteiros.
+comentario: Certo. Na amostragem estratificada, os grupos (estratos) são parecidos por dentro e diferentes entre si, e se sorteiam pessoas de cada um deles. É o caso: as carreiras são os estratos. Na amostragem por conglomerados, cada grupo é uma miniatura da população e se sorteiam grupos inteiros. Para não trocar: estrato, sorteio em todos os grupos; conglomerado, sorteio dos grupos.
 
 === ec2-09
 gab: C
@@ -83,7 +83,7 @@ ref: doutrina estatística
 armadilha: comparacao
 dif: 2
 enunciado: Situação hipotética: teste estatístico rejeitou a hipótese nula, que era verdadeira. Assertiva: ocorreu erro do tipo II.
-comentario: Errado. Rejeitar a hipótese nula verdadeira é o erro do tipo I (probabilidade alfa). O tipo II é não rejeitar a hipótese nula falsa (probabilidade beta); o poder do teste é 1 − beta.
+comentario: Errado. Rejeitar uma hipótese nula verdadeira é erro do tipo I, cuja probabilidade é alfa, o nível de significância. Erro do tipo II é o contrário: não rejeitar a hipótese nula falsa (probabilidade beta). Uma imagem ajuda: tipo I é condenar o inocente; tipo II é absolver o culpado. O poder do teste, 1 menos beta, é a chance de condenar o culpado.
 
 === ec2-11
 gab: C

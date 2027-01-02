@@ -255,14 +255,27 @@ const NAO_NEGRITO = /^(?:(?:Ela|Ele|Elas|Eles|Isso|Isto|Há|Também|Mas|Já|Aqui
 // refs (opcional): { mapa: Map(número do artigo → chave), lei, box } — a citação "art. 3º" vira botão que abre o artigo na
 // caixa da parte da aula. Só vira botão o que se resolve sem dúvida: um artigo do subtema, ou da norma única do subtema
 // quando a frase não cita outra norma logo antes.
-const OUTRA_NORMA = /(?:Lei|Decreto|Resolução|Res\.|CF|Constituição|GDPR|LINDB|Código|Regimento|Portaria|IN |Convenção|ECA|Súmula)[^.;]{0,30}$/;
-function refDeArtigo(refs, txt, antes) {
+// A norma citada junto do artigo manda: "Lei 13.848, art. 9º" e "art. 37 da Constituição" abrem o artigo daquela norma, e
+// não o de mesmo número na norma da aula.
+const NOMES_NORMA = '(?:Lei|Decreto|Resolução|Res\\.|CF|Constituição|GDPR|LGPD|LINDB|Código|Regimento|Portaria|IN |Convenção|ECA|LAI|Marco Civil|Súmula)';
+const NORMA_ANTES = new RegExp('.*(' + NOMES_NORMA + '(?:[^.;]|\\.(?=\\d)){0,30})$'), NORMA_DEPOIS = new RegExp('^(?:,? (?:§+|[IVXL]+|caput|parágrafo único)[^;,)]{0,12})*,? d[aoe]s? (' + NOMES_NORMA + '[^;)]{0,20})');
+const SIGLAS_NORMA = [[/^(?:CF|Constituição)/, 'cf88'], [/^GDPR/, 'gdpr'], [/^LGPD/, 'lgpd'], [/^LINDB/, 'lindb'], [/^LAI/, 'lai'], [/^Marco Civil/, 'mci'], [/^ECA Digital/, 'lei15211'], [/^ECA/, 'eca'], [/^Regimento Interno/, 'regimento'], [/^Código de Ética/, 'dec1171']];
+// Ids das normas que o texto cita pelo número ou pela sigla (a resolução, e não o regimento que vem no anexo dela); lista vazia quando o nome não resolve ("a Lei diz…")
+function normasCitadas(s) {
+  const sigla = SIGLAS_NORMA.find(([re]) => re.test(s));
+  if (sigla) return [sigla[1]];
+  const n = /\d{1,3}\.\d{3}|\d+/.exec(s);
+  return n ? Object.keys(LEIS).filter((id) => !/— Anexo/.test(LEIS[id].nome) && new RegExp('nº ' + n[0].replace('.', '\\.') + '(?![\\d.])').test(LEIS[id].nome)) : [];
+}
+function refDeArtigo(refs, txt, antes, depois) {
   const m = /arts?\.\s(\d+(?:-[A-Z])?)/.exec(txt);
   if (!refs || !m) return null;
-  if (refs.mapa.has(m[1])) return refs.mapa.get(m[1]);
-  if (!refs.lei || OUTRA_NORMA.test(antes)) return null;
-  const k = chave(refs.lei, m[1]);
-  return ARTI.has(k) && artigoVivo(k) ? k : null;
+  const pos = NORMA_DEPOIS.exec(depois || ''), pre = NORMA_ANTES.exec(antes), cita = pos ? pos[1] : pre ? pre[1] : '';
+  const leis = cita ? normasCitadas(cita) : [], vivo = (k) => (ARTI.has(k) && artigoVivo(k) ? k : null), daAula = refs.mapa.get(m[1]);
+  if (leis.length) return daAula && leis.includes(ARTI.get(daAula).lei) ? daAula : refs.lei && leis.includes(refs.lei) ? vivo(chave(refs.lei, m[1])) : leis.length === 1 ? vivo(chave(leis[0], m[1])) : null;
+  // Norma citada que o painel não tem (Lei 1.234) não vira botão; o nome sem número ("a Lei…") vale pela norma da aula
+  if (/\d/.test(cita)) return null;
+  return daAula || (refs.lei && !cita ? vivo(chave(refs.lei, m[1])) : null);
 }
 function grifarProsa(texto, refs) {
   const cam = UI.camadas;
@@ -287,7 +300,7 @@ function grifarProsa(texto, refs) {
   if (cam.verbo) rs = rs.concat(rangesRegex(limpo, RE_VERBO, 'g-verbo'));
   const citacoes = rangesRegex(limpo, RE_REF_PROSA, 'ref-dispo');
   rs = rs.concat(citacoes);
-  const alvo = new Map(refs ? citacoes.map((r) => [r, refDeArtigo(refs, limpo.slice(r[0], r[1]), limpo.slice(Math.max(0, r[0] - 40), r[0]))]) : []);
+  const alvo = new Map(refs ? citacoes.map((r) => [r, refDeArtigo(refs, limpo.slice(r[0], r[1]), limpo.slice(Math.max(0, r[0] - 40), r[0]), limpo.slice(r[1], r[1] + 50))]) : []);
   const cortes = new Set([0, limpo.length]);
   rs.forEach(([i, f]) => { cortes.add(i); cortes.add(f); });
   const pts = [...cortes].sort((x, y) => x - y);
@@ -297,8 +310,11 @@ function grifarProsa(texto, refs) {
     const classes = [...new Set(rs.filter((r) => r[0] <= i && r[1] >= f).map((r) => r[2]))];
     const seg = esc(limpo.slice(i, f));
     const cit = refs && classes.includes('ref-dispo') ? citacoes.find((r) => r[0] <= i && r[1] >= f) : null, k = cit && alvo.get(cit);
-    if (k) html += '<button class="' + classes.join(' ') + ' ref-art" data-acao="art-inline" data-art="' + esc(k) + '" data-box="' + refs.box + '" aria-controls="' + refs.box + '" aria-expanded="false">' + seg + '</button>';
-    else html += classes.length ? '<span class="' + classes.join(' ') + '">' + seg + '</span>' : seg;
+    if (k) {
+      // O parêntese que abre vai junto do botão: sozinho, ficava pendurado no fim da linha
+      const abre = html.endsWith('('), botao = '<button class="' + classes.join(' ') + ' ref-art" data-acao="art-inline" data-art="' + esc(k) + '" data-box="' + refs.box + '" aria-controls="' + refs.box + '" aria-expanded="false">' + seg + '</button>';
+      html = abre ? html.slice(0, -1) + '<span class="junto">(' + botao + '</span>' : html + botao;
+    } else html += classes.length ? '<span class="' + classes.join(' ') + '">' + seg + '</span>' : seg;
   }
   return html;
 }

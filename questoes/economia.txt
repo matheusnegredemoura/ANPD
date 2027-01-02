@@ -56,7 +56,7 @@ ref: doutrina testes de hipótese
 armadilha: comparacao
 dif: 2
 enunciado: Situação hipotética: teste estatístico deixou de rejeitar hipótese nula falsa. Assertiva: ocorreu erro do tipo I.
-comentario: Errado. Deixar de rejeitar a hipótese nula falsa é o erro do tipo II. O erro do tipo I é rejeitar a hipótese nula verdadeira, e sua probabilidade máxima é o nível de significância.
+comentario: Errado. Deixar de rejeitar hipótese nula falsa é erro do tipo II: havia algo ali, e o teste não viu (falso negativo). O tipo I é rejeitar hipótese nula verdadeira: o teste viu o que não existia (falso positivo). Antes de julgar, separe duas perguntas: a hipótese nula era verdadeira ou falsa? O teste rejeitou ou não?
 
 === eco-08
 gab: C
@@ -80,7 +80,7 @@ ref: doutrina estatística descritiva
 armadilha: comparacao
 dif: 2
 enunciado: Na estatística descritiva, o desvio padrão é a média dos quadrados dos desvios das observações em relação à média, e a variância é a raiz quadrada positiva do desvio padrão.
-comentario: Errado. Está trocado: a média dos quadrados dos desvios é a variância; o desvio padrão é a raiz da variância e fica na mesma unidade dos dados.
+comentario: Errado. As definições estão trocadas. Variância é a média dos quadrados dos desvios; desvio padrão é a raiz quadrada da variância. A raiz serve para voltar à unidade original: se os dados estão em reais, a variância fica em reais ao quadrado, e o desvio padrão, em reais. Primeiro se eleva ao quadrado (variância), depois se tira a raiz (desvio padrão).
 
 === eco-11
 gab: C

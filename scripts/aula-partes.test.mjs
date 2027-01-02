@@ -110,3 +110,26 @@ test('com sessão aberta (aula revista no meio da sessão), os itens embutidos n
   assert.equal(htmlParteAula({ t: 'Agora você', itens: ['q-1'] }, 0, base), '');
   assert.match(htmlParteAula({ t: 'T', texto: 'x', itens: ['q-1'] }, 0, base), /<p>x<\/p>/);
 });
+
+test('"art. N" na aula abre o artigo da norma citada, e não o de mesmo número na norma da aula', () => {
+  const fonte = ler('09-lei.js');
+  const codigo = fonte.slice(fonte.indexOf('const NOMES_NORMA = '), fonte.indexOf('function grifarProsa('));
+  const LEIS = {
+    lgpd: { nome: 'LGPD — Lei nº 13.709/2018' }, lei9784: { nome: 'Lei nº 9.784/1999 — Processo Administrativo' }, cf88: { nome: 'Constituição Federal de 1988' },
+    res36: { nome: 'Resolução CD/ANPD nº 36/2026 — aprova o Regimento Interno' }, regimento: { nome: 'Regimento Interno da ANPD — Anexo da Resolução CD/ANPD nº 36/2026' },
+  };
+  const ch = (l, a) => (l === 'lgpd' ? a : l + ':' + a), ARTI = new Map();
+  for (const l of Object.keys(LEIS)) for (const a of ['2', '5', '52']) ARTI.set(ch(l, a), { lei: l, id: a });
+  const ref = new Function('LEIS', 'ARTI', 'chave', 'artigoVivo', codigo + ';return refDeArtigo;')(LEIS, ARTI, ch, () => true);
+  const aula = { mapa: new Map([['52', 'lei9784:52']]), lei: 'lei9784' }, parte = { mapa: new Map(), lei: 'regimento' };
+  const casos = [
+    [aula, 'extingue o processo (', 'art. 52', ').', 'lei9784:52'],
+    [aula, 'as sanções do ', 'art. 52', ' da LGPD', '52'],
+    [aula, 'na Lei 13.709, ', 'art. 52', '', '52'],
+    [aula, 'o ', 'art. 5º, LXXII', ', da Constituição', 'cf88:5'],
+    [aula, 'segue a Lei 1.234 (', 'art. 52', ')', null],
+    [parte, 'o que ele traz (', 'art. 5º', ')', 'regimento:5'],
+    [parte, '(Resolução 36, ', 'art. 2º', ')', 'res36:2'],
+  ];
+  for (const [refs, antes, txt, depois, quer] of casos) assert.equal(ref(refs, txt, antes, depois), quer, antes + txt + depois);
+});

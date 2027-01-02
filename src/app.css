@@ -882,6 +882,8 @@ details.det-lista[open]>summary{margin-bottom:10px}
 .palavras dd{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.5}
 /* Citação de artigo dentro da aula: abre o texto na caixa da parte */
 .ref-art{appearance:none;border:0;background:none;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.junto{white-space:nowrap}
+.texto-aula .caixa p+p{margin-top:8px}
 .ref-art[aria-expanded="true"]{background:var(--mark);border-radius:3px}
 /* Em palavras simples: o subtema contado sem juridiquês, no topo da página */
 .simples{margin-top:12px;background:var(--surface-2);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}

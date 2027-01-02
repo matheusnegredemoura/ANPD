@@ -106,19 +106,21 @@ function caixaRefs(base) { const box = 'art-' + (++nCaixaArt); return [Object.as
 // Partes par, modelo e itens (11b-partes-aula.js) são opcionais. Os itens embutidos não aparecem com sessão aberta (aula
 // revista no meio dela); a parte que só tinha itens e ficou sem nenhum (id que saiu do banco) some inteira
 const CONTEUDO_PARTE = ['texto', 'lista', 'passos', 'tabela', 'par', 'modelo', 'depois'].concat(CAIXAS_AULA.map(([k]) => k));
+// Linha em branco no texto separa parágrafos. p.lei diz de que norma são os artigos citados na parte
+const paragrafos = (texto, refs) => texto.split(/\n\n+/).map((x) => '<p>' + grifarProsa(x, refs) + '</p>').join('');
 function htmlParteAula(p, i, base) {
   const itens = p.itens && !sessao ? htmlItensAula(p.itens) : '';
   if (p.itens && !itens && !CONTEUDO_PARTE.some((k) => p[k])) return '';
-  const [refs, caixa] = caixaRefs(base);
+  const [refs, caixa] = caixaRefs(p.lei ? { mapa: new Map(), lei: p.lei } : base);
   let h = '<section class="parte"><h3><span class="parte-n">' + (i + 1) + '</span><span>' + grifarProsa(p.t) + '</span></h3>';
-  if (p.texto) h += '<p>' + grifarProsa(p.texto, refs) + '</p>';
+  if (p.texto) h += paragrafos(p.texto, refs);
   if (p.lista) h += '<ul class="lista-chave">' + p.lista.map((x) => '<li>' + grifarProsa(x, refs) + '</li>').join('') + '</ul>';
   if (p.passos) h += '<ol class="passos">' + p.passos.map((x) => '<li>' + grifarProsa(x, refs) + '</li>').join('') + '</ol>';
   if (p.tabela) h += htmlTabelaAula(p.tabela, refs);
   if (p.par) h += htmlParAula(p.par);
   if (p.modelo) h += htmlModeloAula(p.modelo, p.ache === true);
-  if (p.depois) h += '<p>' + grifarProsa(p.depois, refs) + '</p>';
-  for (const [k, rot] of CAIXAS_AULA) if (p[k]) h += '<div class="caixa cx-' + k + '"><span class="rotulo">' + rot + '</span><p>' + grifarProsa(p[k], refs) + '</p></div>';
+  if (p.depois) h += paragrafos(p.depois, refs);
+  for (const [k, rot] of CAIXAS_AULA) if (p[k]) h += '<div class="caixa cx-' + k + '"><span class="rotulo">' + rot + '</span>' + paragrafos(p[k], refs) + '</div>';
   return h + itens + caixa + '</section>';
 }
 function htmlAula(st) {
