@@ -112,7 +112,7 @@ await passo('redação oficial em etapas: o modelo e os itens da aula funcionam 
   await ir(marca);
   await marca.click();
   conferir('o número do documento-modelo abre a regra', await p.locator('#' + (await marca.getAttribute('aria-controls'))).isVisible());
-  const id = oficio.licao.partes.flatMap((x) => x.itens || [])[0], botoes = aula.locator('.item-aula[data-q="' + id + '"] [data-acao="aula-item"]');
+  const id = oficio.licao.partes.at(-1).itens[0], botoes = aula.locator('.item-aula[data-q="' + id + '"] [data-acao="aula-item"]');
   await ir(botoes);
   conferir('a parte dos itens é a última: o fim da aula aparece junto', (await aula.locator('.etapas-ind').textContent()).trim() === 'Parte ' + n + ' de ' + n);
   await botoes.first().click();

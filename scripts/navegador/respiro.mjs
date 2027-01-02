@@ -51,7 +51,7 @@ for (const tema of ['claro', 'escuro']) {
   });
   await passo(tema + ': comentário curto fica como está', async () => {
     const m = await abrir(curto.id);
-    conferir('um parágrafo só, sem negrito', m.ps === 1 && m.fortes === 0, m.ps + ' ' + m.fortes);
+    conferir('um parágrafo só; em negrito, só o veredito', m.ps === 1 && m.fortes === (m.ver ? 1 : 0) && /^(Errado|Certo)$/.test(m.ver), m.ps + ' ' + m.fortes + ' ' + m.ver);
     conferir('texto igual ao do banco', m.texto === curto.c, m.texto.slice(0, 60));
     await fechar();
   });
