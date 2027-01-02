@@ -961,10 +961,11 @@ function creditarPorGemeo(id, ok, duvida) {
 }
 // Tema já dado (28/12/2026): a aula foi aberta, ou há 10 respostas ou mais com 60% certas. Questão nova de tema que a
 // pessoa nunca viu vira chute; entre as inéditas soltas, as de tema dado vêm primeiro e as outras só completam a conta.
-// Item sem tema segue o bloco dele: vale como dado se algum tema do bloco já foi
+// Item sem tema segue a aula que cita o artigo dele (q.ta, do build); sem ela, o bloco: dado se algum tema do bloco já foi
 function temaDado() {
   const memo = new Map();
   const dado = (q) => {
+    if (!q.tm && q.ta) return dado({ tm: q.ta });
     if (!q.tm) {
       if (!memo.has('b:' + q.b)) { const ts = [...new Set((POR_BLOCO.get(q.b) || []).map((x) => x.tm).filter(Boolean))]; memo.set('b:' + q.b, !ts.length || ts.some((t) => dado({ tm: t }))); }
       return memo.get('b:' + q.b);

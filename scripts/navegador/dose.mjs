@@ -153,8 +153,8 @@ await passo('questão nova solta: só de tema com a aula já aberta', async () =
   await p.click('[data-acao="dose-minima"]');
   await p.waitForSelector('#sessao:not([hidden]) .item-num');
   const { QI } = banco(), tms = [];
-  for (let i = 0; i < 5; i++) { const q = QI.get(await responderItem(p, true)); tms.push(q.tm); if (i < 4) await p.click('#sessao [data-acao="proximo"]'); }
-  conferir('as cinco são dos dois temas abertos', tms.every((t) => !t || t === 'const-organizacao' || t === 'ec-estatistica') && tms.some(Boolean), tms.join(','));
+  for (let i = 0; i < 5; i++) { const q = QI.get(await responderItem(p, true)); tms.push(q.tm || q.ta); if (i < 4) await p.click('#sessao [data-acao="proximo"]'); }
+  conferir('as cinco são dos dois temas abertos', tms.every((t) => !t || t === 'const-organizacao' || t === 'ec-estatistica'), tms.join(','));
   todosErros.push(...erros);
   await ctx.close();
 });

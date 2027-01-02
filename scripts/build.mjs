@@ -11,7 +11,7 @@ import { validar } from './validar.mjs';
 import { lacunas, refsResumo } from './lib/cloze.mjs';
 import { jsDoApp } from './lib/fonte.mjs';
 import { disciplinasEdital, edDoTema } from './lib/edital.mjs';
-import { foraDaAula } from './lib/cobertura.mjs';
+import { aulaDosSemTema, foraDaAula } from './lib/cobertura.mjs';
 import { antesDasTrilhas, soEdital } from './lib/so-edital.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -310,7 +310,7 @@ export function montarDados() {
   const naoDada = foraDaAula(lista, trilhas);
   for (const q of lista) if (naoDada.has(q.id)) q.na = 1;
   const grupos = GRUPOS_LEIS.map(([nome, ids]) => ({ nome, ids: ids.filter((id) => lei[id]) })).filter((g) => g.ids.length);
-  return soEdital({
+  const d = soEdital({
     versao: 'ANPD 2026/2027 · ' + new Date().toISOString().slice(0, 10),
     // Só o que o app lê (curto, faixa, prio, blocoProva, pontoPartida e hist ficam no blocos.json, para quem edita)
     disciplinas: disciplinas.map(({ id, nome, peso, degrau }) => ({ id, nome, peso, ...(degrau != null ? { degrau } : {}) })),
@@ -334,6 +334,10 @@ export function montarDados() {
     claro,
     editalVertical,
   });
+  // ta: a aula de quem não tem tema; calculada depois do corte do edital, só com as lições que ficaram
+  const ta = aulaDosSemTema(d.questoes, d.trilhas);
+  for (const q of d.questoes) if (ta.has(q.id)) q.ta = ta.get(q.id);
+  return d;
 }
 
 function regexTermo(padroes) {
@@ -345,7 +349,7 @@ function regexTermo(padroes) {
 // e nos cards (rótulo da referência, bloco, norma, prova, armadilha, tema e comando) viram índice numa tabela, o trecho
 // da lei vira [início, tamanho] dentro do texto do artigo, a estrutura do artigo só vai quando muda em relação ao
 // anterior, o rótulo "Art. N" fica implícito e campos vazios são omitidos
-const TABELADOS = ['r', 'b', 'l', 'pv', 'a', 'tm', 'cm', 'ed'];
+const TABELADOS = ['r', 'b', 'l', 'pv', 'a', 'tm', 'ta', 'cm', 'ed'];
 export function empacotar(d) {
   const lei = {}, textoArt = new Map();
   for (const [id, l] of Object.entries(d.lei)) {

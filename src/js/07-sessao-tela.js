@@ -482,7 +482,8 @@ function renderExplicacao(q, op) {
       (q.art && ARTI.get(chave(q.l, q.art)) ? '<div>' + botaoArt(chave(q.l, q.art), q.id) + '</div>' : '') + '</div>';
   } else html += '<div class="citacao"><span class="fonte">Fonte: ' + esc(q.r) + '</span></div>';
   if (q.v === 0) html += '<p class="aviso-conferir">Texto oficial ainda não anexado ao app: confira esta referência na fonte antes de confiar nela.</p>';
-  if (q.tm && SUBTEMAS.get(q.tm)) html += '<p class="pequeno"><button class="linkish" data-acao="aula-folha" data-st="' + esc(q.tm) + '">Rever a aula: ' + esc(SUBTEMAS.get(q.tm).nome) + '</button></p>';
+  const aulaDela = SUBTEMAS.get(q.tm || q.ta);
+  if (aulaDela) html += '<p class="pequeno"><button class="linkish" data-acao="aula-folha" data-st="' + esc(aulaDela.id) + '">Rever a aula: ' + esc(aulaDela.nome) + '</button></p>';
   html += op.causa || '';
   html += '<div class="extras">' + blocoPesquisar(q.e + ' ' + q.c, q.p, 'questão ' + q.id, 'pesq-' + q.id);
   const ct = CONTEST.find((x) => x.q === q.id);

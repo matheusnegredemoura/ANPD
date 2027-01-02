@@ -25,3 +25,25 @@ export function foraDaAula(lista, trilhas) {
   }
   return fora;
 }
+
+// Aula de quem não tem tema (02/01/2027): 1.658 questões não pertencem a nenhuma lição e valiam como "já dadas" assim que
+// qualquer aula do bloco era aberta. Aqui cada uma ganha a lição que cita o artigo dela (ou, sem artigo, a do mesmo bloco)
+// e mais usa as palavras dela, a partir de 25%. Sem lição que sirva, segue a regra do bloco.
+export function aulaDosSemTema(lista, trilhas) {
+  const sts = trilhas.flatMap((t) => t.subtemas).map((st) => ({ id: st.id, arts: new Set(st.arts || []),
+    aula: radicais(JSON.stringify([st.resumo, st.simples, st.licao, st.aula, st.chave, st.armadilhas])) }));
+  const doBloco = new Map(), de = new Map();
+  for (const q of lista) if (q.tm) (doBloco.get(q.b) || doBloco.set(q.b, new Set()).get(q.b)).add(q.tm);
+  for (const q of lista) {
+    if (q.tm || q.ap != null) continue;
+    const k = q.art ? (q.l === 'lgpd' ? q.art : q.l + ':' + q.art) : null, bloco = doBloco.get(q.b) || new Set();
+    const citam = k ? sts.filter((s) => s.arts.has(k)) : [], ws = [...radicais(q.e + ' ' + (q.c || ''))];
+    let melhor = null, max = 0.25;
+    for (const s of citam.length ? citam : sts.filter((x) => bloco.has(x.id))) {
+      const v = ws.filter((w) => s.aula.has(w)).length / (ws.length || 1);
+      if (v >= max) { max = v; melhor = s.id; }
+    }
+    if (melhor) de.set(q.id, melhor);
+  }
+  return de;
+}

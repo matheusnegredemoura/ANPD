@@ -383,11 +383,20 @@ test('questão nova solta: tema já dado (aula aberta, ou 10 respostas com 60% c
   assert.deepEqual(f.dadosPrimeiro([Q[1], Q[3], Q[0], Q[2]]).map((q) => q.id), ['a1', 'c1', 'b1', 'd1']);
   const dado = f.temaDado();
   assert.deepEqual([{ b: 'x' }, { b: 'y' }, { b: 'z' }].map(dado), [true, false, true], 'item sem tema segue o bloco');
+  assert.deepEqual([{ b: 'x', ta: 'nunca' }, { b: 'y', ta: 'aberta' }].map(dado), [false, true], 'item sem tema com aula (ta) segue a aula');
+});
+
+test('questão sem tema leva a aula que cita o artigo dela', () => {
+  const d = montarDados(), sts = new Map(d.trilhas.flatMap((t) => t.subtemas).map((s) => [s.id, s])), sem = d.questoes.filter((q) => !q.tm && q.ap == null);
+  const com = sem.filter((q) => q.ta);
+  for (const q of com) assert.ok(sts.has(q.ta), q.id + ': aula inexistente ' + q.ta);
+  assert.ok(d.questoes.every((q) => !(q.tm && q.ta)), 'ta só em quem não tem tema');
+  assert.ok(com.length >= sem.length * 0.8, `${com.length} de ${sem.length} sem tema com aula`);
 });
 
 test('questão que a aula não ensina (na): a embutida na aula e a do artigo citado não levam a marca', () => {
   const QM = new Map(montarDados().questoes.map((q) => [q.id, q]));
   for (const id of ['w7oe-35', 'w7oe-28']) assert.equal(QM.get(id).na, undefined, id);
   const n = [...QM.values()].filter((q) => q.na).length;
-  assert.ok(n > 0 && n <= 354, `${n} questões sem aula que as ensine: a conta só pode cair`);
+  assert.ok(n > 0 && n <= 222, `${n} questões sem aula que as ensine: a conta só pode cair`);
 });
