@@ -34,14 +34,16 @@ await passo('Hoje: prontidão no topo, Jornada recolhida e cartão da semana', a
   conferir('resumo da Jornada com nível e missões', /nível \d+ · missões \d+ de \d+/.test(await p.textContent('.jornada-resumo')));
   const sem = (await p.textContent('.cartao.semana')).replace(/\s+/g, ' ');
   conferir('a discursiva sugerida é de tema no formato do edital (20 linhas, 20 pontos)', doEdital.length >= 2 && doEdital.some((t) => sem.includes(t)) && !outros.some((t) => sem.includes(t)), sem.slice(0, 200));
-  conferir('discursiva e simulado da semana pendentes', /0 de 2/.test(sem) && /Discursiva da semana/.test(sem) && /Simulado da semana \(30 itens\)/.test(sem), sem.slice(0, 120));
+  conferir('discursiva e simulado da semana pendentes', /0 de 2/.test(sem) && /Discursiva da semana/.test(sem) && /Simulado da semana \((50|120) itens\)/.test(sem) && /marcado para/.test(sem), sem.slice(0, 120));
+  conferir('antes do domingo, o cartão não oferece o de 30 itens no lugar do simulado do plano', !(await p.locator('.cartao.semana [data-acao="simulado-semana"]').count()));
   const ordem = await p.evaluate(() => [...document.querySelectorAll('#vista-hoje .cartao')].map((c) => c.className));
   const iR = ordem.findIndex((c) => /semana/.test(c)), iJ = ordem.findIndex((c) => /jornada/.test(c));
   conferir('a semana vem antes da Jornada', iR >= 0 && iJ > iR, ordem.join(' | '));
 });
 
 await passo('o simulado da semana tem 30 itens e, entregue, cumpre a cota', async () => {
-  await p.click('[data-acao="simulado-semana"]');
+  await p.click('.aba[data-vista="questoes"]');
+  await p.click('#vista-questoes .escolhas [data-acao="simulado-semana"]');
   await p.waitForSelector('#sessao:not([hidden])');
   const cab = (await p.textContent('.sessao-topo .tit span')).trim();
   if (!/^Item 1 de 30/.test(cab)) throw new Error('cabeçalho: ' + cab);
@@ -49,6 +51,7 @@ await passo('o simulado da semana tem 30 itens e, entregue, cumpre a cota', asyn
   if (await p.locator('[data-acao="confirmar-entrega"]').count()) await p.click('[data-acao="confirmar-entrega"]');
   await p.waitForTimeout(400);
   if (await p.locator('[data-acao="fechar-sessao"]').count()) await p.click('[data-acao="fechar-sessao"]');
+  await p.click('.aba[data-vista="hoje"]');
   await p.waitForTimeout(300);
   const sem = (await p.textContent('.cartao.semana')).replace(/\s+/g, ' ');
   conferir('simulado da semana cumprido', /1 de 2/.test(sem) && /Feito nesta semana/.test(sem), sem.slice(0, 160));

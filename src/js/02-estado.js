@@ -184,6 +184,8 @@ function mesclarDoc(n, nuvem, local, localNovo) {
     return [Math.max(num(a[0]), num(b[0])), Math.max(num(a[1]), num(b[1]))].concat(c.length > 2 ? [num(c[2]), num(c[3]), num(c[4])] : []);
   });
   p.leitura = mesclarMapa(nuvem.leitura, local.leitura, (a, b) => Math.max(num(a), num(b)));
+  // Parte em que a aula parou: vale a do aparelho que leu por último
+  p.aulaPos = mesclarMapa(nuvem.aulaPos, local.aulaPos, (a, b) => (num(b && b[1]) > num(a && a[1]) ? b : a));
   p.anistia = [nuvem.anistia, local.anistia].filter(Boolean).sort()[0];
   if (nuvem.anistiaV || local.anistiaV) p.anistiaV = Math.max(num(nuvem.anistiaV), num(local.anistiaV));
   p.criado = [nuvem.criado, local.criado].filter(Boolean).sort()[0] || hojeISO();

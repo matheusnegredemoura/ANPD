@@ -335,6 +335,10 @@ function cotaSemana() {
     { titulo: 'Discursiva da semana', feito: discOk,
       texto: discOk ? 'Feita nesta semana.' : (tema ? 'Texto inteiro, no limite de linhas e no tempo, corrigido pelos quesitos. Sugestão: ' + tema.titulo + (tent(tema.id) ? '' : ' (tema ainda não treinado)') + '.' : ''),
       botoes: discOk || !tema ? '' : '<button class="btn pequeno" data-acao="disc-dia" data-t="' + esc(tema.id) + '">Escrever</button>' },
+    // Com o simulado do plano ainda por vir na semana, o cartão aponta para ele e não oferece o de 30: em 27/12/2026 o
+    // de 30 foi feito por engano no lugar do de domingo, e na véspera o botão seguia ali
+    simPlano && simPlano.data > hojeISO() && !simOk && !pausaDe(chaveSim) ? { titulo: 'Simulado da semana (' + nItensDoDia(simPlano) + ' itens)', feito: false,
+      texto: 'É o do plano, marcado para ' + fmtData(simPlano.data, { weekday: 'long' }).toLowerCase() + '. Até lá, vale mais avançar na matéria.', botoes: '' } :
     { titulo: 'Simulado da semana (' + SIM_SEMANA_N + ' itens)', feito: simOk,
       texto: simOk ? 'Feito nesta semana.' : 'Com tempo e sem gabarito até entregar: treina ritmo, resistência e a decisão de chutar.' + (simPlano ? ' O simulado do plano de ' + fmtData(simPlano.data, { weekday: 'long' }) + ' também cumpre a cota.' : ''),
       botoes: simOk ? '' : '<button class="btn pequeno" data-acao="simulado-semana">' + esc(rotuloPausa(chaveSim, simuladoDoPlanoHoje() ? 'Fazer o simulado do dia (' + simuladoDoPlanoHoje().n + ' itens)' : 'Fazer o simulado')) + '</button>' },

@@ -542,9 +542,11 @@ function cartaoTaticoMentorando(forcar = false) {
 
   let prescricao = '';
   let acaoSugerida = '';
+  // A fila de revisão deixou de mandar na semana (02/01/2027): a ordem combinada é matéria nova primeiro, e o que
+  // venceu volta aos poucos dentro da dose
   if (ms.revisaoTotal > 0) {
-    prescricao = '<b>Atenção à curva do esquecimento:</b> Você possui <b>' + pl(ms.revisaoTotal, 'item pendente', 'itens pendentes') + '</b> de revisão espaçada (' + ms.venc + ' questões, ' + ms.cardsV + ' cards). No Método ANPD, zerar revisões vem antes de avançar para evitar o acúmulo de pontos cegos.';
-    acaoSugerida = '<button class="btn pequeno primario" data-acao="iniciar-revisao">Zerar revisão agora</button>';
+    prescricao = '<b>Matéria nova primeiro.</b> Há <b>' + pl(ms.revisaoTotal, 'revisão esperando', 'revisões esperando') + '</b> (' + pl(ms.venc, 'questão', 'questões') + ' e ' + pl(ms.cardsV, 'card', 'cards') + '), e não é preciso zerar: a dose do dia já traz as mais importantes. Sobrou tempo depois dela? Faça uma rodada curta.';
+    acaoSugerida = '<button class="btn pequeno" data-acao="iniciar-revisao">' + esc(rotuloPausa('rev', 'Rodada de revisão')) + '</button>';
   } else if (ms.md.totalRespostas >= 40 && ms.md.pronto && ms.degrauAtual < 6) {
     prescricao = '<b>Meta de Degrau Atingida:</b> Parabéns! Você atingiu domínio no <b>' + ms.degrauAtual + 'º Degrau</b> (' + Math.round(ms.md.dom * 100) + '% domínio, nota líquida ' + (ms.md.liq >= 0 ? '+' : '') + ms.md.liq.toFixed(2).replace('.', ',') + '). O mentor recomenda promover seu degrau ativo para o próximo nível!';
     acaoSugerida = '<button class="btn pequeno primario" data-acao="anpd-set-degrau" data-deg="' + (ms.degrauAtual + 1) + '">Avançar para o ' + (ms.degrauAtual + 1) + 'º Degrau</button>';
@@ -576,8 +578,8 @@ function cartaoTaticoMentorando(forcar = false) {
       '<span style="font-size:.76rem">degrau ativo (' + Math.round(ms.md.dom * 100) + '% dom)</span>' +
     '</div>' +
     '<div style="padding:8px 10px;background:var(--surface);border-radius:var(--r)">' +
-      '<b class="mono" style="font-size:1.15rem;' + (ms.revisaoTotal ? 'color:var(--errado)' : 'color:var(--certo)') + '">' + (ms.revisaoTotal ? ms.revisaoTotal : '✓ 0') + '</b>' +
-      '<span style="font-size:.76rem">' + (ms.revisaoTotal ? 'revisões pendentes' : 'revisão em dia') + '</span>' +
+      '<b class="mono" style="font-size:1.15rem;' + (ms.revisaoTotal ? '' : 'color:var(--certo)') + '">' + (ms.revisaoTotal ? ms.revisaoTotal : '✓ 0') + '</b>' +
+      '<span style="font-size:.76rem">' + (ms.revisaoTotal ? 'revisões esperando' : 'revisão em dia') + '</span>' +
     '</div>' +
     '</div>' +
     '<div style="background:var(--surface);padding:10px 12px;border-radius:var(--r);font-size:.86rem;border-left:3px solid var(--accent)">' +

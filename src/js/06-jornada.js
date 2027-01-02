@@ -492,9 +492,11 @@ function proximaAtividade(opts) {
   if (!doseFeita()) {
     const pDose = pausaDe(chaveDose()), pMin = pausaDe(chaveDoseMin());
     const p1 = pausaDe('dose1:' + hojeISO()), st = temaDaDose(), et = etapaDose(st), m = mistura(), tit = hora < 12 ? 'Dose da manhã' : 'Dose de hoje';
+    const meio = st && (et === 'aula' || et === 'aula1') ? aulaNoMeio(st) : null;
     const come = et === 'aula' || et === '2' || (et === 'aula1' && pular.includes('aula-folha')), resta = DOSE_N - (S.perfil.feitos['dose1:' + hojeISO()] ? m.pre : 0), base = { id: 'dose', acao: 'dose', kicker: 'O essencial de hoje' };
     if (hora < HORA_NOITE || pDose || p1 || come) {
       if (pDose || p1) return Object.assign(base, { titulo: tit, min: 20, sub: 'Continuar · ' + resumoPausa(pDose || p1) });
+      if (meio && !pular.includes('aula-folha')) return Object.assign(base, { titulo: 'Continuar a aula', min: et === 'aula1' ? 20 : 6, sub: st.nome + ': você parou na parte ' + meio.k + ' de ' + meio.n }, et === 'aula' ? { acao: 'aula-folha', dados: { st: st.id, marca: '1' } } : {});
       if (et === 'aula1' && !come) return Object.assign(base, { titulo: 'Começar pela aula', min: 20, sub: st.nome + ': a aula e, depois, ' + DOSE_N + ' questões' });
       if (et === '1') return Object.assign(base, { titulo: tit, min: 20, sub: st.nome + ': ' + m.pre + ' questões de aquecimento, a aula e mais ' + (DOSE_N - m.pre) });
       if (et === 'aula' && !pular.includes('aula-folha')) return Object.assign(base, { titulo: 'Aula da dose', min: 6, sub: st.nome, acao: 'aula-folha', dados: { st: st.id, marca: '1' } });

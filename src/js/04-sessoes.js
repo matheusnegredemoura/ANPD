@@ -140,7 +140,7 @@ function cartaoPausas(fora) {
   return '<div class="cartao destaque"><div class="secao-cab"><h2>Sessões guardadas</h2><span class="mono pequeno mudo">' + lista.length + '</span></div>' +
     lista.map(([k, p]) => '<div class="pausa-linha"><div class="pausa-txt"><b>' + esc(p.titulo) + '</b><span class="pequeno mudo">' + esc(resumoPausa(p)) + (p.data !== hojeISO() ? ' · guardada em ' + esc(fmtData(p.data, { day: '2-digit', month: '2-digit' })) : '') + '</span></div>' +
       '<div class="linha-btns"><button class="btn pequeno primario" data-acao="retomar-pausa" data-k="' + esc(k) + '">Continuar</button><button class="btn pequeno" data-acao="descartar-pausa" data-k="' + esc(k) + '">Descartar</button></div></div>').join('') +
-    '<p class="pequeno mudo">Ficam guardadas por ' + PAUSA_DIAS + ' dias, na sua conta: dá para continuar em outro aparelho.</p></div>';
+    '<p class="pequeno mudo">Ficam guardadas por ' + PAUSA_DIAS + ' dias' + (Store.modo === 'nuvem' ? ', na sua conta: dá para continuar em outro aparelho' : ', só neste aparelho') + '.</p></div>';
 }
 // Dia do plano com mais de uma matéria: partes iguais (26/12/2026). Num sorteio só, a de banco maior tomava a sessão:
 // o dia de riscos e português saiu com 18 de português em 20. O que faltar numa matéria é completado pelas outras

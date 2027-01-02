@@ -32,6 +32,7 @@ function limparPerfil(bruto) {
   for (const k of ['lidos', 'trilha', 'conq']) if (k in p) p[k] = soOs(p[k], ehData);
   if ('causaErro' in p) p.causaErro = soOs(p.causaErro, (v) => typeof v === 'string');
   if ('pausas' in p) p.pausas = soOs(p.pausas, (v) => ehObj(v) && ehNum(v.ts) && ehData(v.data));
+  if ('aulaPos' in p) p.aulaPos = soOs(p.aulaPos, (v) => Array.isArray(v) && v.length === 3 && v.every(ehNum));
   if ('recomecos' in p) p.recomecos = (Array.isArray(p.recomecos) ? p.recomecos : []).filter((x) => ehObj(x) && ehData(x.de) && ehData(x.em));
   for (const k of ['rpg', 'cad', 'edital', 'leitura', 'recuperados', 'dispensados', 'pontoMarcas', 'ui']) if (k in p && !ehObj(p[k])) delete p[k];
   if (p.ui) p.ui = soOs(p.ui, (v, k) => UI[k] === undefined || UI[k] === null || (Array.isArray(UI[k]) === Array.isArray(v) && typeof UI[k] === typeof v));

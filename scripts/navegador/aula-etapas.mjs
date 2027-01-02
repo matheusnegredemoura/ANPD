@@ -82,6 +82,15 @@ await passo('a posição é lembrada, e a leitura só é marcada no fim', async 
   await p.waitForSelector('.aba');
   aula = await abrirAula(longa.id);
   conferir('depois de recarregar, a aula abre na parte 3', (await aula.locator('.etapas-ind').textContent()).trim() === 'Parte 3 de ' + N, await aula.locator('.etapas-ind').textContent());
+  // Noutro aparelho chega só o que está na conta (o perfil): a aula abre na mesma parte, e a capa diz onde parou
+  await p.evaluate(() => localStorage.removeItem('painel-anpd-aula'));
+  await p.reload();
+  await p.waitForSelector('.aba');
+  await p.click('.aba[data-vista="hoje"]');
+  await p.waitForFunction(() => /O essencial de hoje/i.test(document.getElementById('vista-hoje').innerText), null, { timeout: 8000 });
+  conferir('em Hoje, "Continuar a aula" com a parte em que parou', new RegExp('Continuar a aula[\\s\\S]*parte 3 de ' + N).test(await p.locator('#vista-hoje').innerText()), (await p.locator('#vista-hoje').innerText()).slice(0, 200));
+  aula = await abrirAula(longa.id);
+  conferir('com a posição só na conta, a aula abre na parte 3', (await aula.locator('.etapas-ind').textContent()).trim() === 'Parte 3 de ' + N);
   conferir('no meio da aula, nada marcado', Object.values(await lida(longa.id)).every((v) => !v), JSON.stringify(await lida(longa.id)));
   await aula.locator('[data-acao="aula-parte"][data-d="-1"]').click();
   conferir('"Anterior" volta à parte 2', (await aula.locator('.etapas-ind').textContent()).trim() === 'Parte 2 de ' + N);

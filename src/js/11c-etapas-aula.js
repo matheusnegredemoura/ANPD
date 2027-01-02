@@ -5,8 +5,9 @@
 // abrem a primeira parte; o que vem depois da aula (pontos-chave, "Seguir") aparece na última. "Ver a aula inteira"
 // mostra tudo de uma vez, como antes. Aula curta não muda.
 //
-// Onde a pessoa parou fica só neste aparelho (CHAVE_AULA: id da aula -> índice da parte, ou 'tudo'); aula terminada
-// recomeça da primeira parte na próxima visita.
+// Onde a pessoa parou vai para a conta (S.perfil.aulaPos: id da aula -> [índice da parte, momento, total de partes]), para a aula
+// começada no celular continuar no computador: em 02/01/2027, sete minutos de aula ficaram sem chegar ao fim. A escolha
+// de ler a aula inteira ('tudo') fica só neste aparelho (CHAVE_AULA). Aula terminada recomeça da primeira parte.
 //
 // Aula lida: abrir a aula marcava a leitura (ponto lido, subtema estudado, aula do dia). Na aula em etapas, as mesmas
 // marcas ficam para a chegada à última parte (ou para "Ver a aula inteira"): quem para no meio encontra a aula ainda
@@ -16,7 +17,21 @@ let posAula = null;
 // Marcas que cada caminho de abertura pediu, à espera do fim da leitura (id -> { estudado, hoje, dia })
 const AULA_PENDENTE = new Map();
 function posicoesAula() { return posAula || (posAula = lerLS(CHAVE_AULA) || {}); }
-function guardarPosAula(id, v) { const p = posicoesAula(); p[id] = v; gravarLS(CHAVE_AULA, p); }
+function guardarPosAula(id, v, n) {
+  const p = posicoesAula(); p[id] = v; gravarLS(CHAVE_AULA, p);
+  if (typeof v !== 'number') return;
+  (S.perfil.aulaPos || (S.perfil.aulaPos = {}))[id] = [v, Date.now(), n];
+  Store.salvar('perfil');
+}
+function posDaAula(id) {
+  const aqui = posicoesAula()[id], conta = (S.perfil.aulaPos || {})[id];
+  return aqui === 'tudo' ? aqui : conta ? Number(conta[0]) || 0 : aqui;
+}
+// Aula deixada no meio: { k, n } com a parte em que parou (k a partir de 1); null se não começou ou já terminou
+function aulaNoMeio(st) {
+  const pos = posDaAula(st.id), n = ((S.perfil.aulaPos || {})[st.id] || [])[2] || 0;
+  return n >= AULA_ETAPAS_MIN && pos > 0 && pos < n - 1 ? { k: Math.floor(pos) + 1, n } : null;
+}
 function rotuloEtapa(k, n) { return 'Parte ' + (k + 1) + ' de ' + n; }
 function topoEtapas(k, n, inteira) {
   return inteira ? '<span class="rotulo">Aula inteira · ' + n + ' partes</span><button type="button" class="linkish pequeno" data-acao="aula-em-partes">Ler em partes</button>'
@@ -30,7 +45,7 @@ function navEtapas(k, n) {
 function htmlAulaEmEtapas(id, cabeca, partes) {
   const n = partes.length;
   if (n < AULA_ETAPAS_MIN) return '<div class="texto-aula licao">' + cabeca + partes.join('') + '</div>';
-  const pos = posicoesAula()[id], inteira = pos === 'tudo';
+  const pos = posDaAula(id), inteira = pos === 'tudo';
   // Terminada (última parte) ou sem registro: começa da primeira
   const k = inteira || !(pos > 0) || pos >= n - 1 ? 0 : Math.floor(pos);
   return '<div class="texto-aula licao' + (inteira ? '' : ' etapas') + '" data-aula="' + esc(id) + '" data-n="' + n + '" data-parte="' + k + '">' +
@@ -68,7 +83,7 @@ function mostrarParteAula(el, k) {
   el.classList.toggle('no-fim', k === n - 1);
   el.querySelector(':scope > .etapas-topo').innerHTML = topoEtapas(k, n, false);
   el.querySelector(':scope > .etapas-nav').innerHTML = navEtapas(k, n);
-  guardarPosAula(el.dataset.aula, k);
+  guardarPosAula(el.dataset.aula, k, n);
   // A parte nova começa no alto da tela (da página ou da folha), com o foco no título dela
   const topo = el.querySelector(':scope > .etapas-topo'), h = secs[k] && secs[k].querySelector('h3');
   try { topo.scrollIntoView({ block: 'start' }); } catch (e) { /* segue */ }
