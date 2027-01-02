@@ -4808,7 +4808,11 @@
             "res1:2",
             "res1:15",
             "res1:17",
-            "res1:32"
+            "res1:32",
+            "res1:19",
+            "res1:21",
+            "res1:37",
+            "res1:42"
           ],
           "licao": {
             "ideia": "Na regulação responsiva, o regulador começa pelo diálogo e só sobe para sanções mais duras quando o regulado não coopera: é a **pirâmide** de Ayres e Braithwaite. A ANPD adota esse modelo: monitoramento, orientação, prevenção e, se preciso, repressão.",
@@ -4859,7 +4863,122 @@
                 "t": "A ideia da pirâmide",
                 "texto": "A maior parte da atuação fica na **base**: informar, persuadir, orientar. Se o regulado não responde, o regulador **sobe** um degrau (avisos, medidas corretivas, multas) e, no topo, aplica as medidas mais graves (suspensão, proibição). Quem coopera volta a ser tratado na base.",
                 "mnemo": "O prof. Manuel Piñon define: a resposta do regulador se **adapta ao comportamento do regulado**, começando por orientação e educação e escalando para sanções só quando necessário.",
-                "porque": "Punir sempre é caro e gera resistência; nunca punir não dá credibilidade. A pirâmide funciona porque o topo existe: o regulado coopera na base sabendo que a escalada é possível."
+                "porque": "Punir sempre é caro e gera resistência; nunca punir não dá credibilidade. A pirâmide funciona porque o topo existe: o regulado coopera na base sabendo que a escalada é possível.",
+                "depois": "O regulador começa cooperando e depois **retribui na mesma moeda** (“tit for tat”): sobe se o regulado resiste, desce se ele corrige. Quem já foi multado pode voltar à base.",
+                "atencao": "A pirâmide tem **dois sentidos**. Item que manda ficar no topo, ou começar pela sanção mais dura, está errado.",
+                "itens": [
+                  "ae-41",
+                  "rtb-25"
+                ]
+              },
+              {
+                "t": "A outra pirâmide: a de estratégias",
+                "texto": "A pirâmide de sanções vale para **cada regulado**. Ayres e Braithwaite têm outra, para o **setor inteiro**. Da base ao topo:",
+                "passos": [
+                  "**Autorregulação**: o próprio setor cria e aplica as regras.",
+                  "**Autorregulação forçada**: a empresa escreve as regras; o Estado aprova e pode fazê-las cumprir.",
+                  "**Comando e controle** com punição **discricionária**.",
+                  "**Comando e controle** com punição **não discricionária**."
+                ],
+                "atencao": "A regulação responsiva **não rejeita** a autorregulação: ela é a base desta pirâmide.",
+                "itens": [
+                  "rdx5-03",
+                  "rdx5-04"
+                ]
+              },
+              {
+                "t": "Tripartismo: o terceiro na mesa",
+                "texto": "Grupos de **interesse público** participam ao lado do regulador e do regulado, com acesso à informação e lugar na negociação.",
+                "porque": "Quando só dois conversam, é mais fácil fazerem um acordo que só interessa aos dois. O terceiro **reduz** o risco de captura e de corrupção.",
+                "atencao": "Reduz, e não **elimina por completo**.",
+                "itens": [
+                  "rx5-02"
+                ]
+              },
+              {
+                "t": "Teorias que ampliam a pirâmide",
+                "tabela": {
+                  "cab": [
+                    "Teoria",
+                    "Autores",
+                    "Ideia"
+                  ],
+                  "linhas": [
+                    [
+                      "Regulação **realmente responsiva**",
+                      "Baldwin e Black",
+                      "olhar também a cultura da empresa, o ambiente institucional, a lógica dos instrumentos e o **desempenho do próprio regime**"
+                    ],
+                    [
+                      "Regulação **inteligente**",
+                      "Gunningham e Grabosky",
+                      "**combinar** instrumentos e atores: Estado, mercado, empresas e sociedade civil"
+                    ],
+                    [
+                      "**Dissuasão**",
+                      "Becker",
+                      "o infrator calcula: compara o ganho com a **probabilidade × valor** da sanção"
+                    ]
+                  ]
+                },
+                "ex": "Multa de R$ 100 mil com 10% de chance de ser aplicada pesa R$ 10 mil para quem calcula. Se a fiscalização cai pela metade, a multa precisaria dobrar para pesar o mesmo.",
+                "depois": "**Dissuasão × conformidade**: a dissuasão supõe um regulado calculista e aposta na punição; a de conformidade supõe quem erra por não saber ou não conseguir, e aposta na orientação.",
+                "itens": [
+                  "rdx3-12",
+                  "rdx2-04",
+                  "rtb-23"
+                ]
+              },
+              {
+                "t": "O que a norma exige: meio, resultado ou gestão",
+                "tabela": {
+                  "cab": [
+                    "Tipo",
+                    "A norma fixa",
+                    "Exemplo"
+                  ],
+                  "linhas": [
+                    [
+                      "**Prescritiva**",
+                      "o **meio**",
+                      "o modelo exato do equipamento"
+                    ],
+                    [
+                      "Por **desempenho**",
+                      "o **resultado**; o regulado escolhe o meio",
+                      "limite de emissão"
+                    ],
+                    [
+                      "Por **gestão**",
+                      "processos internos para o regulado controlar os próprios riscos",
+                      "programa de governança em privacidade"
+                    ],
+                    [
+                      "Baseada em **risco**",
+                      "fiscalização mais forte onde a probabilidade e o impacto do dano são maiores",
+                      "inspecionar mais quem traz mais risco"
+                    ]
+                  ]
+                },
+                "atencao": "Se é difícil **medir o resultado**, a regulação por desempenho perde a vantagem, e a prescritiva tende a servir melhor.",
+                "porque": "Fiscalizar todos com a mesma frequência não é isonomia: quem oferece riscos diferentes pode ser tratado de forma diferente.",
+                "itens": [
+                  "rdx6-01",
+                  "rdx6-02",
+                  "rdx6-12"
+                ]
+              },
+              {
+                "t": "Autorregulação, corregulação e abstenção",
+                "lista": [
+                  "**Autorregulação pura**: o setor cria e aplica as regras, **sem** o Estado.",
+                  "**Corregulação**: o setor cria as regras, e o Estado fixa objetivos, **supervisiona** e pode reconhecê-las. Na LGPD, é o caso das regras de boas práticas (art. 50, § 3º).",
+                  "**Abstenção regulatória** (forbearance): o regulador deixa de aplicar certas regras porque a concorrência já protege o usuário. Ele pode voltar a intervir."
+                ],
+                "itens": [
+                  "rx5-19",
+                  "rdx6-08"
+                ]
               },
               {
                 "t": "As quatro atividades da ANPD (Resolução 1/2021, art. 15)",
@@ -4892,7 +5011,10 @@
                     ]
                   ]
                 },
-                "atencao": "Medidas de orientação e preventivas **não constituem sanção** (arts. 28 e 31). Mas não atender medida preventiva faz a ANPD progredir na atuação e conta como **agravante** se houver processo sancionador (art. 32, § 2º)."
+                "atencao": "Medidas de orientação e preventivas **não constituem sanção** (arts. 28 e 31). Mas não atender medida preventiva faz a ANPD progredir na atuação e conta como **agravante** se houver processo sancionador (art. 32, § 2º).",
+                "itens": [
+                  "fs-11"
+                ]
               },
               {
                 "t": "Premissas da fiscalização (art. 17)",
@@ -4905,6 +5027,63 @@
                 ],
                 "depois": "A ANPD pode atuar de ofício, por programas periódicos de fiscalização, em coordenação com outros órgãos ou em cooperação com autoridades de outros países (art. 16).",
                 "ex": "Uma empresa que não atende a solicitação de regularização sobe na pirâmide: a ANPD pode instaurar processo sancionador e considerar a recusa como agravante."
+              },
+              {
+                "t": "Monitorar: ciclo, relatório e mapa",
+                "tabela": {
+                  "cab": [
+                    "Instrumento",
+                    "Período",
+                    "Detalhe"
+                  ],
+                  "linhas": [
+                    [
+                      "**Ciclo de monitoramento**",
+                      "**anual**, em regra",
+                      "o Conselho Diretor pode fixar prazo maior (art. 19, parágrafo único)"
+                    ],
+                    [
+                      "**Relatório de ciclo**",
+                      "ao fim do ciclo",
+                      "vai à deliberação do **Conselho Diretor** (art. 20, § 2º)"
+                    ],
+                    [
+                      "**Mapa de Temas Prioritários**",
+                      "**bianual**: a cada dois anos",
+                      "diz onde a fiscalização vai se concentrar (art. 21)"
+                    ]
+                  ]
+                },
+                "depois": "Quem não entrega documento ou impede o acesso pratica **obstrução**: fica sujeito a medidas repressivas, e a ANPD segue com a fiscalização (art. 6º).",
+                "mnemo": "Ciclo, um ano. Mapa, dois anos.",
+                "itens": [
+                  "fs-10",
+                  "fs-09"
+                ]
+              },
+              {
+                "t": "Quando a ANPD pula degraus",
+                "texto": "A pirâmide orienta, mas não prende. A ANPD pode abrir o processo sancionador **de imediato**, sem orientação nem prevenção antes, conforme a gravidade, os direitos afetados, a reincidência, o grau do dano ou o prazo de prescrição (art. 42, parágrafo único).",
+                "lista": [
+                  "O processo começa **de ofício**, em decorrência do **monitoramento** ou diante de **requerimento** (art. 37).",
+                  "Há sempre contraditório e ampla defesa."
+                ],
+                "atencao": "“Só pode punir depois de esgotar as medidas preventivas” é erro clássico.",
+                "itens": [
+                  "r1-31"
+                ]
+              },
+              {
+                "t": "O compromisso da LINDB",
+                "texto": "Em vez de punir, a autoridade pode celebrar **compromisso** com o interessado (LINDB, art. 26; Decreto 9.830/2019, art. 10).",
+                "lista": [
+                  "Exige ouvir o **órgão jurídico**, consulta pública quando couber e razões de **relevante interesse geral**.",
+                  "Só produz efeitos a partir da **publicação**, e não da assinatura.",
+                  "**Não** pode dar desoneração **permanente** de dever."
+                ],
+                "itens": [
+                  "air-15"
+                ]
               }
             ]
           },
@@ -4913,13 +5092,18 @@
             "ANPD: monitoramento, orientação, prevenção e repressão (Resolução 1/2021, art. 15).",
             "Medidas preventivas: divulgação de informações, aviso, solicitação de regularização ou informe e plano de conformidade.",
             "Orientação e prevenção não são sanção.",
-            "Não atender medida preventiva é agravante no processo sancionador."
+            "Não atender medida preventiva é agravante no processo sancionador.",
+            "Pirâmide de sanções: por regulado. Pirâmide de estratégias: por setor, com a autorregulação na base.",
+            "Corregulação tem supervisão do Estado; autorregulação pura, não.",
+            "Ciclo de monitoramento anual; Mapa de Temas Prioritários bianual."
           ],
           "armadilhas": [
             "Dizer que medida preventiva é sanção.",
             "Dizer que a regulação responsiva dispensa sanções.",
             "Colocar o plano de conformidade entre as sanções do art. 52.",
-            "Dizer que a ANPD só pode agir mediante denúncia: ela atua também de ofício e por programas periódicos."
+            "Dizer que a ANPD só pode agir mediante denúncia: ela atua também de ofício e por programas periódicos.",
+            "Exigir que a ANPD esgote a orientação e a prevenção antes do processo sancionador.",
+            "Dizer que o tripartismo elimina o risco de captura."
           ],
           "blocos": [
             "regulacao-teoria",
@@ -9801,8 +9985,97 @@
             },
             "partes": [
               {
+                "t": "Antes, durante e depois",
+                "tabela": {
+                  "cab": [
+                    "Momento",
+                    "Pergunta"
+                  ],
+                  "linhas": [
+                    [
+                      "**ex ante**",
+                      "vale a pena fazer? como desenhar?"
+                    ],
+                    [
+                      "**durante**",
+                      "está sendo executada como previsto?"
+                    ],
+                    [
+                      "**ex post**",
+                      "deu resultado? continua, muda ou acaba?"
+                    ]
+                  ]
+                },
+                "passos": [
+                  "A análise ex ante começa pelo **diagnóstico** do problema e das causas.",
+                  "Depois vem o **modelo lógico**: insumos → atividades → produtos → resultados → impactos.",
+                  "Só então se comparam alternativas e custos."
+                ],
+                "ex": "Curso para pequenas empresas. **Insumo**: dinheiro e professores. **Atividade**: aulas. **Produto**: 500 pessoas formadas. **Resultado**: empresas mudam suas práticas. **Impacto**: menos vazamentos.",
+                "depois": "A avaliação ex post pode recomendar a **extinção** de política ineficaz, mesmo que o problema continue: talvez ele peça outra política.",
+                "itens": [
+                  "gc-17",
+                  "gc-50"
+                ]
+              },
+              {
+                "t": "Que tipo de avaliação é?",
+                "tabela": {
+                  "cab": [
+                    "Tipo",
+                    "O que olha"
+                  ],
+                  "linhas": [
+                    [
+                      "**processos** (implementação)",
+                      "atividades, prazo, público alcançado, gargalos"
+                    ],
+                    [
+                      "**impacto**",
+                      "o que mudou **por causa** da política"
+                    ],
+                    [
+                      "**formativa**",
+                      "serve para **melhorar** enquanto acontece"
+                    ],
+                    [
+                      "**somativa**",
+                      "serve para **julgar** no fim"
+                    ],
+                    [
+                      "**interna, externa, mista**",
+                      "**quem** avalia"
+                    ]
+                  ]
+                },
+                "atencao": "Formativa e somativa tratam da **finalidade**. Interna e externa tratam de **quem executa**. Uma avaliação formativa pode ser externa.",
+                "ex": "Só 20% das ações foram executadas e o impacto foi zero. Isso não prova que a ideia é ruim: ela quase não foi testada. Por isso se combinam avaliação de **processos** e de **impacto**.",
+                "itens": [
+                  "gc-25",
+                  "v47-18",
+                  "v47-20",
+                  "av-11"
+                ]
+              },
+              {
                 "t": "O problema do contrafactual",
-                "texto": "Comparar quem participou com quem não participou costuma enganar: os participantes podem ser diferentes desde o início (**viés de seleção**). O método resolve isso quando garante que os grupos só diferem pela política.",
+                "texto": "**Contrafactual** é o que teria acontecido **sem** a política. Ninguém consegue observá-lo, então se monta um grupo de comparação parecido.",
+                "passos": [
+                  "**Antes e depois** engana: mistura a política com tudo o que mudou no período.",
+                  "**Quem aderiu contra quem não aderiu** engana: quem adere pode já ser mais motivado ou organizado. É o **viés de seleção**.",
+                  "**Grupo semelhante** resolve: a diferença entre os dois grupos é o efeito."
+                ],
+                "ex": "A renda dos beneficiários subiu 10%. A de um grupo parecido, fora do programa, subiu 7%. O efeito do programa é de **3 pontos percentuais**, e não de 10.",
+                "atencao": "Se os participantes já eram mais motivados, a comparação simples tende a **superestimar** o impacto.",
+                "itens": [
+                  "av-02",
+                  "gc-20",
+                  "v47-19",
+                  "av-04"
+                ]
+              },
+              {
+                "t": "Métodos para montar a comparação",
                 "tabela": {
                   "cab": [
                     "Método",
@@ -9831,7 +10104,32 @@
                       "perto do corte, os grupos são parecidos"
                     ]
                   ]
-                }
+                },
+                "ex": "**Diferenças em diferenças**: no grupo com a política, as queixas caíram de 100 para 60 (menos 40). No grupo sem ela, de 90 para 75 (menos 15). Efeito: 40 − 15 = **25 queixas a menos**."
+              },
+              {
+                "t": "Validade interna e externa",
+                "tabela": {
+                  "cab": [
+                    "Validade",
+                    "Pergunta"
+                  ],
+                  "linhas": [
+                    [
+                      "**interna**",
+                      "o efeito medido está certo **para quem foi estudado**?"
+                    ],
+                    [
+                      "**externa**",
+                      "o resultado vale **para outros** lugares, pessoas ou escalas?"
+                    ]
+                  ]
+                },
+                "mnemo": "**In**terna: **in**teresse no próprio estudo. **Ex**terna: **ex**portar o resultado.",
+                "ex": "Um sorteio bem feito em uma cidade tem boa validade interna. Se vale para o Brasil inteiro é outra pergunta.",
+                "itens": [
+                  "av-14"
+                ]
               },
               {
                 "t": "Custo-benefício × custo-efetividade",
@@ -9857,6 +10155,46 @@
                 "depois": "Ambas estão entre as metodologias da AIR no Decreto 10.411 (art. 7º), ao lado de multicritério, custo, risco e risco-risco."
               },
               {
+                "t": "Taxa de desconto e valor presente",
+                "texto": "Um real daqui a dez anos vale **menos** que um real hoje. A **taxa de desconto** diz quanto menos: o valor futuro é dividido por (1 + taxa), uma vez por ano de espera.",
+                "tabela": {
+                  "cab": [
+                    "R$ 1.000 recebidos daqui a 10 anos",
+                    "Valor hoje"
+                  ],
+                  "linhas": [
+                    [
+                      "taxa de 3% ao ano",
+                      "cerca de R$ 744"
+                    ],
+                    [
+                      "taxa de 10% ao ano",
+                      "cerca de R$ 386"
+                    ]
+                  ]
+                },
+                "depois": "Taxa **maior** → valor presente **menor**, e o efeito pesa mais no que está **mais longe**.",
+                "ex": "Reflorestar dá benefício em décadas. Subir a taxa de desconto **prejudica** o reflorestamento e favorece projeto de retorno rápido.",
+                "atencao": "É a inversão mais comum do tema. “Taxa maior valoriza o longo prazo” está **errado**.",
+                "itens": [
+                  "ec4-18",
+                  "gc-45",
+                  "av-09"
+                ]
+              },
+              {
+                "t": "Duas ferramentas da análise",
+                "lista": [
+                  "**Análise de sensibilidade**: muda os parâmetros incertos, como a taxa ou a adesão, e vê se a melhor alternativa **continua** a melhor.",
+                  "**Valor estatístico da vida**: quanto uma população aceita pagar para **reduzir um pouco** o risco de morte. Não é o preço de uma pessoa."
+                ],
+                "ex": "Mil pessoas pagam R$ 5 mil cada uma para reduzir o risco de morte em 1 em mil. Somando, são R$ 5 milhões por **uma morte estatística** evitada.",
+                "itens": [
+                  "ec6-12",
+                  "ec6-14"
+                ]
+              },
+              {
                 "t": "Eficiência, eficácia e efetividade",
                 "tabela": {
                   "cab": [
@@ -9878,7 +10216,10 @@
                     ]
                   ]
                 },
-                "ex": "Uma campanha da ANPD que imprime os folhetos previstos com pouco gasto foi eficiente e eficaz; se as reclamações por uso indevido de dados caíram por causa dela, foi também efetiva."
+                "ex": "Uma campanha da ANPD que imprime os folhetos previstos com pouco gasto foi eficiente e eficaz; se as reclamações por uso indevido de dados caíram por causa dela, foi também efetiva.",
+                "itens": [
+                  "v47-17"
+                ]
               }
             ]
           },
@@ -9887,13 +10228,17 @@
             "Viés de seleção: participantes diferentes desde o início.",
             "Aleatorização é o padrão-ouro; diferenças em diferenças supõe tendências paralelas.",
             "Custo-benefício monetiza tudo; custo-efetividade mede custo por resultado.",
-            "Eficiência: recursos; eficácia: metas; efetividade: impacto."
+            "Eficiência: recursos; eficácia: metas; efetividade: impacto.",
+            "Taxa de desconto maior reduz o valor presente e pesa contra benefícios distantes.",
+            "Validade interna: o efeito no grupo estudado; externa: generalizar."
           ],
           "armadilhas": [
             "Dizer que comparar participantes e não participantes basta para medir impacto.",
             "Trocar custo-efetividade por custo-benefício.",
             "Trocar eficácia por efetividade.",
-            "Esquecer a hipótese de tendências paralelas em diferenças em diferenças."
+            "Esquecer a hipótese de tendências paralelas em diferenças em diferenças.",
+            "Dizer que taxa de desconto maior favorece o longo prazo.",
+            "Trocar avaliação de processos por avaliação de impacto."
           ],
           "blocos": [
             "economia",
@@ -11563,10 +11908,7 @@
                   "**de negócio**: o que o CPF significa para a organização",
                   "**linhagem** (data lineage): de onde o dado veio, que transformações sofreu e por onde passou"
                 ],
-                "porque": "A linhagem dá confiança ao número do relatório: numa auditoria, dá para refazer o caminho até a origem.",
-                "itens": [
-                  "ag26-cg-09"
-                ]
+                "porque": "A linhagem dá confiança ao número do relatório: numa auditoria, dá para refazer o caminho até a origem."
               },
               {
                 "t": "Onde os dados ficam",
@@ -19667,7 +20009,9 @@
           "artigos": [
             "cf88:70",
             "cf88:71",
-            "cf88:74"
+            "cf88:74",
+            "cf88:49",
+            "cf88:31"
           ],
           "licao": {
             "ideia": "A Administração é controlada por ela mesma, pelo Legislativo com o TCU e pelo Judiciário; cada controlador olha uma coisa diferente.",
@@ -19729,7 +20073,46 @@
                       "prévio, concomitante ou posterior"
                     ]
                   ]
-                }
+                },
+                "atencao": "**Concomitante** é o controle feito durante a execução. A vantagem é corrigir o rumo antes do fim.",
+                "itens": [
+                  "tcu-tec-2025-106"
+                ]
+              },
+              {
+                "t": "Autotutela: a Administração revê os próprios atos",
+                "tabela": {
+                  "cab": [
+                    "",
+                    "Anular",
+                    "Revogar"
+                  ],
+                  "linhas": [
+                    [
+                      "Por quê",
+                      "ato **ilegal**",
+                      "ato legal, mas **inconveniente**"
+                    ],
+                    [
+                      "Quem",
+                      "a Administração ou o Judiciário",
+                      "só a Administração"
+                    ],
+                    [
+                      "Efeito, em regra",
+                      "**ex tunc**: volta ao início",
+                      "**ex nunc**: daqui para a frente"
+                    ]
+                  ]
+                },
+                "depois": "É a **Súmula 473** do STF e o art. 53 da Lei 9.784/1999. Os direitos adquiridos são respeitados na revogação.",
+                "atencao": "A súmula ressalva a apreciação judicial **em todos os casos**. O juiz não refaz o mérito da revogação, mas examina se ela foi legal.",
+                "mnemo": "Tunc bate na testa e volta para trás; nunc bate na nuca e vai para a frente.",
+                "itens": [
+                  "tcu-tec-2025-110",
+                  "tcu-tec-2025-115",
+                  "stf473-03"
+                ]
               },
               {
                 "t": "Recurso hierárquico próprio × impróprio",
@@ -19756,15 +20139,140 @@
                 "porque": "O próprio dispensa lei porque decorre da hierarquia, que existe dentro da mesma pessoa. O impróprio precisa de lei porque entre pessoas jurídicas diferentes não há hierarquia, só vinculação."
               },
               {
-                "t": "Controle externo (arts. 70, 71 e 74)",
-                "texto": "Cabe ao Congresso Nacional com o auxílio do TCU. Abrange **legalidade, legitimidade e economicidade** e alcança qualquer pessoa que utilize, arrecade, guarde, gerencie ou administre dinheiros, bens e valores públicos. Os controles internos dos três Poderes atuam de forma integrada e dão ciência ao TCU das irregularidades que conhecerem, sob pena de responsabilidade solidária (art. 74).",
-                "porque": "O critério é o dinheiro, não quem o administra: por isso o controle alcança também o particular que gere recursos públicos."
+                "t": "O caminho do recurso administrativo",
+                "passos": [
+                  "O recurso é dirigido a **quem decidiu**.",
+                  "Essa autoridade pode **reconsiderar em 5 dias** (Lei 9.784/1999, art. 56, § 1º).",
+                  "Se não reconsiderar, ela encaminha à autoridade superior.",
+                  "O recurso passa por, no máximo, **3 instâncias**, salvo lei diversa (art. 57)."
+                ],
+                "itens": [
+                  "da-ctl-21",
+                  "da-ctl-20"
+                ]
               },
               {
-                "t": "Controle judicial",
-                "texto": "Examina a legalidade e a legitimidade dos atos, inclusive a razoabilidade e a proporcionalidade, mas não substitui o mérito administrativo pela vontade do juiz. É provocado por ação: mandado de segurança, ação popular, ação civil pública, ação de improbidade, ações de indenização.",
+                "t": "Supervisão ministerial (Decreto-Lei 200/1967)",
+                "texto": "Os órgãos e as entidades federais ficam sob a supervisão do ministro competente. A exceção são os órgãos da Presidência, supervisionados pelo próprio Presidente (art. 19).",
+                "lista": [
+                  "**Finalidade**: assegurar os objetivos da entidade, a harmonia com a política do governo, a eficiência e a **autonomia** administrativa, operacional e financeira (art. 26).",
+                  "**Limite forte**: a supervisão pode chegar à **intervenção**, por motivo de interesse público.",
+                  "**Custo**: controle puramente formal, ou que custe evidentemente mais que o risco, deve ser **suprimido** (art. 14)."
+                ],
+                "porque": "Entre o ministério e a autarquia há vinculação, e não hierarquia. Por isso se fala em supervisão, e não em ordem.",
+                "itens": [
+                  "dl-17",
+                  "dl-20"
+                ]
+              },
+              {
+                "t": "Controle externo (arts. 70, 71 e 74)",
+                "texto": "Cabe ao Congresso Nacional com o auxílio do TCU. Abrange **legalidade, legitimidade e economicidade** e alcança qualquer pessoa que utilize, arrecade, guarde, gerencie ou administre dinheiros, bens e valores públicos. Os controles internos dos três Poderes atuam de forma integrada e dão ciência ao TCU das irregularidades que conhecerem, sob pena de responsabilidade solidária (art. 74).",
+                "porque": "O critério é o dinheiro, não quem o administra: por isso o controle alcança também o particular que gere recursos públicos.",
+                "itens": [
+                  "tcu-ce-105"
+                ],
+                "depois": "O TCU pode auditar **por iniciativa própria**, e nos três Poderes: Executivo, Legislativo e Judiciário (art. 71, IV)."
+              },
+              {
+                "t": "Contas: quem julga e quem só opina",
+                "tabela": {
+                  "cab": [
+                    "Contas de quem",
+                    "O tribunal de contas",
+                    "Quem julga"
+                  ],
+                  "linhas": [
+                    [
+                      "Presidente",
+                      "**parecer prévio** em 60 dias (art. 71, I)",
+                      "**Congresso Nacional** (art. 49, IX)"
+                    ],
+                    [
+                      "Governador",
+                      "parecer prévio",
+                      "Assembleia Legislativa"
+                    ],
+                    [
+                      "Prefeito",
+                      "parecer prévio",
+                      "Câmara Municipal"
+                    ],
+                    [
+                      "Administradores e demais responsáveis por dinheiro público",
+                      "**julga** (art. 71, II)",
+                      "o próprio tribunal"
+                    ]
+                  ]
+                },
+                "depois": "O parecer prévio é **opinativo**. No município ele pesa mais: só deixa de prevalecer por **2/3 da Câmara** (art. 31, § 2º).",
+                "mnemo": "Chefe do Executivo: o tribunal **aprecia**. Administrador: o tribunal **julga**.",
+                "itens": [
+                  "da-ctl-04",
+                  "tcu-aufc-2026-042",
+                  "tce-rn-2026-020"
+                ]
+              },
+              {
+                "t": "Registro de pessoal",
+                "texto": "O TCU aprecia a legalidade, para fins de **registro**, das admissões, aposentadorias, reformas e pensões (art. 71, III).",
+                "lista": [
+                  "**Ficam fora**: a nomeação para **cargo em comissão** e a melhoria posterior que não altera o fundamento legal da aposentadoria.",
+                  "**Prazo**: 5 anos, contados da chegada do processo ao tribunal, para julgar a legalidade da aposentadoria, reforma ou pensão (STF, Tema 445)."
+                ],
+                "atencao": "Sem registro não quer dizer sem controle: o TCU pode apurar **nepotismo** em cargo em comissão (STF, MS 24.020).",
+                "itens": [
+                  "tce-rn-2026-022",
+                  "sv13-16"
+                ]
+              },
+              {
+                "t": "Ilegalidade: ato × contrato",
+                "passos": [
+                  "O TCU encontra a ilegalidade e **assina prazo** para corrigir (art. 71, IX).",
+                  "**Ato** não corrigido: o próprio TCU susta e comunica à Câmara e ao Senado (art. 71, X).",
+                  "**Contrato** não corrigido: quem susta é o **Congresso**, que pede as medidas ao Executivo (art. 71, § 1º).",
+                  "Se o Congresso ou o Executivo não agir em **90 dias**, o TCU decide a respeito (art. 71, § 2º)."
+                ],
+                "depois": "**Despesa não autorizada** (art. 72): a comissão mista do orçamento pede esclarecimentos em **5 dias**. Se não vierem ou não bastarem, pede ao TCU pronunciamento em **30 dias**.",
+                "itens": [
+                  "tcu-ce-005"
+                ]
+              },
+              {
+                "t": "O que o tribunal de contas é e até onde vai",
+                "lista": [
+                  "**Não é Judiciário.** A decisão que impõe débito ou multa vale como **título executivo** (art. 71, § 3º), mas quem cobra em juízo é o ente credor.",
+                  "**Sobre as agências**: controle de segunda ordem. O TCU confere legalidade, motivação e coerência, e não troca a escolha técnica da agência pela sua.",
+                  "**Nos estados**: 7 conselheiros, 4 escolhidos pela Assembleia e 3 pelo governador (art. 75 e Súmula 653 do STF).",
+                  "**O Judiciário** pode anular a decisão do tribunal por ilegalidade, como falha no devido processo, mas não rejulga as contas."
+                ],
+                "itens": [
+                  "da-ctl-18",
+                  "tcu-tec-2025-118",
+                  "tcu-ce-118"
+                ]
+              },
+              {
+                "t": "Controle judicial: jurisdição una",
+                "texto": "No Brasil vale a **jurisdição una**: toda lesão ou ameaça a direito pode ir ao Judiciário (art. 5º, XXXV), mesmo depois de decisão administrativa definitiva.\n\nExamina a legalidade e a legitimidade dos atos, inclusive a razoabilidade e a proporcionalidade, mas não substitui o mérito administrativo pela vontade do juiz. É provocado por ação: mandado de segurança, ação popular, ação civil pública, ação de improbidade, ações de indenização.",
                 "atencao": "Não se exige esgotar a via administrativa para ir ao Judiciário (art. 5º, XXXV). As exceções lembradas pela banca são a justiça desportiva e o habeas data.",
-                "porque": "Conveniência e oportunidade foram confiadas a quem administra e responde politicamente por isso. O juiz controla se a escolha respeitou a lei, mas não escolhe no lugar do administrador."
+                "porque": "Conveniência e oportunidade foram confiadas a quem administra e responde politicamente por isso. O juiz controla se a escolha respeitou a lei, mas não escolhe no lugar do administrador.",
+                "depois": "A garantia é **cláusula pétrea**: nem emenda constitucional pode criar tribunal administrativo com a última palavra.",
+                "itens": [
+                  "tcu-tec-2025-113",
+                  "tcu-tec-2025-114"
+                ]
+              },
+              {
+                "t": "O juiz e as políticas públicas",
+                "texto": "Pelo **Tema 698** do STF, o Judiciário pode intervir em política pública de direito fundamental quando há **ausência ou deficiência grave** do serviço. Isso não viola a separação dos Poderes.",
+                "depois": "Em regra, a decisão aponta a **finalidade** e pede um **plano** à Administração, em vez de ditar cada medida.",
+                "atencao": "A banca erra pelos dois lados: “**viola** a separação dos Poderes” e “é legítima **sempre** que houver direito fundamental”.",
+                "itens": [
+                  "rv-c41",
+                  "rv-c42"
+                ]
               }
             ]
           },
@@ -19773,13 +20281,19 @@
             "Recurso hierárquico impróprio: outra pessoa jurídica e só com previsão legal.",
             "TCU: legalidade, legitimidade e economicidade.",
             "Judiciário controla legalidade, não o mérito.",
-            "Não é preciso esgotar a via administrativa, salvo exceções."
+            "Não é preciso esgotar a via administrativa, salvo exceções.",
+            "Contas do Presidente: o TCU dá parecer, o Congresso julga. Contas dos administradores: o TCU julga.",
+            "Ato ilegal: o TCU susta. Contrato: quem susta é o Congresso.",
+            "Cargo em comissão fica fora do registro no TCU."
           ],
           "armadilhas": [
             "Chamar recurso administrativo de controle judicial (ANAC 2024, item 11).",
             "Inverter recurso hierárquico próprio e impróprio (ANAC 2024, item 15).",
             "Dizer que o Judiciário pode rever a conveniência e a oportunidade do ato.",
-            "Exigir esgotamento da via administrativa como regra."
+            "Exigir esgotamento da via administrativa como regra.",
+            "Dizer que o TCU julga as contas do Presidente.",
+            "Dizer que o TCU susta diretamente o contrato.",
+            "Dizer que a revogação escapa de qualquer exame judicial."
           ]
         },
         {
@@ -19803,7 +20317,20 @@
             "lai:24",
             "lai:31",
             "lai:32",
-            "lai:34"
+            "lai:34",
+            "lai:8-A",
+            "lai:8-B",
+            "lai:13",
+            "lai:22",
+            "lai:25",
+            "lai:27",
+            "lai:28",
+            "lai:30",
+            "lai:33",
+            "lai:35",
+            "lai:37",
+            "lai:40",
+            "lai:41"
           ],
           "licao": {
             "ideia": "A LAI faz da publicidade a regra: qualquer pessoa pede informação sem dizer por quê; o sigilo é exceção, com prazos, e a informação pessoal tem proteção própria.",
@@ -19861,63 +20388,345 @@
             },
             "partes": [
               {
-                "t": "Alcance e diretriz",
-                "texto": "A Lei 12.527/2011 regulamenta o art. 5º, XXXIII, da Constituição. Vale para os três Poderes de todos os entes, direta e indireta, e, no que couber, para entidades privadas sem fins lucrativos que recebam recursos públicos. **Publicidade é o preceito geral; sigilo, a exceção** (art. 3º, I).",
-                "tabela": {
-                  "cab": [
-                    "Transparência ativa",
-                    "Transparência passiva"
-                  ],
-                  "linhas": [
-                    [
-                      "divulgar independentemente de pedido, inclusive na internet (art. 8º)",
-                      "responder aos pedidos de acesso"
-                    ]
-                  ]
-                },
-                "depois": "Municípios com até dez mil habitantes ficam dispensados da divulgação na internet, mantida a divulgação em tempo real da execução orçamentária.",
-                "porque": "A informação produzida com dinheiro público pertence ao público; o Estado é só o guardião. Daí o sigilo precisar de justificativa e de prazo."
-              },
-              {
-                "t": "O caminho do pedido",
-                "passos": [
-                  "Pedido com identificação do requerente e especificação da informação; **o motivo nunca pode ser exigido** (art. 10)",
-                  "Sem acesso imediato: até 20 dias, prorrogáveis por mais 10 com justificativa (art. 11)",
-                  "Negado: recurso em 10 dias à autoridade hierarquicamente superior à que decidiu, que se manifesta em 5 dias (art. 15)",
-                  "No Executivo federal, segue-se para a CGU (art. 16)"
+                "t": "Quem está sujeito e qual é a regra",
+                "texto": "A Lei 12.527/2011 (LAI) regulamenta o art. 5º, XXXIII, da Constituição. **Publicidade é o preceito geral; sigilo, a exceção** (art. 3º, I).",
+                "porque": "A informação produzida com dinheiro público pertence ao público; o Estado é só o guardião. Daí o sigilo precisar de justificativa e de prazo.",
+                "lista": [
+                  "Os **três Poderes** de todos os entes, direta e indireta.",
+                  "Entidades controladas **direta ou indiretamente**, inclusive sociedade de economia mista (art. 1º, parágrafo único, II).",
+                  "**Entidade privada sem fins lucrativos** que receba recurso público, quanto a esse recurso (art. 2º)."
                 ],
-                "depois": "Busca e fornecimento são gratuitos; cobra-se só o custo de reprodução, com isenção para quem não puder pagar (art. 12). Não se nega acesso a informação necessária à tutela de direitos fundamentais (art. 21). Informação parcialmente sigilosa: acesso à parte não sigilosa, com ocultação do restante (art. 7º, § 2º).",
-                "atencao": "O recurso da LAI não segue o rito de reconsideração da Lei 9.784: vai direto à autoridade superior, em 10 dias.",
-                "porque": "O motivo não pode ser exigido porque o acesso não depende de interesse especial; se pudesse ser cobrado, o órgão escolheria a quem responder. E a parte não sigilosa deve ser entregue porque o sigilo protege um trecho, não o documento inteiro."
+                "itens": [
+                  "rv-a11",
+                  "rv-a12"
+                ]
               },
               {
-                "t": "Sigilo e informação pessoal",
+                "t": "As quatro qualidades da informação (art. 4º)",
                 "tabela": {
                   "cab": [
-                    "Classificação",
-                    "Prazo máximo"
+                    "Qualidade",
+                    "Palavra-chave",
+                    "Pergunta que ela responde"
                   ],
                   "linhas": [
                     [
-                      "Ultrassecreta",
-                      "25 anos, prorrogável uma vez"
+                      "**Disponibilidade**",
+                      "pode ser **conhecida e utilizada** por quem está autorizado",
+                      "dá para usar?"
                     ],
                     [
-                      "Secreta",
-                      "15 anos"
+                      "**Autenticidade**",
+                      "produzida, expedida, recebida ou modificada **por determinado** indivíduo, equipamento ou sistema",
+                      "de quem veio?"
                     ],
                     [
-                      "Reservada",
-                      "5 anos"
+                      "**Integridade**",
+                      "**não modificada**, inclusive na origem, no trânsito e no destino",
+                      "mudou?"
                     ],
                     [
-                      "Informação pessoal (art. 31)",
-                      "até 100 anos da produção, independentemente de classificação"
+                      "**Primariedade**",
+                      "colhida **na fonte**, com o **máximo de detalhamento**, sem modificações",
+                      "é a original e completa?"
                     ]
                   ]
                 },
-                "depois": "Classificam-se só as informações imprescindíveis à segurança da sociedade ou do Estado (arts. 23 e 24). A informação pessoal relativa à intimidade, à vida privada, à honra e à imagem tem acesso restrito a agentes autorizados e à própria pessoa; a divulgação a terceiros depende de previsão legal ou de consentimento expresso, com exceções como prevenção e diagnóstico médico, estatísticas de evidente interesse público, cumprimento de ordem judicial e defesa de direitos humanos.",
-                "porque": "Os prazos de sigilo caem com a gravidade (25, 15, 5): quanto mais sensível para a segurança, mais tempo fechada. A informação pessoal segue outra lógica: não protege o Estado, protege a pessoa, e por isso dura cerca de uma vida (100 anos)."
+                "depois": "**Documento** é a unidade de registro de informações, **qualquer que seja** o suporte ou formato.",
+                "atencao": "A banca troca os nomes das definições. As duas que mais confundem falam em “não modificada”: se citar **fonte e detalhamento**, é primariedade; se citar **origem, trânsito e destino**, é integridade.",
+                "itens": [
+                  "rv-a05",
+                  "rv-a07",
+                  "rv-a56"
+                ]
+              },
+              {
+                "t": "Proteger não é só esconder",
+                "texto": "O órgão deve proteger a informação sigilosa e a pessoal observando **disponibilidade, autenticidade, integridade** e eventual restrição de acesso (art. 6º, III).",
+                "ex": "Documento sigiloso trancado no cofre, mas estragado pela umidade: ninguém indevido leu, e mesmo assim o órgão falhou.",
+                "itens": [
+                  "laie-16"
+                ]
+              },
+              {
+                "t": "Transparência ativa: publicar sem ninguém pedir",
+                "lista": [
+                  "Divulgação **obrigatória** na internet (art. 8º, § 2º).",
+                  "Municípios com até **10 mil** habitantes ficam dispensados da internet, mas não da execução orçamentária em **tempo real** (§ 4º).",
+                  "**Serviço social autônomo** com contribuição ou recurso federal de contrato de gestão: plano de cargos, empregados com nome e cargo, parcelas por faixa salarial (art. 8º-A).",
+                  "**Conselho profissional**: lista **nominal e individualizada** das parcelas pagas aos empregados, ainda que eventuais (art. 8º-B)."
+                ],
+                "depois": "O acesso também é assegurado pelo **serviço de informações ao cidadão** e por audiências ou consultas públicas, incentivo à participação ou outras formas de divulgação. A lei não fixa periodicidade para elas (art. 9º).",
+                "porque": "Os arts. 8º-A e 8º-B entraram em **2025**. Novidade recente costuma virar item.",
+                "itens": [
+                  "laic-02",
+                  "la2-05",
+                  "la2-06"
+                ]
+              },
+              {
+                "t": "O pedido e a resposta",
+                "passos": [
+                  "Qualquer interessado pede, com **identificação** e **especificação** do que quer (art. 10).",
+                  "O motivo **nunca** pode ser exigido (art. 10, § 3º).",
+                  "Informação disponível: acesso **imediato**.",
+                  "Se não der: até **20 dias**, mais **10** com justificativa expressa (art. 11)."
+                ],
+                "depois": "Busca e fornecimento são **gratuitos**. Só se cobra o custo da reprodução, com isenção para quem não puder pagar (art. 12).",
+                "porque": "Se o motivo pudesse ser cobrado, o órgão escolheria a quem responder.",
+                "tabela": {
+                  "cab": [
+                    "O órgão não atende (Decreto 7.724, art. 13)",
+                    "Exemplo"
+                  ],
+                  "linhas": [
+                    [
+                      "pedido **genérico**",
+                      "“tudo sobre contratos”"
+                    ],
+                    [
+                      "pedido **desproporcional ou desarrazoado**",
+                      "volume que paralisa o setor"
+                    ],
+                    [
+                      "pedido que exija **trabalho adicional** de análise ou consolidação fora da sua competência",
+                      "montar um estudo que não existe"
+                    ]
+                  ]
+                },
+                "itens": [
+                  "rv-i08",
+                  "lai-20"
+                ]
+              },
+              {
+                "t": "Documento frágil ou parcialmente sigiloso",
+                "lista": [
+                  "**Parte sigilosa**: entrega-se o resto, com ocultação do trecho protegido (art. 7º, § 2º).",
+                  "**Documento frágil**: oferece-se consulta de **cópia certificada** (art. 13).",
+                  "**Sem cópia possível**: o interessado pode pedir reprodução por outro meio que não ponha o original em risco, **às suas expensas** e sob **supervisão de servidor**.",
+                  "**Direitos fundamentais**: não se nega informação necessária à tutela deles (art. 21).",
+                  "**Violação de direitos humanos** por agente público: não pode haver restrição de acesso."
+                ],
+                "atencao": "Fragilidade muda a **forma** do acesso. Ela não autoriza negar.",
+                "itens": [
+                  "laic-04",
+                  "laie-02"
+                ]
+              },
+              {
+                "t": "Negaram: a escada do recurso",
+                "passos": [
+                  "Recurso em **10 dias** à autoridade **superior** à que decidiu; ela se manifesta em **5** (art. 15).",
+                  "No Executivo federal, **CGU**, que delibera em **5 dias** (art. 16).",
+                  "Se a CGU negar, **Comissão Mista de Reavaliação de Informações** (art. 16, § 3º)."
+                ],
+                "depois": "No **Judiciário** e no **Ministério Público**, as negativas em grau de recurso são informadas ao **CNJ** e ao **CNMP** (art. 19, § 2º).",
+                "atencao": "Não há pedido de reconsideração como na Lei 9.784. Essa lei só se aplica de forma **subsidiária**, no que a LAI não previu (art. 20).",
+                "itens": [
+                  "la2-13",
+                  "la2-14"
+                ]
+              },
+              {
+                "t": "Os três graus de sigilo",
+                "tabela": {
+                  "cab": [
+                    "Grau",
+                    "Prazo máximo",
+                    "Quem classifica"
+                  ],
+                  "linhas": [
+                    [
+                      "**Ultrassecreta**",
+                      "25 anos, com **uma** renovação",
+                      "Presidente, Vice, Ministros e equivalentes, Comandantes das Forças, chefes de missão no exterior"
+                    ],
+                    [
+                      "**Secreta**",
+                      "15 anos",
+                      "os de cima e os **titulares** de autarquias, fundações e estatais"
+                    ],
+                    [
+                      "**Reservada**",
+                      "5 anos",
+                      "os de cima e chefias DAS 101.5 ou superior, ou equivalentes"
+                    ]
+                  ]
+                },
+                "depois": "O prazo conta da **produção** da informação, e não da classificação (art. 24, § 1º). Vencido o prazo, ela se torna pública automaticamente.",
+                "porque": "Quanto maior o risco para a segurança, mais tempo a informação pode ficar fechada.",
+                "ex": "O dirigente da ANPD, que é autarquia, pode classificar até o grau **secreto**. Ultrassecreto, só se receber delegação.",
+                "atencao": "Classificação ultrassecreta feita por **Comandante de Força** ou **chefe de missão** precisa de **ratificação** do Ministro (art. 27, § 2º).",
+                "itens": [
+                  "rv-a33",
+                  "lai-12",
+                  "laie-06"
+                ]
+              },
+              {
+                "t": "A decisão que classifica",
+                "lista": [
+                  "Traz **assunto**, **fundamento**, **prazo** e **autoridade** que classificou (art. 28).",
+                  "Fica no **mesmo grau** de sigilo da informação: o cidadão não recebe cópia.",
+                  "**Delegação**: ultrassecreta e secreta podem ser delegadas; **subdelegação** é vedada (art. 27, § 1º).",
+                  "A LAI **não esgota** o sigilo: continuam valendo o fiscal, o segredo de justiça e o industrial (art. 22)."
+                ],
+                "depois": "O controle social é feito pela **publicação anual** (art. 30): o que foi desclassificado em 12 meses, o rol dos classificados e a estatística de pedidos **recebidos, atendidos e indeferidos**.",
+                "itens": [
+                  "laic-10",
+                  "rv-a08",
+                  "laie-09"
+                ]
+              },
+              {
+                "t": "Quem pode ver informação classificada",
+                "texto": "São dois requisitos **somados**: **necessidade de conhecer** e **credencial de segurança** (LAI, art. 25, § 1º). Ficam ressalvados os agentes autorizados por lei.",
+                "lista": [
+                  "**Credencial**: pedido do órgão, formulário com autorização para investigação, aptidão e declaração de que conhece as normas (Decreto 7.845, art. 12).",
+                  "**Exceção**: quem não tem credencial pode ter acesso, em **qualquer grau**, se assinar o termo de compromisso de sigilo, o TCMS (Decreto 7.845, art. 18).",
+                  "**Contratada**: deve fazer seus empregados cumprirem as medidas de segurança (LAI, art. 26)."
+                ],
+                "depois": "O **Núcleo de Segurança e Credenciamento** fica no **GSI**, e não na CGU (art. 37). O GSI também é a autoridade nacional de segurança para informação vinda de **tratados**, que segue as regras do próprio tratado (art. 36).",
+                "mnemo": "CGU cuida de **abrir**. GSI cuida de **guardar**.",
+                "itens": [
+                  "la2-16",
+                  "d78-23",
+                  "laic-15"
+                ]
+              },
+              {
+                "t": "Enviar, receber e copiar (Decreto 7.845)",
+                "tabela": {
+                  "cab": [
+                    "Situação",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "Envelope **externo**",
+                      "sem grau de sigilo e sem teor (art. 26)"
+                    ],
+                    [
+                      "Envelope **interno**",
+                      "com destinatário e grau de sigilo"
+                    ],
+                    [
+                      "Marca “**PESSOAL**”",
+                      "só o **destinatário** abre (art. 29, § 2º)"
+                    ],
+                    [
+                      "**Ultrassecreto**",
+                      "em mãos, por agente autorizado, ou meio eletrônico criptografado; **postagem vedada** (art. 27)"
+                    ],
+                    [
+                      "**Secreto e reservado**",
+                      "meios disponíveis, com criptografia compatível (art. 28)"
+                    ],
+                    [
+                      "**Cópia**",
+                      "mesmo grau de sigilo; só com autorização da autoridade classificadora ou superior (art. 33)"
+                    ],
+                    [
+                      "Sinal de **violação**",
+                      "quem recebe avisa o destinatário, e **este** avisa o remetente (art. 29, II)"
+                    ]
+                  ]
+                },
+                "depois": "**Documento controlado**: o controle extra é facultativo, mas o **ultrassecreto** já nasce controlado (arts. 21 e 22).",
+                "itens": [
+                  "d78-30",
+                  "d78-32",
+                  "d78-33"
+                ]
+              },
+              {
+                "t": "Código, criptografia e contrato sigiloso",
+                "lista": [
+                  "**CIDIC**: código do documento classificado, em duas partes. A primeira é o número de protocolo (NUP), a única que sobra na desclassificação (art. 51).",
+                  "A segunda parte traz o grau (U, S ou R) e a categoria, só do **primeiro nível** do vocabulário. O **histórico** do código deve ser guardado (arts. 52 e 53).",
+                  "**Criptografia** com algoritmo de Estado: o **GSI** fixa os padrões, **ouvido** o comitê gestor (art. 40).",
+                  "**Contrato sigiloso**: exige o TCMS e cláusula que permita **alterar o objeto** para incluir segurança não prevista (art. 48).",
+                  "Mudou a classificação ou o prazo? Formaliza-se em **Termo de Classificação de Informação** (art. 19)."
+                ],
+                "itens": [
+                  "d78-38",
+                  "d78-42",
+                  "d78-54"
+                ]
+              },
+              {
+                "t": "Informação pessoal: outra lógica",
+                "texto": "A que toca a intimidade, a vida privada, a honra e a imagem fica restrita por até **100 anos** da produção, **mesmo sem classificação** (art. 31).",
+                "lista": [
+                  "**Quem acessa**: agentes autorizados e a própria pessoa.",
+                  "**Terceiros**: só com previsão legal ou **consentimento expresso**.",
+                  "**Sem consentimento**: tratamento médico de pessoa incapaz, pesquisa sem identificar a pessoa, ordem judicial, direitos humanos e interesse público preponderante."
+                ],
+                "depois": "Quem recebe a informação só pode usá-la para a **finalidade** que justificou o acesso (Decreto 7.724, art. 61). Dado sobre si em banco público segue também a lei do **habeas data** (LAI, art. 38).",
+                "porque": "Aqui o sigilo não protege o Estado, protege a pessoa. Por isso dura cerca de uma vida.",
+                "itens": [
+                  "lai-23",
+                  "lai-18"
+                ]
+              },
+              {
+                "t": "Quem descumpre, responde",
+                "tabela": {
+                  "cab": [
+                    "Quem",
+                    "Consequência"
+                  ],
+                  "linhas": [
+                    [
+                      "Servidor da Lei 8.112",
+                      "no mínimo **suspensão** (art. 32, § 1º, II); pode haver improbidade"
+                    ],
+                    [
+                      "Militar",
+                      "transgressão **média ou grave**"
+                    ],
+                    [
+                      "Particular com vínculo",
+                      "advertência, multa, rescisão, suspensão de licitar por até **2 anos** e inidoneidade (art. 33)"
+                    ],
+                    [
+                      "Órgão ou entidade",
+                      "responde **diretamente** pelo dano, com direito de regresso (art. 34)"
+                    ]
+                  ]
+                },
+                "depois": "**Retardar de propósito** a resposta também é ilícito, mesmo sem recusa (art. 32, I). A inidoneidade é da **autoridade máxima**, e a reabilitação exige ressarcir e cumprir o prazo da suspensão.",
+                "atencao": "O servidor que comunica crime ou improbidade **não pode ser punido** por isso. Se o chefe é suspeito, ele pode ir a outra autoridade competente (Lei 8.112, art. 126-A).",
+                "itens": [
+                  "laie-12",
+                  "laic-13",
+                  "ld-08"
+                ]
+              },
+              {
+                "t": "Quem cuida da LAI no dia a dia",
+                "tabela": {
+                  "cab": [
+                    "Quem",
+                    "Faz o quê"
+                  ],
+                  "linhas": [
+                    [
+                      "**Autoridade de monitoramento** (art. 40)",
+                      "designada pelo dirigente máximo e **diretamente subordinada** a ele: assegura, monitora, recomenda e orienta"
+                    ],
+                    [
+                      "**Órgão designado pelo Executivo federal** (art. 41)",
+                      "campanha nacional, treinamento, monitoramento e **relatório anual** ao Congresso"
+                    ]
+                  ]
+                },
+                "atencao": "A LAI **não diz** que o órgão do art. 41 é a CGU. Quem diz é o Decreto 7.724/2012 (art. 68).",
+                "itens": [
+                  "la2-23",
+                  "la2-28"
+                ]
               },
               {
                 "t": "LAI e LGPD convivem",
@@ -19931,13 +20740,19 @@
             "Pedido: identificação + especificação; motivo nunca pode ser exigido.",
             "20 dias + 10 para responder; recurso em 10 dias à autoridade superior, que decide em 5.",
             "Sigilo: 25, 15 e 5 anos. Informação pessoal: até 100 anos.",
-            "Parcialmente sigilosa: acesso à parte não sigilosa."
+            "Parcialmente sigilosa: acesso à parte não sigilosa.",
+            "Integridade: não modificada. Autenticidade: de quem veio. Primariedade: na fonte, com o máximo de detalhe.",
+            "Informação classificada: necessidade de conhecer e credencial, os dois juntos.",
+            "Núcleo de Segurança e Credenciamento fica no GSI, não na CGU."
           ],
           "armadilhas": [
             "Exigir motivação do pedido (TRF6 2025, item 61).",
             "Aplicar à LAI o rito de reconsideração da Lei 9.784 (TRF6 2025, item 62).",
             "Negar todo o documento por sigilo parcial (ANSA 2026, item 23).",
-            "Trocar os prazos de classificação (25, 15, 5) ou o das informações pessoais (100 anos)."
+            "Trocar os prazos de classificação (25, 15, 5) ou o das informações pessoais (100 anos).",
+            "Trocar as definições de integridade, autenticidade e primariedade.",
+            "Dizer que o dirigente de autarquia classifica como ultrassecreto sem delegação.",
+            "Dizer que a fragilidade do documento permite negar o acesso."
           ]
         },
         {
@@ -19960,7 +20775,18 @@
             "lei12846:4",
             "lei12846:5",
             "lei12846:6",
-            "lei12846:16"
+            "lei12846:16",
+            "lei8429:7",
+            "lei8429:8",
+            "lei8429:8-A",
+            "lei8429:13",
+            "lei8429:14",
+            "lei8429:16",
+            "lei8429:17-B",
+            "lei8429:17-C",
+            "lei8429:18",
+            "lei8429:20",
+            "lei8429:21"
           ],
           "licao": {
             "ideia": "A improbidade pune o agente desonesto, e só com dolo desde 2021; a Lei Anticorrupção pune a empresa que lesa a Administração, sem precisar provar culpa.",
@@ -20011,38 +20837,202 @@
             },
             "partes": [
               {
-                "t": "A Lei 8.429 depois da Lei 14.230/2021",
-                "texto": "Hoje só há improbidade **dolosa**: dolo é a vontade livre e consciente de alcançar o resultado ilícito, e não basta a voluntariedade do agente (art. 1º, §§ 1º a 3º). Agente público, para a lei, é o agente político, o servidor e todo aquele que exerce, ainda que transitoriamente ou sem remuneração, por qualquer forma de vínculo, mandato, cargo, emprego ou função nas entidades protegidas (art. 2º). O particular que induz ou concorre dolosamente para o ato também responde (art. 3º).",
-                "porque": "A reforma separou o desonesto do inábil. Improbidade é desonestidade, por isso exige dolo. Erro, imperícia ou má gestão sem dolo podem gerar outras responsabilidades, mas não improbidade."
+                "t": "Só com dolo",
+                "texto": "Desde a Lei 14.230/2021, improbidade exige **dolo**: vontade livre e consciente de alcançar o resultado ilícito. Agir por vontade própria, sem querer o resultado ilícito, não basta (art. 1º, §§ 1º a 3º).",
+                "porque": "A reforma separou o desonesto do inábil. Improbidade é desonestidade, por isso exige dolo. Erro, imperícia ou má gestão sem dolo podem gerar outras responsabilidades, mas não improbidade.",
+                "atencao": "Não existe mais improbidade **culposa**, nem na lesão ao erário.",
+                "itens": [
+                  "tce-rn-2026-019"
+                ]
               },
               {
-                "t": "Espécies, sanções e prazo",
+                "t": "Quem responde",
+                "lista": [
+                  "**Agente público** em sentido amplo: agente político, servidor e quem exerce função, mesmo transitória ou sem remuneração (art. 2º).",
+                  "**Particular** que induz ou concorre **dolosamente** (art. 3º).",
+                  "**Sócio** de pessoa jurídica: só se houver participação e **benefício direto**, e nos limites da participação (art. 3º, § 1º).",
+                  "**Herdeiro**: só a reparação, até o limite da **herança** (art. 8º).",
+                  "**Empresa sucessora** em fusão ou incorporação: só a reparação, até o **patrimônio transferido**, salvo simulação ou fraude (art. 8º-A)."
+                ],
+                "ex": "A empresa A foi condenada e a B a incorporou sem fraude. A B repara o dano até o que recebeu de A. Multa e proibição de contratar por fatos antigos não passam para ela.",
+                "itens": [
+                  "lia-09",
+                  "rv-b43",
+                  "tcu-aufc-2026-076"
+                ]
+              },
+              {
+                "t": "As três espécies e o tamanho da sanção",
                 "tabela": {
                   "cab": [
                     "Espécie",
-                    "Artigo",
-                    "Marca"
+                    "Direitos políticos suspensos",
+                    "Multa civil",
+                    "Sem contratar"
                   ],
                   "linhas": [
                     [
-                      "Enriquecimento ilícito",
-                      "9º",
-                      "o agente ganha"
+                      "**Enriquecimento ilícito** (art. 9º): o agente ganha",
+                      "até **14** anos",
+                      "valor do acréscimo",
+                      "até 14 anos"
                     ],
                     [
-                      "Lesão ao erário",
-                      "10",
-                      "o patrimônio público perde"
+                      "**Lesão ao erário** (art. 10): o patrimônio público perde",
+                      "até **12** anos",
+                      "valor do dano",
+                      "até 12 anos"
                     ],
                     [
-                      "Atentado aos princípios",
-                      "11",
-                      "**rol taxativo**; exige o fim de obter proveito ou benefício indevido para si ou para outrem (§ 1º)"
+                      "**Princípios** (art. 11): rol **taxativo**, com fim de proveito indevido",
+                      "**não há**",
+                      "até **24** vezes a remuneração",
+                      "até 4 anos"
                     ]
                   ]
                 },
-                "depois": "Sanções (art. 12), graduadas conforme a espécie: perda dos bens acrescidos ilicitamente, perda da função pública, suspensão dos direitos políticos, multa civil e proibição de contratar com o poder público. A ação prescreve em 8 anos, contados do fato ou, nas infrações permanentes, do dia em que cessou a permanência (art. 23). O art. 17 deu a ação ao Ministério Público, mas o STF (ADIs 7.042 e 7.043) restabeleceu também a legitimidade da pessoa jurídica lesada.",
-                "atencao": "Não existe mais improbidade culposa, nem mesmo na lesão ao erário."
+                "depois": "A **perda da função** existe nas duas primeiras. As sanções só são executadas depois do **trânsito em julgado** (art. 12, § 9º).",
+                "ex": "Deixar de cumprir, de propósito, as normas de fiscalização e prestação de contas de parcerias com entidades privadas está no art. 11, VIII: atenta contra os princípios.",
+                "itens": [
+                  "lia2-01"
+                ]
+              },
+              {
+                "t": "Declaração de bens (art. 13)",
+                "lista": [
+                  "É **condição** para a posse e o exercício.",
+                  "É atualizada **todo ano** e também na **saída** do cargo.",
+                  "Recusar-se a entregar no prazo **ou** entregar declaração falsa: **demissão**, sem prejuízo de outras sanções."
+                ],
+                "atencao": "A lei trata a recusa e a falsidade do **mesmo modo**. Item que prevê mera suspensão para a recusa está errado.",
+                "itens": [
+                  "lia-30",
+                  "lia2-03"
+                ]
+              },
+              {
+                "t": "Da denúncia ao inquérito",
+                "passos": [
+                  "**Qualquer pessoa** pode representar à autoridade administrativa, por escrito ou reduzido a termo, com qualificação, fato e provas que conheça (art. 14).",
+                  "Sem as formalidades, a autoridade **rejeita** com fundamentação. A pessoa ainda pode ir ao **Ministério Público**.",
+                  "Aberto o procedimento, a comissão avisa o **Ministério Público** e o **tribunal de contas**, que podem indicar representante (art. 15).",
+                  "No **inquérito civil**, o investigado pode se manifestar por escrito e juntar documentos (art. 22)."
+                ],
+                "depois": "A **autoridade** que conhece indícios representa ao **Ministério Público**, e não direto ao Judiciário (art. 7º).",
+                "atencao": "Representar contra **quem se sabe inocente** é crime, seja a vítima agente público ou terceiro beneficiário, e ainda obriga a indenizar (art. 19).",
+                "itens": [
+                  "rv-b19",
+                  "lia2-05",
+                  "lia2-15"
+                ]
+              },
+              {
+                "t": "Indisponibilidade de bens (art. 16)",
+                "texto": "Serve para garantir a **reparação**. Exige perigo demonstrado no caso concreto e probabilidade dos atos. Pode vir **antes** ou **durante** a ação, sem depender de representação administrativa.",
+                "tabela": {
+                  "cab": [
+                    "Regra",
+                    "Limite"
+                  ],
+                  "linhas": [
+                    [
+                      "Vários réus",
+                      "a **soma** não passa do valor da inicial (§ 5º)"
+                    ],
+                    [
+                      "Ordem",
+                      "veículos, imóveis e outros bens; **contas bancárias só na falta** deles (§ 11)"
+                    ],
+                    [
+                      "Dinheiro protegido",
+                      "até **40 salários mínimos**, inclusive em conta-corrente (§ 13)"
+                    ],
+                    [
+                      "Bem de família",
+                      "protegido, salvo se for **fruto** de vantagem indevida (§ 14)"
+                    ],
+                    [
+                      "Troca",
+                      "caução, fiança bancária ou seguro-garantia (§ 6º)"
+                    ],
+                    [
+                      "Efeitos práticos",
+                      "não pode prejudicar **serviço público** (§ 12)"
+                    ]
+                  ]
+                },
+                "ex": "Dano de R$ 300 mil e três réus. Bloquear R$ 300 mil de cada um soma R$ 900 mil: ilegal.",
+                "itens": [
+                  "lia-23",
+                  "lia2-08",
+                  "lia2-11"
+                ]
+              },
+              {
+                "t": "Afastamento do cargo",
+                "texto": "O juiz pode afastar o agente para proteger a **instrução** ou evitar novos ilícitos: até **90 dias**, prorrogáveis **uma vez** por igual prazo, **com** remuneração (art. 20, §§ 1º e 2º).",
+                "atencao": "Afastar é cautela, e não pena. A **perda** da função só vale com o trânsito em julgado.",
+                "itens": [
+                  "lia-25"
+                ]
+              },
+              {
+                "t": "A ação e o acordo",
+                "lista": [
+                  "**Quem propõe**: o Ministério Público e também a pessoa jurídica lesada (STF, ADIs 7.042 e 7.043).",
+                  "**Prazo**: **8 anos**, do fato ou do fim da permanência (art. 23).",
+                  "**Acordo de não persecução civil**: na investigação, na ação ou na execução. Exige **ressarcimento integral** e **reversão da vantagem**, com homologação judicial (art. 17-B).",
+                  "**Custas**: o autor não adianta; se a ação for procedente, são pagas ao final (art. 23-B)."
+                ],
+                "atencao": "A lei **não** exige confissão para o acordo. Não confunda com o acordo de não persecução **penal**.",
+                "itens": [
+                  "tcu-aufc-2026-077",
+                  "lia2-17"
+                ]
+              },
+              {
+                "t": "A sentença e o depois",
+                "tabela": {
+                  "cab": [
+                    "Ponto",
+                    "Regra"
+                  ],
+                  "linhas": [
+                    [
+                      "Reexame necessário",
+                      "**não há**, seja condenação ou improcedência (art. 17-C, § 3º)"
+                    ],
+                    [
+                      "Cálculo do dano",
+                      "descontam-se os serviços **efetivamente prestados** (art. 18, § 3º)"
+                    ],
+                    [
+                      "Quem liquida",
+                      "a pessoa jurídica; se não agir em **6 meses**, o Ministério Público (art. 18, § 2º)"
+                    ],
+                    [
+                      "Parcelamento",
+                      "até **48** parcelas, se o réu provar que não pode pagar de uma vez (art. 18, § 4º)"
+                    ],
+                    [
+                      "Várias condenações",
+                      "suspensão de direitos políticos e proibição de contratar: teto de **20 anos** (art. 18-A)"
+                    ],
+                    [
+                      "Contas aprovadas",
+                      "**não impedem** a ação (art. 21, II)"
+                    ],
+                    [
+                      "Sanção em outra esfera",
+                      "deve ser **compensada** (art. 21, § 5º)"
+                    ]
+                  ]
+                },
+                "itens": [
+                  "lia2-19",
+                  "lia-26",
+                  "lia2-13"
+                ]
               },
               {
                 "t": "Lei Anticorrupção (Lei 12.846/2013)",
@@ -20059,6 +21049,14 @@
                   "**não** exime da reparação integral do dano"
                 ],
                 "porque": "A leniência troca punição por informação: a empresa entrega provas que o Estado não teria e ganha desconto. O dano não entra na troca porque é dinheiro público a devolver, não pena."
+              },
+              {
+                "t": "Anticorrupção e licitação ao mesmo tempo",
+                "texto": "O **processo administrativo de responsabilização** (PAR) apura ato lesivo de pessoa jurídica, pela Lei Anticorrupção (Lei 12.846/2013).",
+                "depois": "Se o mesmo ato também for infração da **Lei de Licitações**, tudo é apurado e julgado **em conjunto**, nos mesmos autos (Lei 14.133/2021, art. 159).",
+                "itens": [
+                  "rv-u05"
+                ]
               }
             ]
           },
@@ -20067,13 +21065,19 @@
             "Art. 11: rol taxativo + fim de obter proveito indevido.",
             "Prescrição da ação de improbidade: 8 anos.",
             "Lei Anticorrupção: responsabilidade objetiva da pessoa jurídica; subsiste em fusão e incorporação.",
-            "Leniência reduz a multa em até 2/3 e não afasta a reparação do dano."
+            "Leniência reduz a multa em até 2/3 e não afasta a reparação do dano.",
+            "Indisponibilidade: soma limitada ao valor da inicial; até 40 salários mínimos e bem de família protegidos.",
+            "Afastamento: 90 dias, mais 90, com remuneração.",
+            "Herdeiro e sucessora: só reparação, até o que receberam."
           ],
           "armadilhas": [
             "Admitir improbidade culposa na lesão ao erário (regra anterior a 2021).",
             "Exigir caráter permanente e remuneração para o agente público estrangeiro (ANAC 2024, item 24).",
             "Dizer que fusão ou incorporação afasta a responsabilidade (TRF6 2025, item 20).",
-            "Dizer que a leniência isenta a empresa de reparar o dano."
+            "Dizer que a leniência isenta a empresa de reparar o dano.",
+            "Exigir confissão no acordo de não persecução civil.",
+            "Dizer que a aprovação das contas impede a ação.",
+            "Prever suspensão de direitos políticos no art. 11."
           ]
         },
         {
@@ -22318,7 +23322,7 @@
           "resumo": "Quando comunicar, prazo de 3 dias úteis à ANPD e ao titular, conteúdo da comunicação, registro por 5 anos e providências da ANPD.",
           "simples": "Quando um incidente de segurança pode causar risco ou dano relevante aos titulares, o controlador tem três dias úteis para avisar a ANPD e os próprios titulares, contados de quando soube que dados pessoais foram afetados. Nem todo incidente precisa ser comunicado, mas todo incidente precisa ser registrado, e o registro fica guardado por pelo menos cinco anos.",
           "licao": {
-            "ideia": "A **Resolução CD/ANPD nº 15/2024** regula a comunicação de **incidente de segurança** (art. 48 da LGPD). Incidente é **evento adverso confirmado** que viola a confidencialidade, a integridade, a disponibilidade ou a autenticidade de dados pessoais (art. 3º, XII). Comunica-se quando o incidente puder **afetar significativamente** interesses e direitos fundamentais **e**, cumulativamente, envolver ao menos um critério: dados sensíveis; de crianças, adolescentes ou idosos; financeiros; de autenticação; protegidos por sigilo; ou em larga escala (art. 5º). O prazo é de **3 dias úteis**, contados do conhecimento de que o incidente afetou dados pessoais, para a ANPD (art. 6º) e para o titular (art. 9º).",
+            "ideia": "A **Resolução CD/ANPD nº 15/2024** regula a comunicação de **incidente de segurança** (art. 48 da LGPD). A matéria segue uma linha do tempo: o que é incidente, se precisa **comunicar**, em que **prazo**, o que **registrar** e o que a ANPD pode **fazer** depois.",
             "mapa": {
               "centro": "Incidentes (Res. 15/2024)",
               "ramos": [
@@ -22364,7 +23368,51 @@
             },
             "partes": [
               {
-                "t": "O que a comunicação à ANPD informa (art. 6º, § 2º)",
+                "t": "O que é incidente e quando comunicar",
+                "texto": "Incidente é **evento adverso confirmado** que viola confidencialidade, integridade, disponibilidade ou autenticidade de dados pessoais (art. 3º, XII).",
+                "passos": [
+                  "Pode **afetar significativamente** interesses e direitos fundamentais? Se não, não se comunica.",
+                  "Envolve **ao menos um** critério: dado sensível; criança, adolescente ou idoso; financeiro; autenticação; sigilo; ou larga escala (art. 5º)?",
+                  "**Sim nas duas**: comunica à ANPD **e** ao titular."
+                ],
+                "atencao": "As duas condições são **cumulativas**. Dado financeiro envolvido, sozinho, não obriga a comunicar.",
+                "ex": "Vazaram senhas de clientes de um banco, e dá para entrar nas contas. Afeta de modo significativo e envolve dados de autenticação: comunica."
+              },
+              {
+                "t": "Prazos",
+                "tabela": {
+                  "cab": [
+                    "O quê",
+                    "Prazo",
+                    "Pequeno porte"
+                  ],
+                  "linhas": [
+                    [
+                      "Comunicar à ANPD (art. 6º)",
+                      "**3 dias úteis**",
+                      "6 dias úteis"
+                    ],
+                    [
+                      "Complementar as informações (art. 6º, § 3º)",
+                      "**20 dias úteis** da comunicação",
+                      "40 dias úteis"
+                    ],
+                    [
+                      "Comunicar ao titular (art. 9º)",
+                      "**3 dias úteis**",
+                      "6 dias úteis"
+                    ],
+                    [
+                      "Guardar o registro (art. 10)",
+                      "no mínimo **5 anos**",
+                      "igual"
+                    ]
+                  ]
+                },
+                "atencao": "Os 3 dias contam do momento em que o controlador **soube que o incidente afetou dados pessoais**, e não da data do ataque. Lei específica pode prever outro prazo para a ANPD."
+              },
+              {
+                "t": "O que vai na comunicação à ANPD",
                 "lista": [
                   "natureza e categoria dos dados afetados",
                   "número de titulares afetados, com crianças, adolescentes e idosos discriminados quando aplicável",
@@ -22376,11 +23424,114 @@
                   "dados do encarregado, identificação do controlador (e se é pequeno porte) e do operador",
                   "descrição do incidente e causa principal; total de titulares das atividades afetadas"
                 ],
-                "atencao": "O prazo conta do **conhecimento de que o incidente afetou dados pessoais**, não da data em que ele ocorreu. Para pequeno porte, os prazos são em dobro (art. 6º, § 8º, e art. 9º, § 6º)."
+                "atencao": "A comunicação só é recebida por **canal específico**, em formulário eletrônico (arts. 6º, § 4º, e 18). E-mail a servidor ou ofício em papel não valem.",
+                "itens": [
+                  "icd-02",
+                  "r15y-12"
+                ]
               },
               {
-                "t": "Depois da comunicação",
-                "texto": "A ANPD pode pedir informações adicionais e, avaliada a gravidade, determinar a **ampla divulgação** do incidente em meios de comunicação, às custas do controlador, e medidas para reverter ou mitigar os efeitos (art. 19). Essas providências **não são sanção**: equiparam-se às medidas preventivas (art. 22). A ampla divulgação não se confunde com a sanção de publicização do art. 52, IV, da LGPD (art. 19, § 6º). Incidente não comunicado pode ser investigado no **procedimento de apuração** (art. 16)."
+                "t": "Como avisar o titular",
+                "lista": [
+                  "Em **linguagem simples**.",
+                  "De forma **direta e individualizada**, se for possível identificar a pessoa: telefone, e-mail, mensagem ou carta.",
+                  "**Não dá para identificar?** Divulga-se pelos meios disponíveis, como site e redes sociais (art. 9º, § 3º)."
+                ],
+                "depois": "Depois, o controlador junta ao processo a **declaração** de que avisou, em até 3 dias úteis do fim do prazo (art. 9º, § 4º)."
+              },
+              {
+                "t": "Registro: todo incidente",
+                "texto": "Mesmo o incidente que **não** foi comunicado entra no registro, com o motivo da falta de comunicação (art. 10).",
+                "porque": "É o registro que permite à ANPD conferir, depois, se a decisão de não comunicar foi correta."
+              },
+              {
+                "t": "O processo na ANPD: dois caminhos",
+                "tabela": {
+                  "cab": [
+                    "Procedimento",
+                    "Como começa"
+                  ],
+                  "linhas": [
+                    [
+                      "**Apuração** (art. 16)",
+                      "**de ofício**: a ANPD soube de incidente não comunicado, pela imprensa, por exemplo"
+                    ],
+                    [
+                      "**Comunicação** (art. 18)",
+                      "com o **recebimento** da comunicação formal do controlador"
+                    ]
+                  ]
+                },
+                "depois": "O objeto é **fiscalizar** o tratamento e a resposta ao incidente, e não aplicar sanção (art. 11). Aplica-se, no que couber, o regulamento de fiscalização da Resolução 1/2021.",
+                "itens": [
+                  "r15y-06",
+                  "icd-11",
+                  "i15j-09"
+                ]
+              },
+              {
+                "t": "O que a ANPD pode fazer no processo",
+                "lista": [
+                  "**Auditar ou inspecionar**, ou mandar fazer, a **qualquer momento** (art. 12).",
+                  "Determinar **medida preventiva imediata**, **com ou sem** ouvir antes o controlador, e fixar **multa diária** para garantir o cumprimento (art. 15).",
+                  "Analisar processos de forma **agregada** e com providências **padronizadas** (art. 14).",
+                  "Publicar **estatísticas agregadas** de incidentes (art. 20)."
+                ],
+                "ex": "Uma falha no mesmo programa atinge quarenta empresas. A ANPD pode analisar os quarenta casos juntos.",
+                "atencao": "A multa **diária** força o cumprimento. Ela não é a multa **simples**, que pune a infração.",
+                "itens": [
+                  "r15y-08",
+                  "lx10-09",
+                  "icd-10"
+                ]
+              },
+              {
+                "t": "Ampla divulgação não é sanção",
+                "texto": "Conforme a gravidade, a ANPD pode determinar **ampla divulgação** em meios de comunicação, **às custas do controlador**, e medidas para reverter ou mitigar os efeitos (art. 19).",
+                "tabela": {
+                  "cab": [
+                    "Ampla divulgação",
+                    "Publicização da infração"
+                  ],
+                  "linhas": [
+                    [
+                      "providência de **proteção** ao titular",
+                      "**sanção** do art. 52, IV, da LGPD"
+                    ],
+                    [
+                      "dentro do processo de **incidente**",
+                      "ao fim do processo **sancionador**"
+                    ]
+                  ]
+                },
+                "depois": "O art. 22 equipara essas providências às medidas **preventivas**."
+              },
+              {
+                "t": "Quando vira processo sancionador",
+                "lista": [
+                  "O controlador **não comunicou** como devia: a ANPD manda comunicar **e** pode abrir processo sancionador (art. 17, § 1º).",
+                  "O controlador **não cumpriu** as medidas **no prazo e nas condições** fixadas (art. 21). Cumprir atrasado não afasta essa possibilidade."
+                ],
+                "itens": [
+                  "ab-24",
+                  "lx10-14"
+                ]
+              },
+              {
+                "t": "Como o processo termina (art. 23)",
+                "lista": [
+                  "Não há **evidência suficiente** do incidente. Pode ser reaberto com fatos novos.",
+                  "O incidente **não tem potencial** de risco ou dano relevante.",
+                  "Não envolve **dados pessoais**.",
+                  "As medidas adicionais foram tomadas.",
+                  "Titulares avisados e providências cumpridas."
+                ],
+                "atencao": "Mesmo sem risco relevante, a ANPD ainda pode determinar medidas de segurança ligadas ao incidente (parágrafo único).",
+                "depois": "O regulamento vale para os processos **em curso** quando entrou em vigor, respeitados os atos já praticados (art. 24).",
+                "itens": [
+                  "icd-15",
+                  "icd-06"
+                ]
               }
             ]
           },
@@ -22389,7 +23540,9 @@
             "Prazo de 3 dias úteis, do conhecimento de que dados pessoais foram afetados, para a ANPD e para o titular.",
             "Informações complementares em até 20 dias úteis.",
             "Todo incidente é registrado, mesmo o não comunicado, e o registro é guardado por no mínimo 5 anos.",
-            "Ampla divulgação determinada pela ANPD não é sanção."
+            "Ampla divulgação determinada pela ANPD não é sanção.",
+            "A ANPD pode apurar de ofício incidente não comunicado e determinar medida imediata sem ouvir antes o controlador.",
+            "Comunicação só pelo canal específico da ANPD."
           ],
           "armadilhas": [
             "Contar o prazo da data do incidente, e não do conhecimento de que ele afetou dados pessoais.",
@@ -22859,7 +24012,7 @@
           "resumo": "Comparativo direto LGPD × GDPR (6 vs. 10 bases legais, 72h vs. 3 dias úteis, multas, DPO) e Convenção 108+.",
           "simples": "O GDPR europeu inspirou a LGPD, mas a banca adora cobrar onde eles são diferentes: o GDPR só tem 6 bases legais (não tem proteção ao crédito!), exige notificar vazamento em até 72 horas e aplica multas de até 20 milhões de euros ou 4% do faturamento global.",
           "licao": {
-            "ideia": "O **GDPR (Regulamento UE 2016/679)** possui **6 bases legais** no art. 6º (consentimento, contrato, obrigação legal, interesses vitais, interesse público/autoridade pública e interesses legítimos — **não possui proteção ao crédito nem tutela da saúde autônoma no art. 6º**). A notificação de violação à autoridade supervisora ocorre em até **72 horas** (art. 33), e as multas administrativas chegam a **20 milhões de euros ou 4% do faturamento anual global** (art. 83). Na **Convenção 108+**, o protocolo modernizado exige avaliação proporcional e supervisão independente. Nos casos **Schrems I e II**, o TJUE invalidou o Safe Harbor e o Privacy Shield, mantendo as cláusulas-padrão com avaliação caso a caso (TIA).",
+            "ideia": "O **GDPR** (em português europeu, **RGPD**) é o regulamento europeu que inspirou a LGPD. A prova cobra o que é **parecido** e, mais ainda, o que é **diferente**: bases legais, prazos, multas e transferência internacional.",
             "mapa": {
               "centro": "LGPD × GDPR × Conv. 108+",
               "ramos": [
@@ -22889,8 +24042,169 @@
             },
             "partes": [
               {
-                "t": "Diferenças clássicas cobradas pelo Cebraspe",
-                "texto": "No GDPR, a idade padrão para consentimento digital de menor é 16 anos (Estados-membros podem reduzir até 13 anos, art. 8º). O DPO é obrigatório para autoridades públicas, monitoramento sistemático em larga escala ou dados sensíveis/criminais em larga escala (art. 37)."
+                "t": "O que é e a quem se aplica",
+                "lista": [
+                  "É **regulamento**: vale direto em todos os Estados-membros, **sem lei** de transposição. Ainda assim, deixa margem para regras nacionais em alguns temas, como o trabalho (arts. 88 e 99).",
+                  "Vale para empresa **de fora** da União se ela **oferece bens ou serviços** a quem está lá ou **controla o comportamento** dessas pessoas (art. 3º)."
+                ],
+                "atencao": "No texto europeu, **responsável pelo tratamento** é o nosso controlador, e **subcontratante** é o nosso operador.",
+                "itens": [
+                  "gdpr-01",
+                  "gdpr-17"
+                ]
+              },
+              {
+                "t": "LGPD × GDPR: o quadro que mais cai",
+                "tabela": {
+                  "cab": [
+                    "Ponto",
+                    "GDPR",
+                    "LGPD"
+                  ],
+                  "linhas": [
+                    [
+                      "Bases legais",
+                      "**6** (art. 6º), sem proteção ao crédito",
+                      "**10** (art. 7º)"
+                    ],
+                    [
+                      "Aviso de incidente à autoridade",
+                      "até **72 horas**, quando possível (art. 33)",
+                      "**3 dias úteis** (Resolução 15/2024)"
+                    ],
+                    [
+                      "Aviso ao titular",
+                      "só se houver **elevado risco**, sem demora injustificada e **sem prazo em horas** (art. 34)",
+                      "**3 dias úteis**, na mesma resolução"
+                    ],
+                    [
+                      "Multa máxima",
+                      "€ 20 milhões ou **4%** do faturamento **mundial**, o que for maior",
+                      "**2%** do faturamento **no Brasil**, até R$ 50 milhões por infração"
+                    ],
+                    [
+                      "Criança em serviço digital",
+                      "consente a partir de **16** anos; o Estado pode baixar até **13** (art. 8º)",
+                      "até 12 anos incompletos, um dos pais ou responsável (art. 14)"
+                    ]
+                  ]
+                },
+                "atencao": "As 72 horas são para a **autoridade**. Estender esse prazo ao titular é a troca preferida.",
+                "itens": [
+                  "gdpr-05"
+                ]
+              },
+              {
+                "t": "Direitos do titular que rendem item",
+                "lista": [
+                  "**Apagamento**, ou direito a ser esquecido: está **expresso** no art. 17.",
+                  "**Decisão só automatizada** (art. 22): em regra, o titular pode não se sujeitar a ela. Há exceção para contrato, lei ou consentimento explícito.",
+                  "No contrato e no consentimento, o mínimo continua garantido: **intervenção humana**, manifestar-se e contestar."
+                ],
+                "porque": "Na LGPD, o titular tem direito à **revisão** da decisão automatizada (art. 20), mas a lei não exige que ela seja feita por pessoa. Essa é a diferença cobrada.",
+                "itens": [
+                  "gdpr-12",
+                  "gdpr-13"
+                ]
+              },
+              {
+                "t": "Avaliação de impacto e proteção por padrão",
+                "passos": [
+                  "Há **elevado risco**? A avaliação de impacto é obrigatória e vem **antes** do tratamento (art. 35).",
+                  "Ela traz, no mínimo: descrição e finalidades, **necessidade e proporcionalidade**, riscos e medidas.",
+                  "Restou risco elevado sem medida que o reduza? Consulta-se **antes** a autoridade (art. 36)."
+                ],
+                "depois": "**Proteção por padrão** (art. 25): sem ação do titular, os dados não ficam abertos a um número indeterminado de pessoas. Os Estados também devem consultar a autoridade ao preparar **lei** sobre tratamento de dados (art. 36, n. 4).",
+                "itens": [
+                  "gdpr-14",
+                  "gd8-05",
+                  "gdpr-18"
+                ]
+              },
+              {
+                "t": "Registro das atividades (art. 30)",
+                "texto": "Traz finalidades, categorias de titulares e de dados, entre outros. É escrito, e **vale o formato eletrônico**.",
+                "lista": [
+                  "**Dispensa**: organização com menos de **250** empregados.",
+                  "**A dispensa cai** se houver risco, se o tratamento **não for ocasional** ou se incluir dados sensíveis ou penais. Basta **uma** dessas situações."
+                ],
+                "ex": "Clínica com 12 empregados que trata dados de saúde todos os dias: precisa do registro.",
+                "itens": [
+                  "gdi-02",
+                  "gdi-04"
+                ]
+              },
+              {
+                "t": "Encarregado, códigos e certificação",
+                "lista": [
+                  "**Encarregado** obrigatório para autoridade pública, monitoramento sistemático em **larga escala** ou dados sensíveis ou penais em larga escala (art. 37).",
+                  "**Códigos de conduta**: feitos por associações e **promovidos** por Estados, autoridades, Comitê e Comissão, com atenção às pequenas empresas (art. 40).",
+                  "**Certificação**: ajuda a demonstrar conformidade, mas **não transfere** nem reduz a responsabilidade (arts. 42 e 43)."
+                ],
+                "itens": [
+                  "gd8-08",
+                  "gd8-11"
+                ]
+              },
+              {
+                "t": "Quem fiscaliza na Europa",
+                "tabela": {
+                  "cab": [
+                    "Quem",
+                    "Papel"
+                  ],
+                  "linhas": [
+                    [
+                      "**Autoridade de controle**",
+                      "uma ou mais por Estado, com **total independência**: não pede nem recebe instruções (art. 52)"
+                    ],
+                    [
+                      "**Comitê Europeu**",
+                      "reúne as autoridades; **tem** personalidade jurídica (art. 68)"
+                    ],
+                    [
+                      "**Comissão Europeia**",
+                      "decide se um **país é adequado** (art. 45)"
+                    ]
+                  ]
+                },
+                "depois": "O **mecanismo de coerência** faz as autoridades cooperarem para aplicar o regulamento do mesmo jeito (art. 63). Também há cooperação com **países terceiros** (art. 50).",
+                "itens": [
+                  "gd4-20",
+                  "gdpr-19",
+                  "gdi-10"
+                ]
+              },
+              {
+                "t": "Transferência internacional: três degraus",
+                "passos": [
+                  "**Adequação**: a **Comissão** reconhece o país, e não cada autoridade nacional (art. 45).",
+                  "**Garantias adequadas**: cláusulas-padrão e regras vinculativas da empresa **dispensam** nova autorização; cláusulas contratuais **avulsas** precisam dela (art. 46).",
+                  "**Exceções** para casos específicos, como consentimento explícito ou contrato (art. 49)."
+                ],
+                "atencao": "As exceções de **consentimento** e **contrato** não servem à autoridade pública no exercício de **poderes públicos** (art. 49, n. 3).",
+                "ex": "Nos casos **Schrems I e II**, o Tribunal de Justiça da União Europeia derrubou os acordos Safe Harbor e Privacy Shield com os Estados Unidos. As **cláusulas-padrão continuaram válidas**, com avaliação caso a caso.",
+                "depois": "No Brasil, quem reconhece a adequação é a **ANPD** (LGPD, art. 34).",
+                "itens": [
+                  "gdpr-10",
+                  "gd3-20",
+                  "gd3-21"
+                ]
+              },
+              {
+                "t": "Reclamar e ser indenizado",
+                "lista": [
+                  "**Onde reclamar**: na autoridade do país onde a pessoa **mora**, onde **trabalha** ou onde ocorreu a **violação** (art. 77).",
+                  "**Por associação**: o titular pode dar mandato a entidade sem fins lucrativos (art. 80).",
+                  "**Vários causadores**: cada um responde pelo **total**, com direito de **regresso** (art. 82).",
+                  "**Subcontratante**: só responde se descumpriu dever dirigido **a ele** ou agiu **fora** das instruções lícitas."
+                ],
+                "ex": "O operador seguiu as instruções lícitas e cumpriu seus deveres próprios. Houve dano: quem responde é o responsável pelo tratamento.",
+                "itens": [
+                  "gd3-24",
+                  "gd3-22",
+                  "gd3-23"
+                ]
               }
             ]
           },
@@ -22898,12 +24212,18 @@
             "GDPR art. 6º: 6 bases legais (não inclui proteção ao crédito).",
             "Notificação de violação no GDPR (art. 33): sem demora injustificada e, quando possível, em até 72 horas.",
             "Multa máxima no GDPR (art. 83): 20 milhões de euros ou 4% do faturamento anual mundial.",
-            "Schrems II (C-311/18): invalidou o Privacy Shield, mas preservou as cláusulas-padrão (SCCs) com exigência de avaliação de impacto da transferência."
+            "Schrems II (C-311/18): invalidou o Privacy Shield, mas preservou as cláusulas-padrão (SCCs) com exigência de avaliação de impacto da transferência.",
+            "Adequação de país: Comissão Europeia. No Brasil, ANPD.",
+            "Avaliação de impacto: antes do tratamento de elevado risco.",
+            "Subcontratante só responde por dever próprio ou por agir fora das instruções."
           ],
           "armadilhas": [
             "Dizer que o GDPR prevê a proteção ao crédito como uma de suas bases legais.",
             "Trocar a multa da LGPD (2% no Brasil, teto R$ 50 mi) pela do GDPR (4% global, € 20 mi).",
-            "Afirmar que o caso Schrems II invalidou as cláusulas contratuais-padrão."
+            "Afirmar que o caso Schrems II invalidou as cláusulas contratuais-padrão.",
+            "Aplicar as 72 horas ao aviso ao titular.",
+            "Dizer que o regulamento depende de lei nacional para valer.",
+            "Negar personalidade jurídica ao Comitê Europeu."
           ],
           "artigos": [
             "gdpr:3",
@@ -22914,7 +24234,20 @@
             "gdpr:37",
             "gdpr:83",
             "conv108:1",
-            "stfsum:SCHREMS"
+            "stfsum:SCHREMS",
+            "gdpr:17",
+            "gdpr:22",
+            "gdpr:25",
+            "gdpr:30",
+            "gdpr:34",
+            "gdpr:35",
+            "gdpr:45",
+            "gdpr:46",
+            "gdpr:49",
+            "gdpr:52",
+            "gdpr:68",
+            "gdpr:77",
+            "gdpr:82"
           ],
           "blocos": [
             "gdpr"
